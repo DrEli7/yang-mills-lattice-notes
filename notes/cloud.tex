@@ -1,0 +1,395 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\oN}[1]{\lVert #1\rVert_{\op}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Range}{B_\beta}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Averaging parallel Wilson transports at one-step cost $O(1/\beta)$}{Parallel Wilson transports}
+
+\begin{abstract}
+We turn a planar trial line into a three-dimensional one with
+one-step loss at most $C/\beta$ in the four-dimensional Wilson
+theory. A random path at each end connects the source to one
+of many parallel copies. The sum of squared edge probabilities
+of each connector is bounded independently of its height.
+The copies have disjoint input planes. A final polynomial
+on singular values restores the norm of their average.
+This gives a static-potential upper bound of order $1/\beta$
+up to a stretched exponential distance, and a corresponding
+lower bound on bare Wilson rectangles in directions with
+diagonal reflection positivity.
+\end{abstract}
+
+\section{Setting and bounds}\label{sec:main}
+
+Let $G\subset U(d)$ be compact, use the Wilson weight
+$\exp\{\beta(d^{-1}\operatorname{Re}\Tr U_p-1)\}$ per plaquette
+on $\Z^4$, and fix a continuous unitary representation
+$\sigma:G\to U(D)$ as probe,
+$1\le D<\infty$. Matrix norms $|\cdot|$ are normalized
+Hilbert--Schmidt norms, with $|A|^2=\tr(A^*A)$ and $\tr=D^{-1}\Tr$
+in the probe. Path products act in traversal order, reversed
+links use the inverse, and all lengths are in lattice steps.
+Choose
+\[
+ 0<a\le1/1024,\quad u=2^{\lfloor a\log_2\beta\rfloor},
+ \quad b=u^{16},\quad J=\lfloor\beta^a\rfloor,\quad
+ \Range=b^J .
+\]
+In particular $\log\Range\sim16a\beta^a\log\beta$.
+Constants may depend on $a$, the group, its embedding and
+the probe. The estimates are for sufficiently large $\beta$.
+
+Fix four distinct axes $x,y,z,t$, with separation along $x$
+and propagation along $t$. A continuous covariant contraction
+$F$ on the time-zero section from $0$ to $l e_x$ transforms
+by the two endpoint gauge matrices in $\sigma$, the second
+acting by its adjoint on the right, and satisfies $\oN F\le1$.
+Write $F_n$ for its translate in $t$ by $n$ steps. With
+$L_0,L_l$ the straight time transports from $0$ to $n$ at the
+two sources, set
+\[
+ R_F(n)=\E\tr(F L_l F_n^* L_0^*).
+\]
+Denote the same expectation for the straight spatial transport
+by $w(l,n)$, and put
+\[
+       V(l)=-\lim_{n\to\infty}\frac{\log w(l,n)}n,\qquad
+       \mathfrak s=-\lim_{l,n\to\infty}\frac{\log w(l,n)}{ln}.
+\]
+
+\subsection{State assumptions}
+
+We use the following properties of a gauge and translation
+invariant state. They allow the applications of~\cite{onewall}
+and~\cite{taper} to be checked separately.
+\begin{enumerate}[label=(\roman*)]
+\item There is site and link reflection positivity in each
+coordinate. For some $p\in\{x,y\}$ and $q\in\{z,t\}$ there
+is reflection positivity at all $p+q=k$, $k\in\Z$. At the
+site wall $p=0$ the local law can be approximated with the
+open halves conditionally independent and identically
+distributed after reflection, given tangent wall links
+and any opposite wall data.
+\item Across any coordinate step, gauge the crossing links to
+the identity. For a fixed finite set of distinct unoriented
+tangential links, choose matching orientations on the two
+layers. The resulting tuples $X,Y$ have joint law a local limit
+of densities in product Haar measure of the form
+\begin{equation}\label{eq:kernel}
+ R(X,Y)\prod_i\exp\{-\beta |X_i-Y_i|^2/2\},
+\end{equation}
+with $R$ bounded, nonnegative and positive semidefinite.
+The approximations may depend on the step or the list.
+\item Local trial correlations are nonnegative and log convex,
+with $R_F(1)\le e^{-V(l)}R_F(0)$. Rectangular expectations are
+positive, at most one, and separately log convex starting at
+value one for zero length. These are the static-source
+properties of Theorem~1.3 of~\cite{taper}.
+\end{enumerate}
+Reflection positivity includes invariance under the geometric
+reflection. For the bare rectangular bound we additionally use
+both diagonal orientations in the $x,t$ plane.
+
+The selected state in Theorem~1.1 of~\cite{taper} satisfies
+these conditions by Proposition~1.2 and Theorem~1.3 there,
+with names of axes chosen as needed. Given one distinguished
+diagonal pair and one ordered pair of source and propagation
+directions, choose the spare axes so that exactly one member
+of the diagonal pair belongs to $\{x,y\}$. This is possible
+also when neither or both source and propagation axes are in
+the distinguished pair. No comparison of different limiting
+states is used. The argument applies under the same local
+hypotheses if the diagonal property is available for more
+pairs.
+
+\begin{theorem}\label{thm:main}
+For each $1\le l\le\Range$ there is a continuous local
+covariant contraction $F$ on the time-zero section, supported
+in the closed strip $0\le x\le l$, with
+\begin{equation}\label{eq:trial}
+ R_F(0)\ge1-\beta^{-3},\qquad 0\le R_F(0)-R_F(1)\le C/\beta.
+\end{equation}
+Consequently for all $l\ge1$,
+\begin{equation}\label{eq:static}
+ 0\le V(l)\le\frac C\beta\max(1,l/\Range),
+ \qquad 0\le\mathfrak s\le\frac{C}{\beta\Range}.
+\end{equation}
+With reflection positivity also across $x\pm t=k$, $k\in\Z$,
+for all $l,n\ge1$,
+\begin{equation}\label{eq:bare}
+ w(l,n)\ge\exp\left\{-\frac C\beta
+                       \max(l,n,ln/\Range)\right\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Consequences of \eqref{eq:trial}]
+The bounded log convex sequences $w$ are nonincreasing in
+each variable. The negative logarithms are separately concave.
+The limits exist by monotonicity of $-\log w(l,n)/(ln)$
+in each variable, and $\mathfrak s=\inf_l V(l)/l$.
+Evaluating the trial ratio at $l=\Range$ bounds $V(\Range)$
+by $C/\beta$. The monotonicity of $V(l)$ and the reverse
+monotonicity of $V(l)/l$ give \eqref{eq:static}.
+By the two diagonal cuts of Corollary~1.4 of~\cite{taper},
+for $l\le\Range$,
+\[
+ w(l,l)\ge R_F(l)^2/R_F(0)
+       \ge R_F(0)\big(R_F(1)/R_F(0)\big)^{2l}
+       \ge e^{-C l/\beta}.
+\]
+Enlarge the smaller side to the larger when both are at most
+$\Range$. For longer sides start with the square of side
+$\Range$ and use separate concavity for each increase,
+bounding the cost by the corresponding ratio of lengths.
+This yields \eqref{eq:bare}.
+\end{proof}
+
+\section{Planar inputs and short connectors}
+
+Use the graph conventions of Sections~3--4 of~\cite{onewall}.
+There is a raw input for each unoriented link. Applying
+$\sigma$ gives a level-zero vertex. The fixed input weight is
+$C_0$ as in that paper. At each subsequent vertex the operation
+is a probability average of ordered words in its children and
+their adjoints, possibly followed by the polynomial $\Phi$ below.
+The coefficient $p_{vc}$ of a child is $1+6\delta$, with
+$\delta=\beta^{-2a}$, times the expected number of occurrences
+of that child in either orientation. Include a child only for
+a positive coefficient. The influence matrix $T$ has identity
+input rows and $T_{v,\cdot}=\sum_c p_{vc}T_{c,\cdot}$
+elsewhere. Identical vertices can be shared.
+
+Set
+\[
+             K=\min(l,u^2),\qquad \tau=\beta^{-4}.
+\]
+In the $x,y$ plane at $z=t=0$ take a covariant contraction
+$H$ from $0$ to $l e_x$ as follows.
+\begin{itemize}
+\item If $l<u^2$, use the straight line, treated as a single
+word in its $l$ level-zero children.
+\item If $l\ge u^2$, use the planar transport in the proof of
+Theorem~1.1(a) of~\cite{onewall}. In its notation the comparison
+normal is $p$ and its diagonal partner is $q$. The second
+perpendicular direction is available for the window estimate.
+\end{itemize}
+Both choices have support in $0\le x\le l$. With
+$\cD(H)=1-|H|^2$, they satisfy
+\begin{equation}\label{eq:planar}
+   \PP(\cD(H)\ge\tau)\le e^{-\beta^{1.5a}},\qquad
+   \|T_{H,\cdot}\|_2^2\le CK .
+\end{equation}
+For the long lines these are Proposition~6.1 and Lemma~3.2
+of~\cite{onewall}. For the straight word the loss is zero and
+there are $l$ distinct raw inputs. We use assumption (i) for
+the two comparison tests in~\cite{onewall}. Its predictor only
+uses the diagonal $p+q=k$ and ordinary reflections perpendicular
+to the plane. Neither the static overlap bound nor a physical
+gap is needed for \eqref{eq:planar}.
+
+The squared operator norm of the whole graph is at most
+$Cu^{40}$. Indeed the proof of Lemma~3.2 of~\cite{onewall}
+gives $Cu^2(J+2)^2(u^{12})^3$ for the long lines, and
+the straight case has norm squared $O(1+l)$. Direct sums on
+disjoint inputs keep the largest norm. All word lengths are
+at most $Cb$, all local argument dimensions at most $C_Du^{44}$,
+every positive coefficient is at least $\beta^{-70a}$ and
+the logarithm of the vertex count is $O(\beta^a\log\beta)$.
+
+\subsection{The path from a source to a translated plane}
+
+Choose $h$ uniformly from $2K,\ldots,3K-1$ and let $H_h$ be
+the translate of $H$ by $h$ in $z$. We use a path from each
+source to its translate. In coordinates measured from the
+source, with the first coordinate pointing inwards along $x$,
+choose $A,B$ independently and uniformly in $\{1,\ldots,K\}$.
+Use the same draws at the two ends. For $0\le i\le h$ set
+\[
+ r_i=\begin{cases}
+ i/K,&0\le i\le K,\\
+ (h-i)/(h-K),&K\le i\le h ,
+ \end{cases}
+ \qquad v_i=(\lfloor A r_i\rfloor,\lfloor B r_i\rfloor,i).
+\]
+Travel from $v_i$ to $v_{i+1}$ in coordinate order, first
+$x$, then $y$, then $z$, skipping unchanged coordinates.
+Each difference in either of the first two coordinates has
+absolute value at most one. No edge repeats, and each path
+has length $\le3h$. The two paths use only the strip
+$0\le x\le l$ since $K\le l$.
+
+\begin{lemma}\label{lem:connector}
+For either path, let $p_e$ be its probability of using
+unoriented edge $e$. Then $\sum_e p_e^2\le C$.
+\end{lemma}
+\begin{proof}
+Fix $h$ first. In the step from layer $i$ to $i+1$,
+an edge specifies a pair of horizontal coordinates drawn
+from the two successive vertices. For an $x$ step one can
+use either endpoint of the edge as the possible starting
+point, and similarly for a $y$ step. Thus there are only a
+bounded number of possible pairs of floor conditions on
+$A,B$. Write $d_i=\min(i,h-1-i)$. Both $r_i,r_{i+1}$
+are at least $d_i/(2K)$. For $d_i>0$ any specified floor
+value allows at most $1+2K/d_i$ integers in the corresponding
+coordinate. By independence, each edge probability in this
+layer is at most $C/(1+d_i)^2$, also valid at $d_i=0$.
+The layer uses at most three edges. Summing squares first
+within layers and then over $i$ proves the uniform bound.
+Averaging in $h$ preserves it by Jensen's inequality.
+\end{proof}
+
+Let $S_0,S_l$ denote the transports on these paths in $\sigma$.
+Write $\E_{\rm path}$ for their finite averaging law, including
+$h$. Put
+\begin{equation}\label{eq:average}
+ V_*=\E_{\rm path} S_0 H_h S_l^*,\qquad F=\Phi(V_*).
+\end{equation}
+Here $\Phi$ acts on the singular values by the odd polynomial
+$\phi$ with $\phi(0)=0$, $\phi(1)=1$ and
+$\phi'(s)=c(1-s^{2m_0})^k$, where
+$m_0=\lceil\beta^{3a}\rceil$, $k=\lceil1/a\rceil$.
+The matrix polynomial preserves endpoint covariance and
+contractions by Proposition~1.3 of~\cite{packet}.
+
+\section{Two uses of the Gaussian factors}
+
+\subsection{Concentration before the average}
+
+We first compare the individual words of \eqref{eq:average}
+to $H$. Let $Z_0(i),Z_l(i)$ be the straight transports in $z$
+through $i$ steps at the two sources. We write $H_i$ for the
+corresponding translate even when $i<2K$. For $0\le i<3K$
+we have
+\begin{equation}\label{eq:increment}
+ \left|Z_0(i+1)H_{i+1}Z_l(i+1)^*
+             -Z_0(i)H_i Z_l(i)^*\right|\le\beta^{-2/5}
+\end{equation}
+except on an event of probability at most $e^{-\beta^{4a}}$
+per step. Indeed, cancel the common transports by unitary
+invariance. In the gauge across that single $z$ step the
+remaining norm is the difference of the two planar outputs.
+Use the tail estimate of Theorem~1.1 of~\cite{packet} with
+the parameters of Corollary~1.4 there. The bounds after
+\eqref{eq:planar} verify the hypotheses, including argument
+dimension $\le\beta^{45a}$, word length $\le\beta^{50a}$
+and graph size $\le\exp(\beta^{2a})$. The event with strict
+inequality in the opposite direction is open, so the probability
+bound passes to the limit in assumption (ii). Each step can
+be treated separately.
+
+In each endpoint box with inward coordinate and $y$ between
+$0,K$ and $0\le z\le3K$ there are $O(K^3)$ plaquettes.
+For each of them the same estimate at a single level-zero
+vertex gives $|\sigma(U_p)-I|\le\beta^{-2/5}$ except with
+probability at most $e^{-\beta^{4a}}$. Use a coordinate
+of that plaquette for the step. Move the $z$ steps in any
+connector to the end and sort the two remaining coordinates.
+Each interchange of perpendicular steps costs the operator
+norm of a plaquette deviation, also when a step is reversed.
+The interchanges stay in the box. Indeed each swap can be
+performed by moving an axis past a different axis while
+preserving the order of steps within each axis. Every partial
+coordinate is then a partial coordinate of the original path.
+There are at most $C K^2$ interchanges, and the initial
+horizontal steps cancel after sorting.
+
+Consequently outside a set of probability at most
+$e^{-\beta^{1.5a}}+CK^3 e^{-\beta^{4a}}$ we have simultaneously
+$\cD(H)<\tau$ and
+\[
+ \oN{S_0 H_h S_l^*-H}\le CK^2\beta^{-2/5}
+       \qquad\text{for all path choices}.
+\]
+This follows by \eqref{eq:increment} for the straight connectors
+and the norm comparison $\oN A\le\sqrt D\,|A|$. Thus
+$\oN{I-V_*^*V_*}\le D\tau+CK^2\beta^{-2/5}$ on this event.
+The loss inequality in Proposition~1.3 of~\cite{packet} gives
+\[
+ \cD(F)\le C_k m_0^k\oN{I-V_*^*V_*}^{k+1}
+      \le C'_k\beta^{3ak+(-2/5+4a)(k+1)}<\tau .
+\]
+Since $0\le\cD(F)\le1$, this proves the first bound of
+\eqref{eq:trial}.
+
+\subsection{Precision at the last vertex}
+
+Use one copy of the planar graph for each $2K\le h<3K$.
+These graphs have disjoint raw input planes. Include all raw
+links and level-zero values needed by the connectors, sharing
+any already present, and add \eqref{eq:average} as a single
+operation. Inputs used by both kinds of paths are counted
+with their full multiplicity. The new operation has $O(K^3)$
+arguments, words of length $O(K)$, and positive weights at
+least $K^{-3}$ because each triple $(h,A,B)$ has that mass.
+
+Let $t_h$ denote the row for $H_h$, extended by zeros on the
+other inputs. If $p^0,p^l$ are the edge probabilities at the
+two ends, the last row of $T$ is
+\[
+ t_F=(1+6\delta)\left[C_0(p^0+p^l)+
+                  \frac1K\sum_{h=2K}^{3K-1}t_h\right].
+\]
+The squared norm of the average in this formula is at most
+$K^{-2}\sum_h CK=C$ by disjointness and \eqref{eq:planar}.
+Lemma~\ref{lem:connector} now gives $\|t_F\|_2^2\le C$.
+No disjointness of the connectors from the planes is required.
+The added raw and level-zero rows increase the squared operator
+norm by at most a constant. The same holds for $t_F$. Thus
+$\|T\|^2\le C u^{40}\le\beta^{100a}$. All other bounds required
+by Corollary~1.4 of~\cite{packet} persist, including the
+dimension bound, since $K^3\le u^6$.
+
+Apply the precision allocation in the proof of Lemma~4.1
+of~\cite{onewall}, now assigning an additional fixed weight
+$c_*>0$ at $F$. Indeed with $D_*$ the diagonal matrix of
+retained weights, $\beta^{-120a}$ everywhere plus $c_*$ at $F$,
+\[
+        \|T^\top D_*T\|\le\beta^{-20a}+c_*\|t_F\|_2^2<1/2
+\]
+for a sufficiently small fixed $c_*$. This is the only change
+in that proof. The coefficients $p_{vc}$ stay fixed. The
+allocation changes, with the same lower bounds on all
+precisions used in the rescaling.
+The adjacent-step law in the $t$ direction is therefore
+approximated within $e^{-\beta^{8a}}$ in $L^1$ by a law having
+a Gaussian factor of precision at least $\beta c_*$ at $F$.
+The remaining kernel is nonnegative and positive semidefinite.
+Lemma~2.1 of~\cite{packet} bounds the second moment of each
+real coordinate increment by $1/(\beta c_*)$. The squared
+matrix difference is bounded by four for the error comparison.
+Passing to the limit and using covariance gives
+\[
+ 2\{R_F(0)-R_F(1)\}=\E|F(X)-F(Y)|^2
+          \le \frac{2D^2}{\beta c_*}+4e^{-\beta^{8a}} .
+\]
+Here $X,Y$ are in the one-step gauge, and $R_F(1)$ is real.
+This proves \eqref{eq:trial} and Theorem~\ref{thm:main}.
+
+The argument concerns the energy of external sources. The
+tension estimate permits zero tension. It does not imply
+a mass gap or construct a continuum theory. The finite checks
+under \path{checks/cloud} test the connectors, the ordering of
+paths and the row estimates on examples.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{onewall}
+\emph{One comparison direction for weak-coupling Wilson lines},
+companion research draft, \path{notes/onewall.tex}.
+\bibitem{packet}
+\emph{Gaussian factors for nonlinear functions of a Wilson transfer
+step}, companion research draft, \path{notes/packet.tex}.
+\bibitem{taper}
+\emph{A translation-invariant Wilson state with diagonal reflection
+positivity}, companion research draft, \path{notes/taper.tex}.
+\end{thebibliography}
+\end{document}

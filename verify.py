@@ -44,6 +44,13 @@ CHECKS = {
     "doublefan": ("check_doublefan.py",),
     "averages": ("check_threshold.py", "check_sector.py", "check_local.py", "check_orbits.py"),
     "taper": ("check_entropy.py", "check_reflect.py"),
+    "onewall": ("check_grid.py", "check_prediction.py"),
+    "cloud": ("check_connectors.py",),
+    "sharper": (
+        "check_geometry.py", "check_gaussian.py", "check_moments.py", "check_spectrum.py",
+    ),
+    "slab": ("check_geometry.py", "check_entropy.py", "check_kernel.py"),
+    "leading": ("check_currents.py", "check_information.py", "check_cuts.py"),
     "running": ("check_running.py",),
     "slow": ("check_slow.py",),
     "surface": ("check_surface.py",),

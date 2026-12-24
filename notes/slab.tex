@@ -1,0 +1,1332 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\id}{\mathbf1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Reflection positivity in periodic Gibbs states of the Wilson lattice theory}{Reflections in Gibbs states}
+
+\begin{abstract}
+We give a slab argument for reflection positivity across all
+coordinate walls and all integer diagonals in coordinate planes
+of the Wilson lattice theory. The proposed result holds for every
+infinite-volume Gibbs state invariant under translations by a
+finite-index subgroup, including arbitrary local limits of
+periodic lattices. It does not require a unique phase. On a fixed
+coordinate wall the two halves are conditionally independent given
+the tangential links. For more general cuts we use extra Gaussian
+variables and, at a bond cut, half-links. A calculation of relative
+entropy in finite boxes shows that a distribution made by reflecting
+and joining slabs produces Gibbs states. For a coordinate cut the
+law on two adjacent layers determines the entire state. For a
+diagonal cut we instead use the translation symmetries already
+deduced from the coordinate argument. Applications include
+perimeter estimates for Wilson rectangles and a description of
+invariant random variables. We prove no continuum limit or
+positive mass gap.
+\end{abstract}
+
+\section{Symmetries and a Markov property}
+
+Fix $d\ge2$, a compact subgroup $G\subset U(D)$ and $0<\beta<\infty$.
+On $\Z^d$ assign a matrix $U_e\in G$ to each oriented edge,
+using $U_e^{-1}$ for reversal. Products are in path order. For
+one orientation of each nearest-neighbor edge use normalized
+Haar reference measure. Give each elementary plaquette of
+holonomy $U$ the weight
+\[
+  w(U)=e^{-\beta(1-D^{-1}\operatorname{Re}\Tr U)}
+      =e^{-\beta|I-U|^2/2},\qquad
+  |A|^2=D^{-1}\Tr(A^*A).
+\]
+The real inner product on matrices is the polarization of this
+norm over $\R$. The choice of base point and orientation for
+$U$ does not affect $w$. A Gibbs state is a probability measure
+whose conditional law in any finite set of edges given the other
+edges has density proportional to the product of all incident
+weights. We call it periodic if it is invariant under translations
+by $p\Z^d$ for some integer $p\ge1$. This is equivalent to the
+finite-index condition in the abstract.
+
+A reflection $\theta$ acts on directed edges by reflecting both
+endpoints. Write $\theta F$ for the function evaluated on the
+reflected configuration. Positivity across the wall means
+reflection invariance and
+\begin{equation}\label{eq:RP}
+                      \E_\mu\ip{\theta F}{F}\ge0
+\end{equation}
+for every continuous local function $F$ of links in one closed
+half-space, with values in any finite-dimensional complex Hilbert
+space. Both ends of each such link must be on the specified side.
+The inner product is conjugate-linear in its first slot.
+
+\begin{theorem}\label{thm:periodic}
+Let $\mu$ be any periodic Gibbs state. Then $\mu$ is invariant
+under all lattice translations, coordinate sign changes and
+permutations. It is reflection positive across each wall
+\begin{equation}\label{eq:walls}
+ x_i=n,\qquad x_i=n+\tfrac12,\qquad x_i\pm x_j=n
+ \qquad (n\in\Z,\ i\ne j).
+\end{equation}
+Across $x_i=n$, conditionally on the entire collection of
+tangential links on the wall, the two halves are independent
+and have identical laws after reflection.
+\end{theorem}
+
+This applies to any local limit of periodic lattices as all
+periods go to infinity, in any order giving a local limit and
+without any parity requirement. Indeed local expectations satisfy
+the Gibbs equations once the tested patch and its incident
+plaquettes embed without identifications. The conditional
+integration of a continuous local function gives another such
+function. Thus each equation passes to the limit, as do all
+unit translations. The same theorem applies to the
+inhomogeneous approximations of \cite{taper} once the homogeneous
+Gibbs limit with its translation invariance is established.
+
+There are two additional conclusions at a wall through bonds.
+Call the lower layer 0 and the upper layer 1. Let $A_v$ be the
+forward crossing link at the tangential vertex $v$ and $\theta$
+the reflection about the intervening wall.
+
+\begin{theorem}\label{thm:step}
+Under the hypotheses of Theorem~\ref{thm:periodic},
+\begin{enumerate}[label=(\roman*)]
+\item For a continuous finite-dimensional unitary representation $\rho$ of the product of the
+groups at finitely many of these vertices and any continuous
+local vector $F$ on the lower side,
+\begin{equation}\label{eq:color}
+               \E_\mu\ip{\theta F}{\rho(A)^{-1}F}\ge0.
+\end{equation}
+No gauge covariance of $F$ is required.
+\item For a finite set $S$ of distinct unoriented tangential
+edges with fixed orientations $e=(v,w)$ let
+\[
+               X_e=U_{0,e},\qquad
+               Y_e=A_v U_{1,e} A_w^{-1}.
+\]
+Their joint law has density in product Haar measure
+\begin{equation}\label{eq:Gaussian}
+      R(X,Y) K(X,Y),\qquad
+      K(X,Y)=\prod_{e\in S}\exp(-\beta|X_e-Y_e|^2/2).
+\end{equation}
+The kernel $R$ is continuous, pointwise strictly positive
+and positive semidefinite.
+\end{enumerate}
+\end{theorem}
+
+A positive semidefinite kernel here means that its matrix
+on every finite list of arguments is positive semidefinite.
+The qualifier on $R$ after removing $K$ is important. For
+two distinct points, the constant kernel divided by a Gaussian
+kernel with positive coefficient has negative determinant.
+
+\begin{corollary}\label{cor:mix}
+For $\mu$ as in Theorem~\ref{thm:periodic}, write $\calI$ for the
+translation-invariant sigma-field, completed under $\mu$. For
+every nonzero $v\in\Z^d$ the invariants of the single translation
+by $v$ are precisely $L^2(\calI)$. For $F,H\in L^2(\mu)$,
+\[
+ \lim_{|a|\to\infty}\E_\mu\big[\overline{F}\,\tau_a H\big]
+       =\E_\mu\big[\overline{\E_\mu(F\mid\calI)}
+                                      \,\E_\mu(H\mid\calI)\big],
+\]
+where $\tau_a$ translates the support by $a$. In particular a
+translation-ergodic state is mixing. No rate is asserted.
+\end{corollary}
+
+\subsection{Background and outline}
+
+A nearest-neighbor conditional law in finite sets does not by
+itself justify conditioning on an entire infinite plane and
+declaring the two sides independent. One must control what
+information can still pass around finite cuts. We use the
+strip criterion and variational idea of Kuik~\cite{kuik}.
+A related finite-spin argument uses invertibility of the transfer
+interaction to distinguish Gibbs states by two consecutive layers
+\cite{transfer}. In the Wilson model our replacement is a
+finite set of link convolutions with dense range. We make
+the energy and entropy comparison on finite regions with a
+boundary error and give all details needed for the infinite-volume
+limit below. See also Goldstein, Kuik and
+Schlijper~\cite{gks} on entropy and period reduction. A close
+precedent is the proof of Qiu~\cite[Proposition 7.2]{qiu} for
+stationary, cubically invariant sphere-spin states in three
+dimensions. The two-layer determination, reduction of periods
+and return to a thick strip for diagonal reflections are common
+to that approach and the present one. Here the Wilson variables
+are on edges, the diagonal has straddling plaquettes, and the
+conditional-law argument also retains the wall variables.
+
+For transfer positivity in lattice gauge theory see
+L\"uscher~\cite{luscher}. See Fredenhagen~\cite{fred} for
+finite-block inversion and transfer reconstruction in lattice
+gauge theory, Jaffe and Janssens~\cite{jj} for midpoint
+subdivision, and Vairinhos and de Forcrand~\cite{vf} for
+Gaussian splitting of Wilson plaquettes. For diagonal tori and the problem with
+ordinary finite tori see Biskup~\cite[Section 5]{biskup}. On
+an ordinary even square torus a diagonal reflection acts on the
+opposite diagonal by a translation of half a period. Its having
+the correct geometric action near the chosen wall does not give
+the required positive form in that box. Our approach works with
+the limiting Gibbs state. In particular it makes no assertion of
+positive diagonal reflection for arbitrary observables on an
+ordinary finite torus.
+
+There are three steps.
+\begin{enumerate}
+\item Determine a Gibbs state from two consecutive coordinate
+layers. This uses no assumed spatial symmetry.
+\item Construct another periodic Gibbs state by putting the same
+slab down in both orientations, joining consecutive copies
+conditionally independently at common walls. For each type of cut
+the joined state is reflection positive there and has the original
+law inside the first slab.
+\item For a coordinate cut, two-layer determination identifies
+the joined state with the original one. For a diagonal cut,
+the joined state now has unit translation symmetry by the coordinate
+result. This lets us translate any fixed test into a preserved
+slab of sufficient thickness.
+\end{enumerate}
+The last step avoids any claim about inversion of the interaction
+across a diagonal. No priority or phase uniqueness claim is intended.
+
+\section{Two coordinate layers determine a Gibbs state}
+\label{sec:strip}
+
+Each Gibbs state is invariant under every vertex gauge change
+$U_{vw}\mapsto g_v U_{vw}g_w^{-1}$. For a change at one vertex
+this follows by conditioning on the complement of its star,
+using Haar invariance and conjugation invariance of $w$.
+Finitely many such changes suffice for any local test.
+
+\begin{proposition}\label{prop:two}
+Two Gibbs states that agree on the joint law of all tangential
+links at levels 0 and 1 of a coordinate, together with the
+normal links joining the levels, coincide.
+\end{proposition}
+
+\begin{proof}
+We give the local elimination argument, also used for related
+comparisons in \cite{overlap,multi}. It suffices to approximate
+the expectation of each continuous cylinder function by the
+expectation of a function on the specified strip, with a uniform
+error for all Gibbs states. Average the initial function over
+vertex gauges so it is gauge invariant. Write $r<0$ for the
+lowest occupied layer, if there is one. Change the vertex gauges
+in that layer to set the incident normal links going to layer
+$r+1$ equal to $I$. For a tangential link $(v,w)$ at $r$, its
+new value is $A_v^{-1}U_{vw}A_w$, where $A_v$ goes from $v$
+to the next layer. Thus the original gauge-invariant function
+can be written pointwise as $f(U',V,Y)$ with
+\begin{itemize}
+\item $U'$ the transformed list at $r$, with each unoriented
+tangential edge used at most once,
+\item $V$ the matching tangential links at $r+1$, and
+\item $Y$ the other required links, all at or above $r+1$.
+\end{itemize}
+We have used invariance of the function, with no gauge change
+in the probability law. If $U'$ is empty the lowest layer is
+already gone.
+
+Condition on all links except $V$. Each edge of $V$ has exactly
+one incident plaquette toward the lower layer. Its weight is
+$w(U'_e V_e^{-1})$. Thus the conditional density, before
+normalization, is
+\[
+       K(U',V)\,\psi(V,Y),\qquad
+       K(U',V)=\prod_e w(U'_e V_e^{-1}).
+\]
+Enlarge $Y$ to include the other incident faces, boundary
+links included. No new layer above $r+2$ is needed for these
+faces. The function $\psi$ is continuous and strictly positive,
+and the denominator is at least some $c_0>0$.
+
+The range of $h\mapsto \int K(\cdot,V)h(V)\,\dd V$ is uniformly
+dense in continuous functions. Indeed a finite complex measure
+annihilating its range would integrate the kernel to zero
+everywhere by continuity and full Haar support. Its Gaussian
+quadratic form is then zero. This form is the integral of the
+squared modulus of its Fourier transform against a nondegenerate
+Gaussian on the ambient real matrix space. Continuity and
+uniqueness of Fourier transforms give the zero measure. Duality
+proves density.
+
+Approximate
+\[
+          \int K(U',V)\psi(V,Y)f(U',V,Y)\,\dd V
+\]
+uniformly within $\varepsilon c_0$ by
+$\int K(U',V) h(V,Y)\,\dd V$ with $h$ continuous. For the
+parameter $Y$ first use the uniform density of finite sums of
+products in $U'$ and $Y$. Consequently $h/\psi$, independent
+of $U'$, has expectation within $\varepsilon$ of the original
+one, uniformly in the Gibbs state. Its gauge average uses the
+same support and has the same expectation.
+
+Repeat for all layers below 0. The new incident faces never go
+above layer 1, since $r+2\le1$. Remove the layers above 1 in
+the reverse manner, which introduces no layer below 0. There
+are only finitely many steps and the sum of their tolerances
+can be arbitrarily small. Growth of the norms of the intermediate
+functions poses no difficulty for this assertion about expectations.
+\end{proof}
+
+\section{The cuts and the enlarged measure}\label{sec:cuts}
+
+Take one wall of \eqref{eq:walls} as the origin of a signed normal
+coordinate $n$. By translating the coordinate description and
+possibly reversing a coordinate sign we may use one of the
+following forms. We do not yet assume the measure invariant
+under these changes of notation.
+\begin{enumerate}[label=(\alph*)]
+\item A site cut, $n=x_1$.
+\item A bond cut, $n=x_1-\tfrac12$.
+\item A diagonal cut, $n=x_1+x_2$. Use $k=x_1-x_2$ as first
+tangential coordinate, keeping the other coordinates.
+Here $k\equiv n\bmod2$. Reflection sends $(n,k)$ to $(-n,k)$.
+\end{enumerate}
+Write $y$ for all tangential coordinates, including $k$ in (c).
+Fix a slab width $m\ge4$ divisible by $2p$. Use cuts at $n=jm$,
+$j\in\Z$. Translation by $m$ in $n$ at fixed $y$ preserves the
+lattice and the original law, including in (c), where it
+translates $x_1,x_2$ by $m/2$ each.
+
+\subsection{Separating the weights}
+
+For a site cut, the links on the wall form the common variables.
+No face has edges in both open sides. For the other cuts we will
+write a weight involving both sides as a positive integral of
+two matching factors.
+
+Let $\gamma$ be the centered Gaussian with covariance
+$(4\beta)^{-1}I$ in real orthonormal matrix coordinates. Put
+\[
+       L(P,h)=\exp\{2\beta\ip P h-\beta|P|^2\}.
+\]
+For $P,Q\in G$, completing squares gives
+\begin{equation}\label{eq:gram}
+ \int L(P,h)L(Q,h)\,\dd\gamma(h)=w(PQ^{-1}),\qquad
+ \int L(P,h)\,\dd\gamma(h)=e^{-\beta/2}.
+\end{equation}
+In particular the first integrand normalized to a probability
+has Gaussian mean $(P+Q)/2$ and unchanged covariance.
+
+At a diagonal cut the only straddling plaquettes are in the
+$x_1,x_2$ plane. Their opposite vertices on the cut have
+tangential coordinates $k-1,k+1$ for some $k$. The other two
+vertices have tangential coordinate $k$, one normal step on
+either side. Let $P,Q$ be the transports along the two-edge
+paths from $k-1$ to $k+1$ on the respective sides. Use one independent
+reference variable $h$ per straddling plaquette. The wall data
+are the tangential links in the wall and these $h$'s.
+Under reflection, $P,Q$ interchange and $h$ is unchanged.
+
+At a bond cut split the normal crossing link $A_v$ at each
+location into half-links $L_v,R_v$ directed from the midpoint
+to the lower and upper vertices. Thus $A_v=L_v^{-1}R_v$.
+To avoid confusion, $L_v$ is a group element, whereas $L(P,h)$
+denotes the scalar in \eqref{eq:gram}. Under the product reference,
+the two half-links are independent Haar, equivalently $A_v$ and
+$L_v$ are independent Haar. A straddling face corresponding
+to the oriented tangential edge $(v,w)$, taken in a fixed
+positive coordinate direction on all cuts, has half transports
+\begin{equation}\label{eq:half}
+ P=L_v U_{-,vw}L_w^{-1},\qquad
+ Q=R_v U_{+,vw}R_w^{-1}
+\end{equation}
+using the adjacent tangential links. Conjugating $PQ^{-1}$
+by $L_v^{-1}$ gives the original face product up to orientation.
+Apply \eqref{eq:gram}. Only the $h$'s are common wall data.
+Each half-link belongs to its own side. Reflection interchanges
+half-links and inverts the recombined normal link. The auxiliary
+$h$ is fixed under reflection.
+
+Write $\widetilde\mu$ for the following extension of $\mu$
+along all these cuts of the chosen type. Given the links, for
+each split bond choose $L_v$ independently Haar and set
+$R_v=L_v A_v$. Given the resulting group variables, choose the
+$h$'s independently with the first normalized law in
+\eqref{eq:gram}. These choices are local and translation
+covariant for the translations preserving the cuts. In the site
+case there are no extra variables.
+
+\subsection{Finite boxes and their ends}\label{sec:ends}
+
+In coordinates $(n,y)$ take the lattice vertices in
+\[
+       0\le n\le Jm,\qquad |y_j|\le N
+\]
+with $J$ even and $Jm$ comparable to $N$, tending to infinity
+with $m$ fixed. Include all original edges whose endpoints
+are present and all faces contained in this graph. The number of
+vertices is of order $N^d$ and the number within any bounded
+distance of the exterior is $O(N^{d-1})$. Denote the ordinary
+free law in the box by $P_N$. For relative entropy use
+$\KL(\nu\Vert\pi)=\int\log(\dd\nu/\dd\pi)\,\dd\nu$ when defined.
+
+Use the following enlarged variables in the finite box.
+At every interior cut split all straddling faces contained in the
+box as above. In the bond case take both half-links at each
+interior crossing. At the two ends keep only the parts in the box.
+In case (b) include a dangling inward half-link at each end vertex
+and an $h$ for each tangential edge of the end layer. In case (c)
+include an $h$ for each inward two-edge path of a straddling
+square with its endpoints on the end wall. At either end use only
+the factor $L(P,h)$ belonging to the inward half. No lateral
+cut truncates just one half of an interior pair. In case (c) this
+follows from the strip $|k|\le N$ and the equal $k$ coordinates of
+the two off-wall vertices.
+
+Write $\alpha_N$ for product Haar on all group variables
+(including half-links, in place of the split full links) times
+product $\gamma$ on the $h$'s. Let $\widetilde P_N$ be the
+normalized law with respect to $\alpha_N$ using the unsplit
+plaquette weights, the two factors in \eqref{eq:gram} for
+each split face, and the single factors at the ends. Recombine
+the internal bonds, discard the dangling variables, and integrate
+out the Gaussians. By \eqref{eq:gram} the projection is exactly
+$P_N$.
+
+Let $B_N$ be the marginal of $\widetilde\mu$ on the enlarged
+box variables just described, and $\mu_N$ the original link
+marginal. The following boundary estimate will be used at fixed
+$\beta$ and $m$.
+\begin{lemma}\label{lem:boundary}
+\[
+                \KL(B_N\Vert\widetilde P_N)\le C N^{d-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+There are $O(N^{d-1})$ faces meeting the original set of links
+without being contained in it. Each omitted factor is between
+$e^{-2\beta}$ and 1. The Gibbs conditional law, and hence
+$\mu_N$, has log density relative to $P_N$ bounded in absolute
+value by $C N^{d-1}$.
+
+Use the entropy chain rule conditional on the original links.
+In the two enlarged laws the internal auxiliary variables have
+the same conditional kernel. In particular, for the bond case
+one may first choose the $L_v$ independently Haar and use
+$R_v=L_v A_v$. The dangling half-links also have independent Haar
+law conditionally on the original links. At the end where just
+$R_v$ is kept this follows even given the exterior full links,
+since $L_v$ is independent Haar. For each end Gaussian the
+conditional mean under $\widetilde P_N$ is $P/2$ from the
+single factor. For $B_N$, upon also specifying the missing
+variables off the box, it is $(P+Q)/2$. Covariances agree.
+The relative entropy per such Gaussian is
+$\tfrac12(4\beta)|Q/2|^2=\beta/2$. With the exterior
+specified the Gaussian variables are independent. Convexity
+under mixing out the exterior bounds the total relative entropy
+by $2\beta$ times the number of omitted incident faces plus
+$\beta/2$ times the number of end Gaussians. Both counts are
+$O(N^{d-1})$.
+\end{proof}
+
+\section{Reflection and joining of slabs}\label{sec:join}
+
+Write $W_i$ for the data common to the neighboring slabs at
+$n=im$, including the end data of this type for $i=0,J$.
+Let $S_i$ consist of the variables of slab $(i-1)m\le n\le im$,
+including its two walls. Thus $S_i$ and $S_{i+1}$ share exactly
+$W_i$, and nonconsecutive slabs share no variables. Each log
+weight within $\widetilde P_N$ is a function of one slab or of
+a single wall. We count weights in a wall only once.
+
+Use $B_N|_{S_1}$ as the slab law. All the slab marginals under
+$B_N$ are translates of this one. In particular the two wall
+marginals agree in corresponding coordinates. For the finite
+law $Q_N$ draw $W_0$ from this common marginal. Continuing from
+$W_{i-1}$, draw the rest of $S_i$ by the corresponding conditional
+law of the slab if $i$ is odd, and of its mirror image if $i$
+is even, independently of the past given $W_{i-1}$. Reflection
+fixes the identified wall variables. This construction makes
+sense on the present standard Borel spaces. By induction each
+slab has the stated marginal. Every interior wall separates
+conditionally independent mirror copies, up to the distance
+available on both sides. Indeed conditional on $W_i$ the two
+directions are independent, and the backward conditional for one
+slab is exactly the reflected forward conditional of the adjacent
+slab.
+
+\begin{lemma}\label{lem:entropy}
+The joined law satisfies
+\begin{equation}\label{eq:boundary}
+ \KL(Q_N\Vert\widetilde P_N)
+       \le\KL(B_N\Vert\widetilde P_N)\le C N^{d-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $D_B(A)$ for the entropy of the marginal on a set of
+variables $A$ relative to the product reference on that set.
+These entropies are finite by Lemma~\ref{lem:boundary}, the
+bounded group factors and the Gaussian first moments. The
+chain rule and the conditional independence in $Q_N$ give
+\[
+ \KL(Q_N\Vert\alpha_N)=D_B(W_0)+
+          \sum_{i=1}^J\{D_B(S_i)-D_B(W_{i-1})\}
+       \le \KL(B_N\Vert\alpha_N).
+\]
+For the equality, reversing a slab preserves the product
+reference and its incoming wall has the same marginal. For the
+inequality, conditioning on the entire past under $B_N$ costs
+at least as much relative entropy as conditioning on the incoming
+wall alone. This is convexity of relative entropy in its first
+argument. The expectations of
+$\log(\dd\widetilde P_N/\dd\alpha_N)$ agree for $Q_N$ and $B_N$.
+Indeed the sums of the within-slab log weights, including
+the two ends' inward terms, are preserved by reflection of
+the slab law. Wall-only weights have unchanged expectations.
+All these integrals are finite. Subtraction proves
+\eqref{eq:boundary}.
+\end{proof}
+
+\subsection{Recovering the conditional laws in a local limit}
+
+Recenter the box by a vertex translation taking a cut at $n=2jm$
+to the chosen wall at the origin of the normal coordinate.
+Use uniformly all such positions with $J/4\le2j\le3J/4$ and
+all tangential shifts in $(2p)\Z^{d-1}$ with coordinates of
+absolute value at most $N/2$. For a bond cut this means a
+translation by $2jm$ in $x_1$, keeping the half-integer
+cut convention. In the diagonal case both the normal and the
+$k$ shifts are even and hence give actual lattice translations.
+All these translations are symmetries of $\widetilde\mu$.
+There are $\asymp N^d$ choices, with constants depending on
+$m,p$. Let the recentered law be the average over these choices.
+
+Take a subsequential local limit $\widetilde\nu$. Such a limit
+exists by tightness on each finite list, since all group variables
+are compact and the Gaussian marginals have bounded means in
+their mixture representations. It is invariant under the
+finite-index group generated by the stated translation increments.
+Indeed shifting the averaging sets by one generator alters
+only a vanishing fraction of the terms. Let $\nu$ denote the
+ordinary link projection.
+
+\begin{lemma}\label{lem:recovery}
+The projection $\nu$ is a Gibbs state. The law $\widetilde\nu$
+is exactly its enlargement from Section~\ref{sec:cuts}, with
+the same system of cuts.
+\end{lemma}
+
+\begin{proof}
+Consider first the projection $Q_N^0$ to the ordinary links.
+By data processing and \eqref{eq:boundary},
+$\KL(Q_N^0\Vert P_N)\le C N^{d-1}$. Fix a finite edge set $I$
+and a disjoint finite list $B$ containing all edges outside
+$I$ in its incident plaquettes. Include in $B$ any extra links
+on which a test is to depend. Write $\pi_I$ for the normalized
+Gibbs kernel depending on $B$. For each of the translations
+just used take the corresponding copies $(I_j,B_j)$ in the
+unshifted box. For $N$ large they are interior. Partition the
+translations into a bounded number of classes so that the sets
+$I_j\cup B_j$ are disjoint within each class, for example by
+residues modulo a sufficiently large integer.
+
+For one class, given the complement of $\bigcup I_j$, the
+conditional law for $P_N$ on this union is the product of the
+$\pi_{I_j}$, since no plaquette meets two selected sets.
+By the chain rule and convexity,
+\begin{equation}\label{eq:sparse}
+ \sum_{j\ \mathrm{in\ class}}
+  \KL\!\left((Q_N^0)_{I_j\cup B_j}\ \Big\Vert\
+            (Q_N^0)_{B_j}\pi_{I_j}\right)
+          \le\KL(Q_N^0\Vert P_N).
+\end{equation}
+Indeed first retain only the conditional entropy on the union
+given its complement. Relative to the conditional product law
+this dominates the sum for the individual sets. Retain only
+$B_j$ in the conditioning of the $j$-th term.
+
+Sum over classes and divide by the number of translations.
+The mean relative entropy in \eqref{eq:sparse} is $O(N^{-1})$.
+Pinsker's inequality and Cauchy--Schwarz bound the mean
+total variation distance by $O(N^{-1/2})$. A continuous bounded
+test therefore has the same limiting expectation before and after
+applying $\pi_I$. The latter operation preserves continuity and
+locality. This is the Gibbs assertion since $B$ was arbitrary
+subject to including the neighbors.
+
+For the second assertion, use original links and the extra
+variables $L_v,h$ as coordinates in the interior. In the reference
+law $\widetilde P_N$ conditional on all ordinary links, a fixed
+finite cluster of chosen $h$'s together with all half-link
+variables needed to generate them has the local conditional
+kernel of Section~\ref{sec:cuts}. One can include further $L_v$'s
+as well. The kernel first draws the independent Haar elements,
+then independent Gaussians with the prescribed means, and depends
+on finitely many ordinary links. Clusters involving disjoint
+lists of these auxiliary variables are conditionally independent
+after unselected Gaussian variables are integrated out.
+
+Apply the same argument to a cluster and its translates,
+taking classes that keep these lists disjoint. Retain the
+conditional entropy of these clusters given all ordinary links
+in $\KL(Q_N\Vert\widetilde P_N)$. The conditional product bound
+and reduction to a finite ordinary list containing all the inputs
+give the analogue of \eqref{eq:sparse}. The ordinary list may again
+include arbitrary extra links. The kernels take bounded continuous
+tests to bounded continuous functions, by using independent
+centered Gaussians translated by continuous means. The same
+averaging and limit therefore prove the asserted joint law for
+each finite cluster. This proves the claim. In particular the
+limit identification does not assume conditional independence
+survives arbitrary weak limits.
+\end{proof}
+
+\subsection{What the joining preserves}\label{sec:preserved}
+
+The variables between $n=0$ and $n=m$ in the recentered law
+always have the original orientation, since the recentering
+uses even-numbered cuts. Their marginal in $\widetilde\nu$ is
+therefore exactly the corresponding marginal of $\widetilde\mu$.
+Moreover $\widetilde\nu$ has reflection symmetry and positivity
+across $n=0$, including nonnegative bounded continuous weights on
+a finite set of common wall variables. For each fixed bounded
+continuous local test
+this follows from independence given the common wall and mirror
+symmetry in every sufficiently large recentered box. These
+properties pass to the limit by linearity and weak convergence.
+
+We record the actual two-slab law. Write $\calW$ for the
+sigma-field of the entire shared wall at 0, including its
+auxiliary variables. For bounded continuous local functions
+$F,H$ in the slab $[0,m]$ one has
+\begin{equation}\label{eq:joinlaw}
+ \E_{\widetilde\nu}[(\theta F) H]
+    =\E_{\widetilde\mu}\big[
+         \E_{\widetilde\mu}(F\mid\calW)
+         \E_{\widetilde\mu}(H\mid\calW)\big].
+\end{equation}
+Here $\theta$ reflects $n$ to $-n$. Indeed for each recentering
+the right hand side with the finite wall is exact. These finite
+wall subsets, although they can move with $N$, contain every fixed
+central finite wall region eventually, uniformly in the permitted
+shifts. Conditional expectation in $L^2$ onto any such subset
+approximates the full-wall projection at least as well as the
+projection onto the fixed region. Exhausting the wall and using
+$L^2$ convergence of conditional expectations proves the formula.
+
+\section{Identifying the reflected law}\label{sec:identify}
+
+\begin{proof}[Proof of Theorem~\ref{thm:periodic}]
+First use case (a) or (b). An entire pair of adjacent layers
+and the normal links between them lie inside the first slab. The
+projected laws $\nu$ and $\mu$ agree there. They are Gibbs states
+by Lemma~\ref{lem:recovery} and the hypothesis, so
+Proposition~\ref{prop:two} gives $\nu=\mu$. Their enlargements
+are identical as well. In particular the coordinate reflections,
+through both sites and bonds, preserve $\mu$ and give
+\eqref{eq:RP}. The composition of adjacent site and bond
+reflections translates by one. Thus every periodic Gibbs state
+has all unit translations, without using the diagonal conclusion.
+
+For a site wall, take the width $m$ large enough for any two
+given local tests. Equation~\eqref{eq:joinlaw}, now with $\nu=\mu$,
+gives conditional independence and identical conditional laws.
+To see the conditional statement, multiply $H$ by any continuous
+local test on the shared wall and then use the monotone class
+theorem on the wall and the halves. The same argument at a bond
+wall applies with the auxiliary data at this particular wall
+retained. Auxiliaries of the more distant cuts can be integrated
+out because the conditional kernels of their generation are
+normalized.
+
+Finally use case (c). For each $m$ the resulting $\nu_m$ is a
+periodic Gibbs state by Lemma~\ref{lem:recovery}. The preceding
+coordinate conclusion therefore gives all unit translations
+of $\nu_m$. Fix any continuous local observable $F$. For every
+sufficiently large admissible $m$ the support can be translated
+into $0<n<m$. Both states are translation invariant and agree
+there. Thus
+\begin{equation}\label{eq:eventual}
+ \E_{\nu_m}F=\E_\mu F
+      \quad\text{for all sufficiently large admissible $m$
+               depending on $F$.}
+\end{equation}
+Use this identity for the reflected pair and for each factor
+separately. Reflection symmetry and \eqref{eq:RP} at the
+original diagonal pass to $\mu$ by Section~\ref{sec:preserved}.
+Sign changes and permutations are among these coordinate and
+diagonal reflections or their products. This proves the theorem.
+\end{proof}
+
+\begin{remark}
+One also obtains conditional independence at a diagonal given
+its enlarged wall. Indeed for a continuous bounded local
+observable involving just the auxiliaries of this wall and ordinary
+links, integrate the auxiliaries first. By
+Lemma~\ref{lem:recovery} this gives the same continuous local
+function of ordinary links for $\widetilde\nu_m$ and
+$\widetilde\mu$, independent of $m$. Apply \eqref{eq:eventual}
+to that function, then \eqref{eq:joinlaw} and the same monotone
+class argument. No assertion of conditional independence given
+just the links in a diagonal wall is intended. A straddling
+plaquette is a direct interaction between the two sides.
+\end{remark}
+
+\subsection{Half-links and removal of a Gaussian factor}
+
+\begin{proof}[Proof of Theorem~\ref{thm:step}]
+Use the bond enlargement at the given cut. Because
+$A=L^{-1}R$ in each component, the integrand in
+\eqref{eq:color} equals
+\[
+           \ip{\rho(R)\,\theta F}{\rho(L)\,F}.
+\]
+The upper word is the reflection of the lower word. Positivity
+in the enlarged law proves (i).
+
+For (ii) consider the lists $P,Q$ of half transports in
+\eqref{eq:half} for the selected edges. They have the same
+joint law as $X,Y$ in the statement. Indeed
+$P_e=L_vX_e L_w^{-1}$ and $Q_e=L_vY_e L_w^{-1}$. The list
+$(X,Y)$ already has simultaneous gauge invariance under such
+changes on the lower vertices, and $L$ is independent Haar
+before conditioning on the Gaussians.
+
+Let $\varphi$ be any continuous function of a list in $G^S$.
+Use the reflection form on $\varphi(P)$ with a nonnegative
+weight depending on the selected $h$'s only. Choose continuous
+weights of integral one with respect to $\gamma^{\otimes S}$,
+supported on balls about zero of radii decreasing to zero.
+Conditioning on the group variables and using \eqref{eq:gram},
+the conditional means of the weights converge uniformly to
+\[
+       \prod_{e\in S}\frac{L(P_e,0)L(Q_e,0)}{w(P_e Q_e^{-1})}
+                      =\frac{e^{-2\beta |S|}}{K(P,Q)} .
+\]
+The denominator is bounded away from zero. Consequently
+\begin{equation}\label{eq:divide}
+       \E_\mu \frac{\overline{\varphi(Y)}\varphi(X)}{K(X,Y)}
+                           \ge0 .
+\end{equation}
+
+The law of $X,Y$ has a continuous strictly positive joint density
+$p$ in Haar measure. To verify this, condition on the complement
+of the selected ordinary tangential links on the two layers,
+including the crossing links in the complement. With these fixed,
+the change from the original upper links to $Y$ preserves Haar.
+The density has uniform upper and lower bounds $e^{\pm2\beta N_f}$
+with $N_f$ the number of incident faces, and is uniformly
+equicontinuous by compactness of the finite patch. Integrate
+over the complement. Thus $R=p/K$ has the continuity and strict
+positivity claimed. The integral positivity in \eqref{eq:divide}
+implies positivity of all finite matrices of $R$ by testing
+linear combinations of continuous functions of mass one localized
+at the chosen points. This includes finite $G$, using point
+masses. This proves (ii).
+\end{proof}
+
+\section{Layers, zero modes and mixing}
+
+Let $X_j$ now denote the entire tangential layer in a fixed
+coordinate direction, using the original gauge variables. Let
+$\lambda$ be its one-layer marginal. Write
+\[
+    T f(X_0)=\E_\mu(f(X_1)\mid X_0)
+\]
+on $L^2(\lambda)$. Use $\mathcal H$ for the subspace invariant
+under the gauge group at all vertices of the layer.
+
+\begin{proposition}\label{prop:injective}
+The layer process is a stationary reversible Markov chain and
+$T$ a positive self-adjoint contraction. It annihilates
+$\mathcal H^\perp$ and is injective on $\mathcal H$.
+Moreover two periodic Gibbs states sharing the same single-layer
+marginal are equal.
+\end{proposition}
+
+\begin{proof}
+The conditional independence in Theorem~\ref{thm:periodic}
+gives the Markov assertion. Reversibility and positivity follow
+by reflection through bonds. The contraction property follows
+by conditional expectation. Gauge averaging independently at
+the vertices of the two layers gives the assertion about
+$\mathcal H^\perp$. These assertions, stated first for local
+functions, extend by $L^2$ approximation.
+
+Suppose $f\in\mathcal H$ and $Tf=0$. By reversibility and
+conditional independence given $X_1$, $f(X_0)$ is orthogonal to
+every square-integrable observable supported in levels at least 1.
+For a gauge-invariant continuous local function $g$ on layer 0,
+perform the first elimination in Proposition~\ref{prop:two}
+with lowest layer 0. It gives a continuous local $g'$ in levels
+1 and 2 with
+\[
+    \left|\E_\mu\big[\overline{f(X_0)}\,(g-g')\big]\right|
+                                  \le\varepsilon\|f\|_1 .
+\]
+Indeed the approximation was after integrating over the list
+$V$ at level 1, and $f(X_0)$ uses none of that list. The final
+gauge averaging of $g'$ is unnecessary here. The term with $g'$
+is zero. Let $\varepsilon$ decrease to zero and use density of
+the gauge averages of continuous local functions in $\mathcal H$.
+This gives $f=0$. It gives no positive lower bound on $T$ in
+operator order.
+
+Finally let $\mu_1,\mu_2$ be periodic Gibbs states with common
+marginal $\lambda$. Their average is again a periodic Gibbs
+state, using a common period. At the wall $X_0$, for each bounded
+local test $F$ of one half let $a_i(X_0)$ be its conditional
+mean under $\mu_i$. In the average it is $(a_1+a_2)/2$.
+The reflected squared norm in the average is both
+\[
+     \int \tfrac12(|a_1|^2+|a_2|^2)\,\dd\lambda
+        \quad\text{and}\quad
+     \int |(a_1+a_2)/2|^2\,\dd\lambda
+\]
+by conditional independence and reflected symmetry for all
+three measures. Thus $a_1=a_2$ almost everywhere. The two
+half-space marginals coincide. Translation invariance gives
+equality on all local functions.
+\end{proof}
+
+The same argument has a useful consequence for distinct
+translation-ergodic phases. Every invariant $L^2$ function
+belongs to both closed half-space subspaces for any coordinate
+site wall. Indeed a cylinder approximation can be translated
+into either side without changing its error. Conditional
+independence then makes the function measurable on the wall
+itself, by computing its squared norm via its two versions
+and their conditional expectations. Distinct translation-ergodic
+Gibbs states therefore have mutually singular one-layer
+marginals. For instance, apply this reasoning in the average
+of the two measures to the invariant event distinguishing the
+limits of box averages of a bounded local observable whose
+expectations differ. Equivalently, the density of either state
+relative to their average is invariant, hence wall-measurable.
+
+\begin{proof}[Proof of Corollary~\ref{cor:mix}]
+Translations and reflections act unitarily on observables,
+with the convention that they move supports. Orthogonal
+projection onto $L^2(\calI)$ will be denoted by $P$.
+
+Suppose $g$ is invariant under $\tau_v$ for a nonzero vector
+$v$. Take a wall normal $a$ in \eqref{eq:walls} with $a\cdot v\ne0$.
+Choose a local $F$ with $\|g-F\|_2<\varepsilon$ and normalize
+$\|g\|_2=1$ if $g\ne0$. For every wall $\theta$ of this direction
+sufficiently far on one side of the support of $F$, choose
+an integer $k$ of either sign placing $\tau_{kv} F$ across it.
+Reflection Cauchy--Schwarz gives
+\[
+ |\ip{F}{\tau_{kv}F}_{L^2}|^2
+  \le \ip{\theta F}{F}_{L^2}
+            \ip{\theta(\tau_{kv} F)}{\tau_{kv}F}_{L^2}
+  \le \ip{\theta F}{F}_{L^2}\|F\|_2^2 .
+\]
+The left hand side differs from 1 by at most $C\varepsilon$
+for $\varepsilon\le1/4$, uniformly in $k$. Hence
+$\|\theta g-g\|_2\le C\sqrt{\varepsilon}$ at all sufficiently
+distant walls of this direction.
+
+Choose $i$ with $v_i\ne0$. Composing two distant coordinate
+reflections in this direction, with centers half a step apart,
+gives $\|\tau_{e_i}g-g\|_2\le 2C\sqrt\varepsilon$. Let
+$\varepsilon\downarrow0$. Now $g$ is invariant under the unit
+translation $e_i$. Repeat the distant-wall estimate with $v=e_i$
+and the normals $e_i+e_j$, $j\ne i$. Two neighboring diagonal
+reflections compose to translation by $e_i+e_j$ or its inverse.
+Thus $g$ is invariant in all coordinate directions. For such
+a $g$, all parallel reflections in each of these directions
+give the same action on $g$ since they differ by translations.
+The estimate therefore shows that every invariant vector is
+fixed by each of our reflections.
+
+To prove the limit, first take continuous local functions with
+$PF=PH=0$, temporarily also allowing subtraction of invariant
+functions. These subtractions are measurable on either side of
+each cut by the cylinder approximation argument above. Reflection
+positivity and Cauchy--Schwarz extend to such $L^2$ half-space
+functions by density. For an axis $i$ and the site wall at height
+$n$ beyond the support of the local part of $F$, put
+\[
+                 D_n(F)=\ip{\theta_n F}{F}_{L^2}.
+\]
+This nonnegative bounded sequence is log convex there. Use
+the reflected Gram matrix at $n-1$ on $F$ and $\tau_{-2e_i} F$
+to see $D_n^2\le D_{n-1}D_{n+1}$. It therefore has a limit as
+$n\to\infty$. Since $\theta_n=\tau_{2ne_i}\theta_0$, its
+Ces\`aro limit is zero by the mean ergodic theorem for
+$\tau_{2e_i}$ and the invariant-space identification above.
+The same conclusion holds toward $-\infty$.
+
+For a large displacement $a$ choose $i$ maximizing $|a_i|$
+and the site wall nearest the midpoint of $0$ and $a_i$.
+It separates the local supports for $|a|$ sufficiently large.
+With its coordinate denoted by $n$, reflection gives
+\[
+          |\ip F{\tau_a H}_{L^2}|^2
+                     \le D_n(F) D_{n-a_i}(H).
+\]
+Both distances tend to infinity, and there are only finitely
+many axes. Subtracting $PF,PH$ from general local tests proves
+the desired formula there. Uniform boundedness of translations
+and density extend it to all of $L^2$.
+\end{proof}
+
+\begin{remark}
+On one-layer functions the ordinary correlations at distance $j$
+are matrix elements of $T^j$ by the Markov property. They converge
+to the matrix elements of the projection onto $\ker(I-T)$.
+Corollary~\ref{cor:mix} identifies this space with the invariant
+functions, which are measurable on the wall. Injectivity of $T$
+on $\mathcal H$ controls its zero eigenvalue, whereas the mass
+gap asks for separation of the eigenvalue \emph{one} from the rest
+of the spectrum after the invariant space is removed. None of the
+qualitative convergence arguments here implies such separation.
+\end{remark}
+
+\section{Static sources in an arbitrary periodic Gibbs state}
+\label{sec:static}
+
+We extend the endpoint comparison in \cite{overlap}. This
+section can be omitted for the applications using only the
+two diagonal cuts. Choose any two coordinate axes $x,t$,
+write $s\ge1$ for an integer separation along $x$ and use a
+continuous unitary probe $\sigma$ of positive finite dimension $d_\sigma$.
+Use $\tr=d_\sigma^{-1}\Tr$ on probe matrices. For a continuous
+matrix endpoint $F$ on a time slice put
+\[
+ r_F(n)=\E_\mu\tr(F L_+ (\tau_{n e_t}F)^* L_-^*),
+\]
+where the notation $\tau_{n e_t} F$ here denotes the copy at
+time $n$ and $L_\pm$ are the transports in $\sigma$ along time
+from $0$ to $n$ at the right and left endpoints, respectively.
+For a straight spatial transport write $w_\sigma(s,n)$ for
+this expectation.
+
+\begin{theorem}\label{thm:static}
+In every periodic Wilson Gibbs state the sequence $r_F(n)$ is
+nonnegative, log convex and nonincreasing for $n\ge0$. Put
+\[
+  q(s)=\lim_{n\to\infty}w_\sigma(s,n)^{1/n}.
+\]
+Then $0<q(s)\le1$, and for every such $F$,
+\begin{equation}\label{eq:edge}
+             r_F(n+1)\le q(s)r_F(n)\qquad(n\ge0).
+\end{equation}
+The endpoint can have arbitrary finite spatial support.
+\end{theorem}
+
+\subsection{Reduction to the bisecting wall}
+
+For propagation allow the endpoint to have time support in
+$[-a,b]$, using its geometric reflection under $t\mapsto n-t$
+as the upper copy. Use $n\ge2b$. The Gram matrix argument of
+\cite[Section 4]{taper} applies directly with
+Theorems~\ref{thm:periodic} and~\ref{thm:step}(i).
+Explicitly, for a time wall at height $c$ with $2c$ integral,
+translate each lower anchor to $i$ with $i+b\le\lfloor c\rfloor$.
+Stop the two color transports at $\lfloor c\rfloor$. In the
+matrix inner product use the action
+$\rho(g)A=\sigma(g_-)A\sigma(g_+)^*$. The resulting reflected
+Gram entries for lower anchors $i,j$ are $r_F(2c-i-j)$ by
+concatenation, with \eqref{eq:color} supplying the last crossing
+step when needed. Thus the sequence is nonnegative and log
+convex. Boundedness by the squared supremum norm implies
+monotonicity. The bound on the root limit by $q(s)$ is
+equivalent to the successive inequalities in \eqref{eq:edge}
+in the allowed range. This follows by comparing successive
+ratios, with a zero forcing all entries after the first to
+vanish. The inequalities are closed under uniform approximation
+in a common slab.
+
+For a single face, \eqref{eq:Gaussian} replaces one scalar factor
+by $w(XY^{-1})\tr\sigma(XY^{-1})$ when the trace is inserted.
+This is a positive semidefinite kernel with eigenvalue
+$c_\sigma=\int w(g)\tr\sigma(g)\,\dd g>0$ on constants, by the
+strictly positive convolution on each finite Peter--Weyl block
+as in Section~\ref{sec:strip}. It dominates the constant
+kernel $c_\sigma$ in quadratic form order. Multiplying by the
+positive semidefinite $R$ preserves this order. Integrate, using
+$\int R\ge1$ since the removed scalar weight was at most one.
+Thus $w_\sigma(1,1)\ge c_\sigma$. Separate log convexity, obtained
+by exchanging the two transfer directions, now gives
+$w_\sigma(s,n)\ge c_\sigma^{sn}$.
+
+Use axial coordinates from the wall bisecting the sources
+along $x$. For each tangential vertex start at the wall and
+take the straight products to each side. At odd $s$ one can
+start at the lower of the two adjacent layers and include the
+crossing link on the other side. Equivalently, one can start
+at the midpoint with $L_v,R_v$ as in \eqref{eq:half}. Changing
+the starting frame applies a simultaneous gauge change to all
+tangential layers. The joint law of any finite list of these
+axial variables is unchanged, by the same vertex invariance
+used after \eqref{eq:half}. This is equality in law of the
+whole finite list. A noncovariant approximating function need
+not be invariant pointwise. At even $s$ start on the common layer.
+
+For clarity we specify the reduction from
+\cite[Sections 3 and 5]{overlap}. A tangential link between
+vertices $v,w$ at a given depth is replaced by
+$A_v U_{vw}A_w^{-1}$ with the normal products just described.
+For two disjoint endpoint slabs the endpoint can be averaged to
+be gauge covariant without changing the correlation, by independent
+vertex gauge averaging. In axial coordinates the endpoint
+transports cancel at the two source lines, leaving a matrix
+function $f$ of tangential variables. Explicitly the lift is
+$F=A_-^* f A_+$, with $A_\pm$ now denoting the normal products
+in $\sigma$ from the chosen frame to the sources. One may always
+lift in the frame on an actual layer, using the preceding
+equality in law to calculate in the midpoint frame.
+The two long sides become
+matching time words $H(X),H(Y)$ in their respective halves,
+oriented forward in time. In particular $f=I$ gives the
+ordinary loop and its trace integrand is
+$\tr(H(X)^*H(Y))$.
+
+One can reduce to endpoints on the two adjacent layers for odd
+$s$, or on the wall and its two neighbors for even $s$. Here is
+why the reduction continues to apply without a finite-volume
+limit assumption. For a list $V$ of outermost arguments select
+the matching inward list $U$. In this step the inward list is
+distinct on the two sides. The only factors involving $U$ are
+\[
+                        M(U,Z)K(U,V)
+\]
+with $Z$ on the inward layers. This conditional calculation
+follows from the original Gibbs law by holding all the normal
+links fixed. Haar measure on the list is preserved by the
+axial change.
+Absorb the first finitely many time steps into the
+endpoint if the long sides use $U$, stopping after the last
+possible occurrence. If the first $p$ steps are used, with
+$H_\pm(p)$ the corresponding forward products, the absorbed
+function $\widetilde f=H_-(p)^* f H_+(p)$ has
+the same depth since the absorbed steps are on the layer of $U$.
+Approximate $M\widetilde f$ uniformly by matrix Peter--Weyl
+polynomials $P(U,V,Z)$. For each such polynomial,
+$\int K(U,V)P(U,V,Z)\,\dd U$ is a polynomial in $V,Z$.
+Indeed the convolution preserves the finite blocks and
+multiplication by the explicit $V$ coefficients preserves the
+polynomial class. Invert on finitely many blocks in $V$ to
+write it as $\int K(U,V)G(U,Z)\,\dd U$. The endpoints with
+absorbed functions $P/M$ and $G/M$ have identical correlations
+for large separations in time. Perform the indicated conditional
+integration at each end, where the incident patches are disjoint.
+The long sides may still use $V$, which is left unintegrated.
+
+Undo the absorption in defining both actual endpoints. The
+second has one fewer layer of arguments, and the first tends
+uniformly to the original endpoint in a common slab. A root
+bound for the second therefore transfers to the first by equality
+at large times, then to the original by the closed successive
+inequalities. Repeating finitely often proves the reduction.
+The normal products used to lift axial endpoints back to actual
+endpoints at the sources use only a fixed finite depth. The
+root inequality on a larger slab implies the original one on
+the smaller slab by the same root characterization.
+
+\subsection{An infinite-volume comparison at the central cut}
+
+At the reduced depths take a finite list of tangential edge
+positions containing all endpoint arguments on the nearest
+two layers on opposite sides, closed under matching. Include
+the wall arguments for even $s$ by adding their matching
+positions to this list. Include both the lower and upper
+endpoint lists, which are disjoint for large $n$. Write $U,V$
+for the corresponding axial lists on the opposite sides, and
+$X,Y$ for the larger half configurations used in the integrands,
+including these lists. When $s$ is even write $B$ for the
+selected wall links.
+
+Call a finite measure $\xi(\dd X,\dd Y)$ positive in the
+reflection form if
+$\int\overline{h(X)}h(Y)\,\dd\xi\ge0$ for every continuous $h$.
+Its product with any continuous positive semidefinite kernel
+in $U,V$ is again positive in this sense. One can approximate
+the feature map uniformly by finite-dimensional projections
+on its compact image, and use the defining inequality termwise.
+The same reasoning works for kernels with two additional finite
+matrix indices by summing over those indices.
+
+For odd $s$ the joint law of $X,Y$ can be written
+\begin{equation}\label{eq:odd}
+                     K(U,V)\,\xi(\dd X,\dd Y)
+\end{equation}
+with $\xi$ positive in the reflection form. Use exactly the
+Gaussian localization in \eqref{eq:divide}. The test can use
+all of $X$ including its outward axial products since each is
+entirely in one half with its half-links. After localization
+there are no Gaussian arguments left in the test.
+
+For even $s$ condition on the wall outside $B$. The joint law
+has the form
+\begin{equation}\label{eq:even}
+ v(B) K(B,U)K(B,V)\,\dd B\,\xi(\dd X,\dd Y),
+       \qquad e^{-C}\le v(B)\le1 ,
+\end{equation}
+where $v$ is the product of the within-wall factors incident to
+$B$. The constant is independent of $n$ since the selected
+list has bounded size. Indeed the conditional law of $B$ given
+the other links is proportional to these displayed weights by
+the Gibbs property. All remaining dependence can therefore be
+put in a measure $\xi$ independent of $B$. Concretely this is
+the conditional marginal of $(X,Y)$ given the held wall links,
+divided by $\int v(B)K(B,U)K(B,V)\,\dd B$. The axial variables
+off the wall do not use $B$. To check positivity, divide out
+the displayed factors from the joint law and integrate $B$.
+Given the full wall, the two halves have identical independent
+laws after reflection. The two inverse $K$'s are identical
+one-sided multipliers and $v^{-1}$ is positive. This gives
+the required inequality for $\xi$ for almost every held wall.
+
+For the ordinary loop the kernel multiplying $\xi$ is $K$ in
+\eqref{eq:odd} and
+\[
+                 J(U,V)=\int v(B)K(B,U)K(B,V)\,\dd B
+\]
+in \eqref{eq:even}. Write $J_0$ for this kernel in either case.
+Let $\mathcal C$ be convolution with $K$ on the list. The
+corresponding integral operators satisfy
+\[
+            J_0=\mathcal C \quad\text{or}\quad
+            J_0\ \ge\ e^{-C}\mathcal C^2 .
+\]
+In particular they are bounded below on each fixed finite sum
+of full Peter--Weyl blocks in the following stronger sense. For
+the orthogonal projection $P_*$ onto those blocks there is
+$c_*>0$ with $J_0\ge c_*P_*$ on the whole space, since
+$\mathcal C$ is strictly positive and scalar on each block.
+
+For the general endpoint approximate $f$ uniformly by a
+Peter--Weyl polynomial divided by the crossing factors of its
+own lower patch, namely $K$ in the odd case and the two $K$'s
+in the even case. The denominators are strictly positive.
+The reflected endpoint cancels the corresponding factors on the
+upper patch. For each approximant every term after expanding
+the matrix trace is now a pairing
+\[
+       \int \overline{H_i(X)}\,D_*(U,V)\,H_j(Y)\,\dd\xi .
+\]
+Here $i,j$ indicate matrix entries and $D_*$ is a polynomial
+kernel, in the even case after integrating its wall coefficients
+against $v(B)\,\dd B$. Its operator norm is bounded for this
+approximant independently of $n$ and the held wall.
+Orientation reversals or permutations of finitely many
+arguments preserve finite block support up to choosing a
+larger finite set. Hence $D_*=P_*D_*P_*$ for some such fixed
+choice.
+
+The block kernel
+\[
+  \begin{pmatrix}
+         C_*J_0&D_*\\
+         D_*^*&C_*J_0
+  \end{pmatrix}
+\]
+is positive semidefinite for $C_*\ge\|D_*\|/c_*$.
+Here the adjoint interchanges $U,V$ and conjugates. This holds
+first in operator order by the projection bound and then
+pointwise by continuity and full support. Multiply by $\xi$
+in the reflection form and use the two diagonal terms to
+bound the pairing in absolute value. Their sum over entries
+is a fixed multiple of the ordinary loop integral, since the
+ordinary integrand is $\tr(H(X)^*H(Y))$. Integrate any held
+wall. We have obtained
+\[
+                    r_{F_j}(n)\le C_j w_\sigma(s,n)
+\]
+for each approximant $F_j$ and all sufficiently large $n$.
+The constant can be arbitrarily large as the approximation is
+improved, but it is independent of the time separation. Taking
+roots first, then passing the closed inequalities to the limit,
+proves the initial comparison. Together with the reduction this
+proves Theorem~\ref{thm:static}.
+
+\section{Consequences for Wilson rectangles}
+
+All the assumptions on reflection and the chosen state in
+the ensuing bounds are now consequences of a single condition,
+namely that $\mu$ is a periodic Gibbs state. We state which
+companion arguments enter each estimate. No identification
+between different Gibbs states is used.
+
+\begin{corollary}\label{cor:rectangles}
+Use any coordinate pair and the conventions of
+Section~\ref{sec:static}.
+\begin{enumerate}[label=(\roman*)]
+\item If $d\ge3$ and $\sigma$ is trivial on $Z(G)$, one has
+\[
+      w_\sigma(r,t)\ge e^{-C_\beta(r+t)}\qquad(r,t\ge1).
+\]
+For $\beta\ge1$ and $\sigma$ trivial on $C_G(G^\circ)$ one
+may take $C_\beta=C\beta^{-1/\max(2,d-2)}$. The latter condition
+reduces to being trivial on $Z(G)$ for connected $G$.
+\item In four dimensions, for \emph{any} probe and all sufficiently
+large $\beta$, choose a fixed $0<a\le1/1024$ and put
+\[
+  B=\left(2^{16\lfloor a\log_2\beta\rfloor}\right)^{\lfloor\beta^a\rfloor}.
+\]
+Then for all positive integer lengths
+\begin{equation}\label{eq:rectangle}
+       -\log w_\sigma(r,t)
+             \le\frac{C}{\beta}\max\{r,t,rt/B\}.
+\end{equation}
+In particular the static potential and string tension satisfy
+\[
+  -\log q(r)\le\frac{C}{\beta}\max\{1,r/B\},\qquad
+  0\le\lim_{r,t\to\infty}\frac{-\log w_\sigma(r,t)}{rt}
+               \le\frac{C}{\beta B}.
+\]
+\end{enumerate}
+The constants are uniform over the indicated states, for fixed
+dimension, embedding, probe and $a$.
+\end{corollary}
+
+\begin{proof}
+For part (i) use \cite[Section 6]{taper}, which gives the
+fixed-patch argument from \cite{screen} and checks the weak
+coupling argument of \cite{neutral} under the state properties
+needed there. The single-source transfer inequalities follow
+from \eqref{eq:color} exactly as in Section~\ref{sec:static}.
+The one-step density, uniformly positive on fixed lists by
+the Gibbs conditional law, is \eqref{eq:Gaussian}. All diagonal
+and coordinate reflections are available. The local entropy
+change of \cite{neutral} acts on finitely many links with the
+Wilson conditional laws. Thus all the stated hypotheses used for
+the three successive cuts hold in the same state. For the
+background on this perimeter argument see Nissim~\cite{nissim}.
+We do not infer convergence of any specific free boundary boxes.
+
+For part (ii) use \cite[Theorem 1.1]{cloud}, which in turn uses
+the planar construction of \cite{onewall}. The site conditional
+independence and the representation \eqref{eq:Gaussian} in
+its assumptions hold in the state itself. In particular the
+conditioning used for the comparison of two halves is on the
+entire random wall, and the functions in the Gaussian bound
+use just fixed finite lists at each parameter value.
+The remaining transfer and diagonal hypotheses follow from
+Theorems~\ref{thm:periodic}, \ref{thm:step} and \ref{thm:static}.
+To see the deduction without the endpoint comparison in
+\eqref{eq:edge}, take the contraction $F$ from the trial part
+of \cite{cloud} at separation $s\le B$. It is supported inside
+the closed source strip and satisfies
+\[
+       r_F(0)\ge 1-\beta^{-3},\qquad
+       r_F(0)-r_F(1)\le C/\beta .
+\]
+Use the two cuts of \cite[Corollary 1.4]{taper} in the chosen
+plane and log convexity to get
+\[
+    w_\sigma(s,s)\ge r_F(s)^2/r_F(0)
+          \ge r_F(0)(r_F(1)/r_F(0))^{2s}
+          \ge e^{-C's/\beta}.
+\]
+For other lengths use separate monotonicity, and separate
+monotonicity of $-\log w_\sigma(r,t)/(rt)$, from log convexity
+starting at a side of length zero. Compare with the square
+of side $\min(B,\max(r,t))$ as in \cite[Section 5]{taper}.
+This yields \eqref{eq:rectangle} and both limits.
+\end{proof}
+
+\begin{corollary}\label{cor:wider}
+In four dimensions put $w=\beta^{1/18}/(\log\beta)^{9/10}$,
+$u=2^{\lfloor\log_2 w\rfloor}$ and $B_*=(16u^3)^{\lfloor w\rfloor}$.
+For each fixed probe, all sufficiently large $\beta$, all positive
+integer lengths and any pair of axes in any periodic Gibbs state,
+\[
+ -\log w_\sigma(r,t)
+       \le C(w^2/\beta)\max\{r,t,rt/B_*\}.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply the proof of \cite[Section 10]{sharper} for the chosen
+pair of axes. Its comparison uses the Gaussian kernel for finite
+lists, the conditional independence at a site wall and reflection
+positivity at the diagonal and coordinate walls, all proved above.
+The polynomial and trial-line estimates there use only these
+properties and the local Wilson specification. The factor
+$r+t+rt/B_*$ is at most three times the indicated maximum.
+\end{proof}
+
+\paragraph{Checks and limitations.}
+The exercises in \path{checks/slab} concern the geometry and
+the conditional entropy of the construction, the two-layer
+elimination, and the removal of selected Gaussian factors.
+The arguments for arbitrarily large regions, limits of measures
+and iteration of uniform approximations require the proofs
+above. All lengths and energies refer to a fixed lattice spacing.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{kuik} R.~Kuik,
+\href{https://doi.org/10.1007/BF01466768}{The global Markov
+property for equilibrium states which are determined by correlations
+in a strip}, \emph{Commun. Math. Phys.} \textbf{115} (1988),
+177--189, Theorem 1 and Corollary 1.
+\bibitem{transfer} R.~Kuik,
+\href{https://doi.org/10.1007/BF01224126}{Markov and stability
+properties of equilibrium states for nearest-neighbor interactions},
+\emph{Commun. Math. Phys.} \textbf{115} (1988), 529--552,
+Theorem 1(b).
+\bibitem{gks} S.~Goldstein, R.~Kuik and A.~G.~Schlijper,
+\href{https://doi.org/10.1007/BF02125696}{Entropy and global
+Markov properties}, \emph{Commun. Math. Phys.} \textbf{126}
+(1990), 469--482.
+\bibitem{qiu} Z.~Qiu,
+\href{https://arxiv.org/abs/2612.26587}{Universal rotational
+invariance of three-dimensional spin models},
+arXiv:2612.26587 (2026), Section 7.3, Proposition 7.2.
+\bibitem{biskup} M.~Biskup,
+\href{https://arxiv.org/abs/math-ph/0610025}{Reflection positivity
+and phase transitions in lattice spin models}, lecture notes,
+Section 5.
+\bibitem{luscher} M.~L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a
+selfadjoint, strictly positive transfer matrix for Euclidean
+lattice gauge theories}, \emph{Commun. Math. Phys.} \textbf{54}
+(1977), 283--292.
+\bibitem{fred} K.~Fredenhagen,
+\href{https://doi.org/10.1007/BF01210746}{On the existence of
+the real time evolution in Euclidean lattice gauge theories},
+\emph{Commun. Math. Phys.} \textbf{101} (1985), 579--587.
+\bibitem{jj} A.~Jaffe and B.~Janssens,
+\href{https://arxiv.org/abs/1607.07126}{Reflection positive
+doubles}, arXiv:1607.07126, Section IX, Corollary IX.2.
+\bibitem{vf} H.~Vairinhos and P.~de Forcrand,
+\href{https://doi.org/10.1007/JHEP12(2014)038}{Lattice gauge theory
+without link variables}, \emph{JHEP} \textbf{12} (2014), 038,
+Section 2.3.
+\bibitem{nissim} R.~Nissim,
+\href{https://github.com/rn9801/Perimeter-law-lower-bound-for-center-neutral-Yang-Mills-theories/blob/761039e3179793740c887f16e8b42b4b1579ce6b/paper/main.tex}{Perimeter
+law lower bound for center-neutral Yang--Mills theories},
+preprint (2026), version \texttt{761039e}.
+\bibitem{taper} \emph{A translation-invariant Wilson state with
+diagonal reflection positivity}, companion draft, \path{notes/taper.tex}.
+\bibitem{overlap} \emph{The straight Wilson line and the local
+static spectrum}, companion draft, \path{notes/overlap.tex}.
+\bibitem{multi} \emph{Low transfer energies and a lower bound on
+the size of a weak-coupling purity test}, companion draft,
+\path{notes/multiscale.tex}, Section 11.
+\bibitem{screen} \emph{Screening and the dependence of Wilson
+string tension on the center character}, companion draft,
+\path{notes/screening.tex}.
+\bibitem{neutral} \emph{A vanishing screening bound for center-neutral
+Wilson probes}, companion draft, \path{notes/neutral.tex}.
+\bibitem{onewall} \emph{One comparison direction for weak-coupling
+Wilson lines}, companion draft, \path{notes/onewall.tex}.
+\bibitem{sharper} \emph{How many low transfer energies must a
+weak-coupling test retain?}, companion draft, \path{notes/sharper.tex}.
+\bibitem{cloud} \emph{Averaging parallel Wilson transports at
+one-step cost $O(1/\beta)$}, companion draft, \path{notes/cloud.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,948 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\oN}[1]{\lVert #1\rVert_{\op}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Range}{B_\beta}
+\newcommand{\cs}{c_\sigma}
+\newcommand{\nv}{\mathcal N}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{The leading Coulomb energy through stretched exponential separations}{Leading Coulomb energy}
+
+\begin{abstract}
+We propose a uniform estimate for the static potential in a class
+of four-dimensional Wilson states. The leading term is the
+three-dimensional lattice Coulomb energy with the quadratic
+Casimir of the probe. Its self-energy controls the potential at
+large separation up to a stretched exponential scale. We use
+spatial currents with small energy near both endpoints, while
+the long middle segment runs on many parallel planes. A bound
+on the full conditional information matrix gives the converse
+estimate at shorter distances. We also obtain a logarithmic
+asymptotic for bare rectangular Wilson loops in directions
+admitting two diagonal reflections. The results concern external
+sources and do not settle the continuum mass gap.
+\end{abstract}
+
+\section{Estimates and scope}\label{sec:main}
+
+Take a compact matrix group $G\subset U(d)$. Use normalized
+Haar measures on the positive links of $\Z^4$, reversed links
+given by inverses and the Wilson plaquette weight
+\[
+ \exp[-\beta W(U_p)],\qquad
+ W(U)=1-d^{-1}\operatorname{Re}\Tr U=\tfrac12|U-I|^2 .
+\]
+Products are in path order. We use normalized Hilbert--Schmidt
+norms, with $|A|^2=d^{-1}\Tr(A^*A)$ on defining matrices.
+In particular the real scalar product on the Lie algebra $\g$
+is $d^{-1}\operatorname{Re}\Tr(A^*B)$. For a continuous unitary probe representation
+$\sigma:G\to U(D)$, $1\le D<\infty$, set $\tr=D^{-1}\Tr$ and
+use $|H|^2=\tr(H^*H)$.
+
+Use a gauge and translation invariant Gibbs state satisfying
+the three state assumptions in Section~1 of~\cite{cloud} for
+the ordered axis pairs under consideration, including their
+reverses. In particular the state has the following properties.
+\begin{itemize}
+\item For separation along $x$ and time $t$, choose the other
+axes $y,z$ so the planar estimates of~\cite{onewall} apply
+in $x,y$. This uses a diagonal reflection between a member
+of $\{x,y\}$ and a member of $\{z,t\}$, the corresponding
+coordinate wall approximations and axial reflection positivity.
+\item In any coordinate direction the law of a finite set of
+distinct tangential links $X,Y$ with matching orientations on
+adjacent layers in the gauge
+with identity crossing links is a local limit of densities
+\begin{equation}\label{eq:kernel}
+ R(X,Y)\prod_i e^{-\beta |X_i-Y_i|^2/2}
+\end{equation}
+in product Haar measure. The kernel $R$ is bounded, nonnegative
+and positive semidefinite. Different tests can use different
+approximations.
+\item Static-source comparison and log convexity hold as in
+Theorem~1.3 of~\cite{taper} for the probe and each of its
+irreducible summands. They are recalled below.
+\end{itemize}
+By the Gibbs assumption the conditional law on a finite set
+of links has density proportional to the product of incident
+plaquette weights. The state of Theorem~1.1 of~\cite{taper}
+provides these inputs for all ordered pairs by Proposition~1.2
+and Theorem~1.3 there. We need diagonal reflection positivity
+in the actual rectangle plane only for the estimate on bare
+loops in Theorem~\ref{thm:loops}. In particular all assumptions,
+including the two diagonals, hold in every periodic Gibbs state
+for every pair of axes by \cite[Theorems 1.1, 1.2 and 7.1]{slab}.
+
+For an irreducible $\sigma$ write
+\begin{equation}\label{eq:casimir}
+     -\sum_A \dd\sigma(A)^2=\cs I,\qquad
+     \cs=\sum_A|\dd\sigma(A)|^2 .
+\end{equation}
+Here $A$ runs over any real orthonormal basis of $\g$.
+Invariance of the metric under all of $G$ and Schur's lemma
+give the identity, also for a disconnected group. When $\g=0$
+the sum is zero. For an irreducible defining representation
+$\cs=\dim_\R G$. In three spatial dimensions put
+\begin{equation}\label{eq:green}
+ G_3(v)=\int_{[-\pi,\pi]^3}
+ \frac{e^{\mathrm i k\cdot v}}{\sum_{j=1}^3 4\sin^2(k_j/2)}
+                    \frac{\dd^3 k}{(2\pi)^3},
+ \qquad g=G_3(0),\qquad E_l=g-G_3(l e_1).
+\end{equation}
+This is the normalization of~\cite{sources,perimeter}.
+The lattice spacing is one. Write $w_\sigma(l,n)$ for the
+expectation of the trace $\tr$ around the rectangle of
+separation $l$ and time $n$ in $\sigma$, and set
+\[
+ V_\sigma(l)=-\lim_{n\to\infty}\frac{\log w_\sigma(l,n)}n,\qquad
+ \mathfrak s_\sigma=-\lim_{l,n\to\infty}
+                         \frac{\log w_\sigma(l,n)}{ln}.
+\]
+Fix
+\begin{equation}\label{eq:parameters}
+ a=1/1024,\quad u=2^{\lfloor a\log_2\beta\rfloor},\quad
+ N=u^{16},\quad K=u^{36},\quad
+ \Range=N^{\lfloor\beta^a\rfloor}.
+\end{equation}
+In particular $N\asymp\beta^{1/64}$. All assertions are for
+sufficiently large $\beta$, with constants allowed to depend on
+the fixed group, inclusion and probe, uniformly under the state
+assumptions.
+
+\begin{theorem}[Static energy]\label{thm:static}
+For an irreducible probe and all $l\ge1$,
+\begin{equation}\label{eq:static}
+ -\frac C N\le\beta V_\sigma(l)-\cs E_l
+ \le\frac C N\max(1,l/\Range),\qquad
+ 0\le\mathfrak s_\sigma\le\frac C{\beta N\Range}.
+\end{equation}
+For a reducible probe use the smallest Casimir among its
+irreducible summands in the first estimate.
+\end{theorem}
+
+\begin{theorem}[Logarithm of the rectangle]\label{thm:loops}
+Assume also reflection positivity in both integer diagonals
+of the rectangle plane. For an irreducible probe write the
+lengths as $1\le r\le n$, in either order. When $n\ge\sqrt\beta$,
+\begin{equation}\label{eq:loops}
+\begin{split}
+ -C n/N &\le -\beta\log w_\sigma(r,n)
+                -\cs(g r+ E_r n)\\
+        &\le C(n/N)\max(1,r/\Range).
+\end{split}
+\end{equation}
+In particular the error is $O(n/N)$ whenever the shorter side is at
+most $\Range$. For $\sigma=\bigoplus_i\sigma_i$ with
+irreducible summands and dimension fractions $a_i$, replace
+$\cs(g r+E_r n)$ by
+\[
+ -\beta\log\sum_i a_i
+       \exp\{-c_{\sigma_i}(g r+E_r n)/\beta\}.
+\]
+\end{theorem}
+
+These estimates extend the type of leading terms studied
+in~\cite{sources,perimeter} to a different length range under
+the stated hypotheses. The earlier estimates give smaller errors
+on parts of their ranges. Here the logarithmic estimate is
+meaningful also when the bare expectation is very small. The
+static bound permits zero tension. Neither result supplies a
+positive lower bound on energies in the vacuum sector.
+
+\subsection{Transfer identities and proof plan}
+
+For a local covariant matrix $F$ on the time-zero section from
+$0$ to $l e_x$, use $F_n$ for its time translate and $L_0,L_l$
+for the two straight time transports in $\sigma$ from $0$ to $n$.
+The trial correlation
+\[
+             R_F(n)=\E\tr(F L_l F_n^* L_0^*)
+\]
+is nonnegative, nonincreasing and log convex, and
+$R_F(1)\le e^{-V_\sigma(l)} R_F(0)$. In particular for $R_F(0)>0$,
+\begin{equation}\label{eq:ratio}
+ R_F(n)\ge R_F(0)\big(R_F(1)/R_F(0)\big)^n,\qquad
+ V_\sigma(l)\le -\log\big(R_F(1)/R_F(0)\big).
+\end{equation}
+No restriction on the spatial support is imposed for these
+statements. In the one-step gauge,
+\[
+         2(R_F(0)-R_F(1))=\E |F(X)-F(Y)|^2.
+\]
+The bare expectations are strictly positive and separately log
+convex, with value one at length zero and bounded by one.
+Thus $-\log w_\sigma$ is nondecreasing and concave in either
+variable, $V_\sigma$ is nondecreasing and concave, and
+$\mathfrak s_\sigma=\inf_l V_\sigma(l)/l$. These implications
+use only the third state assumption.
+
+For the upper bound we first construct path distributions
+whose squared edge probabilities sum to nearly the Coulomb
+energy. At large separation we need to do this only near the
+ends. The middle is an average over $K$ disjoint planes as
+in~\cite{cloud}. We keep almost the entire Gaussian precision
+on the raw links and a much smaller simultaneous precision on
+each planar transport. The lower bound needs rotations of time
+links only for $l\le N$. Here a joint exponential bound along
+each column of plaquettes allows a local estimate on the
+conditional scores to be used over arbitrarily long times.
+We then compare rectangular expectations by diagonal cuts
+allowing trial supports to extend beyond the source planes.
+
+\section{Currents in a finite box}\label{sec:current}
+
+Take the positive graph Laplacian $\Delta$ on $\Z^3$.
+For a function $f$ we use the current $j_{vw}=f(v)-f(w)$ on
+directed neighbors. A current is antisymmetric, its divergence
+is $\divg j(v)=\sum_{w\sim v} j_{vw}$ and $\|j\|_2^2$ counts
+each unoriented edge once. Thus $\divg j=\Delta f$ for the
+current just defined. For $R\ge1$ write $Q_R=[-R,R]^3\cap\Z^3$.
+
+We will use the elementary Green kernel facts
+\begin{equation}\label{eq:greenbounds}
+ 0\le G_3(v)\le C/(1+|v|),\qquad
+ |\nabla G_3(v)|\le C/(1+|v|)^2,\qquad E_l\ge1/12\ (l\ge1).
+\end{equation}
+Indeed $\Delta G_3=\delta_0$ by Fourier inversion.
+Positivity follows by first adding a positive constant to
+the multiplier denominator and expanding the resolvent in
+nonnegative powers of the adjacency matrix. The lower bound
+on $E_l$ uses the denominator bound $12$ against
+$1-\cos(l k_1)$. For the decay estimates, decompose a smooth
+cutoff about $k=0$ into dyadic annuli of radius $s\le1$.
+On such an annulus derivatives of order $j$ of the localized
+multiplier are $O_j(s^{-2-j})$, or $O_j(s^{-1-j})$ with a
+difference factor. Integrating by parts after scaling by $s$
+bounds each contribution by $C_m s(1+s|v|)^{-m}$, respectively
+$C_m s^2(1+s|v|)^{-m}$. Summation gives \eqref{eq:greenbounds}
+since the remaining smooth part decays faster than any power.
+This is the kernel estimate from Section~3 of~\cite{sources}.
+
+\begin{lemma}\label{lem:current}
+Let $\nu$ be a probability on $Q_{R/4}$ and $x\in Q_{R/4}$,
+with $b_0=\delta_x-\nu$. There is a distribution of simple
+paths in $Q_R$ starting at $x$ and ending with law $\nu$,
+with a possible empty path. For the probabilities $p_e$ of
+traversing unoriented edges,
+\begin{equation}\label{eq:flow}
+        \sum_e p_e^2\le\ip{b_0}{G_3*b_0}+C/R .
+\end{equation}
+Every path has length at most $C R^3$.
+\end{lemma}
+\begin{proof}
+Choose a smooth cutoff $\chi_R(v)=\chi(v/R)$ equal to one
+on $Q_{R/2}$ and zero outside $Q_{3R/4}$. Write
+$f=\chi_R(G_3*b_0)$, let $j$ be its current and put
+$r=b_0-\Delta f$. The sum of $r$ is zero. On its support,
+an annulus at distance comparable to $R$ from the charges,
+\eqref{eq:greenbounds} gives $|f|\le C/R$ and $|r|\le C/R^3$.
+For the latter estimate use the product rule, the first and
+second differences of the cutoff and harmonicity there.
+We can assume $R$ large since enlarging $C$ covers bounded
+sizes.
+
+Route $r$ within $Q_R$ by averaging in each coordinate in turn.
+Starting with $r_0=r$, let $r_i$ be the average of $r_{i-1}$
+along each line in the $i$th coordinate. On such a line take
+the current along the positive edge at position $k$ to be
+the partial sum of $r_{i-1}-r_i$ from the left end through $k$.
+It vanishes at the far end. The combined current $j'$ has
+divergence $r_0-r_3=r$ and satisfies
+$\|j'\|_\infty\le C/R^2$, $\|j'\|_2^2\le C/R$.
+Summation by parts yields
+\[
+ \|j+j'\|_2^2=\ip f{b_0-r}+2\ip f r+\|j'\|_2^2
+             =\ip{b_0}{G_3*b_0}+O(R^{-1}).
+\]
+Orient each edge in the direction of positive current and
+remove directed cycles, subtracting the smallest weight on
+each cycle. This cannot increase the energy. Add one terminal
+vertex and a directed edge to it of weight $\nu(v)$ at each
+$v$. The flow now has a single source and sink and is acyclic.
+Successively extracting a path with its minimum edge weight
+gives a finite distribution. Removing the terminal edges
+gives the required paths. Each $p_e$ equals the absolute
+remaining flow on $e$, and simplicity gives the length bound.
+\end{proof}
+
+We use two consequences. For $1\le l\le64K$, a path from
+$0$ to $l e_1$ in $Q_{256K}$ can be sampled with
+\begin{equation}\label{eq:shortflow}
+                  \sum_e p_e^2\le 2E_l+C/K.
+\end{equation}
+For the second, take $\nu$ uniform on the line of possible
+endpoints $\{(0,0,h):2K\le h<3K\}$, and $R=16K$. A path
+from the origin to this line can be sampled in $Q_{16K}$ with
+\begin{equation}\label{eq:longflow}
+                  \sum_e p_e^2\le g+C\log(2K)/K .
+\end{equation}
+Indeed the cross term in \eqref{eq:flow} is nonpositive, and
+by \eqref{eq:greenbounds},
+\[
+ \ip{\nu}{G_3*\nu}
+    \le\frac C{K^2}\sum_{h,h'=2K}^{3K-1}\frac1{1+|h-h'|}
+    \le C'\log(2K)/K .
+\]
+
+\section{Trial lines with the Coulomb coefficient}\label{sec:upper}
+
+For the proof until the last section take an irreducible $\sigma$.
+We first choose an extension of the matrix entries adapted to
+the metric in the action.
+
+\begin{lemma}\label{lem:jet}
+There is a polynomial $P$ in the real matrix coordinates of the
+defining representation such that $P(U)=\sigma(U)$ on $G$ and
+\[
+        DP(U)[H]=\sigma(U)\dd\sigma(\pi(U^* H))
+           \qquad(U\in G).
+\]
+Here $\pi$ is orthogonal projection onto $\g$ inside the real
+space of complex matrices. In particular, for any real orthonormal
+coordinate basis $(e_i)$, $\sum_i |DP(U)[e_i]|^2=\cs$.
+\end{lemma}
+\begin{proof}
+The compact matrix group is a smooth embedded submanifold and
+$\sigma$ is smooth. In a tubular neighborhood use the nearest
+point projection followed by $\sigma$. Its derivative is the
+one displayed since the derivative of the projection on the
+submanifold is tangent projection. Cut off smoothly to obtain a
+compactly supported smooth extension agreeing near $G$.
+
+Real polynomials approximate this extension together with its
+first derivatives uniformly on compact sets. For instance
+convolve it with a narrow Euclidean Gaussian and then truncate
+the power series of the resulting entire function, component
+by component. For each polynomial $P_0$ average
+\[
+        P_1(X)=\int_G\sigma(g)^*P_0(gX)\,\dd g .
+\]
+This remains polynomial and is left equivariant. As the given
+value and derivative on $G$ are left equivariant, the pairs
+$(P_1(I),DP_1(I))$ approximate the desired pair. Such pairs
+from all left equivariant polynomials form a linear subspace
+of a finite-dimensional space and hence a closed set. One
+polynomial therefore attains the exact pair. Left equivariance
+transfers this equality to every $U$. Summing on a basis adapted
+to the tangent and normal spaces gives the last assertion by
+\eqref{eq:casimir}.
+\end{proof}
+
+\subsection{The words used in the trial}
+
+For $l\le64K$ take $F$ to be the probability average of
+the path transports in \eqref{eq:shortflow}. For
+$64K<l\le\Range$ use the planar transport $H$ from the proof
+of Theorem~1.1(a) of~\cite{onewall} at length $l$ in $x,y$.
+Write $H_h$ for its translate by $h$ in $z$. Use the same
+height $h$ at the two ends, uniform on $\{2K,\ldots,3K-1\}$.
+Given $h$, sample independently at each endpoint the translated
+path of \eqref{eq:longflow} conditional on terminating at that
+height. Thus each marginal path has exactly the law of
+\eqref{eq:longflow}. Denoting their two transport matrices
+by $S_0,S_l$, put
+\begin{equation}\label{eq:word}
+              F=\E_{\rm path}\, S_0 H_h S_l^* .
+\end{equation}
+This time the final operation is just the average. In both
+regimes $F$ is a continuous local covariant contraction. Its
+longitudinal support is in $[-256K,l+256K]$.
+
+Write $p_e$ for the expected number of occurrences of
+unoriented raw link $e$ in the direct path or the two connectors,
+excluding the internal calculation of $H_h$. We claim
+\begin{equation}\label{eq:pcost}
+               \sum_e p_e^2\le 2E_l+C/\sqrt K .
+\end{equation}
+For the short paths this follows from \eqref{eq:shortflow}.
+For the long paths the endpoint boxes are disjoint, so the
+squared norm of their combined edge counts is at most
+$2g+C\log(2K)/K$. Now $G_3(l e_1)\le C/K$ in this regime
+and $\log(2K)/K\le C/\sqrt K$.
+
+\subsection{Norm at time zero}
+
+\begin{lemma}\label{lem:norm}
+For the trials just constructed,
+\begin{equation}\label{eq:norm}
+                 R_F(0)\ge 1-C K^{12}/\beta .
+\end{equation}
+For $l\le N$ one may use the short construction with $K$
+replaced by $N$. In that case, with $F_{\rm s}$ the straight
+transport,
+\begin{equation}\label{eq:near}
+             \E|F-F_{\rm s}|^2\le C N^{12}/\beta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The second moment of $|\sigma(U_p)-I|$ is at most $C/\beta$.
+Indeed a plaquette in the one-step gauge is a difference of
+two matching links up to a unitary factor. Use Lemma~2.1
+of~\cite{packet} on the raw link and the Lipschitz bound for
+$P$ on a compact convex neighborhood of $G$. Any connector
+of length $O(K^3)$ may be sorted by coordinate with $O(K^6)$
+interchanges. The final sorted path reduces by backtracking
+to the straight connector. Each interchange costs a plaquette
+deviation in normalized Hilbert--Schmidt norm. Thus the squared
+$L^2$ distance to the straight connector is $O(K^{12}/\beta)$
+by the triangle inequality. The same argument applies to
+the short paths, proving \eqref{eq:near} at the indicated scale.
+
+For \eqref{eq:word} next compare the products with straight
+connectors to $H$ at height zero. Use the one-step bound
+$C u^2/\beta$ for its mean squared increment in $z$, from
+Lemma~4.1 of~\cite{onewall}, and telescope through at most
+$3K$ steps as in Section~3 of~\cite{cloud}. This costs at
+most $CK^2u^2/\beta$ in squared distance. Each individual
+word in \eqref{eq:word} has expected squared norm at least
+$1-\beta^{-3}$, since the connectors are unitary and
+$H_h$ satisfies Theorem~1.1(a) of~\cite{onewall}. For the
+short construction the words are unitary. In either case
+the loss in squared norm from averaging words is their
+variance under the path distribution. This is at most their
+mean squared distance to the common reference, $H$ or
+$F_{\rm s}$. Integrating proves \eqref{eq:norm}.
+\end{proof}
+
+\subsection{Retaining raw and planar precisions together}
+
+We regard $F$ as a polynomial in the raw links occurring in
+its connectors or direct paths, using Lemma~\ref{lem:jet}, and
+in the planar outputs $H_h$ when present. Distinct arguments
+are treated as separate variables even when their calculations
+use shared inputs. The polynomial is a final test, so its
+coefficients do not enter the graph of local operations.
+
+\begin{lemma}\label{lem:weights}
+For the trial polynomial define reciprocal precisions $t_i$
+in real orthonormal coordinates by
+\[
+ t_i=\frac{1}{\beta(1-N^{-1})}
+     \quad\text{on the raw links},\qquad
+ t_i=\frac{Nu^2}{c_0\beta}
+     \quad\text{on each } H_h ,
+\]
+where $c_0>0$ is a sufficiently small fixed constant. Then
+the increment across a single step in $t$ satisfies
+\begin{equation}\label{eq:increment}
+   \E|F(X)-F(Y)|^2
+       \le\sup\sum_{\alpha\ne0}
+          \frac{\prod_i t_i^{\alpha_i}}{\alpha!}
+                       |\partial^\alpha F|^2+4e^{-\beta^{8a}} .
+\end{equation}
+The supremum can be taken on attainable arguments.
+\end{lemma}
+
+\begin{proof}
+Use the direct sum of the graphs producing $H_h$, on their
+disjoint input planes. Include additional raw inputs as needed,
+sharing all raw links. They contribute only identity rows.
+If there are no planar outputs only the raw inputs are needed.
+For the influence matrix $T$ and the submatrix $T_H$ of planar
+output rows we have
+\[
+      \|T\|^2\le C u^{40},\qquad \|T_H\|^2\le C u^2 .
+\]
+These are the whole-graph and individual-row estimates from
+the proof of Lemma~3.2 of~\cite{onewall}, with disjoint
+supports for the rows of $T_H$. The new $O(K^3)$ raw variables
+and the $K$ copies still give a logarithmic vertex count
+$O(\beta^a\log\beta)$. Local operation sizes and positive
+edge weights do not change. Thus the derivative and dimension
+hypotheses of Corollary~1.4 of~\cite{packet} hold.
+
+Following the proof of Lemma~4.1 of~\cite{onewall}, give all
+vertices retained weights $\beta^{-120a}$ and add $1-N^{-1}$
+on each raw input and $c_0/(Nu^2)$ at each planar output.
+For the diagonal matrix $D_*$ of these weights we have
+\[
+ \|T^\top D_* T\|
+ \le 1-N^{-1}+C u^{40}\beta^{-120a}+C c_0/N
+ \le 1-1/(2N).
+\]
+This strict inequality suffices. In the allocation argument
+the positive vector on the inputs is
+$(I-T^\top D_*T)^{-1}\mathbf1$, defined by the convergent
+series. Its image under $T^\top D_*T$ is smaller entrywise
+than the vector. No uniform bound on its entries enters the
+subsequent weighted Cauchy or Taylor estimates. In particular
+all the lower bounds on retained weights and the pieces of
+precision for the local operations used in Section~7
+of~\cite{packet} are unchanged.
+
+After the replacements from~\cite{packet} the approximating
+density in \eqref{eq:kernel} is within $e^{-\beta^{8a}}$ in
+$L^1$ of a density with factors of the prescribed precisions
+on all the test variables. Surplus factors may be absorbed
+into the remaining nonnegative positive semidefinite kernel.
+Rescale coordinate $i$ by $1/\sqrt{t_i}$ and use the exact
+polynomial increment inequality of Section~5 of~\cite{packet}
+at precision one. Undoing the rescaling gives the product of
+$t_i$ powers in \eqref{eq:increment}. The use of the supremum
+avoids any error in the derivative term, and the squared
+increment is at most four. Apply local convergence, at fixed
+$\beta,l$, to this continuous increment.
+\end{proof}
+
+\begin{proposition}\label{prop:upper}
+Uniformly for $1\le l\le\Range$, the above contraction satisfies
+\begin{equation}\label{eq:trial}
+       R_F(1)/R_F(0)\ge
+                \exp\{-(\cs E_l+C/N)/\beta\}.
+\end{equation}
+For $l\le N$ this also holds for the smaller box in
+Lemma~\ref{lem:norm}.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:jet} the Hilbert--Schmidt norm of the
+derivative as a linear map on a raw link, summing over a
+real orthonormal basis, is $\sqrt{\cs}$ at an individual
+occurrence before multiplication by other factors. This also
+holds with the adjoint. Surrounding contractions cannot increase
+it. The product rule and the triangle inequality give at most
+$p_e\sqrt{\cs}$ for the derivative of the average on a raw
+link $e$. At any $H_h$ the corresponding norm is at most
+$\sqrt{2D^2}/K$ since the word uses this variable with
+probability $1/K$. Thus the first-degree contribution in
+\eqref{eq:increment} is at most
+\begin{align}
+ \frac{\cs(2E_l+C/\sqrt K)}{\beta(1-1/N)}
+               +\frac{2D^2Nu^2}{c_0\beta K}
+     \le \frac{2\cs E_l+C/N}{\beta} . \label{eq:degreeone}
+\end{align}
+We used \eqref{eq:pcost}. For the smaller box there is no
+planar term and the current error is $O(1/N)$ by
+Lemma~\ref{lem:current}.
+
+For higher derivatives each word has $O(K^3)$ factors, of
+fixed degree in their individual arguments. At attainable
+arguments the constant terms are contractions. At each factor
+the sum of operator norms of the Taylor coefficients of positive
+degree $j$ is at most $C^j$, uniformly in these arguments.
+The degree of a word is $O(K^3)$. By taking the coefficient
+of degree $j$ in a product of $O(K^3)$ copies of
+$(1-Cx)^{-1}$ we obtain
+\[
+    \sum_{|\alpha|=j}
+       |\partial^\alpha F|/\alpha!\le (C' K^3)^j .
+\]
+This upper bound is valid also for repeated arguments by
+collecting terms and using the triangle inequality. Since
+$\alpha!\le j!\le(CK^3)^j$ over the degrees in question,
+the higher terms in \eqref{eq:increment} cost at most
+\[
+ \sum_{j\ge2}(C K^9 N u^2/\beta)^j
+       \le C u^{684}/\beta^2\le C/(\beta N).
+\]
+Here $K^9 N u^2=u^{342}$ and $\beta\ge u^{1024}$.
+The squared increment equals twice the loss from $R_F(0)$
+to $R_F(1)$. Using \eqref{eq:norm}, $K^{12}/\beta=o(1/N)$
+and \eqref{eq:degreeone} proves \eqref{eq:trial}.
+\end{proof}
+
+By \eqref{eq:ratio} this already gives
+$\beta V_\sigma(l)\le\cs E_l+C/N$ for $1\le l\le\Range$.
+
+\section{Conditional rotations over a column of time steps}\label{sec:lower}
+
+We will prove the matching lower estimate for $1\le l\le N$.
+The argument adapts the conditional rotations in Section~3
+of~\cite{sources} to a smaller local box, using the full
+information matrix on the good layers. Fix the two poles
+$x_0=0$ and $x_1=l e_1$ in the spatial lattice. Let
+$\Lambda=Q_{8N}$ and consider the time links at all vertices
+of $\Lambda$ during the steps $t=0,\ldots,n-1$.
+Condition on all other links, with conditioning field
+$\mathcal K$. The conditional laws of the selected links
+at distinct steps are independent, since no plaquette couples
+time links at different steps. This is a finite-set use of
+the Gibbs law. Write $\E_t$ for conditional expectation on
+a single such step.
+
+\subsection{Good steps}
+
+Write $\eps=\beta^{-1/4}$. For each step require both of the
+following conditions.
+\begin{enumerate}[label=(\alph*)]
+\item For every spatial plaquette in $\Lambda$ at the initial
+time of the step, $|I-U_p|\le\eps$.
+\item For every time plaquette incident to one of the selected
+links in the step, $\E_t|I-U_p|\le\eps$.
+\end{enumerate}
+A bad step is one at which a condition fails. The designation
+is $\mathcal K$-measurable.
+
+\begin{lemma}\label{lem:good}
+For sufficiently large $\beta$ and every integer $n\ge1$,
+\[
+ \PP\{\text{more than }n/N\text{ bad steps}\}
+                 \le C N^3\exp(-c n\beta^{1/2}/N^4).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a plaquette position relative to the spatial box, including
+its orientation, and take all $n$ translates in time. Each
+plaquette has a spatial direction. Use this direction for a
+single transfer step across all the chosen plaquettes. In
+the one-step gauge the defect norms are the norms of the
+differences of distinct matching links. For time plaquettes
+these tangential links are successive edges of a time line,
+which are distinct as well.
+
+By Lemma~2.1 of~\cite{packet}, applied jointly in
+\eqref{eq:kernel}, this list of differences $\mathcal X$ has
+$\E e^{\ip v{\mathcal X}}\le e^{|v|^2/(2\beta)}$.
+Take $v$ centered normal with covariance $\beta I/2$ and
+integrate. The number of real coordinates is $2d^2n$. This gives
+\[
+ \E\exp\left(\frac{\beta}{4}
+                  \sum_{t=0}^{n-1}|I-U_{p,t}|^2\right)
+       \le 2^{d^2 n}.
+\]
+For each fixed $n$ the exponential is bounded and continuous,
+so the estimate passes from the approximations to the state.
+Conditional Jensen gives the same bound with the conditional
+mean norms of (b) in place of the norms. Indeed those means
+are conditional expectations given the same $\mathcal K$.
+There are at most $C N^3$ spatial positions and orientations
+to test. If more than $n/N$ steps are bad, one of these lists
+has more than $n/(C N^4)$ entries above $\eps$. Exponential
+Markov and $\beta\eps^2/N^4\to\infty$ give the result.
+\end{proof}
+
+\subsection{One conditional information matrix}
+
+Work on a good step. On the initial layer choose the frame at
+each vertex of $\Lambda$ obtained along the coordinate-ordered
+path from the origin. For the spatial link $X_{ij}$ in these
+frames, where $i,j\in\Lambda$ are neighbors,
+\begin{equation}\label{eq:flat}
+             |X_{ij}-I|\le C N^2\eps .
+\end{equation}
+Indeed the path to $i$ followed by this edge sorts to the
+path to $j$ by at most $C N^2$ interchanges within the box.
+Use condition (a). The frames depend only on $\mathcal K$.
+They change conditional two-source matrices by unitary factors
+on the outside, preserving their operator norms.
+
+Write $U_i$ for the time links in these frames and $Y_{ij}$
+for the next spatial layer, using any fixed frames there.
+For each spatial edge incident to $\Lambda$ the relevant
+plaquette is
+\[
+             P_{ij}=U_iY_{ij}U_j^{-1}X_{ij}^{-1}.
+\]
+The same notation is used on the boundary, with the time link
+outside the box held fixed. Each unoriented edge occurs once.
+Take a Lie algebra field $A_i$ supported on $\Lambda$ and rotate
+$U_i\mapsto e^{s A_i}U_i$. Let $\mathcal S$ be $\beta$ times
+the sum of $W(P_{ij})$ over these edges, so the conditional
+density is proportional to $e^{-\mathcal S}$. Let $J(A)$ be
+the derivative of $\mathcal S$ at zero. Haar integration by
+parts on the compact group gives, for smooth $f$,
+\begin{equation}\label{eq:ibp}
+ \E_t J(A)=0,\qquad \E_t[J(A) f]=\E_t[\partial_A f],
+ \qquad \E_t J(A)^2=\E_t[\partial_A^2\mathcal S].
+\end{equation}
+
+In the Hessian the plaquette varies as
+$e^{s A_i}P_{ij}e^{-s B_j}$ where $B_j=X_{ij}A_jX_{ij}^{-1}$.
+At $P_{ij}=I$ its contribution before the factor $\beta$ is
+$|A_i-B_j|^2$. The error is bounded by
+$C|I-P_{ij}|(|A_i|^2+|A_j|^2)$ by differentiating twice.
+Use (b) and \eqref{eq:flat}. On a boundary edge at least one
+field value is zero, so $|A_i-B_j|^2=|A_i-A_j|^2$ without
+a bound on $X_{ij}$. We conclude
+\begin{align}
+ \E_t J(A)^2
+ &\le\beta\left(\sum_{\langle i,j\rangle}|A_i-A_j|^2+
+                       C N^2\eps\sum_i|A_i|^2\right)\nonumber\\
+ &\le\beta(1+C N^4\eps)
+               \sum_{\langle i,j\rangle}|A_i-A_j|^2 .\label{eq:hess}
+\end{align}
+The second line follows by summing from a zero value outside
+the box along lines in one coordinate and applying Cauchy--Schwarz.
+Notice that $N^4\eps\le C/N$.
+
+Let $f_b(i)=\chi_{8N}(i)G_3(i-x_b)$ for $b=0,1$, with the
+cutoff of Lemma~\ref{lem:current}. Write
+\[
+     M=\begin{pmatrix}g&G_3(l e_1)\\G_3(l e_1)&g\end{pmatrix}.
+\]
+Thus $f_b(x_c)=M_{bc}$ exactly. Moreover
+$\ip{\nabla f_b}{\nabla f_c}=M_{bc}+O(1/N)$, by summation
+by parts as in the cutoff argument in Section~\ref{sec:current}.
+The error in $\Delta f_c$ is $O(N^{-3})$ in the outer annulus,
+where $f_b=O(N^{-1})$. By \eqref{eq:greenbounds},
+$M\ge E_l I\ge I/12$. For a real orthonormal basis $(A)$ of
+$\g$, collect the scores $J_{b,A}=J(f_b A)$ into a column
+$\mathbf J$. Applying \eqref{eq:hess} to arbitrary real linear
+combinations proves the matrix inequality
+\begin{equation}\label{eq:fisher}
+    \E_t\mathbf J\mathbf J^\top\le
+                \beta(1+C/N)(M\otimes I_{\g}) .
+\end{equation}
+
+\begin{lemma}\label{lem:contraction}
+For the two-source operator
+$Z=\sigma(U_{x_0})\otimes\overline{\sigma(U_{x_1})}$ on a good
+step,
+\begin{equation}\label{eq:contract}
+         \oN{\E_t Z}\le\exp\{-(\cs E_l-C/N)/\beta\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take a unit vector $v$ and put $w=\E_t Zv$. Denote the
+infinitesimal generators of the two tensor factors by
+$L_{0,A}=\dd\sigma(A)\otimes I$ and
+$L_{1,A}=I\otimes\overline{\dd\sigma(A)}$. Let
+$W_{b,A}=L_{b,A}w$. By \eqref{eq:ibp},
+\[
+      \E_t[J_{b,A}(Zv-w)]=\sum_c M_{bc} W_{c,A}.
+\]
+By \eqref{eq:fisher} the scores premultiplied by
+$[\beta(1+C/N)]^{-1/2}(M^{-1/2}\otimes I_{\g})$
+have Gram matrix at most the identity. The sum of squares
+of the inner products with them is therefore bounded by the
+squared norm of the tested function. Apply this to the
+components of $Zv-w$ to obtain
+\begin{align*}
+ 1-\|w\|^2
+ &\ge\frac{\ip{W}{(M\otimes I)W}}{\beta(1+C/N)}
+ \ge\frac{E_l\sum_{b,A}\|L_{b,A}w\|^2}{\beta(1+C/N)}
+     =\frac{2\cs E_l}{\beta(1+C/N)}\|w\|^2 .
+\end{align*}
+This proves \eqref{eq:contract} by taking the inverse square
+root and using $\log(1+x)\ge x-x^2/2$ for $x\ge0$.
+The case $\cs=0$ follows from the norm bound one alone.
+\end{proof}
+
+\subsection{Passing to the static potential}
+
+At every step the conditional norm is at most one. The absolute
+conditional expectation of the bare normalized trace is at most
+the product of the conditional norms over all steps. Indeed
+the conjugated rectangle is the matrix inner product of the
+two spatial transports with the time actions
+$M'\mapsto\sigma(U_{x_0})M'\sigma(U_{x_1})^*$ between them.
+The transports at the two ends have normalized norm one.
+Conditioning factors the ordered product of these actions by
+independence, and each action is the tensor representation of
+Lemma~\ref{lem:contraction}. Its norm is unchanged by the
+layer-dependent choices of frame.
+
+By Lemmas~\ref{lem:good} and~\ref{lem:contraction},
+\[
+ w_\sigma(l,n)\le
+   \exp\{-n(\cs E_l-C/N)/\beta\}+
+       C N^3\exp(-c n\beta^{1/2}/N^4)
+                   \qquad(1\le l\le N),
+\]
+where the factor $1-1/N$ from the good fraction was absorbed
+by increasing $C$. The bound is trivial when the first exponent
+is nonnegative. Taking $n$th roots and sending $n$ to infinity
+at fixed $\beta,l$ gives
+\begin{equation}\label{eq:lower}
+           \beta V_\sigma(l)\ge\cs E_l-C/N
+                            \qquad(1\le l\le N).
+\end{equation}
+For $l>N$ use monotonicity of $V_\sigma$ and
+$|E_l-E_N|\le C/N$ to extend this lower bound to all $l$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:static}]
+The upper estimate up to $\Range$ follows from
+Proposition~\ref{prop:upper} and \eqref{eq:ratio}. Combine it
+with the lower estimate at $\Range/2$ and use
+\eqref{eq:greenbounds} to obtain
+\[
+   0\le \frac{V_\sigma(\Range)-V_\sigma(\Range/2)}{\Range/2}
+          \le \frac{C}{\beta N\Range}.
+\]
+By concavity this bounds all subsequent slopes and the limiting
+slope $\mathfrak s_\sigma$. The bound at $\Range$, the slope
+estimate and $|E_l-E_{\Range}|\le C/\Range$ for $l>\Range$
+give the remaining upper estimate. In the reducible case the
+bare expectation is a convex combination of positive expectations.
+The $n$th root in the limit takes their maximum, so the
+potential is the minimum over the summands. This gives the
+stated conclusion, including the tension bound.
+\end{proof}
+
+\section{Logarithms of bare rectangles}\label{sec:loops}
+
+We now use the extra diagonal reflections in the actual
+rectangle plane. The trial from Section~\ref{sec:upper} may
+extend beyond either endpoint. We account for the extension
+by a finite increase in the propagation time.
+
+\begin{lemma}[Allowance for the support]\label{lem:spill}
+For a continuous local contraction $F$ on the time-zero section
+with endpoints $0,s e_x$ and support in $-d_0\le x\le s+d_0$,
+where $d_0\ge0$ is an integer,
+\begin{equation}\label{eq:spill}
+                       R_F(s+2d_0)^2\le w_\sigma(s,s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use coordinates $(x,t)$ and the two cuts of Corollary~1.4
+of~\cite{taper}. Let $L_j(a,b)$ denote time transport at
+$x=j$ from $a$ to $b$. Set
+\begin{align*}
+ B_-&=L_0(-d_0,0)^* F_{-d_0}L_s(-d_0,0),\\
+ B_+&=L_0(s,s+d_0)F_{s+d_0}L_s(s,s+d_0)^* .
+\end{align*}
+The support of $B_-$ lies in $t\le x,\ x+t\le s$, including
+the added vertical pieces. That of $B_+$ lies in
+$t\ge x,\ x+t\ge s$. Put $L_j=L_j(0,s)$,
+$P=L_0 B_+$ and $Q=B_-L_s$.
+Translation invariance and cyclic order give
+$\E\tr(P^*Q)=R_F(s+2d_0)$. Let
+$\theta(x,t)=(t,x)$ and $\psi(x,t)=(s-t,s-x)$.
+Writing $D_\phi(W)=\E\tr[(\phi W)^*W]$,
+\[
+           R_F(s+2d_0)^2\le D_\theta(P)D_\theta(Q).
+\]
+If $H_0$ is the straight bottom edge pointing right and
+$A=H_0^*L_0$, then $D_\psi(A)=w_\sigma(s,s)$ and
+\[
+ D_\theta(P)=\E\tr\big(A B_+(\theta B_+)^*\big),\qquad
+ D_\theta(Q)=\E\tr\big((\theta B_-)^* B_-\,\psi A\big).
+\]
+The reflection $\theta$ preserves $x+t$. In both expressions
+the two factors involving $B_\pm$ belong to the opposite
+closed half of $\psi$ from the bare word. Their product
+is a contraction and its reflected squared norm is at most
+one by ordinary Cauchy--Schwarz. Applying reflection
+Cauchy--Schwarz in $\psi$ bounds each expression by
+$\sqrt{w_\sigma(s,s)}$. This proves \eqref{eq:spill}.
+\end{proof}
+
+Write $f(r,n)=-\beta\log w_\sigma(r,n)$. If the directions
+are interchanged, the trace is conjugated under reversal,
+leaving the real expectation unchanged. The static estimate
+applies with either direction as time.
+For $\sqrt\beta\le n\le\Range$ use the trial at separation $n$
+with $d_0=256K$. By Lemma~\ref{lem:spill},
+\eqref{eq:ratio}, \eqref{eq:trial} and \eqref{eq:norm},
+\begin{equation}\label{eq:square}
+ f(n,n)\le 2(n+512K)(\cs E_n+C/N)+C K^{12}
+              \le 2\cs g n+C n/N .
+\end{equation}
+Here $K^{12}N=u^{448}\le\sqrt\beta$. This is the reason for
+the lower cutoff on $n$ in Theorem~\ref{thm:loops}.
+
+\subsection{Thin rectangles}
+
+For $1\le r\le N$ use the smaller trial in
+Lemma~\ref{lem:norm} and let $m=\lceil\sqrt\beta\rceil$.
+For any matrix $U$ on a spatial section, twice the loss
+$R_U(0)-R_U(m)$ is the expected squared difference
+$|U L_r-L_0 U_m|^2$. Minkowski's inequality applied to this
+difference for $F_{\rm s}=F+(F_{\rm s}-F)$ gives
+\begin{align*}
+  \sqrt{1-w_\sigma(r,m)}
+     &\le\sqrt{R_F(0)-R_F(m)}+C N^6/\sqrt\beta\\
+     &\le\sqrt{(\cs E_r+C/N)m/\beta}+C N^6/\sqrt\beta .
+\end{align*}
+The second inequality uses \eqref{eq:ratio}, \eqref{eq:trial},
+and $R_F(0)\le1$. Since $N^{14}\le m$, the two terms created
+by squaring the error are $O(m/(\beta N))$. The logarithm
+costs an additional $O((m/\beta)^2)$ in $-\log w_\sigma$.
+Consequently
+\[
+                f(r,m)\le(\cs E_r+C/N)m .
+\]
+Concavity in the second argument starting at value zero gives
+the same bound with $m$ replaced by any $n\ge m$. Its leading
+term is a lower bound up to $C n/N$, by the corresponding
+limiting slope in Theorem~\ref{thm:static}. The additional term
+$\cs g r$ in \eqref{eq:loops} is $O(n/N)$ in this range.
+
+\subsection{Both sides at least \texorpdfstring{$N$}{N}}
+
+\begin{proof}[Completion of Theorem~\ref{thm:loops}]
+Now let $N\le r\le n$ with $n\ge\sqrt\beta$. The limiting slope
+of $f(\,\cdot\,,n)$ is at least $\cs g-C/N$, by the static
+lower bound and \eqref{eq:greenbounds}. Likewise
+$f(N,n)\ge n(\cs g-C/N)$. Concavity therefore gives
+\[
+ f(r,n)\ge f(N,n)+(r-N)(\cs g-C/N)
+             \ge \cs g(r+n)-C' n/N .
+\]
+For $n\le\Range$, subtract the same slope over the interval
+from $r$ to $n$ in \eqref{eq:square} to obtain
+\[
+ f(r,n)\le f(n,n)-(n-r)(\cs g-C/N)
+             \le \cs g(r+n)+C' n/N .
+\]
+Replacing $g n$ by $E_r n$ costs $O(n/N)$.
+
+To keep the same scale of error on very long rectangles,
+subtract the affine term before extending either side.
+Write $D(r,n)=f(r,n)-\cs g(r+n)$ and $B=\Range$. For
+$N\le r\le B<n$, apply concavity in the second argument,
+\[
+ D(r,n)\le D(r,B)+2(n-B)[D(r,B)-D(r,B/2)]/B.
+\]
+Here $D(r,B)\le CB/N$ and $D(r,B/2)\ge-CB/N$, interchanging
+the axes if needed. The longer side in both comparisons is at
+least $B/2\ge\sqrt\beta$. Consequently $D(r,n)\le C'n/N$.
+When $B<r\le n$ use the other variable to write
+\[
+ D(r,n)\le D(B,n)+2(r-B)[D(B,n)-D(B/2,n)]/B .
+\]
+The first continuation bounds $D(B,n)$ above by $C'n/N$,
+and the global lower estimate gives $D(B/2,n)\ge-C'n/N$.
+It follows that $D(r,n)\le C''rn/(NB)$. Again the change
+from $g n$ to $E_r n$ costs only $O(n/N)$.
+For a reducible probe, exponentiate the two inequalities for
+each summand and take the weighted sum with the dimension
+fractions, using a common error constant. Taking logarithms
+gives the asserted form.
+\end{proof}
+
+The finite checks in \path{checks/leading} test the corrections
+to truncated currents, path decomposition, information
+inequalities, comparison geometry and parameter margins.
+They do not verify the hypotheses on the state or the
+asymptotic estimates.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{cloud}
+\emph{Averaging parallel Wilson transports at one-step cost
+$O(1/\beta)$}, companion research draft, \path{notes/cloud.tex}.
+\bibitem{onewall}
+\emph{One comparison direction for weak-coupling Wilson lines},
+companion research draft, \path{notes/onewall.tex}.
+\bibitem{packet}
+\emph{Gaussian factors for nonlinear functions of a Wilson transfer
+step}, companion research draft, \path{notes/packet.tex}.
+\bibitem{perimeter}
+\emph{A perimeter estimate for Wilson rectangles at weak coupling},
+companion research draft, \path{notes/perimeter.tex}.
+\bibitem{sources}
+\emph{Static sources and string tension bounds in four-dimensional
+Wilson theory}, companion research draft, \path{notes/sources.tex}.
+\bibitem{slab}
+\emph{Reflection positivity in periodic Gibbs states of the Wilson
+lattice theory}, companion research draft, \path{notes/slab.tex}.
+\bibitem{taper}
+\emph{A translation-invariant Wilson state with diagonal reflection
+positivity}, companion research draft, \path{notes/taper.tex}.
+\end{thebibliography}
+\end{document}
