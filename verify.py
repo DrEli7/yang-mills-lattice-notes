@@ -40,6 +40,10 @@ CHECKS = {
     "screening": (
         "check_switch.py", "check_coefficients.py", "check_reflections.py", "check_weak.py",
     ),
+    "neutral": ("check_frame.py", "check_variations.py", "check_maxwell.py"),
+    "doublefan": ("check_doublefan.py",),
+    "averages": ("check_threshold.py", "check_sector.py", "check_local.py", "check_orbits.py"),
+    "taper": ("check_entropy.py", "check_reflect.py"),
     "running": ("check_running.py",),
     "slow": ("check_slow.py",),
     "surface": ("check_surface.py",),

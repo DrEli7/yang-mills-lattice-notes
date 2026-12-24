@@ -1,0 +1,1015 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Zc}{Z(G)}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A vanishing screening bound for center-neutral Wilson probes}{Center-neutral probes at weak coupling}
+
+\begin{abstract}
+We propose an upper bound on the static potential of a
+center-neutral external charge at all separations. In three
+and four lattice dimensions the bound in lattice units is
+$O(\beta^{-1/2})$, where $\beta$ multiplies the Wilson action.
+It applies to local limits of periodic measures and uses
+the companion comparison with the straight Wilson line.
+With an additional diagonal reflection property the same rate
+bounds the perimeter coefficient of bare rectangular loops
+without using that comparison. We build a color frame from
+spatially averaged large loops. A change of variables controls
+its smallest singular value with positive probability.
+Averaging the transports in the change of variables over
+successive length scales controls its relative entropy.
+We include a second argument at a smaller scale based on
+lattice integration by parts and a free Gaussian curvature law.
+Neither argument gives a continuum mass gap.
+\end{abstract}
+
+\section{Definitions and statement}
+
+Let $G\subset U(D)$ be a compact connected group in a faithful
+embedding. The dimension of the lattice is $d\ge3$ and
+$m=d-1$ is its spatial dimension. On positive links use
+normalized Haar measure and give each geometric plaquette
+of holonomy $U_p$ one weight
+\[
+    e^{-\beta W(U_p)},\qquad
+    W(U)=1-D^{-1}\operatorname{Re}\Tr U=\tfrac12|U-I|^2 ,
+    \qquad \beta>0 .
+\]
+Here $|A|^2=D^{-1}\Tr A^*A$ with the associated real inner
+product. Products follow path order and reversed links use
+the inverse. Write $\g$ for the Lie algebra of $G$, with
+$k=\dim_{\R}\g$, and $\Pi$ for orthogonal projection onto it.
+We assume $k\ge1$, since the trivial group is immediate.
+Let $\E$ denote any local weak limit of periodic measures
+with all periods tending to infinity at fixed $\beta$.
+This includes iterated periodic limits by a diagonal choice.
+All estimates will be uniform in the chosen limit.
+
+Use $x_1$ and time $t$ for the two rectangle axes. For a
+nonzero finite-dimensional continuous unitary probe $\rho$
+trivial on the center $\Zc$, set
+\[
+ w_\rho(R,T)=\E\frac{\Tr \rho(U_{\partial[R,T]})}{\dim\rho},
+ \qquad
+ V_\rho(R)=-\lim_{T\to\infty}T^{-1}\log w_\rho(R,T).
+\]
+By the standard positive transfer and the argument in
+\cite[Sections 1--2]{S}, the loop averages are positive and
+the limit exists. All energies and lengths use lattice units.
+
+\begin{theorem}\label{thm:main}
+Put $a_d=1/\max\{2,d-2\}$. For $\beta\ge1$,
+\begin{equation}\label{eq:static}
+                   0\le V_\rho(R)\le C\beta^{-a_d}
+                            \qquad(R\ge1).
+\end{equation}
+This part uses the local endpoint comparison of \cite{O}.
+Suppose additionally that the limit is reflection positive
+across $x_1=t$ and across the integer coordinate planes
+perpendicular to these two axes. Then
+\begin{equation}\label{eq:bare}
+            w_\rho(R,T)\ge\exp[-C\beta^{-a_d}(R+T)]
+                            \qquad(R,T\ge1).
+\end{equation}
+This part is independent of that endpoint comparison.
+Constants may depend on $G$, the embedding, $d$ and $\rho$.
+\end{theorem}
+
+For the reflection hypothesis we use invariance and positivity
+of $\E\ip{F\circ\theta}{F}$ for functions of links in a closed
+half-space with the geometric reflection $\theta$. A periodic
+limit need not be assumed to be the limit of symmetric free
+boxes. We impose the additional property explicitly wherever
+it is used.
+
+\paragraph{Prior results and dependencies.}
+Nissim~\cite{N} gives a perimeter lower bound for center-neutral
+probes under a common translation-invariant limit assumption for
+specified free boxes. The coefficient there grows at most
+linearly at large $\beta$. The gluelump construction and the
+passage from a single-source correlation to a bare rectangle
+by reflections are related to \cite{N,E}. The transfer
+differentiation and the four-dimensional path comparison below
+use \cite{F}, with the second-moment argument recalled for
+arbitrary periods. The point here is to obtain a coefficient
+that vanishes at weak coupling. At fixed physical lengths the
+number of lattice links can grow faster than the reciprocal
+coefficient. No positive continuum lower bound is asserted.
+
+\section{Reduction to a local vector}\label{sec:reduce}
+
+Write $U_t(a;0,1)$ for a temporal link at spatial vertex $a$ and
+$f_1$ for the one-step translate of a vector $f$ on a spatial
+slice. A vector at the origin with color $\rho$ transforms by
+$\rho(g_0)$ under vertex transformations
+$U_{ij}\mapsto g_i U_{ij}g_j^{-1}$. For real tensors in $\g$
+we use the corresponding adjoint action.
+
+\begin{lemma}\label{lem:reduce}
+Suppose that at a scale $L\ge1$, with $L^2\le C\beta$, there is
+a continuous local vector $f$ of color $\rho$ supported on one
+slice in $0\le x_1\le C L$, such that
+\begin{equation}\label{eq:local}
+ \norm{f}_\infty\le C,\qquad M=\E|f|^2\ge c,\qquad
+ \E|f-\rho(U_t(0;0,1)) f_1|^2\le C/L .
+\end{equation}
+Then for $L$ sufficiently large the conclusions
+\eqref{eq:static} and \eqref{eq:bare} hold with $1/L$ in place
+of $\beta^{-a_d}$, under the respective hypotheses.
+\end{lemma}
+
+\begin{proof}
+Place an outward copy at each endpoint of a width-$R$ straight
+line, using spatial reflection for the left copy. Write
+$F=f_- f_+^*$. Its squared norm in the normalized matrix inner
+product has expectation at least $M^2/\dim\rho$. Indeed the
+scalar $|f|^2-M$ and its reflected partner have nonnegative
+correlation by the positive transfer in the $x_1$ direction,
+also for odd $R$ and endpoints occupying several layers. This
+is the scalar case of \cite[Lemma 2.1]{O}. The squared increment
+of $F$, with time transport at both ends, has expectation at
+most $C/L$ by \eqref{eq:local} and the product rule for
+differences. By stationarity the one-step correlation divided
+by the zero-step norm is at least $1-C'/L$.
+The comparison with the straight line \cite[Theorem 1.1]{O}
+bounds this ratio above by $\exp(-V_\rho(R))$.
+
+For the second assertion take $n\ge CL$ so that the width of
+the vector is at most $n$. The correlation of $f$ with its
+translate transported back by $n$ time steps is at least
+$M(1-C'/L)^n$ by log convexity. Apply the three reflection
+inequalities in \cite[Section 8]{S} to this vector. In order,
+the planes $x_1=t$, $x_1=n$ and $t=n$ turn a line into a bent
+path, a path along three sides and a full square. Each step
+squares the preceding lower bound and divides by a uniformly
+bounded wall norm. Thus $w_\rho(2n,2n)\ge c'e^{-C'' n/L}$.
+For $R+T\ge L$, separate monotonicity permits a containing
+square with $n\le C'''(R+T)$ and absorbs $c'$.
+
+For $R+T<L$ use $1-w_\rho(1,1)\le C/\beta$ proved in
+Section~\ref{sec:paths}. Separate log convexity and
+$L^2\le C\beta$ then yield
+\[
+ -\log w_\rho(R,T)\le C'RT/\beta
+      \le C'(R+T)L/\beta\le C''(R+T)/L .
+\]
+\end{proof}
+
+The same fixed-width construction with $f$ as in
+\cite[Corollary 1.2]{S} handles bounded intervals of $\beta\ge1$
+by its one-step positivity argument and the three reflections.
+Thus we work at sufficiently large $\beta$.
+
+\section{Transfer bounds for paths}\label{sec:paths}
+
+In temporal gauge on one step let $X,Y$ be the two spatial
+sections. For a real or vector polynomial $P$ in orthonormal
+real matrix coordinates of spatial links use
+\begin{equation}\label{eq:der}
+ \E |P(X)-P(Y)|^2\le
+ \sum_{\alpha\ne0}\frac{\beta^{-|\alpha|}}{\alpha!}
+                         \E|\partial^\alpha P(X)|^2 .
+\end{equation}
+This is \cite[Lemma 2.1]{F}. Its proof works in every dimension
+and at both parities. In detail the joint kernel has the form
+$e^{-\beta|X-Y|^2/2}H(X,Y)$ with $H$ positive semidefinite,
+by reserving the remaining time steps for the return transfer.
+For a rank-one summand $u(X)\overline{u(Y)}$ of $H$, take
+$g=\int u(X)e^{\ii\ip{\xi}{X}}\dd X$ in Gaussian frequency
+space of covariance $\beta I$. With $D_j=-\ii\partial_{\xi_j}$
+and $A=P(D)$ for a real component, the squared-difference
+integral for the summand equals
+$\ip{g}{[A,A^*]g}-\norm{(A-A^*)g}^2$.
+The relations $[D_i,D_j^*]=\delta_{ij}/\beta$ give
+\[
+   [A,A^*]=\sum_{\alpha\ne0}
+       \frac{\beta^{-|\alpha|}}{\alpha!}
+       (\partial^\alpha P)(D)^*(\partial^\alpha P)(D).
+\]
+Drop the negative square, sum by convergence of the kernel
+expansion in Hilbert--Schmidt norm and bound the resulting
+mixed moments by the identical marginal second moments. This
+proves \eqref{eq:der}. Inverse matrices in the polynomials below
+are extended off the group by adjoints. In a covariant expression
+the difference in \eqref{eq:der} uses temporal transports at the
+color vertices in the original variables.
+
+For a single link this proves
+$\E|U_p-I|^2\le C/\beta$. Smoothness and faithfulness give
+$1-\operatorname{Re}\Tr\rho(U)/\dim\rho\le C_\rho W(U)$ on
+$G$, proving the estimate used in Lemma~\ref{lem:reduce}.
+For a mixture of simple paths with two fixed endpoints and
+length at most $B\le C\beta$, let $P$ be the averaged path
+matrix and $p_e$ its probability of using unoriented edge $e$.
+The increment over $h$ steps in an orthogonal direction obeys
+\begin{equation}\label{eq:path}
+      \E|\mathcal D_h P|^2\le
+                     \frac{C h}{\beta}\sum_e p_e^2 .
+\end{equation}
+Indeed for two independent paths with $J$ common edges the
+derivative sum in \eqref{eq:der} is bounded in absolute value
+by $e^{C J/\beta}-1\le C' J/\beta$, since a mixed derivative
+must hit common edges and no edge can occur twice in a simple
+path. Take the path expectation and use $\E_{\rm paths}J=\sum_e p_e^2$.
+The extension to $h$ steps follows by concavity of the squared
+increment, which is twice the constant norm minus twice the
+log-convex transfer correlation. In particular
+$\E|U_{\partial[1,h]}-I|^2\le C h/\beta$.
+
+\begin{lemma}[Rectangular second moments]\label{lem:rectangle}
+Set $b=\min(2,d-2)$ and
+$\ell(n)=1+\id_{\{d=3\}}\log(1+n)$. A rectangle of longer
+side $n$ satisfies
+\begin{equation}\label{eq:rectangle}
+          \E|U_{\partial\mathrm{rect}}-I|^2
+                  \le C n\ell(n)/\beta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We recall the path recursion of \cite[Section 4]{F} in the
+form needed here, including one spare direction for $d=3$.
+For horizontal length $a$ and dyadic $w=2^j\le a/4$ spread
+the path over $b$ spare directions perpendicular to the
+rectangle. From the left endpoint, at level $r=0,\dots,j$
+move horizontally to a column uniform in $[2^r,2^{r+1})$ and
+then in coordinate order to a transverse vector uniform in
+$[1,2^r]^b$, with integer choices. Do the reflected construction
+from the other endpoint, using the same last transverse vector
+and all other draws independent. Join the final points by a
+horizontal segment. The two end pieces are disjoint and the paths
+are simple. The edge probabilities satisfy
+\[
+       \sum p_e^2\le C\left(\frac{a}{w^b}
+                      +\sum_{r=0}^j 2^{(1-b)r}\right).
+\]
+At level $r$ a horizontal edge needs the previous height.
+A transverse edge needs a specified column and $b-1$
+specified coordinates, from the preceding or current height.
+Each probability is at most $C2^{-br}$, and expected stage
+length is $O(2^r)$. The stage ranges overlap at most a bounded
+number of times. The central segment gives the term $a/w^b$.
+
+Projecting away each spare coordinate expresses the difference
+from the straight transport as a telescoping sum bounded by
+rectangle deviations. For each run in another direction compare
+it to its projection by the rectangle between the two, with
+the added perpendicular connectors canceling at successive runs.
+Each end stage contributes boundedly many rectangles of longer
+side at most $C2^r$, also at most $a$. The central segment gives
+at most $b$ rectangles of length at most $a$ and width at most
+$w$.
+
+Let $D_*$ be the maximum of the left side of
+\eqref{eq:rectangle} to the power $1/2$, divided by
+$\sqrt{n\ell(n)}$, over all axes and $1\le n\le\beta$.
+For a rectangle of length $a\le\beta$ and width $h\le a$,
+first spread the short sides with $w$ the largest dyadic at
+most $h/4$, or use a straight path for $h<4$.
+Equation~\eqref{eq:path} across $a$ steps and the comparison
+on both ends bound the rectangle deviation in $L^2$ by
+\begin{equation}\label{eq:thin}
+             C\sqrt{a\ell(a)/\beta}+ C\sqrt{h\ell(h)}\,D_* .
+\end{equation}
+Next spread the long sides with $w$ the largest dyadic at most
+$\delta a$, where $\delta<1/8$ is fixed and $a\ge1/\delta$.
+Transfer across $h$ steps costs at most
+$C_\delta\sqrt{a\ell(a)/\beta}$. For the two end pieces sum
+the geometric series of square roots to bound the cost by
+$C\sqrt{w\ell(w)}D_*$. For the central rectangles use
+\eqref{eq:thin}. After division by $\sqrt{a\ell(a)}$ this
+gives $C_\delta/\sqrt\beta+C\sqrt\delta D_*$ with the last
+constant independent of $\delta$. Smaller $a$ use straight
+paths. Choose $\delta$ so that the last term is absorbed on
+taking the maximum. Larger lengths $a>\beta$ use the bound two
+on the norm.
+\end{proof}
+
+For subsequent use, a closed walk with $J$ coordinate runs
+inside a box of diameter $O(L)$ has
+\begin{equation}\label{eq:runs}
+       \norm{U_{\rm walk}-I}_{L^2}
+                   \le C J\sqrt{L\ell(L)/\beta}.
+\end{equation}
+Sort the runs successively by coordinate, inserting each new
+one into the already sorted path with at most $d-1$ swaps.
+Each swap costs a rectangle as in Lemma~\ref{lem:rectangle}.
+Runs in the same direction combine by signed addition.
+Every accumulated coordinate displacement is bounded by the
+diameter and the sorted closed path cancels.
+
+\section{A spatial color frame}\label{sec:frame}
+
+For the main construction put
+\[
+ L=\lfloor\beta^{a_d}\rfloor,\qquad
+ \alpha=\beta^{-1/2}L^{(1-m)/2},\qquad
+ \gamma=(\alpha L)^{-1}=\sqrt\beta\, L^{(m-3)/2}.
+\]
+For a lattice point $z$ uniform in $[L,2L)^m$ choose a monotone
+stem from the origin to $z$. To specify its law put
+$J=\lfloor\log_2 L\rfloor$. First visit independent uniform
+points in $[2^j,2^{j+1})^m$ at $j=0,\ldots,J-1$ in that order.
+Then visit $z$. Each leg changes the coordinates in increasing
+order. Write $S_z$ for the random stem matrix and $\mathbf E$
+for averaging the choices, including $z$, at fixed gauge field.
+
+For each $i=1,\ldots,k$ take a rectangle based at $z$, running
+$6L$ steps in $x_1$, then $4iL$ in $x_2$, then returning along
+the other two sides. Write $Q_{i,z}$ for its holonomy. Define
+\begin{equation}\label{eq:frame}
+ X_i=\gamma\,\mathbf E\,
+       \Pi\big[S_z(Q_{i,z}-I)S_z^*\big],\qquad
+ X=(X_1,\ldots,X_k)\in\g^k .
+\end{equation}
+The support has diameter $O(L)$ and lies in $x_1\ge0$.
+Every column transforms by $\Ad(g_0)$ at the origin.
+Use an orthonormal basis of $\g$ to view $X$ as a real
+$k$-by-$k$ matrix. We will show that $X$ changes little in
+one time step and is well conditioned from below with positive
+probability. No upper bound on its largest singular value is
+required.
+
+\begin{lemma}[Increment]\label{lem:inc}
+With the upper frame transported back to time zero at its root,
+\begin{equation}\label{eq:inc}
+                \E|X(1)-X(0)|^2\le C/L .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a column $i$. Denote by $s_e$ and $q_e$ the probabilities
+that an edge occurs in the random stem and the rectangle,
+respectively. Then
+\begin{equation}\label{eq:overlap}
+      \sum_e s_e^2\le C\ell(L),\qquad
+      \sum_e q_e^2\le C L^{2-m}.
+\end{equation}
+A stem edge at scale $2^j$ requires $m-1$ specified coordinates
+of the old or new waypoint, hence has probability at most
+$C2^{-j(m-1)}$. The expected length at that level is $O(2^j)$
+and the ranges of the levels overlap boundedly. This includes
+the last leg since $2^J\le L<2^{J+1}$. For the rectangle
+an edge specifies $m-1$ coordinates of $z$ up to at most four
+choices, and the total length is $O(L)$.
+
+For the polynomial extension in \eqref{eq:frame} retain the
+subtraction inside $S_z(Q_{i,z}-I)S_z^*$. For each fixed
+path its stem and rectangle have disjoint edge sets. For a
+derivative of order $n$ on a single summand without $\gamma$,
+the norm is bounded by $C^n$, since a link occurs at most
+twice and the original matrices are unitary. If all derivatives
+hit the stem, the norm is at most $C^n|Q_{i,z}-I|$. Split the
+derivative of the average according to these two cases,
+using the first case for at least one hit on the rectangle.
+For fixed derivative indices the choice is made separately
+on each path.
+
+To spell out the summation, write the order-$n$ derivative
+sum as the sum over ordered coordinate lists divided by $n!$.
+Group each nonzero contribution with a rectangle hit by the
+position of its first such hit. Squaring the sum over positions
+costs at most $n$ by Cauchy--Schwarz. For a fixed position,
+expand the square of the path average with an independent path.
+The coordinate at that position must be a common rectangle
+edge, up to a bounded choice of matrix coordinate. Each other
+coordinate has at most $CL$ choices on the first path. Summing
+over positions and pairs thus costs at most
+$C^n n^2 L^{n-1}\sum q_e^2$. For all-stem hits mark the first
+position. The analogous bound is
+$C^n L^{n-1}\sum s_e^2$ times $C L\ell(L)/\beta$ by
+Cauchy--Schwarz and Lemma~\ref{lem:rectangle} for the two
+retained deviations. The resulting exponential series with
+factor $\beta^{-n}/n!$ is bounded at $L\le\sqrt\beta$.
+Equations~\eqref{eq:der} and \eqref{eq:overlap} give
+\[
+ \E|X_i(1)-X_i(0)|^2
+ \le C\frac{\gamma^2}{\beta}
+        \left(L^{2-m}+\frac{L\ell(L)^2}{\beta}\right)
+ = C\left(L^{-1}+\frac{L^{m-2}\ell(L)^2}{\beta}\right).
+\]
+For $m=2$, $\ell(L)^2=O(L)$, and for $m\ge3$ one has
+$\ell(L)=1$ and $L^{m-1}\le\beta$. This proves \eqref{eq:inc}.
+\end{proof}
+
+\section{Changing the frame at bounded entropy cost}
+\label{sec:shift}
+
+We need a change of variables that adds a prescribed bounded
+matrix to $X$ with a small error. The parallel links to change
+are selected near the top sides of the spatial rectangles.
+Their rotations will depend only on unchanged links. Averaging
+the rotations over many transports makes the rotations at
+neighboring sites close after one connecting edge.
+
+\subsection{The changed links and their transports}
+
+Let $\omega_{a,b}(u)=(1-\operatorname{dist}(u,[a,b]))_+$.
+For a positive $x_1$ edge at
+$x=(x_1,\ldots,x_m,t)$ put
+\begin{equation}\label{eq:profile}
+ h_i(x)=\omega_{4,4}(x_1/L)\,
+ \omega_{4i+1,4i+2}(x_2/L)\,
+ \prod_{j=3}^m\omega_{1,2}(x_j/L)\,
+ \omega_{0,0}(t/L).
+\end{equation}
+These functions are bounded by one, have disjoint positive
+supports and change by at most $C/L$ per step.
+A stem in \eqref{eq:frame} misses them all. The $i$-th rectangle
+meets a positive profile on horizontal links only on its top
+side, where $\sum h_i=L$ exactly by summation of the triangular
+function in $x_1$. Those links are traversed backwards.
+
+For each such edge we describe paths from the root to its
+tail. First go along $x_1$ to $(x_1,0,\ldots,0)$. This leg
+is outside all positive profiles. The rest of the path lies
+in the transverse section with this $x_1$ fixed. Write
+$y=(x_2,\ldots,x_m,t)$. Independently at each level
+$r=0,\ldots,J$, round every coordinate of $y$ to the adjacent
+multiples of $2^r$ with probabilities giving that coordinate
+as the mean. Call the resulting point $Y_r(y)$, so
+$Y_0(y)=y$. In order from $r=J$ down to $r=0$, visit these
+points by coordinate-order paths from the previous point,
+starting at the transverse origin. There are $O(1+\log L)$
+coordinate runs in all. Denote the transport of the whole
+path by $P_x$. Define
+\[
+    A_x(V)=\mathbf E_{\rm round}\,\Ad(P_x^{-1})V,\qquad V\in\g .
+\]
+We use the same construction at neighbors of the supports.
+
+\begin{lemma}\label{lem:couple}
+For $x'=x+\mathbf e_j$ with $j$ transverse, and $U_{xx'}$
+the corresponding link, one has
+\begin{equation}\label{eq:couple}
+   \norm{A_x(V)-\Ad(U_{xx'}) A_{x'}(V)}_{L^2}
+                  \le C|V|/\sqrt\beta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Couple the rounding by the same uniform random number in each
+coordinate and level. Neighboring points disagree after
+rounding at level $r$ with probability $2^{-r}$. One way to
+implement this is to round down after adding the same uniform
+offset in $[0,2^r)$, then keep the resulting multiple.
+Let $r$ be the largest level with a disagreement. It has
+probability at most $2^{-r}$. All coarser parts of the two
+paths agree. After canceling them, the loop closed by the
+neighboring link has diameter $O(2^r)$ and $O(1+r)$ runs.
+For $r=J$ use that the coordinates on these supports are
+$O(L)=O(2^J)$. The action of an adjoint transport differs from
+the identity by at most $C|U-I|$ in operator norm. Hence
+\eqref{eq:runs} and the triangle inequality for the
+\emph{average} of the coupled differences give a bound
+\[
+      \frac{C|V|}{\sqrt\beta}
+         \sum_{r=0}^{J}2^{-r}(1+r)\sqrt{2^r\ell(2^r)}
+      \le \frac{C'|V|}{\sqrt\beta}.
+\]
+The probability enters to the first power because the rotations
+are averaged before taking the field norm.
+\end{proof}
+
+\subsection{Relative entropy and the displacement}
+Let $V=(V_1,\ldots,V_k)\in\g^k$ be a fixed matrix with
+$|V|\le C_0$. For each positive $x_1$ edge $e$ at $x$ put
+\[
+       B_e=\sum_i h_i(x)A_x(V_i),\qquad
+       U'_e=e^{-\alpha B_e}U_e .
+\]
+All other links are unchanged. Let $\Phi_V$ be this map.
+Since every $B_e$ depends only on unchanged links, the map
+preserves product Haar measure and is invertible, with inverse
+$\Phi_{-V}$. All bounds below are uniform for this fixed $C_0$.
+
+\begin{lemma}\label{lem:kl}
+For the periodic laws $\mu_\Lambda$ along the chosen limit,
+\begin{equation}\label{eq:kl}
+       \limsup_\Lambda
+       \KL((\Phi_V)_*\mu_\Lambda\,\Vert\,\mu_\Lambda)
+              \le C(1+L^2/\beta).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:add}
+ \norm{X\circ\Phi_V-X-V}_{L^2}
+       \le C\left((1+\log L)\sqrt{L\ell(L)/\beta}+\alpha L\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $S=\sum_p W(U_p)$ at finite volume. By the change of
+variables the entropy is
+$\beta\E_\Lambda[S(\Phi_V U)-S(U)]$.
+With the exponent multiplied by a real parameter $s$, the first
+derivative of the expectation of the action at $s=0$ vanishes
+by invariance of the integral of $e^{-\beta S(\Phi_{sV}U)}$.
+This uses preservation of the reference measure.
+
+Every affected plaquette has two parallel $x_1$ edges $e,f$
+with tails $x,x'=x+\mathbf e_j$. Write
+$A=B_e$ and $B=\Ad(U_{xx'})B_f$. Up to cyclic order and
+orientation the changed trace is
+\[
+            \Tr\big(e^{s\alpha B}e^{-s\alpha A}U_p\big).
+\]
+Allow an edge to have generator zero if it is outside the
+profiles. By \eqref{eq:couple} and the profile derivatives,
+$\E|A-B|^2\le C(L^{-2}+\beta^{-1})$.
+For $D_s=e^{s\alpha B}e^{-s\alpha A}$, $0\le s\le1$,
+\[
+  |D_s-I|+|D_s'|\le C\alpha|A-B|,\qquad
+  |D_s''|\le C\alpha^2 |A-B|.
+\]
+These follow by differentiating once to put $B-A$ between
+the unitary exponentials and then differentiating again.
+Use $W(D_sU_p)=\tfrac12|D_sU_p-I|^2$ and
+$\E|U_p-I|^2\le C/\beta$. The expected absolute second
+derivative of this weight's action is bounded by
+\[
+       C\alpha^2\E\big[|A-B|^2+|A-B||U_p-I|\big]
+                 \le C\alpha^2(L^{-2}+\beta^{-1}).
+\]
+There are at most $C L^{m+1}$ affected plaquettes. Taylor's
+formula gives \eqref{eq:kl} since
+$\beta L^{m+1}\alpha^2=L^2$. All terms in this comparison are
+continuous local integrals for each fixed $\beta,L$. Thus the
+estimates on their limits suffice for the stated limsup.
+
+For \eqref{eq:add} consider one stem and rectangle.
+Each affected top edge is traversed in reverse. Its factor
+after the change is $U_e^{-1}e^{\alpha B_e}$.
+The first variation at $s=0$ of the rooted holonomy is therefore
+\[
+       \alpha\sum_{e\ {\rm on\ top}}
+             \Ad(T_e)B_e\, U_\Gamma ,
+\]
+where $T_e$ is the unmodified path from the root through
+$U_e^{-1}$ to $x$ and $U_\Gamma=S_z Q_{i,z} S_z^*$.
+The loop $T_e P_x^{-1}$ has $O(1+\log L)$ runs inside a box
+of diameter $O(L)$. By \eqref{eq:runs} the difference between
+$\Ad(T_e)A_x(V_i)$ and $V_i$ has $L^2$ norm at most
+$C(1+\log L)\sqrt{L\ell(L)/\beta}$. The factor $U_\Gamma$
+can be replaced by $I$ at a cost bounded by the same expression
+in each summand before multiplication by $\alpha$. The sum of
+the top profile is $L$, and $\Pi V_i=V_i$.
+The deterministic second derivative of the product has norm
+at most $C(\alpha L)^2$ by counting the differentiated factors.
+Multiply by $\gamma$, and average the paths to obtain
+\eqref{eq:add}.
+\end{proof}
+
+\begin{proposition}[Nondegeneracy]\label{prop:good}
+For all sufficiently large $\beta$,
+\begin{equation}\label{eq:good}
+                    \Pr\{\sigma_{\min}(X)\ge1\}\ge c>0 .
+\end{equation}
+Here $\Pr$ refers to the chosen periodic limit and
+$\sigma_{\min}$ is the smallest singular value.
+\end{proposition}
+
+\begin{proof}
+For any real $k$-by-$k$ matrix $X$ there exists an orthogonal
+matrix $O$ such that $\sigma_{\min}(X+3O)\ge3$. Use the
+two orthogonal factors of a singular value decomposition.
+Choose a fixed finite $1/2$-net of $3O(k)$ in operator norm,
+of size $N_0$. For each finite torus some member $V$ satisfies
+\[
+            \Pr_\Lambda\{\sigma_{\min}(X+V)\ge 5/2\}\ge1/N_0 .
+\]
+For all large $\beta$ the right side of \eqref{eq:add} is
+small uniformly over the net, since $L\le\sqrt\beta$. At
+fixed such $\beta$, the same is true on sufficiently large
+tori along the limit. The changed law therefore gives mass at
+least $1/(2N_0)$ to the closed event in \eqref{eq:good}.
+If the probabilities of an event under two laws are $p,q$,
+their relative entropy in that order is at least
+$p\log(1/q)-\log2$, by the two-set partition. Thus
+\eqref{eq:kl} gives a positive uniform lower bound for the
+original law. The closed-event inequality for weak convergence
+gives \eqref{eq:good}.
+\end{proof}
+
+\begin{remark}
+The entropy argument also works directly for an infinite-volume
+Gibbs law. Condition on the complement of the finitely many
+changed links. Given the complement all generators $B_e$ are
+fixed and the conditional density contains precisely the
+incident plaquette factors, up to normalization. Preservation of
+conditional Haar measure gives the same entropy identity, and
+averaging it over the unchanged complement gives the joint
+relative entropy since that marginal is fixed. Thus this part
+requires only the local Wilson conditional laws and the stated
+rectangle estimates. Applications in other limits would also
+have to supply the transfer and reflection inputs used elsewhere.
+\end{remark}
+
+\section{Returning to the external charge}\label{sec:return}
+
+\begin{lemma}\label{lem:cov}
+There are finitely many bounded Lipschitz functions $f_j$ from
+$\g^k$ to the space of $\rho$ such that
+\[
+ f_j(\Ad(g)X)=\rho(g)f_j(X),\qquad
+ \sum_j |f_j(X)|^2\ge c
+               \quad\text{if }\sigma_{\min}(X)\ge1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Project $X$ in the Euclidean matrix norm onto the closed convex
+operator-norm unit ball. The projection is nonexpansive,
+commutes with left orthogonal transformations, and clips each
+singular value to one. The last assertion follows by reducing
+to a diagonal matrix via the singular value decomposition, for
+which removing off-diagonal entries cannot increase the distance
+or violate the constraint. Hence a matrix with
+$\sigma_{\min}\ge1$ projects into $O(k)$.
+
+The stabilizer in $G$ of each such orthogonal frame is the
+kernel of the adjoint action, equal to $\Zc$ by connectedness.
+Any nonzero vector in the space of $\rho$ can consequently
+be prescribed at this frame for an equivariant function on its
+compact orbit. Extend the function continuously to the ball,
+approximate uniformly by polynomials, then average equivariantly
+over $G$. The resulting polynomial is still nonzero at the
+frame if the error was small enough. A finite cover of $O(k)$
+and compactness give the lower bound for a finite family.
+These polynomials are Lipschitz on the ball. Compose with the
+projection.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Proposition~\ref{prop:good} some $f_j(X)$ has expected
+squared norm bounded below by a positive constant. All the
+functions are uniformly bounded. By Lemma~\ref{lem:inc} and
+the equivariant Lipschitz property, the same vector has
+one-step increment bounded in squared mean by $C/L$.
+It is continuous, local and supported in the required half
+strip. Lemma~\ref{lem:reduce} proves both assertions.
+\end{proof}
+
+
+\begin{remark}[Disconnected groups]
+Both constructions extend to compact matrix groups with
+$\rho$ trivial on $\ker(\Ad)=C_G(G^\circ)$, the centralizer of
+the identity component. Indeed the only use of connectedness
+in the frame argument is the stabilizer computation in
+Lemma~\ref{lem:cov}. Commuting with all exponentials is
+equivalent to commuting with the entire identity component.
+The Gaussian estimates below use only the local Haar volume near
+the identity and faithfulness away from it, which remain valid.
+If the Lie algebra is zero, the stated condition allows only
+trivial probes. The center alone may be a smaller subgroup
+than $\ker(\Ad)$ for a disconnected group.
+\end{remark}
+
+\section{A second construction from small curvatures}
+\label{sec:maxwell}
+
+We give another route to \eqref{eq:local}. It yields the
+weaker exponent $1/(d+3)$ in place of $a_d$. It uses
+integration by parts and the elementary plaquette and strip
+estimates, without the change of variables of Section~\ref{sec:shift},
+the estimate for general rectangles, or the polynomial
+increment bound. This also identifies the Gaussian field
+against a class of slowly varying tests.
+
+\subsection{Two elementary inputs}
+
+Here is an independent derivation of the plaquette estimate.
+Put $r_\beta=\int_G e^{-\beta W(g)}\dd g$. The quadratic
+minimum at the identity gives $r_\beta\le C\beta^{-k/2}$
+for $\beta\ge1$. On a torus with $N$ vertices and time period
+$T$, the partition function satisfies
+\[
+ e^{-C N}\beta^{-k((d-1)N+1)/2}\le Z_\Lambda(\beta)
+         \le r_\beta^{(d-1)N(1-1/T)} .
+\]
+For the lower bound fix a spanning tree to the identity and
+restrict every other link to a ball of radius $\beta^{-1/2}$.
+All plaquette actions times $\beta$ are bounded there. For the
+upper bound use temporal gauge off the closing seam. Retain
+only the temporal plaquette factors off the seam and integrate
+the resulting spatial-link chains. Both gauge choices preserve
+the Haar integrations on the remaining links. For $\beta\ge2$,
+convexity gives
+\[
+ \frac{\beta}{2}\E_\Lambda\sum_p W(U_p)
+       \le \log Z_\Lambda(\beta/2)-\log Z_\Lambda(\beta).
+\]
+Divide by $N$ and let all periods diverge at fixed $\beta$.
+Translation invariance and nonnegativity give
+$\E|U_p-I|^2\le C/\beta$ for each orientation. By separate
+log convexity this implies
+$\E|U_{\partial[1,n]}-I|^2\le C n/\beta$.
+
+Use lattice differential forms on $\Z^d$ with the forward
+difference $\nabla_j v(x)=v(x+\mathbf e_j)-v(x)$ and exterior
+derivative $\dd$ obtained by antisymmetrizing these differences.
+Let $\dd^*$ be the adjoint in counting measure with one copy
+of each increasing index tuple. The nonnegative Laplacian
+$\Delta=\dd\dd^*+\dd^*\dd=\sum\nabla_j^*\nabla_j$ acts
+componentwise. Forms below have values in the real space $\g$.
+Use the symbol $\ip{\cdot}{\cdot}$ also for sums of the pointwise
+inner products.
+
+For each vertex $x$ let $P_x$ now denote the deterministic
+path from the origin going first in time and then in spatial
+coordinate order, and write $T_x=U_{P_x}$. For an increasing
+coordinate plaquette $p$ at $x$ put
+\[
+ B_p=\sqrt\beta\,\Pi[T_x(U_p-I)T_x^{-1}],\qquad
+ B(f)=\ip{B}{f},\qquad v(x)=(1+|x|_1)^{1/2}.
+\]
+We use $v(e),v(p)$ for the weights at base vertices. The
+preceding estimates give $\sup_p\norm{B_p}_{L^2}\le C$ and
+\begin{equation}\label{eq:tree}
+ \norm{T_x U_{xy} T_y^{-1}-I}_{L^2}
+                 \le C v(x)/\sqrt\beta
+\end{equation}
+for adjacent vertices. Indeed, moving the final link to its
+place in coordinate order costs at most $d-1$ strips of width
+one and length at most $1+|x|_1$.
+
+\subsection{Closure and integration by parts}
+
+For a three-cell $b$ one has
+\begin{equation}\label{eq:closed}
+               \E|(\dd B)_b|\le C v(b)/\sqrt\beta .
+\end{equation}
+To see this, transport all six oriented face products to a
+common cube vertex along paths of bounded length in the cube.
+The paths and an ordering can be chosen so that their ordered
+product is the identity. Indeed, compare the three-step path
+through the cube in increasing coordinate order with the one
+in decreasing order. Interchanging adjacent steps in the two
+orders of swaps $121$ and $212$ gives two factorizations of
+the same path difference, using the six faces with the boundary
+signs when one factorization is inverted. Each face is conjugated
+by the path preceding the swap. Subtracting the identity from
+each factor and retaining the linear terms leaves an error
+bounded by a constant times the sum of the squared face
+deviations. After multiplication by $\sqrt\beta$ the expected
+error is $O(\beta^{-1/2})$. Replacing the short connectors with
+the prescribed root transports costs $O(v(b)/\sqrt\beta)$ by
+\eqref{eq:tree}, Cauchy--Schwarz and the uniform second moments.
+Projection commutes with conjugation and takes inverse face
+deviations to minus the original ones. This gives
+\eqref{eq:closed}.
+
+For a positive link $e=xy$ and $H\in\g$, differentiate by
+multiplying $U_e$ on the left by
+$T_x^{-1}e^{sH/\sqrt\beta}T_x$ if $P_x$ avoids $e$.
+Otherwise multiply on the right by
+$T_y^{-1}e^{sH/\sqrt\beta}T_y$. In this latter case $P_x$
+ends with the reverse of $e$. Indeed the coordinate of $x$
+along the link is negative and all later coordinates in the
+path order are zero, since the traversed edge already has the
+final transverse coordinates. Thus $P_y$ avoids $e$. Denote the
+derivative at zero by $\mathcal D_e(H)$. It has zero divergence
+for Haar measure. Let $a$ be the one-form supported on $e$
+with value $H$. With $\mathcal S=\beta\sum_p W(U_p)$, where
+only the incident terms are differentiated, we have
+\begin{align}
+ \E|\mathcal D_e(H)\mathcal S-B(\dd a)|
+    &\le C |H|v(e)/\sqrt\beta,\label{eq:ibp-action}\\
+ \E|\mathcal D_e(H) B_p-(\dd a)_p|
+    &\le \frac{C |H|}{\sqrt\beta}
+     \left[v(e)\id_{\{e\subset\partial p\}}+
+                \id_{\{e\in P_{\mathrm{base}(p)}\}}\right].\label{eq:ibp-field}
+\end{align}
+Here $P_{\mathrm{base}(p)}$ means the path to the base of $p$ and membership
+of a link ignores its orientation. For the first formula, in
+each incident trace cycle the product to the differentiated
+endpoint. The derivative there is the signed inner product
+with $\sqrt\beta\,\Pi(U_p-I)$ in that frame, since
+$H^*=-H$. The change to the prescribed frame is a product
+of at most four discrepancies of \eqref{eq:tree}. Apply
+Cauchy--Schwarz to each discrepancy times the scaled face
+deviation. For the second formula, a hit on the face gives
+the signed insertion of $H$, up to these same frame changes
+and replacement of a unitary face by $I$. A hit on a path
+to the base gives a commutator of size at most
+$C|H||B_p|/\sqrt\beta$. These observations prove both bounds.
+All the derivative identities for a fixed finite support can
+first be used on large tori and then passed to the limit.
+
+Suppose $f$ is a finitely supported two-form in a box of
+radius $C L$ and
+\[
+ f=\dd a+\dd^*b,\qquad
+ \norm{a}_{1,v}+\norm{b}_{1,v}<\infty,\qquad
+ \norm{u}_{1,v}=\sum_x v(x)|u(x)|.
+\]
+The exact and coexact terms are orthogonal in $\ell^2$.
+Let $P$ denote orthogonal projection onto the closure of the
+exact two-forms, so $P f=\dd a$. Then
+\begin{align}
+ \left|\E e^{\ii B(f)}-e^{-\norm{P f}_2^2/2}\right|
+ \le\frac{C}{\sqrt\beta}\left[
+     (1+\norm{f}_\infty)\norm{a}_{1,v}
+       +\norm{b}_{1,v}
+       + L\norm{a}_\infty\norm{f}_1\right].
+ \label{eq:char}
+\end{align}
+Indeed, write $\varphi(t)=\E e^{\ii t B(f)}$ and apply
+integration by parts to $e^{\ii t B(f)}$ with
+$\mathcal D=\sum_e\mathcal D_e(a_e)$. The identity
+$\E[(\mathcal D\mathcal S)e^{\ii t B(f)}]
+=\ii t\,\E[(\mathcal D B(f))e^{\ii t B(f)}]$ holds for finite
+$a$ and extends by absolute summability. Replace the two
+derivatives by $B(\dd a)$ and $\ip{\dd a}{f}=\norm{P f}_2^2$
+using \eqref{eq:ibp-action}--\eqref{eq:ibp-field}. The path
+errors use $\sum_{e\in P_x}|a_e|\le C L\norm{a}_\infty$ for
+the base vertices in the support. Also
+$\E|B(\dd^*b)|\le C\norm{b}_{1,v}/\sqrt\beta$ by
+\eqref{eq:closed}. Thus
+$|\varphi'(t)+t\norm{P f}_2^2\varphi(t)|$ is bounded by the
+right side of \eqref{eq:char} throughout $0\le t\le1$.
+Integration with the nonnegative damping coefficient proves
+the estimate.
+
+\subsection{Spatial smearing and a Gaussian limit}
+
+In this section take $L$ to be a new integer scale.
+Choose $k$ real smooth functions $\phi_i$ with nonempty,
+pairwise disjoint compact supports in the positive spatial
+orthant, away from its boundary. On spatial $12$ plaquettes
+at $t=0$ use the real coefficients
+\[
+         f_i(x)=L^{5-d/2}\nabla_1^4 [\phi_i(x/L)] ,
+         \qquad x\in\Z^m .
+\]
+They vanish on all other faces. Write
+$Y_i=\sum_x f_i(x)B_{12}(x,0)$, $Y=(Y_i)_{i=1}^k$.
+For a tuple $\xi=(\xi_i)\in\g^k$ set $f=\sum_i\xi_i f_i$.
+We record the bounds used in \eqref{eq:char} for this form
+and also for the forms obtained by a single additional spatial
+difference, a fixed shift and reassignment of face orientations.
+Use $j=0,1$ respectively for these two cases. With
+$\mathcal G=\Delta^{-1}f$, $a=\dd^*\mathcal G$, $b=\dd\mathcal G$, the estimates are
+\begin{align}
+ \norm{f}_1&\le C|\xi|L^{d/2-j},&
+ \norm{f}_\infty&\le C|\xi|L^{1-d/2-j},\nonumber\\
+ \norm{a}_{1,v}+\norm{b}_{1,v}
+     &\le C|\xi|L^{d/2+3/2-j},&
+ \norm{a}_\infty&\le C|\xi|L^{2-d/2-j} .
+ \label{eq:greens}
+\end{align}
+The first row follows by counting $O(L^{d-1})$ spatial
+sites and using the derivatives of the fixed functions.
+
+For the second row use the heat kernel $p_s=e^{-s\Delta}\delta_0$.
+For any product $\partial^r$ of $r$ lattice differences,
+\[
+ \norm{\partial^r p_s}_1\le C_r(1+s)^{-r/2},\qquad
+ \norm{\partial^r p_s}_{1,v}\le C_r(1+s)^{1/4-r/2}.
+\]
+For $r=1$ represent the kernel as the law of the differences
+of independent pairs of Poisson variables of mean $s$.
+A shift in one direction has the same effect on test
+expectations as weighting the corresponding Poisson variable
+$N$ by $N/s$. Cauchy--Schwarz with
+$\E(N/s-1)^2=1/s$ and $\E v^2\le C(1+\sqrt{s})$
+gives both estimates for $s\ge1$. Bounded times follow by
+the moment bound alone. For higher orders convolve $r$
+copies at time $s/r$ and use $v(x+y)\le v(x)+v(y)$.
+
+Use $\mathcal G=\int_0^\infty p_s*f\,\dd s$. Up to time $L^2$
+put one derivative on $p_s$ and use the first row of
+\eqref{eq:greens} for $f$, whose support has $v\le C\sqrt L$.
+Above $L^2$ move the four differences in direction one to
+the kernel as well, using the order-five bound and the
+same estimates for the undifferenced input with an extra
+factor $L^4$. In the weighted convolution sum put $v$ on
+each factor in turn. Integrating the displayed powers of
+$1+s$ gives the second row. The order-four bound gives
+absolute convergence also for $\mathcal G$ itself and
+$\Delta\mathcal G=f$ follows by integration. It follows from
+\eqref{eq:char} that the characteristic function error is
+at most
+\begin{equation}\label{eq:scaled-error}
+       C(|\xi|+|\xi|^2)L^{(d+3)/2-j}/\sqrt\beta ,
+\end{equation}
+since $L\norm{a}_\infty\norm{f}_1\le C|\xi|^2 L^{3-2j}$
+and $d\ge3$.
+
+For $j=0$ the variance $\norm{P f}_2^2$ converges to a
+positive definite quadratic form in $\xi$. Indeed, with the
+Fourier convention $e^{-\ii p\cdot x}$, let
+$\lambda_i(p)=4\sin^2(p_i/2)$. The symbol of $\dd$ is exterior
+multiplication by the vector $(e^{\ii p_i}-1)_i$. Thus
+$\dd\dd^*/\Delta$ on the $12$ coordinate has diagonal entry
+$(\lambda_1+\lambda_2)/\sum_{i=1}^d\lambda_i$ away from zero.
+Rescaling all momenta by $p=q/L$ yields the limiting variance
+\begin{equation}\label{eq:gauss}
+ \int_{\R^m\times\R}
+   \frac{q_1^2+q_2^2}{|q'|^2+q_t^2}\,
+   q_1^8\left|\sum_i \xi_i\widehat\phi_i(q')\right|^2
+                      \frac{\dd q'\,\dd q_t}{(2\pi)^d}.
+\end{equation}
+Here $q'$ denotes the spatial momentum. The scaled Fourier
+sums $L^{-m}\sum_x\phi_i(x/L)e^{-\ii q'\cdot x/L}$
+converge to $\widehat\phi_i(q')$ and decay faster than any
+fixed inverse power uniformly in the rescaled frequency cube,
+by summation by parts. Use
+$\lambda_i(q/L)\asymp q_i^2/L^2$ in that cube and integrate
+the majorant in $q_t$ to justify the limit. The integral is
+positive for $\xi\ne0$ because the $\phi_i$ are linearly
+independent. Together with \eqref{eq:scaled-error}, this proves
+a Gaussian limit when $L\to\infty$ and $L^{d+3}/\beta\to0$.
+The fourth differences suppress the zero mode. The argument
+makes no assumption on a possible constant curvature component.
+
+\subsection{Recovering a local vector}
+
+Take $L=\lfloor\eps\beta^{1/(d+3)}\rfloor$ for a small fixed
+$\eps>0$. Choose a smooth nonnegative test, bounded by one,
+supported in a compact subset of
+$\{\sigma_{\min}(Y)>1\}$ and positive somewhere. Its expectation
+under the Gaussian of covariance \eqref{eq:gauss} is positive.
+Fourier inversion and \eqref{eq:scaled-error} with $j=0$
+bound the difference between its expectation on $Y$ and that
+on the Gaussian with the finite-$L$ variance $\norm{P f}_2^2$
+by $C\eps^{(d+3)/2}$. The Fourier transform of the test has
+integrable polynomial moments. Thus for sufficiently small
+fixed $\eps$ and large $\beta$,
+$\Pr\{\sigma_{\min}(Y)>1\}\ge c>0$.
+
+Let $Z=Y(1)-Y(0)$ with transport back to the root. This is
+the ordinary difference of the two smeared rooted curvature
+fields because the chosen paths go first in time. By
+\eqref{eq:closed}, $\ip{\xi}{Z}$ differs in $L^1$ by at most
+$C|\xi| L^{(d+1)/2}/\sqrt\beta$ from $B(\widetilde f)$
+for a sum of forms of type $j=1$. In fact, in each $t12$
+cube replace the time difference of the $12$ curvature by
+the two spatial differences of the time-space curvatures and
+sum by parts in space. The error bound is
+$C\sqrt{L/\beta}\norm{f}_1$. By \eqref{eq:greens},
+$\norm{P\widetilde f}_2^2\le\norm{\widetilde f}_2^2
+\le C|\xi|^2/L$. Using \eqref{eq:scaled-error} with $j=1$
+we conclude
+\[
+      \left|1-\E e^{\ii\ip{\xi}{Z}}\right|
+                 \le C(|\xi|+|\xi|^2)/L .
+\]
+Integrate this estimate against the standard Gaussian law of
+$\xi$. It yields $\E\min\{1,|Z|^2\}\le C/L$, since
+$1-e^{-|Z|^2/2}$ dominates a constant times that minimum.
+Using Lemma~\ref{lem:cov} on $Y$ now supplies a bounded local
+vector of positive mean squared norm with the increment in
+\eqref{eq:local}. Its support stays in $x_1\ge0$ at large $L$.
+Lemma~\ref{lem:reduce} proves the two conclusions at this
+second rate.
+
+\paragraph{Finite checks.}
+The programs in \path{checks/neutral} check the path probabilities,
+the signs in the profile shifts, noncommuting $SU(2)$ rotations,
+and discrete Fourier and exterior-derivative identities on small
+grids. The calculations test the finite formulas. They do not
+establish the estimates at unbounded scale.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{N} R.~Nissim,
+\href{https://github.com/rn9801/Perimeter-law-lower-bound-for-center-neutral-Yang-Mills-theories/blob/main/paper/main.pdf}{Perimeter
+law lower bound for center-neutral Yang--Mills theories},
+preprint (2026).
+\bibitem{E} H.~G.~Evertz, K.~Jansen, H.~A.~Kastrup,
+K.~Fredenhagen and M.~Marcu,
+\href{https://doi.org/10.1016/0370-2693(87)90542-9}{Proof of
+universal perimeter law behaviour of the Wegner--Wilson loop
+in nonabelian lattice gauge theories with Higgs fields},
+\emph{Phys. Lett. B} \textbf{194} (1987), 277--282.
+\bibitem{F} \emph{Rectangular Wilson loops and small electric-flux
+energies on spatial tori}, companion research draft,
+\path{notes/flux.tex}.
+\bibitem{O} \emph{The straight Wilson line and the local static
+spectrum}, companion research draft, \path{notes/overlap.tex}.
+\bibitem{S} \emph{Screening and the dependence of Wilson string
+tension on the center character}, companion research draft,
+\path{notes/screening.tex}.
+\end{thebibliography}
+\end{document}

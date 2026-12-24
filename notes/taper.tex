@@ -1,0 +1,792 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\bR}{\mathbb R}
+\newcommand{\bZ}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tp}{\mathsf T}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\calS}{\mathcal S}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A translation-invariant Wilson state with diagonal reflection positivity}{Diagonal reflection positivity}
+
+\begin{abstract}
+For a compact matrix gauge group, at any fixed positive Wilson
+parameter, we construct a translation-invariant Gibbs measure
+that is reflection positive in all coordinate directions and in
+the two diagonals of a prescribed coordinate plane. We let the
+coupling decrease logarithmically in that plane while the remaining
+dimensions are periodic. An entropy estimate uses the absolute sum
+of a planar Laplacian and makes unit shifts of the entire measure
+small in total variation. We obtain the same limit with a specified
+reflection through sites or through bonds at the center of the
+approximation. This gives useful conditional independence and
+positive kernel representations. We also show how to turn a
+one-step estimate for a local open transport into a lower bound
+on the ordinary square Wilson loop, with no spectral overlap
+factor. We do not establish uniqueness among Gibbs states or a
+continuum limit.
+\end{abstract}
+
+\section{Result and applications}
+
+Fix an integer $m\ge2$, a compact subgroup $G\subset U(d)$ and
+$\beta>0$. For a directed nearest-neighbor link of $\bZ^m$ write
+$U_e\in G$ and set $U_{-e}=U_e^{-1}$ on the reversed link.
+Use one normalized Haar reference measure per positive link.
+The action and weight per elementary plaquette are
+\[
+  S(g)=1-d^{-1}\operatorname{Re}\Tr g=\tfrac12|I-g|^2,\qquad
+  |M|^2=d^{-1}\Tr M^*M,\qquad w(g)=e^{-\beta S(g)}.
+\]
+Here $g$ is the product of links along the boundary of the
+plaquette. We use path order from left to right. A Gibbs state
+means that the conditional density on each finite set of links
+is proportional to the product of all incident plaquette weights.
+
+A reflection $\theta$ acts geometrically on links, with the
+orientation convention above. Reflection positivity means
+invariance together with
+\[
+                 \E\ip{F\circ\theta}{F}\ge0
+\]
+for each continuous function $F$ of finitely many links lying
+in a closed half-space. One can use arbitrary finite-dimensional
+complex Hilbert spaces with the inner product conjugate-linear
+in its first slot. At a wall through links, only links with
+both ends on the specified side are used.
+
+\begin{theorem}\label{thm:existence}
+Choose one pair of coordinates $x,z$. There exists a Gibbs state
+$\mu$ on $\bZ^m$ with the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item It is gauge invariant and invariant under every lattice
+translation, coordinate sign change and the exchange $x\leftrightarrow z$.
+\item It is reflection positive for every coordinate wall
+through sites or through links and for every wall
+$x+z=k$ or $x-z=k$, $k\in\bZ$.
+\item For each of those walls the state is a local limit of
+finite systems symmetric in that wall, with the exact weight
+$w$ on every fixed finite region eventually. The finite systems
+can depend on the wall, with the same limiting state.
+\end{enumerate}
+\end{theorem}
+
+In fact the other $m-2$ coordinates can be permuted among themselves.
+The result selects a state for a \emph{specified pair}. We do not
+claim that the same state is obtained for every pair or that it
+equals the ordinary periodic limit. In particular this distinction
+matters when other work imposes a common infinite-volume limit for
+more than one family of boundary conditions.
+
+\begin{proposition}\label{prop:steps}
+For $\mu$ from Theorem~\ref{thm:existence} the following
+properties of the approximating systems are available.
+\begin{enumerate}[label=(\roman*)]
+\item For a coordinate wall through sites, conditional on the
+tangential links at the wall and, when periodic, those at the
+opposite wall, the two sides are independent and have identical
+laws after reflection.
+\item Across a chosen step in any coordinate direction set the
+normal crossing links to the identity by the change on one end
+layer determined by those links, as in Section~\ref{sec:cuts}.
+For a fixed finite set of distinct unoriented tangential links,
+choose matching orientations on the two adjacent layers.
+On these pairs $X_i,Y_i$ the resulting joint law,
+in sufficiently large approximating systems centered at the step,
+has density
+\begin{equation}\label{eq:step}
+ R(X,Y)\prod_i \exp\!\left(-\frac\beta2|X_i-Y_i|^2\right)
+\end{equation}
+in product Haar measure. The bounded continuous kernel $R$ is
+pointwise nonnegative and positive semidefinite.
+\end{enumerate}
+The same form holds in the limiting state. With $N$ the number
+of faces incident to the selected variables in the two layers,
+one may impose $e^{-2\beta N}\le R\le e^{2\beta N}$.
+\end{proposition}
+
+Let $\sigma:G\to U(D)$ be a continuous probe representation,
+$\tr=D^{-1}\Tr$. Select any two different axes as space and time.
+For $s\ge1$ place the ends of the spatial segment at $0,s$ and
+let $L_0,L_s$ be the transports in $\sigma$ on the two time
+lines from $0$ to $n$. For a continuous local matrix function
+$F$ of one spatial slice write $F_j$ for its translate to time
+$j$ and set
+\begin{equation}\label{eq:R}
+ R_F(n)=\E_\mu\tr\big(F_0 L_s F_n^* L_0^*\big).
+\end{equation}
+For the straight spatial transport $F$ this equals the rectangular
+Wilson expectation $w_\sigma(s,n)$. A side of length zero gives
+$w_\sigma=1$.
+
+\begin{theorem}\label{thm:source}
+For all ordered pairs of distinct axes, $R_F(n)$ is nonnegative,
+nonincreasing and log convex for $n\ge0$. The rectangular
+expectations are strictly positive and separately nonincreasing
+and log convex in both side lengths. The limits
+\begin{equation}
+\begin{gathered}
+ q_\sigma(s)=\lim_{n\to\infty} w_\sigma(s,n)^{1/n},
+       \qquad V_\sigma(s)=-\log q_\sigma(s),\\
+ \Sigma_\sigma=\lim_{s,n\to\infty}
+                 \frac{-\log w_\sigma(s,n)}{sn}
+       =\inf_{s\ge1}V_\sigma(s)/s
+\end{gathered}
+ \label{eq:area}
+\end{equation}
+exist, $V_\sigma(s)$ is nondecreasing, and $V_\sigma(s)/s$ is
+nonincreasing. Every $F$ as above satisfies
+\begin{equation}\label{eq:bound}
+ 0\le R_F(n+1)\le q_\sigma(s)R_F(n)\qquad(n\ge0).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Two diagonal cuts]\label{cor:double}
+Choose $x$ as space and $z$ as time, or the reverse.
+If $F$ is supported at time zero between the two endpoints in
+the space coordinate, then
+\begin{equation}\label{eq:double}
+         R_F(s)^2\le w_\sigma(s,s)\,\E_\mu\tr[(F^*F)^2] .
+\end{equation}
+The transverse coordinates of the support can be arbitrary.
+If $\|F\|_{\op}\le1$ pointwise, the last factor is at most $R_F(0)$,
+and in particular $w_\sigma(s,s)\ge R_F(s)^4$.
+Suppose for each integer $1\le s\le B$ such a contraction
+satisfies $R_F(0)\ge e^{-\eta}$ and
+$R_F(1)\ge e^{-\eta}R_F(0)$, where $B\ge1$ is an integer.
+Then for all $r,t\ge1$,
+\begin{equation}\label{eq:all}
+ w_\sigma(r,t)\ge
+       \exp\{-3\eta (r+t+rt/B)\}.
+\end{equation}
+\end{corollary}
+
+\subsection{Relation to earlier results}
+
+The positive transfer matrix and the use of reflections in the
+analysis of static potentials are classical
+\cite{luscher,bachas}. Reflections across a diagonal appear, for
+example, in the work of Evertz et al.~\cite{evertz} and the recent
+center-neutral argument of Nissim~\cite{nissim}. On a usual even
+periodic square the reflection which exchanges the coordinates
+acts on the opposite diagonal by a half-period shift. Positivity
+for arbitrary observables in one closed half does not follow.
+Taking free boundaries around the desired wall avoids the shift,
+but it is then necessary to justify translations in the limit.
+See also the discussion of diagonal tori in~\cite{biskup}.
+
+We use a slowly varying radial coupling to obtain shifts and
+both types of reflections in the same state. We transfer the
+comparison with the straight line from the companion
+note~\cite{overlap} and give a separate argument for
+\eqref{eq:double}. No priority claim is intended.
+
+\section{A small cost for translating the coupling}
+
+Keep the other $m-2$ coordinates on even cycles of common length
+$M\ge 6$, of total cardinality $A_M=M^{m-2}$. For $m=2$ use
+$A_M=1$. The $x,z$ coordinates range freely over $\bZ^2$.
+Assign to every face $p$ its center $c_p$ projected onto
+these two coordinates. Depending on orientation, these points
+form one of four translates of $\bZ^2$ by half-integers. For
+an integer $R\ge8$ define the continuous radial function
+\begin{equation}\label{eq:taper}
+ q_R(y)=
+ \begin{cases}
+  1,& |y|\le R,\\
+  \displaystyle\frac{\log(R^2/|y|)}{\log R}, & R<|y|<R^2,\\
+  0,& |y|\ge R^2 .
+ \end{cases}
+\end{equation}
+Here $|y|$ is Euclidean length. Let $\mu_{M,R}$ have density
+\[
+ \frac{1}{Z_{M,R}}\exp\!\left(-\beta\sum_p q_R(c_p)S(U_p)\right)
+\]
+in product Haar measure. Only finitely many links are involved.
+One can take any sufficiently large open square in $x,z$,
+extending with unused Haar links when comparing translations.
+
+Write $\mathcal D$ for the four unit vectors in the plane and
+$\Delta q(y)=\sum_{e\in\mathcal D}(q(y+e)-q(y))$.
+
+\begin{lemma}\label{lem:lap}
+Uniformly in $\alpha\in[0,1)^2$,
+\begin{equation}\label{eq:lap}
+         \sum_{y\in\alpha+\bZ^2}|\Delta q_R(y)|
+                     \le C/\log R .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The number of sites within distance one of the circle of radius
+$r\ge 2$ is at most $Cr$, by enclosing their disjoint unit squares
+in a slightly thicker annulus. For $r=R,R^2$ each incident
+difference there is at most $C/(r\log R)$, by the radial derivative
+bound on the nonconstant piece. Elsewhere the stencil lies inside
+a region on which $q_R$ is smooth. The constant pieces contribute
+zero. On the nonconstant piece the continuous Laplacian vanishes.
+Taylor expansion in opposite pairs of directions through third
+order therefore leaves a bound $C|y|^{-4}/\log R$. Sum over unit
+annuli to obtain \eqref{eq:lap}.
+\end{proof}
+
+For $\nu=\mu_{M,R}$ let $\nu_e$ be the measure obtained by
+translating the profile to $q_R(\cdot-e)$. Use
+$\KL(\nu\Vert\pi)=\int\log(\dd\nu/\dd\pi)\,\dd\nu$.
+
+\begin{lemma}\label{lem:shifts}
+One has
+\begin{equation}\label{eq:entropy}
+ \sum_{e\in\mathcal D}\KL(\nu\Vert\nu_e)
+       =\beta\sum_p\Delta q_R(c_p)\,\E_\nu S(U_p)
+       \le C_m\beta A_M/\log R .
+\end{equation}
+For $e\in\mathcal D$ let $\nu_{e/2}$ be the measure with profile
+$\tfrac12(q_R(\cdot)+q_R(\cdot-e))$. Then
+\begin{equation}\label{eq:center}
+ \KL(\nu\Vert\nu_{e/2})\le\tfrac12\KL(\nu\Vert\nu_e).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Integer translations preserve the normalizing integral in the
+Haar reference measure. Thus
+\[
+ \KL(\nu\Vert\nu_e)=\beta\sum_p
+   (q_R(c_p-e)-q_R(c_p))\,\E_\nu S(U_p).
+\]
+Add the four terms before taking absolute values. For each
+of $\binom m2$ orientations the sum over centers has multiplicity
+$A_M$. Use $0\le S\le2$ and Lemma~\ref{lem:lap}. For the last
+claim let $f,f_e$ be the two densities. The new density is
+$\sqrt{ff_e}/H$ where $H=\int\sqrt{ff_e}\le1$ by
+Cauchy--Schwarz. The entropy difference between the two sides
+of \eqref{eq:center} is $\log H\le0$.
+\end{proof}
+
+Take even $M\to\infty$ and, for instance,
+$R=\lceil\exp(M^m)\rceil$. By nonnegativity of each entropy
+and Pinsker's inequality
+$\|\nu-\pi\|_{\TV}\le\sqrt{\KL(\nu\Vert\pi)/2}$, the variation
+distance to each of the four translates tends to zero.
+The same holds for each fixed integer shift by the triangle
+inequality, and for each of the half-step profiles in
+\eqref{eq:center}. No estimate on spatial decay of correlations
+has been used.
+
+By compactness take a local weak limit along a subsequence.
+For example extend periodic configurations to the full lattice
+and use compactness of the countable product. Each local limit
+is invariant under all translations by the estimates just given
+and exact transverse translations. The remaining symmetries in
+Theorem~\ref{thm:existence}(i) hold on the cylinders. For gauge invariance,
+the transformation on the vertices of a fixed local test can
+eventually be prescribed on the cylinder and extended periodically. A fixed set of links and all its incident plaquettes
+are eventually unwrapped and have the full Wilson weights.
+The conditional integration operator for this set sends each
+continuous local observable to another continuous local
+observable, since its denominator is bounded away from zero.
+The identity for its expectation therefore passes to the limit.
+This proves the Gibbs assertion.
+
+\section{Symmetries at the cuts}\label{sec:cuts}
+
+For reflections of the $x,z$ plane that fix the origin and
+preserve the lattice use the original radial profile. A
+translated wall through sites, including any $x\pm z=k$, can be
+handled by an integer translate of the profile. For a wall
+$x=1/2$ or $z=1/2$ use \eqref{eq:center} with the appropriate
+unit vector. This profile is exactly symmetric about the given
+wall. Translate to handle other half-integers. Along any remaining
+coordinate there is exact reflection symmetry both through sites
+and through bonds. These choices have one and the same limit by
+Section~2. All finite calculations can be made with finitely many
+variables on a reflection-invariant set including the supports
+of the density and the tests. Extra Haar links cause no change.
+
+For a reflection through sites in a coordinate direction, hold
+fixed the tangential links of the wall and also the opposite wall
+if the direction is periodic. No plaquette uses a link strictly
+on one side and a link strictly on the other side. Each factor
+apart from wall factors can be assigned to one of the two sides.
+The conditional distribution is the product of two copies of the
+same law in reflected coordinates. This proves positivity and
+Proposition~\ref{prop:steps}(i).
+
+Now use a wall crossing bonds. The two halves have disjoint
+vertex sets. Average any two half-observables over the gauge
+groups in their own halves. This leaves their paired integral
+unchanged by gauge invariance, and commutes with reflection.
+One can now set each normal crossing link to the identity.
+Indeed for fixed crossing variables a gauge change on one end
+layer does this, and only translates all other Haar variables on
+the left and right. In a periodic direction do the same at the
+opposite cut, whose vertices are disjoint. The discarded factors
+of Haar measure integrate to one. Before inserting tests the
+gauge-fixed density is, up to normalization, of the form
+\begin{equation}\label{eq:pair}
+ D(P)D(Q)\prod_i
+ \exp\left(-\tfrac\beta2 q_i|P_i-Q_i|^2\right).
+\end{equation}
+Here $P,Q$ are the two half configurations in matching coordinates,
+$i$ runs over matched tangential links at either cut, $q_i\in[0,1]$
+is the profile at the intervening plaquette and $D$ is the same
+positive weight in either half. Terms with zero coefficient can
+be omitted. The factors are positive semidefinite kernels, e.g.\
+by the characteristic function of a centered Gaussian on the
+real matrix space. The product is positive semidefinite, as is
+seen by tensoring the features. This proves reflection positivity
+for the averaged observables and hence for the originals.
+
+To obtain \eqref{eq:step}, leave the matched links of interest
+fixed, remove their Gaussian factors and integrate out the other
+variables in \eqref{eq:pair}. In the product feature map this
+integrates the same vector-valued function on the two sides.
+The resulting kernel is positive semidefinite. Continuity and
+pointwise positivity follow from the original scalar factors
+and the compact integration domains. Eventually every selected
+factor has $q_i=1$. Condition on the remaining variables $Z$ after
+the change of gauge. Write $K$ for the displayed Gaussian product
+in \eqref{eq:step} and $D_Z$ for the rest of the factors incident
+to these variables. The conditional density is
+$K D_Z/\int K D_Z$, integrating in the selected variables.
+Both $D_Z$ and the denominator lie in $[e^{-2\beta N},1]$.
+Averaging $D_Z/\int K D_Z$ over the marginal of $Z$ gives $R$,
+with the claimed bounds. For fixed list and $\beta$, continuity
+of the finitely many factors on compact sets gives uniform
+equicontinuity, independently of the system size. A subsequential
+uniform limit is positive semidefinite and represents the local
+gauge-fixed marginal in $\mu$, since the specified changes on
+either of the selected layers use only local links. This proves
+Proposition~\ref{prop:steps}(ii).
+
+For a diagonal reflection, hold fixed all links on the wall.
+Only $xz$ plaquettes can straddle it. Such a plaquette has
+opposite vertices fixed by the reflection and its boundary
+splits into two length-two paths between them. Take both paths
+in the same direction between the fixed vertices. Their
+transports $P_i,Q_i$ give exactly the factor in
+\eqref{eq:pair}. The same product of Gram kernels applies, even
+when paths share variables. There is no opposite cut in this
+plane. Integrate over the held links with their positive weight.
+Local weak convergence proves Theorem~\ref{thm:existence}(ii)
+and the preceding construction proves part (iii).
+
+\section{Transfer inequalities without exact translations in the boxes}
+\label{sec:transfer}
+
+For completeness allow an endpoint $F$ with time support $[-a,b]$,
+$a,b\ge0$ integers, and values in a finite-dimensional Hilbert
+space with unitary action $\rho$ of a finite collection of vertex
+groups at time zero. Use the forward time transports $g(i,j)$ at
+these spatial vertices. Let $\theta_n$ reflect time by $t\mapsto n-t$
+and define
+\begin{equation}\label{eq:general}
+ r_F(n)=\E_\mu\ip{F\circ\theta_n}{\rho(g(0,n))^{-1}F},
+                   \qquad n\ge2b .
+\end{equation}
+For $\rho(h)F=\sigma(h_0)F\sigma(h_s)^*$ and the normalized
+Hilbert--Schmidt product this gives \eqref{eq:R} for single-slice
+functions. We do not assume a gauge transformation law for $F$.
+
+\begin{lemma}\label{lem:temporal}
+The sequence $r_F(n)$ is real, nonnegative, bounded and log convex
+on this range. Its root limit is at most $q\in[0,1]$ exactly when
+\begin{equation}\label{eq:closed}
+              r_F(n+1)\le q\,r_F(n)\qquad(n\ge2b).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a reflection center $c$ with $2c$ integral. Put a copy
+$F_i$ at each lower anchor $i$ with $i+b\le\lfloor c\rfloor$,
+using translations of the original word, and a reflected copy
+at $2c-i$. Consider finitely many such anchors. Stop the
+transports of the lower copies at $k=\lfloor c\rfloor$, writing
+\[
+                      H_i=\rho(g(i,k))^{-1}F_i .
+\]
+By unitarity and concatenation the paired integral for anchors
+$i$ and $2c-j$ is
+\[
+    \E\ip{H_j\circ\theta_{2c}}
+             {\rho(g(k,2c-k))^{-1}H_i}.
+\]
+At an integer center the intervening element is the identity.
+Reflection positivity makes the matrix positive semidefinite.
+
+At a half-integer center, work in the finite systems of
+Section~\ref{sec:cuts}. Average each $H_i$ over vertex gauges
+in its half with the factor $\rho(h_k)^{-1}$ multiplying
+$H_i(hU)$, where $h_k$ is the collection of gauge values at the
+transport endpoints on layer $k$. This replacement in both halves
+preserves the paired integral. Indeed the intervening links
+transform by $g\mapsto h_k g h_{k+1}^{-1}$ and the extra unitary
+on the upper vector moves to the lower vector with an adjoint.
+The averaged $H_i$ are covariant at the designated vertices of
+layer $k$. The entire pairing is now invariant under setting the
+crossing links to the identity as in Section~\ref{sec:cuts}.
+Formula \eqref{eq:pair} gives a positive semidefinite matrix,
+and the assertion passes to the limit. This gauge averaging
+step applies even when $i+b=k$.
+
+By translation invariance in the limit the matrix entries are
+$r_F(2c-i-j)$. With $i=j=0$ this gives positivity at every
+allowed separation. Use anchors $0,-1$ with $2c=n-1\ge2b$
+to obtain
+$r_F(n)^2\le r_F(n-1)r_F(n+1)$. The absolute values are at most
+$\sup\|F\|^2$. When all terms are positive their consecutive
+ratios are nondecreasing, bounded by one, and have the same
+limit as the roots, by geometric averaging. A zero forces every
+term after the initial index to vanish, by log convexity in both
+directions. This proves the assertions, including \eqref{eq:closed}.
+\end{proof}
+
+\subsection{Comparison with a straight line}
+
+\begin{proof}[Proof of Theorem~\ref{thm:source}]
+Apply Lemma~\ref{lem:temporal} to the straight line and again
+with the roles of the two coordinates interchanged. This gives
+separate log convexity and monotonicity, since reversing the loop
+conjugates a real expectation. Recall from \cite[Section 4]{overlap}
+that the kernel $w(XY^{-1})$ has strictly positive coefficients
+on every Peter--Weyl block of $G$. In brief, its Gaussian feature
+map makes a vanishing quadratic form imply vanishing of the Fourier
+transform of the corresponding finite measure on real matrix
+space. The frequencies have full support, so continuity and
+uniqueness give the zero measure. Centrality gives the block
+decomposition.
+
+For a single face use a wall crossing its normal bonds. In
+\eqref{eq:pair} its insertion changes one factor to
+$w(XY^{-1})\tr\sigma(XY^{-1})$, up to an immaterial conjugation.
+This is positive semidefinite and its eigenvalue on constants is
+\[
+                 c_\sigma=\int w(g)\tr\sigma(g)\,\dd g>0
+\]
+by the preceding observation on the irreducible summands. Thus
+it dominates $c_\sigma$ times the constant kernel in operator
+order.
+The remaining crossing factors act on disjoint arguments and
+are positive operators. The resulting comparison of the two
+half integrals is therefore valid. Replacing just the unmarked
+scalar weight by one can only increase its integral pointwise.
+Consequently $w_\sigma(1,1)\ge c_\sigma$ in the limit. Separate
+log convexity from a degenerate side gives
+$w_\sigma(s,n)\ge c_\sigma^{sn}$. In addition,
+$-\log w_\sigma(s,n)/(sn)$ is separately nonincreasing in the
+positive lengths, by the same ratio argument starting at zero.
+Taking the infimum in either order gives \eqref{eq:area}.
+Monotonicity of $V_\sigma$ follows directly.
+
+It remains to check that the comparison with arbitrary endpoints
+in \cite[Sections 3--7]{overlap} applies to this state. We detail
+the changes, as knowing just the norm at each finite volume would
+not give \eqref{eq:bound} in a local limit.
+
+\begin{enumerate}
+\item Put the spatial sources on opposite sides of their bisecting
+wall, which crosses bonds at odd separation. Use approximations
+symmetric in this particular wall. Axial gauge on a fixed depth
+from it and endpoint gauge averaging for disjoint time slabs
+are unchanged. On the two sides the scalar weights agree after
+reflection. At a far cut there is either a second wall as in
+Section~\ref{sec:cuts}, or no interaction. The latter corresponds
+to a constant kernel on unused variables. At every bond cut
+the interaction is a tensor product of the single-link Gaussian
+kernels. This includes zero coefficients, which give constant
+kernels. No inversion is needed at a far cut.
+
+\item Fix the endpoint slab and then a sufficiently large integer
+time separation $n$. All weights incident to its two endpoint
+patches are eventually the full $w$, including after reflection
+in time. For odd separation in space the initial comparison
+of \cite[Section 6]{overlap} replaces two disjoint finite lists
+of crossing kernels by Peter--Weyl polynomials. Each replacement
+has bounded relative operator norm after factoring the two
+positive square roots of the original operator, by inversion
+on finitely many full blocks. For even spatial separation the
+corresponding inversion is on the two sides of a common wall.
+A change of finitely many wall variables costs at most
+$e^{2\beta N}$ if $N$ wall faces are affected, since all profile
+values lie in $[0,1]$. Cauchy--Schwarz at the far cut is valid
+in both cases. The constants for each fixed approximant are
+independent of $n$ and the system size. Thus the bound by a
+constant times $w_\sigma(s,n)$ passes to the local limit for
+each such $n$. It gives the root bound for these approximants.
+
+\item For deeper insertions the one-layer argument of
+\cite[Section 5]{overlap} concerns only the faces incident to
+a fixed finite list of links. Its local factor is exactly
+$M_1(X,U)\prod_i w(X_iY_i^{-1})$ at either endpoint eventually.
+Here $X$ is the list integrated out, $Y$ consists of the matching
+next-layer links and $U$ records the other arguments. Approximating
+the insertion times $M_1$ by polynomials and inverting convolution
+in $Y$ uses identical finite blocks at both ends. The equality
+of correlations to those of the new shallower insertions for
+all sufficiently large fixed $n$ therefore passes to the limit.
+This process allows time slabs of any fixed finite size.
+
+\item In each step the bound for roots passes to a uniform limit
+of endpoints in a common slab by \eqref{eq:closed}. Apply the same
+equivalence on the original slab once the root bound is known.
+This gives \eqref{eq:bound}.
+\end{enumerate}
+\end{proof}
+
+\section{A square and two reflections}
+
+\begin{proof}[Proof of Corollary~\ref{cor:double}]
+Use coordinates $(x,z)$ on the square with corners $(0,0)$
+and $(s,s)$. Write $H_0,H_s$ for the bottom and top horizontal
+transports in $\sigma$ oriented to the right. Use $L_0,L_s$
+for the upward vertical transports. Define
+\[
+ P=L_0 F_s,\qquad Q=F_0 L_s,\qquad
+ \theta(x,z)=(z,x),\quad \psi(x,z)=(s-z,s-x).
+\]
+We write $\theta P$ for $P\circ\theta$ and similarly for the other
+variables. The support condition puts $P,Q$ on opposite closed
+sides of $\theta$. For a matrix word $A$ on one side of a wall
+$\phi$ put $D_\phi(A)=\E_\mu\tr[(\phi A)^* A]$. Positivity and
+Cauchy--Schwarz give
+\begin{equation}\label{eq:cs1}
+ R_F(s)^2=|\E_\mu\tr(P^*Q)|^2\le D_\theta(P)D_\theta(Q).
+\end{equation}
+To estimate both factors define
+\[
+ A=H_0^*L_0,\qquad J=(\theta F_0)^* F_0,\qquad
+ C=F_s(\theta F_s)^*.
+\]
+The first two words are on the lower side $x+z\le s$, the
+last one on the upper side. Since $\theta L_0=H_0$,
+$\theta L_s=H_s$ and $\psi A=L_s H_s^*$, cyclic order gives
+\[
+ D_\theta(P)=\E_\mu\tr(A C),\qquad
+ D_\theta(Q)=\E_\mu\tr(J\,\psi A).
+\]
+Also $D_\psi(A)=w_\sigma(s,s)$ as the trace goes around the
+bare square in reverse orientation. Applying reflection
+Cauchy--Schwarz to each expression gives
+\[
+ D_\theta(P)^2\le w_\sigma(s,s)D_\psi(C^*),\qquad
+ D_\theta(Q)^2\le w_\sigma(s,s)D_\psi(J^*).
+\]
+Ordinary Cauchy--Schwarz and reflection symmetry give
+\[
+ \begin{split}
+ D_\psi(C^*)&\le\E_\mu\tr(C^*C)\\
+   &=\E_\mu\tr[(F_s^* F_s)((\theta F_s)^*\theta F_s)]
+       \le \E_\mu\tr[(F^*F)^2].
+ \end{split}
+\]
+The same bound holds for $D_\psi(J^*)$ using $FF^*$.
+Multiplying and using \eqref{eq:cs1} proves \eqref{eq:double}.
+Neither step uses an identification of a spectral edge.
+
+For a contraction the ratio lower bound at one step gives
+$R_F(s)\ge R_F(0)e^{-s\eta}$ by log convexity.
+Thus $w_\sigma(s,s)\ge e^{-(2s+1)\eta}\ge e^{-3\eta s}$ through $B$.
+For arbitrary $r,t$ put $s=\min\{B,\max(r,t)\}$.
+Monotonicity allows extending a shorter side to $s$ for the
+purpose of a lower bound. A side length $l>s$ costs at most a
+factor $l/s$ in the negative logarithm, by separate log convexity
+starting at zero. Consequently
+\begin{equation}\label{eq:max}
+ -\log w_\sigma(r,t)
+  \le 3\eta s\max(1,r/s)\max(1,t/s)
+  =3\eta\max\{r,t,rt/B\},
+\end{equation}
+which implies \eqref{eq:all}.
+\end{proof}
+
+\section{An application to screening}
+
+\begin{theorem}\label{thm:screen}
+Suppose $m\ge3$ and $\sigma$ is trivial on the center of $G$.
+In the state of Theorem~\ref{thm:existence}, for its specified
+pair of axes,
+\begin{equation}\label{eq:screen}
+    w_\sigma(r,t)\ge \exp\{-C_\beta(r+t)\}\qquad(r,t\ge1).
+\end{equation}
+If $G$ is connected, or more generally if $\sigma$ is trivial on
+$C_G(G^\circ)$, one can take
+\begin{equation}\label{eq:weak}
+ C_\beta=C
+ \begin{cases}
+ 1+|\log\beta|,&0<\beta<1,\\
+ \beta^{-1/\max\{2,m-2\}},&\beta\ge1 .
+ \end{cases}
+\end{equation}
+The constant $C$ can depend on $G$, the embedding, the probe
+and the dimension. The claim for growing $\beta$ uses the
+spatial color frame of \cite{neutral}.
+\end{theorem}
+
+\begin{proof}
+We first verify the ingredients for each fixed $\beta$.
+Use the finite ladder in \cite[Section 4]{screening} to make a
+nonzero vector $f$ of color $\sigma$ at one root on the time-zero
+slice with spatial support $0\le x\le l$. Recall that the
+holonomies of the independent chords based at the root can
+realize a tuple whose span contains all defining matrices of
+$G$. Its stabilizer under simultaneous conjugation is $Z(G)$.
+An equivariant function on the orbit can take a nonzero value
+there. Extend, approximate by Peter--Weyl polynomials, and
+average equivariantly to obtain a nonzero polynomial on the
+links. Scale $f$ to have supremum norm at most one.
+
+Let $A(n)$ be \eqref{eq:general} for this single source, and
+$M_f=A(0)$. A fixed-patch density bound gives $M_f>0$.
+For $A(1)$ use \eqref{eq:step} at a time cut. In that gauge the
+two vectors are $f(X),f(Y)$ by covariance. Write $K(X,Y)$ for
+the product of the marked Gaussian factors. On the finite
+Peter--Weyl spaces for the entries of $f$, this convolution
+has a strictly positive least eigenvalue. For each component
+$f_i$, it therefore dominates the kernel
+\[
+                   c\,\overline{f_i(X)}f_i(Y)
+\]
+in positive semidefinite order for a common $c>0$. Here and below
+the transpose convention for the two arguments can be reversed
+together with complex conjugation. To see pointwise kernel order,
+use the finite blocks for the conjugates as well, and the positive
+character series for their complement, as in
+\cite[Section 3]{screening}. Multiplying by the positive
+semidefinite $R$ and testing on each component gives
+\[
+ A(1)\ge c\sum_i\iint R(X,Y)|f_i(X)|^2|f_i(Y)|^2\,\dd X\,\dd Y>0
+\]
+first in each approximant. The joint density $RK$ is bounded
+below uniformly in the approximants by $e^{-2\beta N}$, with
+$N$ the number of plaquettes meeting the fixed lists. Indeed
+one can condition on all remaining links in the gauge-fixed
+density. Since $K\le1$, the lower bound survives in the limit.
+For $0<\beta\le1$ one may take $c\ge c_0\beta^k$ with some fixed
+$k$, by retaining a nonzero tensor-power term in each of the
+finitely many coefficients of the Wilson weight.
+
+By Lemma~\ref{lem:temporal},
+$A(n)\ge M_f(A(1)/M_f)^n$. For $n\ge l$, apply the three
+Cauchy--Schwarz inequalities of \cite[Section 8]{screening} along
+$x=z$, $x=n$, $z=n$ in turn. They use only the stated support,
+the symmetry in $x,z$ and reflection positivity, all available
+here. In detail, first the reflected squared norm of the time
+line ending in $f$ is at least $A(n)^2/M_f$. Reflect the bent
+line with one endpoint vector in $x=n$ to get a path around
+three sides with two endpoint vectors and correlation at least
+$A(n)^4/M_f^3$. Finally the two vectors lie on $z=n$. Their
+outer product has ordinary Hilbert--Schmidt norm at most one.
+The last reflection of the three sides gives
+\[
+           D w_\sigma(2n,2n)\ge A(n)^8/M_f^6 .
+\]
+Choose $n=\max\{l,\lceil r/2\rceil,\lceil t/2\rceil\}$ and use
+monotonicity. This proves \eqref{eq:screen}, uniformly on compact
+subintervals of $\beta>0$, and \eqref{eq:weak} for $\beta<1$.
+
+For large $\beta$ put $L=\lfloor\beta^{1/\max\{2,m-2\}}\rfloor$.
+We use the vector in \cite[Sections 3--6]{neutral}, verifying why
+the argument applies with the present boundary conditions.
+
+\begin{enumerate}
+\item The derivative estimate of \cite[Section 3]{neutral} for
+any polynomial of a finite list of spatial links needs only the
+single-step kernel \eqref{eq:step}, which holds in every direction.
+Use the estimate in the appropriate centered finite systems,
+then take the limit with the polynomial fixed. Changing only
+the upper end layer of the crossing links leaves the lower-layer
+arguments unchanged, and \eqref{eq:step} is symmetric. Thus the
+ordinary one-layer marginals used for the derivative norms agree
+with the original law. In a covariant
+increment the crossing links restore exactly the endpoint
+transports. The multi-step estimate follows from
+Lemma~\ref{lem:temporal} applied to the two endpoints, since the
+squared increment is twice the zero-step moment minus twice the
+correlation. Thus the rectangle and path estimates of that
+section hold here. In particular $1-w_\sigma(1,1)\le C/\beta$.
+The estimates maximize over all coordinate pairs and require
+no invariance under exchange of unrelated axes.
+\item The frame increment of \cite[Section 4]{neutral} uses
+only these bounds and path counts. For its nondegeneracy use
+the conditional Gibbs version of the entropy identity in
+\cite[Section 5]{neutral}. The changed links are a finite set at
+each fixed $\beta$. Given the unchanged links the rotations
+are fixed and preserve product Haar, so only the incident
+plaquette weights enter the entropy. The first derivative has
+zero expectation by conditional integration and the
+second-derivative estimates there use the same rectangle bounds.
+This yields the stated positive probability of a well-conditioned
+frame without comparing the two infinite-volume states.
+\item The equivariant Lipschitz maps of
+\cite[Section 6]{neutral} require precisely the stabilizer
+condition on $\ker\operatorname{Ad}=C_G(G^\circ)$. In dimension
+zero for the Lie algebra this permits only trivial probes.
+Otherwise we obtain $f$ with $l\le CL$, $\|f\|_\infty\le1$,
+$M_f\ge c$ and $A(1)/M_f\ge1-C/L$.
+\end{enumerate}
+
+For $r+t\ge L$ the preceding three reflections yield
+\eqref{eq:screen} with $C_\beta=C/L$ after absorbing the constant
+prefactor. For $r+t<L$ the one-face estimate gives
+$-\log w_\sigma(r,t)\le C rt/\beta\le C(r+t)/L$ since
+$L^2\le\beta$. This proves \eqref{eq:weak}.
+\end{proof}
+
+\paragraph{Scope and checks.}
+The result for a selected pair does not remove a hypothesis about
+a common limit of specified free boxes, or prove that all periodic
+limits have the same inequalities. For fixed $\beta$ the selected
+state obeys the ordinary homogeneous Wilson conditional laws.
+The inhomogeneity is confined to the construction. The tests in
+\path{checks/taper} check the entropy and geometric-mean identities
+and the two matrix reflections on finite examples. They do not
+establish the passage to infinite volume or the companion claims.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{luscher} M.~L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a
+selfadjoint, strictly positive transfer matrix for Euclidean
+lattice gauge theories}, \emph{Commun. Math. Phys.} \textbf{54}
+(1977), 283--292.
+\bibitem{bachas} C.~Bachas,
+\href{https://doi.org/10.1103/PhysRevD.33.2723}{Concavity of
+the quarkonium potential}, \emph{Phys. Rev. D} \textbf{33}
+(1986), 2723--2725.
+\bibitem{evertz} H.~G.~Evertz, K.~Jansen, H.~A.~Kastrup,
+K.~Fredenhagen and M.~Marcu,
+\href{https://doi.org/10.1016/0370-2693(87)90542-9}{Proof of
+universal perimeter law behaviour of the Wegner--Wilson loop
+in nonabelian lattice gauge theories with Higgs fields},
+\emph{Phys. Lett. B} \textbf{194} (1987), 277--282.
+\bibitem{nissim} R.~Nissim,
+\href{https://github.com/rn9801/Perimeter-law-lower-bound-for-center-neutral-Yang-Mills-theories/blob/761039e3179793740c887f16e8b42b4b1579ce6b/paper/main.tex}{Perimeter
+law lower bound for center-neutral Yang--Mills theories},
+preprint (2026), version \texttt{761039e}, infinite-volume
+assumption and main theorem.
+\bibitem{biskup} M.~Biskup,
+\href{https://www.math.ucla.edu/~biskup/PDFs/papers/Biskup-Prague-notes.pdf}{Reflection
+positivity and phase transitions in lattice spin models},
+lecture notes, Section 5, discussion of diagonal tori.
+\bibitem{overlap} \emph{The straight Wilson line and the local
+static spectrum}, companion draft,
+\href{https://github.com/DrEli7/yang-mills-lattice-notes/blob/c507a440da967e1c9fa26bebeebd40ffed4bfdf1/notes/overlap.tex}{\path{notes/overlap.tex}},
+Sections 2--7.
+\bibitem{screening} \emph{Screening and the dependence of Wilson
+string tension on the center character}, companion draft,
+\path{notes/screening.tex}, Sections 3, 4 and 8.
+\bibitem{neutral} \emph{A vanishing screening bound for
+center-neutral Wilson probes}, companion draft,
+\path{notes/neutral.tex}, Sections 2--6.
+\end{thebibliography}
+\end{document}

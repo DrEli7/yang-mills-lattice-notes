@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Paired transverse steps for a single reflection direction}{Paired transverse steps}
+
+\begin{abstract}
+We modify a hierarchy of one-sided path averages so that every
+side of a comparison cell consists of two equal steps. In a
+fixed plane the same coordinate can then serve as the normal
+of every reflection wall, irrespective of which way a path
+is built. We verify that the squared Euclidean operator norm of the
+matrix of cumulative influences remains at most
+$\beta^{100a}$ through $\lfloor\beta^a\rfloor$ levels.
+The proof uses a finer set of lengths while keeping the
+original period for summing traversal counts.
+\end{abstract}
+
+\section{The modified hierarchy}
+
+We use the definitions of nodes, reversal, input links and
+influence matrix $T$ from Section~1 of~\cite{fan}. We give the
+changes to the geometry and to the estimates. Fix $a>0$ and set
+\[
+ u=2^{\lfloor a\log_2\beta\rfloor},\quad b=u^{16},\quad
+ q=u^{12},\quad \rho=u^{-4},\quad B=b/q,\quad
+ \delta=\beta^{-2a},\quad J\in[0,\beta^a]\cap\Z.
+\]
+Let $s_j=b^j$, $n_0=q_0=1$ and $n_j=2q$, $q_j=q$ for $j\ge1$.
+Use the lengths
+\begin{equation}\label{e:length}
+  \cL_j=\{s_j+i s_j/n_j : i=0,\ldots,n_j-1\}.
+\end{equation}
+The grid for starting points has spacing $s_j/n_j$. The
+period for folding traversal counts will be $s_j/q_j$.
+
+\begin{theorem}\label{th:main}
+With the path law below, all conclusions of
+Theorem~1.1 of~\cite{fan} hold for sufficiently large $\beta$
+depending on $a$, the fixed level-zero weight $C_0\ge1$ and
+the fixed representation list. In particular, for at most
+$\beta^{50a}$ roots of levels at most $J$, including all
+intermediate values and inputs, we have
+\[
+ |\{\text{nodes}\}|\le \exp(\beta^{2a}),\qquad
+ \|T\|^2\le\beta^{100a},\qquad
+ \tfrac14\le\sum_e T_{ve}^2\le\beta^{7a}.
+\]
+These bounds allow a direct sum of up to
+$b^{\lfloor\beta^a\rfloor}$ such systems with disjoint inputs.
+Each path uses at most $Cb$ child steps. A node has at most
+$Cqb^2$ distinct children, and each nonzero coefficient in
+the recursion for $T$ is at least $\beta^{-70a}$. The support
+of a segment of length $\ell$ lies between its endpoints in
+the longitudinal coordinate and within distance $s_j/8$ on
+its designated transverse side. The estimates hold on a torus
+if each root support lifts injectively.
+\end{theorem}
+
+\subsection{Construction}
+
+Work with positive longitudinal and transverse coordinates
+$X,Y$. At level zero use the unit link. For $j\ge1$ put
+$s=s_{j-1}$, $n=n_{j-1}$. A length $\ell\in\cL_j$ has
+$N=\ell/s=b+iB/2$ columns of width $s$, with $N$ even.
+Choose $\eta$ uniformly among $0,s/n,\ldots,(n-1)s/n$.
+Use the heights
+\begin{equation}\label{e:height}
+  Y_0=0,\qquad Y_h=2hs+2\eta\quad(1\le h\le m_*),
+              \qquad m_*=\rho b/128 .
+\end{equation}
+In particular $\eta=0$ when $j=1$.
+Each change between successive rows uses two children of
+equal length, both $s+\eta$ between rows zero and one and
+both $s$ elsewhere. The two children have the same transverse
+side. All longitudinal steps have length $s$.
+
+For clarity, the law of the rows in Section~2 of~\cite{fan}
+with this $m_*$ is the following. Begin an arm from each end
+by rising to row one. In each stage $m=1,2,4,\ldots,m_*$
+of $d=m/\rho$ columns, switch from the old row to a row
+uniform on $\{1,\ldots,m\}$ at a uniform interior even
+boundary $2,4,\ldots,d-2$ counted from the beginning of
+the stage. Use successive row changes there. Join the arms
+along their common last row and traverse the right arm in
+reverse. All choices are independent except that the last
+new row is shared by the arms and the displacement is common
+to the whole grid. Longitudinal children use side $+Y$.
+Transverse children, including both steps at each end,
+use $+X$ in the left arm and $-X$ in the right arm.
+Side labels are geometric and persist under reversal.
+
+The length of each arm in columns is less than $b/64$.
+Using the support bound at the previous level, the initial
+and final transverse pairs extend inwards. The other transverse
+pairs stay at least $2s-s/8$ away from the endpoint walls.
+The height is at most $(2m_*+2+1/8)s\le bs/8$. This proves
+the support bound by induction, and the tangent links on
+$X=0,\ell$ lie at $0\le Y<5s$ because only an end pair and
+its adjacent longitudinal child can reach that wall.
+
+\subsection{Which walls the geometry requires}\label{sec:wall}
+
+Use fixed physical axes $x,y$ in the plane. Either may be
+the longitudinal coordinate, with either sign. The cells
+between consecutive even columns and consecutive rows have
+two equal steps on \emph{every} side. Adjacent even columns
+are separated by $2s$, and adjacent rows by $2(s+\eta)$ or
+$2s$. Choose a common geometric side for the two children
+along each cell side, as in the path construction. Side
+labels on grid edges absent from the chosen path are free.
+A grid containing all paths for fixed $\eta$ can assign them
+consistently since a possible transverse switch belongs to
+just one arm.
+
+Reflect across the line through the midpoints of the two
+$x$-parallel sides, normal to $x$. Each such side is split
+into two reflected children because their transverse labels
+agree within the pair. The labels may differ between the two
+pairs. The $y$-parallel sides are reflections of each other
+if their transverse labels are opposite. If a label needs
+changing, the two possible transports along the same
+$y$-segment are themselves exchanged by reflection across
+the line containing that segment, again normal to $x$.
+Thus each replacement can be tested with two one-sided
+transports on a common segment.
+
+For the cell comparison each half consists of four children.
+The two halves are exchanged with the appropriate reversal
+of traversal, and the support of each is in its closed half
+of the plane. In particular the $y$-parallel children are
+at distance at least $s$ from the middle line before their
+extension of at most $s/8$. For a single-segment comparison
+the supports lie in opposite closed halves by construction.
+Links on the common wall can be retained as wall data.
+These statements hold also when $x$ is transverse to the
+parent segment. No reflection with normal $y$ is needed in
+these comparisons. This observation concerns the placement
+of the tests. A probabilistic reflection inequality and
+quantitative bounds for the replacements require separate
+proofs.
+
+\section{The two folding estimates}
+
+Let $w_{j,\ell}$ be the array of expected traversals of
+unoriented unit links after full expansion, with
+multiplicity. A unit link is indexed by its positive base
+$(X,Y)$ and direction. Write $w_j=w_{j,s_j}$ and use
+$\cF^Y_t$ for summation over $Y$ modulo $t$, and similarly
+for $X$. In the notation of Section~3 of~\cite{fan}, retain
+\begin{align*}
+ U_j&=q_j^{-1}\|\cF^Y_{s_j/q_j}w_j\|_2^2,\qquad
+ V_j=q_j^{-1}\|\cF^X_{s_j/q_j}w_j\|_2^2,\\
+ W_j&=\max_{\ell\in\cL_j}\max\left\{
+  \|\mathbf1_{\{X<\ell/2\}}w_{j,\ell}\|_2^2,\
+  \|\mathbf1_{\{X\ge\ell/2\}}w_{j,\ell}\|_2^2\right\}.
+\end{align*}
+They start at one. Write $\tau_v$ for translation by $v$
+in $Y$ and $\cA g=\mathbb E_\eta\tau_{2\eta}g$.
+For $j\ge2$ the displacements $2\eta$ run by $s/q$ through
+$2q$ positions modulo $2s$. For nonnegative $g$,
+\begin{equation}\label{e:avg}
+ \|\cA g\|_2^2\le\|\cF^Y_{2s}\cA g\|_2^2
+        =\frac1{2q}\|\cF^Y_{s/q}g\|_2^2 .
+\end{equation}
+Indeed the sum on each residue modulo $s/q$ is divided equally
+among its $2q$ positions. For a longitudinal standard child
+this gives $U_{j-1}/2$ on the right, and for a transverse
+standard child $V_{j-1}/2$. Reflections of the side and
+positive-base conventions merely permute indices. At $j=1$
+both folded costs are one.
+
+\begin{lemma}\label{lem:folded}
+For $j\ge2$ we have
+\begin{align}
+ \sqrt{U_j}
+ &\le\left(1+\frac{C\log b}{\rho q}\right)\sqrt{U_{j-1}}
+       +C\rho\sqrt{V_{j-1}}+C\sqrt{W_{j-1}/q}, \label{e:U}\\
+ \sqrt{V_j}
+ &\le C\rho^{-1/2}\sqrt{U_{j-1}}
+       +C\sqrt{\rho V_{j-1}}+C\sqrt{W_{j-1}/q}.
+       \label{e:V}
+\end{align}
+Equation \eqref{e:V} holds also at $j=1$, and $U_1\le3$
+for sufficiently large $u$.
+\end{lemma}
+
+\begin{proof}
+The first and last pairs contribute at most
+$4\sqrt{2W_{j-1}/q}$ to either normalized norm by averaging
+after the norm bound. A single child has extent less than $2s$
+in either direction and hence no overlap with itself modulo
+$Bs$.
+
+Write $p_i(h)$ for the probability of row $h$ on longitudinal
+column $i$ given the displacement. The law is independent of
+that displacement. For $U_j$ use the cyclic convolution
+estimate of Section~3 of~\cite{fan} with row spacing $2s$ and
+$B/2$ residues. In detail, fix $X$, the link direction and
+$Y\bmod 2s$. The column contribution folded modulo $Bs$
+is a cyclic convolution of $p_i\bmod (B/2)$ with the
+corresponding vector from $\cA w_{j-1}$. Its norm is bounded
+by the norm of the first vector times the sum of the second.
+After summing squares over the fixed indices, the cost is
+bounded by
+\[
+  \|p_i\bmod(B/2)\|_2^2\,\|\cF^Y_{2s}\cA w_{j-1}\|_2^2 .
+\]
+The row law is a mixture of uniforms of sizes $\max(1,m/2)$
+and $m$ in each stage, and uniform of size $m_*$ on the
+middle. Its maximum folded mass is at most $2/B+2/m$ with
+$m=m_*$ on the middle. For $b$ columns this yields
+\begin{equation}\label{e:leading}
+ \frac1q\sum_i\|p_i\bmod(B/2)\|_2^2
+ \le \frac{2b}{Bq}+
+     \frac Cq\left(\sum_m d/m+b/m_*\right)
+ \le 2+\frac{C\log b}{\rho q}.
+\end{equation}
+Adjacent columns overlap only on tangent links on their
+shared wall. Charge an additional copy of their two squared
+endpoint costs there. For $j\ge2$ the tangent links of
+$w_{j-1}$ lie at $Y<5s/b<s/q$. By \eqref{e:avg} their
+combined folded cost for a single child before convolution
+is at most $2W_{j-1}/(2q)$. For $j=1$ there are no tangent
+links in the longitudinal child. Therefore the normalized
+squared cost of the longitudinal contribution is at most
+\[
+ \left(2+\frac{C\log b}{\rho q}\right)
+ \begin{cases}
+ U_{j-1}/2+W_{j-1}/q,& j\ge2,\\
+ 1,&j=1.
+ \end{cases}
+\]
+In particular, for $j\ge2$ the leading coefficient in this
+bound for $U_{j-1}$ tends to one.
+
+For the remaining terms it suffices to bound overlaps by a
+constant. In an interior transverse pair use the two sets of
+bases $2hs$ and $2hs+s$ separately, prior to the displacement
+average. The order of traversal is immaterial. For each
+choice of side and position in the pair, the translated
+averaged array has extent at most $3s$ in each direction.
+The bases lie on a grid of spacings $s,2s$ and hence have
+bounded support multiplicity. The same holds after folding,
+once coefficients are first summed at equal folded bases.
+
+For each stage the squared coefficient sums are bounded by
+$Cd/m$ for longitudinal children and $Cm/d$ for each set of
+transverse children. The latter uses the switch probability
+$O(1/d)$ and at most $m$ possible row changes per column.
+Folding $Y$ increases these sums by at most $C(1+2m/B)$
+and folding $X$ by at most $C(1+d/B)$ by Cauchy--Schwarz.
+Using \eqref{e:avg} and summing the transverse contributions
+to $\sqrt{U_j}$ gives at most
+\[
+ C\sqrt{V_{j-1}}\sum_m\sqrt{\frac{(1+2m/B)m}{dq}}
+ \le C\sqrt{V_{j-1}}\sqrt{\rho/q}
+       \left(\log b+\sqrt{2m_*/B}\right)
+ \le C\rho\sqrt{V_{j-1}} .
+\]
+Here $2m_*/B=\rho q/64$, and the sums are over dyadic stages.
+This proves \eqref{e:U}. At $j=1$ the squared cost from
+\eqref{e:leading} is at most $2+o(1)$, and the remaining
+norms are $o(1)$, giving $U_1\le3$.
+
+For $\sqrt{V_j}$ the analogous sum, including both orientations,
+is bounded by
+\[
+ C\sum_m\sqrt{\frac{1+d/B}{q}}
+      \left(\rho^{-1/2}\sqrt{U_{j-1}}+\sqrt{\rho V_{j-1}}\right).
+\]
+The middle adds a term with its actual column count $d\le b$
+and no transverse part, since $d/m_*\le C/\rho$. The
+prefactors have bounded sum by the dyadic lengths and
+$b/(Bq)=1$. This proves \eqref{e:V}.
+\end{proof}
+
+\section{The two steps at each end}
+
+\begin{lemma}\label{lem:W}
+For $j\ge1$,
+\begin{equation}\label{e:W}
+ W_j\le W_{j-1}+C\left[
+  \frac{\log b}{\rho}U_{j-1}+(1+\rho\log b)V_{j-1}
+                     +\frac{U_{j-2}}{\rho}\right],
+\end{equation}
+where the last term is omitted at $j=1$.
+\end{lemma}
+
+\begin{proof}
+Work in $X<\ell/2$. Only the initial pair can reach
+$Y<s/2$, and within it only the first step. At a fixed
+displacement this region uses part of the first half of a
+child of length $l=s+\eta$. Jensen's inequality gives cost
+at most $W_{j-1}$. Separate this region before applying any
+estimates with larger constants.
+
+In $Y\ge s/2$ the squared cost from all children apart from
+the end pairs is bounded by
+\[
+  C\left[(\log b/\rho)U_{j-1}+\rho\log b\,V_{j-1}\right].
+\]
+This follows from the unfolded coefficient sums in
+Lemma~\ref{lem:folded}, since the bounded multiplicity applies
+to the whole grid before folding. The other end is outside
+this half. At $j=1$ the remaining step in the initial pair
+is a single unit link of cost $1=V_0$.
+
+Suppose $j\ge2$. Use $Y$ as the longitudinal base coordinate
+of both children of this pair. We count contributions of the
+two children separately even when their supports meet on
+$Y=l$. In the first child separate its terminal part
+$Y\ge l-s/4$. In the second separate its initial part
+$Y<l+s/4$ and its terminal part $Y\ge 2l-s/4$.
+For each child the indicated end pieces of length $s/4$
+are translates of fixed restrictions of the standard
+length-$s$ profile. Indeed the arm has extent less than
+$s/64$, and each next-level child extends transversely by
+at most $s/(8b)$. The middle columns have the same common
+row law for all $l$. Both $\eta$ and $s/4$ are multiples
+of $s/b$. The column adjacent to a cut from outside is
+also in the middle and must be included if it contributes
+a tangent link to the cut.
+
+Relative to the standard pair the three translations are,
+in order, $\eta,\eta,2\eta$. For the first two, if $g$ is
+the corresponding restricted standard profile, then
+\[
+ \|\mathbb E_\eta\tau_\eta g\|_2^2
+ \le \frac1{2q}\|\cF^Y_{s/(2q)}g\|_2^2
+ \le \frac1q\|\cF^Y_{s/q}g\|_2^2\le V_{j-1}.
+\]
+The second inequality combines two residue classes by
+Cauchy--Schwarz. The third translation costs at most
+$V_{j-1}/2$ by \eqref{e:avg}. All these bounds apply after
+averaging the specified pieces over $\eta$.
+
+The two remaining intervals, $s/2\le Y<l-s/4$ in the first
+child and $l+s/4\le Y<2l-s/4$ in the second, only involve
+middle columns. For fixed $\eta$ each interval uses at most
+$2b$ columns with a uniform law on $m_*$ rows, hence a
+squared coefficient sum at most $2b/m_*\le C/\rho$.
+Apply the displacement average within that child and the
+bounded multiplicity estimate in its own coordinates.
+The cost is at most $C U_{j-2}/\rho$, including $j=2$ with
+the level-one rule in Lemma~\ref{lem:folded}. Averaging over
+the outer $\eta$ preserves this estimate by Jensen's inequality.
+The pieces in $Y\ge s/2$ can now be combined at a constant
+cost. In $X\ge\ell/2$ the final pair is counted from its
+lower endpoint, with its reflected transverse side. This
+leaves $Y$ unchanged and proves the same estimate there.
+\end{proof}
+
+\begin{proposition}\label{prop:strength}
+For large $\beta$, uniformly in $0\le j\le J$,
+\[
+ U_j\le4,\qquad V_j\le C/\rho,\qquad
+ W_j\le C(j+1)\rho^{-1}\log b\le\beta^{6a}.
+\]
+\end{proposition}
+\begin{proof}
+The induction in Proposition~4.3 of~\cite{fan} applies to
+\eqref{e:U}--\eqref{e:W} starting at $U_1\le3$. In detail,
+given $U_i\le4$, $V_i\le K/\rho$ and
+$W_i\le M(i+1)\rho^{-1}\log b$ at earlier levels, choose $K$
+large for \eqref{e:V} and then $M$ large in terms of $K$ for
+\eqref{e:W}. Since $J<2u$ the last term in \eqref{e:U}
+is $O_M(u^{-7/2}\sqrt{\log u})$.
+The sum of the increments of $\sqrt U$ after level one is bounded above by
+\[
+ C_{K,M} J\left(\frac{\log b}{\rho q}+\sqrt{\rho}
+                +u^{-7/2}\sqrt{\log u}\right)=o(1).
+\]
+Thus $\sqrt{U_j}\le\sqrt3+o(1)<2$, closing the induction.
+We obtain $W_j\le C u^5\log u\le\beta^{6a}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The coefficients from a parent to a child of the path
+are $1+6\delta$ times the expected number of occurrences,
+counting both directions positively. A possible child requires
+at most one displacement, a switch and two row choices, giving
+positive probability at least $c/(q b^3)$. Counting both
+steps in a pair changes the path and child counts by at most
+a constant factor. Each level-$j$ row of $T$ is
+$C_0(1+6\delta)^j$ times the corresponding traversal profile
+by linearity. By Proposition~\ref{prop:strength} its squared
+norm is at most $8 C_0^2 W_j\le\beta^{7a}$
+for large $\beta$ since $\delta J=o(1)$. The lower bound
+comes from the first link among four incident links.
+
+The starting grids are nested since each consecutive mesh
+ratio is $b$ or $b/(2q)$. For a given level and a single
+root there are at most $Cq^2$ starting points within range
+of a unit link, and at most $2q$ lengths per starting point.
+With repeated nodes shared this still gives multiplicity
+$O(q^3)$. As in Section~5 of~\cite{fan}, Cauchy--Schwarz
+on each row gives the operator bound
+\[
+ \|T\|^2\le C\beta^{50a}(J+2)q^3\beta^{7a}\le\beta^{100a}.
+\]
+Direct sums preserve the maximum norm. Counting the at most
+$C s_J^2$ raw links per root, with the same multiplicity,
+gives a logarithmic node count $O(\beta^a\log\beta)$ even
+with all stated direct summands.
+\end{proof}
+
+The files under \path{checks/doublefan} test the grid,
+reflection and summation identities on finite examples.
+The estimates here concern path geometry. They do not
+supply a mass gap or a continuum limit.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{fan}
+\emph{One-sided path averages with bounded cumulative influence},
+companion research draft, \path{notes/fan.tex}.
+\end{thebibliography}
+\end{document}

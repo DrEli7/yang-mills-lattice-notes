@@ -1,0 +1,1546 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\bb}{B_\beta}
+\newcommand{\gb}{\gamma_\beta}
+\newcommand{\ab}{\beta^{46a}}
+\newcommand{\bd}{\partial}
+\newcommand{\tens}{\mathfrak s}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Finite center phases, separation of electric sectors and a local alternative}{Center phases and local tests}
+
+\begin{abstract}
+Consider the four-dimensional Wilson lattice theory in a spatial
+cube at weak coupling. We study the case in which the transfer
+gap in the sector invariant under all center cuts exceeds a specified
+threshold. For finite center, under this hypothesis, each electric
+sector contributes a single eigenvalue exponentially close to the
+vacuum. After these states are removed, the gap agrees with the
+neutral gap up to a relative error tending to zero. The argument
+uses the open lines and transfer estimates in companion drafts,
+a polynomial test of distance from a finite set of phases, and a
+radial decomposition for the remaining spectrum. Without a
+neutral gap hypothesis we obtain eight low states whenever a
+nontrivial quotient of the center remains. In a periodic
+local limit we also obtain an alternative between small static
+potentials and a slow, explicitly local, gauge-invariant correlation.
+The estimates concern lattice units. The alternative does not
+give a lower bound on the continuum mass gap.
+\end{abstract}
+
+\section{Model and conclusions}\label{sec:result}
+
+Let $G\subset U(d)$ be a compact matrix group, $Z$ its center and
+$Z^\circ$ the identity component of $Z$. The group $Q=Z/Z^\circ$
+is finite. Use the Wilson probability measure on periodic
+four-dimensional lattices with normalized Haar reference measure
+on the positive links and weight
+\[
+        \prod_p\exp\{\beta(d^{-1}\operatorname{Re}\Tr U_p-1)\}.
+\]
+The product is over geometric plaquettes. A reversed link gives
+the inverse, and path products follow the path order. For
+$D$-dimensional probe matrices write $\tr=D^{-1}\Tr$ and
+$|V|^2=\tr V^*V$. We work at fixed $\beta$ when taking volume
+limits.
+
+For a spatial cube of even period $L\ge4$, send the time period
+to infinity and denote expectation in the vacuum law by $\E$.
+Write $T$ for the gauge-invariant transfer operator divided by
+its largest eigenvalue and $\Omega$ for the positive normalized
+vacuum vector. By the transfer construction in~\cite{multi},
+$T$ is positive and compact, and the vacuum is simple.
+In $L^2$ of the one-section vacuum law, multiplication by $\Omega$
+identifies functions with vectors in the original space. For
+gauge-invariant $f$ write
+\begin{equation}\label{eq:form}
+ \cE(f)=\ip{\Omega f}{(1-T)\Omega f}
+     =\tfrac12\E|f(X_1)-f(X_0)|^2 ,
+\end{equation}
+where $X_i$ is the spatial configuration at time $i$.
+
+A triple in $Z^3$ acts on the spatial links by multiplying the
+positive links through a coordinate cut in each direction by
+the corresponding central element. The locations of the cuts
+do not matter on gauge-invariant functions. We evaluate functions
+at the changed configuration. This action commutes with $T$ and
+fixes $\Omega$. Denote the space of character $\alpha$ by
+$\cH_\alpha$, with $\cH_1$ the neutral space. Define
+\[
+ m_{\rm n}=-\log\|T|_{\cH_1\ominus\C\Omega}\|,\qquad
+ g=1-e^{-m_{\rm n}} .
+\]
+Use $\|\cdot\|=0$ for the restriction to a zero space and
+$-\log0=+\infty$. Thus $\cE(f)\ge g\Var(f)$ for neutral $f$.
+
+Fix $0<a\le1/1024$. The scales of~\cite{barrier} are
+\begin{equation}\label{eq:scales}
+  b=2^{16\lfloor a\log_2\beta\rfloor},\qquad
+  \bb=b^{\lfloor\beta^a\rfloor},\qquad
+  \gb=\beta^{-1+1000a}.
+\end{equation}
+In particular $\log\bb=O(\beta^a\log\beta)=o(\ab)$.
+Throughout, positive constants may depend on $a,G$ and the fixed
+finite list of probe representations. They are uniform for
+sufficiently large $\beta$ and the indicated periods.
+
+\begin{theorem}[Finite order characters]\label{thm:band}
+Suppose
+\begin{equation}\label{eq:assume}
+             4\le L\le\bb,\quad L\ \text{even},\qquad
+                 m_{\rm n}\ge\gb/L .
+\end{equation}
+For every character $\alpha$ of $Q^3$, pulled back to $Z^3$,
+there is a normalized eigenvector $\psi_\alpha\in\cH_\alpha$
+at the largest eigenvalue in that sector, with
+\begin{align}
+  0\le -\log\|T|_{\cH_\alpha}\|
+      &\le L^{-1}\exp(-c\ab),\label{eq:energy}\\
+  1-\|T|_{\cH_\alpha\ominus\C\psi_\alpha}\|
+      &\ge (1-C\beta^{-92a})g .\label{eq:second}
+\end{align}
+In particular the largest eigenvalue in each such sector is
+simple and the left inequality in \eqref{eq:energy} is strict
+for $\alpha\ne1$. For finite $Z$, this accounts for exactly
+$|Z|^3$ eigenvalues, counted with multiplicity, of $1-T$ below
+$g/2$. After removal of these eigenvectors the infimum of the
+quadratic form on unit vectors is between $(1-C\beta^{-92a})g$
+and $g$ if $\cH_1\ominus\C\Omega\ne\{0\}$.
+\end{theorem}
+
+For $G=SU(n)$ the count in the conclusion is $n^3$, including
+the vacuum. At $n=2$ the seven other states carry the nontrivial
+sign characters of $(\Z/2\Z)^3$. Projection onto the full
+center-invariant space removes these seven. No upper bound on
+$m_{\rm n}$ follows in the branch \eqref{eq:assume}. If the
+assumption fails, the neutral gap itself is less than $\gb/L$.
+Both branches are consistent with small ordinary transfer energies.
+For general $G$, the characters covered by the theorem are exactly
+the finite order characters since a continuous map from $Z^\circ$
+to a finite group is constant.
+
+\begin{theorem}[Local alternative]\label{thm:local}
+Fix a finite list of continuous finite-dimensional unitary probes
+$\sigma$ of $G$. In any subsequential local limit of periodic
+Wilson laws as all four periods tend to infinity, at least one of
+the following statements holds.
+\begin{enumerate}
+\item All these probes have rectangular static potential and
+string tension satisfying
+\begin{equation}\label{eq:static}
+  V_\sigma(s)\le C\beta^{-1+160a}
+   \quad(1\le s\le\bb/2),\qquad
+  \tens_\sigma\le C\beta^{-1+160a}/\bb .
+\end{equation}
+\item There is a real, centered, gauge-invariant polynomial $f$
+in spatial link entries and their conjugates, supported at time
+zero in a cube of side $\bb$, of degree at most $\bb^{5/4}$,
+with $|f|\le1$, $\E f^2\ge\bb^{-3}$ and
+\begin{equation}\label{eq:slow}
+   \E f(X_0) f(X_t)\ \ge\
+                 (1-\gb/\bb)^t\,\E f^2\qquad(t=0,1,2,\ldots).
+\end{equation}
+\end{enumerate}
+In the second case the same lower bound on the correlation,
+with $\bb^{-3}$ in place of $\E f^2$ on the right, holds for
+a centered polynomial supported in a single spatial plane,
+with the same bounds on its degree and supremum. Both
+correlations tend to zero as $t\to\infty$.
+The same conclusions apply to iterated limits, in particular
+time first followed by the spatial limit.
+\end{theorem}
+
+Here $V_\sigma(s)=-\log\lim_{t\to\infty}w_\sigma(s,t)^{1/t}$,
+where $w_\sigma$ is the expected normalized trace around an
+$s$ by $t$ rectangle in a fixed space-time plane. Its spatial
+side runs along the chosen $x$ axis. The normal to the reflection
+wall in a local test may be either $x$ or $y$.
+The tension is the limit of $-(st)^{-1}\log w_\sigma(s,t)$
+when both sides tend to infinity. We use the existence and the
+comparison of these limits with local trial states in~\cite{overlap}.
+The second alternative refers to a correlation in the chosen
+limiting law itself. Both $f$ and its support may depend on
+$\beta$ and the law. If that law is a mixture, centering alone
+need not remove a constant contribution. Our test is a spatial
+difference which has no spectral mass at zero energy.
+
+
+\begin{theorem}[Eight low states]\label{thm:eight}
+Let $A$ be a finite subgroup of $Z$ with $Z/A$ nontrivial.
+For each even $4\le L\le\bb$, the gauge-invariant transfer
+operator on the $A^3$-invariant space has at least eight
+eigenvalues, counted with multiplicity, in
+\[
+                    [\exp(-C\gb/L),1] .
+\]
+This conclusion requires no hypothesis on $m_{\rm n}$.
+In particular for integer time length $t\ge3$, the sum over
+center twists $\widehat Z_A$ of~\cite{barrier} satisfies
+\begin{equation}\label{eq:thermal}
+       \log\frac{\widehat Z_A(t,L,L,L)^2}
+                     {\widehat Z_A(2t,L,L,L)}
+             \ge\log8-C(t\gb/L)^2 .
+\end{equation}
+\end{theorem}
+
+A low state in this assertion can be neutral and carry nonzero
+spatial momentum. The count does not assign a state to each
+charge. For $SU(2)$ with trivial $A$, the count matches the
+number of electric sectors in Theorem~\ref{thm:band}.
+
+\section{Transfer estimates used below}\label{sec:input}
+
+We specify how we use the preceding drafts. This also separates
+the hypotheses on open lines from the spectral argument.
+The constructions in~\cite{fan,packet,barrier} use planar
+matrix-valued variables $H_v$ called transports. Their values
+are contractions in operator norm. They are polynomials in link
+entries and their conjugates and transform as parallel transport
+between the indicated endpoints. The construction takes adjoints
+for reversed traversals, respects coordinate symmetries with
+the chosen side of each segment transformed as well, and commutes
+with multiplication by a scalar center character under endpoint
+gauge transformations. One may use any fixed finite list of
+representations. Indeed a continuous irreducible representation of
+a compact matrix group embeds in a tensor product of defining
+and conjugate representations. The algebra of their coefficients
+is dense by Stone--Weierstrass, and a missing irreducible would be
+orthogonal to it. A finite direct sum then gives the required
+polynomial extension for a general probe.
+
+\subsection{One plane}
+
+Regard a polynomial $F$ in selected transports as a function of
+their real matrix coordinates. Each distinct output is listed
+once. Coordinates are orthonormal for $\operatorname{Re}\tr A^*B$.
+Use the notation
+\begin{equation}\label{eq:cost}
+\begin{split}
+   t_0&=\beta^{-1+120a},\qquad \eps=\exp(-\ab/16384),\\
+   \cB_t(F;H)&=\sum_{\nu\ne0}
+       \frac{t^{|\nu|}}{\nu!}|\bd^\nu F(H)|^2,\\
+   D(F)&=\E\cB_{t_0}(F;H)+\eps
+       \left(4\bb\|F\|_\infty^2+\|\cB_{t_0}(F)\|_\infty\right).
+\end{split}
+\end{equation}
+The supremum is on possible outputs. It may always be enlarged to
+all tuples of contractions. If one wants the smallest error for
+a shorter range, $\bb$ in the last line can be replaced by the
+number of allowed translates. This will not be needed.
+
+We use the smaller local operations corollary of~\cite{packet}
+for the entire range $0<a\le1/1024$, retaining the sharper
+integral error before its final simplification in that proof.
+The bound on the joint density error there is
+\[
+        8\exp\{\beta^{2a}-\ab/8192\}\le\eps.
+\]
+The polynomial estimate uses this error directly. The required
+operation sizes and derivative bounds are checked in~\cite{barrier}
+for the hierarchy of~\cite{fan}. In particular each node uses at
+most $C b^{3/4}b^2\le C\beta^{44a}$ children, so the input
+dimension is at most $\beta^{45a}$ for fixed matrix sizes.
+Every positive propagation coefficient is at least
+$\beta^{-70a}$. The same local operations are used below.
+
+Suppose the listed outputs have at most $\beta^{50a}$ roots as
+in~\cite{fan}. We use only supports admitting the indicated
+nonwrapping lifts for each individual root. By the simultaneous
+Gaussian factors of~\cite{packet}, applied as in~\cite{barrier},
+for a scalar spatial plane observable $F$ and $w\le\bb$ copies in
+distinct parallel planes, the one-step squared change of their
+linear combination with coefficients $c_i$ has expectation at most
+\begin{equation}\label{eq:sum}
+          D(F)\sum_{i=1}^w |c_i|^2 .
+\end{equation}
+The step is along one free axis and the translations along the
+other. We take $F$ invariant under vertex gauges for arbitrary output matrices
+with their prescribed endpoint transformations. Then the step
+in the axial gauge has the original value. The derivative cost
+is invariant too, since homogeneous derivative tensors transform
+orthogonally on the real coordinates of the outputs. Indeed the output networks
+on distinct planes use disjoint links. Thus $\cB_t$ adds with
+squared coefficients. The supremum squared of the sum is at most
+$w\|F\|_\infty^2\sum_i|c_i|^2$.
+ For one open
+matrix line the corresponding single-copy increment holds in
+the normalized Hilbert--Schmidt norm in the axial gauge. It
+compares the two endpoint matrices with the endpoints joined by
+the axial links. These estimates use only a finite number of
+planes for each fixed $\beta$. They hold before the vacuum
+limit, and for local nonwrapping supports also in periodic local
+limits.
+
+\begin{lemma}[Averaging in a finite window]\label{lem:block}
+With $F$ as in \eqref{eq:sum}, let $A_w$ be its average over
+$w$ consecutive translates in a free spatial direction. For $w$
+a power of two, $w\le\bb$ and no larger than the spatial period,
+\begin{equation}\label{eq:block}
+    \E|F-A_w|^2\le C D(F)\log^2(2w),\qquad
+    \cE(A_w)\le D(F)/(2w).
+\end{equation}
+The statements apply also to periodic local limits with
+$\cE$ defined by the right side of \eqref{eq:form}.
+\end{lemma}
+
+\begin{proof}
+We recall the window argument of~\cite{barrier} to clarify the
+passage to infinite periods. On a finite torus a scalar
+gauge-invariant section observable $V$ has correlation
+$\E\overline{V_0}V_h$ convex for integer distances $0\le h\le N$
+along a transfer direction of period $N$. The positive transfer
+trace makes it a sum of terms proportional to
+$\lambda_i^{N-h}\lambda_j^h$ with nonnegative coefficients.
+It follows that
+$\E|V_0-V_h|^2\le h\E|V_0-V_1|^2$. The inequalities pass to local
+limits. The second bound of \eqref{eq:block} follows immediately
+from \eqref{eq:sum}. For $2r\le w$, compare $A_r$ with its average
+also over $r$ consecutive times. By convexity and \eqref{eq:sum},
+the squared $L^2$ distance is at most $D(F)$.
+ The same bound
+holds between this square average and its spatial translate by $r$,
+using the other transfer direction on the time averages, then
+Jensen's inequality. Hence $\|A_{2r}-A_r\|_2\le C\sqrt{D(F)}$.
+Summing over doublings proves the first inequality. On a fixed
+spatial cube we start with a time period larger than $2w$.
+\end{proof}
+
+Under \eqref{eq:assume}, let $w$ be the largest power of two
+at most $L$. For a neutral observable as in the lemma the spatial
+average is neutral. Since $g\ge\gb/(2L)$, we have
+\begin{equation}\label{eq:var}
+ \Var(F)\le2\E|F-A_w|^2+2g^{-1}\cE(A_w)
+       \le C\beta^{1-1000a}D(F).
+\end{equation}
+In the last estimate $\log^2(2\bb)\le C\beta^{1-1000a}$.
+
+\subsection{Open lines}
+
+The good-transport estimate in~\cite{barrier} is used under
+\eqref{eq:assume}. For every $s\le L/2$ it gives a line $P$
+of length $s$ in a chosen plane, built as a product of at most
+$\beta^{19a}$ transports $H_v$ or their adjoints, with
+\begin{equation}\label{eq:line}
+       \|P\|_{\op}\le1,\qquad \E(1-|P|^2)\le C\beta^{-3}.
+\end{equation}
+Each factor lies between the walls of its longitudinal endpoints.
+The support of $P$ is inside its longitudinal slab and of transverse
+width less than $L/4$. Tangential links in an end wall are allowed.
+For bounded small periods we use the straight path of level-zero
+transports directly. Its loss is zero. The estimates
+\eqref{eq:cost}--\eqref{eq:sum} still apply because the only
+operations compute a fixed representation of each input link.
+
+For later use, take a real or complex polynomial $Y$ given by
+a fixed linear combination of normalized traces of words in
+these outputs and their adjoints, or a fixed product of such
+traces. Suppose the total number of letters per term is at most
+$C\beta^{19a}$. For $t\le 2\beta^{143a}t_0$ we have
+\begin{equation}\label{eq:word}
+          \|\cB_t(Y)\|_\infty\le C t\beta^{38a}.
+\end{equation}
+Indeed for each of $k$ successive ordered partial derivatives,
+choose a new letter and one of its real coordinates. Each letter
+is linear in these coordinates and the number of choices is at
+most $C\beta^{19a}$ at every step. Inserted basis matrices have
+operator norm bounded by a fixed constant. Summing absolute
+values over the ordered coordinate lists gives at most
+$C(C\beta^{19a})^k$, including repetitions of the same output.
+Bound the sum of squares by the square of that bound and divide
+by $k!$ to sum by multi-indices. The resulting series is bounded
+by $C(\exp(C t\beta^{38a})-1)$, proving \eqref{eq:word}.
+It applies also to the entries of a matrix word.
+
+\section{Concentration at the center}\label{sec:concentration}
+
+Assume \eqref{eq:assume}. Choose a fixed representation $\sigma$
+of dimension $D$ on which the center acts by a character $\chi$
+of finite order $n\ge2$. Every such character occurs. For example
+the irreducible summands of the defining representation give
+characters separating points of $Z$, and their products and
+conjugates generate all characters by density and orthogonality.
+
+Use $P_+$ of length $L/2$ from a point to its antipode in a
+coordinate direction $x$ and its reflected copy $P_-$ across
+the plane $x=0$ through the starting point. Define
+\begin{equation}\label{eq:W}
+ W=P_+P_-^*,\qquad z=\tr W,\qquad
+           V=\tfrac12(1-\operatorname{Re} z^n).
+\end{equation}
+The matrices are contractions, so $|z|\le1$ and $0\le V\le1$.
+The trace is gauge invariant and has character $\chi$ in
+direction $x$. Indeed a cut across the positive slab acts there
+by an endpoint gauge transformation which multiplies $P_+$
+by $\chi$, leaving the reflected line unchanged. Transverse
+cuts may avoid the support. It follows that $V$ is neutral.
+Both lines together use fewer than $\beta^{50a}$ roots.
+Consequently \eqref{eq:var} applies to any polynomial in $V$,
+and \eqref{eq:word} applies to $V$ itself.
+
+Put $p=2D^2$, $\eta=\beta^{-a/(p+1)}$.
+We first need a lower bound on a small neighborhood of zero.
+
+\begin{lemma}\label{lem:seed}
+For sufficiently large $\beta$,
+\[
+                    \PP(V\le\eta/4)\ge c\eta^{p/2}.
+\]
+\end{lemma}
+\begin{proof}
+At finite time period condition on all links in the walls $x=0,L/2$.
+Each plaquette is in one closed half, and reflection fixes every
+wall link pointwise. Hence $P_+,P_-$ are conditionally independent
+with the same distribution. This property in the form of a mixture
+of identical product laws passes to the vacuum. Indeed on the
+compact space of contractions $K$, the set of such laws is the
+image of the compact probability space of mixing laws on
+$\mathcal P(K)$ under the continuous map
+$\pi\mapsto\int\nu\otimes\nu\,\mathrm d\pi(\nu)$.
+Use this mixture in what follows.
+
+Call a matrix good if $1-|P|^2\le\eta/(8n^2)$.
+The unconditional probability tends to one by \eqref{eq:line}.
+Partition the unit ball of $\R^p$ in the norm $|\cdot|$ into
+at most $C\eta^{-p/2}$ cells of diameter $\sqrt\eta/(2n)$.
+The probability of two good samples in the same cell is at
+least $c\eta^{p/2}$ by summing squared conditional cell masses
+and applying Jensen's inequality. Then
+\[
+  1-\operatorname{Re}z=
+     \tfrac12(1-|P_+|^2+1-|P_-|^2+|P_+-P_-|^2)
+              \le\eta/(4n^2).
+\]
+For $|z|\le1$,
+$1-\operatorname{Re}z^n\le n^2(1-\operatorname{Re}z)$ by
+$1-|z|^n\le n(1-|z|)$ and
+$1-\cos(n\theta)\le n^2(1-\cos\theta)$.
+This proves the claim.
+\end{proof}
+
+\subsection{A sequence of polynomial thresholds}
+
+\begin{lemma}\label{lem:tail}
+One has $\PP(V\ge\eta)\le\exp(-c\ab)$.
+\end{lemma}
+\begin{proof}
+Let $M=\lceil\ab\rceil$, $h=\eta/(2M)$ and
+$N=\lceil\beta^{143a}\rceil$. In particular $h\ge c\beta^{-47a}$.
+For $u=\eta/2+ih$, $1\le i\le M$, define
+\begin{equation}\label{eq:cut}
+ m=\lceil N(u-h/2)\rceil,\qquad
+ f_u(v)=\sum_{j=m}^N\binom Nj v^j(1-v)^{N-j}.
+\end{equation}
+The polynomial takes values in $[0,1]$ on $[0,1]$. Its values
+on $v\le u-h$ are at most $\exp(-cNh^2)$ and on $v\ge u$
+at least $1-\exp(-cNh^2)$. Here and below we use the elementary
+binomial bound for a deviation $d$ from the mean of a sum of
+$N$ Bernoulli variables, at most $\exp(-2d^2/N)$ on either side.
+Indeed the logarithmic moment generating function of a centered
+Bernoulli variable has second derivative bounded by $1/4$, so
+exponential Markov with parameter $4d/N$ gives the bound.
+The two-copy variance identity and Lemma~\ref{lem:seed} give
+\begin{equation}\label{eq:lowvar}
+   \Var(f_u(V))\ge c\eta^{p/2}\PP(V\ge u).
+\end{equation}
+
+For an upper bound fix the configuration and put $v=V(H)$.
+The Taylor coefficients $c_l=f_u^{(l)}(v)/l!$ obey
+\[
+ |c_l|\le(2N)^l,\qquad
+ |c_l|\le(2N)^l e^{-cNh^2}
+       \quad(v\le u-h,\ 1\le l\le Nh/4).
+\]
+In fact differentiation of the Bernstein basis $l$ times gives
+$\binom Nl$ times the expectation of the $l$-th forward
+difference of $\id_{\{j\ge m\}}$ at
+$j\sim\operatorname{Bin}(N-l,v)$. The difference is bounded
+by $2^l$ and vanishes for $j<m-l$. In the second range,
+$m-l$ is at least $Nh/4$ above the mean.
+
+For $1\le l\le N$ expand $(V-v)^l$ with $v$ held constant.
+The product rule and vanishing of the undifferentiated factors at
+$H$ give
+\begin{equation}\label{eq:taylor}
+   \cB_{t_0}((V-v)^l;H)
+       \le\cB_{lt_0}(V;H)^l
+       \le\Delta^l,\qquad
+   \Delta=C N\beta^{-1+158a}.
+\end{equation}
+Indeed for $\nu\ne0$ the sum of multinomial coefficients for all
+assignments of the derivatives to $l$ copies is $l^{|\nu|}$.
+Use Cauchy--Schwarz with those coefficients, cancel $\nu!$,
+and retain only nonempty assignments to each factor.
+The second bound is \eqref{eq:word}.
+The square root of the cost of $f_u(V)$ at $H$ is bounded by
+$\sum_{l=1}^N |c_l|\Delta^{l/2}$. Since $2N\sqrt\Delta\le1/2$,
+summing geometrically, with the extra exponential up through
+$Nh/4$ on the lower region, proves
+\[
+ \cB_{t_0}(f_u(V);H)\le
+      C\beta^{-1+587a}\id_{\{V>u-h\}}+C e^{-cNh^2}.
+\]
+The power uses $3\cdot143+158=587$.
+Since $Nh^2\ge c\beta^{49a}$, \eqref{eq:cost} contributes at
+most an additional $e^{-c\ab}$ to the estimate on taking
+expectations. Combining \eqref{eq:var} and \eqref{eq:lowvar},
+and using $\eta^{-p/2}\le\beta^{a/2}$, yields
+\[
+ \PP(V\ge u)\le \beta^{-400a}\PP(V\ge u-h)+e^{-c\ab}.
+\]
+After $M$ steps the result follows.
+\end{proof}
+
+\subsection{One step and a discrete phase}
+
+We also need the probability of a large change in $z$ in one
+step. We record how the exponent follows from the Gaussian factor
+in~\cite{packet}.
+
+\begin{lemma}\label{lem:step}
+For any fixed $\kappa>0$,
+\[
+   \PP(|z(X_1)-z(X_0)|>\kappa)\le e^{-c\ab}.
+\]
+\end{lemma}
+
+\begin{proof}
+At finite time period take the axial gauge off the seam.
+The density of the pair of sections is within $\eps$ in $L^1$
+of a probability density which, for any one real coordinate $q$
+of the selected outputs, can be written
+\[
+         R(X,Y)e^{-(q(X)-q(Y))^2/(2t_0)}
+\]
+with respect to identical reference measures $\mu$ on the two
+sections. The kernel $R$ is bounded, pointwise nonnegative and
+positive semidefinite. This is the simultaneous factor conclusion
+of~\cite{packet}, with the other positive semidefinite Gaussian
+factors absorbed.
+
+For $\xi\in\R$, the integral of
+$e^{\mathrm i\xi(q(X)-q(Y))} R(X,Y)$ against $\mu\otimes\mu$
+is nonnegative, by positive semidefiniteness. For bounded Borel
+kernels the integrated inequality also follows by taking an
+independent empirical measure and letting its sample size grow.
+Write $\Delta_q=q(X)-q(Y)$. For real $s$, completing the square
+and Fourier transforming the Gaussian gives
+\[
+  \int e^{s\Delta_q}e^{-\Delta_q^2/(2t_0)}R\,\mathrm d\mu^2
+       \le e^{t_0s^2/2}.
+\]
+Indeed translating the Gaussian by $t_0s$ introduces a phase of
+modulus one in the nonnegative Fourier integral whose value
+before translation is one.
+ Thus in the approximating law the
+probability $|\Delta_q|>\beta^{-1/2+85a}$ is at most
+$2e^{-\beta^{50a}/2}$. There are at most $C\beta^{19a}$
+coordinates. If all their changes are below the threshold, a
+telescoping product of contractions gives
+\[
+       |z(X_1)-z(X_0)|\le C\beta^{-1/2+104a}.
+\]
+Use the union bound and add the $L^1$ error. The event in the
+statement concerns the gauge-invariant $z$, and the finite-time
+inequality passes to the vacuum.
+\end{proof}
+
+Choose characters $\chi_i$ generating the cyclic summands of
+$\widehat Q$, of orders $n_i\ge2$. Use \eqref{eq:W} for each of
+them and each spatial direction. The list is fixed. For
+$V<\eta$, write $z=r\zeta e^{\mathrm i\theta}$ with $\zeta^n=1$
+and $|\theta|\le\pi/n$. Then $r^n\ge1-2\eta$ and
+$1-\cos(n\theta)\le C\eta$. It follows that
+\begin{equation}\label{eq:near}
+        |W-\zeta I|^2\le2(1-\operatorname{Re}(\bar\zeta z))
+            \le C\eta,\qquad |z-\zeta|\le C\sqrt\eta .
+\end{equation}
+In particular $\zeta$ is unique there. The values of the
+characters on each axis identify $Q$ with the product of the
+corresponding groups of roots of unity. Define
+\[
+          S(X)\in Q^3\cup\{*\}
+\]
+by those nearest roots when every $V<\eta$ with its own $\eta$,
+and set it equal to $*$ otherwise. The empty list gives the
+identity. Each $S$ is a measurable function of one section.
+
+The variable $S$ is equivariant under center cuts, with $*$ fixed.
+Consequently its distribution conditional on $S\ne *$ is uniform
+on $Q^3$. By Lemmas~\ref{lem:tail} and~\ref{lem:step}, there is
+a constant $c_0>0$ such that, with $d_\beta=e^{-c_0\ab}$,
+\begin{equation}\label{eq:phase}
+   \PP(S(X_0)=*)+\PP(S(X_0)\ne S(X_1))\le d_\beta .
+\end{equation}
+For the trivial quotient the change event is empty.
+Otherwise a change between good configurations requires a change
+of at least half the minimum separation of distinct roots in
+one trace, by \eqref{eq:near}.
+
+For each $\alpha\in\widehat{Q^3}$ let
+$U_\alpha(X)=\alpha(S(X))$ off $*$ and zero on $*$, with
+$U_1=1$ everywhere if desired. We have
+\begin{equation}\label{eq:mult}
+  |U_\alpha|\le1,\quad \E(1-|U_\alpha|^2)\le d_\beta,\qquad
+                  \cE(U_\alpha)\le2d_\beta .
+\end{equation}
+The variational principle in $\cH_\alpha$, followed by
+$-\log(1-x)\le2x$ for $0\le x\le1/2$, now gives
+\eqref{eq:energy}. We absorbed the factor $L$ into the exponential
+using $\log L=o(\ab)$.
+
+\begin{corollary}[Correlation comparison]\label{cor:copy}
+For bounded gauge-invariant section functions $F,G$ and
+$h=0,1,2,\ldots$,
+\begin{align*}
+ &\left|
+  \ip{\Omega U_\alpha F}{T^h\Omega U_\alpha G}
+  -\ip{\Omega F}{T^h\Omega G}
+ \right|\\
+ &\hspace{30mm}\le 2(h+1)d_\beta\|F\|_\infty\|G\|_\infty .
+\end{align*}
+For $F,G$ neutral, the first inner product is in the sector
+$\alpha$ and the second is in the neutral sector.
+\end{corollary}
+\begin{proof}
+Use the vacuum two-time formula. The product
+$\overline{U_\alpha(X_0)}U_\alpha(X_h)$ equals one if the initial
+label is good and the label stays unchanged. Apply
+\eqref{eq:phase} and the union bound.
+\end{proof}
+
+\section{The remaining spectrum}\label{sec:second}
+
+We prove a comparison for arbitrary square-integrable vectors.
+An estimate on bounded observables alone, such as
+Corollary~\ref{cor:copy}, would involve an uncontrolled
+supremum norm for this purpose.
+
+\begin{lemma}[Changing the phase of bounded amplitudes]\label{lem:radial}
+Suppose a function $U$ has character $\alpha$,
+$|U|\le1$, $\E(1-|U|^2)\le d$ and $\cE(U)\le2d$,
+where $0<d<e^{-1}$. For any $\phi$ of the same character
+with $\|\phi\|_2=1$ and $\ip{U}{\phi}_{L^2}=0$ one has
+\begin{equation}\label{eq:radial}
+     (1-Cd^{1/4})g
+       \le \big(1+C/\log^2(1/d)\big)\cE(\phi)+C d^{1/4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $r_0=d^{-1/8}$ and $r_1=d^{-1/4}$. Let $\theta(r)$ equal
+zero on $[0,r_0]$, increase linearly in $\log r$ up to $\pi/2$
+at $r_1$, and stay constant above. Set
+\[
+          A(z)=z\cos\theta(|z|),\qquad
+          B(z)=|z|\sin\theta(|z|).
+\]
+The map $(A,B):\C\to\C\oplus\R$ preserves squared norm.
+Its squared Lipschitz constant is at most
+$1+C/\log^2(1/d)$. Indeed for $z=r e^{\mathrm i\omega}$ the
+radial and angular derivatives are orthogonal. Their squared
+lengths for unit input velocities are $1+r^2\theta'(r)^2$ and
+$\cos^2\theta(r)$, respectively. Integrating along a straight
+segment through the finitely many smooth regions gives the
+claim, including the two boundary circles and the origin.
+Writing $A=A(\phi)$ and $B=B(\phi)$, we conclude that
+\begin{equation}\label{eq:pair}
+          \cE(A)+\cE(B)\le(1+C/\log^2(1/d))\cE(\phi).
+\end{equation}
+
+Both $\bar U A$ and $B$ are neutral. Their means have absolute
+values at most $1/r_0$ since $\E\bar U\phi=0$ and
+$\E|\phi|\id_{\{|\phi|>r_0\}}\le1/r_0$. Also $|A|\le r_1$.
+Consequently
+\[
+   \Var(\bar U A)+\Var(B)
+       \ge1-r_1^2d-2r_0^{-2}\ge1-Cd^{1/4}.
+\]
+The triangle inequality in the space of one-step differences gives
+\[
+   \sqrt{\cE(\bar U A)}
+       \le\sqrt{\cE(A)}+r_1\sqrt{2d}.
+\]
+Since $\cE(A)\le\|A\|_2^2\le1$ by positivity of $T$, this costs
+at most $Cd^{1/4}$ in squared energy. Apply the neutral gap to
+the two neutral functions and use \eqref{eq:pair}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:band}]
+Apply Lemma~\ref{lem:radial} with $U=U_\alpha$ and $d=d_\beta$.
+Since $g\ge\gb/(2L)$ and $\log L=o(\ab)$, the additive error
+is $o(g\beta^{-92a})$. This bounds the energy from below by
+$(1-C\beta^{-92a})g$ on the orthogonal complement of the
+trial vector $\Omega U_\alpha$ in its sector. By the min--max
+principle the same lower bound holds after removing a top
+eigenvector of the compact positive transfer in that sector.
+The energy of that vector is smaller by \eqref{eq:energy}, so it
+is simple. The only eigenvector with transfer eigenvalue one is
+the vacuum. For finite $Z$ the orthogonal decomposition over all
+characters proves the count, and retaining the nonvacuum neutral
+space gives the upper bound $g$ on the remaining infimum.
+\end{proof}
+
+\begin{remark}
+For finite $Z$, the space spanned by these $|Z|^3$ eigenvectors
+also admits an approximation by functions of the label $S$.
+For a unit vector proportional to $\Omega U_\alpha$, its squared
+distance to the line through $\psi_\alpha$ is at most
+$C d_\beta/g$ by \eqref{eq:mult} and \eqref{eq:second}. The
+trivial character can be represented by one. These comparisons
+hold at fixed lattice spacing and volume.
+\end{remark}
+
+
+\subsection{What operators on a set of links can measure}
+
+\begin{corollary}\label{cor:compression}
+Under \eqref{eq:assume}, let $P_{\rm b}$ denote the orthogonal
+projection onto the span of the $\psi_\alpha$ of
+Theorem~\ref{thm:band}, viewed in the full spatial link space
+\[
+          \mathcal H_{\rm raw}=\bigotimes_{e}L^2(G,\mathrm dU_e).
+\]
+Let $\mathcal R$ be a subset of positive spatial links with the
+following property. For each coordinate $i$ there is a layer
+$x_i=c_i$ containing no base point of any link of $\mathcal R$.
+For every bounded operator $O=O_{\mathcal R}\otimes I$ on
+$\mathcal H_{\rm raw}$ acting only on these tensor factors,
+\begin{equation}\label{eq:compression}
+ \big\|P_{\rm b} O P_{\rm b}
+               -\ip{\Omega}{O\Omega}P_{\rm b}\big\|
+                    \le e^{-c\ab}\|O\|.
+\end{equation}
+In particular this holds for local boxes obeying the layer
+condition. Gauge invariance of $O$ is unnecessary.
+\end{corollary}
+
+\begin{proof}
+Place each cut for the center action on the positive links
+in direction $i$ with base coordinate $x_i=c_i$. It then acts
+unitarily on raw link factors outside $\mathcal R$ and commutes
+with $O$. On the physical vectors $\psi_\alpha$ it acts by the
+indicated character. Thus
+$\ip{\psi_\alpha}{O\psi_{\alpha'}}=0$ for $\alpha\ne\alpha'$
+by choosing a cut action on which they differ.
+
+For each winding in direction $x$ built on an $x,y$ plane,
+translate that plane to $z=c_z$, and cyclically for the
+other two directions. All links used are outside $\mathcal R$.
+The bounds \eqref{eq:phase}--\eqref{eq:mult} continue to hold
+for these choices by translation invariance of each individual
+estimate and the union bound. The matrix $W$ in \eqref{eq:W}
+enters through its normalized trace $z$. After root selection
+and evaluation of a character, $U_\alpha$ is a scalar. Its
+multiplication operator $M$ on $\mathcal H_{\rm raw}$ acts
+only outside $\mathcal R$ and commutes with $O$, as does $M^*$.
+Furthermore $J=I-M^*M$ is a projection since $|U_\alpha|$ is
+zero or one. Put $q=\|M\Omega\|^2\ge1-d_\beta$ and
+$\zeta=M\Omega/\sqrt q$. Then
+\[
+   \ip{\zeta}{O\zeta}
+       =q^{-1}\big(\ip{\Omega}{O\Omega}
+                         -\ip{J\Omega}{O J\Omega}\big),
+\]
+so the difference from the vacuum value is bounded by
+$2d_\beta\|O\|/q$.
+
+By \eqref{eq:mult} and \eqref{eq:second}, the squared length
+of the projection of $\zeta$ orthogonal to $\psi_\alpha$
+in its sector is at most $C d_\beta/g$. Choosing the phase of
+$\psi_\alpha$ for nonnegative overlap gives
+$\|\zeta-\psi_\alpha\|^2\le 2(1-|\ip{\zeta}{\psi_\alpha}|^2)$.
+The two diagonal expectations consequently differ by at most
+$C\sqrt{d_\beta/g}\,\|O\|$. This factor is exponentially small
+by \eqref{eq:assume} and $\log L=o(\ab)$. The operator on the
+left of \eqref{eq:compression} is diagonal on the orthonormal
+basis $\psi_\alpha$ of the projected space and zero on its
+orthogonal complement. Its norm is the largest absolute diagonal
+entry even for non-self-adjoint $O$. This proves the bound.
+\end{proof}
+
+\section{Testing directly in a periodic local limit}\label{sec:local}
+
+We adapt the local test of~\cite{multi} to the larger scale
+\eqref{eq:scales}, using the two loops and high moment
+of~\cite{barrier}. We give details because a small spectral
+gap on growing tori alone would not provide an observable
+of nonzero variance in the limiting law.
+
+
+\subsection{A polynomial in the spatial translation}
+
+We need a polynomial with constant coefficient one and small
+values near the frequency zero. Put
+\[
+ m=\lceil20\log\bb\rceil,\qquad \rho=1-1/m,\qquad K=64m^2,
+ \qquad q(z)=\left(\frac{1-z}{1-\rho z}\right)^m .
+\]
+Let $q_K$ be its Taylor polynomial through degree $K$ at zero
+and set $P(z)=q_K(z)-q_K(1)z^{K+1}$. Then $P$ has real
+coefficients, $P(0)=1$ and $P(1)=0$. We claim
+\begin{equation}\label{eq:filter}
+ \max_{|z|=1}|P(z)|\le C,\qquad
+ \sum_i |[z^i]P|\le C m,\qquad
+ |P(e^{\mathrm i\theta})|\le 2^{-m}+2e^{-12m}
+             \quad (|\theta|\le1/(2m)).
+\end{equation}
+Indeed for $R_0=1+1/(2m)$ we have $\rho R_0^2<1$.
+On $|z|=R_0$ the squared modulus of the ratio inside $q$
+is a decreasing function of $\operatorname{Re} z$. Hence
+$|q|\le ((1+R_0)/(1+\rho R_0))^m\le e^2$ there.
+Cauchy's estimate bounds the Taylor tail on the unit disk by
+$2m e^2 R_0^{-K}\le e^{-12m}$, using $\log R_0\ge1/(3m)$.
+The correction to enforce $P(1)=0$ costs at most the same amount.
+On the small arc, $|1-e^{\mathrm i\theta}|\le1/(2m)$ and
+$|1-\rho e^{\mathrm i\theta}|\ge1/m$. The coefficient sum
+bound follows by Parseval and Cauchy--Schwarz.
+
+\subsection{A finite list of local tests}
+
+Fix $\beta$ and the limiting law. Work with the two spatial
+coordinates $x,y$ of the construction, the third coordinate $z$
+and time. For each of the probes, every standard length $s_j=b^j$
+with $s_{j+1}\le\bb/128$, and every allowed length $l$ at level $j$ of~\cite{fan},
+take the two following pairs of paths from $(0,0)$ to $(0,l)$.
+
+\begin{enumerate}
+\item Follow three level-$j$ transports by way of $(s_j,0)$ and
+$(s_j,l)$, using the side $+y$ horizontally and the side $-x$
+vertically. Pair this path with its reflection in $x=0$.
+\item Pair a single vertical transport on side $+x$ with the
+one on side $-x$.
+\end{enumerate}
+Include the images under coordinate symmetries in this plane.
+With $P_\pm$ the two products, define
+\begin{equation}\label{eq:test}
+\begin{split}
+  Y&=1-\operatorname{Re}\tr(P_+P_-^*),\qquad
+      \xi=b^{-8},\qquad r=\lceil\beta^{2a}\rceil,\\
+  p&=\left\lceil 2\xi^{-1}\log(2r)\right\rceil,\qquad
+  g_*(y)=1-(1-y/2)^p,\qquad
+  F=Yg_*(Y)^r .
+\end{split}
+\end{equation}
+Write $\tau_h$ for translation by $h=2s_j$ along the normal
+to the reflecting wall toward the positive half. Use
+\begin{equation}\label{eq:localtest}
+       f=P(\tau_h)A_{\bb}/(C_*m),\qquad
+       f_{\rm pl}=P(\tau_h)F/(C_*m),
+\end{equation}
+where $A_{\bb}$ averages the $z$ translates of $F$ and $C_*$
+is a sufficiently large fixed constant. The list is finite at
+fixed $\beta$, up to translation. Both tests are real and
+centered, and have absolute value at most one by
+\eqref{eq:filter}. Since $s_{j+1}\le\bb/128$ and $\bb$ is a
+power of $b$, we have $s_j\le\bb/b^2$.
+The translates $\tau_h^i F$ with $1\le i\le K+1$ are supported
+in the closed positive half. Their farthest distance from the
+wall is at most $(2K+3)s_j=o(\bb)$. The transverse extent of
+each loop is less than $3s_j$. Thus all supports fit inside
+the claimed cube. The degree at level $j$ as a polynomial of raw
+link coordinates is at most
+\[
+            d_\sigma(C b\beta^{3a})^j .
+\]
+Here $d_\sigma$ is the degree of a fixed polynomial extension
+at level zero. A path uses $O(b)$ children and the restoring
+polynomial has degree $O(\beta^{3a})$ in~\cite{barrier}.
+ Since
+$1+pr\le\beta^{134a}$, $\beta^{3a}\le C b^{3/16}$ and
+$j\le\lfloor\beta^a\rfloor$, the degree of either test in
+\eqref{eq:localtest} is at most
+\[
+      6(1+pr)d_\sigma(C b\beta^{3a})^j
+        \le\bb^{19/16+o(1)}\le\bb^{5/4}.
+\]
+
+
+\subsection{Spatial differences have no invariant part}
+
+Let $\Pi$ be the orthogonal projection in the full configuration
+space $L^2(\mu)$ onto functions invariant under one time shift,
+where $\mu$ denotes the local limit. We use the prediction
+lemma for invariant observables in~\cite{multi}. For a continuous
+gauge-invariant cylinder function $H$, the function $\Pi H$
+can be approximated in $L^2(\mu)$ by continuous gauge-invariant
+cylinder functions supported in $x\ge m$, for any integer $m$.
+This estimate uses the strictly positive Wilson weight and the
+dense range of its convolution on each finite list of links.
+It applies to periodic local limits with either parity of
+the periods.
+
+Let $\mathcal K$ be the closed span of such $\Pi H$. For the
+linear pullback $\Theta_m$ by reflection in $x=m$, the space
+$\mathcal K$ is invariant since this reflection commutes with
+the time shift. On it $\Theta_m$ is a self-adjoint involution.
+For every $v\in\mathcal K$, approximate $v$ by cylinder functions
+supported in $x\ge m$. Ordinary wall reflection positivity gives
+$\ip{v}{\Theta_m v}\ge0$ by continuity. For odd periods the
+wall argument is justified below. A nonnegative self-adjoint
+involution equals the identity, so composing the identities
+for two neighboring integer walls shows that translation by two
+acts trivially on $\mathcal K$. Since spatial translation commutes
+with $\Pi$, $h$ is even and $P(1)=0$, we obtain
+\[
+                 \Pi f_{\rm pl}=0,\qquad \Pi f=0 .
+\]
+This reasoning applies along any spatial coordinate.
+
+For a continuous gauge-invariant spatial cylinder $H$ write
+$[H]$ for its depth-zero vector in the limiting transfer space
+of~\cite{multi}, and $T_\mu$ for its positive transfer
+contraction. Then
+\begin{equation}\label{eq:zero}
+ C_H(t)=\E\overline{H(X_0)}H(X_t)=\ip{[H]}{T_\mu^t[H]},
+ \qquad C_H(\infty)=\|\Pi H\|_2^2 .
+\end{equation}
+Indeed the moment representation gives the limit as the squared
+norm of projection onto the eigenvalue one of $T_\mu$. Taking
+Ces\`aro averages gives the same limit by the ordinary time
+shift in $L^2(\mu)$. Thus both tests have zero limiting
+correlation. The transfer contraction and the configuration
+space time shift need not be identified.
+
+\subsection{Positive correlations for a slow test}
+
+Suppose at least one $f$ in \eqref{eq:localtest} has
+\begin{equation}\label{eq:slowtest}
+       \E f^2\ge\bb^{-3},\qquad
+                 \cE(f)<(\gb/\bb)\E f^2 .
+\end{equation}
+Then \eqref{eq:slow} holds. Indeed $C_f(t)=\E f(X_0)f(X_t)$
+is nonnegative and log convex for integer $t\ge0$. On finite
+periods this follows from the positive transfer trace used
+in Lemma~\ref{lem:block}, by Cauchy--Schwarz, and the inequalities
+pass to the local limit. Thus $C_f(1)>(1-\gb/\bb)C_f(0)$
+implies the claim by iteration. For each $t$ the same trace
+shows that the form
+\[
+          (u,v)\longmapsto \E\overline{u(X_0)}\,v(X_t)
+\]
+on gauge-invariant section functions is positive semidefinite.
+It is invariant under simultaneous spatial translations.
+Averaging translates is contractive in the associated seminorm
+by the triangle inequality. Hence
+$C_{f_{\rm pl}}(t)\ge C_f(t)$, as asserted.
+All limits here concern continuous cylinder functions at fixed
+$\beta$ and $t$.
+
+\subsection{If every test fails}
+
+Assume that no $f$ in \eqref{eq:localtest} satisfies
+\eqref{eq:slowtest}. Then each test satisfies
+\[
+ \E|f|^2\le \bb^{-3}+\frac{\bb}{\gb}\cE(f).
+\]
+As spatial translation acts unitarily, \eqref{eq:filter} bounds
+the operator norm of $P(\tau_h)$ by $C$. This applies also to
+the one-step difference, since translation commutes with the
+time shift. Thus
+\[
+ m^2\cE(f)\le C\cE(A_{\bb}),\qquad
+      m^2\E|f_{\rm pl}-f|^2\le C\E|F-A_{\bb}|^2 .
+\]
+Since $\bb$ is a power of two, Lemma~\ref{lem:block} yields
+\begin{equation}\label{eq:infty}
+       \E|P(\tau_h)F|^2\le
+       C\beta^{1-1000a}D(F)+C m^2\bb^{-3}.
+\end{equation}
+Here $F-P(\tau_h)F$ is supported in the positive half
+because the constant coefficient of $P$ is one.
+
+We detail the conditional independence that is available in the
+limiting law. For each pair in \eqref{eq:test}, form a tuple
+of all matrices on each half, including those needed to test their
+individual losses and to compute $F-P(\tau_h)F$ and its reflection.
+Include reflected counterparts so the two halves have identical
+lists after reflection. In finite volume with even longitudinal period
+the two tuples have a mixture of identical product laws by
+ordinary wall conditioning. This also holds for odd periods long
+enough to contain the support away from the seam, by the following
+argument of~\cite{multi}. Write the period as $2m+1$ and index
+it by $-m,\ldots,m$. Set the crossing links from $m$ to $-m$
+equal to the identity by gauge transformations at their endpoints
+at $-m$. With the crossing variables fixed, Haar measure on the
+other links is preserved. Our local tuples stay unchanged, and
+the crossing variables now integrate to one. Pairs of tangential
+links $U,V$ across the seam contribute factors
+\[
+        e^{-\beta|U-V|^2/2}
+          =c_\beta\int_{\R^{2d^2}}
+                e^{-\beta|U-h|^2}e^{-\beta|V-h|^2}\,\mathrm dh
+\]
+in the normalized Hilbert--Schmidt coordinates of the defining
+representation. Condition on these auxiliary variables and the
+links tangent to the $x=0$ wall for the same product structure.
+The tuple spaces are compact and the tuple maps continuous
+in finitely many links. By the closedness argument of
+Lemma~\ref{lem:seed}, the mixture property holds in the given
+local limit. This passes the joint laws and avoids any continuity
+assumption on indicators of loss events. The argument for
+arbitrary fixed cylinder functions on a closed half proves the
+reflection positivity used above. The conditional expectation
+of the product of one and the conjugate of its reflection is
+the squared modulus of a conditional mean.
+
+Let $P_j^{\rm bad}$ be the largest probability of
+$1-|H_j|^2>\tau$ among the level-$j$ transports in the chosen
+plane for the fixed probes, with $\tau=\beta^{-4}$. For a pair
+in \eqref{eq:test}, let $\mathcal G$ be the event of losses at
+most $\tau$ for all its transports and put
+$M=\E\id_{\mathcal G}F^2$. The conditional second moment and
+derivative estimates of~\cite{barrier} give
+\begin{equation}\label{eq:moment}
+\begin{split}
+        M&\le C\E|P(\tau_h)F|^2+C\beta^{-6r},\\
+   \cB_{t_0}(F;H)&\le
+        C d_0^2g_*(Y)^{2r-2}+C(2d_0)^{2r},\\
+   d_0&=C(1+pr)^{3/2}\sqrt{t_0},\qquad
+           d_0^2\le C\beta^{-1+522a}.
+\end{split}
+\end{equation}
+For clarity, the first estimate uses only the mixture just proved.
+After conditioning on the mixing law and on $\mathcal G$,
+independent identical halves give $Y=1-v_+\cdot v_-$ with
+$1-3\tau\le |v_\pm|^2\le1$. For mean $\mu$ of $Y$ at least
+$6\tau$, the conditional variance of $Y$ is at least
+$\mu^2/(8D^2)$ by the covariance matrix in $2D^2$ real coordinates.
+The ratio of second moment to squared mean can only increase on
+multiplication by $g_*(Y)^r$, by monotonicity as in~\cite{barrier}.
+For $\mu<6\tau$, $Y\le12\tau$ has conditional probability at
+least one half, and there $F\le\beta^{-3r}$. Integrating the
+two conditional estimates gives an upper bound $C\E\Var(F\mid W_0)+C\beta^{-6r}$,
+where $W_0$ is the mixing variable. In this step, further
+conditioning on $\mathcal G$ and weighting by its probability
+only decreases the average conditional variance.
+
+Given $W_0$, the two half tuples $X,Y'$ are independent with
+identical law and $F$ is symmetric in them. The centered
+conditional projections onto the two tuples are orthogonal
+and have equal squared norms. Each is therefore bounded in
+squared norm by half the conditional variance. The best
+prediction of $F$ using $X$ alone consequently has conditional
+mean square error at least half that variance. Since $F-P(\tau_h)F$
+depends on the positive half alone,
+\[
+       \E\Var(F\mid W_0)\le 2\E|P(\tau_h)F|^2 .
+\]
+This proves the first line of \eqref{eq:moment}. The other estimates are deterministic in the
+output arguments.
+
+To track the new additive error explicitly, take
+$\vartheta=(r-1)/(r+1)$. Since $g_*(Y)\le pY/2$,
+\[
+       \E g_*(Y)^{2r-2}
+           \le p^2 M^\vartheta+6P_j^{\rm bad}.
+\]
+Use $g_*^{r+1}\le pF$ and concavity on the good part,
+and bound the complement by the union bound. As $p\le\beta^{130a}$,
+\eqref{eq:infty} and \eqref{eq:moment} yield
+\begin{align*}
+ M&\le C\beta^{1-1000a}
+   \big[d_0^2(p^2M^\vartheta+6P_j^{\rm bad})
+               +(2d_0)^{2r}+\bb\eps\big]
+          +C\beta^{-6r}+C m^2\bb^{-3}\\
+  &\le\beta^{-200a}M^\vartheta+\beta^{-450a}P_j^{\rm bad}
+                    +C m^2\bb^{-3}.
+\end{align*}
+Here $r\ge\beta^{2a}$ and $\log\bb=O(\beta^a\log\beta)$.
+If $M\ge\bb^{-3}$, then
+$M^{\vartheta-1}\le\bb^{6/(r+1)}=1+o(1)$.
+Absorb the first term in this case and include the smaller
+case directly. On $Y\ge\xi$ one has $F\ge\xi/2$.
+Since $\xi^{-2}=b^{16}\le\beta^{256a}$,
+\begin{equation}\label{eq:cell}
+  \PP(\mathcal G,\ Y\ge\xi)
+              \le P_j^{\rm bad}+C b^{16}m^2\bb^{-3}.
+\end{equation}
+
+The deterministic comparison of paths on a grid in~\cite{barrier}
+applies unchanged. For each parent there are at most
+$q=b^{3/4}$ grid displacements and $C b^2$ transports and tests
+per displacement. If all transports have loss at most $\tau$
+and the two types of tests in \eqref{eq:test} have $Y<\xi$
+throughout, that comparison and the restoring polynomial give
+loss at most $\tau$ for the parent. All these tests use translates
+of our finite list. The union bound and \eqref{eq:cell} give
+\[
+       P_{j+1}^{\rm bad}
+         \le C b^{11/4}(P_j^{\rm bad}+C b^{16}m^2\bb^{-3}),
+            \qquad P_0^{\rm bad}=0 .
+\]
+For $J=\lfloor\beta^a\rfloor$ one has $\bb=b^J$. Thus for all
+levels used,
+\[
+ P_j^{\rm bad}\le C J(C b^{11/4})^J b^{16}m^2\bb^{-3}
+          \le \bb^{-1/4+o(1)}\le\bb^{-1/8}.
+\]
+This is enough to form all lines of lengths $1\le s\le\bb/2$.
+Use the base-$b$ concatenation of~\cite{barrier}, stopping at
+the largest standard length at most $\bb/128$. There are at
+most $(64+J)b\le\beta^{19a}$ factors and the losses of the
+factors add as an upper bound on the product loss. Hence
+\[
+        \E(1-|P_s|^2)
+             \le\beta^{19a}(\tau+\bb^{-1/8})\le\beta^{-3}.
+\]
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:local}]
+If \eqref{eq:slowtest} holds we have already proved the second
+conclusion. Otherwise use the preceding lines. With $U_\pm$
+the probe time links at the right and left endpoints, respectively,
+put
+\[
+    C_s(0)=\E|P_s|^2,\qquad
+    C_s(1)=\E\tr(P_s(X_0)U_+P_s(X_1)^*U_-^*).
+\]
+The numerator $C_s(1)$ is real and nonnegative by time transfer
+positivity as in~\cite{overlap}. The quantity $2(C_s(0)-C_s(1))$ is the
+mean squared one-step change in the axial gauge. Apply the
+matrix version of the one-step estimate in
+Section~\ref{sec:input} and \eqref{eq:word} to see that
+\[
+       1\ge C_s(1)/C_s(0)\ge 1-C\beta^{-1+160a}.
+\]
+Both tested expectations are local gauge-invariant cylinder
+moments. No gauge-fixed law at infinite volume is needed. The
+comparison with the straight line in~\cite{overlap} gives
+\[
+     0\le\tens_\sigma\le V_\sigma(s)/s
+       \le -s^{-1}\log\big(C_s(1)/C_s(0)\big).
+\]
+Use every $s$ for the potential and $s=\bb/2$ for the tension.
+The argument took a local limit of finite tori only for bounded
+continuous functions at fixed $\beta$. Iterated limits follow
+by taking a diagonal sequence of finite tori.
+\end{proof}
+
+
+\subsection{Energy and momentum of the slow part}
+
+Write $p_x\in[-\pi,\pi)$ for the momentum of one lattice
+translation normal to the reflecting wall of the chosen test.
+This direction may be either of the two in the plane. On the
+limiting transfer space the translation acts unitarily and
+commutes with $T_\mu$, by invariance of the two-time forms.
+We use their joint spectral measure. Let $E=-\log v$ for
+spectral parameter $v$ of $T_\mu$, with $E=+\infty$ at zero.
+
+\begin{corollary}\label{cor:momentum}
+If \eqref{eq:static} fails, there is a test in
+\eqref{eq:localtest} with spectral weight at least $\bb^{-3}/4$
+in
+\begin{equation}\label{eq:cone}
+          0<E\le4\gb/\bb,\qquad
+               \operatorname{dist}(p_x,\pi\Z)\ge b^2/(4m\bb).
+\end{equation}
+The same lower bound holds for the corresponding single-plane
+test. In particular the ratio $E/|p_x|$ on this set is at most
+$C\beta^{-1+969a}\log\beta$, tending to zero.
+\end{corollary}
+
+\begin{proof}
+By the proof of Theorem~\ref{thm:local}, some $f$ satisfies
+\eqref{eq:slowtest}. Its spectral weight at $E=0$ is zero by
+\eqref{eq:zero}. At most half the total weight can be at
+$E>4\gb/\bb$, since $1-e^{-4\gb/\bb}\ge2\gb/\bb$
+for sufficiently large $\beta$ and the mean of $1-v$ is less
+than $\gb/\bb$. On the two small momentum arcs given by
+$\operatorname{dist}(p_x,\pi\Z)< b^2/(4m\bb)$ we have
+$\operatorname{dist}(h p_x,2\pi\Z)\le 1/(2m)$ since $h$ is even.
+By \eqref{eq:filter}, the norm squared there is at most
+$C(2^{-m}+2e^{-12m})^2\le\bb^{-20}$, using $|A_{\bb}|\le2$.
+This proves the joint weight bound. The averaging over $z$
+commutes with the projection and is contractive, so $f_{\rm pl}$
+has at least the same weight there. The ratio estimate uses
+$m=O(\beta^a\log\beta)$ and $b\ge 2^{-16}\beta^{16a}$.
+\end{proof}
+
+\subsection{An ordinary Wilson observable}
+
+In the next statement a walk can backtrack and visit a vertex
+more than once. Each product of traces uses a common base point,
+and every matrix in it is the ordinary holonomy of a walk in the
+original links in the indicated probe.
+
+\begin{corollary}\label{cor:loop}
+Suppose \eqref{eq:static} fails. For some probe of dimension
+$D$ in the list, the real part $H$ of a product of at most $D$
+normalized Wilson traces has weight at least
+$\exp(-C\bb^{5/4})$ in \eqref{eq:cone}. The walks lie in a
+single spatial plane and have total length at most $\bb^{5/4}$.
+Consequently
+\begin{equation}\label{eq:Wilson}
+        C_H(t)-C_H(\infty)
+          \ge \exp(-C\bb^{5/4})\exp(-4t\gb/\bb).
+\end{equation}
+For the defining representation of $SU(2)$ one trace suffices.
+\end{corollary}
+
+\begin{proof}
+Expand each transport as a real linear combination of ordinary
+walks between its endpoints. This is exact, since an adjoint
+reverses a walk, segment multiplication concatenates matching
+endpoints, and the restoring polynomial is a real combination of
+$V(V^*V)^i$. Let $S_j$ be the largest sum of absolute coefficients
+in these expansions at level $j$, enlarged to at least one.
+At level zero $S_0=1$. Each path uses at most $C b$ factors
+and path averaging has nonnegative weights summing to one.
+The restoring polynomial in~\cite{barrier} has degree at most
+$C\beta^{3a}$ and sum of absolute coefficients bounded by
+$2^{k+1}$ for $k=\lceil1/a\rceil$, by the binomial expansion
+of its derivative and the normalizing bound there. Hence
+\[
+       1+\log S_{j+1}\le C b\beta^{3a}(1+\log S_j).
+\]
+The maximum walk length obeys the same multiplicative bound.
+
+The expansion of $Y$ costs at most $1+S_j^6$ in absolute
+coefficient sum. Conjugation of a trace reverses its walk, so
+taking real parts does not increase this norm. Polynomial
+multiplication is submultiplicative in the norm of the displayed
+expansions. The coefficient sum in the scalar polynomial
+$y(1-(1-y/2)^p)^r$ is at most $(1+(3/2)^p)^r$.
+It follows that both the total length in each term of $F$ and
+the logarithm of the absolute coefficient sum are at most
+\[
+              C(1+pr)(C b\beta^{3a})^j
+                  \le\bb^{19/16+o(1)}.
+\]
+Each term is a product of at most $1+pr$ traces of walks based
+at the same point. Linear combinations of translates keep this
+property term by term, and the coefficient cost for
+$f_{\rm pl}$ is bounded using \eqref{eq:filter}.
+
+For $D+1$ matrices $M_i$ of size $D$ one has
+\[
+ \sum_{\pi\in\mathfrak S_{D+1}}\operatorname{sgn}(\pi)
+     \prod_{(i_1\cdots i_l)\ \text{cycle of }\pi}
+               \Tr(M_{i_1}\cdots M_{i_l})=0 .
+\]
+Indeed contracting the tensor product of the matrices against
+the antisymmetrizer gives zero since $\bigwedge^{D+1}\C^D=0$.
+Solve for the identity permutation and use normalized traces.
+Every other term has at least one fewer trace, with coefficient
+of absolute value at most one. Repeating this step multiplies
+our coefficient bound by at most $((D+1)!)^{1+pr}$ and preserves
+total length. In the defining $SU(2)$ case use instead
+\[
+       \tr A\,\tr B
+         =\tfrac12\big(\tr(AB)+\tr(AB^{-1})\big)
+\]
+from $B+B^{-1}=\Tr(B)I$. This reduces to one real trace.
+Taking real parts of the final expansion yields
+$f_{\rm pl}=\sum_i c_i H_i$ as in the assertion with
+$\sum_i |c_i|\le\exp(C\bb^{5/4})$.
+
+Let $\mathcal P$ be the projection in \eqref{eq:cone}. The
+triangle inequality gives
+\[
+   \tfrac12\bb^{-3/2}\le\|\mathcal P[f_{\rm pl}]\|
+                \le\sum_i|c_i|\max_j\|\mathcal P[H_j]\|.
+\]
+Thus at least one term has the claimed weight. Formula
+\eqref{eq:zero} and the spectral theorem give \eqref{eq:Wilson}.
+\end{proof}
+
+
+\subsection{Absolute continuity in one spatial momentum}
+
+\begin{proposition}\label{prop:ac}
+For the test of Corollary~\ref{cor:momentum}, the joint spectral
+measure of $[f]$ or $[f_{\rm pl}]$ restricted to any Borel set
+of transfer energies has an absolutely continuous marginal in
+$p_x$. The density with respect to $\mathrm dp_x/(2\pi)$ is
+at most $C s_j$ for the level $j$ of the test. On the window
+\eqref{eq:cone} it is at most $C\bb/(m b^2)$. In particular
+the momentum support in that window has normalized length at
+least $c m b^2/\bb^4$, and the corresponding spectral subspace
+is infinite dimensional. This is a statement about one spatial
+momentum. It makes no claim of absolute continuity in energy.
+\end{proposition}
+
+\begin{proof}
+First use the unfiltered $F$ of \eqref{eq:test}. In the normal
+coordinate it is supported in $[-s,s]$, $s=s_j$, and invariant
+under reflection at zero, since reflection exchanges the
+two products in the real trace. Let $\nu$ be the spatial
+momentum measure of $[F]$ for that coordinate, and $\lambda$ its
+image under $p\mapsto 2p$ modulo $2\pi$. Thus
+\[
+ c_n=\int e^{\mathrm in\theta}\,\mathrm d\lambda(\theta)
+                 =\E F\,\tau_{2n}F,\qquad c_{-n}=c_n\in\R .
+\]
+For $n\ge s$, $0\le c_n\le4$ by reflection at the wall $x=n$
+and boundedness. Reflection Cauchy--Schwarz at the same wall
+applied to $F$ and $\tau_{-2} F$ gives
+$c_{n+1}^2\le c_n c_{n+2}$. Hence $c_n$ is nonincreasing
+from $s$ onward. Any strict increase would either contradict
+the inequality at a zero or force unbounded geometric growth.
+
+For $0<r<1$ the Poisson averages of $\lambda$ have densities
+\[
+      c_0+2\sum_{n\ge1} r^n c_n\cos(n\theta)
+         \le C\big(s+|\sin(\theta/2)|^{-1}\big).
+\]
+The first $s$ terms cost at most $C s$. Sum the rest by parts
+using the monotone nonnegative coefficients and the geometric
+sum bound. The Poisson averages converge weakly as $r\uparrow1$
+by testing trigonometric polynomials and using uniform density.
+Testing nonnegative continuous functions supported off zero gives
+the displayed bound on the density of $\lambda$ away from zero.
+On each arc where $p\mapsto2p$ is injective,
+$\nu(A)\le\lambda(2A)$ for Borel subsets of that arc. Thus off
+$0,\pi$ the measure $\nu$ has density bounded by
+$C(s+|\sin p|^{-1})$. This argument also allows atoms at those
+two points.
+
+The polynomial multiplier $P(e^{\mathrm i h p})$ annihilates
+both possible atoms because $h=2s$. On the unit disk
+$|P'|\le C m^2$. Indeed \eqref{eq:filter} and the maximum
+principle applied also to $z^{K+1}P(1/z)$ give
+$|P(z)|\le C\max(1,|z|^{K+1})$. Use the Cauchy estimate on
+circles of radius $1/(K+1)$. Therefore
+\[
+     |P(e^{\mathrm i h p})|
+        \le C\min(1,m^2 s|\sin p|).
+\]
+Multiply the density bound for $\nu$ by the square of this
+estimate divided by $(C_*m)^2$. Using
+$\min(1,v^2)\le v$ for $v\ge0$ in the singular term gives
+the uniform bound $C s$ for $[f_{\rm pl}]$.
+ On
+\eqref{eq:cone}, $|\sin p|\ge c b^2/(m\bb)$, so the constant
+bound in \eqref{eq:filter} gives the sharper common estimate
+$C\bb/(m b^2)$ for all the allowed levels.
+Both averaging over $z$ and projecting onto any energy set are
+contractions commuting with the momentum projections. They can
+only decrease these measures. The length bound follows by
+integrating the density against the weight in
+Corollary~\ref{cor:momentum}. A nonzero absolutely continuous
+measure admits arbitrarily many disjoint sets of positive
+measure, giving orthogonal nonzero projections of the vector in
+the window and proving infinite dimensionality.
+\end{proof}
+
+\begin{remark}
+The unfiltered argument applies off $0,\pi$ to any real
+gauge-invariant local spatial cylinder observable, with $s$
+enlarged to bound its extent. Split it into its even and odd
+parts under reflection in $x=0$. For the odd part use $-c_n$
+for $n\ge s$ in the reflection and summation arguments.
+The spectral measure of a sum is dominated by twice the sum of
+the two measures, by applying the Hilbert space norm bound
+after each projection. Thus the Wilson observable in
+Corollary~\ref{cor:loop} also has an absolutely continuous
+momentum marginal when restricted to \eqref{eq:cone}.
+\end{remark}
+
+\section{A count without a neutral gap hypothesis}\label{sec:count}
+
+Return to a spatial cube. Denote spatial momenta by
+$k\in(2\pi\Z/L)^3$ modulo $2\pi$, and use the $m$ of
+\eqref{eq:filter}. Consider the neutral subspace with momenta in
+\begin{equation}\label{eq:move}
+       \mathcal M=\{k:\ \max_i\operatorname{dist}(k_i,\pi\Z)
+                                   \ge b/(4mL)\}.
+\end{equation}
+The exclusion of multiples of $\pi$ ensures a nontrivial change
+under at least one reflection of momentum. Write $m_{\rm mov}$
+for minus the logarithm of the norm of $T$ on this subspace,
+allowing the empty case.
+
+\begin{lemma}\label{lem:charged}
+Suppose $m_{\rm mov}\ge\gb/L$ and $4\le L\le\bb$ is even.
+For any fixed finite list of nontrivial electric characters
+$\alpha$ of $Z^3$ one has
+\[
+              -\log\|T|_{\cH_\alpha}\|
+                     \le C\beta^{-1+160a}/L .
+\]
+\end{lemma}
+
+\begin{proof}
+For $L\ge128$, repeat the two-loop construction
+\eqref{eq:test} for all standard lengths with $s_{j+1}\le L/128$.
+If this list is empty, the straight level-zero products suffice.
+In all other cases $h=2s_j\le L/(64 b)$. The shifted terms of
+$F-P(\tau_h)F$ are contained in the positive half because
+$(2K+3)s_j<L/2$ for large $\beta$, using $K=O((\log\bb)^2)=o(b)$.
+All loops are neutral. Set $w$ to be the largest power of two
+at most $L$.
+
+At $k\notin\mathcal M$, $h$ even implies
+$\operatorname{dist}(h k_x,2\pi\Z)\le1/(2m)$.
+By \eqref{eq:filter} the squared norm of the part of
+$P(\tau_h)A_w$ in such momenta is bounded by $\bb^{-20}$.
+On the other momenta use $1-e^{-m_{\rm mov}}\ge\gb/(2L)$
+and $\cE(P(\tau_h)A_w)\le C\cE(A_w)$. Lemma~\ref{lem:block}
+therefore gives
+\[
+ \E|P(\tau_h)F|^2
+   \le C\left(D(F)\log^2(2w)+\bb^{-20}
+                           +L D(F)/(w\gb)\right)
+   \le C\beta^{1-1000a}D(F)+C\bb^{-20}.
+\]
+This suffices for \eqref{eq:infty}. The same conditional estimate
+\eqref{eq:moment} uses only the ordinary coordinate walls
+of the even torus. The iteration through \eqref{eq:cell} gives
+the same bound $\bb^{-1/8}$ on failure up to the levels
+$s_j\le L/128$. The number of levels is at most
+$\lfloor\beta^a\rfloor$, exactly as required. Concatenating as
+in~\cite{barrier} gives the open lines of \eqref{eq:line} at
+length $L/2$. For $4\le L<128$ use the straight line.
+
+The winding argument in~\cite{barrier} now applies. To recall it,
+realize each of the up to three nontrivial component characters
+by a scalar-center representation. For each component take a
+trace of two reflected antipodal lines with the positive
+transverse sides in cyclic order. The product of the traces
+has squared norm bounded below by a fixed positive constant
+by the weighted ordinary wall reflection estimate there.
+Replacing each trace by its average over $w$ translates along
+the free spatial axis changes the product by $o(1)$ in $L^2$
+by \eqref{eq:word} and \eqref{eq:block}, since all factors are
+bounded and $\beta^{-1+158a}\log^2(2\bb)=o(1)$. The squared
+one-step difference is at most $C\beta^{-1+158a}/w$ by
+telescoping and \eqref{eq:block}. The averaged product still has
+the prescribed character. The Rayleigh quotient proves the
+lemma, including the bounded small periods where the transverse
+widths are zero.
+\end{proof}
+
+\begin{lemma}\label{lem:orbit}
+If $m_{\rm mov}<\gb/L$, there are at least eight eigenvalues
+of $T|_{\cH_1}$ in $[\exp(-C\gb/L),1]$, including the vacuum.
+\end{lemma}
+
+\begin{proof}
+There is a unit function $\phi$ in the vacuum $L^2$ space
+with momentum $k\in\mathcal M$, neutral character and
+$\cE(\phi)\le\gb/L$. We use the cubic symmetries that preserve
+the Wilson action and the vacuum and commute with $T$.
+By permuting and changing signs of the coordinates of $k$
+we obtain at least six distinct momenta. Indeed if precisely
+one coordinate is outside $\pi\Z$, its position and sign
+give six possibilities. Two such coordinates give at least
+twelve possibilities and three give at least eight. Functions
+at distinct momenta are orthogonal for both the norm and the
+energy form. If there are seven or more momenta we are done
+by adjoining the vacuum and using the min--max principle.
+
+In the remaining case choose $k=(u,v,w)$ with $2u\ne0$
+and $2v=2w=0$ modulo $2\pi$. If
+$\Var(|\phi|)\ge1/256$, the centered modulus provides the
+additional zero-momentum direction. Its Rayleigh quotient is
+at most $256\gb/L$ since taking absolute value is contractive.
+It is orthogonal to the vacuum and the energy form vanishes
+against the vacuum.
+
+Otherwise project $\phi$ to the closed unit disk pointwise,
+obtaining $Z_0=\phi/\max(1,|\phi|)$. This is a contraction
+in the complex plane which commutes with phases. Hence the
+momentum and neutrality are retained,
+$\cE(Z_0)\le\gb/L$, and
+\[
+   \E(1-|Z_0|^2)
+     \le 2\|1-|\phi|\|_2
+     \le 2\sqrt{2\Var(|\phi|)} .
+\]
+For $i=1,2$ take two symmetry images $Z_i^\pm$ with the
+coordinate $u$ moved to position $i$ and with the two signs
+there, the other coordinates being identical. The product
+$Z_1^+\overline{Z_1^-} Z_2^+\overline{Z_2^-}$ has momentum
+$(2u,2u,0)$. Either it has two coordinates outside $\pi\Z$
+or it has none and is nonzero modulo $2\pi$. In both cases
+its momentum differs from those already used. The squared norm
+is at least $1-8\sqrt{2/256}>0$ by adding the losses, and its
+energy is at most $16\gb/L$ by telescoping the four bounded
+factors. Thus the vacuum and seven further directions have
+uniformly bounded Rayleigh quotient $C\gb/L$ on their span.
+The min--max principle and $-\log(1-x)\le2x$ at small $x$
+prove the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:eight}]
+If $m_{\rm mov}<\gb/L$, apply Lemma~\ref{lem:orbit}. Otherwise
+choose a nontrivial character of $Z/A$ and in each coordinate
+use either this character or the trivial one. The eight distinct
+triples, including the vacuum character, are trivial on $A^3$.
+Lemma~\ref{lem:charged} proves the eigenvalue count.
+
+For precision, $\widehat Z_A(t,L,L,L)=|A|^{-3}
+\sum_{\omega\in A^6}Z_\omega(t,L,L,L)$ uses a central twist
+on one sheet for each coordinate pair. By the trace representation
+of~\cite{barrier}, after removal of the ordinary vacuum factor,
+this is a sum of $t$-th powers of nonnegative eigenvalues at most
+one, including those in the count. Put $x=Ct\gb/L$. The first
+eight weights in decreasing order are in $[u,1]$ for $u=e^{-x}$.
+If $S,D$ are their sum and sum of squares, respectively, then
+$D\le (1+u)S-8u$. Maximizing the resulting ratio gives
+\[
+                D/S^2\le (1+u)^2/(32u)
+                          =\cosh^2(x/2)/8.
+\]
+Adding the other weights in order can only lower this ratio,
+since each new weight is at most the current $D/S$. Pass to
+the limit, and use $2\log\cosh(x/2)\le x^2/4$. This proves
+\eqref{eq:thermal}.
+\end{proof}
+
+\section{Scope and finite checks}
+
+The exact count in Theorem~\ref{thm:band} requires the neutral
+lower bound
+in \eqref{eq:assume}. Even when it holds, the discrete label
+$S$ is a function of winding lines whose support grows with
+the period. It need not define any local field in infinite
+volume. The local alternative avoids this identification. Its
+support bound grows rapidly with $\beta$ and the variance
+lower bound tends to zero. Neither branch supplies the
+continuum construction or a positive continuum mass gap.
+
+The programs in \path{checks/averages} examine finite examples of
+the polynomial thresholds, equivariant phase labels, correlation
+comparison, radial splitting, the momentum orbit count and the trace
+identities for local tests. They include
+cases in which a hypothesis is deliberately violated. These
+checks cannot establish the asymptotic estimates, the input
+theorems of the companion drafts or the existence of a continuum
+limit.
+
+\begin{thebibliography}{9}
+\bibitem{multi}
+\emph{Low transfer energies and a lower bound on the size of a
+weak-coupling purity test}, companion draft,
+\path{notes/multiscale.tex}.
+\bibitem{fan}
+\emph{One-sided path averages with bounded cumulative influence},
+companion draft, \path{notes/fan.tex}.
+\bibitem{packet}
+\emph{Gaussian factors for nonlinear functions of a Wilson transfer
+step}, companion draft, \path{notes/packet.tex}.
+\bibitem{barrier}
+\emph{A stretched exponential obstruction to short purity tests
+for the Wilson lattice theory}, companion draft,
+\path{notes/barrier.tex}.
+\bibitem{overlap}
+\emph{The straight Wilson line and the local static spectrum},
+companion draft, \path{notes/overlap.tex}.
+\end{thebibliography}
+\end{document}
