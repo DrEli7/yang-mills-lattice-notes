@@ -1,0 +1,1173 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\wZ}{\widehat Z}
+\newcommand{\wB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\oN}[1]{\lVert #1\rVert_{\op}}
+\newcommand{\hN}[1]{\lVert #1\rVert_{\HS}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Range}{B_\beta}
+\newcommand{\step}{\beta^{-1+120a}}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A stretched exponential obstruction to short purity tests for the Wilson lattice theory}{A lower bound on the test length}
+
+\begin{abstract}
+We study a test involving two periodic partition functions of
+the four-dimensional Wilson theory, allowing a normalized sum
+over twists from a finite central subgroup. If a nontrivial
+central character survives the sum, the test requires a side
+length larger than $\exp(\beta^a)$ at sufficiently large $\beta$,
+with $a=1/1024$. The claim concerns this specific sufficient
+condition for a gap. It uses two companion estimates for
+nonlinear Gaussian factors and for paths averaged on a sequence
+of grids. We derive a moment bound for two types of small loops
+in the vacuum law at fixed spatial volume. Winding lines then
+give a dichotomy between a small neutral gap and low energies
+for prescribed center charges. The proof uses ordinary
+coordinate walls and a variance bound for neutral observables.
+It gives no continuum construction or positive mass lower bound.
+\end{abstract}
+
+\section{The test and a lower bound on its scale}\label{sec:intro}
+
+Fix a compact matrix group $G\subset U(d)$ with center $Z_c$.
+Give each positive link of a four-dimensional rectangular
+periodic lattice normalized Haar reference measure. Multiply
+these measures by the product over plaquettes of
+\[
+ w(U)=\exp\{\beta(\operatorname{Re}\Tr U/d-1)\},\qquad \beta>0,
+\]
+where $U$ is the ordered holonomy around the plaquette. A link
+traversed backwards contributes its adjoint. Let $A\subset Z_c$
+be a finite subgroup, possibly trivial. For $\omega\in A^6$
+insert the factor $\omega_{ij}$ inside the argument of $w$
+on all $ij$ plaquettes with two fixed base coordinates $x_i,x_j$,
+one seam for each of the two directions. The reverse orientation
+uses $\omega_{ij}^{-1}$. Denote the integral by $Z_\omega$, and put
+\begin{equation}\label{eq:test}
+ h=|A|^3,\qquad
+ \wZ=h^{-1}\sum_{\omega\in A^6} Z_\omega,\qquad
+ X_A(t)=\log\frac{\wZ(t,2t,2t,2t)^2}{\wZ(2t,2t,2t,2t)}.
+\end{equation}
+In particular $\wZ=Z_0$ for the trivial subgroup. All lengths
+are in lattice units. Fix $a$ and set
+\begin{equation}\label{eq:scales}
+ 0<a\le1/1024,\qquad
+ u=2^{\lfloor a\log_2\beta\rfloor},\qquad b=u^{16},
+ \qquad \Range=b^{\lfloor\beta^a\rfloor}.
+\end{equation}
+Write $\Delta_\beta=\beta^{-1+1000a}$. Constants can depend
+on $a$, $G$, its given inclusion in $U(d)$, $A$ and a fixed
+list of representations. The lower cutoffs on $\beta$ are
+ineffective for practical calculations.
+
+\begin{theorem}[Length of a successful test]\label{thm:test}
+Suppose $Z_c/A$ is nontrivial. For all sufficiently large
+$\beta$,
+\begin{equation}\label{eq:short}
+ X_A(t)\ge
+ \log\left(1+\frac{1}{\cosh(\Delta_\beta/2)}\right)
+       \qquad(3\le t\le\Range/2,\quad t\text{ an integer}).
+\end{equation}
+Hence either of the following conditions implies $t>\Range/2$.
+\begin{enumerate}[label=(\alph*)]
+\item $t\ge3$ and $e^{X_A(t)}-1\le 1/50$,
+\item $t\ge22\,000\,000$ and $X_A(t)\le0.06439$.
+\end{enumerate}
+In particular $t>\exp(\beta^a)$ for all sufficiently large $\beta$.
+\end{theorem}
+
+The two conditions are the sufficient tests
+in~\cite{purity,infrared}. Our proof will use a bound
+on an ordinary spatial cube. For spatial side $L$, let
+$\lambda$ be the largest eigenvalue of the physical Wilson
+transfer operator. Write $T$ for that operator divided
+by $\lambda$, with normalized vacuum $\Omega$. The action of
+$Z_c^3$ on a spatial slice multiplies all links crossing one
+cut in each direction by the corresponding central element,
+using inverse factors on reversed links. Decompose the physical
+space into its character sectors $\mathcal H_\alpha$. Here
+$\alpha=(\chi_x,\chi_y,\chi_z)$ can specify a character on
+each of the three axes. Write
+\begin{equation}\label{eq:mass}
+ m_{\rm n}=-\log\big\|T|_{\mathcal H_1\ominus\mathbb C\Omega}\big\|,
+ \qquad
+ m_\alpha=-\log\big\|T|_{\mathcal H_\alpha}\big\|
+                       \quad(\alpha\ne1),
+\end{equation}
+using $-\log0=+\infty$. The neutral energy $m_{\rm n}$
+refers to invariance under the \emph{entire} center in all
+directions, with the vacuum removed.
+
+\begin{theorem}[Energy dichotomy]\label{thm:cube}
+Fix any finite list of nontrivial characters $\alpha$ of $Z_c^3$.
+For sufficiently large $\beta$ and every even $6\le L\le\Range$,
+\begin{equation}\label{eq:dichotomy}
+ m_{\rm n}\ge\Delta_\beta/L
+      \quad\Longrightarrow\quad
+ 0<m_\alpha\le C\,\beta^{-1+160a}/L
+          \quad\text{for every $\alpha$ in the list}.
+\end{equation}
+Consequently $\min(m_{\rm n},m_\alpha)\le\Delta_\beta/L$
+for each such $\alpha$ without an extra hypothesis. If $Z_c/A$
+is nontrivial then for all integers $v\ge3$,
+\begin{equation}\label{eq:trace-lower}
+    \lambda^{-v}\wZ(v,L,L,L)-1
+         \ge \exp(-v\Delta_\beta/L).
+\end{equation}
+\end{theorem}
+
+One can take $a=\min(1/1024,\epsilon/1000)$ for any fixed
+$\epsilon>0$. This gives $\beta^{-1+\epsilon}/L$
+in the unconditional conclusion on the corresponding
+range of sizes. We choose $a$ before taking $\beta$ large.
+There is no uniformity assertion as $a\downarrow0$.
+
+\begin{proof}[Deduction of Theorem~\ref{thm:test}]
+The twist sum has positive transfer spectra with largest
+eigenvalue $\lambda$, as in~\cite{infrared} and
+Section~\ref{sec:transfer} below. For $L=2t$ the normalized
+transfer spectrum, raised to time $t$, has the ordered values
+\[
+        1=x_0\ge x_1\ge\cdots\ge0,\qquad
+        x_1\ge y=\exp(-\Delta_\beta/2).
+\]
+Indeed choose a nontrivial character of $Z_c/A$ and lift it
+to the $x$ direction. The neutral sector and that charged
+sector are both retained in the trace, so the energy
+dichotomy gives a second state at the indicated scale.
+
+The purity $e^{-X_A(t)}=\sum_i x_i^2/(\sum_i x_i)^2$ can
+only decrease as more terms are appended in this order.
+For a finite prefix of positive terms with sum $S$ and
+sum of squares $V$, the derivative of $(V+z^2)/(S+z)^2$
+has the sign of $zS-V$, which is nonpositive between zero
+and the smallest term of the prefix. Passing to the limit,
+\[
+   e^{-X_A(t)}\le\frac{1+x_1^2}{(1+x_1)^2}
+              \le\frac{1+y^2}{(1+y)^2}.
+\]
+This gives \eqref{eq:short}. Its right side tends to $\log 2$,
+larger than either threshold. The last bound on $t$ follows
+from $\log\Range\sim16a\beta^a\log\beta$.
+\end{proof}
+
+\subsection{Proof strategy and dependencies}
+
+The companion~\cite{multi} uses an iteration over $O(\log\beta)$
+levels to obtain a lower bound $\exp(c(\log\beta)^2)$. Of its
+two approaches, we use the neutral variance argument. If
+$m_{\rm n}$ is already small then the neutral sector alone
+gives the required trace. In the other case the neutral gap
+controls the variance of a contractible loop. Ordinary
+coordinate reflections suffice in this approach.
+
+Two additional companion papers
+are used as follows.
+\begin{itemize}
+\item The network construction in~\cite{fan} gives paths on
+one side of each segment and bounds the matrix of their
+traversal probabilities. The two transverse choices for a
+segment can give distinct matrices. A loop comparing these choices is needed
+as well as a rectangular loop.
+\item The Gaussian estimate in~\cite{packet} gives a one-step
+bound for polynomials in the \emph{outputs} of the network.
+We apply it to whole families of disjoint parallel planes.
+A tail bound for a single output would leave uncontrolled
+cross terms in the weighted averages.
+\end{itemize}
+A high moment of a bounded increasing function of the loop
+defect then permits sufficiently many levels. We use the positive transfer argument
+of~\cite{flux,multi}, with finite windows in both directions
+perpendicular to each plane. This allows time to go to infinity
+without extracting Gaussian factors on an unbounded network. The proof does not use a
+renormalization-group estimate.
+
+\section{Transfer and the neutral alternative}\label{sec:transfer}
+
+Take a spatial cube of even side $L\ge6$. We allow $L$
+larger than $\Range$ in the local estimates. Put
+\begin{equation}\label{eq:R}
+              R=\min(L,\Range).
+\end{equation}
+Except where explicitly specified, $\E,\PP$ refer to the
+ordinary vacuum law at this spatial volume. A finite torus
+with time length $M$ carries its ordinary periodic measure.
+Use coordinates $x,y,z,t'$, with $t'$ the time coordinate.
+
+\subsection{Transfer conventions}
+
+Use real matrix coordinates orthonormal for
+$d^{-1}\operatorname{Re}\Tr X^*Y$ and sum the squares over
+links. Denote the resulting norm by $|\cdot|$. For a pair
+$X,Y$ of successive sections, the unprojected Wilson transfer
+operator has kernel
+\[
+ T_0(X,Y)=M_0(X)e^{-\beta|X-Y|^2/2}M_0(Y),
+\]
+where $M_0$ is the square root of the product of the
+within-section weights. Integration of the axial links inserts
+the orthogonal projection $P$ onto gauge invariants. This
+projection commutes with $T_0$. The Gaussian kernel is positive
+semidefinite, and so is its product with the rank-one factors.
+Integration of the diagonal is finite and the Gaussian feature
+representation gives a positive trace class operator. Strict
+positivity gives a simple largest eigenvalue $\lambda$ with
+an invariant, strictly positive normalized eigenfunction $\Omega$.
+Write $T=\lambda^{-1}P T_0$ acting on the physical space
+$\operatorname{ran}P$.
+
+Denote the three spatial twists by $B$ and the three mixed
+twists by $E$. Write $T_B$ for the physical transfer with
+the twists $B$ in the within-section factors, still divided by
+$\lambda$. Let $U_E$ multiply all positively crossing links
+at each respective spatial cut by the assigned central
+element, acting by substitution on functions. The action on
+gauge-invariant functions is independent of the choice of cut
+since a pair of opposite cuts is a gauge transformation.
+Write $\Pi_1=h^{-1}\sum_E U_E$ for the projection onto $A^3$
+invariants. As proved in~\cite{infrared}, for time length $m\ge3$,
+\begin{equation}\label{eq:traces}
+ \lambda^{-m} Z_{B,E}(m,L,L,L)=\Tr(U_E T_B^m)>0,\qquad
+ \lambda^{-m}\wZ(m,L,L,L)=\sum_B\Tr(\Pi_1 T_B^m).
+\end{equation}
+Here $U_E$ acts at the time seam and commutes with $T_B$.
+Deleting the twists incident to time increases or preserves the
+partition function by the trace inequality. Rotation and
+repetition delete all twists, so $\|T_B\|\le1$ by taking
+$m\to\infty$ at $E=0$. The vacuum is invariant. Thus the
+second expression in \eqref{eq:traces} is a positive power
+sum containing the ordinary vacuum term one.
+
+\begin{proof}[Proof of \eqref{eq:trace-lower} from \eqref{eq:dichotomy}]
+There is a nontrivial character of $Z_c/A$ by compact abelian
+duality. Use its lift in the $x$ direction and the trivial
+characters in the two others. Both this sector and the neutral
+sector are contained in $\Pi_1$, so the trace in
+\eqref{eq:traces} at $B=0$ includes the vacuum and an eigenvalue
+at least $e^{-v\Delta_\beta/L}$ at time $v$.
+\end{proof}
+
+\subsection{Vacuum and gap inequality}
+
+At fixed $L$ the ordinary vacuum limit $M\to\infty$ exists for
+every bounded insertion in a fixed time slab. Indeed
+$T^{M-r}$ on the complementary interval converges in trace norm
+to the projection on $\Omega$ for fixed slab length $r$, by
+trace class and simplicity of the top eigenvalue. The normalized
+insertion kernel on the slab is bounded in absolute value by
+the supremum norm times the ordinary slab kernel. This also
+covers indicators of events in a fixed slab. For an observable
+$F$ on a single time slice that is gauge invariant, writing
+$F_\tau$ for its time translate,
+\begin{equation}\label{eq:ray}
+ \E|F|^2=\|F\Omega\|^2,\qquad
+ \tfrac12\E|F_1-F_0|^2=\ip{F\Omega}{(I-T)F\Omega}.
+\end{equation}
+If $F$ is also neutral under the three center actions, then
+\begin{equation}\label{eq:poincare}
+      \Var F\le
+      \frac{\E|F_1-F_0|^2}{2(1-e^{-m_{\rm n}})} .
+\end{equation}
+This follows by removing the component of $F\Omega$ along
+$\Omega$. We use $\Var F=\E|F-\E F|^2$.
+
+\section{A family of planar transports}\label{sec:paths}
+
+Fix a finite-dimensional unitary representation $\sigma$ with
+a polynomial extension in the entries of $U$ and their conjugates.
+For each character $\chi$ of $Z_c$ we can choose such a $\sigma$
+on which $Z_c$ acts by $\chi$. Indeed the central characters of
+the irreducible summands of the defining representation
+separate points of $Z_c$. Their products and conjugates span
+a dense algebra of continuous functions on $Z_c$, so character
+orthogonality realizes $\chi$ by a tensor product of summands
+and conjugate summands. Denote the dimension by $D$ and use
+the normalized Hilbert--Schmidt norm
+$\hN{V}^2=D^{-1}\Tr V^*V$. A contraction has operator norm
+at most one.
+
+Put $s_j=b^j$, $q_0=1$ and $q_j=q=u^{12}$ for $j\ge1$.
+At level $j$ the allowed lengths are
+\[
+ \cL_j=\{s_j(1+i/q_j):0\le i<q_j,\ i\text{ an integer}\}.
+\]
+Use level zero and all positive levels with $s_j\le R/128$.
+Thus $6\le L<128$ requires only the raw unit links in $\sigma$.
+For each segment choose one
+of the two transverse sides in its coordinate plane. We
+describe the data from~\cite{fan} used below, including the
+orientation choices. Write $H_j$ for the transport, with
+the location, direction, side and length implicit. At level
+zero this is the one-link matrix $\sigma(U)$. Reversal with
+the same geometric side uses the adjoint. Translation and
+coordinate reflection of a pattern give the translated and
+reflected observables.
+
+\subsection{Geometry and the restoration of singular values}
+
+Use coordinates $(x,y)$ from the left endpoint, positive $y$
+on the chosen side. The support of $H_j$ for length $\ell$ lies
+in $[0,\ell]\times[0,s_j/8]$. Tangent links on the two endpoint
+walls are allowed. To construct $H_{j+1}$, take $s=s_j$ and
+$\ell\in\cL_{j+1}$. Then $\ell/s$ is an even integer between
+$b$ and $2b$. Choose a shift
+\[
+          \eta\in\{0,s/q_j,\ldots,(q_j-1)s/q_j\}.
+\]
+For this shift the paths of~\cite{fan} have the following
+properties.
+\begin{enumerate}[label=(\roman*)]
+\item The first and last vertical connections are between
+the baseline and height $s+\eta$. These use level-$j$
+transports of length $s+\eta$ on the sides pointing inward
+from the two endpoint walls.
+\item Horizontal pairs of length-$s$ transports run in the
+positive $x$ direction on rows at heights $ms+\eta$ for
+integers $1\le m\le b$. All use the $+y$ side. Consecutive
+pairs are joined at even multiples of $s$ in $x$ by
+vertical segments split into unit rows of height $s$. For
+each such vertical edge either transverse side can be used,
+as prescribed in~\cite{fan}.
+\item A path has at most $C b$ edges. Its product is a
+contraction if the level-$j$ transports are contractions.
+The horizontal baseline from $0$ to $\ell$ can be built
+independently of the shift, with length-$s$ transports
+on side $+y$.
+\end{enumerate}
+The law of the heights matters for the estimate in
+Section~\ref{sec:net}. The comparison of paths used later
+only needs the three properties above.
+
+Let $V$ be the average of these products over the path law
+including the shift. Apply the odd polynomial $\phi$ to
+the singular values of $V$, preserving the two singular
+frames, to obtain $H_{j+1}$. Here
+\begin{equation}\label{eq:phi}
+  \phi(0)=0,\quad \phi(1)=1,\quad
+  \phi'(x)=c_k(1-x^{2m_0})^k,\qquad
+  m_0=\lceil\beta^{3a}\rceil,\qquad k=\lceil1/a\rceil.
+\end{equation}
+The normalizer $c_k$ depends on $m_0$ and satisfies
+$1\le c_k\le1+C_k/m_0$ for large $\beta$, by integrating
+$1-(1-x^{2m_0})^k\le kx^{2m_0}$ on $[0,1]$. As an odd
+polynomial this operation is $V$ times a polynomial in $V^*V$,
+so it is well defined even at singular matrices. It preserves
+gauge covariance at the endpoints and maps contractions to
+contractions. For $0\le x\le1$,
+\begin{equation}\label{eq:rest}
+ 1-\phi(x)^2\le 2c_k (2m_0)^k (1-x)^{k+1}
+\end{equation}
+by integrating the derivative and using $1-x^{2m_0}\le2m_0(1-x)$.
+
+\subsection{The derivative bound used at the outputs}\label{sec:net}
+
+For any one plane in a transfer section choose at most
+$\beta^{50a}$ transports as outputs. Take every recursively
+required child transport and its raw link variables, identifying
+equal nodes. A polynomial can use one output several times.
+The same construction may be used on up to $R$ mutually disjoint
+parallel planes in the section.
+
+For clarity, here is the precise interface between the companion
+estimates and the present argument. For parent $v$ and child $c$
+at consecutive levels let $p_{vc}$ be the expected number of
+occurrences of that child in a path, counting either orientation,
+multiplied by $1+6\beta^{-2a}$. At level zero use the weight
+$C_\sigma=2\max(1,\sup_{U\in G}\|D\sigma(U)\|)$ in real
+normalized Hilbert--Schmidt coordinates for the move from the
+raw link to its representation, with the derivative taken on the
+given polynomial extension. Sum products of the weights over
+all dependency paths from raw inputs to each node.
+Let $\mathcal T$ be the resulting matrix, with identity rows
+included at the raw inputs.
+
+Theorem 1.1 of~\cite{fan} yields
+\begin{equation}\label{eq:fan}
+ \#\{\text{nodes}\}\le e^{\beta^{2a}},\qquad
+ \|\mathcal T\|_{2\to2}^2\le\beta^{100a},\qquad
+ p_{vc}\ge\beta^{-70a}\ \text{when positive}.
+\end{equation}
+Indeed the allowed levels have $j\le\lfloor\beta^a\rfloor$,
+the support of each segment lifts injectively into its plane,
+and $R\le b^{\lfloor\beta^a\rfloor}$, as required for disjoint
+copies. Each node has at most $C q b^2$ children, so the total
+number of real coordinates supplied to any one operation is
+at most $C_D q b^2\le C_D\beta^{44a}\le\beta^{45a}$. The
+output dimensions are fixed and every word in one operation
+has length $O(b)\le\beta^{17a}$. Proposition 1.3 of~\cite{packet}
+applies to the level-zero map and to the path average followed
+by \eqref{eq:phi}. In particular it gives the derivative bound
+with the slack factor $1-3\beta^{-2a}$ multiplying the $p_{vc}$.
+This slack uses $c_k\le1+C_k/m_0$.
+
+On an ordinary finite torus choose a transfer direction
+perpendicular to the chosen parallel planes and use an axial
+gauge with seam away from the step of interest. The joint
+density on two adjacent sections is the product of the
+Gaussians $e^{-\beta|X_i-Y_i|^2/2}$ on raw links and a
+bounded, nonnegative positive semidefinite kernel. Indeed the
+remaining kernel is proportional to
+$M_0(X)(P T_0^{N-1})(X,Y)M_0(Y)$ for transfer period $N$.
+The statement remains true if unused links are integrated out.
+Multiply their Gaussians into the remaining kernel and integrate
+over the unused variables in each argument with product Haar
+measure. This preserves positive semidefiniteness, for instance
+by approximating both integrations with the same finite positive
+quadrature on the compact unused coordinates. All these kernels
+are continuous. Thus the number of unused links causes no
+restriction on the transfer period or section size.
+
+For a scalar polynomial $F$ in the distinct output coordinates
+put
+\begin{equation}\label{eq:B}
+  t_0=\step,\qquad \eps_0=e^{-\beta^{8a}},\qquad
+  \wB_t(F)(H)=
+    \sum_{\mu\ne0}\frac{t^{|\mu|}}{\mu!}
+                       |\partial^\mu F(H)|^2.
+\end{equation}
+Adjoints are taken in real coordinates. The derivatives here
+treat distinct outputs as independent arguments even when they
+come from overlapping inputs. For $0<a\le1/32768$ the preceding checks allow
+us to apply Theorem 1.1 and Corollary 1.2 of~\cite{packet}.
+For $1/32768<a\le1/1024$ use the special case for the
+operations of Proposition 1.3 in Corollary 1.4 of~\cite{packet}.
+The smaller dimension and word bounds above and
+$p_{vc}\ge\beta^{-70a}$ at every positive entry ensure the
+additional conditions. The same estimate holds throughout
+the two ranges, with the same $t_0$ and $\eps_0$. For the
+chosen outputs $H$ this reads
+\begin{equation}\label{eq:packet}
+ \begin{split}
+   \E_M |F(H(X))-F(H(Y))|^2
+      &\le \E_M\wB_{t_0}(F)(H(X))\\
+      &\quad+\eps_0\bigl(4\|F\|_\infty^2
+                     +\|\wB_{t_0}(F)\|_\infty\bigr).
+ \end{split}
+\end{equation}
+The subscript $M$ denotes the finite time period and the
+suprema are over attainable output values. In
+Section~\ref{sec:window} we use gauge-invariant scalars,
+unchanged by the gauge fixing. Section~\ref{sec:local} also
+uses matrix entries in the specified axial gauge.
+
+\section{A finite window in each perpendicular direction}
+\label{sec:window}
+
+Let $F$ be a polynomial in transports on one $x,y$ plane,
+with the number of distinct outputs as in
+Section~\ref{sec:net}. Require it to be invariant under vertex
+gauge transformations for arbitrary matrix arguments with
+their specified endpoint transformation laws. This guarantees
+that $\wB_t(F)$ is gauge invariant as well. Indeed the
+action is orthogonal in the real coordinates of each output
+and the part of order $j$ in \eqref{eq:B} is $t^j/j!$ times
+the squared Euclidean norm of the full $j$th derivative tensor.
+Our examples are traces of products around closed paths and
+polynomials in such traces and their conjugates.
+
+Use $F_{z,\tau}$ for its translates in the other spatial
+direction and in time. For $1\le w\le R$ put
+\begin{align}
+ A_w(\tau)&=\frac1w\sum_{z=0}^{w-1} F_{z,\tau},\nonumber\\
+ B(F)&=\E\wB_{t_0}(F)+
+       \eps_0\bigl(4R\|F\|_\infty^2+
+                         \|\wB_{t_0}(F)\|_\infty\bigr).
+ \label{eq:budget}
+\end{align}
+
+\begin{lemma}[Two perpendicular averages]\label{lem:window}
+For every such $F$,
+\begin{align}
+    \E|A_w(1)-A_w(0)|^2 &\le B(F)/w,\label{eq:window1}\\
+    \E|F_{0,0}-A_w(0)|^2 &\le C B(F)\log(2w).\label{eq:window2}
+\end{align}
+If $F$ is also neutral under $Z_c^3$, then
+\begin{equation}\label{eq:window3}
+  \Var F\le C B(F)\left(\log(2w)
+                      +\frac{1}{w(1-e^{-m_{\rm n}})}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Work first with finite $M>2R$. For any linear combination of
+at most $R$ distinct parallel translates inside a transfer
+section, \eqref{eq:packet} bounds the squared increment in the
+transfer direction by $B_M(F)\sum |c_i|^2$, where $c_i$ are
+the coefficients and $B_M(F)$ is \eqref{eq:budget} with
+finite expectation. The derivative sums add with these squared
+coefficients because the sets of output variables are disjoint.
+The squared supremum of the linear combination is at most
+$R\sum |c_i|^2\|F\|_\infty^2$. Both the increment and the
+derivative energy are independent of the axial gauge. We
+can therefore pass to the vacuum for fixed $L,R$.
+This proves \eqref{eq:window1}.
+
+An increment by $l$ steps costs at most $l$ times the
+one-step bound. In either transfer direction on the finite
+torus, expand the correlation of a section observable $U$
+and its translate through $l$ in an eigenbasis of that
+positive transfer. It is a sum with nonnegative coefficients
+of $r_i^{N-l}r_j^l$ for eigenvalues $r_i,r_j\ge0$ and period
+$N$. It is real and convex on the integer interval $0\le l\le N$.
+The loss from the value at zero is bounded by $l$ times the
+loss at one. Twice this loss is the squared increment in
+expectation. This reasoning passes to the vacuum for every
+fixed window.
+
+For $k\le w\le2k$, set
+\[
+ U_z=\frac1k\sum_{\tau=0}^{k-1} F_{z,\tau},\qquad
+ S_l=\frac1l\sum_{z=0}^{l-1}U_z \quad(l=k,w).
+\]
+By the time estimates and Jensen's inequality,
+\[
+     \E|A_l(0)-S_l|^2\le
+         \frac1k\sum_{\tau=0}^{k-1}\tau B(F)/l\le B(F).
+\]
+The spatial transfer in $z$ gives
+$\E|U_z-U_{z'}|^2\le |z-z'|B(F)/k$.
+Averaging this bound for $0\le z<w$, $0\le z'<k$
+gives $\E|S_w-S_k|^2\le2B(F)$. The $L^2$ distance between
+$A_w(0)$ and $A_k(0)$ is therefore at most $C\sqrt{B(F)}$.
+For the logarithmic estimate it is useful to sum squared
+norms. Put $H_l=\E|A_l(0)|^2$ and
+$d_i=\E|F_{i,0}-F_{0,0}|^2$. Translation invariance gives
+\[
+ H_l-H_{2l}=\E|A_l(0)-A_{2l}(0)|^2\le C B(F),
+ \qquad
+ H_1-H_k=k^{-2}\sum_{i=1}^{k-1}(k-i)d_i .
+\]
+The first identity uses that $A_{2l}$ is the average of
+$A_l$ and a translate with equal norm. Thus
+$H_1-H_k\le C B(F)\log(2k)$ for dyadic $k\le R$. For such
+$k\ge2$, splitting increments at the midpoint gives
+$d_{2i}\le4d_i$ and $d_{2i+1}\le2(d_i+d_{i+1})$. Consequently
+\[
+ \E|F_{0,0}-A_k(0)|^2\le\frac1k\sum_{i=0}^{k-1}d_i
+     \le\frac8k\sum_{i=1}^{k/2}d_i\le16(H_1-H_k).
+\]
+For any $w$, take the largest dyadic $k\le w$ and use the
+single comparison between $A_w$ and $A_k$ to obtain
+\eqref{eq:window2}. The length of the time window never exceeds
+$R$ even in the limit $M\to\infty$.
+
+If $F$ is neutral, so is $A_w(0)$ because the cut action on
+gauge invariants commutes with translations. Apply
+\eqref{eq:poincare} and \eqref{eq:window1} to this average
+and use \eqref{eq:window2} to conclude.
+\end{proof}
+
+For the rest of the local argument take as hypothesis
+\begin{equation}\label{eq:gapinput}
+                  m_{\rm n}\ge\Delta_\beta/R .
+\end{equation}
+Taking $w=R$ gives, for neutral $F$,
+\begin{equation}\label{eq:var}
+      \Var F\le C\beta^{1-1000a} B(F).
+\end{equation}
+Indeed $1-e^{-\Delta_\beta/R}\ge\Delta_\beta/(2R)$ for
+large $\beta$, and
+$\log(2R)\le C\beta^a\log\beta\le\beta^{1-1000a}$.
+
+\section{Two loops and a high moment}\label{sec:moment}
+
+For a contraction $H$ set
+\[
+   \cD(H)=1-\hN{H}^2,\qquad \tau_0=\beta^{-4},\qquad
+   P_j=\sup\PP\bigl(\cD(H_j)>\tau_0\bigr).
+\]
+The supremum is over all allowed segments at level $j$, their
+transverse choices and the given finite list of representations.
+We have $P_0=0$. The loss of a product is at most the sum of
+the losses, since
+\[
+ I-(UV)^*UV=I-V^*V+V^*(I-U^*U)V,\qquad VV^*\le I.
+\]
+
+\subsection{Reflection in an ordinary wall}
+
+Take $s=s_j$ and $l\in\cL_j$. In a coordinate plane through
+the origin consider either of the following pairs of paths
+from $(0,0)$ to $(0,l)$.
+\begin{enumerate}[label=(\roman*)]
+\item Each path follows three transports around half a
+rectangle. On the positive side it goes through $(s,0)$ and
+$(s,l)$ with both horizontal transports on transverse side
+$+y$. The vertical transport has transverse side $-x$.
+The other half is the reflection in $x=0$ with the same
+endpoint order.
+\item Each path consists of a single vertical transport.
+One uses transverse side $+x$ and the other $-x$.
+\end{enumerate}
+Let $P_+,P_-$ be the two products in the positive and negative
+closed halves, respectively. Define
+\begin{equation}\label{eq:defect}
+  Y=1-D^{-1}\operatorname{Re}\Tr(P_+P_-^*)\in[0,2],
+  \qquad
+  \cG=\bigcap_{\text{transports in the pair}}
+                \{\cD(H_j)\le\tau_0\}.
+\end{equation}
+Both loops lie in a contractible box. Their horizontal
+distance from the wall is at most $s$ and their vertical
+coordinates lie between zero and $l+s/8$. Hence $Y$ is gauge
+invariant and neutral, by moving each cut outside the support.
+The support of each half is in the corresponding closed half
+of the cube. Its links tangent to $x=0$ are included in the wall.
+
+For positive integers $p,r$ define
+\begin{equation}\label{eq:f}
+  g(y)=1-(1-y/2)^p,\qquad f(y)=y\,g(y)^r
+                       \quad(0\le y\le2).
+\end{equation}
+Thus $g$ and $f$ are nonnegative and nondecreasing.
+
+\begin{lemma}[A conditional second moment]\label{lem:moment}
+For either pair of paths and all sufficiently large $\beta$,
+\begin{equation}\label{eq:moment}
+       \E\ind_{\cG} f(Y)^2\le C_D\Var(f(Y))+ C f(12\tau_0)^2 .
+\end{equation}
+The constants are independent of $p,r$.
+\end{lemma}
+\begin{proof}
+Start at finite time length $M$. Condition on all links in the
+two walls $x=0,L/2$. Every plaquette lies in one of the two
+closed halves. Given the wall data the two open halves are
+independent and identically distributed after reflection in
+$x=0$. Conditioning also on $\cG$ preserves this property,
+because the good event is the intersection of two reflected half
+events, with wall links already fixed. Omit wall data for which
+this further event has zero conditional probability.
+
+For this conditional law use subscripts $*$. Write $v_\pm$
+for the real vectors of entries of $P_\pm$ divided by $\sqrt D$,
+with real and imaginary parts separated. They are independent
+and identically distributed in dimension $2D^2$, and
+\[
+  1-3\tau_0\le |v_\pm|^2\le1,\qquad Y=1-v_+\cdot v_- .
+\]
+If $m$ is their common mean and $S$ their covariance, then
+\[
+ \mu=\E_*Y=1-|m|^2,\qquad
+ \Var_*Y=\Tr S^2+2m^\top S m,\qquad
+ \Tr S\ge\mu-3\tau_0 .
+\]
+For $\mu\ge6\tau_0$ this gives
+$\Var_*Y\ge\mu^2/(8D^2)$. Moreover
+\begin{equation}\label{eq:ratio}
+ \frac{\E_* f(Y)^2}{(\E_* f(Y))^2}
+                \ge \frac{\E_*Y^2}{(\E_*Y)^2}.
+\end{equation}
+To see this, set $U=f(Y)/\E_* f(Y)$ and $V=Y/\mu$.
+Since $f(y)/y$ is increasing in the weak sense for $y>0$,
+$U-V$ is nonpositive below a threshold and nonnegative above
+it. The sum $U+V$ is nondecreasing. Subtracting its value at
+the threshold from $U+V$ and using $\E_*(U-V)=0$
+gives $\E_*[(U-V)(U+V)]\ge0$. The assertion also holds if
+the two variables agree. Consequently
+$\E_*f(Y)^2\le(1+8D^2)\Var_* f(Y)$ in this case.
+
+If $\mu<6\tau_0$, the event $Y\le12\tau_0$ has conditional
+probability at least $1/2$. Hence
+\[
+   \Var_* f(Y)\ge
+       \tfrac12(\E_* f(Y)-f(12\tau_0))_+^2 .
+\]
+This bounds $\E_* f(Y)^2$ by $5\Var_* f(Y)+2 f(12\tau_0)^2$.
+Multiply the conditional inequalities by the probability of
+$\cG$ given the wall data and integrate over the data.
+The weighted conditional variance is bounded by the total
+variance by conditioning on the walls and the indicator of
+$\cG$. This proves the inequality at finite $M$, and all
+quantities in \eqref{eq:moment} pass to the vacuum.
+\end{proof}
+
+\subsection{Derivative energy of the moment}
+
+Set
+\begin{equation}\label{eq:moment-parameters}
+ \xi=b^{-8},\qquad r=\lceil\beta^{2a}\rceil,\qquad
+ p=\big\lceil2\xi^{-1}\log(2r)\big\rceil,\qquad n=1+pr .
+\end{equation}
+For large $\beta$ one has $p\le\beta^{130a}$ and
+$n\le\beta^{134a}$. For $y\ge\xi$,
+$g(y)\ge1-1/(2r)$, so $f(y)\ge y/2$ by Bernoulli's
+inequality. For $y\le 12\tau_0$, use $g(y)\le py/2$ to
+obtain $f(y)\le\beta^{-3r}$ for sufficiently large $\beta$.
+
+\begin{lemma}\label{lem:derivative}
+For $F=f(Y)$ in \eqref{eq:defect} and \eqref{eq:f}, there
+is a constant $C$ such that with
+$d_0=C n\sqrt{n t_0}$,
+\begin{equation}\label{eq:energy}
+     \wB_{t_0}(F)
+       \le C d_0^2 g(Y)^{2r-2}+ C(2d_0)^{2r}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The defect $Y$ is a polynomial of degree at most six in the
+distinct output variables, with at most six matrices.
+Its derivatives are bounded on contractions. Hence
+$\wB_{\ell t_0}(Y)\le C\ell t_0$ for $1\le\ell\le n$,
+since $n t_0\le1$ for large $\beta$.
+Fix the output tuple at which the derivative sum is evaluated,
+let $y$ be the value of $Y$ there and set $V=Y-y$ as a
+polynomial. By the product rule,
+\begin{equation}\label{eq:power}
+      \wB_{t_0}(V^\ell)
+          \le\wB_{\ell t_0}(Y)^\ell .
+\end{equation}
+Indeed all $\ell$ factors must receive a nonempty derivative.
+For a fixed multi-index $\nu$, the sum of the multinomial
+coefficients over all assignments is at most $\ell^{|\nu|}$.
+Using Cauchy--Schwarz with these coefficients, multiplying by
+$t_0^{|\nu|}/\nu!$ and summing gives \eqref{eq:power}.
+
+For the Taylor coefficients
+$c_\ell=f^{(\ell)}(y)/\ell!$ we have
+\[
+          |c_\ell|\le 2n^\ell g(y)^{(r-\ell)_+}
+                       \qquad(1\le\ell\le n).
+\]
+In each contributing term at least $(r-\ell)_+$ factors of
+$g$ are undifferentiated. Take those powers out, use
+$|g^{(i)}(y)|/i!\le\binom pi 2^{-i}$ for $i\ge1$
+and bound the remaining coefficients by those of
+$2(1+x)^{pr+1}$. The weighted Euclidean triangle inequality
+and \eqref{eq:power} now give
+\[
+       \sqrt{\wB_{t_0}(F)}
+          \le 2\sum_{\ell=1}^n d_0^\ell
+                                  g(y)^{(r-\ell)_+}.
+\]
+Here $d_0\to0$. For $g(y)\ge2d_0$, sum the terms through $r$
+by a geometric series starting at $d_0 g(y)^{r-1}$.
+For $g(y)<2d_0$ bound $g(y)$ by $2d_0$ in those terms to
+get a bound $C(2d_0)^r$. The tail after $r$ is at most
+$C d_0^{r+1}$. Squaring gives \eqref{eq:energy}.
+\end{proof}
+
+\subsection{Closing the moment estimate}
+
+\begin{proposition}\label{prop:cell}
+Under \eqref{eq:gapinput}, for each of the two loops in
+\eqref{eq:defect},
+\begin{equation}\label{eq:loop}
+       \PP(\cG,\ Y\ge\xi)\le P_j+e^{-\beta^{1.8a}} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $M_*=\E\ind_{\cG} f(Y)^2$ and $\theta=(r-1)/(r+1)$.
+Since $g(y)\le py/2$ and $f(y)=yg(y)^r$,
+\[
+  \E g(Y)^{2r-2}
+         \le p^2 M_*^\theta+6P_j .
+\]
+On the good event use $g(y)^{r+1}\le p f(y)$ and concavity
+of the power $\theta$, with $g^{2r-2}\le1$ elsewhere.
+By \eqref{eq:energy}, $\|\wB_{t_0}(F)\|_\infty\le1$ for large
+$\beta$, and $\|F\|_\infty\le2$. Combining
+\eqref{eq:budget}, \eqref{eq:var} and \eqref{eq:moment} gives
+\begin{align}
+ M_* &\le C\beta^{1-1000a}
+     \left[d_0^2(p^2 M_*^\theta+6P_j)
+              +(2d_0)^{2r}+R\eps_0\right]
+                       + C\beta^{-6r}\nonumber\\
+     &\le \beta^{-200a}M_*^\theta+
+            \beta^{-450a}P_j+e^{-\beta^{1.9a}} .
+ \label{eq:M}
+\end{align}
+To check these exponents, $d_0^2\le C n^3 t_0
+\le C\beta^{-1+522a}$ and $p^2\le\beta^{260a}$.
+The two powers of $\beta$ before absorbing constants are
+therefore $-218a$ and $-478a$. Also $r\ge\beta^{2a}$
+and $\log R\le C\beta^a\log\beta$, so the remaining three
+errors fit the last term in \eqref{eq:M}.
+
+If $M_*\ge\beta^{-ar}$, then
+$\beta^{-200a}M_*^{\theta-1}\le\beta^{-198a}<1/2$.
+If $M_*<\beta^{-ar}$ it is already smaller than
+$e^{-\beta^{1.9a}}$ for large $\beta$. Thus
+$M_*\le2\beta^{-450a}P_j+2e^{-\beta^{1.9a}}$.
+On $Y\ge\xi$ we have $f(Y)\ge\xi/2$, so
+$\PP(\cG,\ Y\ge\xi)\le4b^{16}M_*$.
+Using $b^{16}\le\beta^{256a}$ gives \eqref{eq:loop}.
+\end{proof}
+
+\section{Uniform control of the loss}\label{sec:restore}
+
+\begin{theorem}[Near unitarity]\label{thm:unit}
+If \eqref{eq:gapinput} holds, then for all sufficiently large
+$\beta$ at every allowed level,
+\begin{equation}\label{eq:good}
+                     P_j\le e^{-\beta^{1.5a}} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix a segment at level $j+1$ and write $s=s_j$.
+For each allowed $\eta$ use the rectangle grid of
+Section~\ref{sec:paths}, with columns of width $2s$,
+baseline at height zero and rows through the highest height
+used for this shift. The first row has height $s+\eta$
+and all others height $s$. Take the $+y$ side on every
+horizontal transport, subdividing each horizontal side of
+a cell into two transports. Include both transverse choices
+on every vertical edge. Declare the grid good if every
+transport has loss at most $\tau_0$, every cell with inward
+vertical sides satisfies $Y<\xi$, and every pair of vertical
+transports on opposite sides of the same edge also satisfies
+$Y<\xi$. These are exactly the two tests of
+Section~\ref{sec:moment}, up to translations and coordinate
+symmetries. The number of edges and tests for one grid is
+at most $C b^2$, with at most $q$ shifts. The union bound
+and \eqref{eq:loop} therefore give
+\begin{equation}\label{eq:bad}
+  \PP(\text{some grid fails})
+           \le C q b^2(P_j+e^{-\beta^{1.8a}}).
+\end{equation}
+
+Suppose all grids are good. Replace each transport there by
+its polar unitary, with the reverse chosen as the adjoint.
+Each squared singular value of the original transport is at
+least $1-D\tau_0$, so this costs at most $D\tau_0$ in
+operator norm per occurrence. For the original product
+$U=P_+P_-^*$ of either test,
+\[
+       \oN{I-U}^2\le \Tr((I-U)^*(I-U))\le2D Y .
+\]
+Consequently each tested unitary product differs from
+identity by at most $C(b^{-4}+\tau_0)$ in operator norm.
+Changing the base point or the orientation has no effect
+on this estimate. The single-edge test implies that the
+two unitary choices at any vertical edge differ by at most
+the same amount, using right multiplication by a unitary.
+
+For each vertical edge fix one of the two unitary values
+for use everywhere in that grid. This changes a cell estimate
+by at most two single-edge errors. The product along any path
+can now be compared with the product along the baseline.
+First move each elevated horizontal pair down one cell at
+a time, inserting the two vertical sides at each move. The
+cost in operator norm is at most one cell error per move by
+unitary invariance. On each vertical line consecutive vertical
+paths reduce by backtracking, since the same choice is used at
+every occurrence. At the end all vertical paths cancel.
+There are at most $C b^2$ moves. Changing the original path to
+these chosen unitary values and restoring the baseline
+contractions costs at most $C b(b^{-4}+\tau_0)$ more, by
+telescoping products of contractions. We obtain
+\[
+        \oN{V-H_{\rm base}}\le C b^2(b^{-4}+\tau_0)
+                                    \le C b^{-2}.
+\]
+Here $H_{\rm base}$ is independent of $\eta$. This justifies
+the estimate for the full average $V$. Since
+$\cD(H_{\rm base})\le Cb\tau_0$, each singular value of
+$V$ is at least $1-C b^{-2}$. By \eqref{eq:rest},
+\[
+        \cD(H_{j+1})\le C_k m_0^k b^{-2(k+1)}
+                \le C'_k\beta^{-29ak-32a}\le\tau_0 ,
+\]
+using $u\ge\beta^a/2$ and $ak\ge1$.
+
+We have proved
+$P_{j+1}\le C q b^2(P_j+e^{-\beta^{1.8a}})$.
+Starting with $P_0=0$ and using $j\le\beta^a$ gives
+\[
+    P_j\le
+       \exp\{C\beta^a\log\beta-\beta^{1.8a}\}
+          \le e^{-\beta^{1.5a}}
+\]
+for large $\beta$. This proves \eqref{eq:good}.
+\end{proof}
+
+\subsection{Long lines}
+
+For any integer $1\le l\le R/2$, let $J$ be the largest
+allowed level. Expand
+$l=\sum_{j=0}^J n_j s_j$ in base $b$, with $0\le n_j<b$
+for $j<J$ and $0\le n_J<64b$ by maximality. Concatenate
+the indicated transports of standard length $s_j$ in decreasing
+order of length along the segment, always with the same
+transverse side. For $J=0$ use the straight fine line, with
+zero transverse extent. Denote the product by $P_l$. The number of
+factors is at most $(64+J)b$ and the support lies between the
+endpoints with transverse distance at most $R/1024$.
+By \eqref{eq:good} the mean loss is at most
+\begin{equation}\label{eq:long}
+       \E\cD(P_l)\le(64+J)b(\tau_0+e^{-\beta^{1.5a}})
+                  \le\beta^{-3}.
+\end{equation}
+The product for a given $l$ constructed with the reversed
+pattern is also allowed. In particular reflections of a
+positive half-line can be used on the negative half.
+
+\begin{lemma}[A product at the outputs]\label{lem:product}
+Take a trace $W$ around a closed path consisting of at most $\beta^{19a}$
+transports or their adjoints, all in one fixed representation
+and one plane. The trace is unnormalized. Then
+\begin{equation}\label{eq:product}
+  \|\wB_{t_0}(W)\|_\infty\le C\beta^{-1+158a},\qquad
+  B(W)\le C\beta^{-1+158a}.
+\end{equation}
+This estimate does not require \eqref{eq:gapinput}.
+\end{lemma}
+\begin{proof}
+Let $N$ be the number of factors. For a distinct argument $i$,
+let $m_i$ count its occurrences, including adjoints.
+A coordinate derivative on a factor gives a fixed matrix of
+operator norm at most $\sqrt D$. Higher derivatives on a
+single factor vanish. A derivative with multi-index $\nu$
+in all the real coordinates $i,k$ therefore has absolute
+value at most
+\[
+              D\prod_{i,k}(\sqrt D\,m_i)^{\nu_{i,k}} .
+\]
+This follows by assigning each derivative to an occurrence
+of its argument and using contractivity on the other factors.
+Summing with the factorial weights yields
+\[
+       \wB_{t_0}(W)\le
+        D^2\left(\exp(2D^3 t_0\textstyle\sum_i m_i^2)-1\right)
+          \le C t_0 N^2 ,
+\]
+since $t_0 N^2\le\beta^{-1+158a}$. The error in
+\eqref{eq:budget} is negligible since $\|W\|_\infty\le D$
+and $\log R=O(\beta^a\log\beta)$.
+\end{proof}
+
+\section{Winding lines and the three charges}\label{sec:winding}
+
+Now suppose $L\le\Range$, so $R=L$, and assume
+\eqref{eq:gapinput}. We prove \eqref{eq:dichotomy}. Fix
+one of the given characters $\alpha=(\chi_x,\chi_y,\chi_z)$.
+For each nontrivial component take a representation with
+the indicated central character as in Section~\ref{sec:paths}.
+We repeat the argument for every member of the finite list.
+
+For the $x$ component take $P_+$ to be a line of length $L/2$
+along the positive $x$ axis from the origin with transverse
+side $+y$. Reflect in $x=0$ to obtain $P_-$ with the same
+start and the same antipodal endpoint on the torus. Set
+$W_x=\Tr(P_+P_-^*)$. Use the following cyclic prescriptions,
+all at time zero, and set a missing trace equal to one.
+\[
+ \begin{array}{@{}cccc@{}}
+ \text{line direction}&\text{transverse side}
+       &\text{starting point}&\text{averaging direction}\\ \midrule
+ x & +y &(0,0,0)&z\\
+ y & +z &(0,0,0)&x\\
+ z & +x &(0,0,0)&y
+ \end{array}
+\]
+Each trace is gauge invariant. Its center action in the
+line direction is the prescribed character. Indeed put the
+corresponding cut strictly inside the positive half. There
+the cut acts on the supports as a central gauge transformation,
+so the full endpoint covariance applies, even to the
+restoration polynomials. The two endpoints of $P_+$ lie on
+opposite sides of the cut, with one net positive crossing.
+The negative half avoids the cut. The other two cuts can
+avoid the whole support. This proves the character assertion,
+with the convention that positively crossing links are
+multiplied by the assigned central element.
+
+\begin{lemma}[A positive joint moment]\label{lem:joint}
+Uniformly under these assumptions at sufficiently large $\beta$,
+\begin{equation}\label{eq:joint}
+                   \E|W_x W_y W_z|^2\ge c>0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the weighted reflection argument of~\cite{flux,multi}.
+We give details since half-line supports can include wall links.
+At finite $M$ condition on the links in the two walls $x=0,L/2$,
+with sigma field $\mathcal F$. The two halves are conditionally
+independent after fixing these links, and the laws agree by
+reflection. Write $v_\pm$ for the complex vectors of entries
+of $P_\pm$, without normalization. Let $G_0$ be any observable
+of the closed positive half with $0\le G_0\le b_0$, $b_0>0$.
+Put
+\[
+ S=\E_M(v_+ v_+^*\mid\mathcal F),\qquad
+ S_G=\E_M(G_0 v_+ v_+^*\mid\mathcal F).
+\]
+Then $0\le S_G\le b_0 S$ and, using dimension $D^2$,
+\begin{align}
+ \E_M G_0 |W_x|^2
+ &=\E_M\Tr(S_G S)\ge b_0^{-1}\E_M\Tr S_G^2\nonumber\\
+ &\ge \frac{(\E_M\Tr S_G)^2}{b_0 D^2}
+ \ge \frac{(\E_M G_0-b_0\E_M\cD(P_+))_+^2}{b_0}.
+ \label{eq:weighted}
+\end{align}
+Here $\Tr(v_+v_+^*)=D(1-\cD(P_+))$.
+
+For $x$ take $G_0=|W_y W_z|^2$. The $y$ line is on $x=0$
+and the $z$ line stays in $0\le x\le L/1024$. For $y$
+take $G_0=|W_z|^2$, supported on $y=0$, and for $z$ take
+$G_0=1$. At every step the trace bounds give a constant $b_0$
+independent of $\beta,L,M$. Omit missing directions. Pass to
+the vacuum and use \eqref{eq:long} in \eqref{eq:weighted},
+starting with the last direction. This proves \eqref{eq:joint}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:dichotomy}]
+For every direction $i$ let $\Psi_i$ be the average of $W_i$
+over its $L$ translates as above. It has the same character
+as $W_i$. The two half-lines together use at most
+$2(64+J)b\le\beta^{19a}$ factors for large $\beta$.
+Lemmas~\ref{lem:window} and~\ref{lem:product} therefore give
+\begin{align*}
+ \E|W_i-\Psi_i|^2
+       &\le C\beta^{-1+158a}\log(2L)=o(1),\\
+ \E|\Psi_i(1)-\Psi_i(0)|^2
+       &\le C\beta^{-1+158a}/L.
+\end{align*}
+The error is uniform since $L\le\Range$. By telescoping
+and the uniform bounds on the traces, the product
+$\Psi=\Psi_x\Psi_y\Psi_z$ has $\E|\Psi|^2\ge c/2$
+at large $\beta$ by Lemma~\ref{lem:joint}, and
+\[
+               \E|\Psi(1)-\Psi(0)|^2\le C\beta^{-1+158a}/L.
+\]
+The trial function $\Psi\Omega$ belongs to $\mathcal H_\alpha$.
+Apply \eqref{eq:ray} and the variational principle to this
+function, using $-\log(1-y)\le2y$ for $0\le y\le1/2$.
+This gives the upper bound of \eqref{eq:dichotomy} with
+room in the exponent. Strict positivity of $m_\alpha$ follows
+from compactness and simplicity of the invariant top state.
+The same argument for the finite list of characters proves
+Theorem~\ref{thm:cube}.
+\end{proof}
+
+\section{An implication for local trials}\label{sec:local}
+
+The winding argument needs a nontrivial center for its
+trace consequence. The open lines have an application under
+the neutral gap hypothesis even when the center is trivial.
+For $F=P_l$ on a segment with endpoints $a_-,a_+$, denote
+by $U_\pm$ the time transports in the same representation
+from time zero to one at the endpoints. Set
+\[
+ C_F(0)=\E\hN{F}^2,\qquad
+ C_F(1)=D^{-1}\E\Tr\big(F(0)U_+ F(1)^* U_-^*\big).
+\]
+
+\begin{corollary}\label{cor:open}
+Assume \eqref{eq:gapinput} for the spatial volume in use.
+Uniformly in $1\le l\le R/2$, the open lines satisfy
+\begin{equation}\label{eq:open}
+ C_F(0)\ge1-\beta^{-3},\qquad
+              1\ge C_F(1)/C_F(0)\ge1-C\beta^{-1+160a}.
+\end{equation}
+In particular fix a sufficiently large $\beta$ and suppose
+\eqref{eq:gapinput} holds on a sequence of even spatial cubes
+with $L\to\infty$. In every subsequential local limit of these
+vacuum laws the rectangular Wilson string tension of $\sigma$
+satisfies, using the comparison in~\cite{overlap},
+\begin{equation}\label{eq:string}
+       0\le\mathfrak s_\sigma\le C\beta^{-1+160a}/\Range .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The first inequality in \eqref{eq:open} is \eqref{eq:long}.
+In the axial gauge away from the seam the $U_\pm$ are identities.
+In the vacuum the two-section density for this gauge is
+$\lambda^{-1}\Omega(X)T_0(X,Y)\Omega(Y)$ with respect to the
+two Haar products, by the ordinary transfer limit. Thus $C_F(1)$
+is real and nonnegative by positivity of $T_0$. Twice the
+difference $C_F(0)-C_F(1)$ is the mean squared
+Hilbert--Schmidt increment of the matrix $F$. Apply
+\eqref{eq:packet} to its entries in this gauge and sum with
+the normalized weights. The product proof of
+Lemma~\ref{lem:product} applies to each entry, since only
+the factors and their derivatives were used in that proof.
+This gives the remaining bounds of \eqref{eq:open}.
+
+Eventually $R=\Range$ and the construction at $l=\Range/2$
+is a fixed, bounded continuous observable on finitely many
+links. Both gauge-invariant expectations in \eqref{eq:open}
+pass to the local limit. For a straight rectangle of width
+$l$ let $w_\sigma(l,m)$ be the expected normalized trace of
+its holonomy with time side $m$. Corollary 1.2
+of~\cite{overlap} gives
+\[
+ \mathfrak s_\sigma=
+    \lim_{l',m\to\infty}\frac{-\log w_\sigma(l',m)}{l'm}
+       \le -\frac1l\log\frac{C_F(1)}{C_F(0)} .
+\]
+This proves \eqref{eq:string}. The comparison with the
+straight line is used only in this last implication.
+\end{proof}
+
+\section{Scope of the result and checks}
+
+The term $\beta^{-1+160a}/\Range$ in \eqref{eq:string}
+depends on a neutral spectral assumption along the spatial
+limit. No such assumption enters the trace lower bound
+\eqref{eq:trace-lower}. The trace includes all ordinary
+neutral states, including states whose observables may
+have growing support. The winding trial states themselves
+have support reaching around the torus. Neither an upper
+bound on one of these energies nor a lower bound on the
+test length supplies a lower bound on the masses of local
+continuum fields.
+
+For $A=Z_c$ finite, the winding sectors used here are
+removed by the projection. For example the argument for
+ordinary $SU(2)$ with $A=\{1\}$ does not give
+\eqref{eq:trace-lower} for the full order-two twist average.
+Even when the quotient is nontrivial, the stretched
+exponential length is consistent with lengths exponential
+in $\beta$. These results leave open both the construction
+and the mass gap in the problem of Jaffe and Witten.
+
+The scripts in \path{checks/barrier} check exponents, an exact
+variance identity, the weighted reflection estimate, polynomial
+derivative inequalities and path reductions in small examples.
+The companion scripts under \path{checks/fan} and
+\path{checks/packet} address the two independent inputs to the
+argument. None of these computations establishes the uniform
+analytic estimates, the limiting statements or a continuum
+Yang--Mills result.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{purity} \emph{A four-dimensional mass-gap criterion from
+two periodic partition functions}, companion research draft,
+\path{notes/purity.tex}.
+\bibitem{infrared} \emph{From twisted lattice partition functions
+to a gap for local fields}, companion research draft,
+\path{notes/infrared.tex}.
+\bibitem{multi} \emph{Low transfer energies and a lower bound on the
+size of a weak-coupling purity test}, companion research draft,
+\path{notes/multiscale.tex}.
+\bibitem{fan} \emph{One-sided path averages with bounded
+cumulative influence}, companion research draft,
+\path{notes/fan.tex}.
+\bibitem{packet} \emph{Gaussian factors for nonlinear functions of
+a Wilson transfer step}, companion research draft,
+\path{notes/packet.tex}.
+\bibitem{flux} \emph{Rectangular Wilson loops and small electric-flux
+energies on spatial tori}, companion research draft,
+\path{notes/flux.tex}.
+\bibitem{overlap} \emph{The straight Wilson line and the local
+static spectrum}, companion research draft,
+\path{notes/overlap.tex}.
+\end{thebibliography}
+\end{document}

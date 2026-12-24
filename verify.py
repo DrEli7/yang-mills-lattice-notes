@@ -33,6 +33,13 @@ CHECKS = {
     "moments": ("check_polar.py", "check_frames.py", "check_paths.py", "check_tree.py"),
     "overlap": ("check_cuts.py", "check_time.py"),
     "vortex": ("check_tube.py", "check_color.py", "check_binary.py"),
+    "multiscale": ("check_paths.py", "check_analysis.py"),
+    "packet": ("check_allocation.py", "check_packets.py", "check_increment.py"),
+    "fan": ("check_fan.py",),
+    "barrier": ("check_geometry.py", "check_moments.py"),
+    "screening": (
+        "check_switch.py", "check_coefficients.py", "check_reflections.py", "check_weak.py",
+    ),
     "running": ("check_running.py",),
     "slow": ("check_slow.py",),
     "surface": ("check_surface.py",),

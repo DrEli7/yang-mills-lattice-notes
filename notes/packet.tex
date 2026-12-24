@@ -1,0 +1,988 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Gau}[1]{\mathsf G_{#1}}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Gaussian factors for nonlinear functions of a Wilson transfer step}{Gaussian factors}
+
+\begin{abstract}
+A Wilson transfer step has a Gaussian kernel on its link variables,
+multiplied by a nonnegative positive semidefinite kernel. We give
+conditions under which one can recover a Gaussian factor on a whole
+family of nonlinear observables, with an exponentially small error
+in the integral of the absolute difference of densities. The conditions
+use a matrix of first derivative bounds for a calculation on a directed
+acyclic graph and Taylor bounds at individual vertices. We allocate
+the Gaussian exponents by a positive vector inequality. The local
+approximation uses a truncated power series with a positive coefficient
+matrix inside each of a family of Gaussian packets. This gives
+simultaneous increment estimates on many length scales. The argument
+concerns a finite transfer step and supplies no continuum mass gap.
+\end{abstract}
+
+\section{Statement}
+
+For real Euclidean spaces of any finite dimension put
+\[
+       \Gau{s}(x,y)=\exp(-s|x-y|^2/2),\qquad s\ge0 .
+\]
+A positive semidefinite kernel in this paper is real, symmetric
+and gives a positive semidefinite matrix on every finite list
+of points. We require pointwise nonnegativity separately.
+
+Suppose $X,Y$ have a joint probability density with respect to
+$\mu\otimes\mu$, where $\mu$ is a probability measure on a compact
+subset $\mathcal X$ of a product of real Euclidean spaces. Write
+$X_i$ for the coordinates in these spaces, indexed by a finite set
+$\cI$. Assume the density is
+\begin{equation}\label{eq:start}
+   K(X,Y)=R(X,Y)\prod_{i\in\cI}\Gau{\beta}(X_i,Y_i).
+\end{equation}
+Here $R$ is bounded, Borel measurable, pointwise nonnegative and
+positive semidefinite. No product assumption is imposed on $\mu$.
+For example, in an axial gauge away from its seam the two adjacent
+sections of a finite periodic Wilson lattice have this form
+(Section~\ref{sec:matrix}).
+
+We seek a Gaussian factor on each of a large number of computed
+variables $H_v(X)$. A single large polynomial giving $H_v$ directly
+in terms of $X$ may have derivatives of prohibitively high order.
+We will only need estimates for each individual operation and a
+bound on how its first derivative estimates propagate through the
+calculation.
+
+\subsection{Local operations and their influences}
+
+Use a finite directed acyclic graph with vertex set $\cV$ containing
+the inputs $\cI$. An input has $H_i(X)=X_i$. Each other vertex $v$
+has a nonempty set $C(v)$ of earlier vertices in some fixed ordering
+and computes
+\[
+    H_v(X)=F_v((H_c(X))_{c\in C(v)}).
+\]
+Both the target of $H_v$ and each argument space are real Euclidean
+spaces with specified orthonormal coordinates. The notation $c\in C(v)$
+lists distinct arguments. Multiple uses of a single argument enter
+the same function $F_v$. Let $n_v$ denote the sum of the dimensions
+of the arguments. Suppose $F_v$ is real analytic near its compact
+set of possible argument tuples. We write $x$ for such a tuple.
+
+Fix $0<a\le 1/32768$, let $\beta$ be sufficiently large, and set
+\begin{equation}\label{eq:param}
+       \delta=\beta^{-2a},\qquad
+       \lambda_*=\beta^{-120a},\qquad
+       \eps=\exp(-\beta^{8a}).
+\end{equation}
+The graph and all its data may depend on $\beta$.
+We make the following assumptions.
+\begin{enumerate}[label=(\roman*)]
+\item The number of vertices is at most $\exp(\beta^{2a})$.
+Every output dimension, including those of the inputs, and every
+$n_v$ is at most $\beta^{200a}$.
+\item Choose numbers $p_{vc}\ge\beta^{-200a}$ for $c\in C(v)$,
+with other entries interpreted as zero. At every possible tuple $x$
+and for arbitrary ambient vectors $h_c$ assume
+\begin{equation}\label{eq:d1}
+ |DF_v(x)h|\le(1-3\delta)\sum_{c\in C(v)}p_{vc}|h_c| .
+\end{equation}
+\item Write the Taylor expansion at each such tuple as
+\[
+ F_v(x+h)=F_v(x)+DF_v(x)h+
+             \sum_{j\ge2}\sum_{|\alpha|=j}f_{x,\alpha}h^\alpha .
+\]
+Here $\alpha$ consists of $n_v$ nonnegative integers, $|\alpha|$
+is their sum and $h^\alpha$ denotes the coordinate monomial.
+For $j\ge2$ assume
+\begin{equation}\label{eq:higher}
+  \sum_{|\alpha|=j}|f_{x,\alpha}|\le\beta^{500aj}.
+\end{equation}
+The expansion is to represent a single analytic extension on
+the open $\beta^{-600a}$ neighborhood of the possible tuples,
+for $|h|<\beta^{-600a}$. Polynomial operations need no further
+extension condition.
+\item Let $T$ have one row for \emph{every} vertex and one column
+for each input. Define
+\begin{equation}\label{eq:T}
+ T_{i,\cdot}=e_i^\top\quad(i\in\cI),\qquad
+ T_{v,\cdot}=\sum_{c\in C(v)}p_{vc}T_{c,\cdot}\quad(v\notin\cI).
+\end{equation}
+Assume $\norm{T}_{2\to2}^2\le\beta^{100a}$.
+\end{enumerate}
+Thus the entries of $T$ sum products over directed paths of
+dependence. Reuse of intermediate values is allowed. The norm
+condition includes the effect of such reuse.
+
+\begin{theorem}[Simultaneous Gaussian factors]\label{thm:main}
+Under assumptions \textup{(i)--(iv)}, for sufficiently large
+$\beta$ depending only on $a$, there is a probability density
+\begin{equation}\label{eq:result}
+ K'(X,Y)=R'(X,Y)
+       \prod_{v\in\cV}\Gau{\beta\lambda_*}(H_v(X),H_v(Y)),
+ \qquad \int |K'-K|\,\dd(\mu\otimes\mu)\le\eps .
+\end{equation}
+The kernel $R'$ is bounded, Borel measurable, pointwise
+nonnegative and positive semidefinite. In the original law,
+\begin{equation}\label{eq:tail}
+ \PP\left(\max_{v\in\cV}|H_v(X)-H_v(Y)|>\beta^{-2/5}\right)
+                   \le \exp(-\beta^{4a}).
+\end{equation}
+\end{theorem}
+
+The integral estimate is for the joint density on the initial
+variables. In particular it controls bounded tests depending also
+on the inputs. It is uniform in $R$ subject to the stated conditions.
+Any subset of the factors in \eqref{eq:result} may be retained by
+absorbing the other factors into $R'$.
+
+\subsection{Polynomial tests and path products}
+
+Let $H$ denote the concatenation of all $H_v$, or any selection
+without repetitions. For a polynomial $F$ on its ambient space,
+possibly with complex vector values, put
+\[
+  \cB_t(F)(z)=\sum_{\alpha\ne0}
+       \frac{t^{|\alpha|}}{\alpha!}|\partial^\alpha F(z)|^2 .
+\]
+Use squared Euclidean norm on vectors and normalized
+Hilbert--Schmidt norm squared on matrices. All derivatives are
+in real coordinates. In the next bound supremum norms are taken
+over $H(\mathcal X)$.
+
+\begin{corollary}[Polynomial increment]\label{cor:test}
+Under the hypotheses of Theorem~\ref{thm:main}, for
+$t=(\beta\lambda_*)^{-1}$ one has
+\begin{align}
+ \E_K |F(H(X))-F(H(Y))|^2
+ &\le \E_K\cB_t(F)(H(X)) \nonumber\\
+ &\quad+\eps\left(4\norm{F}_\infty^2+
+                        \norm{\cB_t(F)}_\infty\right).
+ \label{eq:cor}
+\end{align}
+\end{corollary}
+
+One application is to a weighted sum of polynomials on disjoint
+sets of output coordinates. In this case $\cB_t$ adds with the
+squared absolute values of the weights. No independence of the
+sets is required. This property is useful for Fourier averages,
+as in the infrared estimate of~\cite{multi}. If the sets arise
+from disjoint input networks, their stacked $T$ is block diagonal
+after permuting rows and columns. Its norm is the maximum of
+the component norms. The graph size assumption still applies to
+their union.
+
+Here is a class of admissible operations on matrices. For complex
+$D$-by-$D$ matrices use the real scalar product
+$D^{-1}\operatorname{Re}\Tr(U^*V)$, so $|U|$ denotes the
+normalized Hilbert--Schmidt norm. Write $\norm{U}_{\op}$ for the
+operator norm. Let $k$ be a fixed positive integer,
+$m_0=\lceil\beta^{3a}\rceil$ and
+\begin{equation}\label{eq:h}
+ h(s)=c\int_0^s(1-t^{2m_0})^k\,\dd t,\qquad h(1)=1 .
+\end{equation}
+The matrix polynomial applying $h$ to the singular values is
+\begin{equation}\label{eq:phi}
+  \Phi(V)=c V \sum_{j=0}^k
+        \frac{(-1)^j\binom{k}j}{1+2j m_0}(V^*V)^{j m_0}.
+\end{equation}
+
+\begin{proposition}[Admissible operations]\label{prop:words}
+Take a fixed finite list of matrix sizes. Each of the following
+operations satisfies \textup{(ii)} and \textup{(iii)} for all
+sufficiently large $\beta$, assuming the stated lower bound
+$p_{vc}\ge\beta^{-200a}$ on the weights.
+\begin{enumerate}[label=(\alph*)]
+\item On a compact group $G\subset U(d)$ take as a separate
+vertex a fixed unitary representation $\sigma$ given there by
+a fixed polynomial extension $\widetilde\sigma$ in the real
+coordinates. Use weight
+\[
+ C_\sigma=2\max\big(1,\sup_{U\in G}
+            \norm{D\widetilde\sigma(U)}_{\HS\to\HS}\big)
+\]
+from the input $U$.
+\item Take a probability average $V$ of ordered words in
+contractions $X_c$ and their adjoints, all of the same size.
+The coefficients are independent of the inputs and all word
+lengths are at most $\beta^{50a}$. The output may be either $V$
+or $\Phi(V)$. Use
+\[
+     p_{vc}=(1+6\delta)\E_{\rm word}N_c ,
+\]
+where $N_c$ counts occurrences of $X_c$ or $X_c^*$.
+Only arguments used with positive probability are included.
+\end{enumerate}
+The outputs are contractions. For the activated output,
+\begin{equation}\label{eq:deficit}
+ \norm{I-\Phi(V)^*\Phi(V)}_{\op}
+ \le C_k m_0^k\norm{I-V^*V}_{\op}^{k+1}.
+\end{equation}
+\end{proposition}
+
+In particular one can take a word along a path and average over
+path choices. The proposition checks the local conditions. The
+global bound on $T$ must be proved for the geometry of the paths.
+
+\begin{corollary}[Smaller local operations]\label{cor:small}
+For $0<a\le 1/1024$ the conclusions of Theorem~\ref{thm:main}
+and Corollary~\ref{cor:test} hold with the same parameters
+\eqref{eq:param} if the following changes are made to the hypotheses.
+\begin{enumerate}[label=(\roman*)]
+\item The dimension of every output, including each input,
+and each total argument dimension $n_v$ are at most $\beta^{45a}$.
+\item For each $c\in C(v)$ require $p_{vc}\ge\beta^{-70a}$.
+\item The bound in \eqref{eq:higher} is $\beta^{55aj}$,
+and the extension and convergence radius is $\beta^{-180a}$.
+\end{enumerate}
+All other assumptions, in particular \eqref{eq:d1}, the bound
+$\exp(\beta^{2a})$ on the number of vertices and the bound
+$\beta^{100a}$ on $\norm{T}_{2\to2}^2$, remain unchanged.
+Proposition~\ref{prop:words} supplies the derivative and Taylor
+conditions in this version as well, with the same limit
+$\beta^{50a}$ on word length before applying $\Phi$.
+\end{corollary}
+
+The proof in Section~\ref{sec:small} tracks the gain from one
+factor in each derivative of a rescaled operation. The error in
+the joint density stays at most $\exp(-\beta^{8a})$.
+
+\subsection{Idea of the proof}
+
+If an operation is linear and contractive, its Gaussian factor
+can be taken out exactly. The remaining quadratic form in the
+input differences is positive semidefinite. For a nonlinear map
+even a strict derivative bound need not make the exact quotient
+a positive semidefinite kernel. Section~\ref{sec:packet} gives a
+local approximation to this quotient. Its error is one-sided
+globally and two-sided near the diagonal. The distribution of the
+input differences controls the part away from the diagonal. We
+then split the available Gaussian factors across the graph and
+apply the approximation at one vertex at a time. The estimates
+are insensitive to changes in the remaining kernel as long as
+both positivity properties persist.
+
+For example, let $G(x)=x^2$ on $[-1/4,1/4]$. The exact quotient
+$\Gau{\beta}(x,y)/\Gau{\beta}(G(x),G(y))$ reduces by positive
+diagonal factors to $f(xy)$ with $f(t)=\exp(\beta t-\beta t^2)$.
+If the kernel were positive semidefinite, the derivative
+$\partial_x^j\partial_y^j f(xy)$ at $(0,0)$ would be nonnegative
+for each $j$, by applying the same finite difference in each
+variable and passing to the limit. Hence the Taylor coefficients
+of $f$ would all be nonnegative. This contradicts $f(0)=1$ and
+$f(t)\to0$ as $t\to+\infty$ since $f$ is entire.
+
+\section{A Gaussian increment bound}\label{sec:gauss}
+
+Pointwise products of positive semidefinite kernels are positive
+semidefinite, by tensor products of Gram vectors on each finite
+set. In particular this applies to the Gaussian kernels, since
+\[
+  \Gau{s}(x,y)=\E_{\xi}e^{\ii\xi\cdot(x-y)},\qquad
+                        \xi\sim N(0,s I).
+\]
+Pulling a kernel back by any map also preserves this property.
+
+\begin{lemma}\label{lem:gauss}
+Let $x=x(X)$ be a bounded Borel function with values in $\R^n$,
+and write $y=x(Y)$. Suppose the joint probability density is
+$B(X,Y)\Gau{s}(x,y)$ for $s>0$, where $B$ has both positivity
+properties and is bounded and Borel. For all $w\in\R^n$ and $b>0$,
+\begin{align}
+ \E e^{w\cdot(x-y)}&\le e^{|w|^2/(2s)}, \label{eq:mgf}\\
+ \PP(|x-y|\ge b)&\le 2^{n/2}\exp(-s b^2/4).
+                    \label{eq:gausstail}
+\end{align}
+\end{lemma}
+\begin{proof}
+For fixed $\xi$ the integral
+\[
+  I(\xi)=\int B(X,Y)e^{\ii\xi\cdot(x-y)}\,\dd\mu(X)\,\dd\mu(Y)
+\]
+is nonnegative. For a finitely supported $\mu$ this follows
+directly from the Gram inequality. For general $\mu$ take the
+expectation of the same expression with the empirical measure
+of $N$ independent samples. The pairs of unequal sample indices
+contribute $(1-1/N)I(\xi)$ and the diagonal term is $O(1/N)$.
+Let $N$ tend to infinity.
+
+For $\xi\sim N(0,sI)$ one has $\E_\xi I(\xi)=1$. Completing the
+square in $x-y$ gives
+\[
+  \E e^{w\cdot(x-y)}
+     =e^{|w|^2/(2s)}
+        \E_\xi\big[e^{-\ii\xi\cdot w/s} I(\xi)\big]
+     \le e^{|w|^2/(2s)} .
+\]
+Integrating \eqref{eq:mgf} over $w\sim N(0,sI/2)$ gives
+$\E\exp(s|x-y|^2/4)\le2^{n/2}$. Markov's inequality now gives
+\eqref{eq:gausstail}.
+\end{proof}
+
+\section{A positive approximation in Gaussian packets}\label{sec:packet}
+
+Keep $a,\delta$ as in \eqref{eq:param} and put
+\begin{equation}\label{eq:mr}
+        m=\lceil\beta^{300a}\rceil,\qquad
+        r=1/32,\qquad b=r\sqrt{m/\beta}.
+\end{equation}
+Consider a compact set $E\subset\R^n$, $n\le\beta^{200a}$, and
+a real analytic map $G$ to a real Euclidean space on the open
+$2b$ neighborhood of $E$. At every $x\in E$ assume
+\begin{equation}\label{eq:g}
+ \norm{DG(x)}_{\op}\le1-3\delta,\qquad
+ \sum_{|\alpha|=j}|g_{x,\alpha}|\le\beta^{1000aj}\quad(j\ge2),
+\end{equation}
+where $g_{x,\alpha}$ are the Taylor coefficients of $G$.
+We assume the Taylor series represents $G$ on the ball of
+radius $2b$ about $x$.
+
+\begin{lemma}[Approximate quotient]\label{lem:local}
+There is a bounded Borel, pointwise nonnegative, positive
+semidefinite kernel $S$ on $E$ such that
+\begin{align}
+ 0\le \frac{S(x,y)\Gau{\beta}(G(x),G(y))}
+            {\Gau{\beta}(x,y)}
+       &\le 1+e^{-m/2} &&(x,y\in E),\label{eq:global}\\
+ \frac{S(x,y)\Gau{\beta}(G(x),G(y))}
+            {\Gau{\beta}(x,y)}
+       &\ge 1-2 e^{-\delta m/8192} &&(|x-y|\le b).
+       \label{eq:near}
+\end{align}
+Both bounds hold for sufficiently large $\beta$ depending
+only on $a$.
+\end{lemma}
+
+\subsection{Recenter the analytic map}
+
+Take a center $z$ at distance at most $b$ from $E$. Expanding
+at a nearest point of $E$, the sum of the norms of the Taylor
+coefficients of degree $j\ge2$ at $z$ is at most
+\begin{equation}\label{eq:shift}
+ \sum_{\ell\ge j}\binom{\ell}{j}\beta^{1000a\ell} b^{\ell-j}
+ =\frac{\beta^{1000aj}}{(1-\beta^{1000a}b)^{j+1}}
+ \le\beta^{2000aj}.
+\end{equation}
+Indeed each monomial of degree $\ell$ has at most
+$\binom{\ell}{j}$ choices of positions for the new variable.
+The corresponding estimate on the change of derivative uses
+$\ell\ge2$ and $j=1$. Its bound is
+$O(\beta^{2000a}b)=o(\delta)$. Consequently
+\[
+ L=DG(z),\qquad \norm L_{\op}\le1-2\delta,\qquad
+ A=(1-\delta)I-L^\top L,\qquad
+             \delta I\le A\le I .
+\]
+For $x,y\in E$ with $|x-z|,|y-z|\le b$ let
+\[
+ \xi=\sqrt\beta(x-z),\quad u=A^{1/2}\xi,\quad
+ \Psi(\xi)=\sqrt\beta\big(G(z+\xi/\sqrt\beta)-G(z)\big)
+          =L\xi+J(u).
+\]
+For the second point $y$ use $\eta=\sqrt\beta(y-z)$,
+$v=A^{1/2}\eta$. The Taylor expansion at $z$ is valid for these
+arguments. This follows by absolute convergence after translation
+from the nearest point, using $\beta^{1000a}2b=o(1)$ and the
+expansion at that point. Values at the boundary follow by
+continuity.
+
+Reserve $\Gau{\beta\delta}$ for localization. The remaining
+quotient can be written
+\begin{align}
+ \frac{\Gau{\beta(1-\delta)}(x,y)}{\Gau{\beta}(G(x),G(y))}
+ &=d_z(x)d_z(y)
+       \exp\big(u\cdot v+B_z(u,v)\big),\label{eq:cross}\\
+ d_z(x)&=\exp\left(\tfrac12|\Psi(\xi)|^2
+                       -\tfrac12(1-\delta)|\xi|^2\right),\nonumber\\
+ B_z(u,v)&=-(L A^{-1/2}u)\cdot J(v)
+                  -J(u)\cdot(L A^{-1/2}v)-J(u)\cdot J(v).
+                  \nonumber
+\end{align}
+The remainder $B_z$ has total degree at least three.
+
+For a scalar or vector series $P$ write
+$\norm{P}_{[s]}=\sum_\alpha |P_\alpha|s^{|\alpha|}$, including
+all variables. This norm is submultiplicative for products of
+scalars and gives the corresponding bound for dot products.
+Put $s_0=10\sqrt m\le\beta^{151a}$. Every row of $A^{-1/2}$
+has absolute sum at most $\sqrt n\,\delta^{-1/2}\le\beta^{101a}$.
+From \eqref{eq:shift} we obtain
+\begin{align}
+ \norm{J}_{[s_0]}
+ &\le\sqrt\beta\sum_{j\ge2}
+       \left(\beta^{2000a}\beta^{101a}s_0/\sqrt\beta\right)^j
+ \le 2\beta^{-1/2+4504a},\nonumber\\
+ \norm{L A^{-1/2}u}_{[s_0]}
+ &\le n\beta^a s_0\le\beta^{352a},\\
+ \norm{B_z}_{[s_0]}
+ &\le 4\beta^{-1/2+4856a}+4\beta^{-1+9008a}
+ \le\beta^{-1/3}.\label{eq:B}
+\end{align}
+These bounds are uniform in the center. The last inequality uses
+$4856/32768<1/6$ and $9008/32768<2/3$. The bounds use the Taylor
+coefficients as a series at large formal radius $s_0$ after
+rescaling. Equality with the original map is needed only on
+the packet $|x-z|\le b$.
+
+\subsection{A positive coefficient matrix}
+
+On series in $(u,v)$ let $\cT_m$ retain terms of total degree
+at most $m$ separately in $u$ and in $v$. We claim
+\[
+   P_z(u,v)=\cT_m\exp\big(u\cdot v+B_z(u,v)\big)
+\]
+is a positive semidefinite kernel. To see this, use the finite
+column of monomials $q(u)=(u^\tau/\sqrt{\tau!})_{|\tau|\le m}$.
+The coefficient matrix of $\cT_m e^{u\cdot v}$ between $q(u)$
+and $q(v)$ is the identity. For a multi-index $\alpha$ define
+\[
+    M_\alpha e_\tau=
+    \begin{cases}
+    \sqrt{(\tau+\alpha)!/\tau!}\ e_{\tau+\alpha}
+                       &\text{if }|\tau+\alpha|\le m,\\
+    0                  &\text{otherwise}.
+    \end{cases}
+\]
+The matrix for $\cT_m(e^{u\cdot v}u^\alpha v^\gamma)$ is
+$M_\alpha M_\gamma^\top$. Indeed a term originally beyond the
+degree bound cannot return after multiplication. Since the
+nonzero columns are orthogonal,
+$\norm{M_\alpha}_{\op}\le m^{|\alpha|/2}$.
+Thus the coefficient matrix of $P_z$ is the identity plus a
+symmetric matrix of norm at most
+\[
+ \norm{e^{B_z}-1}_{[\sqrt m]}
+      \le \exp(\norm{B_z}_{[s_0]})-1<1.
+\]
+This proves the claim, regardless of the number of monomials.
+
+For $|u|,|v|\le r\sqrt m$, the sum of absolute values of the
+omitted terms evaluated at $(u,v)$ is at most
+\[
+  2^{-m}\exp\big(4r^2m+\beta^{-1/3}\big).
+\]
+In fact each omitted term has degree greater than $m$ in at
+least one argument. Double both arguments and use
+$\sum_i |u_i v_i|\le r^2m$ and \eqref{eq:B}. The exact exponential
+is at least $\exp(-r^2m-\beta^{-1/3})$. We conclude that on this
+ball the relative error is at most
+\begin{equation}\label{eq:relative}
+          2^{-m}\exp(5r^2m+2\beta^{-1/3})\le e^{-m/2}.
+\end{equation}
+In particular $P_z$ is pointwise positive there.
+
+\subsection{Assemble the packets}
+
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:local}]
+Define
+\[
+ \chi_z(x)=(2\beta\delta/\pi)^{n/4}
+                  \exp(-\beta\delta|x-z|^2).
+\]
+The product $\chi_z(x)\chi_z(y)$ integrates over all $z\in\R^n$
+to $\Gau{\beta\delta}(x,y)$. Integrate instead the expression
+\[
+ \chi_z(x)\chi_z(y)d_z(x)d_z(y)P_z(u,v)
+\]
+on $|x-z|,|y-z|\le b$, setting the integrand to zero elsewhere.
+Call the resulting kernel $S(x,y)$. At each $z$ the restriction
+is a product of two indicator functions, one in each argument.
+The other one-variable factors are positive. The coefficient
+matrix argument gives a positive semidefinite kernel after
+restriction, and \eqref{eq:relative} gives pointwise
+nonnegativity there since $\norm{A}_{\op}\le1$. Integration
+preserves both properties. All quantities under the integral
+are Borel measurable by the analytic dependence before truncation
+and the continuity of the positive matrix square root. The upper
+bound \eqref{eq:global} follows from \eqref{eq:cross},
+\eqref{eq:relative} and the unrestricted integral of the
+$\chi_z$ product. It implies boundedness on the compact domain.
+
+After division by $\Gau{\beta\delta}(x,y)$ the unrestricted product
+of the $\chi_z$ factors is the normal density with mean
+$(x+y)/2$ and covariance $I/(4\beta\delta)$. If $|x-y|\le b$,
+the restricted region contains the ball of radius $b/2$ about
+that mean. The omitted probability is at most
+\[
+  2^{n/2}\exp(-\beta\delta b^2/4)
+        \le e^{-\delta m/8192}.
+\]
+This is the exponential moment bound for a sum of $n$ squared
+standard normals at parameter $1/4$. The last inequality uses
+$n\le\beta^{200a}$ and $\delta m\ge\beta^{298a}$. Combining
+with \eqref{eq:relative} proves \eqref{eq:near}.
+\end{proof}
+
+\begin{corollary}[One replacement]\label{cor:one}
+Suppose $x=x(X)$ takes values in $E$, $y=x(Y)$, and a probability
+density has the form $B(X,Y)\Gau{\beta}(x,y)$ with $B$ as in
+Lemma~\ref{lem:gauss}. Replace it by
+\[
+       B(X,Y)S(x,y)\Gau{\beta}(G(x),G(y))
+\]
+and divide by the integral. The resulting probability density
+differs from the previous one in $L^1(\mu\otimes\mu)$ by at most
+$8e^{-\delta m/8192}$.
+\end{corollary}
+\begin{proof}
+Write $e_0=e^{-\delta m/8192}$. The old probability of
+$|x-y|>b$ is at most $2^{n/2}e^{-m/4096}\le e_0$ by
+Lemma~\ref{lem:gauss}. On the complement the absolute difference
+before normalization is at most $2e_0$ times the old density.
+On the exceptional set it is at most the old density by
+\eqref{eq:global}, which also covers zeros of $B$. The integral
+of the absolute difference is at most $3e_0$, hence so is the
+absolute change of total mass. The new mass is positive and
+normalizing adds at most $3e_0$ to the bound.
+\end{proof}
+
+\section{Allocating the Gaussian exponents}\label{sec:weights}
+
+For a vertex $c$ write $P(c)=\{v:c\in C(v)\}$. An output factor
+of precision $\beta\lambda_c$ will retain precision
+$\beta\lambda_*$ at $c$ and provide pieces of precision
+$\beta\lambda_{vc}$ for the subsequent operations $v\in P(c)$.
+The next lemma ensures the pieces fit and each operation acts
+contractively after rescaling.
+
+\begin{lemma}\label{lem:weights}
+Under \textup{(ii)} and \textup{(iv)} there are positive numbers
+$\lambda_c$ and $\lambda_{vc}$ satisfying
+\begin{align}
+ \lambda_i&\le1\quad(i\in\cI),&
+ \lambda_c&=\lambda_*+\sum_{v\in P(c)}\lambda_{vc},
+                     \label{eq:split}\\
+ \lambda_{vc}&\ge\lambda_v p_{vc}^2\ge\beta^{-520a},&
+ \lambda_v\Big(\sum_{c\in C(v)}p_{vc}u_c\Big)^2
+       &\le\sum_{c\in C(v)}\lambda_{vc}u_c^2 .
+                     \label{eq:cauchy}
+\end{align}
+The last bound holds for all real $u_c$.
+\end{lemma}
+\begin{proof}
+Let $B_0=2\beta^{100a}$. By \textup{(iv)} the vector
+\[
+ r_{\cI}=\sum_{j\ge0}(T^\top T/B_0)^j\mathbf 1
+\]
+is well defined. All coordinates are positive and
+$T^\top T r_{\cI}\le B_0 r_{\cI}$ entrywise. Use
+$r=T r_{\cI}$ on the whole graph. This recovers the prescribed
+input entries and gives $r_v=\sum_c p_{vc}r_c$ at each later
+vertex. Every entry is positive by induction. In reverse order
+define
+\[
+  w_c=\lambda_* r_c+\sum_{v\in P(c)}p_{vc}w_v,\qquad
+  \lambda_c=\frac{w_c}{r_c},\qquad
+  \lambda_{vc}=\frac{w_v p_{vc}}{r_c}.
+\]
+The splitting identity in \eqref{eq:split} follows immediately.
+The input restriction of $w$ equals
+$\lambda_* T^\top r=\lambda_* T^\top T r_{\cI}$, by expanding
+the reverse recurrence over all paths including paths of length
+zero. Therefore $\lambda_i\le\lambda_* B_0\le1$ on the inputs.
+
+The inequality $r_v\ge p_{vc}r_c$ gives
+$\lambda_{vc}\ge\lambda_v p_{vc}^2\ge
+ \lambda_*\beta^{-400a}$. Finally, by Cauchy--Schwarz,
+\[
+  \Big(\sum_c p_{vc}u_c\Big)^2
+      \le\Big(\sum_c p_{vc}r_c\Big)
+         \Big(\sum_c p_{vc}u_c^2/r_c\Big).
+\]
+Multiplication by $w_v/r_v$ proves \eqref{eq:cauchy}.
+\end{proof}
+
+\subsection{Rescaling a local operation}
+
+For $z_c=\sqrt{\lambda_{vc}}\,x_c$ set
+\begin{equation}\label{eq:scaled}
+   G(z)=\sqrt{\lambda_v}\,
+           F_v\big((z_c/\sqrt{\lambda_{vc}})_{c\in C(v)}\big).
+\end{equation}
+Take $E$ to be the compact set of possible scaled tuples. By
+\eqref{eq:d1} and \eqref{eq:cauchy},
+\[
+  |DG(z)h|
+   \le(1-3\delta)\sqrt{\lambda_v}
+        \sum_c p_{vc}|h_c|/\sqrt{\lambda_{vc}}
+   \le(1-3\delta)|h|\qquad(z\in E).
+\]
+For a coefficient of degree $j\ge2$ with an occurrence of
+argument $c$ we use
+\[
+ \frac{\sqrt{\lambda_v}}{\sqrt{\lambda_{vc}}}
+              \le p_{vc}^{-1}\le\beta^{200a}.
+\]
+Each of the other $j-1$ occurrences contributes at most
+$\beta^{260a}$ by \eqref{eq:cauchy}. The sum of the scaled
+coefficient norms is consequently at most
+$\beta^{500aj+200a+260a(j-1)}\le\beta^{1000aj}$. This estimate
+needs no absolute upper bound on $\lambda_v$. Since
+$2b\beta^{260a}<\beta^{-600a}$ for large $\beta$, the required
+domain and convergence near $E$ follow from \textup{(iii)}.
+Thus the hypotheses of Lemma~\ref{lem:local} hold for $G$.
+
+\subsection{Proof on the graph}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+At each input $i$ retain the factor with precision
+$\beta\lambda_i$ and put the excess precision $\beta(1-\lambda_i)$
+into $R$. By \eqref{eq:split} split the retained factor into
+one factor with precision $\beta\lambda_*$ and a separate factor
+with precision $\beta\lambda_{vi}$ for each $v\in P(i)$.
+
+Process the remaining vertices in the given order. When
+processing $v$, all factors assigned to it are present. Their
+product equals $\Gau{\beta}(z(X),z(Y))$, where
+$z_c(X)=\sqrt{\lambda_{vc}}H_c(X)$. All other factors together,
+including the current normalization, form a kernel with the
+properties of $B$ in Corollary~\ref{cor:one}. Apply the corollary
+with \eqref{eq:scaled}. The new factor is
+$\Gau{\beta\lambda_v}(H_v(X),H_v(Y))$. The kernel $S$ from the
+replacement is absorbed into the remaining kernel. Split the
+new factor as for the inputs, retaining precision
+$\beta\lambda_*$ and assigning all remaining pieces to later
+operations. The requirements on the remaining kernel persist
+under products, pullbacks and positive scalar multiplication.
+This proves the factorization in \eqref{eq:result}.
+
+The sum of the $L^1$ errors is bounded by
+\[
+       8\exp\{\beta^{2a}-\delta m/8192\}\le\eps .
+\]
+For any vertex apply Lemma~\ref{lem:gauss} to its retained
+Gaussian factor. With the union bound and the comparison of
+densities this gives
+\[
+ \PP_K\left(\max_v|H_v(X)-H_v(Y)|>\beta^{-2/5}\right)
+ \le\eps+
+   \exp\left(\beta^{2a}+\tfrac12(\log 2)\beta^{200a}
+                  -\tfrac14\beta^{1/5-120a}\right).
+\]
+This implies \eqref{eq:tail}.
+\end{proof}
+
+\section{Polynomial tests on the outputs}
+
+\begin{proof}[Proof of Corollary~\ref{cor:test}]
+We include the Gaussian polynomial estimate from~\cite{flux,multi}
+so that its applicability to the new factors is explicit.
+Absorb any unselected factors into $R'$ and write $x=H(X)$,
+$y=H(Y)$, $s=\beta\lambda_*$, $t=1/s$. We first prove
+\begin{equation}\label{eq:poly}
+  \E_{K'} |F(x)-F(y)|^2\le\E_{K'}\cB_t(F)(x).
+\end{equation}
+We may start with a real scalar $F$ and a finitely supported
+reference measure. The comparison before normalization is linear
+in the density, and the passage to a general reference measure
+uses the empirical argument of Lemma~\ref{lem:gauss} on both
+sides. All the integrands are bounded for each fixed problem.
+
+On the finite set decompose the remaining kernel into a sum of
+terms $u(X)u(Y)$ with real $u$. Consider a single term. In
+complex $L^2$ of $\xi\sim N(0,sI)$ put
+\[
+  e_x(\xi)=e^{\ii\xi\cdot x},\qquad
+  g=\int u(X)e_x\,\dd\mu(X),\qquad
+  D_j=-\ii\partial_{\xi_j}.
+\]
+Here $D_j e_x=x_j e_x$. On polynomial multiples of these
+exponentials integration by parts gives
+$D_j^*=D_j+\ii t\xi_j$ and $[D_i,D_j^*]=t\,\mathbf1_{i=j}$.
+All products below stay within their common domain. Write
+$S=F(D)$. Expanding the squared difference, the contribution to
+the left side of \eqref{eq:poly} from this term equals
+\begin{align*}
+ 2\operatorname{Re}\ip{g}{S^2g}-2\norm{Sg}^2
+ &=\ip{g}{[S,S^*]g}-\norm{(S-S^*)g}^2\\
+ &\le\ip{g}{[S,S^*]g}.
+\end{align*}
+Commuting the derivatives through the adjoints gives
+\[
+ [S,S^*]=
+ \sum_{\alpha\ne0}\frac{t^{|\alpha|}}{\alpha!}
+        (\partial^\alpha F)(D)^*(\partial^\alpha F)(D).
+\]
+Indeed on two monomials a choice of $\alpha_i$ matched
+derivatives of coordinate $i$ has multiplicity given by the
+product of the two falling factorials divided by $\alpha_i!$.
+Each matched pair contributes $t$ and the term with no match
+cancels. Summing now over the decomposition of the remaining
+kernel gives the upper bound
+\[
+ \sum_{\alpha\ne0}\frac{t^{|\alpha|}}{\alpha!}
+   \E_{K'}\big[(\partial^\alpha F)(x)(\partial^\alpha F)(y)\big]
+ \le \E_{K'}\cB_t(F)(x).
+\]
+Here pointwise nonnegativity and symmetry of $K'$ allow the
+last comparison. Summing over real and imaginary parts and
+over components proves \eqref{eq:poly} in general. Replacing
+$K'$ on both sides by $K$ using \eqref{eq:result} proves
+\eqref{eq:cor}.
+\end{proof}
+
+The error term in \eqref{eq:cor} involves a supremum. For a test
+of growing degree, estimates on its typical derivatives alone
+need not make this error small. A separate bound on the supremum
+or a direct use of the law with density $K'$ is needed.
+
+\section{The Wilson step and matrix operations}\label{sec:matrix}
+
+\subsection{Adjacent sections}
+
+Consider a compact matrix group $G\subset U(d)$ with Haar probability
+measure on each positive link of a finite periodic lattice, all
+periods at least three. Use the plaquette weight
+$\exp\{\beta(d^{-1}\operatorname{Re}\Tr U_p-1)\}$. In an axial
+gauge with the remaining seam away from two adjacent sections,
+the transfer kernel without projection is
+\[
+   T_0(X,Y)=M(X)M(Y)\prod_e\Gau{\beta}(X_e,Y_e),
+\]
+where $M$ is the square root of the product of weights in a
+section and $e$ runs over its positive links. Indeed for two
+unitaries $d^{-1}\operatorname{Re}\Tr X_e^*Y_e-1
+=-|X_e-Y_e|^2/2$. Axial gauge here follows by successive vertex
+changes of variables along the transfer coordinate. Haar
+invariance leaves the single seam integration as an average of
+vertex gauge transformations. Let $P$ be the resulting orthogonal
+projection in the section space. It commutes with $T_0$ by
+simultaneous gauge invariance. For period $N$ the joint density
+has the form \eqref{eq:start} with
+\[
+  R(X,Y)=Z^{-1}M(X)M(Y)(P T_0^{N-1})(X,Y).
+\]
+The seam was put on the complementary path, so its integral is
+pointwise nonnegative. The Gaussian representation makes $T_0$
+a positive operator. Commutation with $P$ implies positivity of
+$P T_0^{N-1}$. Its continuous kernel is positive semidefinite on
+finite point sets, by testing with normalized indicators of
+shrinking neighborhoods and using full support of Haar measure.
+Boundedness follows by compactness. This verifies both properties
+of $R$. The same argument works for the vacuum step with
+$P T_0^{N-1}/Z$ replaced by a positive vacuum rank-one kernel
+divided by the top eigenvalue. See also~\cite{multi} for the
+finite-time construction.
+
+\subsection{Activating an average of words}
+
+\begin{proof}[Proof of Proposition~\ref{prop:words}]
+Part (a) follows from compactness and fixed degree, using the
+given factor of two to allow for $1-3\delta$. For example,
+polynomial extensions of irreducible representations can
+be constructed by restricting tensor words in the defining
+representation and its conjugate to invariant summands. Indeed
+the algebra of the matrix entries and their conjugates is dense
+in continuous functions on $G$ by Stone--Weierstrass. Orthogonality
+of inequivalent irreducibles then forces every irreducible to
+occur in such a tensor word.
+
+For part (b), every word is a contraction, as is the probability
+average $V$. By \eqref{eq:h},
+\[
+  1-\frac{k}{2m_0+1}
+  \le\int_0^1(1-t^{2m_0})^k\,\dd t\le1,
+  \qquad c=1+O_k(m_0^{-1}).
+\]
+On $[-1,1]$ the odd function $h$ is increasing and
+$0\le h'\le c$. The singular value decomposition gives
+$\norm{\Phi(V)}_{\op}\le1$ and also \eqref{eq:deficit}, since for
+$0\le s\le1$,
+\[
+ 1-h(s)^2\le 2c\int_s^1(2m_0)^k(1-t)^k\,\dd t
+      =\frac{2c(2m_0)^k}{k+1}(1-s)^{k+1}.
+\]
+
+For the derivative use the Hermitian matrix
+\[
+   \mathcal A(V)=\begin{pmatrix}0&V\\ V^*&0\end{pmatrix}.
+\]
+Its normalized Hilbert--Schmidt norm equals $|V|$ and
+$h(\mathcal A(V))=\mathcal A(\Phi(V))$. At a Hermitian matrix
+with eigenvalues $s_i\in[-1,1]$, differentiation of the polynomial
+$h$ multiplies the $ij$ entry in the eigenbasis by the divided
+difference $(h(s_i)-h(s_j))/(s_i-s_j)$, interpreted as $h'(s_i)$
+when the eigenvalues coincide. This follows termwise from the
+product rule for powers. Every such multiplier has modulus at
+most $c$. Therefore the real derivative of $\Phi$ has
+Hilbert--Schmidt operator norm at most $c$, also at repeated or
+zero singular values.
+
+Differentiating the word average and using contraction on both
+sides of the differentiated factor gives
+\[
+      |DV(X)h'|\le\sum_c(\E_{\rm word}N_c)|h'_c|
+\]
+for arbitrary increments $h'_c$. Since $m_0^{-1}=o(\delta)$,
+we have $c\le(1-3\delta)(1+6\delta)$ for sufficiently large
+$\beta$. Thus both choices of output satisfy \eqref{eq:d1}.
+
+Finally, after expanding \eqref{eq:phi} each term is an average
+of words of length at most
+\[
+      (1+2km_0)\beta^{50a}\le\beta^{54a}.
+\]
+The total absolute weight in this representation is at most
+$c2^k$. To bound the sum of coefficient norms of degree $j$ for
+one word of length $\ell$, choose the $j$ positions at which
+a coordinate increment occurs. Each position offers at most
+$2D^2$ coordinates in its argument. Each orthonormal coordinate
+matrix has operator norm at most $\sqrt D$, and the undisturbed
+factors have operator norm at most one. The sum is consequently
+at most $\binom{\ell}j(2D^2\sqrt D)^j$. Taking the weighted sum
+gives \eqref{eq:higher} for sufficiently large $\beta$. The same
+bound applies to $V$ alone.
+\end{proof}
+
+\section{Larger exponents for smaller operations}\label{sec:small}
+
+\begin{proof}[Proof of Corollary~\ref{cor:small}]
+We give the changes to the proof explicitly, as retaining one
+factor in a Taylor coefficient affects the final exponent.
+Throughout this section $0<a\le1/1024$ and $\delta,\lambda_*,\eps$
+are given by \eqref{eq:param}.
+
+\paragraph{Allocation and Taylor coefficients.}
+In Lemma~\ref{lem:weights} the argument for \eqref{eq:split}
+and the weighted Cauchy inequality is unchanged. We now have
+\[
+ \lambda_{vc}\ge\lambda_v p_{vc}^2\ge\beta^{-260a},
+ \qquad \frac{\sqrt{\lambda_v}}{\sqrt{\lambda_{vc}}}
+              \le\beta^{70a},\qquad
+ \frac1{\sqrt{\lambda_{vc}}}\le\beta^{130a}.
+\]
+In each term of degree $j\ge2$ for \eqref{eq:scaled}, pair
+$\sqrt{\lambda_v}$ with one inverse scale. Use the last bound
+only on the remaining $j-1$ occurrences. For the scaled Taylor
+coefficients this gives
+\begin{equation}\label{eq:smallcoef}
+ \sum_{|\alpha|=j}|g_{x,\alpha}|
+ \le \beta^{(55j+70+130(j-1))a}
+ =\beta^{(185j-60)a}.
+\end{equation}
+The derivative bound $\norm{DG(x)}_{\op}\le1-3\delta$
+holds by the same weighted Cauchy inequality.
+
+\paragraph{Recentering.}
+In Section~\ref{sec:packet} now take
+\[
+    m=\lceil\beta^{48a}\rceil,\qquad
+    b=\tfrac1{32}\sqrt{m/\beta}=O(\beta^{-1/2+24a}).
+\]
+We have $2b\beta^{130a}<\beta^{-180a}$ for large $\beta$
+since $24+130+180<512$. Thus the argument of the original
+operation stays within the required analytic domain. For a change
+of center by distance at most $b$, \eqref{eq:smallcoef} gives
+the bound
+\[
+   \frac{\beta^{(185j-60)a}}
+        {(1-\beta^{185a}b)^{j+1}}
+      \le\beta^{(186j-60)a}\qquad(j\ge2)
+\]
+in place of \eqref{eq:shift}. Indeed $\beta^{185a}b=o(1)$ and
+$(1-\beta^{185a}b)^{-2}\le\beta^a$ for large $\beta$.
+The change of derivative is at most
+\[
+ \sum_{\ell\ge2}\ell\beta^{(185\ell-60)a}b^{\ell-1}
+      =O(\beta^{310a}b)=o(\delta),
+\]
+since $310+24+2<512$. The lower bound $A\ge\delta I$ follows
+as before.
+
+\paragraph{Coefficient matrix.}
+We use $s_0=10\sqrt m\le\beta^{25a}$. The absolute row sums of
+$A^{-1/2}$ are bounded by $\sqrt n\,\beta^a\le\beta^{24a}$
+since $n\le\beta^{45a}$. Consequently
+\begin{align}
+ \norm J_{[s_0]}
+ &\le\sqrt\beta\,\beta^{-60a}
+        \sum_{j\ge2}(\beta^{-1/2+(186+24+25)a})^j
+        \le2\beta^{-1/2+410a},\nonumber\\
+ \norm{L A^{-1/2}u}_{[s_0]}
+ &\le n\beta^a s_0\le\beta^{71a},\nonumber\\
+ \norm{B_z}_{[s_0]}
+ &\le4\beta^{-1/2+481a}+4\beta^{-1+820a}
+       \le\beta^{-1/64}.\label{eq:smallB}
+\end{align}
+In the last inequality $481<512-16$ and $820<1024-16$.
+Use $\beta^{-1/64}$ in place of $\beta^{-1/3}$ in the argument
+from \eqref{eq:B} through \eqref{eq:relative}. The perturbation
+of the identity still has norm less than one, and the same
+relative error $e^{-m/2}$ holds.
+
+\paragraph{Integration and tails.}
+Both uses of the Gaussian norm tail in Section~\ref{sec:packet}
+hold since $\delta m\ge\beta^{46a}$ dominates
+$n\le\beta^{45a}$. Hence the error from all replacements is
+at most
+\[
+  8\exp\{\beta^{2a}-\beta^{46a}/8192\}
+       \le\exp(-\beta^{8a}).
+\]
+In the final union bound for output increments the dimension
+term uses $\beta^{45a}$, and $1/5-120a>45a$ since
+$5(120+45)<1024$. Thus \eqref{eq:tail} holds. The proof of
+\eqref{eq:cor} uses only the resulting factorization and integral
+error.
+
+\paragraph{Matrix operations.}
+For the fixed extensions in Proposition~\ref{prop:words}(a)
+the strengthened Taylor bound follows by fixed degree. For
+part (b) the final bound from the proof of that proposition
+is at most
+\[
+  c2^k\big(\beta^{54a}2D^2\sqrt D\big)^j
+     \le\beta^{55aj}\qquad (j\ge2)
+\]
+for large $\beta$ since $k$ and $D$ are fixed. Both operations
+are polynomial and the derivative argument in that proof needs
+only $m_0^{-1}=o(\delta)$ and $\delta\to0$.
+\end{proof}
+
+\section{Scope and finite checks}
+
+The local assumptions concern ambient derivatives even if the
+variables lie on a compact group. The construction never
+differentiates the density or the set of allowed inputs. Neither
+gauge symmetry nor translation symmetry of the initial law is
+asserted for the approximating law. Estimates that require those
+symmetries can use \eqref{eq:cor} in the original law.
+
+The powers in this note give asymptotic estimates with substantial
+room in the inequalities. They give no practical onset value of
+$\beta$. The triangular calculation of the $H_v$ and the norm
+estimate for $T$ are hypotheses. A small upper bound on increments
+alone does not give a positive lower bound on the variance of a
+trial function, or a lower bound on physical energy in a
+continuum theory.
+
+The scripts in \path{checks/packet} test allocation on finite
+graphs, the coefficient matrices and a nonlinear quotient,
+Gaussian increment inequalities and the matrix operations.
+They include both exact and floating-point computations.
+They do not certify the analytic estimates uniformly in $\beta$,
+the graph size or the degree of the polynomials.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{flux} \emph{Rectangular Wilson loops and small electric-flux
+energies on spatial tori}, companion research draft,
+\path{notes/flux.tex}.
+\bibitem{multi} \emph{Low transfer energies and a lower bound on the
+size of a weak-coupling purity test}, companion research draft,
+\path{notes/multiscale.tex}.
+\end{thebibliography}
+\end{document}

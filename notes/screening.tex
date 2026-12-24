@@ -1,0 +1,1188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\PW}{\mathrm{PW}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Hc}{\mathcal H}
+\newcommand{\Tc}{\mathcal T}
+\newcommand{\Oc}{\mathcal O}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\proj}{\mathsf P}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Screening and the dependence of Wilson string tension on the center character}{Screening and center characters}
+
+\begin{abstract}
+We compare the static potentials extracted from rectangular
+Wilson loops in two representations with the same center character.
+For a compact connected matrix group in dimension at least three,
+we propose a bound uniform in the separation when the center
+is finite. For general center the bound is logarithmic in the
+smaller potential. The coupling is fixed and positive.
+It implies equality of the rectangular string tensions and bounded
+potential for every representation trivial on the center.
+Our argument uses a finite patch near each source,
+a comparison of Peter--Weyl eigenvalues, an iteration over
+successive shells and the local-source
+theorem in the companion paper on the straight Wilson line.
+We treat limits of periodic boxes, without identifying the full
+spectrum of a static Hamiltonian in an infinite box.
+In limits with an additional diagonal reflection property we give
+a perimeter lower bound for center-trivial probes. For connected
+groups the perimeter coefficient can be taken bounded as the
+inverse coupling grows. The estimates concern external charges
+at fixed lattice spacing.
+\end{abstract}
+
+\section{Static potentials}\label{sec:main}
+
+Let $G\subset U(D)$ be compact, with this
+faithful embedding used in the Wilson action. In lattice dimension
+$d\ge3$ take product probability Haar measure on positive links and
+one weight
+\[
+       w(g)=\exp\{\beta(D^{-1}\operatorname{Re}\Tr g-1)\},
+           \qquad \beta>0 ,
+\]
+for each elementary plaquette holonomy $g$, counting each
+geometric plaquette once. Negative edges give the inverse matrices.
+Products follow path order. Fix a coordinate pair $x,t$ and any
+local weak limit of periodic measures as all periods tend to infinity.
+This includes iterated periodic limits, by diagonal extraction.
+All expectations in the conclusions below are in this fixed limit.
+
+
+For a continuous unitary probe $\tau$ on $E_\tau$ of positive
+finite dimension $d_\tau$, write
+\[
+ w_\tau(R,T)=\E\,d_\tau^{-1}\Tr\tau(U_{\partial[R,T]}),\qquad
+ q_\tau(R)=\lim_{T\to\infty}w_\tau(R,T)^{1/T},\qquad
+ V_\tau(R)=-\log q_\tau(R).
+\]
+The rectangle has sides $R,T$ along $x,t$ respectively. Degenerate
+loops have value one. Throughout, lengths are in lattice units.
+Our comparison uses the local-source result of the companion draft
+\cite{O}, stated precisely in Section~\ref{sec:transfer} below.
+In particular $0<w_\tau(R,T)\le1$, and for $R\ge1$ one has
+\begin{equation}\label{eq:tension}
+ 0\le V_\tau(R)\le -R\log w_\tau(1,1),\qquad
+ \Sigma_\tau=\lim_{R,T\to\infty}
+ \frac{-\log w_\tau(R,T)}{RT}
+ =\lim_{R\to\infty}\frac{V_\tau(R)}{R}.
+\end{equation}
+The two lengths in the first limit can grow at arbitrary relative
+rates. We call $\Sigma_\tau$ the rectangular string tension.
+
+\begin{theorem}[Comparison at fixed center character]\label{thm:main}
+Suppose $G$ is connected or has finite center. Assume
+$\rho(z)=\chi(z)I$ and $\sigma(z)=\chi(z)I$ for all
+$z\in Z(G)$ and the same character $\chi$. There is a finite
+constant $C$, depending only on the action, dimension and probes,
+such that, for all $R\ge1$ in every periodic limit as above,
+\begin{align}
+ |V_\rho(R)-V_\sigma(R)|
+ &\le C\log(2+\min\{V_\rho(R),V_\sigma(R)\}),\label{eq:log}\\
+ |V_\rho(R)-V_\sigma(R)|
+ &\le C\qquad\text{if $Z(G)$ is finite}.\label{eq:bounded}
+\end{align}
+In particular $\Sigma_\rho=\Sigma_\sigma$. The finite-center
+bound includes disconnected compact matrix groups.
+\end{theorem}
+
+\begin{corollary}[Trivial center charge]\label{cor:screen}
+If $\rho$ is trivial on $Z(G)$, then $V_\rho(R)$ stays bounded
+and $\Sigma_\rho=0$. The boundedness assertion holds even for
+disconnected compact matrix groups.
+\end{corollary}
+
+For the connected case take $\sigma$ trivial in \eqref{eq:log}.
+A shorter proof valid also for disconnected groups will be given
+in Section~\ref{sec:screen}. For a probe with several center
+characters the finite sum of the corresponding loop expectations
+has positive dimension weights. Taking exponential rates gives
+the minimum of the potentials and the minimum of the tensions,
+respectively. For example, for $SU(N)$ the comparison identifies
+the tension for any two irreducibles of equal $N$-ality. It leaves
+open whether the common tension is positive for a nontrivial
+character. No vacuum mass gap or continuum limit follows.
+
+\paragraph{Background.}
+Screening and the dependence on center charge are standard
+physical expectations. Cohen~\cite{C} discusses the influence
+of center symmetry on asymptotic string tensions. We work with
+bare Wilson rectangles and prove estimates within a specified
+lattice argument subject to the companion result. For comparison,
+Nissim~\cite{N} treats $SO(3)$ at strong coupling. The parameter
+here is three times the parameter in \cite[Definition 2.4]{N}
+for the defining $SO(3)$ action. A further manuscript by
+Nissim~\cite{NP} proves a perimeter lower bound for center-neutral
+probes, assuming that the specified free boxes converge to a
+common translation-invariant limit. The reflection argument in
+Section~\ref{sec:perimeter} uses the same gluelump idea and
+iterated Cauchy--Schwarz method, which has a predecessor in the
+gauge--Higgs setting~\cite{E}. We formulate the additional
+reflection property for a chosen periodic limit. For connected
+groups we also investigate the dependence on $\beta$ using
+the weighted estimate of Section~\ref{sec:weak}.
+The perimeter argument is independent of \eqref{eq:comparison}.
+We make no priority claim.
+
+\section{Transfer and local insertions}\label{sec:transfer}
+
+Use a periodic time length $L$ and a finite spatial torus,
+taking periods large enough for each displayed patch to embed.
+A layer $X$ consists of all spatial links. Define
+\[
+ M(X)^2=\prod_{p\ \mathrm{spatial}}w(X_p),\qquad
+ K(X,Y)=M(X)\prod_e w(X_eY_e^{-1})M(Y),
+\]
+using the positive square root and taking $e$ over spatial links.
+On Haar $L^2$ the operator $K$ is positive and trace class.
+The character series in Section~\ref{sec:fourier} gives one proof.
+For a unitary representation $\eta$ of a finite product of vertex
+groups, let $K_\eta$ be the restriction, acting componentwise, to
+$\eta$-covariant functions $f(gX)=\eta(g)f(X)$, where
+$(gX)_{ij}=g_i X_{ij}g_j^{-1}$. Write $K_0$ for the
+gauge-invariant scalar restriction. The two-source representation
+for $\tau$ acts on $\End E_\tau$ with normalized Hilbert--Schmidt
+product by
+\[
+     A\longmapsto \tau(g_{a_-})A\tau(g_{a_+})^*,\qquad
+     a_-=0,\quad a_+=R\,\mathbf e_x .
+\]
+For this choice we abbreviate $K_\eta$ to $K_\tau$.
+
+A local endpoint $F$ is a continuous vector function of finitely
+many links between times $-a$ and $0$, covariant at its top vertices
+with representation $\eta$, and invariant at all other vertices.
+Write $\theta_j$ for the geometric reflection $t\mapsto j-t$,
+including reversal of orientations on links as required. If
+$g(0,j)$ is the list of forward time transports at the vertices
+of $\eta$, put
+\[
+ R_F(j)=\E\ip{F\circ\theta_j}{\eta(g(0,j))^{-1}F},
+ \qquad j\ge0,
+\]
+using the inner product conjugate-linear in its first slot.
+At finite periods the expectation is
+\begin{equation}\label{eq:slab}
+ R_F^{(L)}(j)=
+ \frac{\Tr(K_0^{L-2a-j}D_F^*K_\eta^jD_F)}{\Tr K_0^L},
+ \qquad L>2a+j .
+\end{equation}
+Here $D_F$ integrates the $a$ steps of $K$ with the insertion $F$
+in temporal gauge, from the scalar invariant space to the
+covariant one. Time links on the slab can be fixed to the identity
+by transporting all layers to the top. See \cite[Lemma 2.1]{O}
+for this formula and the ensuing log convexity in $j$. For $a=0$
+one just multiplies by $F$. Padding the past by an empty step
+replaces $D_F$ by $D_F K_0$ and leaves \eqref{eq:slab} unchanged.
+Thus we can always arrange $a\ge1$.
+
+We use two facts about the limit. First, $0\le R_F(1)\le R_F(0)$
+for all these sources by log convexity and boundedness. Second,
+for the two-source representation of $\tau$ the additional input is
+\begin{equation}\label{eq:comparison}
+       R_F(1)\le q_\tau(R)R_F(0)
+       \qquad\text{for every such local endpoint}.
+\end{equation}
+This is \cite[Theorem 1.1]{O}. The straight line and its time
+translates with parallel transport back to the top give the
+ratios $w_\tau(R,2n+1)/w_\tau(R,2n)$ approaching $q_\tau(R)$.
+Separate log convexity in $R,T$ with value one on the axes
+makes $-\log w_\tau(R,T)/(RT)$ nonincreasing in each variable.
+Together with the positive one-step bound below this proves
+\eqref{eq:tension}. These arguments take periodic limits with
+each endpoint fixed before taking any large-loop limit.
+
+\subsection{Strict positivity on a fixed patch}
+
+\begin{lemma}\label{lem:one}
+Suppose $F$ depends on a fixed finite list $S$ of spatial links on
+one slice and is a nonzero finite sum of matrix coefficients on
+$G^S$. Then $R_F(1)$ has a strictly positive lower bound uniform
+in all sufficiently large periods. The bound uses the function on
+$G^S$ and $|S|$ and allows the components of $S$ to move apart.
+This assertion holds for any compact matrix group.
+\end{lemma}
+
+\begin{proof}
+Fix the time links on this step to the identity. Write $X,Y$ for
+the values on $S$ at its two ends, and
+$C_S(X,Y)=\prod_{e\in S} w(X_eY_e^{-1})$. Their joint density has
+the form $C_S(X,Y)H(X,Y)$. The real symmetric kernel $H$ is
+positive semidefinite. Indeed, before integrating the other
+spatial links at these two ends it is the pointwise product of
+the kernel $K$ with the $S$ convolution factors replaced by one,
+and the return kernel $K_0^{L-1}$ on the full scalar space
+(extended by zero on the orthogonal complement), divided by the
+partition function. Both are positive semidefinite. Pointwise
+products and integration against the constant function in the
+other links preserve this property. Changing $X,Y$ affects only
+a bounded number of plaquettes. Since $e^{-2\beta}\le w\le1$
+and the original density integrates to one,
+$0<c\le H\le C$ pointwise with uniform constants.
+
+Put $u=H\id$ for the constant function $\id=1$.
+Cauchy--Schwarz gives
+$H\succeq |u\rangle\langle u|/\ip{\id}{u}$ in quadratic form
+order. Taking the pointwise product with $C_S$ and applying it
+to the components of $F$ gives
+\[
+ R_F^{(L)}(1)\ge
+ \frac{\ip{uF}{C_S(uF)}}{\ip{\id}{u}}
+ \ge
+ \frac{|\ip{F}{uF}|^2}
+ {\ip{\id}{u}\,\ip{F}{C_S^{-1}F}} .
+\]
+The inverse on the finite coefficient space containing $F$ exists
+by the expansion below. The numerator is bounded below by
+$c^2\norm{F}_2^4$. This proves the lemma. Taking the probe matrix
+of one spatial link proves the asserted positivity of
+$w_\tau(1,1)$.
+\end{proof}
+
+\section{Local changes of the source}\label{sec:fourier}
+
+Choose a finite patch $E$ of $m$ spatial edges, with arbitrary
+locations and fixed relative positions for a given trial.
+Use $p$ for the number of spatial plaquettes meeting $E$. Then
+\[
+ K=M_E(C_E\otimes K_{\rm out})M_E,\qquad
+ e^{-p\beta}\le M_E\le1 ,
+\]
+where $M_E$ contains the half weights of those $p$ plaquettes
+and $K_{\rm out}$ contains the remaining half weights and the
+complementary convolution. This identity holds before restriction
+to a covariant subspace. The two factors inside the parentheses
+are positive and commute with the pertinent simultaneous gauge
+actions.
+
+\subsection{Coefficients of the Wilson weight}
+On $G^E$ let $\mathcal B$ be the direct sum of the defining
+representations on the edges and their complex conjugates.
+For an irreducible representation $\pi$ write $d_\pi=\dim\pi$
+and let $P_\pi$ project onto its space of matrix coefficients.
+Then
+\begin{align}
+ C_E&=\sum_\pi a_\pi P_\pi,\qquad
+ a_\pi=e^{-m\beta}
+   \sum_{n\ge0}\frac{u^n\,b(n,\pi)}{n!\,d_\pi},
+ \label{eq:coeff}\\
+ b(n,\pi)&=[\mathcal B^{\otimes n}:\pi],\qquad
+ u=\frac{\beta}{2D},\qquad \sum_\pi d_\pi^2 a_\pi=1.\nonumber
+\end{align}
+These formulas follow by expanding the exponential and using
+character orthogonality. Every $a_\pi$ is positive. Products of
+the entries of the faithful representation and their conjugates
+are uniformly dense by Stone--Weierstrass, so each irreducible
+occurs. The projector kernel is
+$d_\pi\Tr\pi(X_E Y_E^{-1})$, bounded by $d_\pi^2$.
+The series thus converges uniformly as a kernel.
+
+For one edge let $\ell(\gamma)$ be the smallest $n$ with
+$b(n,\gamma)>0$, with the analogous defining sum on that edge.
+Write $\pi=\boxtimes_{e\in E}\pi_e$. The coefficients factor
+over edges. There are positive constants $c_1,c_2,c_3$ independent
+of $E$ with
+\begin{equation}\label{eq:cost}
+ c_1\sum_e f(\ell(\pi_e))-c_2m
+ \le -\log a_\pi
+ \le c_3\sum_e [1+f(\ell(\pi_e))],
+ \qquad f(r)=r\log(2+r).
+\end{equation}
+For the upper bound on the cost, keep just the first nonzero term
+on each edge and use $\dim\gamma\le(2D)^{\ell(\gamma)}$.
+For the lower bound on the cost, the one-edge coefficient is at
+most the upper tail starting at $\ell(\gamma)$ of a Poisson
+variable of mean $\beta$, by $b(n,\gamma)\le(2D)^n$.
+The elementary factorial bounds give \eqref{eq:cost}.
+
+\subsection{A comparison on each Fourier block}
+
+With $F$ as in \eqref{eq:slab}, $a\ge1$, define, at finite periods,
+\begin{align}
+ T_\pi^{(L)}
+ &=\frac{\Tr(K_0^{L-2a}D_F^*M_E(P_\pi\otimes I)M_ED_F)}
+ {\Tr K_0^L},\nonumber\\
+ S_\pi^{(L)}
+ &=\frac{\Tr(K_0^{L-2a-1}D_F^*M_E(P_\pi\otimes K_{\rm out})M_ED_F)}
+ {\Tr K_0^L}.\label{eq:ST}
+\end{align}
+The projections act trivially on the source colors. The following
+lemma states the comparison used in both proofs.
+
+\begin{lemma}[Change of endpoint]\label{lem:switch}
+Let $H_\pi=P_\pi L^2(G^E)\otimes E_\eta$, with the gauge action
+$f(X_E)\mapsto\eta(g) f(g^{-1}X_E)$. One can restrict $H_\pi$
+to its invariant vectors for all vertices incident only to $E$
+edges, provided these vertices are omitted from the action on
+the outside variables. Suppose there is a gauge-intertwining
+isometry from this space into finitely many copies of
+$L^2(G^E)\otimes E_{\eta'}$, with image in the spectral subspace
+$C_E\ge b>0$. Let $Q$ be an upper bound on
+$R_{F'}(1)/R_{F'}(0)$ for all local $\eta'$ endpoints of positive
+norm in the limiting measure. Then the limits of
+\eqref{eq:ST} exist, and
+\begin{equation}\label{eq:switch}
+ b S_\pi\le e^{2p\beta} Q T_\pi,\qquad
+ \sum_\pi T_\pi\le R_F(0),\qquad
+ R_F(1)=\sum_\pi a_\pi S_\pi .
+\end{equation}
+Here and below only fixed finite patches and fixed $\pi$ enter
+the construction of a new endpoint.
+\end{lemma}
+
+\begin{proof}
+The restriction is legitimate because a gauge transformation at
+an interior vertex acts trivially on all outside links, and the
+range of $M_E D_F$ is covariant. Extend the isometry by zero off
+the indicated space to obtain $W$. Its integral kernel is a
+finite sum of continuous matrix coefficients in both arguments
+because both spectral subspaces are finite-dimensional. We claim
+that the components of
+\begin{equation}\label{eq:Dnew}
+             D'=M_E^{-1} W M_E D_F
+\end{equation}
+are local slab insertions of type $\eta'$.
+
+Indeed, in temporal gauge let $X$ be the top spatial layer and
+$Y$ its predecessor. In the last step defining $D_F$, integrate
+over a replacement $X'_E$ at the top, keeping the complement
+fixed, and denote the resulting layer by $X'$. Replace the
+endpoint in the ordinary slab integral by
+\begin{equation}\label{eq:ratio}
+ \int W(X_E,X'_E)\,F(\ldots,Y,X')\,
+ \frac{M_E(X')^2}{M_E(X)^2}
+ \frac{C_E(X'_E,Y_E)}{C_E(X_E,Y_E)}
+ \,\dd X'_E .
+\end{equation}
+Here $C_E$ in the quotient denotes its kernel. One factor
+$M_E(X')/M_E(X)$ comes from the last transfer, the other from
+\eqref{eq:Dnew}. All integrals use normalized Haar measure.
+Every quotient is local and bounded at fixed patch size. Returning
+from temporal gauge requires only transports in the finitely many
+columns used. The intertwining property ensures covariance at
+the upper vertices. At $j=0$ the two slabs use independent
+replacement variables at the shared top layer. This gives exactly
+$D'^*D'$. The same construction with just $P_\pi M_E D_F$
+shows that $T_\pi^{(L)}$ is a zero-step local correlation.
+
+The quantity $S_\pi^{(L)}$ replaces the central one-step kernel
+$C_E$ by $P_\pi$. The ratio of these kernels, evaluated after
+temporal gauge fixing on that step, is a bounded local insertion
+of absolute value at most $e^{2m\beta}d_\pi^2$. Thus both limits
+exist, $0\le S_\pi^{(L)}\le e^{2m\beta}d_\pi^2\norm{F}_\infty^2$,
+and \eqref{eq:coeff} gives the last equality in
+\eqref{eq:switch} by dominated convergence. The middle inequality
+follows by summing the nonnegative $T_\pi^{(L)}$ and using
+$M_E\le1$.
+
+In \eqref{eq:slab} for $D'$ sum over copies. At zero steps the
+sum is at most $e^{2p\beta}T_\pi^{(L)}$. At one step the two
+$M_E^{-1}$ factors cancel, leaving a sum at least
+$b S_\pi^{(L)}$ because $W$ acts only on the patch and colors
+and the outside kernel is positive. Pass to the limit and use
+the assumed bound with $Q$ on each copy, including zero-norm
+ones by $0\le R_{F'}(1)\le R_{F'}(0)$. This proves
+\eqref{eq:switch}.
+\end{proof}
+
+A useful choice is to transfer the entire finite-dimensional
+input space into the new color index, with the function on $E$
+equal to the constant one. The target representation is the
+gauge action on that space. We call this the auxiliary color
+choice. Its eigenvalue $b$ is the constant coefficient of $C_E$,
+at least $e^{-m\beta}$ by \eqref{eq:coeff}. In particular
+\begin{equation}\label{eq:aux}
+             S_\pi\le e^{(2p+m)\beta}T_\pi
+\end{equation}
+by taking $Q=1$. It is essential here that arbitrary
+finite-dimensional source representations are allowed.
+
+\section{The comparison for general center}\label{sec:screen}
+
+\subsection{Covariant functions on small loops}
+
+Let $B$ be a fixed finite-dimensional representation trivial on
+$Z(G)$. On a finite connected graph rooted at $v$, take $k$
+based loops given by independent chords of a spanning tree.
+Conditionally on the tree links their holonomies have product
+Haar law for the reference measure. A simultaneous conjugation
+of the holonomies by $g$ is the effect of a gauge transformation
+with value $g$ at $v$.
+
+Choose a tuple of $k$ elements of $G$ spanning the linear span of
+$G$ in the defining matrix algebra. Its simultaneous centralizer
+in $G$ is exactly $Z(G)$. On its compact conjugacy orbit a
+continuous equivariant function into $B$ can take any prescribed
+value at this tuple, since the stabilizer acts trivially.
+Extend the coordinates continuously, approximate by finite sums
+of matrix coefficients on $G^k$ and average equivariantly by
+conjugation. The averaging preserves finite coefficient spaces.
+Doing this for a basis of $B$ gives finitely many covariant
+functions whose values span $B$ at the tuple.
+
+When $G$ is connected these values span $B$ almost everywhere.
+Indeed the nonvanishing minor is real analytic in the loop
+variables on a connected compact Lie group, so its zero set
+has Haar measure zero. The statement follows also on the edge
+variables from the conditional Haar law. We will use this fact
+simultaneously at finitely many roots, even with overlapping
+graphs. The finite coefficient functions can all be expressed
+as polynomials in defining entries and their conjugates by the
+occurrence assertion after \eqref{eq:coeff}.
+
+\begin{proof}[Direct proof of Corollary~\ref{cor:screen}]
+Take $B=E_\rho$ and just one nonzero such function $f$.
+Only nonvanishing somewhere is needed here. Use two disjoint
+copies on ladders of squares based at the sources, extending
+outward along the $x$-axis and in one transverse spatial direction.
+The matrix $F=f_-f_+^*$ is a local two-source endpoint. Its
+single-slice Haar norm is nonzero, its supremum norm is bounded
+and the number of edges is independent of $R$.
+Lemma~\ref{lem:one} and \eqref{eq:comparison} now give
+$q_\rho(R)\ge R_F(1)/R_F(0)\ge c>0$ uniformly. This also proves
+the assertion on disconnected groups.
+\end{proof}
+
+\subsection{A bounded change of tensor degree}
+
+Here we assume $G$ connected. Take $E$ to be the union of the two
+ladders, of fixed size. For $B=\Hom(E_\sigma,E_\rho)$ with action
+$A\mapsto\rho(g)A\sigma(g)^*$ the center acts trivially.
+Let $A_i$ be the functions just constructed. The multiplication
+operator
+\[
+      \Psi\longmapsto
+      \big(A_{i,-}\Psi A_{j,+}^*\big)_{i,j}
+\]
+intertwines the source actions and is injective on the patch
+space by the spanning property almost everywhere. Its restriction
+to $H_\pi$ for the two-source representation of $\sigma$ has a
+polar part which is an intertwining isometry with the same range.
+There is a fixed integer $s\ge1$ such that every output label
+$\pi'$ occurs in
+$\pi\otimes\mathcal B^{\otimes l}$ for some $0\le l\le s$.
+
+We record the uniform comparison of their coefficients. Let
+$n$ have the probability weights obtained by dividing the terms
+of \eqref{eq:coeff} by $a_\pi$. Since
+$b(n+l,\pi')\ge b(n,\pi)$ and
+$d_{\pi'}/d_\pi\le(2Dm)^l$,
+\[
+ \frac{a_{\pi'}}{a_\pi}
+ \ge\left(\frac{u}{2Dm}\right)^l
+       \E_\pi\frac{n!}{(n+l)!}
+ \ge\left(\frac{u}{2Dm(\E_\pi n+s)}\right)^l .
+\]
+The last step uses convexity of $(n+s)^{-l}$.
+The dimension bound in \eqref{eq:coeff} gives
+$\E_\pi e^n\le e^{m\beta(e-1)}/a_\pi$, where $e$ in this
+expression is the base of natural logarithms. Consequently,
+for a constant $c>0$ independent of $\pi$ and $R$,
+\begin{equation}\label{eq:h}
+          a_{\pi'}\ge c\,a_\pi(1+\log(1/a_\pi))^{-s}.
+\end{equation}
+
+\begin{proof}[Proof of \eqref{eq:log} and the tension identity]
+Apply Lemma~\ref{lem:switch} with the polar isometry, with $b$
+given by the right side of \eqref{eq:h} and with
+$Q=q_\rho(R)$ by \eqref{eq:comparison}. Combining with
+\eqref{eq:aux} gives
+\[
+ a_\pi S_\pi\le C\min\{a_\pi,\,
+ q_\rho(R)(1+\log(1/a_\pi))^s\}\,T_\pi
+ \le C q_\rho(R)(1+V_\rho(R))^s T_\pi .
+\]
+The second inequality splits at $a_\pi=q_\rho(R)$.
+Summing, and taking the supremum over $\sigma$ endpoints,
+gives $q_\sigma(R)\le Cq_\rho(R)(1+V_\rho(R))^s$.
+In the case $V_\rho\ge V_\sigma$ this yields
+\[
+ 0\le V_\rho-V_\sigma\le \log C+s\log(1+V_\rho).
+\]
+For $V_\rho$ sufficiently large the right side is at most
+$V_\rho/2$, so $V_\rho\le2V_\sigma$ there. Enlarge the constant
+on the remaining bounded interval and interchange the probes to
+obtain \eqref{eq:log}. Dividing by $R$ and using
+\eqref{eq:tension} proves the tension assertion.
+\end{proof}
+
+\section{A uniform potential difference for finite center}
+\label{sec:finite}
+
+In this section $Z(G)$ is finite. The cost of a fixed change in
+tensor degree can be large at a high Fourier label. To obtain
+\eqref{eq:bounded} we let the permitted source support grow,
+use the full cost of high labels, and return all the sources to
+two fixed roots. The proof of \eqref{eq:bounded} in this section
+also applies to disconnected compact matrix groups of finite
+center.
+
+\subsection{Moving a finite set of boundary representations}
+
+Let $B_h(v)$ be the cube of spatial vertices of maximum-norm
+distance at most $h$ from $v$. Use all edges internal to the two
+cubes $B_{h+1}(a_\pm)$ as $E$, assuming $2(h+1)<R$.
+Write $\partial$ for the union of their outermost shells,
+of radius $h+1$. The patch and the number of incident
+plaquettes have size $O((1+h)^{d-1})$.
+
+For $h\ge h_0$ fixed sufficiently large we can partition each
+cube into rectangular cells of side lengths in vertices between
+$h_0$ and $2h_0$. Subdivide each coordinate interval separately.
+Inside each cell choose a spanning tree with enough independent
+chords to realize the loop construction in
+Section~\ref{sec:screen}. Use the same tree and chords at
+all vertices of the cell, based at the desired vertex by tree
+transport. There is a simultaneous configuration for which every
+such tuple is the prescribed spanning tuple of group elements.
+Set the tree links to the identity and assign the chord values
+in the chosen orientations. Cell diameters are uniformly bounded.
+This will replace the almost-everywhere argument for connected
+groups.
+
+Allow the source representation $\eta$ to be supported anywhere
+in the two inner cubes $B_h(a_\pm)$. Require the action of a
+simultaneous constant center element on the minus cube to be
+$\chi$ and on the plus cube to be $\bar\chi$. These are the
+two center characters for the original probe. On the interior
+invariants in Lemma~\ref{lem:switch} only the boundary gauge
+groups act. A simultaneous center transformation on an entire
+cube is trivial on its edges. Hence the remaining boundary
+representation has precisely the required total center
+character on each side.
+
+\begin{lemma}[Realization at the roots]\label{lem:realize}
+There are constants $A\ge1,C,k<\infty$, independent of $h,R$,
+$\eta$ and $\pi$, for which the restricted space in
+Lemma~\ref{lem:switch} admits the isometry there into copies of
+the two-source space for $\rho$, with
+\begin{equation}\label{eq:bfinite}
+              b=\exp[-C(1+h)^k]\,a_\pi^A .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+It suffices to realize one copy of each irreducible boundary
+representation $\lambda=\boxtimes_{v\in\partial}\lambda_v$
+occurring in that space. Distinct copies can be placed in
+separate output summands. For each $v$ put
+\[
+             n_v=\sum_{e\ni v,\ e\in E}\ell(\pi_e).
+\]
+The two vertex actions on an edge coefficient space are its
+representation and its dual, in the appropriate order. Since
+$\eta$ is supported in the inner cubes, $\lambda_v$ occurs in
+the $n_v$-th tensor power of the defining representation plus
+its dual. In particular this assertion has no dependence on
+the size of $\eta$.
+
+Choose one fixed irreducible $\alpha_\zeta$ for each occurring
+center character $\zeta$. This list is finite. We give a useful
+detail about the degrees of the loop functions. If a representation
+$B$ trivial on the center is a subrepresentation of a tensor
+product of $l$ members of a fixed finite list of irreducibles,
+then there are functions spanning $B$ at the specified tuple
+of degree at most $C(1+l)$ in the cell edge entries and their
+conjugates. In fact the product of the $l$ center characters is
+trivial for any such nonzero $B$.
+Partition the factors into groups of size at most $|Z(G)|$ of
+trivial product. To do so, order the remaining characters and
+find equal partial products among the first $|Z(G)|+1$ partial
+products including the empty one, or use all remaining factors
+if fewer. Remove the resulting neutral block and repeat. Up to
+permutation there are only finitely many types of blocks.
+Use the spanning loop functions for each type, take their tensor
+products on the same tuple and project equivariantly onto $B$.
+Their values span at the prescribed configuration. This proves
+the degree assertion, including the empty product.
+
+At $v$ take $\alpha_v$ corresponding to the center character of
+$\lambda_v$. The preceding construction gives a family of maps
+$A_v(X)\in\Hom(E_{\lambda_v},E_{\alpha_v})$ spanning the full
+space of such maps at the prescribed configuration, with degree
+at most $C(1+n_v)$ in a fixed neighborhood of $v$. Here one
+first chooses a particular sequence of $n_v$ irreducible
+summands of the defining sum whose tensor product contains
+$\lambda_v$, then uses the dual sequence and $\alpha_v$ to
+realize this Hom space.
+
+On each side let $r$ denote the root and $\rho_r$ be $\rho$
+or its dual according to the side. Use a fixed simple path
+$P_{rv}$ in the cube from $r$ to each boundary vertex on this
+side. At $r$ take a spanning family of maps
+\[
+ A_r(X)\in\Hom\left(\bigotimes_{v\text{ on this side}}
+                          E_{\alpha_v},E_{\rho_r}\right)
+\]
+of degree $O(1+|\partial|)$, using the total center character.
+For reducible $\rho_r$ take the union of the families for its
+irreducible summands, which form a fixed finite list.
+The maps
+\[
+ A_r(X)\bigotimes_{v\text{ on this side}}
+          \big[\alpha_v(X_{P_{rv}}) A_v(X)\big]
+\]
+transform on the left at the root and on the right by the
+inverse boundary action. At the prescribed configuration all
+the individual families span and the path matrices are invertible.
+Thus some such product is nonzero. Taking both sides together
+gives a nonzero intertwiner from $\lambda$ into the patch
+functions with the two prescribed colors. Its polar part is
+an isometry by irreducibility.
+
+For clarity, each output edge degree is at most
+\[
+ l_e\le C\left(1+|\partial|+
+       \sum_{v\in\partial:\,\operatorname{dist}(e,v)\le c_0}
+                          n_v\right)
+\]
+for a fixed $c_0$. The term $|\partial|$ allows every transport
+path to use the same edge and includes the two root factors.
+The local sum has boundedly many terms. Every input edge also
+contributes to only boundedly many such sums. Since $f$ in
+\eqref{eq:cost} satisfies $f(2r)\le4f(r)$, it follows that
+\[
+       \sum_{e\in E} f(l_e)
+       \le C(1+h)^k+C\sum_{e\in E}f(\ell(\pi_e))
+\]
+for some fixed $k$. An output irreducible on $e$ has tensor
+length at most $l_e$. Applying \eqref{eq:cost} on both sides
+gives \eqref{eq:bfinite}, enlarging $A$ to at least one.
+The constants multiplying the input cost are independent of
+the shell radius. This uniformity will be used in the iteration.
+\end{proof}
+
+\subsection{Iteration of the source bound}
+
+Let $Q_h$ be the supremum of $R_F(1)/R_F(0)$ over all the
+inner-cube sources just described and all their local covariant
+endpoints of positive norm. Only the \emph{color vertices} are
+confined to the cubes. The function $F$ may use any finite patch
+and any fixed number of past layers. In particular
+\[
+       0<\max\{q_\sigma(R),q_\rho(R)\}\le Q_h\le1 .
+\]
+
+\begin{proof}[Proof of \eqref{eq:bounded}]
+Apply Lemma~\ref{lem:switch} to each input block twice.
+For the auxiliary color choice, the remaining action is on the
+outer shells with the indicated total characters, so $Q_{h+1}$
+is an admissible bound. For the fixed probe use
+Lemma~\ref{lem:realize} and \eqref{eq:comparison}. Absorbing
+the patch constants, we obtain
+\[
+ a_\pi S_\pi\le e^{C(1+h)^k}
+     \min\{a_\pi Q_{h+1},\,a_\pi^{1-A}q_\rho(R)\}\, T_\pi .
+\]
+Bound the minimum by the geometric mean with weights
+$1-1/A,1/A$. The coefficient $a_\pi$ cancels. Sum over $\pi$,
+use \eqref{eq:switch} and take the supremum. Thus, with
+$y_h=\log(Q_h/q_\rho(R))$ and $\theta=1-1/A<1$,
+\begin{equation}\label{eq:recursion}
+       0\le y_h\le C(1+h)^k+\theta y_{h+1}.
+\end{equation}
+For $R$ sufficiently large take $H=\lfloor R/3\rfloor>h_0$.
+For $h_0\le h<H$ the two enlarged cubes remain disjoint.
+By \eqref{eq:tension} and Lemma~\ref{lem:one},
+$y_H\le V_\rho(R)\le C'R$ uniformly in the limiting measure.
+Consequently
+\[
+ y_{h_0}\le C\sum_{j\ge0}\theta^j(1+h_0+j)^k
+                         +C'R\,\theta^{H-h_0}\le C'' .
+\]
+The same linear bound handles the finitely many smaller $R$.
+The inclusion of $q_\sigma$ in the supremum now gives
+$V_\rho(R)-V_\sigma(R)\le C''$. Interchanging the probes
+finishes the proof.
+\end{proof}
+
+The finite-center assumption entered the decomposition into
+bounded neutral blocks. A continuous central character can carry
+unbounded integer weight. The argument above provides no
+uniform cost for transporting such weights back to the roots.
+
+\section{Tensor products and transverse translations}
+\label{sec:sub}
+
+Write $W_\tau(R,T)$ for the random normalized Wilson trace and
+$S$ for translation by one step along a fixed coordinate
+perpendicular to $x,t$. The following result uses neither
+multiplication of expectations at finite separation nor a
+positivity assumption on individual configurations.
+
+\begin{proposition}\label{prop:sub}
+For any compact matrix group and two probes $\tau,\nu$, in every
+periodic limit and for each $l\ge1$,
+\begin{equation}\label{eq:pair}
+ 0<\E\big[W_\tau(R,T)(W_\nu(R,T)\circ S^l)\big]
+              \le \exp[-\Sigma_{\tau\otimes\nu} RT].
+\end{equation}
+If the limiting law is ergodic under $S$, then
+\begin{equation}\label{eq:sub}
+        \Sigma_{\tau\otimes\nu}\le\Sigma_\tau+\Sigma_\nu .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $l$. Call the expectation in \eqref{eq:pair} $w_l(R,T)$.
+Time transfer now uses the tensor product of the two endpoint
+matrices, with colors at all four sites. The same argument with
+$x$ as time gives log convexity in $R$ as well. Reversing both
+orientations only conjugates the answer, which is real by
+positivity of the transfer. Lemma~\ref{lem:one} applied to the
+two width-one lines gives $w_l(1,1)>0$. The separate log
+convexity argument following \eqref{eq:comparison} gives
+$w_l(R,T)>0$ and
+\[
+ q_l(R)=\lim_{T\to\infty} w_l(R,T)^{1/T},\qquad
+ \Sigma_l=\lim_{R\to\infty}\frac{-\log q_l(R)}{R}
+          =\inf_{R,T\ge1}\frac{-\log w_l(R,T)}{RT}.
+\]
+
+To move the two displaced colors to the first line, let $E$ be
+the two length-$l$ transverse paths joining corresponding sites.
+On each side use the transport from the original to the
+displaced site in $\nu$ or its dual, acting only on the
+displaced color. This is a pointwise unitary multiplication
+intertwining the four-site source and the two-site source of
+$\rho=\tau\otimes\nu$. On each Fourier block it shifts the
+tensor degree by at most a fixed amount depending on $l,\nu$.
+Consequently \eqref{eq:h} and Lemma~\ref{lem:switch}, exactly
+as in the proof of \eqref{eq:log}, give
+\[
+     q_l(R)\le C_l\,q_\rho(R)(1+V_\rho(R))^{s_l}.
+\]
+Indeed it suffices to apply the bound to the two straight lines
+translated $n$ steps into the past with time transport to the top,
+then let $n$ tend to infinity. There is no need for a comparison
+theorem for four sources. Dividing logarithms by $R$ and using
+\eqref{eq:tension} yields $\Sigma_l\ge\Sigma_\rho$. This proves
+\eqref{eq:pair}. Although the intermediate constants depend on
+$l$, the resulting bound holds with the same right side at
+every $l$.
+
+If $S$ is ergodic, average \eqref{eq:pair} over
+$1\le l\le L$ at fixed $R,T$ and let $L\to\infty$. The mean
+ergodic theorem gives
+$w_\tau(R,T)w_\nu(R,T)\le\exp[-\Sigma_\rho RT]$.
+Taking logarithms and then the large-rectangle limit proves
+\eqref{eq:sub}.
+\end{proof}
+
+In the setting of Theorem~\ref{thm:main}, write
+$\Sigma(\chi)$ for the common tension. Under the ergodicity
+hypothesis the function on occurring center characters is
+subadditive under multiplication, vanishes at the identity and
+satisfies $\Sigma(\bar\chi)=\Sigma(\chi)$ by conjugating the
+trace. In particular the zero-tension characters form a subgroup.
+Without the ergodicity hypothesis the averaging step gives a
+product of conditional expectations integrated over the
+invariant sigma algebra. It need not give the product of the two
+unconditional expectations by that argument alone.
+
+\section{A uniform one-step estimate at weak coupling}
+\label{sec:weak}
+
+We now track the coupling in the single-slice estimate. The
+finite-dimensional coefficient space in the next proposition
+is fixed as $\beta$ varies. This restriction is important.
+
+\begin{proposition}\label{prop:uniform}
+Assume $G$ connected. Fix a finite-dimensional space of
+matrix coefficients for the one-slice endpoints on $S$, as in
+Lemma~\ref{lem:one}. For all such covariant $F$ and all
+$\beta\ge1$,
+\begin{equation}\label{eq:uniform}
+          R_F(1)\ge c R_F(0)
+\end{equation}
+with $c>0$ independent of the periods, the separation of the
+components and $\beta$. Every fixed nonzero such $F$ also
+satisfies $R_F(0)\ge c_F\beta^{-k_F}$ for some finite $k_F$.
+\end{proposition}
+
+\subsection{A weighted derivative estimate}
+
+Enlarge the coefficient space to a finite-dimensional space
+$\mathcal W$ invariant under both translations of $G^S$ and
+under their infinitesimal generators. Components can be treated
+separately. Choose a bi-invariant metric on $G^S$ induced by
+the normalized Hilbert--Schmidt norms of the defining matrices.
+Let $D_j$ be an orthonormal frame of right-invariant derivatives.
+Use $D$ temporarily for one of these derivatives.
+
+Consider a weight $e^{z(X,\omega)}\,\dd X\,\dd\nu(\omega)$ with
+$X\in G^S$, additional parameters $\omega$ and
+$D^2z\ge-C\beta$. We use it only for smooth finite-volume
+densities with compact parameter spaces. Denote the corresponding
+norm by $\norm{\cdot}_z$. For $g\in\mathcal W$ we claim
+\begin{equation}\label{eq:weighted}
+ \norm{Dg}_z+\norm{(Dz)g}_z\le C'\sqrt\beta\,\norm{g}_z
+                     \qquad(\beta\ge1).
+\end{equation}
+The constants may depend on $\mathcal W$ and the lower
+second-derivative bound.
+
+First integrate $D((Dz)|g|^2 e^z)$ to obtain
+\[
+ \norm{(Dz)g}_z^2
+ \le C\beta\norm{g}_z^2+2\norm{(Dz)g}_z\norm{Dg}_z .
+\]
+Hence $\norm{(Dz)g}_z\le\sqrt{C\beta}\norm{g}_z+2\norm{Dg}_z$.
+With $a_i=\norm{D^i g}_z$, a second integration by parts,
+this time moving one derivative from $D^{i+1}g$, gives
+\[
+      a_{i+1}^2\le a_i(3a_{i+2}+\sqrt{C\beta}\,a_{i+1}).
+\]
+Let $D^b=\sum_{j<b}c_jD^j$ on $\mathcal W$ by Cayley--Hamilton.
+If $a_0>0$ and $a_1/a_0$ exceeds
+$6^b(1+\sum_{j<b}|c_j|+2\sqrt{C\beta})$, then successive ratios
+through $a_b/a_{b-1}$ remain larger than $1+\sum_{j<b}|c_j|$.
+Indeed whenever a ratio exceeds $2\sqrt{C\beta}$ the next one
+is at least one sixth of it. This contradicts the displayed
+polynomial identity for $D$. It proves \eqref{eq:weighted}.
+
+For a fixed nonzero analytic $F$, connectedness and compactness
+give finitely many words $P$ in the $D_j$, including the empty
+word, with $\sum_P\norm{PF(X)}^2\ge c_F>0$ everywhere.
+Otherwise all derivatives at some point would vanish.
+Apply \eqref{eq:weighted} successively with the original
+one-slice marginal written as the full Wilson law, the remaining
+links serving as $\omega$. The bound on $D_j^2z$ holds because
+only finitely many plaquette terms depend on the selected links.
+Integrating the last lower bound proves the polynomial bound on
+$R_F(0)$ in Proposition~\ref{prop:uniform}.
+
+\subsection{Convolution on a growing spectral interval}
+
+Put $r=\dim G^S$, $c_\beta=\int C_S(X,I)\,\dd X$ and
+$\mathcal L=-\sum_j D_j^2$. For each fixed $B<\infty$,
+\begin{equation}\label{eq:casimir}
+ c_\beta\asymp\beta^{-r/2},\qquad
+ C_S\succeq c_B c_\beta\,\id_{\{\mathcal L\le B\beta\}},
+               \qquad \beta\ge1 ,
+\end{equation}
+where the indicator denotes a spectral projection.
+Here is a proof of the uniform lower bound. With $s(X)$
+the distance from the identity,
+\[
+      C_S(X,I)\le e^{-c\beta s(X)^2}.
+\]
+Indeed the exponent divided by $-\beta$ has its unique zero
+at the identity, with Hessian equal to the metric there. In a
+fixed exponential chart put $X=\exp(Y/\sqrt\beta)$.
+The law with density $C_S(X,I)/c_\beta$ has vanishing mass
+outside the chart, and in these scaled coordinates tends in
+total variation to standard Gaussian measure on the Lie algebra.
+Both this assertion and the estimate of $c_\beta$ follow by
+dominated convergence, using the Gaussian bound and the
+smooth Haar density.
+
+On an irreducible block of $\mathcal L$ with eigenvalue at most
+$B\beta$, put $A_j=\dd\pi(D_j)/\sqrt\beta$ for the derived
+matrices of the orthonormal Lie algebra basis. They are
+skew-Hermitian with $\norm{A_j}\le\sqrt B$ and
+$\norm{[A_i,A_j]}\le C_B/\sqrt\beta$ by the Lie bracket
+relations. For real $Y$,
+\[
+ \left\|\exp\!\left(\sum_jY_j A_j\right)
+            -\prod_j \exp(Y_jA_j)\right\|
+       \le C_B |Y|^2/\sqrt\beta .
+\]
+For two factors this follows by integrating the derivative of
+$e^{(1-t)(U+V)}e^{tU}e^{tV}$ and bounding the commutator
+$[e^{tU},V]$ by $t\norm{[U,V]}$. Iterate over the fixed
+number of factors.
+
+Taking Gaussian expectations of the ordered product gives
+$\prod_j e^{A_j^2/2}$, whose least singular value is at least
+$e^{-rB/2}$. The normalized Fourier transform of $C_S$ differs
+from this matrix by $o(1)$ in operator norm, uniformly over
+the indicated blocks, by total variation and unitarity.
+That transform is a positive scalar matrix by
+\eqref{eq:coeff}. This proves \eqref{eq:casimir} for large
+$\beta$. On a bounded interval $1\le\beta\le\beta_0$ only
+finitely many blocks meet the cutoff, so continuity and strict
+positivity suffice.
+
+\subsection{Application to the two-slice marginal}
+
+\begin{proof}[Proof of Proposition~\ref{prop:uniform}]
+Use the positive kernel $H$ of Lemma~\ref{lem:one} with time
+period $L\ge3$. After
+removing the step factors $C_S$, no remaining plaquette contains
+both a variable of $X$ and a variable of $Y$ on that step.
+Thus, keeping the other integration variables,
+\[
+ H(X,Y)=\int \exp\{u(X,\omega)+v(Y,\omega)\}\,\dd\nu(\omega)
+\]
+for real smooth functions, with normalizing factors included in
+$\nu$. For $z(X,\omega)=u(X,\omega)+v(X,\omega)$,
+$D_j^2 z\ge-C\beta$ uniformly in the volume. Write
+$H(X,Y)=\ip{h(X)}{h(Y)}$ with real Hilbert-space vectors.
+One may take the completion of the span of the kernel sections.
+Smoothness of $H$ gives differentiability of $h$ in norm by
+taking inner products of difference quotients.
+
+Put $\Psi(X)=F(X)\otimes h(X)$ and
+$J=\norm{\Psi}_2^2=\norm{F}_z^2$. For each $D=D_j$ we have
+\begin{align*}
+ \int\norm{F(X)}^2\norm{Dh(X)}^2\,\dd X
+ &=\int\norm{F(X)}^2 (Du)(Dv)e^z\,\dd X\,\dd\nu\\
+ &\le\tfrac14\norm{(Dz)F}_z^2\le C\beta J .
+\end{align*}
+The identity differentiates the two arguments separately and
+then sets $Y=X$. The inequality uses $4ab\le(a+b)^2$ and
+\eqref{eq:weighted}. Applying \eqref{eq:weighted} also to
+$DF$ in the product rule gives
+$\sum_j\norm{D_j\Psi}_2^2\le C_0\beta J$.
+At least half the squared norm is therefore in
+$\mathcal L\le 2C_0\beta$. By \eqref{eq:casimir},
+\[
+       R_F^{(L)}(1)=\ip{\Psi}{C_S\Psi}\ge c\, c_\beta J .
+\]
+
+For the zero-step moment integrate $\norm{F(X)}^2$ against
+$C_S(X,Y)H(X,Y)$. Use
+$2H(X,Y)\le H(X,X)+H(Y,Y)$, obtaining
+\[
+  2 R_F^{(L)}(0)
+   \le c_\beta J+\int C_S(g,I)
+                     \norm{F(g\,\cdot)}_z^2\,\dd g .
+\]
+Translation by $g$ on $\mathcal W$ has operator norm at most
+$\exp(C\sqrt\beta\,s(g))$ in the $z$ norm. Indeed,
+\eqref{eq:weighted} bounds the infinitesimal generators in
+this fixed norm, and integration along a shortest group path
+gives the assertion. The Gaussian bound in the proof of
+\eqref{eq:casimir} now bounds the last integral by
+$C c_\beta J$ by completing a square. This proves
+\eqref{eq:uniform} at every sufficiently large finite volume
+and hence in the limit.
+\end{proof}
+
+\begin{corollary}\label{cor:uniform}
+For connected $G$ and a probe $\rho$ trivial on its center,
+$\sup_{\beta\ge1,R\ge1}V_\rho(R)<\infty$ uniformly over
+the periodic limits.
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{eq:uniform} to the fixed two-ladder endpoint of
+Corollary~\ref{cor:screen}, then use \eqref{eq:comparison}.
+\end{proof}
+
+\section{A lower bound for the rectangle itself}
+\label{sec:perimeter}
+
+Boundedness of the static potential alone gives no uniform lower
+bound on the weight with which the straight line sees its spectral
+edge. Here we give a direct estimate under an additional reflection
+hypothesis. For a reflection $s$ across a plane, reflection
+positivity means invariance under $s$ and
+$\E\ip{U\circ s}{U}\ge0$ for every finite-dimensional function
+of edges on either one closed side, with both endpoints of
+each edge in that side.
+
+\begin{proposition}\label{prop:perim}
+Let $G$ be any compact matrix group, and $\rho$ trivial on its
+center. Assume the periodic limit is reflection positive for
+$x=t$ and for the integer coordinate planes perpendicular to
+$x,t$. Then there is a finite constant $C$ such that
+\[
+       w_\rho(R,T)\ge \exp[-C(R+T)]\qquad (R,T\ge1).
+\]
+For connected $G$ one can take $C=C_0(1+\max\{0,-\log\beta\})$
+with $C_0$ independent of $\beta$ and the limit, whenever the
+reflection hypotheses hold. For every periodic limit the
+hypotheses hold, in particular, if
+\begin{equation}\label{eq:dob}
+     6(d-1)\big(e^{4\beta(d-1)}-1\big)<1 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the vector $f$ of Corollary~\ref{cor:screen} on a horizontal
+ladder in $t=0$, $0\le x\le l$, including one spatial direction
+transverse to $x$. Write $f_h$ for this vector and $f_v$ for
+its image under $x\leftrightarrow t$. We denote their translates
+by specifying the root in $(x,t)$ coordinates and omit the
+unchanged transverse coordinates. Set
+$M=\E\norm{f_h(0,0)}^2=\E\norm{f_v(0,0)}^2>0$.
+For a lattice path let $U(P)$ be its transport in $\rho$ and
+write $O=(0,0)$. The single-source correlation
+\[
+ A(n)=\E\ip{f_h(O)}{U(O\to(0,n)) f_h(0,n)}
+\]
+satisfies $A(n)\ge M(A(1)/M)^n$. This follows by time log
+convexity and Lemma~\ref{lem:one}. The same argument uses
+only the ordinary transfer formula \eqref{eq:slab}, without
+\eqref{eq:comparison}.
+
+Fix $n\ge l$ and put $H=U(O\to(0,n)) f_h(0,n)$.
+The edges of $H$ lie in $t\ge x$, those of $f_h(O)$ in
+$t\le x$. Reflection Cauchy--Schwarz across $t=x$ gives
+\[
+ B=\E\ip{U(O\to(n,0))f_v(n,0)}{H}\ge |A(n)|^2/M .
+\]
+Indeed the reflected quadratic form of the partner of $H$,
+namely the reflection of $f_h(O)$, is at most $M$ by ordinary
+Cauchy--Schwarz. That partner need not lie in the wall.
+
+Rebase the path in $B$ at $(n,0)$. Its other factor $f_v(n,0)$
+lies on $x=n$. Reflection across that wall now gives
+\[
+ D=\E\ip{f_h(0,n)}{U(P)\widetilde f_h(2n,n)}\ge |B|^2/M ,
+\]
+where $P$ runs from $(0,n)$ through $O,(2n,0)$ to $(2n,n)$
+and the tilde denotes the reflected ladder at the other end.
+In detail, the reflected norm of the bent path from $(n,0)$
+via $O$ to $(0,n)$ with its endpoint vector is $D$ or its
+conjugate, hence real and nonnegative. Finally both vectors
+lie on $t=n$. In the unnormalized matrix inner product test
+$U(P)$ against $f_h(0,n)\widetilde f_h(2n,n)^*$. Reflection
+across $t=n$ gives
+\[
+ d_\rho w_\rho(2n,2n)\,
+ \E\big[\norm{f_h(0,n)}^2\norm{\widetilde f_h(2n,n)}^2\big]
+ \ge |D|^2 .
+\]
+The expectation on the left is bounded above by a constant.
+Together the three estimates give $w_\rho(2n,2n)\ge c e^{-C'n}$.
+Separate monotonicity and
+$n=\max\{l,\lceil R/2\rceil,\lceil T/2\rceil\}$ prove the claim.
+
+We detail the dependence on $\beta$ for connected $G$. For
+$0<\beta\le1$ the single-slice moments $M$ are bounded below
+uniformly by the fixed-patch density bound. In
+Lemma~\ref{lem:one} the first nonzero terms of
+\eqref{eq:coeff} on the fixed coefficient space of $f_h$ give
+$A(1)\ge c\beta^k$ for a fixed $k$. All other factors in the
+three inequalities have uniform upper bounds. This gives the
+stated coefficient in that range.
+
+For $\beta\ge1$ use Proposition~\ref{prop:uniform} on $f_h$.
+It gives $M\ge c\beta^{-k}$ and $A(1)/M\ge c$.
+Tracing the three inequalities and using monotonicity gives
+\begin{equation}\label{eq:prefactor}
+       w_\rho(R,T)\ge c\beta^{-k'} e^{-C(R+T)} .
+\end{equation}
+To absorb the prefactor at small lengths we give a short
+pressure estimate. On a finite torus of volume $N$ write
+$Z(\beta)=\int e^{-\beta S}\,\dd U$, with $S$ the sum of
+$1-D^{-1}\operatorname{Re}\Tr U_p$ over the plaquettes.
+Restricting all links to distance at most $\beta^{-1/2}$
+from the identity gives
+$\log Z(\beta)\ge-C N\log(2+\beta)$ by the local Haar volume
+and the quadratic upper bound for the action there.
+Convexity with $\log Z(0)=0$ implies
+$\E_\beta S\le-\log Z(\beta)/\beta$.
+Translation invariance, nonnegativity and the pointwise inequality
+\[
+ 1-d_\rho^{-1}\operatorname{Re}\Tr\rho(g)
+       \le C_\rho(1-D^{-1}\operatorname{Re}\Tr g)
+\]
+give $1-w_\rho(1,1)\le C\log(2+\beta)/\beta$. The pointwise
+inequality follows by smoothness at the identity and compactness
+away from it, using the faithful action. Thus at sufficiently
+large $\beta$, separate log convexity yields
+\[
+          -\log w_\rho(R,T)
+             \le C RT\log(2+\beta)/\beta .
+\]
+Use this when $R+T\le\log(2+\beta)$ and \eqref{eq:prefactor}
+otherwise. For the remaining bounded interval of $\beta\ge1$
+use \eqref{eq:prefactor} directly. This proves the asserted
+uniformity.
+
+It remains to justify the sufficient condition. For a link the
+single-site conditional can depend on at most $6(d-1)$ other
+links. Changing one of them changes the unnormalized density
+by a factor between $e^{-2\beta(d-1)}$ and $e^{2\beta(d-1)}$
+on all sufficiently large tori or free boxes. Indeed the number
+of shared plaquettes is at most $d-1$. After normalization the
+total variation influence is at most the parenthesized factor
+in \eqref{eq:dob}. Let $\delta<1$ denote the left side.
+To see convergence to the same local law with free or periodic
+boundary, couple two finite systems on a common interior by
+randomly updating one interior link at a time with a maximal
+coupling of its conditional distributions. Start with the two
+Gibbs marginals, so each marginal is preserved. Use disagreement
+bound one for all exterior links. Average the probabilities of
+disagreement over the first $N$ updates. The one-link update
+formula shows that every subsequential limit of these averages
+as $N\to\infty$ satisfies
+\[
+ p_e\le\sum_{e'} c_{ee'}p_{e'},\qquad
+ \sum_{e'}c_{ee'}\le\delta
+\]
+at interior links, with the influences just specified. The
+telescoping error in this formula is at most the finite number
+of updated links divided by $N$. Iteration bounds $p_e$ by
+$\delta^r$ when the exterior is at least $r$ dependency steps
+away. Thus local expectations agree in the infinite-volume
+limit by a union bound on the support.
+
+Use free boxes symmetric under the desired reflection. For a
+coordinate plane the two halves factor conditional on the wall.
+For $x=t$ the only plaquettes not contained in one closed half
+are in the $x,t$ plane, each split into two reflected paths
+of length two between fixed vertices. Their factors are positive
+definite kernels $w(U_1 U_2^{-1})$ by \eqref{eq:coeff}. Expanding
+the product as a sum of squares after the two integrations, with
+common wall links fixed, proves reflection positivity. Pass to
+the local limit. This proof does not assume diagonal reflection
+positivity of a periodic torus.
+\end{proof}
+
+The additional hypothesis is used for the bound on finite
+rectangles. The statements about the potential and tension in
+Theorem~\ref{thm:main} use no diagonal reflection.
+
+\paragraph{Finite checks.}
+The programs in \path{checks/screening} exercise the change of
+source for $S_3$, the Fourier estimate for $U(2)$, the
+finite-center construction on a small quaternion-group example
+and the three reflections on a free square. Additional checks
+compare the derivative and spectral estimates on a circle and
+the scaled generators for $SU(2)$. None of these checks addresses
+the full infinite-volume comparison.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{O} \emph{The straight Wilson line and the local static
+spectrum}, companion research draft, \path{notes/overlap.tex},
+Theorem 1.1 and Lemma 2.1.
+\bibitem{C} T.~D.~Cohen,
+\href{https://arxiv.org/abs/1407.4128}{Center symmetry and area laws},
+arXiv:1407.4128 (2014).
+\bibitem{N} R.~Nissim,
+\href{https://arxiv.org/abs/2605.16162v2}{Deconfinement for
+$\mathrm{SO}(3)$ lattice Yang--Mills at strong coupling},
+arXiv:2605.16162v2 (2026), Theorem 1.1 and Remark 1.2.
+\bibitem{NP} R.~Nissim,
+\href{https://github.com/rn9801/Perimeter-law-lower-bound-for-center-neutral-Yang-Mills-theories/blob/main/paper/main.pdf}{Perimeter
+law lower bound for center-neutral Yang--Mills theories},
+preprint (2026), main theorem and its infinite-volume assumption.
+\bibitem{E} H.~G.~Evertz, K.~Jansen, H.~A.~Kastrup,
+K.~Fredenhagen and M.~Marcu,
+\href{https://doi.org/10.1016/0370-2693(87)90542-9}{Proof of
+universal perimeter law behaviour of the Wegner--Wilson loop
+in nonabelian lattice gauge theories with Higgs fields},
+\emph{Phys. Lett. B} \textbf{194} (1987), 277--282.
+\end{thebibliography}
+\end{document}

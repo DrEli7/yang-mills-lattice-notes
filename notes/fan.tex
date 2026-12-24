@@ -1,0 +1,688 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\HS}{\mathrm{HS}}
+\numberwithin{equation}{section}
+
+\begin{document}
+\notetitle{One-sided path averages with bounded cumulative influence}{One-sided path averages}
+
+\begin{abstract}
+We construct a hierarchy of axial transports in a coordinate
+plane. At each level a random path rises from the two ends,
+spreads through successively wider ranges of heights and joins
+across a common central row. The change of height occurs at a
+random even column in each stage. A second randomization translates
+the rows on a finer grid. We bound the Euclidean operator norm
+of the matrix of influences from the original links to all the
+intermediate values. The number of levels can grow as a small
+power of the weak-coupling parameter. The proof counts repeated
+traversals with multiplicity and allows a small loss in the
+Lipschitz constant at each level. This is a deterministic
+geometric estimate. Its use in a probabilistic bound requires
+additional arguments.
+\end{abstract}
+
+\section{The estimate}
+
+Fix $a>0$ and set
+\begin{equation}\label{e:parameters}
+\begin{split}
+ u&=2^{\lfloor a\log_2\beta\rfloor},\qquad
+ b=u^{16},\qquad q=u^{12},\qquad \rho=u^{-4},\\
+ B&=b/q,\qquad \delta=\beta^{-2a},\qquad
+ 0\le J\le\beta^a,\quad J\in\Z .
+\end{split}
+\end{equation}
+Write $q_0=1$ and $q_j=q$ for $j\ge1$. The standard length,
+mesh and allowed lengths at level $j$ are
+\[
+  s_j=b^j,\qquad t_j=s_j/q_j,\qquad
+  \cL_j=\{s_j+i t_j:0\le i<q_j,\ i\in\Z\}.
+\]
+Thus $\cL_0=\{1\}$. A segment has a specified axial direction,
+a transverse side and a length in $\cL_j$. This information,
+its two endpoints and its coordinate plane determine a value
+at a node. We identify the reverse segment on the same geometric
+side with the adjoint of this value. Values on opposite sides
+can be different.
+
+Section~\ref{sec:path} defines a probability law on paths of
+level-$(j-1)$ segments for each level-$j$ segment. Start with
+a finite set of desired segments, called roots, of levels at most
+$J$. Include every child of positive probability and iterate,
+sharing equal nodes. At level zero one uses a matrix function
+of the corresponding input link. The input links themselves
+are called the raw nodes, indexed by unoriented unit edges $e$.
+At each higher node $v$ and for each child $c$, let
+\[
+ P_{vc}=\E\,\#\{\text{traversals of }c\text{ in the path at }v\}.
+\]
+Both orientations contribute positively. Assign coefficients
+\begin{equation}\label{e:pc}
+ p_{vc}=(1+6\delta)P_{vc}
+\end{equation}
+and use a fixed $C_0\ge1$ on the step from level zero to a raw
+node. One may take $C_0$ large enough to handle a fixed finite
+list of representations. Define the matrix $T$ by rows,
+\begin{equation}\label{e:T}
+  T_{e f}=\mathbf1_{\{e=f\}}\quad(e\text{ raw}),\qquad
+  T_{v f}=\sum_c p_{vc}T_{c f}\quad(v\text{ nonraw}).
+\end{equation}
+The columns are the raw nodes. Each row acts on a list of
+nonnegative input sizes, one size per link. All matrix norms
+of $T$ below are Euclidean operator norms.
+
+\begin{theorem}\label{th:main}
+For at most $\beta^{50a}$ roots, the hierarchy of
+Section~\ref{sec:path} has, for sufficiently large $\beta$
+depending on $a,C_0$ and the fixed representation list,
+\begin{equation}\label{e:result}
+ |\{\text{nodes}\}|\le\exp(\beta^{2a}),\qquad
+ \|T\|^2\le\beta^{100a},\qquad
+ \tfrac14\le\sum_e T_{v e}^2\le\beta^{7a}
+       \quad\text{for every row }v .
+\end{equation}
+The same bounds hold for a direct sum of up to
+$b^{\lfloor\beta^a\rfloor}$ such systems on disjoint raw links.
+Every node has at most $C q b^2$ children. Every nonzero
+$p_{vc}$ is at least $\beta^{-70a}$. An individual path has
+at most $C b$ steps at the next finer level. The support of a
+segment of length $\ell$ with axis $x$ and transverse side
+$+y$ is contained in
+\[
+       0\le x\le\ell,\qquad 0\le y\le s_j/8 .
+\]
+This includes any links tangent to the endpoint walls. The
+construction commutes with translations and lattice coordinate
+symmetries, with the specified side transformed along with the
+segment. The bounds apply also on a torus if every root has an
+injective lift of this support, for example if both periods in
+its plane exceed $4s_j$.
+\end{theorem}
+
+The constants allow any fixed finite list of matrix dimensions
+and planes. The geometric statement uses no gauge measure. For
+the intended application one forms the average of products of
+the child matrices along each path, followed by a map with
+Frobenius Lipschitz constant at most $1+6\delta$ on contractions.
+For contractions, replacing the factors one at a time gives
+\[
+  \|A_1\cdots A_n-A'_1\cdots A'_n\|_{\HS}
+      \le\sum_i\|A_i-A'_i\|_{\HS}.
+\]
+Thus \eqref{e:pc} accounts for each child's contribution,
+including adjoints. If a derivative bound with a further
+factor $1-3\delta$ is needed, a bound of $1+\delta$ on the
+local map's ambient derivative suffices, since
+$1+\delta\le(1-3\delta)(1+6\delta)$ for $\delta\le1/9$.
+At level zero we may take $C_0$ at least twice the fixed
+ambient derivative bound.
+No constant depending on the matrix dimension is inserted at
+every level. Such a constant raised to the power $J$ could
+invalidate \eqref{e:result}.
+
+The displaced paths in the companion note~\cite{ms} use a
+deterministic end piece and a different height law. Here the
+first piece also varies in length. Two features of the proof
+keep the estimates uniform for the larger number of levels.
+First, the part close to a starting point costs at most the
+previous half-segment bound, with coefficient exactly one.
+Second, folding the transverse coordinate modulo the mesh
+gives a leading coefficient close to one for the horizontal
+steps. Both estimates require separate treatment of the
+endpoint walls.
+
+\section{Paths on a displaced grid}\label{sec:path}
+
+Use coordinates along the segment and its specified side.
+The construction starts at $(0,0)$, ends at $(\ell,0)$ and
+uses the half-plane $y\ge0$. At level zero the path is the
+unit link. For $j\ge1$ write
+\[
+ s=s_{j-1},\qquad n=q_{j-1},\qquad
+ N=\ell/s=b+iB,\qquad 0\le i<q .
+\]
+In particular $b\le N<2b$ and $N$ is even. The coarse
+columns have width $s$. Independently of all later choices,
+sample $\eta$ uniformly from
+$\{0,s/n,\ldots,(n-1)s/n\}$. Put
+\begin{equation}\label{e:rows}
+ y_0=0,\qquad y_h=hs+\eta\quad(1\le h\le m_*),\qquad
+ m_*=\rho b/64.
+\end{equation}
+All parameters are integral where required, and $\eta=0$ at
+$j=1$. The first edge rises at $x=0$ to row $1$ and the last
+edge descends from row $1$ at $x=\ell$. These have length
+$s+\eta\in\cL_{j-1}$. Every other edge has length $s$ and
+is contained in $y\ge y_1$.
+
+\subsection{Two arms and a horizontal middle}
+
+Describe each arm starting at its own end at row $1$, moving
+inwards. Use successive stages indexed by
+$m=1,2,4,\ldots,m_*$. Stage $m$ has $d=m/\rho$ columns.
+Choose a switch uniformly from the interior even column
+boundaries of this stage, numbered $2,4,\ldots,d-2$ relative
+to its start. Choose a new row uniformly from
+$\{1,\ldots,m\}$. Follow the old row until the switch, travel
+vertically through successive rows to the new row and finish
+the stage along it. The new row becomes the next old row.
+A switch to the same row has no vertical steps. All choices are
+independent except that the two arms share the new row in the
+last stage. The length of each arm in columns is
+\[
+          \sum_m m/\rho=(2m_*-1)/\rho<b/32 .
+\]
+Join the arms along their common last row and traverse the
+right arm in reverse. All vertical steps are at even column
+boundaries. Each pair of horizontal columns starting at an even
+boundary therefore stays in a single row.
+
+Specify the transverse side for each horizontal child to be
+$+y$. All vertical children in the left arm, including its
+initial rise, use side $+x$. All those in the right arm use
+side $-x$. The same side is retained when traversing a child
+in reverse. These rules determine the path for all orientations
+by lattice symmetries. In particular reflecting $x$ about the
+midpoint exchanges the arms, preserves the law and reverses
+the traversal when endpoints are put back in the original
+order. Reflecting $y$ about zero exchanges the two sides.
+A matrix construction with the adjoint rule at level zero and
+maps commuting with adjoints at higher levels consequently
+satisfies the stated reversal convention. Vertex gauge
+covariance also propagates if each map commutes with left
+and right unitary actions. These observations impose no equality
+between values on opposite sides of a given segment.
+
+For a fixed displacement the grid below any path thus has cells
+of width $2s$ and heights $s+\eta$ in the first row and $s$ in
+all others. Reflection about the middle of a cell exchanges
+two horizontal halves on the same transverse side and exchanges
+opposite transverse sides on the vertical edges. If a vertical
+edge is shared between cells, the two sides may have to be
+compared separately. The geometry alone gives no estimate on
+the difference between those transports.
+
+\subsection{Support and probabilities}
+
+Every child stays longitudinally between its endpoints and
+within transverse distance $s/8$ of its axis by induction. The
+vertical children at $0$ and $\ell$ point inwards, and all
+other vertical children are at least $2s$ from the endpoints.
+Horizontal children point upwards. The largest possible
+height is bounded by $(m_*+1+1/8)s\le bs/8$. This proves the
+support claim in Theorem~\ref{th:main}. We also need the
+sharper statement
+\begin{equation}\label{e:end}
+ \text{a unit link on } x=0\text{ or }x=\ell
+          \text{ tangent to that wall has }0\le y<3s .
+\end{equation}
+Only the vertical end edge and the adjacent horizontal child
+can reach that wall. The latter starts at row $1$ since each
+switch is interior. Both supports obey \eqref{e:end}.
+
+Write $X$ for a horizontal column or a vertical boundary in
+units of $s$, and use increasing coordinate orientation for
+naming edges. Conditional on $\eta$, let $p_X(h)$ denote the
+probability that the horizontal edge in column $X$ at row $h$
+is used. Let $r_X(h)$ denote the probability that the vertical
+edge at boundary $X$ from $h$ to $h+1$ is used in either direction,
+excluding the two end edges. These coefficients are independent
+of $\eta$. In a stage $m$ they satisfy
+\begin{equation}\label{e:stage}
+ \sum_h p_X(h)=1,\qquad
+ 0\le p_X(h)\le 2/m,\qquad
+ 0\le r_X(h)\le C/d ,
+\end{equation}
+with at most $m$ possible values of $h$ at each position. Indeed
+$p_X$ is a mixture of the old and new uniform distributions,
+of sizes $\max(1,m/2)$ and $m$. The vertical probability is
+bounded by the probability of choosing that switch column.
+On the middle stretch $p_X$ is uniform of size $m_*$ and
+$r_X=0$. Each path has $N$ horizontal edges, at most $2\sum_m m$
+internal vertical edges and two end edges. The total number
+of possible children is at most $C q b^2$ by counting the
+displacements and grid edges.
+
+A particular edge occurs at most once at this step. If its
+probability is positive, one can realize it by specifying the
+displacement, a switch and the two row choices in a single stage,
+or fewer choices on the middle or end pieces. The marginal
+probability is therefore at least $c/(q b^3)$, which exceeds
+$\beta^{-70a}$ for large $\beta$. This lower bound only
+concerns a single parent-to-child step. There is no corresponding
+assumption about the probability of an entire expanded path.
+
+\section{Arrays of expected traversals}\label{sec:arrays}
+
+For an unoriented unit link use the triple $(x,y,\nu)$ where
+$(x,y)$ is its base in the positive orientation and $\nu$
+is its coordinate direction. Expand a random path recursively
+to unit links by taking fresh samples at each occurrence.
+Define $w_{j,\ell}$ to be the expected number of traversals
+of each such link, counting repetitions and both orientations.
+Use the standard axis and side $+x,+y$ and abbreviate
+$w_j=w_{j,s_j}$. Reversing a path preserves these counts.
+The effect of a lattice symmetry on these arrays is the
+permutation of unit links, including the change of base by
+one unit if an orientation is reversed. For example, reflection
+about $x=\ell/2$ sends the base $x$ of a horizontal link to
+$\ell-1-x$ and that of a vertical link to $\ell-x$.
+
+By linearity of expectation $w_{j,\ell}$ is the sum of
+the corresponding child arrays with coefficients $P_{vc}$.
+This remains true in a graph with shared nodes. Repeated
+references to the same node contribute their full weight to
+the sum. No independence between child matrix values enters
+the argument.
+
+For a finitely supported array $g$ let $\cF^y_t g$ denote its
+sum over the fibers of $y$ modulo $t$, leaving $x$ and $\nu$
+unchanged. The output is indexed by $(x,y\bmod t,\nu)$.
+Define $\cF^x_t$ in the same way. All squared norms of arrays
+are sums over their full index sets. Use the quantities
+\begin{align}
+ U_j&=q_j^{-1}\|\cF^y_{t_j} w_j\|_2^2,\qquad
+ V_j=q_j^{-1}\|\cF^x_{t_j} w_j\|_2^2, \label{e:uv}\\
+ W_j&=\max_{\ell\in\cL_j}\max\left\{
+   \|\mathbf1_{\{x<\ell/2\}}w_{j,\ell}\|_2^2,\
+   \|\mathbf1_{\{x\ge\ell/2\}}w_{j,\ell}\|_2^2
+ \right\}. \label{e:w}
+\end{align}
+Here $x$ in the indicator is the base coordinate. In particular
+no link on the middle wall is counted twice. We have
+$U_0=V_0=W_0=1$ and
+$\|w_{j,\ell}\|_2^2\le2W_j$ for every length. The first
+two quantities use only the standard length. This distinction
+will allow the variable end pieces to be estimated separately.
+
+\subsection{Averaging over the row displacement}
+
+Continue to use $s=s_{j-1}$ and $n=q_{j-1}$. Write
+$\cA g$ for the average of $g$ translated in $y$ through
+$\eta=0,s/n,\ldots,(n-1)s/n$. For $g\ge0$,
+\begin{equation}\label{e:avg}
+ \|\cA g\|_2^2\le\|\cF^y_s\cA g\|_2^2
+        = n^{-1}\|\cF^y_{s/n}g\|_2^2 .
+\end{equation}
+After folding modulo $s$ this average distributes the sum
+in a residue class modulo $s/n$ uniformly over its $n$ positions.
+The inequality follows from nonnegativity.
+
+Use $g=w_{j-1}$ for a horizontal child based at the origin.
+For a vertical child take $g$ to be the image of $w_{j-1}$ with
+longitudinal direction $+y$ and transverse side $+x$ or $-x$.
+With these conventions the right side of \eqref{e:avg} is
+$U_{j-1}$ for horizontal children and $V_{j-1}$ for vertical
+children. Reversing a vertical traversal does not change the
+array. The horizontal contribution to $w_{j,\ell}$ thus sums
+translates of $\cA g$ through $(Xs,hs)$ with coefficients
+$p_X(h)$. The internal vertical contribution has the same
+form with coefficients $r_X(h)$, separating the two choices
+of side. This uses independence of the displacement from
+the stage choices and linearity even though all steps of a
+path have the same displacement.
+
+For horizontal $g$ let $g_{\partial}$ retain just the vertical
+unit links on $x=0$ and $x=s$. When $j\ge2$, they occur at
+$0\le y<3s/b<s/n$ by \eqref{e:end}. Consequently
+\begin{equation}\label{e:avg-end}
+ \|\cF^y_s\cA g_{\partial}\|_2^2
+       = n^{-1}\|g_{\partial}\|_2^2
+       \le 2W_{j-1}/q .
+\end{equation}
+For $j=1$ this array is zero, so the inequality remains valid
+even though $n=1$.
+
+\subsection{Estimates for translates}
+
+We give two counting rules for the interior contributions,
+which here include all horizontal children and exclude the two
+end rises. Both $\cA g$ above are supported in a fixed rectangle
+of side lengths at most $2s$ in each coordinate. At a fixed
+unit link there are only a bounded number of pairs $(X,h)$
+whose translations of this rectangle contain the link. Thus
+the squared norm of a sum of such translates with coefficients
+$c_{Xh}$ is bounded by
+\begin{equation}\label{e:coarse}
+ C\|\cA g\|_2^2\sum_{X,h} c_{Xh}^2 .
+\end{equation}
+When one coordinate is folded modulo $B s$, first sum the
+coefficients in that coordinate modulo $B$. The same estimate
+holds with these folded coefficients. Indeed the folded
+translates now have bounded multiplicity among distinct
+coarse indices on the cylinder, and the norm of each translated
+array is unchanged since $B>3$. For a stage with $d$ columns
+and at most $m$ rows, Cauchy--Schwarz bounds the increase in
+the squared coefficient sum by $C(1+d/B)$ on folding $x$
+and by $C(1+m/B)$ on folding $y$. These bounds count overlaps
+across the seam as well.
+
+For the leading horizontal term folded in $y$ we need a
+sharper estimate. Write $p_X\bmod B$ for the row probabilities
+summed in each residue class. Let
+\[
+  F_X(x,y,\nu)=\sum_h p_X(h)
+                    (\cA g)(x-Xs,y-hs,\nu).
+\]
+Then
+\begin{equation}\label{e:young}
+ \|\cF^y_{Bs} F_X\|_2^2
+       \le \|p_X\bmod B\|_2^2\,\|\cF^y_s\cA g\|_2^2 .
+\end{equation}
+To see this, fix $x,\nu$ and a residue of $y$ modulo $s$.
+The $B$ entries obtained on folding modulo $Bs$ are the cyclic
+convolution of $p_X\bmod B$ with the corresponding $B$ entries
+of the folded translate of $\cA g$. Its Euclidean norm is at
+most the Euclidean norm of the first factor times the sum of
+the second, by the triangle inequality for translates. Sum
+the squares over the fixed indices to obtain \eqref{e:young}.
+The same argument applies after restricting to the tangent
+links in \eqref{e:avg-end}.
+
+\section{Uniform estimates for the arrays}\label{sec:proof}
+
+We now prove the recurrences. All constants $C$ can be taken
+independent of the level and of the parameters for sufficiently
+large $u$. The notation $\sum_m$ below refers to the dyadic
+stages in a single arm.
+
+\begin{lemma}\label{lem:uv}
+For $j\ge1$ the folded arrays satisfy
+\begin{align}
+ \sqrt{U_j}
+ &\le\left(1+\frac{C\log b}{\rho q}\right)\sqrt{U_{j-1}}
+       +C\rho\sqrt{V_{j-1}}+C\sqrt{W_{j-1}/q}, \label{e:rec-u}\\
+ \sqrt{V_j}
+ &\le C\rho^{-1/2}\sqrt{U_{j-1}}
+       +C\sqrt{\rho}\sqrt{V_{j-1}}+C\sqrt{W_{j-1}/q}.
+       \label{e:rec-v}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The length is $bs$, so there are exactly $b$ columns.
+Throughout, the norm after folding is divided by $\sqrt q$.
+For the two end edges the support of each child has extent
+less than $2s$ in either direction. Folding therefore makes
+no change to its norm. Using \eqref{e:w} before averaging
+gives at most $2\sqrt{2W_{j-1}/q}$ for their combined
+contribution in either recurrence.
+
+For the horizontal contribution to \eqref{e:rec-u}, a uniform
+law on $k$ consecutive rows has maximum residue mass at most
+$1/B+1/k$. Since $p_X$ is a mixture of two such laws,
+\[
+ \|p_X\bmod B\|_2^2\le \|p_X\bmod B\|_\infty
+             \le 1/B+2/m
+\]
+in a stage. The middle stretch has the same bound with $m_*$.
+Hence
+\begin{equation}\label{e:mix}
+ \frac1q\sum_{X=0}^{b-1}\|p_X\bmod B\|_2^2
+ \le\frac b{Bq}+\frac Cq\left(\sum_m \frac d m+
+                                     \frac b{m_*}\right)
+ \le 1+\frac{C\log b}{\rho q}.
+\end{equation}
+Adjacent columns can overlap only on links tangent to their
+shared wall. At such a link the bound $(v+w)^2\le
+v^2+w^2+v^2+w^2$ charges an extra copy of the squares of the
+two endpoint contributions. At other links no extra copy is
+needed. Thus \eqref{e:young}, \eqref{e:avg-end} and
+\eqref{e:mix} bound the squared, normalized horizontal
+contribution by
+\[
+       \left(1+\frac{C\log b}{\rho q}\right)
+                     (U_{j-1}+2W_{j-1}/q).
+\]
+Taking its square root gives the first and part of the last
+term in \eqref{e:rec-u}. Charging a constant multiple of the
+whole horizontal contribution at this step would give a
+loss at every level.
+
+For the internal vertical contribution, the squared coefficient
+sum on a stage is at most $C m/d$ by \eqref{e:stage}. Apply
+\eqref{e:coarse} after folding $y$ and sum the norms over stages
+and arms. This gives at most
+\[
+ C\sum_m\sqrt{\frac{(1+m/B)m}{d q}}\sqrt{V_{j-1}}
+ \le C\sqrt{\frac{\rho}{q}}\left(\log b+\sqrt{m_*/B}\right)
+                    \sqrt{V_{j-1}}
+ \le C\rho\sqrt{V_{j-1}}.
+\]
+Here $m_*/B=\rho q/64$ and $\log b\le C\sqrt{\rho q}$.
+This proves \eqref{e:rec-u}.
+
+For \eqref{e:rec-v}, the squared horizontal coefficient sum
+on a stage is at most $C d/m$, and the squared vertical sum is
+again at most $C m/d$. For the middle stretch use $m=m_*$
+and its actual number $d$ of columns, so $d/m\le C/\rho$
+and there is no vertical term. Applying \eqref{e:coarse} after
+folding $x$ gives, for each such piece, at most
+\[
+  C\sqrt{\frac{1+d/B}{q}}\left(
+       \rho^{-1/2}\sqrt{U_{j-1}}+\sqrt{\rho}\sqrt{V_{j-1}}
+                           \right).
+\]
+The sum of the prefactors is bounded, since the stage lengths
+are dyadic, the middle length is at most $b$ and
+$(\log b)/\sqrt q+\sqrt{b/(Bq)}\le C$. This proves
+\eqref{e:rec-v}.
+\end{proof}
+
+\begin{lemma}\label{lem:w}
+For $j\ge1$,
+\begin{equation}\label{e:rec-w}
+ W_j\le W_{j-1}+C\left[
+  \frac{\log b}{\rho}U_{j-1}
+  +(1+\rho\log b)V_{j-1}+\frac{U_{j-2}}{\rho}\right],
+\end{equation}
+where the last term is omitted for $j=1$.
+\end{lemma}
+
+\begin{proof}
+Now $\ell$ can be any allowed length. Work first on
+$x<\ell/2$ and use base coordinates of unit links as in
+\eqref{e:w}. The right end edge has no support there.
+On $y<s/2$ only the left end edge can contribute. At a fixed
+$\eta$ this is a rotated child of length $s+\eta$ with
+longitudinal coordinate $y$. The indicated links have
+$y<(s+\eta)/2$. Jensen's inequality applied to the displacement
+average therefore bounds the squared norm on this region by
+$W_{j-1}$. This term is separated before any estimate that
+would multiply it by a constant.
+
+On $y\ge s/2$ the interior contributions are bounded using
+\eqref{e:coarse} without folding. Each pair $(X,h)$ in a
+given direction and side occurs in just one stage or the
+middle. The bounded multiplicity applies to the entire sum.
+Thus the squared norm of the interior is at most
+\begin{equation}\label{e:int}
+ C\left[\frac{\log b}{\rho}U_{j-1}
+                         +\rho\log b\,V_{j-1}\right].
+\end{equation}
+Indeed the sums of $d/m$ and $m/d$ over the stages are
+$O(\rho^{-1}\log b)$ and $O(\rho\log b)$, respectively,
+and the middle horizontal cost is $O(\rho^{-1})$.
+
+It remains to estimate the portion of the left end edge
+with $y\ge s/2$. For $j=1$ its sole link has base $y=0$.
+For $j\ge2$ use $l=s+\eta$ for its length. For this child
+the longitudinal coordinate is $y$, and the next column
+size is $s'=s/b$. We split the array for each $\eta$ into
+two pieces before averaging.
+
+\begin{enumerate}[label=(\roman*)]
+\item On $y\ge l-s/4$ the array is the translate through
+$\eta$ in $y$ of the corresponding last quarter of the
+standard length-$s$ array in the same orientation. To verify
+this, start from the upper endpoint. The end edge, all its arm
+columns and switches, and the column immediately preceding the
+arm have the same joint law measured from that endpoint for
+all these lengths. The common middle row has the same uniform
+law and the same relation to the final arm. The arm occupies
+less than $s/32$ and each child's transverse extension is at
+most $s'/8$. The initial arm at the other end cannot reach this
+quarter. The remaining horizontal columns here belong to the
+middle and are translates of the same construction. Both
+$\eta$ and $s/4$ are multiples of $s'$. If a column just
+outside the quarter contributes a tangent link on the cut,
+that column is also in the common middle. This proves the
+translation statement including the cut. By \eqref{e:avg},
+the squared norm of this piece after averaging over $\eta$
+is at most $V_{j-1}$.
+
+\item In $s/2\le y<l-s/4$ the contribution is entirely from
+the middle columns of this child. Even allowing for the
+transverse extension of switches and the column touching a
+cut, the distance from either endpoint exceeds the arm extent.
+There are at most $2b$ such columns. Each uses a uniform row
+among $m_*$ rows and its own level's common displacement, now
+averaged on the mesh $t_{j-2}$. The squared coefficient sum is
+at most $2b/m_*\le C/\rho$. Applying \eqref{e:coarse} and
+\eqref{e:avg} in the child's coordinates bounds the squared
+norm by $C U_{j-2}/\rho$ for every fixed $\eta$. Jensen's
+inequality preserves this bound on averaging.
+\end{enumerate}
+
+Combining these two pieces with \eqref{e:int} on $y\ge s/2$
+costs an absolute constant on that region only. On $x\ge
+\ell/2$ the same argument uses the right end edge. Its
+longitudinal coordinate is again $y$ measured upwards,
+because the reversal is counted without sign. The transverse
+reflection does not change this coordinate. The other end
+cannot reach this half, and all the remaining estimates were
+valid on the full interior. This proves \eqref{e:rec-w}.
+\end{proof}
+
+\begin{proposition}\label{prop:profile}
+Uniformly for $0\le j\le J$ and large $\beta$,
+\begin{equation}\label{e:uniform}
+ U_j\le4,\qquad V_j\le C/\rho,\qquad
+ W_j\le C(j+1)\rho^{-1}\log b\le\beta^{6a}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We give the induction to keep track of the coefficient in
+\eqref{e:rec-u}. Choose $C_1$ bounding the constants of
+Lemmas~\ref{lem:uv} and~\ref{lem:w}. Choose $K$ with
+$\sqrt K>4C_1+2$. Assume at the previous indices that
+$U_i\le4$, $V_i\le K/\rho$ and
+$W_i\le M(i+1)\rho^{-1}\log b$. Equation \eqref{e:rec-w}
+gives the claimed next bound on $W$ for $M$ sufficiently
+large in terms of $C_1,K$, fixed from now on. Since $J<2u$,
+\[
+ \sqrt{W_i/q}\le C_M u^{-7/2}\sqrt{\log u}
+\]
+at the previous indices. The right side of \eqref{e:rec-v}
+is at most
+$2C_1\rho^{-1/2}+C_1\sqrt K+o(1)$, which is at most
+$\sqrt{K/\rho}$ for large $u$. Finally, summing the increments
+in \eqref{e:rec-u} from the initial value one gives
+\[
+ \sqrt{U_j}\le1+C_{K,M}j
+ \left(\frac{\log b}{\rho q}+\sqrt{\rho}
+                         +u^{-7/2}\sqrt{\log u}\right)
+       \le 1+O_{K,M}(u^{-1}).
+\]
+This is less than two for large $u$, closing the induction.
+The last inequality of \eqref{e:uniform} follows from
+$(J+1)\rho^{-1}\log b=O(u^5\log u)$.
+\end{proof}
+
+\section{All intermediate values}\label{sec:all}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The path and support assertions were proved in
+Section~\ref{sec:path}. For a node $v$ of level $j$,
+\eqref{e:T} and the array recursion give
+\[
+        T_{ve}=C_0(1+6\delta)^j w_v(e)
+\]
+with the corresponding translated and oriented array.
+Since $\delta J\le\beta^{-a}$, the multiplier is at most
+$2C_0$ for large $\beta$. By \eqref{e:uniform},
+$\sum_e T_{ve}^2\le8 C_0^2\beta^{6a}\le\beta^{7a}$.
+For the other direction, the first unit link in an expanded
+path lies on one of the four incident links in the plane at
+its initial endpoint. The sum of $w_v$ over those four links
+is at least one. Cauchy--Schwarz gives the claimed lower bound
+since $C_0\ge1$. For a raw row both estimates hold directly.
+
+For a single root, write the coordinates relative to its
+starting point. Every descendant of level $j$ starts on the
+grid $t_j\Z^2$. Indeed $t_{j+1}/t_j$ is an integer, and
+all child coordinates relative to the parent are multiples
+of $t_j$, including the displacement. This property persists
+under coordinate reflections, interchange of axes and
+reversal, because each allowed length is a multiple of its
+mesh. For each raw link and level $j$, there are at most
+$C q_j^2$ candidate starting points of nodes whose support
+contains that link. This follows from the support bound
+and the mesh size. There are at most $q_j$ lengths per
+starting point and a bounded number of possible orientations,
+sides and fixed representations. Equal nodes are counted
+once. Thus at level $j$ each link belongs to at most $C q^3$
+such supports for this root.
+
+For a vector $z$ on raw links and the rows belonging to the
+one root, Cauchy--Schwarz on each support gives
+\[
+ \sum_{v}|(Tz)_v|^2\le
+ \beta^{7a}\sum_v\sum_{e\in\operatorname{supp}(T_v)} |z_e|^2
+ \le C(J+2)q^3\beta^{7a}\sum_e|z_e|^2 .
+\]
+For up to $\beta^{50a}$ roots add these bounds, allowing
+overcounts of shared rows. The coefficient is at most
+$C\beta^{94a}\le\beta^{100a}$ for large $\beta$.
+Taking a direct sum on disjoint inputs and disjoint rows
+leaves the largest norm unchanged.
+
+There are at most $C s_J^2$ raw links per root. Every row
+has a nonempty support, so the same multiplicity calculation
+bounds the total number of nodes, including all direct
+summands, by
+\[
+ C b^{\lfloor\beta^a\rfloor}\beta^{50a}
+              (J+2)q^3 s_J^2 .
+\]
+Its logarithm is $O(\beta^a\log\beta)=o(\beta^{2a})$.
+On a torus all counting for a single root takes place in
+its lifted rectangle. The only step combining different
+roots was addition of their bounds, which allows arbitrary
+overlap among the projections of these rectangles.
+\end{proof}
+
+\section{Scope and finite checks}
+
+The growth of the number of levels in \eqref{e:parameters}
+uses the unit leading coefficient for the start of each arm
+and the near-unit leading coefficient in \eqref{e:rec-u}.
+The choices of exponents leave room in the bounds, and no
+optimality is asserted. For a concrete application the local
+maps must additionally satisfy the required regularity,
+symmetry and contraction assumptions. The estimate alone
+gives neither a spectral statement nor a construction of a
+continuum theory.
+
+The finite checks under \path{checks/fan} use rational path
+probabilities and smaller grids. They test the displacement,
+the even switch rule, the counting of shared edges, the
+handling of the terminal quarter and the folding estimates.
+These checks probe the geometry, without establishing the
+asymptotic estimates by numerical extrapolation.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{ms}
+\emph{A lower bound on the size of a weak-coupling purity
+test from electric flux}, companion research draft,
+\path{notes/multiscale.tex}.
+\end{thebibliography}
+\end{document}
