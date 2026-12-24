@@ -13,6 +13,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
 | [Directional purity in four dimensions](papers/purity.pdf) | A conditional finite-volume test. A logarithmic defect at most 0.06439 on a sufficiently large box gives a uniform transfer gap on larger spatial tori. The initial estimate on a continuum trajectory is open. | [TeX](notes/purity.tex) · [checks](checks/purity) · [Lean](checks/lean/DOUBLING.md) |
+| [Center twists and local fields](papers/infrared.pdf) | A conditional passage to the local reconstructed Hamiltonian, even in the presence of a nearly degenerate electric band. A local reflected correlation bounds the necessary physical size of a successful test. | [TeX](notes/infrared.tex) · [checks](checks/infrared) |
 | [Slow modes and reflection positivity](papers/slow.pdf) | Sufficient conditions for a defective block heat-bath estimate to exclude low positive energies. A counterexample shows why the defect estimate alone is insufficient. | [TeX](notes/slow.tex) · [checks](checks/slow) |
 | [An ordered SU(2) surface](papers/surface.pdf) | A fixed, oscillating exterior produces surface order in a tube with the fundamental Wilson action. The block heat-bath gap is at most $C e^{-c\beta L^2}$ under the stated conditions. | [TeX](notes/surface.tex) · [checks](checks/surface) |
 | [Boundary order and block updates](papers/boundary.pdf) | A four-box mixing criterion and an obstruction when one takes the supremum over all exterior links. The argument covers the defining representations of SU, Sp and SO in the stated dimensions. | [TeX](notes/boundary.tex) · [supplements](notes/boundary) · [checks](checks/boundary) |
@@ -32,6 +33,8 @@ x(t)=\log\!\left(\frac{Z(t,2t,2t,2t)^2}{Z(2t,2t,2t,2t)}\right).
 $
 
 Hold all bare parameters fixed when changing the lengths. The [directional purity note](papers/purity.pdf) gives two sufficient tests. The rational one requires $\exp x(t)-1\le 1/50$ at any integer $t\ge3$. The second requires $x(t)\le0.06439$ for integer $t\ge22{,}000{,}000$. The large minimum size covers discretization errors in a change of aspect ratio. The observable is the order-two Rényi entropy of a normalized transfer matrix power.
+
+For a finite central subgroup $A$, one can also use the sum over six plane twists divided by $|A|^3$. The [local-field argument](papers/infrared.pdf) explains why this normalization matters. With the stated convergence and reconstruction hypotheses, a successful test with $at$ bounded along the specified subsequences gives a positive physical gap for the local fields. The argument permits cutoff fields with divergent supremum norms. It uses moments of finitely many separated, reflected copies.
 
 ## What is missing
 

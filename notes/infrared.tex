@@ -1,0 +1,852 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\bs}{\boldsymbol s}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\wZ}{\widehat Z}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\vac}{\mathrm v}
+\newcommand{\per}{\mathrm p}
+\newcommand{\rect}[2]{[#1]_{#2}}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{From twisted lattice partition functions to a gap for local fields}{Center twists and local fields}
+
+\begin{abstract}
+We give a conditional infrared argument for a four-dimensional
+Wilson theory obtained from periodic boxes. A two-volume inequality
+for a normalized sum over center twists suffices. In the case of a
+nontrivial subgroup the test actually forces a band of nearly
+degenerate states in the ordinary periodic transfer spectrum. We
+estimate the effect of these states on local observables by two
+reflections. The cost involves only periodic moments of finitely
+many separated copies of the observable. This permits singular
+cutoff normalizations. We give an example in which the distinction
+between the two partition functions persists at all scales under
+consideration. We have no proof of the required initial inequality
+for a four-dimensional continuum Yang--Mills trajectory.
+\end{abstract}
+
+\section{The test and its interpretation}
+
+Fix a compact matrix group $G\subset U(d)$ and a finite subgroup
+$A$ of its center, possibly trivial. Put $h=|A|^3$. Each positive
+link of a four-dimensional periodic rectangular lattice carries
+normalized Haar measure. Reversing a link inverts its matrix. The
+plaquette weight is
+\[
+ w(g)=\exp\{\beta(\operatorname{Re}\Tr(g)/d-1)\},\qquad \beta\ge0 .
+\]
+For coordinates $0\le i<j\le3$ choose $\omega_{ij}\in A$ and put
+$\omega_{ji}=\omega_{ij}^{-1}$. Multiply $g$ in $w(g)$ by
+$\omega_{ij}$ on all oriented $ij$ plaquettes whose $i$ and $j$
+base coordinates equal prescribed seam coordinates. Write $Z_\omega$
+for the integral, $Z_0$ for the ordinary periodic integral and define
+\begin{equation}\label{eq:hat}
+ \wZ=\frac1h\sum_{\omega\in A^6} Z_\omega .
+\end{equation}
+We use $0$ for a list of identity group elements. The divisor in
+\eqref{eq:hat} is the square root of the number of twists.
+
+Write $\rect{v}{k}$ for $k$ copies of a length. Our input at an
+integer $t\ge3$ concerns
+\begin{equation}\label{eq:input}
+ X_A(t)=\log\frac{\wZ(t,\rect{2t}{3})^2}{\wZ(\rect{2t}{4})}.
+\end{equation}
+All parameters are held fixed when changing lengths. Either test in
+the following table is sufficient. Define $\gamma=\log(50/41)$.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Condition & Minimum $t$ & Guaranteed rate in lattice units\\
+\midrule
+$e^{X_A(t)}-1\le 1/50$ & $3$ & $\gamma/t$\\
+$X_A(t)\le0.06439$ & $22\,000\,000$ & $\gamma/(46\,000t)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table uses the directional purity theorem in the accompanying
+note~\cite{purity}. Only the first row is needed for the main idea.
+
+\begin{theorem}[Local consequence]\label{thm:main}
+Consider periodic cubes of physical side $R$, lattice spacing $a$
+and even integer side $M=R/a$. Take $a\to0$ at fixed $R$, then
+$R\to\infty$, along specified sequences. Assume the following.
+\begin{enumerate}[label=(\roman*)]
+\item Periodic expectations converge in this order on the separated
+local words specified in Section~\ref{sec:words}. The limiting
+reflection form reconstructs a Hilbert space with a strongly
+continuous positive-time semigroup $e^{-sH}$, $H\ge0$, and these
+positive-time words span a dense subspace. The constant word
+gives a normalized invariant vector $\Omega_\infty$.
+\item For every sufficiently large $R$ there are arbitrarily fine
+cutoffs in the fixed-$R$ sequence at which one of the two tests
+holds with guaranteed rate at least $am$ and $at\le b$, for
+constants $m,b>0$ independent of both limits. Use one fixed
+subgroup $A$.
+\end{enumerate}
+Then $\ker H=\mathbb C\Omega_\infty$ and
+$\operatorname{spec}(H)\subset\{0\}\cup[m,\infty)$.
+\end{theorem}
+
+The tests may use an auxiliary box much smaller than the final
+period. Its bare coupling is that of the target cutoff and period.
+One can take $m=\gamma/(46000b)$ in (ii), or $\gamma/b$ when only
+the first row is used. We will use these rates or smaller ones.
+If a larger common lower bound on the table rates is available, use
+it directly. The proof also works with a bounded choice of subgroup
+orders, even if the subgroup varies.
+
+When $h>1$, hypothesis (ii) implies that at the successful cutoffs the ordinary periodic
+transfer matrix has $h$ eigenvalues in a band whose physical width
+is at most $0.23e^{-mR}/R$. This is proved in
+Section~\ref{sec:band}. The test with $A$ trivial would instead
+force a uniform gap above a single state. The theorem gives a
+statement in the Hilbert space of the local fields. It imposes no
+gap on an enlarged space obtained by adjoining arbitrary nonlocal
+operators.
+
+\subsection{Relation to earlier work}
+
+We use the electric and magnetic twist formalism of lattice gauge
+theory, as in~\cite{flux}, and the positive Wilson transfer
+matrix~\cite{luscher}. The companion proof of the table builds on
+positive-spectrum arguments appearing in the $O(4)$ and spin-chain
+literature~\cite{purity,grover}. See in particular Grover's discussion
+of degeneracy and twisted boundary conditions~\cite{grover}.
+Bhattacharjee et al.~\cite{torus} discuss transfer to the continuum
+from finite tori using normalized reflection estimates. We give
+the details here for a sum over twists and for observables evaluated
+in the \emph{original periodic measure}. This distinction requires
+an additional comparison, since the ordinary low spectrum can have
+more than one state in the limit. We do not rely on an asserted
+solution of the mass-gap problem in any of these references.
+
+\section{Positive spectra in all four directions}\label{sec:spectra}
+
+The location of a seam in a partition function is immaterial.
+For example, multiply the $j$-links crossing the $j$ seam by a
+central element on a consecutive interval of $i$ coordinates. The
+only plaquettes changed are the two end sheets of $ij$ plaquettes,
+with opposite factors. This moves the $i$ coordinate of that sheet.
+The argument applies separately to each pair. For inserted local
+functions we only move seams through unused regions so that no
+inserted link is changed. Equivalently, one may fix all seams
+outside the compact patterns used below from the outset.
+
+Choose any one axis as time. Denote the three spatial twists by
+$B\in A^3$ and the three twists involving time by $E\in A^3$,
+using orientation from time to space for the latter. Denote the
+spatial lengths by $\bs$. The transfer operator at fixed $B$ is
+\begin{equation}\label{eq:kernel}
+ K_B=V_B^{1/2}C P V_B^{1/2}.
+\end{equation}
+Here $V_B$ is multiplication by the product of spatial weights
+on a layer, $P$ averages over the gauge group at its vertices,
+and $C$ is the product of one-link convolution operators with
+kernel $w(xy^{-1})$. This kernel is positive semidefinite by
+expanding the exponential of a real Gram kernel in a power series.
+Both $C$ and $V_B$ commute with $P$. Integrating time links between
+successive layers gives \eqref{eq:kernel} by a change of gauge on
+the next layer. Thus $K_B$ is nonnegative self-adjoint with a
+bounded, strictly positive kernel on a probability space. In
+particular it is Hilbert--Schmidt.
+
+Let $U_E$ be the unitary action of multiplying the spatial links
+crossing each of three spatial seams by the corresponding central
+element. Choose the action on functions or its inverse consistently
+with the plaquette orientation. The spatial plaquettes are unchanged,
+and $U_E$ commutes with all three operators in \eqref{eq:kernel}.
+The mixed twists amount to this change of integration variables
+across one time step. For time length $l\ge3$,
+\begin{equation}\label{eq:tr}
+ Z(B,E;l)=\Tr(U_E K_B^l)>0 .
+\end{equation}
+The last sign follows from the path integral. For each character
+$\chi$ of $A^3$ let
+\begin{align}
+ P_\chi&=\frac1h\sum_E\overline{\chi(E)}U_E, \nonumber\\
+ S(B,\chi;l)&=\Tr(P_\chi K_B^l)
+  =\frac1h\sum_E\overline{\chi(E)} Z(B,E;l)\ \ge0 .
+ \label{eq:sector}
+\end{align}
+These are orthogonal projections and nonnegative sector traces.
+Write $\one$ for the trivial character.
+
+\begin{lemma}\label{lem:positive}
+For any one choice of time, let $\lambda=\|K_0\|$ for the spatial
+rectangle in question. The function $\wZ$ is invariant under all
+axis permutations and has a positive-spectrum trace representation
+with largest eigenvalue $\lambda$. Moreover
+\begin{equation}\label{eq:dominance}
+ 0< Z(B,E;l)\le Z(B,0;l)\le Z_0,\qquad
+ Z(B,0;l)\le h S(B,\one;l).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The trace inequality for a unitary times a positive trace class
+operator deletes every twist involving the time direction. Repeat
+with other time directions to obtain the first chain of inequalities.
+Positivity in \eqref{eq:tr} gives the remaining bound. Taking
+$l$-th roots at fixed spatial lengths and sending $l$ to infinity
+gives $\|K_B\|\le\lambda$ for each $B$. Strict positivity of the
+kernel gives a simple positive normalized top eigenfunction
+$\Omega$ for $K_0$. Indeed taking the absolute value in the Rayleigh
+quotient at the maximum forces a constant phase almost everywhere.
+The positive representative is fixed by every $U_E$. It follows that
+\begin{equation}\label{eq:direct}
+ \wZ=\sum_B S(B,\one;l)
+\end{equation}
+is the trace of the $l$-th power of a direct sum of restrictions
+to invariant subspaces, with top eigenvalue $\lambda$. Permuting
+axes permutes the twists, possibly inverting some of them.
+\end{proof}
+
+\section{Suppressed twists and the low band}\label{sec:band}
+
+Fix a successful cutoff. By Lemma~\ref{lem:positive} and
+Theorem~1.1 of~\cite{purity}, there are an integer $T\le46000t$
+and a rate $\mu$ at least the table rate, with $T=t$ in the first
+row, for which the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item On every spatial torus of shortest side at least $2T$ the
+direct sum in \eqref{eq:direct} has a simple top eigenvalue, with
+all remaining eigenvalues at most $\lambda e^{-\mu}$.
+\item If $u=2^kT$ with $k\ge0$, $2u\le M\le4u$, then
+\begin{equation}\label{eq:epsilon}
+ \eps=\frac{\wZ(\rect M4)}{\lambda^M}-1
+ \ \le (9/41)^{M/u} e^{-\mu M}\le e^{-\mu M}.
+\end{equation}
+\end{enumerate}
+Fix a finite positive $\mu$ throughout, lowering an infinite rate if needed. In (b)
+$\lambda$ is the top eigenvalue on $\rect M3$. Every $M\ge 2T$
+is covered.
+
+\begin{lemma}[Rotation]\label{lem:rot}
+On such a cube,
+\begin{align}
+ 1-\eps\le\frac{Z_0}{h\lambda^M}\le1+\eps,\qquad
+ \frac1{h\lambda^M}\sum_{\omega\ne0} Z_\omega&\le2\eps ,
+ \label{eq:smalltwists}\\
+ \frac1{h\lambda^M}\sum_{E\ne0} Z(0,E;M)&\le\eps .
+ \label{eq:puretime}
+\end{align}
+In particular $Z_\omega/Z_0\le h\eps$ for each $\omega\ne0$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal T_i$ consist of the twists whose nontrivial
+components all involve axis $i$. For each choice of $i$ as time
+the nonnegative quantity
+\[
+ d_i=\frac1{h\lambda^M}\sum_{\omega\notin\mathcal T_i} Z_\omega
+     =\frac1{\lambda^M}\sum_{B\ne0} S(B,\one;M)
+\]
+is at most $\eps$. The cube symmetry gives $d_i=d$ independent of
+$i$. Each $\omega\ne0$ lies outside at least two of the four
+$\mathcal T_i$, since a single nonidentity component involves just
+two axes. The normalized sum over all nonzero twists is therefore at
+most $2d$. Removing the complement of $\mathcal T_0$ leaves at
+most $d$. This proves \eqref{eq:puretime}, and subtraction from
+$1+\eps$ gives \eqref{eq:smalltwists}. Finally, for every individual
+$\omega\ne0$ choose an axis with $\omega\notin\mathcal T_i$.
+Then $Z_\omega\le h\eps\lambda^M$ and $Z_0\ge\lambda^M$.
+\end{proof}
+
+\begin{proposition}[Band in the ordinary spectrum]\label{prop:band}
+Let $M$ be even and $M\ge2T$. Set $\eta=e^{-\mu M}$.
+In every character space of $K_0$ the eigenvalues in descending
+order from index zero satisfy
+\begin{equation}\label{eq:band}
+ 1-0.205\eta\le(\lambda_{\chi,0}/\lambda)^M\le1,\qquad
+ \sum_{j>0}(\lambda_{\chi,j}/\lambda)^M<0.109\eta .
+\end{equation}
+The first $h$ energies $-\log(\lambda_i/\lambda)$ are at most
+$0.23\eta/M$, and all the rest are at least $\mu+(\log9)/M$.
+\end{proposition}
+\begin{proof}
+Put $x=(9/41)\sqrt\eta$ and $y_j=(\lambda_{\chi,j}/\lambda)^{M/2}$.
+Then $\eps\le x^2$ by \eqref{eq:epsilon}, since $M/u\ge2$.
+Using \eqref{eq:sector} and Lemma~\ref{lem:rot} gives
+\[
+ \sum_j y_j^2=S(0,\chi;M)/\lambda^M\ge 1-2x^2 .
+\]
+By positivity of the twisted integrals and
+the thermal estimate of Theorem~1.1 in~\cite{purity} at time
+$M/2\ge u$,
+\[
+ \sum_j y_j\le S(0,\one;M/2)/\lambda^{M/2}
+ \le \wZ(M/2,\rect M3)/\lambda^{M/2}\le 1+x .
+\]
+Thus $y_0\ge(1-2x^2)/(1+x)>(1+x)/2$ for $0<x\le9/41$.
+For $s=\sum_{j>0}y_j$ we obtain
+\[
+ 0\le s<(1+x)/2,\qquad 1-2x^2\le (1+x-s)^2+s^2 .
+\]
+The quadratic is decreasing in this range. At $s=3x/2$ its
+value $1-x+5x^2/2$ is strictly below $1-2x^2$, since $x<2/9$.
+Hence $s<3x/2$. In particular the sum of tail squares is at
+most $9x^2/4$ and $y_0^2\ge1-17x^2/4$. Substitution proves
+\eqref{eq:band}. For the energies use
+$-\log(1-0.205\eta)\le-\eta\log(0.795)<0.23\eta$ by convexity,
+and $0.109<1/9$. The bands are disjoint even at $\eta=1$.
+\end{proof}
+
+For $h>1$ these estimates illustrate a potential obstruction to
+using the ordinary purity. On the same spatial torus
+$Z_0(M)/\lambda^M=h+O_h(\eta)$, and the same is true at $2M$
+with its own normalization by $\lambda^{2M}$. In particular the
+ordinary directional defect with these lengths approaches $\log h$.
+No assertion is made that nontrivial $A$ is the appropriate choice
+in a confining phase.
+
+\section{Comparison of local insertions}\label{sec:insert}
+
+We write $Z_\omega(C)$ for the unnormalized integral with
+insertion $C$ and $\omega_{\per}(C)=Z_0(C)/Z_0$ for the ordinary
+periodic expectation. In this section $M$ is even. The insertion
+may be complex and is bounded for each fixed cutoff. It is supported
+in the interior of a rectangular region narrow enough to fit strictly
+in one half of the torus along each axis. The seams and their
+opposite cuts can be placed away from it. Only a fixed pattern
+and a bounded number of its reflections will be used on a much
+larger torus.
+
+A site reflection in direction $j$ acts on link paths by reflecting
+their vertices, using inverse matrices for reversed edges, and on
+functions by complex conjugation as well. Denote this involution by
+$\Theta_j$. Choose its plane close to, but strictly below, the
+pattern in coordinate $j$. The opposite cut is $M/2$ sites away.
+Thus all reflected copies can occupy a bounded region around the
+near cuts even as the period grows in physical units.
+
+\begin{lemma}[Gluing]\label{lem:glue}
+Let $\omega'$ be obtained from $\omega$ by deleting all components
+involving $j$. Then
+\begin{equation}\label{eq:glue}
+ |Z_\omega(C)|^2\le Z_{\omega'}\,Z_{\omega'}((\Theta_j C)C).
+\end{equation}
+The last factor is real and nonnegative.
+\end{lemma}
+\begin{proof}
+Use $j$ as time. With magnetic twists $B$ fixed, integrate one
+half-period slab with $C$ inside it. Call its kernel $D_C$.
+The spatial links at the two cuts remain unintegrated. At each cut
+put half the spatial weight into the slab, meaning its positive
+square root. All time links internal to this propagation, including
+those incident on the cuts, are integrated. With no insertion this
+kernel is $K_B^{M/2}$. The mixed twist may be placed in the empty
+slab. This gives, up to the orientation of $E$,
+\[
+ Z_\omega(C)=\Tr(D_C U_E K_B^{M/2}),\quad
+ \norm{U_E K_B^{M/2}}_{\HS}^2=Z_{\omega'},\quad
+ \norm{D_C}_{\HS}^2=Z_{\omega'}((\Theta_j C)C).
+\]
+For the last identity reflect the slab and glue it to its conjugate
+along the two layers. The remaining twists involve only spatial
+plaquettes, repeated identically on every layer. No mixed twist
+remains in this identity. Cauchy--Schwarz gives \eqref{eq:glue}.
+\end{proof}
+
+For the temporal twists $(0,E)$ with $E\ne0$, at least one
+component involves a particular spatial axis $k$. Reflect first in
+an axis $i\notin\{0,k\}$. The remaining twist $\omega'$ is nonzero
+and all its components still involve axis $0$. Put $C_i=(\Theta_i C)C$.
+Applying \eqref{eq:glue} a second time, now along $0$, gives
+\begin{equation}\label{eq:double}
+ \frac{|Z_{(0,E)}(C)|}{Z_0}
+ \le \left(\frac{Z_{\omega'}}{Z_0}\right)^{1/2}
+       \omega_{\per}\big((\Theta_0 C_i)C_i\big)^{1/4}
+ \le \sqrt{h\eps}\ \omega_{\per}\big((\Theta_0 C_i)C_i\big)^{1/4}.
+\end{equation}
+One can choose the seam in each direction at its far cut. For a
+twist involving direction $i$ the step crossing this seam is in the
+empty slab, reversing the convention for the base point of the step
+if necessary. For a surviving twist involving $0$ the corresponding
+time seam is still outside the doubled pattern after reflecting in
+$i$. This gives consistent representatives on both applications.
+There is no division by a small twisted partition function.
+
+\subsection{A version with higher moments}
+
+The power $1/2$ on $\eps$ in \eqref{eq:double} can be replaced by
+$1-2^{-r}$ for a fixed positive integer $r$, at the cost of using
+more reflected copies. The same observation will control the
+excited part of a projected trace.
+
+\begin{lemma}[Folding a short slab]\label{lem:fold}
+Let $K=K_B$, let $Q$ be an orthogonal projection commuting with
+$K$, and let $U$ be a unitary commuting with both. Take a slab
+kernel $D$ with an insertion strictly inside an interval of $q$
+steps. Suppose $p=2^r$, $r\ge1$, and $pq<M$. Put
+$D_0=D$ and $D_{j+1}=D_j^*D_j$. Then
+\begin{equation}\label{eq:fold}
+ |\Tr(D U Q K^{M-q})|
+ \le (\Tr Q K^M)^{1-1/p}
+      (\Tr D_r K^{M-pq})^{1/p}.
+\end{equation}
+The last trace is the integral in the magnetic background $B$
+of $p$ adjacent, alternately reflected copies of the insertion.
+\end{lemma}
+\begin{proof}
+For $d=2^j q$ apply Hilbert--Schmidt Cauchy--Schwarz to
+$D_j Q K^{M/2-d}$ and $U Q K^{M/2}$ inside the trace. This gives
+\[
+ |\Tr(D_j U Q K^{M-d})|^2
+ \le (\Tr Q K^M)\Tr(D_{j+1}Q K^{M-2d}).
+\]
+Use $U=I$ after the first step. In the last factor after $r$
+iterations drop $Q$ using $0\le Q K^{M-pq}\le K^{M-pq}$ and
+$D_r\ge0$. Each adjoint reflects and conjugates its slab.
+This proves both assertions.
+\end{proof}
+
+For a direction $i$, denote the folded insertion from this lemma by
+$C_{i,p}$. Slab widths may be chosen separately in each direction.
+Take $p$ fixed, $aq$ fixed in physical units, and $R$ large enough
+that the entire pattern fits well inside the period. In direction
+$i$ as in \eqref{eq:double}, use $Q=I$ with $U$ the mixed twist.
+Apply Lemma~\ref{lem:glue} in direction $0$ to the remaining
+integral. We obtain
+\begin{equation}\label{eq:foldtwist}
+ \frac{|Z_{(0,E)}(C)|}{Z_0}
+ \le (h\eps)^{1-1/p}
+   \omega_{\per}\big((\Theta_0 C_{i,p}) C_{i,p}\big)^{1/(2p)}.
+\end{equation}
+Although many reflected terms occur, their number and the physical
+diameter of their union for a fixed initial pattern are independent
+of $R$ and $a$.
+
+\subsection{Projection onto a vacuum}
+
+Use axis $0$ for time. Define the infinite-time, finite-spatial-volume
+vacuum value by
+\[
+ \omega_{\vac}(C)=\lambda^{-q}\langle\Omega,D_C\Omega\rangle
+\]
+for an untwisted slab kernel of length $q$ enclosing $C$. Empty
+padding does not change this expression. For $p=2^r$, $r\ge1$,
+put
+\begin{equation}\label{eq:cost}
+ \begin{split}
+ A_p(C)&=\omega_{\per}(C_{0,p})^{1/p},\\
+ B_p(C)&=\max_{i=1,2,3}\omega_{\per}
+       \big((\Theta_0 C_{i,p})C_{i,p}\big)^{1/(2p)}.
+ \end{split}
+\end{equation}
+Both costs are real and nonnegative. Compact patterns can be
+translated as a whole to fit the slabs. Require strict interior
+support in each selected slab of width $q_i$, with $pq_i<M$.
+For $p=2$ one may also use $2q_i=M$ by Lemma~\ref{lem:glue}.
+
+\begin{proposition}[Periodic comparison]\label{prop:compare}
+If the hypotheses of Lemma~\ref{lem:rot} hold, with $\eps\le1$,
+then
+\begin{align}
+ |\omega_{\per}(C)-\omega_{\vac}(C)|
+ &\le [h(1+\eps)]^{1/p}\eps^{1-1/p} A_p(C) \nonumber\\
+ &\quad + (h-1)(1+\eps)(h\eps)^{1-1/p}B_p(C)
+       + \eps\,|\omega_{\per}(C)|.
+ \label{eq:master}
+\end{align}
+\end{proposition}
+\begin{proof}
+Write $S(C)=h^{-1}\sum_E Z_{(0,E)}(C)$. By Fourier projection
+this is $\Tr(D_C P_{\one} K_0^{M-q})$ with the time seam in an
+empty portion. Subtract the vacuum component. Lemma~\ref{lem:fold}
+with $U=I$, $Q=P_{\one}-|\Omega\rangle\langle\Omega|$ gives
+\[
+ |S(C)-\lambda^M\omega_{\vac}(C)|\le
+   (\lambda^M\eps)^{1-1/p} Z_0^{1/p} A_p(C)
+\]
+because $0\le\Tr(Q K_0^M)\le\lambda^M\eps$. The omitted nonidentity
+twists in $S(C)-Z_0(C)/h$ are bounded by \eqref{eq:foldtwist}.
+Finally use \eqref{eq:smalltwists} on the coefficient of
+$\omega_{\per}(C)$. Dividing by $\lambda^M$
+and using the triangle inequality gives \eqref{eq:master}.
+\end{proof}
+
+The essential feature of \eqref{eq:master} is the absence of a
+supremum norm of the insertion. Even the powers in
+\eqref{eq:cost} involve \emph{distinct} copies of the original
+pattern with strictly separated supports. No product at coincident
+points is needed. For $A=\{1\}$ the term involving $B_p$ is
+absent. In that case the entire argument only needs the temporal
+reflections.
+
+\begin{corollary}[Bounded insertions]\label{cor:bounded}
+On the same cube suppose $|C|\le1$ and $C$ lies strictly inside
+a time slab of $q\le M/2$ steps. Assume that the time seam can be
+placed outside that slab. Then
+\[
+ |\omega_{\per}(C)-\omega_{\vac}(C)|
+ \le 2\eps+(9/41)e^{-\mu(M-q)}.
+\]
+In particular if $F,G$ are bounded in modulus by one, supported
+inside this slab with a gap of $d$ empty steps between them and
+with common spatial seams avoiding both, then
+\begin{equation}\label{eq:boundedcov}
+ |\omega_{\per}(FG)-\omega_{\per}(F)\omega_{\per}(G)|
+ \le e^{-\mu d}+6\eps+(27/41)e^{-\mu(M-q)} .
+\end{equation}
+\end{corollary}
+\begin{proof}
+We have $|Z_{(0,E)}(C)|\le Z(0,E;M)$ by positivity. The
+nonidentity part of the average divided by $\lambda^M$ costs at
+most $\eps$ by \eqref{eq:puretime}. Another $\eps$ suffices for
+the normalization by \eqref{eq:smalltwists}. The kernel inequality
+$|D_C(X,Y)|\le K_0^q(X,Y)$ gives $\|D_C\|\le\lambda^q$.
+Use the trace norm of $Q K_0^{M-q}$ in the proof of
+Proposition~\ref{prop:compare}, with $Q$ the same excited
+projection. Since $M-q\ge M/2\ge u$, the thermal estimate of
+Theorem~1.1 of~\cite{purity} bounds this norm by
+$\lambda^{M-q}(9/41)e^{-\mu(M-q)}$.
+
+For the vacuum connected value, replace the normalized empty
+propagation between the two insertion kernels by
+$(K_0/\lambda)^d-|\Omega\rangle\langle\Omega|$. Both kernels
+preserve the trivial character space by the choice of cuts.
+The operator norm there is at most $e^{-\mu d}$ by
+Section~\ref{sec:band}. The normalized insertion kernels are
+contractions. Apply the first estimate to $F,G,FG$ and use
+the triangle inequality to obtain \eqref{eq:boundedcov}.
+\end{proof}
+
+\section{Reconstruction and the order of limits}\label{sec:words}
+
+Here are precise sufficient conditions on the limits in
+Theorem~\ref{thm:main}. They are stated so that one may check them
+for a proposed construction independently of the lattice comparison.
+
+\begin{enumerate}[label=(\alph*)]
+\item A positive-time word $F$ is a finite linear combination of
+products of local fields tested against smooth compact functions of
+a finite list of positions. On the support, distinct positions in
+each term stay a positive distance apart and every time coordinate
+is strictly positive with a positive margin. We allow a joint test
+of all positions. Each cutoff representative is a bounded cylinder
+function, with each position using only a neighborhood shrinking
+in physical units. The constant word is included.
+\item Cutoff translations and adjoint reflections of these patterns
+represent the corresponding operations on the tested limits.
+For convenience assume $a^{-1}$ is an integer in the chosen units.
+Only integer physical shifts and site reflections through integer
+physical coordinates are needed. More generally one may use grid
+approximations if convergence holds for the resulting translated
+and reflected tests.
+\item Fix a positive integer $s_0$. For $C=F$ and
+$C=(\Theta_0 F)\tau_s F$ at $s=0,s_0$, assume convergence of the
+periodic expectations at fixed $R$ and in the selected outer limit.
+Here $\Theta_0$ for the original word reflects in the time-zero
+plane and $\tau_s$ translates toward positive time. Assume bounded
+ordered upper limits of the costs \eqref{eq:cost} for $p=2$,
+omitting $B_2$ when $h=1$. These costs use fresh reflection planes
+for the entire pattern $C$, translated as needed. In particular the
+planes are outside $C$, even when $C$ already contains a reflection.
+\item The limit functional satisfies the reconstruction assumption
+in Theorem~\ref{thm:main}(i), with the form given on words by
+$\langle[F],e^{-sH}[F]\rangle
+ =\omega_\infty((\Theta_0 F)\tau_s F)$ for these two times.
+\end{enumerate}
+
+Convergence on all fixed compact separated tests suffices for the
+moment requirement in (c). For example, for a fixed $C$ take
+integer physical cut planes a positive distance outside its bounding
+rectangle. Products of the translated and reflected tests are
+again compact separated tests. A sum of words is handled term by
+term. No bound uniform in the number of copies or in the time delay
+is needed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $R>92000b$ large enough for the chosen finitely many
+patterns and all their comparison copies. At each successful
+cutoff $M\ge2T$ and $\eps\le e^{-mR}$ by \eqref{eq:epsilon}.
+Proposition~\ref{prop:compare} therefore shows that for each of the
+three patterns $C$ in (c),
+\[
+ \lim_{R\to\infty}\ \limsup_{\substack{a\to0\\
+                  \text{successful at }R}}
+     |\omega_{\vac}(C)-\omega_{\per}(C)|=0 .
+\]
+Only the subsequence with successful tests is used in the inner
+upper limit. The periodic expectations themselves have the
+prescribed fixed-period limit along that subsequence.
+
+Choose a temporal transfer slab from time zero to an integer
+physical time beyond $F$. With the kernel oriented to put the
+initial layer at the left, let $\Psi_F$ be its kernel applied
+to $\Omega$ and divided by $\lambda$ to the power of the slab
+length in steps. In particular $\langle\Omega,\Psi_F\rangle
+=\omega_{\vac}(F)$. Every $U_E$ can use spatial cuts entirely
+outside the support of $F$. Multiplying links at those cuts
+through the slab preserves its weights and insertion, so
+$\Psi_F$ is in the trivial character space. In the gauge-invariant
+transfer space this choice of cuts is immaterial, since moving a
+cut changes the action by gauge transformations on the layers.
+The same seams can be fixed for all terms in $F$.
+
+Reflecting the slab, inserting $s/a$ empty steps and using the
+spectral bound in Section~\ref{sec:band}, we get, with
+$\Psi_F^\circ=\Psi_F-\langle\Omega,\Psi_F\rangle\Omega$,
+\begin{align}
+ &\omega_{\vac}((\Theta_0 F)\tau_s F)
+                   -|\omega_{\vac}(F)|^2 \nonumber\\
+ &\qquad=\langle\Psi_F^\circ,(K_0/\lambda)^{s/a}\Psi_F^\circ\rangle
+ \le e^{-ms}\norm{\Psi_F^\circ}^2 .
+ \label{eq:vdecay}
+\end{align}
+At $s=0$ equality gives the squared norm. For $s=s_0$ we may
+replace every vacuum moment by its periodic counterpart with
+vanishing error in the ordered limit, since the individual moments
+stay bounded in that limit. This yields
+\[
+ \langle [F]^\circ,e^{-s_0 H}[F]^\circ\rangle
+    \le e^{-m s_0}\norm{[F]^\circ}^2 ,
+ \quad [F]^\circ=[F]-\langle\Omega_\infty,[F]\rangle\Omega_\infty .
+\]
+By density the same holds throughout the orthogonal complement of
+$\Omega_\infty$. A single strictly positive $s_0$ suffices by the
+spectral theorem.
+\end{proof}
+
+This argument also applies to a joint limit with the stated moment
+bounds, provided successful tests hold on a subsequence giving
+that same limit. If there is a reconstruction by further decomposing
+the original zero-energy space, a one-dimensional space leaves
+only a single vacuum direction in this extraction. This conclusion
+does not identify limits obtained from different extractions.
+
+\subsection{What a proposed ultraviolet construction would supply}
+
+For a concrete comparison, take the informal November 15 manuscript
+in the Yang--Mills group archive~\cite{wilson}. Section 3.4 and
+equations (3.5)--(3.6) describe the lattice action of reflections
+on the labels and the tested limits. Lemma 22.2 and its proof
+on page 248 discuss equivariance of the normalization maps. Definition 4.1 and Theorem 4.2
+specify the mesh schedule and periods. Part (2) of that theorem and
+Corollary 29.4 concern the fixed-period ultraviolet limits and a
+common outer extraction. The literal field stencils shrink, so
+the finite folds used above remain separated. Integer physical
+shifts can be used on the specified meshes. The reconstruction
+and its relation to the real-time space require the separate
+arguments of that manuscript, in particular Sections 42--46.
+Thus its stated separated hierarchy and reconstruction, if valid
+with those identifications, are of the type needed in (i).
+
+The infrared estimate in Section 46 of that manuscript, in
+particular (46.4)--(46.5), allows positive energies arbitrarily
+close to zero. Nor does keeping an exact scalar per site in a
+single blocking step give the required difference of free energies
+across different tori. The scope of the scalar assertion is stated
+on page 47 of~\cite{wilson}. An error per site of order $o(1)$,
+for example, can still give an error much larger than one after
+multiplication by the four-volume. We have not independently
+verified that manuscript. Its conclusions are not needed to prove
+the finite-lattice estimates above.
+
+\section{A test using only periodic transfer data}\label{sec:ordinary}
+
+There is a way to check the twisted criterion without constructing
+any spatially twisted operator. It requires quantitative control
+of the character sectors of the periodic operator. Use the spatial
+cube of side $2t$ and choose $3\le l<t$. At lengths $v=l,t,2t$
+put
+\[
+ z_v=Z_0(v,\rect{2t}3)/\lambda^v,\qquad
+ c_v=S(0,\one;v)/\lambda^v,\qquad
+ D_v=h c_v-z_v\ge0 .
+\]
+By \eqref{eq:sector}, $D_v$ is the sum of the nonidentity
+temporal twist integrals divided by $\lambda^v$. These expressions
+use only the ordinary transfer matrix and its symmetry action.
+
+\begin{proposition}\label{prop:periodic}
+Let $n=|A|>1$ and put $\theta=(t-l)/(2t-l)$. Then
+\begin{equation}\label{eq:only}
+ X_A(t)\le
+ \log\frac{\big(c_t+[(h-1)z_l]^{1-\theta}
+                 [(1+(n-1)^2/3)D_{2t}]^\theta\big)^2}{c_{2t}}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $b\in A\setminus\{1\}$ write $r_b$ for the integral with a
+single twist $b$ on the cube of side $2t$, divided by $\lambda^{2t}$.
+All planes are equivalent and $r_b=r_{b^{-1}}$ by permutation of
+the axes. Split $D_{2t}$ into $D^{(j)}$ according as $j=1,2,3$
+mixed components are nonidentity. Thus $D^{(1)}=3\sum_b r_b$.
+We claim
+\[
+ \sum_{B\ne0} Z(B,0;2t)/\lambda^{2t}
+ \le [1+(n-1)^2/3]D^{(1)}+D^{(2)}\le [1+(n-1)^2/3]D_{2t}.
+\]
+Indeed the three spatial pairs are the edges of a triangle.
+The terms with one or two nonidentity components contribute
+$D^{(1)}+D^{(2)}$, since any two edges share a vertex. For each
+of the three possible two-edge supports choose a permutation
+sending its common vertex to time and its other two vertices to
+the corresponding pair of spatial axes. The possible inversions
+permute the summed values. For all three edges present, delete
+the twists incident on the opposite vertex of a chosen edge
+by \eqref{eq:dominance}. This leaves a single twist. Sum this
+bound over its values and those of the other two components,
+for a contribution at most $(n-1)^2\sum_b r_b$.
+
+At length $l$ we have $Z(B,0;l)/\lambda^l\le z_l$.
+By H\"older applied first to the spectrum of $K_B$ and then to
+the sum over $B\ne0$,
+\begin{align*}
+ \sum_{B\ne0} S(B,\one;t)/\lambda^t
+ &\le z_l^{1-\theta}\sum_{B\ne0} [Z(B,0;2t)/\lambda^{2t}]^\theta\\
+ &\le [(h-1) z_l]^{1-\theta} [(1+(n-1)^2/3)D_{2t}]^\theta .
+\end{align*}
+Use \eqref{eq:direct} for the numerator and retain only $c_{2t}$
+in the normalized denominator.
+\end{proof}
+
+In particular if $l=t/2$, $z_l$ stays bounded, $c_t\to1$ and
+$D_{2t}\to0$, then $X_A(t)\to0$. Near equality of the ordinary
+traces in the different electric sectors is useful here. Near
+equality of a finite number of eigenvalues alone need not control
+the trace of the remaining spectrum.
+
+\section{A lower bound on the physical size of a successful test}
+\label{sec:necessary}
+
+One can also run the local comparison in the opposite direction.
+It rules out a search for a successful test at vanishing physical
+length in any nontrivial limit with the above hypotheses.
+
+\begin{proposition}\label{prop:necessary}
+Assume the moment and reconstruction hypotheses of
+Theorem~\ref{thm:main}(i), with convergence of all the comparison
+moments in (c). Suppose a positive-time word $F$ has
+\[
+ C_0=\norm{[F]^\circ}^2>0,\qquad
+ C_s=\langle [F]^\circ,e^{-sH}[F]^\circ\rangle
+\]
+for the fixed positive shift $s=s_0$. At each $R,a$, let $b_{R,a}$
+be the infimum of $a t$ over successful tests for any subgroup of
+order at most a fixed number. Use $+\infty$ for the empty set.
+Then
+\begin{equation}\label{eq:lowerlength}
+ \liminf_{R\to\infty}\liminf_{a\to0} b_{R,a}
+ \ \ge\ \frac{\gamma}{46000}\,
+           \frac{s}{\log(C_0/C_s)} .
+\end{equation}
+Use $+\infty$ when $C_s=C_0$. Restricting to the first test
+removes the factor $46000$.
+\end{proposition}
+\begin{proof}
+The spectral theorem gives $0<C_s\le C_0$. If the left side is
+finite, take any strictly larger $b$. For an unbounded subsequence
+of periods, arbitrarily fine cutoffs have successful tests with
+$at<b$. The moment limits persist on these subsequences. Apply
+Theorem~\ref{thm:main} with $m=\gamma/(46000b)$ to get
+$C_s\le e^{-ms}C_0$. Now decrease $b$ to the left side.
+The first-row version is identical.
+\end{proof}
+
+The argument gives a positive lower bound for the inner lower limit
+at each fixed sufficiently large $R$ as well, with a constant
+depending on its limiting moments. Indeed if $at\to0$ there,
+$\mu M\to\infty$. Equations \eqref{eq:master} and \eqref{eq:vdecay}
+then force the fixed-period connected reflected value at $s$ to
+vanish. For large $R$ it is close to $C_s>0$.
+In particular, when $a\beta^k\to0$ at every fixed period, tests
+with $t=O(\beta^k)$ cannot succeed arbitrarily far into the
+ultraviolet at any sufficiently large such period. This observation
+is conditional on the local convergence and nontriviality.
+
+\section{A finite gauge factor}\label{sec:example}
+
+Here is an explicit example separating the two tests. It also checks
+the factor $1/h$ in \eqref{eq:hat}. Take the group $\Z/2$ in
+its sign representation with parameter $\kappa$. A negative
+plaquette costs a factor $q=e^{-2\kappa}$. Let $V$ denote the
+number of sites of a four-dimensional torus. The number of flat
+link configurations is $2^{V-1}2^4$. Indeed there are four
+independent binary holonomies and any two configurations with the
+same holonomies and curvature differ by a vertex gauge transformation,
+unique up to a global sign. Thus
+\[
+ Z_{\rm flat}=2^{3-3V}.
+\]
+Every specified list of twisted plaquette signs either is impossible
+or has exactly that same Haar mass. The list also fixes the twist,
+since the product over a whole coordinate two-torus equals the
+corresponding twist. Counting even impossible sign lists on the
+upper side gives
+\begin{equation}\label{eq:binary}
+ 1\le Z_0/Z_{\rm flat}
+ \le\sum_\omega Z_\omega/Z_{\rm flat}
+ \le(1+q)^{6V}.
+\end{equation}
+When $t^4 q\to0$, the ordinary defect tends to $\log 8$
+and the defect for $A=\Z/2$ tends to zero. The first conclusion
+uses $Z_{\rm flat}(V)^2/Z_{\rm flat}(2V)=8$. The second uses
+$\wZ/Z_{\rm flat}\to1/8$. Thus the twisted test succeeds while
+the ordinary test fails, with a strictly positive plaquette weight
+at every finite stage.
+
+One can tensor this example with another Wilson theory by using
+a product group and a block sum of the two representations.
+The weights factor with couplings proportional to block sizes.
+The defects add if the twists are taken in the binary factor only.
+The example illustrates a global degree of freedom with no
+corresponding low local excitations in the flat limit. It is outside
+the setting of a connected simple group and gives no estimate of
+$X_A$ for such a group.
+
+\section{Checks and remaining problem}
+
+The finite checks in \path{checks/infrared} enumerate binary link
+orbits on a small periodic complex and independently sum transfer
+matrices. They also test the scalar estimates on finite spectra and
+the folding estimate on complex matrix insertions. The computations
+cannot validate continuum convergence or the infrared input.
+
+To obtain a mass gap for an actual Yang--Mills theory by this
+method one needs a nontrivial construction with the stated limit
+properties and a proof of a finite-volume test at bounded physical
+size along the same trajectory. The second requirement concerns
+partition functions with very many links and different shapes.
+This paper does not establish it. In particular the conclusions
+above leave the problem of Jaffe and Witten~\cite{clay} unresolved.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{purity} \emph{A four-dimensional mass-gap criterion from two
+periodic partition functions}, companion note, Theorem 1.1,
+\href{https://github.com/DrEli7/yang-mills-lattice-notes/blob/2fda570b6cd2f677c8b9a32775e244bc8cfeb6b7/notes/purity.tex}{source and proof}.
+\bibitem{flux} L.~von Smekal and P.~de Forcrand,
+\href{https://arxiv.org/abs/hep-lat/0209149}{Electric and magnetic
+fluxes in SU(2) Yang--Mills theory}, hep-lat/0209149 (2002).
+\bibitem{luscher} M.~L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint,
+strictly positive transfer matrix for Euclidean lattice gauge theories},
+\emph{Commun. Math. Phys.} \textbf{54} (1977), 283--292.
+\bibitem{grover} T.~Grover,
+\href{https://arxiv.org/abs/2611.07400}{Extensions of the Haldane
+gap proof}, arXiv:2611.07400 (2026).
+\bibitem{torus} D.~Bhattacharjee et al.,
+\href{https://doi.org/10.20944/preprints202611.1282.v5}{Proof of
+the Yang--Mills mass gap from finite tori}, preprint, version 5
+(2026), and the
+\href{https://github.com/anaxia-research/4Y-M/blob/a3a3ffafa47526c7d5cb554ac218daa4a40dbf31/README.md\#L72-L90}{project description}.
+\bibitem{wilson} OpenAI,
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115/blob/main/continuum-yang-mills-theory.pdf}{Continuum
+Yang--Mills theory}, informal manuscript, November 15, 2026,
+Yang--Mills group archive. See also the
+\href{https://github.com/yang-mills-group/submissions}{submission
+index and assessment documents}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}
