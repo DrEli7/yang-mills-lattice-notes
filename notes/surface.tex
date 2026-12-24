@@ -1,0 +1,1081 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\av}[1]{\langle #1\rangle_w}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\DeclareMathOperator{\gap}{gap}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+\begin{document}
+\notetitle{An ordered surface for the fundamental Wilson action of \texorpdfstring{$\SU(2)$}{SU(2)}}{An ordered Wilson surface}
+
+\begin{abstract}
+We construct fixed exterior links for a four-dimensional tube with the
+ordinary fundamental $\SU(2)$ plaquette action. At the lower surface, a
+central flux and a perturbation of period four select two orientations.
+Signs at any two cells then agree with high probability,
+uniformly in their separation. Under conditional resampling of
+overlapping blocks, a slab majority gives an upper bound $C\exp(-c\beta L^2)$ on the
+heat-bath gap for periodic length $L$. At fixed large $\beta$ we
+also obtain distinct Gibbs states with the prescribed wall. We prove
+the selection by a variational problem on one cell of infinite depth. Cyclic symmetry reduces its second variation
+to a sum of squares. A rotation depending on the time coordinate gives
+a transverse response larger than the longitudinal response.
+The resulting obstruction concerns estimates uniform in \emph{all}
+exterior links. It leaves open typical exterior estimates and the
+mass gap in the periodic vacuum.
+\end{abstract}
+
+\section{The model and the obstruction}\label{sec:model}
+
+Identify $\SU(2)$ with the unit quaternions. Write $e_1,e_2,e_3$
+for the standard imaginary units, with $e_1e_2=e_3$. The action of a
+plaquette in the fundamental representation is
+\[
+ \s(U)=1-\tfrac12\re\tr U
+       =1-\re U=\tfrac12|1-U|^2,
+\]
+where the trace uses the two-dimensional complex matrix and the
+other expressions use quaternions. A reversed link carries the
+inverse. The plaquette variable is the product in path order.
+We use the Wilson convention \cite{wilson} with normalized Haar
+measure on each positive link.
+
+Use the coordinates $(i,j,t,m)$. The first three are periodic of
+common length $L$ divisible by four. The last is the normal coordinate.
+The dynamic links are all positive links with source
+$0\le m<M$. In particular a normal link from $M-1$ to $M$ is dynamic.
+All positive links at $m=M$ are fixed at $1$. The normal links from
+$-1$ to $0$ are also fixed at $1$. On the layer $m=-1$ take
+\begin{align}
+ b&=2,\qquad c_k(t)=\cos(k\pi t/b),\quad k=1,2,\qquad
+ h_t=e_1c_1(t)+e_2c_2(t),\nonumber\\
+ \chi_{ij}&=(-1)^{i+j},\qquad
+ A_i(i,j,t)=(-1)^j\exp(\eps\chi_{ij}h_t),\label{eq:wall}\\
+ A_j(i,j,t)&=\exp(-\eps\chi_{ij}h_t),\qquad A_t(i,j,t)=1.\nonumber
+\end{align}
+Subscripts on $A$ name positive coordinate directions. Denote by
+$A^0$ the same field with $\eps=0$. Every horizontal $ij$ face of
+$A^0$ has product $-1$. Fixed faces involving no dynamic link
+contribute no term. The law is
+\begin{equation}\label{eq:measure}
+ \dd\mu=Z^{-1}\exp\bigl(-\beta S\bigr)\prod_{e}\dd U_e,
+ \qquad S=\sum_{p}\s(U_p),
+\end{equation}
+counting each geometric plaquette meeting a dynamic link once.
+
+Write $u=(i,j,l)$ for a cell of the array
+$\mathcal C=(\Z/L\Z)^2\times(\Z/(L/b)\Z)$, of cardinality
+$P=L^3/b$. Consider the horizontal unit square at $(i,j)$ and the
+three times $t=bl,bl+1,bl+2$ at $m=0$. Orient its four edges counterclockwise starting
+with the positive $i$ edge. For each such oriented edge $e$ put
+$V_{e,t}=(A^0_e)^{-1}U_{e,t}$, using the corresponding oriented
+central link at the exterior. Fix the threshold $\theta=1/4$.
+Let $\sigma_u=+1$ if all twelve components
+$e_3\cdot\im V_{e,t}$ exceed $\theta$, and let $\sigma_u=-1$
+if all are below $-\theta$. In all other cases set $\sigma_u=0$.
+Our local variable is
+\begin{equation}\label{eq:sign}
+                    m_u=\chi_{ij}\sigma_u.
+\end{equation}
+The subscript distinguishes this sign from the normal coordinate.
+It is invariant under gauge transformations equal to
+the identity on the fixed exterior and preserving the incoming
+normal links, which anchor the vertices at $m=0$.
+
+We use two slabs of cells, of width $w=\lfloor L/8\rfloor$ in
+the $i$ direction and full length in $j,l$. Write
+\[
+ \Lambda_a=\{u\in\mathcal C:aL/2\le i<aL/2+w\},\qquad
+ J_a=\operatorname{sgn}\sum_{u\in \Lambda_a}m_u,\qquad a=0,1 ,
+\]
+with $\operatorname{sgn}(0)=0$. Each slab has at least $P/16$
+cells for $L\ge16$.
+
+\begin{theorem}[Surface order]\label{thm:order}
+For every sufficiently small fixed $\eps>0$ there are constants
+$C,c>0$ and $M_0,L_0,\beta_0$ such that, for $M\ge M_0$,
+$L\ge L_0$ divisible by four and $\beta\ge\beta_0$, all cells $u,v$ satisfy
+\begin{equation}\label{eq:order}
+ \E_\mu m_u=0,\qquad
+ \Var_\mu m_u\ge1-Ce^{-c\beta},\qquad
+ \E_\mu|m_u-m_v|^2\le Ce^{-c\beta}.
+\end{equation}
+Moreover
+\begin{equation}\label{eq:majority}
+        \E_\mu J_a=0,\qquad
+        \Prb_\mu\{J_0 J_1\ne1\}\le Ce^{-c\beta L^2}.
+\end{equation}
+There is no assumption on the growth of $\beta$ relative to $L,M$.
+\end{theorem}
+
+Let $r,n$ be positive integers. Take lattice spacing $1/n$,
+$M=3rn$ and $L=2rnK$ for any even integer $K\ge 6$.
+In the three periodic directions set
+\[
+ B_z=2rnz+[0,3rn)^3,\qquad z\in(\Z/K\Z)^3 .
+\]
+An update resamples all dynamic links with the first three coordinates
+of their sources in $B_z$, across the full normal width. Write $E_z$
+for conditional expectation given its complement. Use
+$\mathcal H=\sum_z(I-E_z)$ on $L^2(\mu)$.
+
+\begin{corollary}[Fixed physical blocks]\label{cor:gap}
+For the same exteriors, for all sufficiently large $n$ and $\beta$,
+\begin{equation}\label{eq:gap}
+ \inf_{\Var_\mu f>0}
+ \frac{\langle f,\mathcal H f\rangle}{\Var_\mu f}
+                        \le C'e^{-c'\beta L^2}
+\end{equation}
+with constants independent of $K,r,n$. The bound holds also when the
+test functions are restricted to the stated gauge invariants.
+\end{corollary}
+\begin{proof}
+Take $f=J_0$. All horizontal link sources used in $J_a$ have
+$i$ coordinates between $aL/2$ and $aL/2+w$ inclusive.
+No update can touch both supports since its width is
+$3L/(2K)\le L/4$, while the two supports are at least $3L/8$
+apart. For every update touching $J_0$, the sign $J_1$ is exterior.
+Thus
+\[
+ \sum_z\|(I-E_z)J_0\|_2^2\le K^3\E_\mu|J_0-J_1|^2
+                 \le 4K^3 Ce^{-c\beta L^2}.
+\]
+Since $K\le L$ and $\Var_\mu J_0\ge1-Ce^{-c\beta L^2}$, absorbing
+the polynomial into the exponential proves \eqref{eq:gap}.
+\end{proof}
+
+The gap in \eqref{eq:gap} is for a Markov generator with prescribed
+boundary values. In the companion note \cite{boundary} the same
+geometric test is explored for other representations. We return to
+its implications in Section~\ref{sec:scope}. The proof of
+Theorem~\ref{thm:order} is independent of that test.
+
+\section{An elementary surface cell}\label{sec:cell}
+
+\subsection{The local energy}
+
+Take the square $[0,1]^2$ and $0\le t\le b$, initially to infinite
+depth $m\ge0$. In calculations on a truncated cell we transport
+frames upward along the normal links from $m=0$, so that all internal
+normal links are $1$. This uses only a change of frames to evaluate
+the action. It keeps the bottom fixed and makes no demand at the
+upper wall. The comparison of integrals below uses the original
+product Haar measure.
+
+For $e=(v,v')$ one of the four cyclically oriented edges of the
+square, write $V_{m,e,t}$ for the horizontal link divided by $A^0_e$.
+The positive time link at $v$ is $B_{m,v,t}$. At $m=-1$ one has
+$V_{-1,e,t}=\exp(\eps h_t)$ for \emph{each} oriented edge and
+$B_{-1,v,t}=1$. For instance the second edge starts at $(1,0)$,
+where the exponent on the positive $j$ edge is $+\eps h_t$. The
+third and fourth edges use inverses. Define
+\begin{align}
+ F_{m,t}&=-\prod_{e\text{ cyclic}} V_{m,e,t},&
+ a_{m,t}&=\arccos\re F_{m,t},\nonumber\\
+ G_{m,e,t}&=V_{m,e,t}B_{m,v',t}V_{m,e,t+1}^{-1}B_{m,v,t}^{-1},&
+ f(y)&=1-\cos y .\label{eq:fields}
+\end{align}
+Time sums over vertices use $w_0=w_b=1/2$, $w_1=1$ and
+$\av{g}=\sum_{t=0}^b w_t g(t)$. Write $\cE_{\eps,H}$ for the
+sum over $m=0,\ldots,H$ of the expression
+\begin{align}
+ &\left\langle f(a_{m,t})+
+ \frac12\sum_e\s(V_{m,e,t}V_{m-1,e,t}^{-1})\right\rangle_w
+ \nonumber\\
+ &\quad+\sum_{t=0}^{b-1}\left\{
+ \frac12\sum_e\s(G_{m,e,t})+
+ \frac14\sum_v\s(B_{m,v,t}B_{m-1,v,t}^{-1})\right\}.
+ \label{eq:cell}
+\end{align}
+Set $\cE_\eps=\lim_{H\to\infty}\cE_{\eps,H}$. In a tessellation of
+the surface into $1\times1\times b$ cells a horizontal edge belongs
+to two squares and a vertex to four. The half weights at $0,b$
+account for shared time endpoints. Thus the local costs sum to the
+exact plaquette action up through layer $H$, including normal faces
+entering it and excluding those leaving it. Reflections of the
+reference cell reproduce all the exteriors \eqref{eq:wall}, as
+checked in Section~\ref{sec:comparison}.
+
+\subsection{A scalar profile}
+
+Put $q(y)=2f(y/4)$. Consider
+\begin{equation}\label{eq:scalar}
+ E_*=\min_{\substack{a_{-1}=\pi\\0\le a_m\le\pi}}
+       \sum_{m\ge0}\bigl[f(a_m)+q(a_m-a_{m-1})\bigr].
+\end{equation}
+
+\begin{lemma}\label{lem:scalar}
+There is a unique minimizer $a^*$. It decreases strictly to zero,
+satisfies $a_0^*<1/2$ and $0<a_m^*\le(\pi/16)a_{m-1}^*$, and obeys
+\begin{equation}\label{eq:euler}
+ \sin a_m^*=p_{m-1}-p_m,\qquad
+ v_m=\frac{\pi-a_m^*}{4},\quad
+ \eta_m=v_m-v_{m-1},\quad
+ p_{m-1}=\tfrac12\sin\eta_m
+\end{equation}
+for $m\ge0$, with $v_{-1}=0$.
+\end{lemma}
+\begin{proof}
+A minimum exists by compactness and lower semicontinuity. The trial
+$a_m=0$ for $m\ge0$ costs $2f(\pi/4)<1$. Hence $a_m^*<\pi/2$ for
+every $m$, and $a_m^*\to0$. Strict convexity of $f$ on that range
+and convexity of $q$ on $[-\pi,\pi]$ give uniqueness. At a first
+zero the right derivative would be negative. Stationarity now gives
+\eqref{eq:euler}. If any step were nondecreasing, there would be
+a positive local maximum, impossible in \eqref{eq:euler} since
+$q'$ is increasing. Consequently
+\[
+ \frac{2}{\pi}a_m^*\le\sin a_m^*
+    <\tfrac12\sin((a_{m-1}^*-a_m^*)/4)\le a_{m-1}^*/8.
+\]
+For $m=0$ use also $\sin a_0^*<1/(2\sqrt2)<\sin(1/2)$.
+\end{proof}
+
+\subsection{An exact nonnegative remainder}
+
+At $\eps=0$ let $X_*(u)$ denote the cell configuration
+\begin{equation}\label{eq:star}
+ V_{m,e,t}=\exp(v_m u),\qquad B_{m,v,t}=1,\qquad
+ u\in\mathbb S^2\subset\im\mathbb H .
+\end{equation}
+It gives $\cE_0=bE_*$. Write $\cE_{0,H}^*$ for its truncated value.
+In the rest of this section we use the unperturbed exterior, with
+$a_{-1,t}=\pi$.
+
+For $z\in[0,\pi/4]$ define $D(y,z)=f(y)-f(z)-\sin z\,(y-z)$.
+Uniformly in this range, for $y\in[0,\pi]$,
+\begin{equation}\label{eq:tangent}
+                      D(y,z)\ge c_0(y-z)^2
+\end{equation}
+for an absolute $c_0>0$. To see this, the sign changes of
+$\sin y-\sin z$ occur at $z$ and $\pi-z$. At $y=\pi$ the value
+$1+\cos z-(\pi-z)\sin z$ is decreasing in $z$ and still positive
+at $\pi/4$ since $1+\sqrt2>3\pi/4$. Thus $D$ is strictly positive
+off the diagonal. The quotient extends on the diagonal with value
+$\cos z/2$, so compactness gives \eqref{eq:tangent}.
+
+Let $\angle U=\arccos\re U$ and
+$d_{m,e,t}=\angle(V_{m,e,t}V_{m-1,e,t}^{-1})$.
+The spherical distance is bi-invariant. Its triangle inequality
+gives
+\[
+ D_{m,t}^{\rm path}:=\sum_e d_{m,e,t}-a_{m-1,t}+a_{m,t}\ge0.
+\]
+Define
+\begin{equation}\label{eq:rh}
+ R_H=\cE_{0,H}-\cE_{0,H}^*
+           +p_H\av{a_{H,t}-a_H^*}.
+\end{equation}
+In \eqref{eq:cell} replace the content of the first time average by
+\begin{equation}\label{eq:decomp}
+ D(a_{m,t},a_m^*)+\tfrac12\sum_e D(d_{m,e,t},\eta_m)
+                          +p_{m-1}D_{m,t}^{\rm path}.
+\end{equation}
+Summing this modified expression, with the second line of
+\eqref{eq:cell} unchanged, gives exactly $R_H$. Indeed the linear
+terms left in each layer equal
+$p_m(a_{m,t}-a_m^*)-p_{m-1}(a_{m-1,t}-a_{m-1}^*)$ by
+\eqref{eq:euler}. As $p_H\to0$ and all angles are bounded,
+\begin{equation}\label{eq:monotone}
+                     0\le R_H\uparrow \cE_0-bE_* .
+\end{equation}
+The positive sign of the endpoint correction in \eqref{eq:rh}
+will matter in the variational argument.
+
+\begin{lemma}[Coercivity at fixed depth]\label{lem:coercive}
+For each fixed $H$ there is a finite constant $C_H$ such that for
+some $u\in\mathbb S^2$
+\begin{equation}\label{eq:close}
+ \max_{0\le m\le H,e,t}|V_{m,e,t}-\exp(v_mu)|
+ +\max_{0\le m\le H,v,t}|B_{m,v,t}-1|
+ \le C_H\sqrt{R_H}.
+\end{equation}
+In particular \eqref{eq:star} lists all the minimizers at $\eps=0$.
+\end{lemma}
+\begin{proof}
+We allow constants to depend on $H$ and take $R_H$ small, since
+otherwise the claim follows by boundedness. Write
+$\theta_{m,e,t}=\angle V_{m,e,t}$, $\theta_{-1,e,t}=0$. From
+\eqref{eq:tangent}--\eqref{eq:decomp}, each $d_{m,e,t}$ differs
+from $\eta_m$ by $O_H(\sqrt{R_H})$ and each $D^{\rm path}_{m,t}$
+is $O_H(R_H)$, since every $p_{m-1}>0$ at fixed depth. Now
+\begin{align*}
+ 0\le \sum_e\theta_{m,e,t}-(\pi-a_{m,t})
+ &\le\sum_{l=0}^m D^{\rm path}_{l,t},\\
+ 0\le\sum_{l=0}^m\sum_e
+ \bigl(\theta_{l-1,e,t}+d_{l,e,t}-\theta_{l,e,t}\bigr)
+ &\le\sum_{l=0}^m D^{\rm path}_{l,t}.
+\end{align*}
+These follow from the triangle inequality for each link and
+$\angle\prod_e V_{m,e,t}=\pi-a_{m,t}$. Every summand on the
+second left side is nonnegative. Thus
+$\theta_{m,e,t}=v_m+O_H(\sqrt{R_H})$.
+
+Denote the imaginary unit directions of the links by $u_{m,e,t}$.
+Their sines $\sin\theta_{m,e,t}$ are bounded below. If $V,V'$
+are consecutive links of the oriented square with angles
+$\theta,\theta'$ and directions $u,u'$, then
+\[
+ \cos(\angle(VV'))-\cos(\theta+\theta')
+      =\sin\theta\sin\theta'(1-u\cdot u').
+\]
+The triangle deficit $\theta+\theta'-\angle(VV')$ is bounded
+by the first left side above, by grouping this pair in the cyclic
+product. Thus $|u-u'|=O_H(\sqrt{R_H})$. For consecutive layers
+use instead
+\[
+ \cos(\theta_m-\theta_{m-1})-\cos d_m
+ =\sin\theta_m\sin\theta_{m-1}(1-u_m\cdot u_{m-1})
+\]
+on each link, for $m\ge1$. The absolute left side is at most
+$\theta_{m-1}+d_m-\theta_m$. This aligns the directions between
+layers to the same accuracy.
+
+The last term of \eqref{eq:cell} controls the differences of $B$
+between layers in chordal distance, starting at $1$. Hence each $B$
+is $1+O_H(\sqrt{R_H})$. The $G$ term gives the same bound on the
+difference of each horizontal link at consecutive times. This proves
+\eqref{eq:close}. When all $R_H$ vanish, the direction fixed by a
+single bottom link works at every depth.
+\end{proof}
+
+\section{Second variation and selection}\label{sec:selection}
+
+The perturbation of the action affects only the normal faces between
+layers $-1$ and $0$. It is a bounded difference even when the total
+action is infinite. For any imaginary field $h$ on the three times,
+Taylor expansion of this difference gives, uniformly on the cell,
+\begin{align}
+ \Delta_\eps
+  &=-\eps\cO_h+\eps^2\cB_h+O_h(\eps^3),\nonumber\\
+ \cO_h&=\tfrac12\left\langle\sum_e h_t\cdot\im V_{0,e,t}
+                   \right\rangle_w,\qquad
+ \cB_h=\tfrac14\left\langle\sum_e |h_t|^2\re V_{0,e,t}
+                   \right\rangle_w .\label{eq:expand}
+\end{align}
+Suppose $\av{h}=0$, as in \eqref{eq:wall}. Then on every $X_*(u)$,
+$\cO_h=0$ and $\cB_h=\cos v_0\,\av{|h|^2}=:\cB_*$.
+
+At $X_*(u)$ let $L_{u,h}$ be the differential of $\cO_h$ and
+$Q_{u,H}$ the quadratic term $\tfrac12 D^2R_H$. All $a_m^*$ in a
+fixed truncation are strictly between zero and $\pi$, so $R_H$ is
+smooth near the manifold. Equation~\eqref{eq:monotone} and
+\eqref{eq:decomp} imply $0\le Q_{u,H}\le Q_{u,H+1}$ on restrictions
+of a tangent sequence $x$. Define
+\begin{equation}\label{eq:response}
+ Q_u(x)=\sup_H Q_{u,H}(x),\qquad
+ S_u(h)=\sup_{Q_u(x)<\infty}\bigl(L_{u,h}(x)-Q_u(x)\bigr).
+\end{equation}
+The response is finite. Indeed \eqref{eq:close} at $H=0$ and the
+vanishing of $\cO_h$ there on the minimizing manifold give
+$|\cO_h|\le C_h\sqrt{R_0}$. Differentiation along a curve yields
+$|L_{u,h}(x)|\le C_h\sqrt{Q_{u,0}(x)}$.
+
+\subsection{Cyclic reduction and finite support}
+
+Cyclic permutation of the four oriented edges and their vertices
+preserves \eqref{eq:cell} in the $V,B$ variables, the endpoint
+correction, \eqref{eq:expand} and $X_*(u)$. Average a tangent
+sequence over this cyclic group. The linear functional is unchanged
+and every positive semidefinite $Q_{u,H}$ can only decrease.
+It therefore suffices in \eqref{eq:response} to use tangents
+constant across the four edges and constant across the four vertices
+at each $(m,t)$.
+
+For these tangents write $\alpha_{m,t}=\delta a_{m,t}$,
+$z_{m,t}\perp u$ for the differential of the common imaginary unit
+direction, and $y_{m,t}\in\R^3$ for $\delta B_{m,v,t}$. Time links
+are indexed only by $0\le t<b$. Use zero tangents at $m=-1$.
+Let $\nabla$ mean the difference from the previous layer and
+$\partial$ the value at $t$ minus the value at $t+1$. Put
+$[u,y]=uy-yu=2u\times y$. Then
+\begin{align}
+ L_{u,h}&=
+ \left\langle-\tfrac12\cos v_0\,(u\cdot h_t)\alpha_{0,t}
+                +2\sin v_0\, h_t\cdot z_{0,t}\right\rangle_w ,
+ \label{eq:linear}\\
+ Q_{u,H}&=\sum_{m=0}^H\Bigg[
+ \left\langle
+ \tfrac12\cos a_m^*\,\alpha_{m,t}^2
+ +\tfrac1{16}\cos\eta_m\,(\nabla\alpha_{m,t})^2
+ +\sin v_m\sin v_{m-1}\,|\nabla z_{m,t}|^2
+ \right\rangle_w\nonumber\\
+ &\quad+\sum_{t=0}^{b-1}
+ \left\{\tfrac1{16}(\partial\alpha_{m,t})^2+
+    \sin^2 v_m\,|\partial z_{m,t}+[u,y_{m,t}]|^2
+             +\tfrac12|\nabla y_{m,t}|^2\right\}\Bigg].
+ \label{eq:squares}
+\end{align}
+To verify this formula, for a small variation at fixed depth write
+the common horizontal variable as $\exp(v u')$, so
+$a=\pi-4v$ locally. The horizontal part of the normal cost between
+two layers is exactly
+\[
+ 2\s(VV_{\rm prev}^{-1})
+ =q(a-a_{\rm prev})+\sin v\sin v_{\rm prev}|u'-u'_{\rm prev}|^2 .
+\]
+At the first layer $v_{\rm prev}=0$. The endpoint correction is
+linear in $a$. The second variation in these coordinates uses
+$q''(y)=\cos(y/4)/8$. The time and horizontal cost is
+$2\s(G)=|V_t B_t-B_t V_{t+1}|^2$.
+Its differential inside the norm splits orthogonally into the
+angle direction and the plane of imaginary vectors perpendicular
+to $u$, yielding the first two squares of the second line. The
+remaining square comes directly from the normal time cost. This
+derives \eqref{eq:squares} on each fixed truncation without any
+uniform Taylor expansion in the depth.
+
+\begin{lemma}\label{lem:dense}
+The response in \eqref{eq:response} is the supremum over cyclically
+symmetric tangents of finite depth support. It is a quadratic form
+in $h$ on the space $\av{h}=0$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:squares}, $\alpha$ is square summable,
+$\nabla y$ is square summable and so is $\nabla z$ from $m=1$
+onward, since $v_m\ge v_0>0$ for $m\ge0$. For a sequence $X_m$
+with square summable differences,
+\[
+ |X_m|\le |X_D|+\sqrt{m-D}\left(\sum_{l>D}|\nabla X_l|^2\right)^{1/2}.
+\]
+First send $m$ to infinity, after dividing by $\sqrt m$, and then
+send $D$ to infinity. Thus $X_m=o(\sqrt m)$. This applies to all
+components at once because the time interval is finite.
+
+Multiply all tangents by the same cutoff equal to one through depth
+$D$, decreasing linearly to zero at $2D$, and vanishing thereafter.
+The terms without normal differences commute with this cutoff.
+For every normal difference the squared norm of the extra term
+is bounded by $C D^{-2}\sum_{D\le m\le2D}|X_m|^2=o(1)$.
+All other errors are tails of summable squares.
+Consequently $Q_u$ converges to its uncut value and $L_{u,h}$ is
+unchanged. At any fixed support bound the supremum of a linear
+functional minus a fixed nonnegative quadratic form is quadratic
+in $h$, by completion of squares on the complement of the kernel.
+Finiteness ensures the functional vanishes on that kernel.
+The increasing limit is finite and quadratic, by polarization
+on the finite-dimensional field space.
+\end{proof}
+
+\subsection{Comparing the two polarizations}
+
+For $k=1,2$ let $W_k=\av{c_k^2}$. At $b=2$ the two lists of values
+of $c_k$ are $(1,0,-1)$ and $(1,-1,1)$, so $W_1=1,W_2=2$.
+Rotations fixing $u$ and the quadratic form property give
+\begin{equation}\label{eq:pol}
+ S_u(c_k d)=A_k(d\cdot u)^2+B_k\bigl(|d|^2-(d\cdot u)^2\bigr)
+\end{equation}
+for every imaginary $d$. The constants are independent of $u$ by
+simultaneous conjugation of all variables. Under $t\mapsto b-t$,
+time links invert and horizontal variables are relabeled. This
+preserves the unperturbed costs and $X_*(u)$ and reverses only
+$c_1$. Hence the mixed term between the two modes vanishes.
+
+For $d=u$ the first square of \eqref{eq:squares} and
+\eqref{eq:linear} give
+\begin{equation}\label{eq:long}
+          A_k\le\frac{W_k\cos^2v_0}{8\cos a_0^*}<W_k/7 ,
+\end{equation}
+since $a_0^*<1/2$ implies $\cos a_0^*>7/8$.
+For a unit $d\perp u$ take the same tangents at every depth,
+\[
+ \alpha_{m,t}=0,\quad z_{m,t}=c_k(t)d,\qquad
+ y_{m,t}=\tfrac12(c_k(t)-c_k(t+1))\,u\times d .
+\]
+They come from a rotation by
+$g_t(s)=\exp(s c_k(t)(u\times d)/2)$, acting by conjugation on
+the horizontal links and replacing each time link by
+$g_t(s)g_{t+1}(s)^{-1}$. The fixed exterior is left in place.
+Since $[u,y_{m,t}]=-\partial z_{m,t}$, all squares vanish except
+the normal time cost at $m=0$. Thus, with $\lambda_1=2$ and
+$\lambda_2=4$,
+\[
+ L_{u,c_kd}=2W_k\sin v_0,\qquad
+ Q_u=\tfrac18\sum_{t=0}^{b-1}(c_k(t)-c_k(t+1))^2
+             =\lambda_k W_k/8 .
+\]
+Its finite cost makes this trial admissible, and Lemma~\ref{lem:dense}
+allows approximation by finite support. Optimizing its
+amplitude and using $v_0>(\pi-1/2)/4>\pi/6$ yields
+\begin{equation}\label{eq:trans}
+            B_k\ge 8W_k\sin^2 v_0/\lambda_k>W_k/2.
+\end{equation}
+We therefore have for the field in \eqref{eq:wall}
+\begin{equation}\label{eq:select}
+ S_u(h)=B_1+B_2-(B_1-A_1)(e_1\cdot u)^2
+                    -(B_2-A_2)(e_2\cdot u)^2.
+\end{equation}
+Precisely the directions $u=\pm e_3$ maximize the response.
+
+\subsection{From the linear response to actual minimizers}
+
+Call the reference cell good when its bottom sign is nonzero and bad
+otherwise. Let $E_\eps=\min\cE_\eps$. This minimum is attained by
+lower semicontinuity on a compact countable product and is finite
+by \eqref{eq:star}. We next prove that the second-order computation
+selects actual minimizers.
+
+\begin{proposition}[Uniform cost of a bad cell]\label{prop:bad}
+For each sufficiently small fixed $\eps>0$ there are $\delta>0$
+and a finite $H_0$ such that for every $H\ge H_0$ every bad cell has
+$\cE_{\eps,H}\ge E_\eps+\delta$.
+\end{proposition}
+\begin{proof}
+For minimizers $X_\eps$ set $D_\eps=\cE_0(X_\eps)-bE_*$.
+Use $X_*(u)$ as a comparison, $\av{h}=0$, \eqref{eq:expand} and
+$|\cO_h|\le C_h\sqrt{R_0}\le C_h\sqrt{D_\eps}$. Then
+\[
+ 0\le D_\eps\le C|\eps|\sqrt{D_\eps}+C\eps^2,
+ \qquad D_\eps=O(\eps^2).
+\]
+Choose $u_\eps$ according to Lemma~\ref{lem:coercive} at depth
+zero. The same direction works for every fixed $H$ with error
+$O_H(\eps)$, because two choices can be compared on a single bottom
+link with $\sin v_0>0$.
+
+Along a subsequence as $\eps\downarrow0$, $u_\eps\to u$ and the
+differences between $X_\eps$ and $X_*(u_\eps)$ divided by $\eps$
+converge on every finite set of layers to a tangent sequence $x$.
+One may use the ambient quaternion coordinates and diagonal
+extraction. Smooth Taylor expansion of $R_H$ at $X_*(u_\eps)$,
+with $H$ fixed, and \eqref{eq:expand} give
+\[
+ \liminf_{\eps\downarrow0}
+ \frac{E_\eps-bE_*}{\eps^2}
+ \ \ge\ \cB_*+Q_{u,H}(x)-L_{u,h}(x)
+\]
+along this subsequence, since $D_\eps\ge R_H(X_\eps)$.
+Uniformity at fixed depth follows from compactness of the sphere of
+directions. Also $Q_u(x)<\infty$ by the bound on $D_\eps/\eps^2$.
+Sending $H$ to infinity gives the lower bound $\cB_*-S_u(h)$.
+Conversely any direction $u'$ and finite support variation $x'$
+give an upper bound $\cB_*+Q_{u'}(x')-L_{u',h}(x')$ on the
+corresponding limsup. Only finitely many costs change in such a trial,
+including the first normal faces above its support. By
+Lemma~\ref{lem:dense} the upper bound can be taken to be
+$\cB_*-S_{u'}(h)$ for every $u'$. This forces $u=\pm e_3$ by
+\eqref{eq:select}.
+
+At both limiting configurations all bottom components in the sign
+test have the same sign and absolute value $\sin v_0>1/2$.
+The bad set is closed. Thus no sequence of bad minimizers exists
+with $\eps\downarrow0$. Fix any sufficiently small $\eps>0$.
+The minimum on the bad set is strictly greater than $E_\eps$ by
+compactness. Choose $\delta$ smaller than this difference. If the
+truncated assertion failed along $H\to\infty$, extend the bad
+configurations arbitrarily and take a convergent subsequence. Every
+fixed partial sum at the limit is at most $E_\eps+\delta$ by
+nonnegativity. This contradicts the chosen difference.
+\end{proof}
+
+\section{Uniform comparison of partition functions}\label{sec:comparison}
+
+From now on $\eps$ is fixed as in Proposition~\ref{prop:bad}.
+Tessellate the three periodic directions by translates of the
+reference cell with lower corners $(i,j,bl)$.
+The field in \eqref{eq:wall} is invariant
+under reflections about integer $i$ and $j$ planes, and about $t=bl$.
+For example reflection in $i$ turns the positive $i$ link into a
+reversed one based one step lower in that direction. Inversion then
+cancels the parity change of $\chi_{ij}$. A $j$ link retains its
+orientation and parity. The same check applies in the other
+horizontal direction, and $h_{2bl-t}=h_t$. Consequently each cell
+is the reflected image of the reference cell. A reflection reversing
+the horizontal orientation reverses the four cyclic edge directions,
+up to permutation. This changes the common sign but preserves the
+bad event. A time reflection just reverses the three tested times.
+
+Write $T_m$ for all tangential face costs on layer $m$ and $X_m$
+for all normal face costs between $m$ and $m+1$. Here $X_{-1}$
+uses the prescribed bottom links and $X_{M-1}$ the prescribed top.
+Choose $H\ge H_0$, to be fixed independently of $L,M,\beta$, and
+split
+\begin{equation}\label{eq:split}
+ S=S_{\rm low}+S_{\rm up},\quad
+ S_{\rm low}=\sum_{m=0}^{H}(T_m+X_{m-1}),\qquad
+ S_{\rm up}=\sum_{m=H+1}^{M-1}T_m+\sum_{m=H}^{M-1}X_m .
+\end{equation}
+The first sum is the sum of the $P$ truncated cell costs. Denote
+by $Z_{\rm up}$ and $\mu_{\rm up}$ the partition function and
+probability using only $S_{\rm up}$ on the same link space.
+The variables on layer $H$ enter $X_H$ and must be retained.
+
+\begin{lemma}[A comparison uniform in depth]\label{lem:comparison}
+There are choices of $H$ and $C_1$ depending only on the fixed
+cell data such that for all sufficiently large $L,M,\beta$,
+\begin{equation}\label{eq:comparison}
+  \frac{Z}{Z_{\rm up}}\ge
+         \exp\{-\beta(E_\eps+\delta/2)P-C_1P\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give the comparison in three steps.
+
+\smallskip
+\noindent\emph{A finite surface trial.}
+On a finite cubical box in three dimensions with free boundary
+there are vertex variables $g_v$ such that
+\begin{equation}\label{eq:tree}
+ \sum_{e=(v,w)}\s(U_e g_w g_v^{-1})
+              \le C_{\rm box}\sum_{p\ \text{in the box}}\s(U_p).
+\end{equation}
+To see this, choose a rooted spanning tree and set
+$U_e=g_vg_w^{-1}$ on its edges. For each remaining edge the
+discrepancy is, up to conjugation, its tree loop. Each loop is
+a product of finitely many conjugated plaquettes and their inverses.
+For instance one can commute coordinate steps across elementary
+squares and cancel backtracks inside the box. Bi-invariance of
+chordal distance and Cauchy--Schwarz bound its squared discrepancy
+by a fixed multiple of the plaquette sum. This works also on the
+single $1\times1\times b$ cell.
+
+In an infinite-depth minimizer the tangential costs of a layer
+tend to zero. Apply \eqref{eq:tree} on a sufficiently deep layer
+$h$ to the actual tangential links, with the central factors restored.
+Keep this layer and everything below it. Above it set all tangential
+links to $1$ and use the normal links $g_v$ from $h$ to $h+1$,
+then $1$ thereafter. The cost newly paid on the joining faces is
+at most $\delta/8$, since all cell weights are bounded below by
+a positive constant. Choose $H\ge\max(H_0,h+1)$. This cell trial
+ends in identity tangential links and costs at most
+$E_\eps+\delta/8$. Reflect it across the matching planes in
+all three periodic directions. The tangential and normal links in
+a shared plane are fixed by the corresponding reflection, so the
+trials match there. Both $L$ and $L/b$ are even. This gives
+a periodic trial with $S_{\rm low}\le(E_\eps+\delta/8)P$.
+
+\smallskip
+\noindent\emph{A layer of small tangential cost.}
+Take a fixed integer $D\ge2$ and assume $M>H+D+1$. Put
+\[
+ A=\sum_{m=H+1}^{H+D-1}T_m+\sum_{m=H}^{H+D-1}X_m .
+\]
+In $\mu_{\rm up}$ condition on all links with source at layer
+$H+D$ or higher. The conditional weight on the lower variables is
+$e^{-\beta A}$. Restrict the links with sources from $H$ through
+$H+D-1$ to sufficiently small balls about $1$. Internal costs
+sum to at most $L^3$ by choosing the radii depending on $D$.
+The top crossing costs at most $6L^3$, since there are $3L^3$
+plaquettes there, each of cost at most two. The Haar volume of
+these balls is at least $\exp(-C_D L^3)$. Hence
+\[
+ \mu_{\rm up}\{A>8L^3\}\le e^{-(\beta-C_D)L^3}\le1/2
+\]
+for sufficiently large $\beta$. There is a deterministic
+$j\in\{H+1,\ldots,H+D-1\}$ for which
+\begin{equation}\label{eq:goodlayer}
+ \mu_{\rm up}\{T_j\le 8L^3/(D-1)\}\ge1/(2(D-1)).
+\end{equation}
+
+\smallskip
+\noindent\emph{Joining to the upper law.}
+On this event partition layer $j$ into boxes of side at most
+$d$ vertices, cutting intervals at multiples of $d$ and allowing a
+shorter final interval. Assume $L\ge d$. At most $6L^3/d$ links
+cross box boundaries, including period seams. Use
+\eqref{eq:tree} independently in each box, bounding each crossing
+discrepancy by two. This gives vertex values with
+\[
+ \sum_{e=(v,w)}\s(U_e g_wg_v^{-1})
+       \le (12/d+8C_d/(D-1)) L^3 .
+\]
+First choose $d$ large and then $D$ large to make this at most
+$\delta P/8$. All choices are now fixed before $L,M,\beta$ grow.
+
+Condition in $\mu_{\rm up}$ on the links with sources at layer $j$
+and higher. The event in \eqref{eq:goodlayer} is measurable there.
+Below $j$ install the surface trial through layer $H$, with identity
+tangential links from $H$ to $j-1$. Take normal links from $H$
+through $j-2$ equal to $1$ and those from $j-1$ to $j$ equal to
+$g_v^{-1}$. The final joining plaquette has cost
+$\s(g_w^{-1}U_e^{-1}g_v)=\s(U_e g_wg_v^{-1})$ by inversion and
+cyclic invariance. Thus $S_{\rm low}$ and the terms of
+$S_{\rm up}$ involving sources below $j$ cost at most
+$(E_\eps+\delta/4)P$ in total. This construction works also for
+$j=H+1$.
+
+The conditional denominator after deleting all upper-only factors
+is at most one because the remaining action is nonnegative. The
+trial can be thickened in every link below $j$ by a fixed Haar
+ball, increasing these costs by at most $\delta P/8$. This follows
+from uniform continuity of a single plaquette on the compact group
+and the fixed bound $H+D$ on the number of lower layers. The product
+of the ball volumes is at least $e^{-C'P}$. Therefore the conditional
+expectation of $e^{-\beta S_{\rm low}}$ is bounded below by
+$e^{-\beta(E_\eps+3\delta/8)P-C'P}$ on the good-layer event.
+Average and use \eqref{eq:goodlayer} to obtain \eqref{eq:comparison}.
+\end{proof}
+
+\section{From a bad cell to a contour}\label{sec:chess}
+
+Let $D$ be any collection of surface cells and let $p(D)$ denote
+the probability that all of them are bad, with no restrictions on
+the others. If $D$ is the full collection $\mathcal C$, the numerator
+of this probability is at most
+$\exp[-\beta(E_\eps+\delta)P]Z_{\rm up}$ by
+Proposition~\ref{prop:bad}. From Lemma~\ref{lem:comparison},
+increasing $\beta_0$ once,
+\begin{equation}\label{eq:all}
+                 p(\mathcal C)\le q_0^P,\qquad
+                 q_0=e^{-\beta\delta/4}.
+\end{equation}
+
+\begin{lemma}[Chessboard estimate]\label{lem:chess}
+For every $D\subset\mathcal C$ one has $p(D)\le q_0^{|D|}$.
+\end{lemma}
+\begin{proof}
+We include the argument to specify how the external field enters.
+The reflection method is standard, see \cite[\S5.3]{biskup}.
+Cut the torus by a pair of opposite cell planes perpendicular to
+one of the three periodic axes. The reflection fixes both planes.
+Conditional on all links lying in the two planes, the remaining
+variables in the two halves are independent. No elementary face
+uses off-plane links from both halves. The weight and fixed data
+are reflection invariant by the check in Section~\ref{sec:comparison}.
+Both halves have the same conditional law after reflection.
+A cell event uses only its closed cell and is sent to the
+corresponding event on reflection. Thus conditional independence
+followed by Cauchy--Schwarz over the plane variables gives
+\[
+              p(D)^2\le p(D_+)p(D_-),
+ \qquad |D_+|+|D_-|=2|D|,
+\]
+where $D_\pm$ copies the cells from one half to the other by reflection.
+
+Maximize $p(D)q_0^{-|D|}$ over the finite set of all markings.
+Among maximizers choose one with the fewest neighboring pairs of
+cells having different marks. If the maximum exceeds one, the marking
+is nonconstant by \eqref{eq:all}. Cut across a pair with different
+marks. Both reflected markings are maximizers. In their two interface
+counts, all edges within the halves count twice altogether and
+edges across the two cutting planes contribute zero. This is strictly
+less than twice the original count, a contradiction.
+\end{proof}
+
+\subsection{Interfaces on the three-dimensional array}
+
+Two adjacent good cells agree in the sign $m_u$. Across a horizontal
+step their common oriented edge is reversed and the parity factor
+changes sign. Across a step in $l$ they share a horizontal square
+at the common endpoint time with the same orientation. Fill the
+zero signs temporarily with $+1$, and mark each nearest-neighbor
+edge of $\mathcal C$ whose filled signs differ. Every marked edge
+has a bad endpoint.
+
+Group the marked edges into components by declaring two edges
+adjacent when they lie on a common elementary square. Equivalently
+the dual faces in each interface are joined along edges. Each square
+contains an even number of marked edges and all such edges on the
+square are in a common component. We call the number of edges in
+one component its area.
+
+\begin{lemma}[Small interfaces]\label{lem:small}
+Each component $\Gamma$ of area $s<L^2/2$ is the edge boundary of
+a set $D_\Gamma\subset\mathcal C$ with
+$|D_\Gamma|\le 8s^{3/2}$.
+If there is no component of area at least $L^2/2$, the filled signs
+are constant outside $\bigcup_\Gamma D_\Gamma$.
+\end{lemma}
+\begin{proof}
+For each of the three axes the intersection parity of $\Gamma$ with
+a full coordinate line is the same on all parallel lines, by adding
+the square parities on the strip between neighboring lines.
+There are at least $L^2/2$ disjoint lines in any direction, so each
+parity must be zero. Consequently the parity of $\Gamma$ along any
+path depends only on its endpoints. One can commute coordinate steps
+by elementary squares, cancel backtracks and erase full periods.
+Path parity from a fixed origin gives a binary function whose
+disagreement edges are exactly $\Gamma$. Choose $D_\Gamma$ to be
+its smaller level set, breaking ties arbitrarily.
+
+Let $v=|D_\Gamma|\le P/2$, let $L_i$ be the three side lengths of
+$\mathcal C$, and let $N_i$ be the number of lines parallel to axis
+$i$ meeting $D_\Gamma$. A partially occupied line costs at least
+two boundary edges, and at most $v/L_i$ lines are full. Thus
+$N_i\le s/2+v/L_i$. Also $v^2\le N_1N_2N_3$ by the
+Loomis--Whitney inequality. Indeed, with $f_1(y,z),f_2(x,z),f_3(x,y)$
+the three projection indicators, bound $v$ by the sum of the product
+of these indicators. Cauchy--Schwarz first in $z$ and then in $(x,y)$
+bounds this sum by $\sqrt{N_1N_2N_3}$. Therefore
+\[
+ v^{2/3}P^{1/3}\le sL/2+v,\qquad
+ (1-2^{-1/3})P^{1/3}v^{2/3}\le sL/2.
+\]
+As $P=L^3/2$, this gives the claimed bound. Finally, multiplying the
+filled sign by $-1$ on each $D_\Gamma$ removes every disagreement,
+since the component edge sets are disjoint. The graph is connected,
+which proves the last assertion.
+\end{proof}
+
+\subsection{Counting the interfaces}
+
+A prescribed family of distinct components of total area $s$
+has probability at most
+\begin{equation}\label{eq:family}
+                    (2q_0^{1/6})^s.
+\end{equation}
+Indeed, there are at most $2^s$ choices of one bad endpoint per edge
+and at least $s/6$ different chosen sites in every choice. Apply
+Lemma~\ref{lem:chess}. Overlapping edge sets cannot occur as
+distinct components, so the bound covers those families as well.
+
+There are at most $3P\,12^{2s}$ possible components of area $s$.
+Each edge has at most twelve neighbors in the chosen adjacency.
+Starting from one of $3P$ edges, a traversal of a spanning tree of a
+connected set takes $2(s-1)$ steps. Put
+$\zeta=2\cdot12^2 q_0^{1/6}$.
+For all sufficiently large $\beta$ we have
+$\zeta\le e^{-\delta\beta/48}<1/2$. The probability of at least one
+component of area $\ge L^2/2$ is thus at most
+\begin{equation}\label{eq:large}
+                3P\sum_{s\ge L^2/2}\zeta^s
+                     \le C e^{-c\beta L^2}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order}]
+For a given $l$, reflection $t\mapsto 2bl+b-t$ reverses $c_1$
+and preserves $c_2$. Combine this with conjugation by $e_2$, which
+changes the signs of the $e_1$ and $e_3$ components and preserves
+the $e_2$ component. This transformation fixes the specified exterior
+and preserves the law. It exchanges the signs at the given $l$
+and permutes the time cells of each slab while reversing all their
+signs. Hence $\E_\mu m_u=\E_\mu J_a=0$. Also
+$\Prb_\mu\{m_u=0\}\le q_0$.
+
+If the filled signs at two cells differ and all interfaces are small,
+one of the cells belongs to some $D_\Gamma$. For a fixed cell in
+$D_\Gamma$ there is a boundary edge within graph distance
+$|D_\Gamma|$ of that cell, by a shortest path out of the set.
+Thus for a given area $s$ at most $C(1+s^{3/2})^3$ starting edges
+are needed in the traversal bound for interfaces enclosing that cell.
+By \eqref{eq:family} the sum of the probabilities over these
+possibilities is at most $C\sum_{s\ge1}(1+s^{3/2})^3\zeta^s$.
+Together with \eqref{eq:large} and the probability of a zero sign
+at either cell, this proves \eqref{eq:order}.
+
+For the slab estimate, let $N$ be the number of bad cells and let
+$Y$ be the sum of $s^{3/2}$ over the small components present.
+In the absence of large interfaces, all original signs agree and
+are nonzero except possibly at $N+8Y$ cells. Consequently the
+event $J_0J_1\ne1$ requires a large interface, $N\ge P/64$, or
+$Y\ge P/512$. Indeed outside these three events fewer than $P/32$
+cells can be exceptional, less than half of either slab.
+
+Let $\lambda=\delta\beta/(96L)$. Expand $e^{\lambda N}$ as the
+product $\prod_{u}(1+(e^\lambda-1)\mathbf1_{\{u\ {\rm bad}\}})$.
+Applying Lemma~\ref{lem:chess} to every term gives
+\[
+ \log \E_\mu e^{\lambda N}\le Pq_0(e^\lambda-1)
+                \le P\lambda q_0 e^\lambda .
+\]
+Similarly expand the product over all possible small components
+with factor $1+(e^{\lambda s^{3/2}}-1)\mathbf1_{\{\Gamma\ {\rm present}\}}$.
+For each joint term use \eqref{eq:family}, extend the resulting
+product bound to every family and use $\log(1+x)\le x$. The count
+of possible components then gives
+\begin{align*}
+ \log \E_\mu e^{\lambda Y}
+ &\le 3P\sum_{1\le s<L^2/2}\zeta^s
+                (e^{\lambda s^{3/2}}-1)\\
+ &\le 3P\lambda\sum_{s\ge1}s^{3/2} e^{-\delta\beta s/96}.
+\end{align*}
+Here $s^{3/2}\le Ls$ on the original range and
+$e^x-1\le xe^x$ for $x\ge0$. Both logarithms are at most
+$P\lambda/1024$ when $\beta$ is sufficiently large, uniformly in
+$L$. Markov's inequality now bounds the probability of either
+exceptional count by $2\exp(-P\lambda/1024)$. Since $P=L^3/2$,
+this and \eqref{eq:large} prove \eqref{eq:majority}.
+\end{proof}
+
+\subsection{Distinct states with a fixed wall}
+
+\begin{corollary}\label{cor:states}
+Fix the exterior \eqref{eq:wall} and any sufficiently large finite
+$\beta$. There are at least two infinite-volume Gibbs states on
+the half-space $m\ge0$, with tangential coordinates in $\Z^3$.
+The same holds with the upper wall retained at any fixed
+$M\ge M_0$. The bottom signs in the two states have expectations
+at least $1-Ce^{-c\beta}$ and at most $-1+Ce^{-c\beta}$,
+respectively.
+\end{corollary}
+\begin{proof}
+Let $L\to\infty$ along multiples of four, with $M\to\infty$ for the
+half-space or $M$ fixed for the slab. In separate sequences condition
+on $m_{v_L}=+1$ and $m_{v_L}=-1$ at the remote cell
+$v_L=(L/2,0,0)$. The conditioning events have probabilities bounded
+below by $(1-q_0)/2$. By compactness on finite sets of links and
+diagonal extraction there are local weak limit points for both
+sequences.
+
+For any fixed finite set of links the conditioning event is exterior
+eventually. Thus the usual finite conditional identity holds there,
+with the prescribed exterior and the local Wilson density on the set.
+Integration of a continuous local function against this kernel is
+continuous in the finitely many relevant exterior variables, by
+compactness and strict positivity of the denominator. The identity
+passes to the limit and extends from continuous cylinder functions
+to bounded measurable functions by the monotone class theorem.
+This proves the Gibbs property. The thresholds in the signs are
+Haar null on individual links and hence null in these limits by the
+conditional identity. Therefore their expectations pass to the
+limit as well. The two claimed estimates follow from
+\eqref{eq:order} after dividing the disagreement probability by
+the lower bound on the conditioning probabilities. They separate
+the states for large enough $\beta$.
+\end{proof}
+
+\section{Consequences and limits}\label{sec:scope}
+
+For clarity we give one direct application to conditional correlations.
+This uses only an elementary counting estimate and is independent
+of the sharper finite-size constants of \cite{boundary}.
+Take an integer $\ell\ge3$, and choose $K>2\ell+2$ even.
+For $j=1,2,3$ consider rectangles with physical side lengths
+\begin{equation}\label{eq:rectangles}
+         5r \ \times\ (3r)^j\ \times\ ((2\ell+1)r)^{3-j},
+\end{equation}
+where powers indicate repeated directions. Positive links belong
+to the rectangle by source. Use the Wilson law conditional on
+arbitrary fixed exterior links. The two wings in the direction of
+length $5r$ each have width $2r$, with a strip of width $r$
+between them. Define $\rho_j$ as the supremum, over exterior
+values and wing functions $f_1,f_2$ of mean zero and unit variance,
+of $|\E(\overline f_1 f_2)|$. The strip variables are integrated
+out. Rotations of the shapes are allowed. Let
+\[
+ \gamma=\prod_{j=1}^3(1-2\rho_j)_+,\qquad
+ d=1-2/\ell,\qquad
+ A=1-d+\sum_{k=1}^3 2^k\binom3k
+                   |(1-1/\ell)^k-d|.
+\]
+
+\begin{corollary}\label{cor:rho}
+With these conventions the fundamental $\SU(2)$ measure satisfies
+\begin{equation}\label{eq:threshold}
+                 \gamma\le A
+\end{equation}
+for all sufficiently large $n,\beta$. The same thresholds work
+for every $r\ge1$ and $\ell\ge3$. In particular a common bound
+$\rho_j\le\rho<1/2$ for all three shapes, uniform in arbitrarily
+large $\ell$ and all exteriors, is impossible in the limit.
+\end{corollary}
+\begin{proof}
+For a cube $C$ of $\ell^3$ adjacent block indices on the tube let
+$\mathcal H_C=\sum_{z\in C}(I-E_z)$. Its domain of updates is a
+box of physical side $(2\ell+1)r$ in the three periodic directions
+and width $3r$ in the normal direction. There is no winding through
+the box or its nearest exterior since $K>2\ell+2$. Each smaller
+conditional rectangle used below can thus be realized with fixed
+exterior data in the ordinary four-dimensional lattice.
+
+Assume $\gamma>0$. Split the update domain along the first periodic
+axis into $\ell$ slabs of width $3r$ at step $2r$. Denote their
+conditional expectation complements by $p_i$. On fixing the
+exterior of the union of an adjacent pair, the conditional expectation
+ranges on the centered space consist of functions of the two
+exclusive wings. Their maximal correlation is at most $\rho_1$.
+For the two projections onto these centered subspaces the norm
+of their sum is at most $1+\rho_1$. Indeed the map sending a pair
+of vectors in the two subspaces to their sum has squared norm at
+most $1+\rho_1$, and its product with its adjoint is the sum of
+projections. Thus the nonzero spectrum of $p_i+p_{i+1}$ lies
+above or at $1-\rho_1$, so
+\[
+ p_ip_{i+1}+p_{i+1}p_i\ge-\rho_1(p_i+p_{i+1}).
+\]
+Nonadjacent slabs are disjoint with no common interaction, so their
+projections commute. Squaring the sum of $p_i$ now gives at least
+$(1-2\rho_1)\sum_i p_i$. The kernel on the update domain at fixed
+exterior consists of constants, since the density is strictly
+positive with respect to product Haar measure and the slabs cover
+the domain. Equivalently the sum dominates $1-2\rho_1$ times the
+complement of conditional expectation over the full domain.
+Apply the same argument inside each slab along the second and
+then the third periodic axis. The remaining shapes are precisely
+$j=2,3$ in \eqref{eq:rectangles}. This gives
+$\mathcal H_C^2\ge\gamma\mathcal H_C$.
+
+Sum over all translates and divide by $\ell^3$. For a displacement
+$s$ of two blocks, using shortest periodic coordinates, the ordered
+pair weight is $c_s=\prod_{\nu=1}^3(1-|s_\nu|/\ell)_+$.
+For $\|s\|_\infty\ge2$, $c_s\le d$ and the two projections commute
+with nonnegative product. At each other displacement the real part
+of the sum of pair inner products in a vector $f$ is bounded in
+absolute value by $\langle f,\mathcal H f\rangle$ by
+Cauchy--Schwarz. Thus
+\[
+ \gamma\mathcal H\le\ell^{-3}\sum_C\mathcal H_C^2
+                    \le d\mathcal H^2+A\mathcal H .
+\]
+Again the full kernel consists of constants. The spectral theorem
+and \eqref{eq:gap} give $\gamma\le A+dC'e^{-c'\beta L^2}$. The quantities on the left
+and $A$ are independent of $K$. Sending the even period parameter
+$K$ to infinity at fixed $n,\beta,r,\ell$ gives \eqref{eq:threshold}. Finally $A=16/\ell-12/\ell^2+8/\ell^3$ for $\ell\ge3$.
+\end{proof}
+
+At fixed sufficiently large $n,\beta$, Corollary~\ref{cor:rho} gives
+\[
+ \liminf_{\ell\to\infty}\max_{1\le j\le3}\rho_j\ge\tfrac12 .
+\]
+Using essential suprema over the finitely many exterior links
+involved in each test would give the same conclusion whenever their
+law has full support. Indeed, a strict violation witnessed by two
+functions is preserved after approximating them by continuous
+functions, then recentering and normalizing. For continuous functions
+the resulting correlation depends continuously on the exterior,
+since the Wilson density is strictly positive and continuous.
+A nonempty open set of exterior values then witnesses the violation.
+
+The surface exteriors in \eqref{eq:wall} are highly structured
+and vary at the microscopic scale. This argument gives no positive
+lower bound on their probability in a periodic vacuum. It therefore
+allows estimates for typical exteriors and estimates after averaging
+over boundaries. The actual vanishing estimate concerns the
+conditional block dynamics on a tube. It makes no assertion about
+a vanishing energy in the physical transfer spectrum of an
+infinite-volume vacuum. In particular the continuum Yang--Mills
+existence and mass gap question \cite{jw} remains open here.
+
+\subsection{Computational checks}
+
+The companion directory \path{checks/surface} includes algebraic
+and numerical tests for the four-period pattern, face weights,
+symmetries, the endpoint remainder, the quadratic form, the
+two polarizations and finite interface geometry. The finite computations do not certify the
+compactness arguments, the uniform comparison of partition
+functions or the limiting claim. In this proof $\eps$ and $\delta$
+are chosen by existence arguments. No numerical entrance value
+of $\beta$ is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{wilson}
+K.~G. Wilson, \href{https://doi.org/10.1103/PhysRevD.10.2445}{Confinement of
+quarks}, \emph{Phys. Rev. D} \textbf{10} (1974), 2445--2459.
+
+\bibitem{biskup}
+M.~Biskup, \href{https://arxiv.org/abs/math-ph/0610025}{Reflection positivity
+and phase transitions in lattice spin models}, arXiv:math-ph/0610025.
+
+\bibitem{boundary}
+\emph{Boundary order obstructs a uniform block criterion for Wilson measures},
+companion research draft in this repository, \path{notes/boundary.tex}.
+
+\bibitem{jw}
+A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute, Millennium Prize
+problem description.
+\end{thebibliography}
+\end{document}

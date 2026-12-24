@@ -1,0 +1,389 @@
+\section{An embedded two-dimensional block}\label{sec:embedding}
+
+The preceding center-flux arguments are self-contained. We give a
+different argument covering the fundamental action of every
+$\SU(N)$, including $N=3$. This section uses the two-dimensional
+matrix calculation in the companion research draft \cite{surface}.
+We specify the inputs and the projection to which they apply.
+In particular there is no appeal to a block-gap result from the
+companion draft.
+
+\begin{theorem}\label{thm:embedded}
+Let $N\ge2$ and let $G$ be a closed subgroup of $\SU(N)$
+containing
+\[
+    K_0=\{\iota(U)=\operatorname{diag}(U,I_{N-2}) : U\in\SU(2)\}.
+\]
+Use $s_N(W)=1-N^{-1}\Re\tr W$ on $G$.
+Then, using the two-dimensional cell estimates specified below,
+the conclusion of Corollary~\ref{cor:cross} holds for $G$.
+The constants may depend on $G$ and $N$.
+\end{theorem}
+
+This includes the defining representation of the compact symplectic
+group $\mathrm{Sp}(d)$ in a symplectic basis grouped in two by two
+blocks. A unitary preserving the symplectic form preserves its
+top exterior power, so it has determinant one. Conversely a special
+unitary on the first plane alone preserves the area form of that
+plane and fixes the remaining planes, giving the required subgroup.
+
+\subsection{The reference cell and the input from two dimensions}
+
+Write $e_1,e_2,e_3$ for imaginary unit quaternions in the standard
+two by two representation, with $e_1e_2=e_3$. In the notation
+$(x,y,t,k)$ of the tube, take $L$ divisible by four and use
+at $k=-1$ the embedded exterior of \cite[\S1]{surface},
+\begin{align}
+ \chi_{xy}&=(-1)^{x+y},\qquad
+ h_t=e_1\cos(\pi t/2)+e_2\cos(\pi t),\nonumber\\
+ A_x(x,y,t)&=\iota\big((-1)^y\exp(\varepsilon\chi_{xy} h_t)\big),
+ \qquad
+ A_y(x,y,t)=\iota\big(\exp(-\varepsilon\chi_{xy} h_t)\big),
+ \qquad A_t=I .\label{eq:embedwall}
+\end{align}
+Write $A^0$ for these links at $\varepsilon=0$.
+Cells have widths $1,1,2$ in $x,y,t$, based at $(x,y,2l)$.
+On their two-dimensional horizontal squares use the four signed
+edges in cyclic order starting in the positive $x$ direction.
+
+On the reference cell based at zero, transport the frames to
+make internal normal links identities. The bottom frames are
+unchanged. This evaluates the costs on a finite or infinite
+cell and uses no change of variables in the integral.
+Denote the actual horizontal links by $U_{m,j,t}$, with
+$m\ge0$ the depth and $j=1,\ldots,4$ the position in circuit
+order. Use $U_{-1,j,t}=A_{j,t}$ for the corresponding oriented
+exterior link. Write $B_{m,v,t}$ for the time link at vertex $v$
+of the square, with $B_{-1,v,t}=I$. Set
+\[
+ F_{m,t}=\prod_{j=1}^4 U_{m,j,t},
+ \qquad D_{m,j,t}=U_{m,j,t} B_{m,v',t}
+                      U_{m,j,t+1}^{-1}B_{m,v,t}^{-1}
+\]
+for the edge from $v$ to $v'$. At zero perturbation
+$F_{-1,t}=\iota(-I_2)$. In particular this matrix need not be
+central in the ambient group. We always multiply the actual
+links in order.
+
+Write $\langle f\rangle_w=\tfrac12 f(0)+f(1)+\tfrac12 f(2)$.
+Scale the cost by $N/2$, putting
+$d(W)=(N/2)s_N(W)=\tfrac14\tr[(W-I)^*(W-I)]$.
+The cell energy through level $H$ is
+\begin{align}
+ \mathcal E_{\varepsilon,H}(X)=\sum_{m=0}^H\Bigg[
+ &\left\langle d(F_{m,t})+\frac12\sum_j
+         d(U_{m,j,t}U_{m-1,j,t}^{-1})\right\rangle_w \nonumber\\
+ &+\sum_{t=0}^1\left(\tfrac12\sum_j d(D_{m,j,t})
+       +\tfrac14\sum_v d(B_{m,v,t}B_{m-1,v,t}^{-1})\right)
+       \Bigg].\label{eq:embedcost}
+\end{align}
+Let $\mathcal E_\varepsilon$ be the monotone infinite sum.
+On $K_0$ this agrees exactly with the cell functional of
+\cite[\S2]{surface}, since $d(\iota(U))=1-\tfrac12\Re\tr U$.
+We use the following inputs from that calculation.
+
+\begin{enumerate}
+\item Let $f_0(a)=1-\cos a$ and let $a_m^*$ minimize
+\[
+ E_*=\min_{a_{-1}=\pi,\ 0\le a_m\le\pi}
+   \sum_{m\ge0}\big[f_0(a_m)+2f_0((a_{m-1}-a_m)/4)\big].
+\]
+Put $v_m=(\pi-a_m^*)/4$, $\eta_m=v_m-v_{m-1}$,
+$p_{m-1}=\tfrac12\sin\eta_m$.
+By \cite[Lemma 2.1]{surface} the angles $a_m^*$ decrease
+strictly to zero, $a_0^*<1/2$, and
+$\sin a_m^*=p_{m-1}-p_m$.
+For $u$ a unit imaginary quaternion let $X_*(u)$ have
+$U_{m,j,t}=A^0_j\iota(\exp(v_m u))$ and $B_{m,v,t}=I$.
+Its unperturbed energy is $2E_*$.
+\item For the restricted functional on $K_0$,
+\cite[Lemma 2.2]{surface} gives distance at most
+$C_H\sqrt{R_H}$ from some $X_*(u)$ through any fixed depth
+$H$. The remainder $R_H$ used there is the restriction
+of \eqref{eq:embedrest} below.
+\item Write the bottom perturbation as
+$\mathcal E_{\varepsilon,H}-\mathcal E_{0,H}
+=-\varepsilon O+\varepsilon^2 B+O(\varepsilon^3)$, using $O,B$
+for functions of the bottom links. On $X_*(u)$ one has
+$O=0$, $B=B_*$ independent of $u$.
+Write $L_u$ for the differential of $O$ and $Q_{u,H}$
+for half the Hessian of $R_H$ there.
+On tangents within $K_0$, the response
+\begin{equation}\label{eq:embedresponse}
+ S_u=\sup_x\big\{L_u(x)-\sup_H Q_{u,H}(x)\big\}
+\end{equation}
+is finite and equals its supremum on finite-depth-support
+tangents. The only maximizing directions of $S_u$ over the
+unit sphere are $\pm e_3$. These are the finite-support
+and polarization results in \cite[\S3, especially Lemma 3.1
+and the two polarization bounds]{surface}.
+\end{enumerate}
+
+The issue is whether leaving $K_0$ can lower the energy or
+increase the response. We address it on the entire ambient
+$\SU(N)$. The same lower bounds then hold on $G$, and the
+comparison configurations in $K_0$ remain available.
+
+\subsection{A two-column distance and an exact remainder}
+
+Let $J$ consist of the first two coordinate columns of $I_N$,
+and write $b_i$ for the standard basis vectors of $\mathbb C^N$.
+Use the angle
+\[
+  \mathfrak a(V,W)=\arccos\big(\tfrac12\Re\tr(J^*V^*WJ)\big).
+\]
+It is the spherical distance between $VJ/\sqrt2$ and $WJ/\sqrt2$
+for the real Frobenius inner product. For unitary $V,W$,
+\begin{equation}\label{eq:columns}
+   d(VW^{-1})= f_0(\mathfrak a(V,W))
+              +\tfrac14\sum_{i=3}^N\norm{(V-W)b_i}^2 .
+\end{equation}
+In this equation the norm on column vectors is Euclidean.
+
+At zero perturbation put $a_{m,t}=\mathfrak a(I,F_{m,t})$.
+Thus $a_{-1,t}=\pi$. Compare the two consecutive circuits by
+replacing the four links in order from left to right, using
+$P_j$ for the product after $j$ replacements at fixed $m,t$.
+Then $P_0=F_{m-1,t}$, $P_4=F_{m,t}$. With
+$d_{m,j,t}=\mathfrak a(P_{j-1},P_j)$,
+\[
+  \sum_j d_{m,j,t}-a_{m-1,t}+a_{m,t}\ge0 .
+\]
+Equation~\eqref{eq:columns} applies to each replacement:
+the left side is exactly $d(U_{m,j,t}U_{m-1,j,t}^{-1})$
+by bi-invariance of the full chord distance. On the right the
+last sum controls the differences on columns of the common
+suffix. In particular no right invariance of $\mathfrak a$
+is required.
+
+Use the corrected remainder
+\begin{equation}\label{eq:embedrest}
+   R_H(X)=\mathcal E_{0,H}(X)-\mathcal E_{0,H}(X_*(u))
+              +p_H\langle a_{H,t}-a_H^*\rangle_w .
+\end{equation}
+The subtracted energy is independent of $u$. Put
+$D(y,z)=f_0(y)-f_0(z)-\sin z\,(y-z)$.
+For $0\le y\le\pi$, $0\le z\le\pi/4$,
+$D(y,z)\ge c_0(y-z)^2$ with $c_0>0$.
+Indeed the tangent inequality is strict away from $y=z$
+by the sign changes of $\sin y-\sin z$ and the positive
+endpoint margin $1+\cos z-(\pi-z)\sin z$ at $\pi$.
+After division by $(y-z)^2$ use compactness, filling the
+diagonal value by $\tfrac12\cos z$.
+
+In the first line of \eqref{eq:embedcost} apply
+\eqref{eq:columns} to the face and the four replacements.
+Keep the nonnegative omitted-column terms with their original
+weights. Replace the corresponding angular part by
+\begin{align*}
+  D(a_{m,t},a_m^*)+\tfrac12\sum_j D(d_{m,j,t},\eta_m)
+        +p_{m-1}\left(\sum_jd_{m,j,t}-a_{m-1,t}+a_{m,t}\right).
+\end{align*}
+Leave the second line unchanged. The resulting sum is exactly
+$R_H$, since the linear terms telescope by
+$\sin a_m^*=p_{m-1}-p_m$ and $4\eta_m=a_{m-1}^*-a_m^*$.
+For the comparison configuration the angular costs agree with
+the two-dimensional ones, and the omitted columns are constant.
+We conclude
+\begin{equation}\label{eq:embedmon}
+     0\le R_H\uparrow\mathcal E_0-2E_* .
+\end{equation}
+
+\subsection{Coercivity transverse to the subgroup}
+
+For fixed $H$ and small $R_H$, the time links satisfy
+$B_{m,v,t}=I+O_H(\sqrt{R_H})$ by their normal differences.
+For a horizontal link let $W$ be its old suffix in the
+replacement comparison. Equation~\eqref{eq:columns} gives
+\[
+ \norm{(U_{m,j,t}-U_{m-1,j,t})W b_i}
+     \le C\sqrt{R_H},\qquad 3\le i\le N .
+\]
+At $m=0$ the suffix fixes those columns. Inductively at
+each subsequent level its action on them differs from the
+identity by $O_H(\sqrt{R_H})$. This proves
+$U_{m,j,t} b_i=b_i+O_H(\sqrt{R_H})$ for all the omitted columns.
+Each link is therefore within $O_H(\sqrt{R_H})$ of $K_0$.
+Indeed the analogous row estimate follows by applying the inverse,
+and the leading block has determinant $1+O_H(\sqrt{R_H})$ by
+the full determinant constraint. Its polar unitary followed
+by a scalar phase correction gives the required two by two
+special unitary matrix.
+
+For simultaneous symmetries of all cell variables, take conjugations
+by $\operatorname{diag}(I_2,V)$, $V\in U(N-2)$, and the map
+\begin{equation}\label{eq:embedinv}
+ W\longmapsto D_0\overline W D_0^{-1},
+ \qquad D_0=\operatorname{diag}
+   \left(\begin{pmatrix}0&1\\-1&0\end{pmatrix},I_{N-2}\right).
+\end{equation}
+These fix $K_0$ pointwise and preserve $R_H$ and the perturbation
+for all $\varepsilon$, including the first-two-column real trace.
+Their compact closure acts orthogonally. The common fixed tangent
+space at the identity is exactly $\mathfrak k_0=\operatorname{Lie} K_0$.
+The unitary conjugations remove the off-diagonal blocks and force
+the last block to be an imaginary scalar. The last symmetry removes
+that scalar, and the leading block is then traceless.
+The assertions for $N=2$ hold directly.
+
+For each link near $K_0$, write it as $Y\exp Z$ with $Y\in K_0$
+and $Z\perp\mathfrak k_0$ in $\mathfrak{su}(N)$.
+These local coordinates follow from the inverse function theorem
+and can be chosen with $\norm Z\le C\operatorname{dist}(Y\exp Z,K_0)$
+by compactness. Use $Y$ also for the resulting cell configuration
+in $K_0$. For fixed $H$, $R_H$ is uniformly smooth in a neighborhood
+of the configurations with small $R_H$. In fact its only angle
+outside the trace costs is the endpoint in \eqref{eq:embedrest},
+and $a_{H,t}=a_H^*+O(\sqrt{R_H})$ stays inside $(0,\pi)$.
+At $Y$ the differential kills all normal directions by the
+symmetries above. Taylor expansion therefore gives
+$R_H(Y)\le R_H(X)+C_H R_H(X)$.
+The restricted coercivity estimate now gives, at every fixed depth,
+\begin{equation}\label{eq:embedclose}
+        \operatorname{dist}(X,X_*(u))\le C'_H\sqrt{R_H(X)}
+\end{equation}
+for some direction $u$, in any fixed product matrix norm.
+
+\subsection{Response and selection}
+
+Let $\Pi$ be the orthogonal projection onto the tangents of
+$K_0$, using left translation on each link. It is the average
+over the compact symmetry group above, acting simultaneously
+on all links. The Hessian of $R_H$ at $X_*(u)$ is positive
+semidefinite by \eqref{eq:embedmon}. Symmetry and convexity give
+\begin{equation}\label{eq:embedproj}
+   L_u(\Pi x)=L_u(x),\qquad
+   Q_{u,H}(\Pi x)\le Q_{u,H}(x)
+\end{equation}
+for every tangent in the full special unitary group. Also
+$Q_{u,H}\le Q_{u,H+1}$ on restrictions by the nonnegative
+increments of $R_H$. Hence the response of the full tangent
+problem is exactly \eqref{eq:embedresponse}.
+Only the two-dimensional subspace calculation of the companion
+draft is used to evaluate it.
+
+For completeness we pass from this calculation to actual
+minimizers in $G$. They exist by compactness of the countable
+product and lower semicontinuity. The minimum $E_\varepsilon$
+is finite by the trial $X_*(u)$. For minimizers $X_\varepsilon$,
+$D_\varepsilon=\mathcal E_0(X_\varepsilon)-2E_*$ tends to
+zero since the change in energy is uniformly $O(\varepsilon)$.
+Only the boundary normal faces change, and the expansion in
+$O,B$ is uniform. By \eqref{eq:embedclose} at depth zero
+and $O(X_*(u))=0$,
+\[
+ 0\le D_\varepsilon\le C\varepsilon\sqrt{D_\varepsilon}
+                          +C\varepsilon^2 .
+\]
+Thus $D_\varepsilon=O(\varepsilon^2)$ for $\varepsilon\downarrow0$.
+Choose the direction $u_\varepsilon$ at depth zero.
+It works with $O_H(\varepsilon)$ error at every fixed depth,
+since two choices can be compared on one bottom link and
+$\sin v_0>1/2$.
+
+Along a subsequence let $u_\varepsilon\to u$ and take the scaled
+differences from $X_*(u_\varepsilon)$, divided by $\varepsilon$,
+to a tangent $x$ on every finite set of layers by diagonal
+extraction. For fixed $H$, \eqref{eq:embedmon} and Taylor
+expansion give
+\[
+ \liminf\frac{E_\varepsilon-2E_*}{\varepsilon^2}
+     \ge B_*+Q_{u,H}(x)-L_u(x).
+\]
+The finite-depth quadratic costs are uniformly bounded by the
+bound on $D_\varepsilon/\varepsilon^2$ after taking the limit.
+Taking $H$ to infinity and applying \eqref{eq:embedproj} bounds
+the liminf below by $B_*-S_u$.
+Conversely, for any $u'$ each finite-support tangent in $K_0$
+gives the corresponding upper bound for the limsup by varying
+only finitely many links. Expand through one layer beyond the
+support so the endpoint correction is unchanged. By the
+finite-support assertion of \cite[\S3]{surface} the limsup is
+at most $B_*-S_{u'}$ for every $u'$.
+Thus $u=\pm e_3$. No Taylor expansion uniform in the depth
+has been used.
+
+\subsection{From the selected directions to the tube}
+
+\begin{proof}[Proof of Theorem~\ref{thm:embedded}]
+For any of the twelve bottom horizontal links on the three
+time levels of a cell, in the cyclic orientation, use the number
+\[
+ \tfrac12\Re\tr\left(e_3^* J^*(A_j^0)^{-1} U_{0,j,t} J\right).
+\]
+A cell is good with sign $\sigma=+1$ when all twelve exceed
+$1/4$, or with sign $\sigma=-1$ when all are below $-1/4$.
+It is bad otherwise. Reversing an edge negates the number,
+since $A^0_j$ is scalar on the first block and $e_3$ is
+skew-Hermitian. On $X_*(\pm e_3)$ the numbers are all
+$\pm\sin v_0$. The preceding selection implies that all minimizers
+are good for every sufficiently small fixed $\varepsilon>0$.
+The bad set is closed. Hence some $\delta>0$ and $H_0$ give
+energy at least $E_\varepsilon+\delta$ on bad cells at
+every truncation $H\ge H_0$. Otherwise compactness gives a
+bad limit configuration of energy strictly below the minimum on
+the bad set, by taking $\delta$ smaller than its separation from
+$E_\varepsilon$ and using nonnegativity of the costs.
+
+We recall how the uniform comparison of \cite[\S4]{surface}
+applies. There are $P'=L^3/2$ cells. Their truncated energies
+sum to $(N/2)\sum_{m=0}^H(T_m+X_{m-1})$, where $X_{-1}$ is the
+bottom exterior cost. Reflections through integer $x,y$ planes
+and even $t$ planes preserve \eqref{eq:embedwall}. On a
+reversed horizontal edge inversion cancels the change of parity
+of its starting index, and $h_{4l-t}=h_t$.
+All these identities hold inside the embedded subgroup.
+
+An infinite-depth minimizer has tangential face costs tending
+to zero. On a sufficiently high layer of the single cell, use
+the tree comparison from \eqref{eq:tree} without seams to join
+its tangential links to an identity layer for cost below
+$\delta/8$ in the scaled units. In detail, take the tree
+vertex elements at that layer as the outgoing normal links,
+then set the new tangential links to $I$. Each crossing face
+pays the corresponding pure-gauge discrepancy, controlled by
+the tangential costs of the layer. Reflect the resulting finite
+trial across the cell planes, with identity layers above through
+a fixed $H\ge H_0$. Links in shared planes are fixed under
+reflection so the trials match. This costs at most
+$(E_\varepsilon+\delta/8)P'$.
+
+Remove the lower-layer terms through $H$ to define an upper
+partition function. The conditional argument of
+Lemma~\ref{lem:comparison} starting now at layer $H$ applies to
+this upper law. Among $D-1$ layers directly above $H$ one
+has tangential cost at most $8L^3/(D-1)$ in the original units
+with probability at least $1/(2(D-1))$. Use \eqref{eq:tree}
+on that layer, with $b_0$ first and then $D$ large, to join
+the reflected trial to it by intervening identity layers for
+scaled cost at most $\delta P'/8$. Thickening all lower links
+by small Haar neighborhoods increases the scaled cost by at
+most $\delta P'/8$ and costs at most $CP'$ in log volume.
+These steps require only bi-invariance of the chord distance,
+compactness of $G$, and the fixed bound on the number of lower
+layers. As in \eqref{eq:compare}, the ratio of full to upper
+partition functions is at least
+\[
+ \exp\left[-(2\beta/N)(E_\varepsilon+\delta/2)P'-C'P'\right].
+\]
+All cells bad costs at least $(E_\varepsilon+\delta)P'$ in
+scaled units. Therefore the same marking argument as in
+Lemma~\ref{lem:chess} gives the probability bound $q^{|X|}$
+for any set $X$ of bad cells with $q=\exp[-\beta\delta/(2N)]$
+for sufficiently large $\beta$.
+
+In a fixed time cell layer $l$ use $m=\chi_{xy}\sigma$,
+with zero on bad cells. The common edge between good neighbors
+is reversed, so neighboring nonzero $m$'s agree.
+Reflection $t\mapsto4l+2-t$ combined with conjugation by
+$\iota(e_2)$ preserves \eqref{eq:embedwall} and the law.
+It flips the $e_1$ component of $h$ twice, keeps its $e_2$
+component, and negates the $e_3$ test after exchanging the
+endpoint times. Thus it reverses the signs in this layer.
+The local estimates \eqref{eq:contour} and \eqref{eq:smallgap}
+apply here with this $q$, since the source spans $1,1,2$
+meet at most eight blocks for $rn\ge3$.
+The crossing argument of Corollary~\ref{cor:cross} on the
+$(x,y)$ plane now applies, taking $K$ even and sending it
+to infinity. This completes the proof.
+\end{proof}

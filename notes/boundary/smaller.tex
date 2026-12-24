@@ -1,0 +1,260 @@
+\section{Two smaller matrix sizes}\label{sec:small}
+
+\begin{theorem}\label{thm:small}
+The conclusion of Theorem~\ref{thm:fund} also holds for $N=4,5$
+with $\kappa=a_N/4000$.
+\end{theorem}
+
+We keep the exterior \eqref{eq:fundwall}. A different allocation of
+costs lets us count part of the energy of the adjacent plaquettes.
+We give details since the unweighted angle bound
+\eqref{eq:margin} alone is insufficient in these sizes.
+
+\subsection{Charging the neighboring plaquettes}
+
+Put $\lambda=8/7$. On each frustrated bottom $xy$ plaquette
+write $V_1,V_2$ for its two vertical links in the $y$ direction,
+and $V_3,V_4$ for the two horizontal links in the $x$ direction.
+Use their signs along the circuit. This indexing is only for the
+cost formula. Products still follow circuit order.
+Use the charge
+\begin{equation}\label{eq:charge}
+ E'=\tfrac12\big(s(V_1)+s(V_2)\big)+
+           \lambda\big(s(F)+s(V_3)+s(V_4)\big).
+\end{equation}
+Replace the wall cost by $S'_0=S_0+T_1+X_0$ and the remaining
+cost by $B'=B-T_1-X_0$. The sum of \eqref{eq:charge} over all
+frustrated plaquettes is bounded by $S'_0$, even with the
+$yt$ plaquette and time link costs in the second line of
+$C_v$ reserved. To see this, initially assign coefficient one
+to the three terms multiplied by $\lambda$.
+Each vertical link appears in two frustrated plaquettes and
+each charged horizontal link in one.
+
+For a charged horizontal link with value $V$, use the unfrustrated
+$xy$ plaquette on its other side. Its holonomy $F'$ is the product
+of the signed $V$'s around it. The chord triangle inequality gives
+\[
+ \tfrac17 s(V)\le s(F')+
+                \tfrac12\sum_{\text{other three links}}s(V_i).
+\]
+This follows by squaring with inverse weights $1,2,2,2$.
+Each unfrustrated plaquette is used once. The other three link
+costs are each charged at most twice at half weight. Indeed the
+remaining horizontal links separate unfrustrated pairs, and
+the vertical links here lie on unfrustrated rows only.
+
+For the extra $\tfrac17 s(F)$ use the unit cube rising from the
+frustrated plaquette in the $k$ direction. Transport the top
+links to the bottom by the four normal links. The chord distance
+of each transported link from the corresponding bottom link
+is the square root of the cost of the associated normal face.
+Thus $\sqrt{s(F)}$ is bounded by the sum of the square roots
+of the costs of the top and four normal faces. Give weight one
+to the top and to the two faces on horizontal links, and weight
+$1/2$ to the two faces on vertical links. The inverse weights
+sum to seven, so the weighted costs cover $\tfrac17 s(F)$.
+Only the faces at half weight can be reused and then at most
+twice. This proves the allocation claim.
+
+Lemma~\ref{lem:comparison} continues to hold for $S'_0,B'$
+whenever the stated value $e_0P$ of the new wall cost is obtained
+by a flat connection with trivial periods. Indeed in the proof
+replace $D_H$ under the reference law by $D_H-T_1-X_0$, choose
+$m$ in $\{2,\ldots,H-1\}$ and use $H-2$ instead of $H-1$ in
+\eqref{eq:layer}. In the lower bound after inserting the wall
+cost the conditional numerator still uses exactly $S_0+D_m$,
+so the same construction applies.
+
+\subsection{The case of five traceless logarithms}
+
+In this section let $\epsilon=1/1000$.
+If $E'<(1+\epsilon)a_N/2$, we claim at least one of
+$F^{-1}$ and the four signed $V_i$ has nonzero $k$ as defined
+in Section~\ref{sec:fundamental}. Otherwise \eqref{eq:pathlength}
+holds, with $t_i$ the largest absolute eigenangles. For each
+matrix of largest absolute eigenangle $t$ its cost multiplied
+by $N$ is at least
+\[
+     G_N(t)=1-\cos t+(N-1)(1-\cos(t/(N-1))).
+\]
+Indeed the minimization in Lemma~\ref{lem:angles} at $S\le\pi$
+also works for $m=3,4$. An interior minimum has all $m$
+coordinates positive and strictly below $\pi$, so the second
+variation test applies. The sole possible competing positive
+endpoint cost is two, which exceeds $\pi^2/(2m)$.
+
+\paragraph{Five by five matrices.}
+Since $0\le t\le\pi$, Taylor's inequality gives
+\[
+ G_5(t)\ge 1-\cos t+c_*t^2,\qquad
+ c_*=\tfrac14(1/2-10/384).
+\]
+This lower bound dominates both $t-7/16$ and $t/2-7/64$.
+On $[0,1]$ use $11/24+c_*>4/7$ and complete the square.
+On $[1,\pi]$ the difference from each line has its minimum
+at an endpoint. Its derivative is concave and positive at one,
+and the endpoint bounds at $\pi$ follow from $3.14<\pi<22/7$.
+Give the two terms at half weight the first line, and give
+the three terms of weight $\lambda\ge1$ the second, retaining
+only unit weight on these three nonnegative costs. Then
+\[
+   5E'\ge \tfrac12 T_5-7/16-3\cdot7/64>1.74 .
+\]
+But $a_5=(5-\sqrt5)/4<0.692$, hence
+$5(1+\epsilon)a_5/2<1.74$.
+
+\paragraph{Four by four matrices.}
+Let $G=G_4$, so $G(t)=4-\cos t-3\cos(t/3)$. We give numerical
+bounds as rational inequalities below. The putative cost satisfies
+$4E'<2.002$. All three angles at weight $\lambda$ are then below
+$1.82$, because $G(1.82)>1.78$ and $G$ is increasing.
+Also $G''(1.82)>0.027$ and $G''$ decreases on $[0,\pi]$,
+so these three terms admit Jensen's inequality.
+
+Let the two angles at half weight be $m-d,m+d$ with $d\ge0$.
+Write $P(m)$ for the minimum of their average cost in $G$
+for fixed $m$, and put $h(m)=(4.71-2m)_+/3$.
+Since $T_4=3\pi/2>4.71$ we have
+\begin{equation}\label{eq:pair}
+  4E'\ge (24/7)G(h(m))+P(m).
+\end{equation}
+The function $P$ is nondecreasing, by decreasing individual
+angles to lower the sum. For $m\le1.82$ one has $P(m)=G(m)$.
+In fact the difference of the average from $G(m)$ is
+\[
+ \cos m(1-\cos d)+3\cos(m/3)(1-\cos(d/3)).
+\]
+This is nonnegative when $\cos m\ge0$. Otherwise use
+$1-\cos d\le9(1-\cos(d/3))$ and $G''(m)\ge0$.
+The right side of \eqref{eq:pair} on this interval is convex.
+At $m=1.59$ its value exceeds $2.015$ and its derivative
+has absolute value below $0.003$. Its tangent there gives a
+lower bound $2.015-0.003\cdot1.59>2.002$ on the whole interval.
+
+For $1.82\le m\le\pi$, put $A=-\cos m$ and $B=\cos(m/3)$.
+With $u=\cos(d/3)$ the average cost is
+\[
+ 4+4Au^3-3(A+B)u\ \ge\ 4-\sqrt{(A+B)^3/A}.
+\]
+The lower bound minimizes over all $u\ge0$.
+On each interval $[l,r]$ in the table use this bound at $l$,
+monotonicity of $P$, and the heavy terms at $r$.
+The entries are strict lower bounds.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$l$ & $r$ & $P(l)$ & $(24/7)G(h(r))$\\
+\midrule
+1.82 & 1.87 & 1.776 & 0.237\\
+1.87 & 1.94 & 1.855 & 0.174\\
+1.94 & 2.05 & 1.923 & 0.094\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m=2.05$, the minimizer over $u\ge0$ lies below $0.82$,
+whereas $0\le d\le\pi-m$ implies $u>0.93$.
+Hence the constrained minimum is attained at $d=\pi-m$.
+It gives
+\[
+ P(2.05)=\tfrac12\big(7/2+G(4.10-\pi)\big)>2.03 .
+\]
+This handles $m\ge2.05$ by monotonicity.
+
+For reproducibility, all trigonometric comparisons in this
+four by four calculation follow by taking the Maclaurin
+polynomials through degree $16$ with errors at most
+$|x|^{17}/17!$. For the square roots in the table, enclose
+$A,B$ by these intervals and compare $(A+B)^3$
+to $A(4-P_{\rm lower})^2$ by upper and lower endpoints,
+respectively. For the final endpoint use $\pi<22/7$ and
+monotonicity. Exact arithmetic in the companion script checks
+the displayed roundings. This completes the contradiction
+for five traceless logarithms.
+
+\subsection{Recovering the center cost}
+
+Let $E'<(1+\epsilon)a_N/2$. A nonzero $k$ forces a cost
+$s(U)\ge7/8$ for $N=4$ and $s(U)>0.634$ for $N=5$.
+Indeed the sum-$2\pi$ minimization in Lemma~\ref{lem:angles}
+holds also for four angles, since a minimum with interior
+angles still has at least three of them. The candidates with
+one angle equal to $\pi$, divided by $N$, are $7/8$ and
+$(6-2\sqrt2)/5$ respectively. They are the smallest candidates.
+Consequently the nonzero $k$ belongs to exactly one vertical
+edge $V_*$. Put
+\[
+ D=E'-s(V_*)/2,\qquad Z=F^{-1}\prod_{\rm circuit}V_i=z^{\pm1}I,
+ \qquad W=Z^{-1}V_*,\qquad v=s(W).
+\]
+The chord estimate now gives
+\[
+       v\le R D,\qquad R=2+3/\lambda=37/8 .
+\]
+For $N=4$, $D<0.5005-7/16$ and $v<0.292$.
+For $N=5$, $D<0.347-0.317$ and $v<0.14$.
+
+We claim
+\begin{equation}\label{eq:loss}
+       s(V_*)\ge a_N-0.42 v .
+\end{equation}
+For $N=5$, all principal angles of $W$ are in
+$(-\pi/2,\pi/2)$ since $5v<1$. Their sum is zero by the
+nonzero-$k$ bound. For $|x|\le\pi/2$ one has
+$|x-\sin x|\le(2/3)(1-\cos x)$ by differentiation
+and the endpoint bound. Thus $|\Im\tau(W)|\le(2/3)v$
+with $\tau=N^{-1}\tr$.
+Since $\cos(2\pi/5)>0.3$, expansion of
+$1-\Re\tau(ZW)$ gives \eqref{eq:loss}.
+
+For $N=4$ write the eigenvalues of $W$ as
+$e^{\mathrm i(\chi\pm x)}$ and $e^{\mathrm i(-\chi\pm y)}$
+with $|\chi|\le\pi/2$. This follows by taking $2\chi$ to be
+the principal phase of the product of the first pair.
+Writing $a'=\cos x$, $b'=\cos y$ gives
+\[
+ 1-v=\cos\chi\,(a'+b')/2,\qquad
+ \Im\tau(W)=\sin\chi\,(a'-b')/2 .
+\]
+With $w=1-\cos\chi$ one has $0\le w\le v$.
+Use $|a'-b'|/2\le1-(a'+b')/2$ to obtain
+\[
+ |\Im\tau(W)|\le
+    \frac{\sqrt{2w}(v-w)}{1-v}
+       \le \frac{\sqrt{8/27}\,v^{3/2}}{1-v}\le0.42v ,
+\]
+where $v<0.292$. Since $Z=\pm\mathrm iI$, this proves
+\eqref{eq:loss} also at $N=4$.
+
+It follows that
+\[
+ E'\ge a_N/2+(1-0.21R)D
+      =a_N/2+(23/800)D.
+\]
+This proves $E'\ge a_N/2$ in all cases. Below
+$(1+\epsilon)a_N/2$ the distinguished vertical link has cost
+at least $4a_N/5$, and the other vertical link has cost at
+most $2D<(800/23)\epsilon a_N<a_N/20$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+Use the wall and cells of Theorem~\ref{thm:fund}.
+For $C_v$ replace the first line of its definition by the
+average of the two frustrated $E'$ charges at levels $t,t+1$.
+Keep the second line unchanged.
+Call a vertical link large if its cost is at least $4a_N/5$
+and small if its cost is below $a_N/20$. For a charged cell
+below $a_N/2+\epsilon a_N/4$ the two frustrated charges
+are below $(1+\epsilon)a_N/2$ and hence give opposite labels
+across $x$ at each level. The second line forces equal labels
+across $t$, since
+\[
+       \sqrt{1/20}+3\sqrt{\epsilon/2}<\sqrt{4/5}.
+\]
+Thus \eqref{eq:energy} holds for $S'_0$ with $w=3$,
+$e_0=a_N/6$ and $\kappa=\epsilon a_N/4$.
+The flat minimizing wall extends one more layer by the same
+tangential connection with identity normal links, so $T_1+X_0=0$.
+The modified partition function comparison applies.
+All the reflections and the sign argument from
+Theorem~\ref{thm:fund} are unchanged. This proves the claim.
+\end{proof}

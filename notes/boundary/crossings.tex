@@ -1,0 +1,91 @@
+\section{A bound at fixed mesh by planar crossings}
+\label{sec:crossings}
+
+We sharpen the obstruction for the same test shapes. A local
+sign gives the small energy estimate \eqref{eq:smallgap} in a tube
+of fixed physical period. For the supremum over exterior links
+we can also increase the auxiliary period, keeping every tested
+rectangle fixed. A crossing observable then removes the error term
+in \eqref{eq:main}.
+
+\begin{corollary}\label{cor:cross}
+For all the representations in Theorems~\ref{thm:main},
+\ref{thm:fund} and \ref{thm:small}, for all sufficiently large
+$n,\beta$ and all $r\ge1,\ell\ge3$,
+\[
+ \gamma_3\le B_3,\qquad
+ \max_{1\le j\le3}\rho_j\ge\frac{1-B_3^{1/3}}{2\xi}.
+\]
+\end{corollary}
+
+\begin{proof}
+Work on the same two-dimensional $L$ by $L$ sign plane as before.
+We first give a bound in a rectangle of $W$ columns and $H$
+rows of cells drawn without wrapping. The absence of a good
+nearest-neighbor crossing from top to bottom implies a bad
+left-to-right path in which diagonal steps are also allowed.
+For an elementary proof, add a marked row just above the top
+and mark all good cells reached from it by good nearest-neighbor
+paths. The bottom row is unmarked. Draw the internal sides between
+marked and unmarked squares, including sides adjacent to the added
+row. The degree at every interior corner is even. Each vertical
+boundary has an odd number of endpoints, by the change from
+marked to unmarked down that side. There are no endpoints on the
+top or bottom boundary of the enlarged rectangle. Thus some
+component joins left to right. Follow a path in it and take
+the unmarked square along each successive side. Such a square
+must be bad by reachability, and successive squares coincide
+or touch at a side or corner. Erasing loops gives the claim.
+
+A simple bad path across the width must contain at least $W$
+distinct cells. There are at most $H\,8^{j-1}$ paths with $j$
+cells starting on the left. By Lemma~\ref{lem:chess}, the failure
+probability for a top-to-bottom good crossing is at most
+\[
+            \frac{H(8q)^W}{8(1-8q)},\qquad 8q<1.
+\]
+Exchanging rows and columns gives the other direction.
+
+Take $L\ge32$, $b_0=\lfloor L/16\rfloor$ and $w_0=2b_0+1$.
+Use two $w_0$ by $w_0$ squares with the same rows, centered at
+columns $c_0=\lfloor L/4\rfloor$ and $c_0+L/2$ respectively.
+Let $F_i$ be the sign of a good top-to-bottom crossing in
+square $i$, assigned zero if there is none or if both signs occur.
+Every good path has a constant sign. Both $F_i$ have zero mean.
+In the $\SU(8)$ example of Theorem~\ref{thm:main}, complex
+conjugation suffices. In all other examples use the reflection
+through the central column of the relevant square, acting on
+vertices at the midpoint of its central cell, together with
+conjugation when required. This bijection preserves the square,
+keeps the parity of the cell column and reverses every nonzero sign.
+
+Require good vertical crossings in both squares and a horizontal
+good crossing of the entire rectangle they span. The horizontal
+crossing has a subpath crossing each square horizontally. In a
+planar square grid a horizontal crossing intersects every vertical
+crossing, by separation of the two other sides by a simple crossing
+path. Hence $F_1=F_2=\pm1$ on this event.
+Its complement has probability at most
+\[
+              \delta_L=\frac{3L(8q)^{w_0}}{8(1-8q)} .
+\]
+No block can meet the supports of both signs. The source spans
+in $x$ may extend one step past the cell indices, but the separation
+is at least $L/2-2b_0-1>3rn$ by the choice of $K$.
+Thus every block touching $F_1$ leaves $F_2$ fixed.
+For sufficiently large $L$ we obtain
+\[
+       \gap H\le\frac{4K^3\delta_L}{1-\delta_L}
+\]
+by the same conditional variance estimate as in
+\eqref{eq:smallgap}. The right side tends to zero as $K\to\infty$
+through multiples of three, with $n,\beta,r,\ell$ fixed.
+
+The estimates from the wall comparison and chessboard argument
+are uniform over these auxiliary periods. For each local box
+the possible exterior link data in its one-step neighborhood
+are the same for all sufficiently large periods, since
+\eqref{eq:rho} places no restrictions on those links.
+In particular $\gamma_3$ is independent of $K$. Applying
+\eqref{eq:gap} and letting $K\to\infty$ finishes the proof.
+\end{proof}

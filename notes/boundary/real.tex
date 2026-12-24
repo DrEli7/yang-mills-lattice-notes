@@ -1,0 +1,74 @@
+\section{A real plane of rotations}\label{sec:real}
+
+For real orthogonal links the same two-column idea gives an
+independent argument. The real plane has only two choices for
+the orientation of a rotation of a prescribed nonzero angle.
+We include the scalar minimization so that this result does not
+depend on the perturbation calculation of \cite{surface}.
+
+\begin{theorem}\label{thm:real}
+Let $N\ge2$ and let $G$ be a closed subgroup of $\mathrm{SO}(N)$
+containing the rotations on the first two coordinates with the
+others fixed. For $s_N(W)=1-N^{-1}\tr W$ on $G$, the conclusion
+of Corollary~\ref{cor:cross} holds.
+\end{theorem}
+
+\begin{proof}
+Use \eqref{eq:embedwall} with $\varepsilon=0$.
+Thus $A_x=\operatorname{diag}((-1)^y I_2,I_{N-2})$ and all other
+exterior links are identities. Keep the three time levels of the
+cell and the energy \eqref{eq:embedcost}, using real matrices.
+The two-column identity \eqref{eq:columns} uses only squared
+Euclidean norms, so it holds unchanged.
+
+Consider the scalar minimization for $E_*$ above. Compactness
+and lower semicontinuity give a minimum. The trial $a_m=0$
+for $m\ge0$ costs $2f_0(\pi/4)<1$. Thus every minimizing
+$a_m$ with $m\ge0$ lies below $\pi/2$ and $a_m\to0$.
+Strict convexity of $f_0$ in that range and convexity of
+$2f_0(z/4)$ for $|z|\le\pi$ give uniqueness.
+There is no first zero, as the one-sided derivative there would
+be negative due to the strictly positive preceding angle.
+Stationarity yields $\sin a_m^*=p_{m-1}-p_m$ with the definitions
+of Section~\ref{sec:embedding}. Since $p_m\to0$, the $p_m$
+are strictly positive and $a_m^*$ decreases strictly.
+Also $\sin a_0^*<\tfrac12\sin(\pi/4)<\sin(1/2)$.
+Thus all the scalar properties used in \eqref{eq:embedmon} hold.
+
+Let $J_0$ be the real two by two skew matrix with first row
+$(0,-1)$ and second row $(1,0)$. The two trials given by
+$U_{m,j,t}=A_j^0\operatorname{diag}(\exp(\pm v_m J_0),I_{N-2})$,
+with a common choice of sign and all time links equal to the
+identity, attain $2E_*$. By \eqref{eq:embedmon} this is the
+minimum. In any minimizer all the omitted-column terms vanish.
+Starting at the exterior, the suffix argument after
+\eqref{eq:embedmon} shows successively that the horizontal links
+fix every coordinate vector from the third on. The time links
+are identities by their normal differences, and the horizontal
+links are independent of time since all $D_{m,j,t}=I$.
+
+We are therefore in $\mathrm{SO}(2)$ on the first plane.
+All angular remainders vanish, giving $a_{m,t}=a_m^*$ and
+$d_{m,j,t}=\eta_m$. At depth zero, the four relative rotations
+$(A_j^0)^{-1} U_{0,j,t}$ each have angle $v_0=\eta_0$ in
+absolute value. Since the exterior product is minus identity
+on the first plane, the absolute angle of the product of these
+four rotations is $\pi-a_0^*=4v_0<\pi$. This forces their signs
+to coincide.
+
+Use the same twelve bottom tests as in
+Section~\ref{sec:embedding}, with $J_0$ in place of $e_3$.
+On every minimizer they all have the same value $\pm\sin v_0$,
+with $\sin v_0>1/2$. Compactness gives a positive cost of a bad
+cell on all sufficiently deep truncations, as in the proof of
+Theorem~\ref{thm:embedded}. The reflected trial, upper layer
+comparison and chessboard proof there apply to this real group
+by the same chord estimates. For sign reversal one can now use
+$x'\mapsto 2x+1-x'$ alone about the center column of a chosen
+square. It preserves the exterior, keeps the parity of the
+reflected cell index and reverses the horizontal orientation.
+Thus \eqref{eq:contour} and \eqref{eq:smallgap} hold as well,
+with $q=\exp[-\beta\delta/(2N)]$ for the corresponding cost
+separation $\delta$ and source spans $1,1,2$.
+The planar crossing argument again finishes the proof.
+\end{proof}

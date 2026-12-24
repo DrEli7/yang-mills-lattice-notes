@@ -1,0 +1,246 @@
+\section{The fundamental representation in rank at least five}
+\label{sec:fundamental}
+
+The obstruction persists for the usual fundamental Wilson action
+on $\SU(N)$ when $N\ge6$. Here $N$ is the matrix size. The lattice
+spacing is still $1/n$. We regain two choices for an expensive
+edge on a frustrated plaquette by using a small central flux
+with alternating orientation. The key estimate uses the sign of
+$\det(I+U)$ along a path in $\SU(N)$.
+
+\begin{theorem}[Fundamental Wilson action]\label{thm:fund}
+Let $N\ge6$, $G=\SU(N)$ and take $\mathcal R$ in
+\eqref{eq:law} to be the fundamental representation alone.
+Set
+\[
+   z=e^{2\pi\mathrm i/N},\qquad a_N=1-\cos(2\pi/N),\qquad
+   \epsilon=1/50 .
+\]
+Then \eqref{eq:main}, the failure of $\gamma_4>B_4$ at fixed
+$r,\ell$ for sufficiently large $n,\beta$, and
+\eqref{eq:lower} hold with $\kappa=a_N/200$.
+The thresholds may depend on $N$.
+\end{theorem}
+
+\subsection{Angles of a special unitary matrix}
+
+Now $s(U)=1-N^{-1}\Re\tr U$. Use principal eigenangles
+$\theta_j\in(-\pi,\pi]$ and put
+$k(U)=(2\pi)^{-1}\sum_j\theta_j\in\Z$.
+Write $f_0(t)=1-\cos t$ for $0\le t\le\pi$.
+
+\begin{lemma}\label{lem:angles}
+For $U\in\SU(N)$, $N\ge6$, the following bounds hold.
+\begin{enumerate}[label=(\roman*)]
+\item If $k(U)\ne0$, then $s(U)\ge a_N$ for $N\ge7$,
+and $s(U)>49/100$ for $N=6$.
+\item If $k(U)=0$ and $t=\max_j|\theta_j|$, then
+\[
+ N s(U)\ge f_0(t)+\frac{29}{60(N-1)}t^2 .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We record the minimization behind both assertions.
+For $m\ge5$ angles in $[0,\pi]$ with fixed sum $S\le2\pi$,
+minimize the sum of $f_0$ on this compact set.
+A zero angle at a minimum excludes any angle in
+$(0,\pi)$, since a small transfer from it to the zero angle
+would lower the cost. Otherwise fix any angles equal to $\pi$.
+The remaining interior angles have equal sine by first variation.
+If at least three angles are interior, they must be equal.
+Indeed two angles above $\pi/2$ give a negative second variation
+by varying them in opposite directions. With just one above
+$\pi/2$, vary it by $h$ and the other $q$ interior angles by
+$-h/q$. Their cosines are opposite to the first cosine, giving
+strictly negative second variation for $q>1$.
+Only the cases $S\le\pi$ and $S=2\pi$ are needed below,
+and each minimizing case with interior angles has at least
+$m-1$ of them.
+
+Consequently for $S\le\pi$ the minimum is
+$m f_0(S/m)$, since the possible endpoint cost two at $S=\pi$
+exceeds $\pi^2/(2m)$. At $S=2\pi$ the candidates are
+\[
+ m f_0(2\pi/m),\qquad 2+(m-1)f_0(\pi/(m-1)),\qquad 4 .
+\]
+These lower bounds still hold if the angle sum is at least $S$,
+by decreasing the angles to reach $S$.
+
+If $k(U)\ne0$ the sum of absolute angles is at least $2\pi$.
+For $m=N$ the second candidate is at least $2+4/(N-1)$
+by the sine chord bound $f_0(u)\ge4u^2/\pi^2$ for $u\le\pi/2$.
+For $N\ge8$ this exceeds $20/N>N a_N$.
+For $N=7$, $a_7<0.38$ follows from $2\pi/7<0.9$ and
+$f_0(0.9)\le0.9^2/2-0.9^4/24+0.9^6/720$.
+Thus $7a_7<2+4/6$.
+For $N=6$ the second candidate is
+$7-5(1+\sqrt5)/4>6\cdot49/100$, while the first is three.
+
+For $k(U)=0$ the other $N-1$ absolute angles sum to at least
+$t$ when one of size $t$ is removed. Their cost is at least
+$(N-1)f_0(t/(N-1))$. Since $0\le u=t/(N-1)\le\pi/5$,
+$f_0(u)\ge u^2/2-u^4/24\ge(29/60)u^2$, proving (ii).
+\end{proof}
+
+\subsection{One expensive edge}
+
+\begin{lemma}\label{lem:central}
+Suppose $F^{-1}V_1V_2V_3V_4=z^{\pm1} I$ and put
+\[
+        E=s(F)+\tfrac12\sum_{i=1}^4 s(V_i).
+\]
+Then $E\ge a_N/2$. If $E<(1+\epsilon)a_N/2$, exactly one
+of the four $V_i$ has $s(V_i)\ge a_N$. The three others have
+$s(V_i)<\epsilon a_N$.
+\end{lemma}
+
+\begin{proof}
+Assume $E<(1+\epsilon)a_N/2$. Let $U_0=F^{-1}$,
+$U_i=V_i$ for $i=1,\ldots,4$, and $t_i$ be the respective
+largest absolute eigenangles.
+We first prove that at least one $k(U_i)$ is nonzero.
+Otherwise each $U_i$ has the form $\exp(\mathrm i H_i)$
+with $H_i$ Hermitian and traceless and $\norm{H_i}_{\rm op}=t_i$.
+Starting at $I$, multiply successively on the right by the paths
+$\exp(\mathrm i s H_i)$, $0\le s\le1$.
+The resulting path lies in $\SU(N)$ and ends at $z^{\pm1}I$.
+
+For $W\in\SU(N)$ the determinant $\det(I+W)$ is real,
+since its conjugate is $\det(I+W^*)=\det(W^*)\det(W+I)$.
+It starts positive and ends at $-(2\cos(\pi/N))^N<0$.
+Thus at an intermediate point $W$ there is a unit vector
+$v$ with $Wv=-v$. Apply the whole path to this fixed vector.
+On the real unit sphere in $\mathbb C^N$ the path goes from
+$v$ through $-v$ to $z^{\pm1}v$. Its speed on segment $i$
+is at most $t_i$. Consequently
+\begin{equation}\label{eq:pathlength}
+        \sum_{i=0}^4 t_i\ge \pi+(\pi-2\pi/N)
+                        =:T_N .
+\end{equation}
+
+For $0\le t\le\pi$ we use the affine minorants
+\[
+     f_0(t)\ge(18/25)t-2/7,\qquad
+     f_0(t)\ge(9/25)t-1/14 .
+\]
+On $[0,1]$ both follow from $f_0(t)\ge(11/24)t^2$
+by completing the square. On $[1,\pi]$ the minimum of the
+difference from each line is at an endpoint, since $\sin 1>18/25$
+and the derivative changes from positive to negative once.
+The inequalities at $\pi$ follow from $\pi<22/7$.
+Use the second line for $U_0$, the first for the four other
+matrices, and Lemma~\ref{lem:angles}(ii) for the quadratic terms.
+Weighted Cauchy--Schwarz and \eqref{eq:pathlength} imply
+\begin{equation}\label{eq:margin}
+    NE\ge \frac9{25}T_N-\frac9{14}+
+                  \frac{29 T_N^2}{540(N-1)} .
+\end{equation}
+This is strictly above $(1+\epsilon)N a_N/2$.
+For $N=6$ the right side exceeds $1.535$, while the target
+is $1.53$. For $N=7$ it exceeds $1.55$, while the target is at
+most $10.2/7$. For $N\ge8$ the first two terms alone exceed
+$1.33$ and the target is at most $10.2/N$. These comparisons use
+$\pi>3.14$ and $\pi^2<10$. This proves the existence of a
+nonzero $k(U_i)$.
+
+By Lemma~\ref{lem:angles}(i), the corresponding matrix can only
+be one edge $V_*$, since a face or two such edges exceed the
+available cost. For $N\ge7$ this already proves $s(V_*)\ge a_N$.
+We check the endpoint $N=6$ separately. Write $Z=z^{\pm1} I$
+for the central product. Since $s(V_*)>0.49$, the other terms
+cost less than $0.255-0.245=0.01$ in total. The chord triangle
+inequality for $\sqrt{s}$ and weighted Cauchy--Schwarz imply
+\[
+ s(Z^{-1}V_*)\le (1+3\cdot2)\left(E-\tfrac12 s(V_*)\right)
+       <0.07 .
+\]
+Indeed $Z$ is the ordered product of all five matrices, so
+replacing all factors except $V_*$ by $I$ costs at most the sum
+of their chord distances. Every eigenangle of $Z^{-1}V_*$
+lies strictly between $-\pi/3$ and $\pi/3$ since $6\cdot0.07<1/2$.
+Their sum is a multiple of $2\pi$ and hence zero.
+After possibly inverting $V_*$, its eigenangles are in
+$(0,2\pi/3)$ with mean $\pi/3$. On this interval $f_0$ lies
+above its tangent at $\pi/3$, as follows from the sign of
+$\sin t-\sin(\pi/3)$. Thus $s(V_*)\ge1/2=a_6$.
+
+In all cases this leaves less than $\epsilon a_N/2$ in $E$
+for the remaining terms, proving the lemma.
+\end{proof}
+
+\subsection{The periodic pattern and the sign}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fund}]
+Use the tube of Section~\ref{sec:wall} with $K$ a multiple of
+three larger than $2\ell+2$, so $6\mid L$. Fix the exterior as
+before, replacing the $x$ links at $k=-1$ by
+\begin{equation}\label{eq:fundwall}
+ A_x(x,y)=z^{\,(-1)^x b(y)} I,\qquad
+ b(y)=\lfloor(y+1)/3\rfloor\bmod 2\ \in\{0,1\}.
+\end{equation}
+Then $A_x(x,y)A_x(x,y+1)^{-1}$ equals $I$ except at
+$y=3u+1$, where it equals $z^{-(-1)^{x+u}}I$.
+The frustrated $xy$ plaquettes are precisely those of
+Lemma~\ref{lem:central}.
+
+Take the same $1$ by $3$ by $1$ cells and the same charged
+costs $C_v$ as for $\SU(2)$ in Section~\ref{sec:wall}.
+They satisfy $C_v\ge a_N/2$. At $y_*=3u+1$ label the four
+vertical links at columns $x,x+1$ and levels $t,t+1$ by
+\[
+ \text{large if }s(V_y)\ge a_N,\qquad
+ \text{small if }s(V_y)<\epsilon a_N .
+\]
+A good cell has all four links labeled, opposite labels across $x$
+and equal labels across $t$. Give it sign $\sigma_v=+1$ when
+the link in column $x$ at level $t$ is large, and $-1$ otherwise.
+
+If $C_v<a_N/2+\epsilon a_N/4$, the two frustrated face costs
+$E$ are each below $(1+\epsilon)a_N/2$, while each of the four
+unfrustrated costs is below $\epsilon a_N/2$.
+The unfrustrated plaquettes force the horizontal links to be small.
+Lemma~\ref{lem:central} gives exactly one large vertical link
+at each level, with the other small.
+The $yt$ face and each of its two time links in a column have
+individual costs below $\epsilon a_N/2$. If the vertical labels
+changed across $t$, the unfrustrated $yt$ product and the triangle
+inequality for $\sqrt s$ would imply
+\[
+   \sqrt{a_N}\le\sqrt{\epsilon a_N}+3\sqrt{\epsilon a_N/2}
+                   <\sqrt{a_N}.
+\]
+This proves goodness and \eqref{eq:energy} with $w=3$,
+$e_0=a_N/6$ and $\kappa=\epsilon a_N/4$.
+
+For equality take $V_x=V_t=I$ and $V_y=z^{(-1)^u}I$ at $y=3u+1$
+and odd $x$, with $V_y=I$ otherwise. The product of the
+$V$'s on a frustrated face is $z^{(-1)^{x+u}}I$.
+The actual connection is flat, its $x$ periods are trivial
+by the alternating powers, and its $y$ periods are trivial
+since the powers alternate over an even number $L/3$ of strips. Thus Lemma~\ref{lem:comparison} applies.
+
+The data \eqref{eq:fundwall} are preserved by the required
+site reflections. In particular, reflection in $x=c_0$ with
+$c_0$ an integer maps the starting index of an $x$ edge to
+$2c_0-x-1$ before inversion. The parity change in the exponent
+is canceled by inversion. Reflection at a multiple of three
+in $y$ takes $\lfloor(y+1)/3\rfloor$ to twice the integer cell
+coordinate of the plane minus the old value. Thus $b(y)$ is preserved.
+The wall data are constant along $t$. The good and bad events
+are transported by all these reflections since the vertical
+labels are invariant under link inversion. This proves that the
+chessboard estimate of Lemma~\ref{lem:chess} applies unchanged.
+
+For a good cell let $m_v=(-1)^x\sigma_v$, and set $m_v=0$
+for a bad cell. In each $(x,t)$ plane at fixed $u$, adjacent
+nonzero values agree. The reflection $x'\mapsto 2x+1-x'$,
+combined with complex conjugation on every link, preserves the
+law. In fact the starting index of an $x$ edge has unchanged
+parity after this reflection, and conjugation cancels the
+inversion of the central datum. The two columns in the cell
+are exchanged, and their costs are preserved. Hence $m_v$ has
+mean zero. The contour and local-sign estimates
+\eqref{eq:contour} and \eqref{eq:smallgap} give the result.
+\end{proof}

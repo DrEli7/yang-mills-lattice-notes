@@ -1,0 +1,982 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\gap}{gap}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sgn}{sgn}
+\begin{document}
+\notetitle{Boundary order obstructs a uniform block criterion for Wilson measures}{Boundary order and block updates}
+
+\begin{abstract}
+We study a proposed route to a spectral gap using maximal correlations
+between two wings of a box, uniformly in the exterior links.
+We give a finite-size criterion with an explicit inverse-square
+threshold for the gap of a sum of conditional expectation complements.
+We exhibit exterior data that preclude meeting this criterion for
+the fundamental Wilson action of $\SU(N)$ for every $N\ge4$.
+We also treat $\SU(2)$ and $\SU(8)$ with one copy each of the
+fundamental and adjoint representations. Using a cell calculation
+in a companion draft, a separate argument by projection to two
+columns covers all $\SU(N)$, $N\ge2$, and compact symplectic groups
+in their defining representations. A real version covers the defining
+action of $\mathrm{SO}(N)$ without the perturbation calculation.
+A frustrated boundary
+supports two ordered patterns. On an auxiliary tube a local sign
+has order-one variance and block heat-bath energy $O(e^{-c\beta})$.
+The estimate is uniform as the lattice spacing tends to zero, with
+blocks of fixed physical size, for every $\beta\to\infty$.
+At sufficiently weak fixed coupling a planar crossing argument
+also gives a vanishing auxiliary gap as the tube period grows.
+The obstruction concerns the supremum over exterior links.
+It leaves open typical exterior estimates and the continuum mass gap.
+\end{abstract}
+
+\section{The tests and the obstruction}\label{sec:statement}
+
+\subsection{Four shapes}
+
+Let $G$ be a compact matrix group with a faithful unitary representation
+$\mathcal R$ of dimension $d_{\rm rep}$. Use
+\begin{equation}\label{eq:law}
+ s(U)=1-d_{\rm rep}^{-1}\Re\tr\mathcal R(U),\qquad
+ \dd\mu=Z^{-1}\exp\left(-\beta\sum_p s(U_p)\right)\prod_e\dd U_e .
+\end{equation}
+The product is normalized Haar measure on the positive edges.
+The link on a reversed edge is the inverse. The plaquette variable
+$U_p$ is the ordered product around an elementary square, counted
+once. Both the starting vertex and the orientation leave its cost
+unchanged. This Wilson convention \cite{wilson} agrees with the
+finite measure in \cite[\S3.1]{oa}. We use only the finite measure.
+
+Use lattice spacing $1/n$ in four dimensions. Fix integers $r\ge1$
+and $\ell\ge3$. Assign a positive edge to the half-open box containing
+its initial vertex. Fix all edges outside a test box and include
+every plaquette meeting at least one inside edge.
+The test shapes have the following \emph{physical} widths. Powers
+denote repeated directions.
+\begin{equation}\label{eq:shapes}
+ 5r \ \times\ (3r)^j\ \times\ ((2\ell+1)r)^{3-j},
+ \qquad j=0,1,2,3 .
+\end{equation}
+Along the first displayed direction take the left and right wings
+of width $2r$ each. They are separated by a strip of width $r$.
+Integrate over that strip in the conditional law. Denote by
+$\rho_j$ the supremum of
+\begin{equation}\label{eq:rho}
+   \big|\E(\overline u v)\big|,\qquad
+   \E u=\E v=0,\quad \E|u|^2=\E|v|^2=1,
+\end{equation}
+for functions $u,v$ of the left and right wings respectively, and
+over all exterior links. We suppress $n,\beta,r,\ell$ in $\rho_j$.
+The shapes can be rotated by axis permutations. Even a fixed order
+of successive splits suffices for our argument.
+
+Here are the constants in the test. Set
+\begin{align}
+ b&=\ell+1,\quad c=\frac{b^2-4}{b^2+1},\quad
+ a=\frac{5b(b+1)}{6(b^2+1)},\quad
+ \xi=\cos(\pi/b),\nonumber\\
+ \lambda_d&=c\left(\frac{1+2c}{3}\right)^{d-1},\qquad
+ A_d=(1-c)(1+2c)^{d-1},\qquad
+ B_d=\frac{A_d}{a^d},\label{eq:constants}\\
+ \gamma_4&=\prod_{j=0}^{3}(1-2\xi\rho_j)_+,\qquad
+ \gamma_3=\prod_{j=1}^{3}(1-2\xi\rho_j)_+ .\label{eq:gamma}
+\end{align}
+Write $x_+=\max(x,0)$. The subscripts $3,4$ refer to the number of
+directions tiled by blocks. We will write $d$ for that number,
+independently of representation dimension.
+In Section~\ref{sec:blocks} we prove that $\gamma_4>B_4$
+implies a volume-independent block heat-bath gap on a periodic
+four-dimensional lattice with sides $2rK$, $K>2\ell+2$.
+Replacing $\xi$ by $1$ gives a more restrictive sufficient test.
+This is a criterion for a Markov generator. Its application to
+a continuum field theory would require additional arguments.
+
+\subsection{Two reducible representations}
+
+We begin with two explicit mixtures. The fundamental representation
+alone is treated in Theorems~\ref{thm:fund} and \ref{thm:small}.
+Theorem~\ref{thm:embedded} gives the separate argument using
+the companion paper.
+
+For $p=2,8$, let $F_p$ denote the fundamental representation of
+$\SU(p)$, and let $m_p$ denote a multiplicity. We use
+\begin{equation}\label{eq:rep}
+ \mathcal R_p=F_p\oplus (F_p\otimes\overline{F_p})^{\oplus m_p},
+ \qquad m_p\ge1 .
+\end{equation}
+The first summand makes each representation faithful. Write
+$\tau(U)=p^{-1}\tr U$ on all $p$ by $p$ matrices and put
+\begin{equation}\label{eq:cost}
+ h(U)=1-|\tau(U)|^2,\quad f(U)=1-\Re\tau(U),\quad
+ \alpha=(1+p m_p)^{-1},\qquad s=(1-\alpha)h+\alpha f .
+\end{equation}
+Thus $\alpha\le1/3$ or $\alpha\le1/9$ respectively.
+The tensor term rewards proximity to the center, and the fundamental
+term distinguishes its elements. In the case $m_p=1$ the tensor
+summand is the action by conjugation on all complex $p$ by $p$
+matrices. It splits into the trivial summand on scalars and the
+adjoint summand on traceless matrices. Dropping the trivial
+summand multiplies $s$ by $(p+p^2)/(p+p^2-1)$, which can be
+absorbed in $\beta$.
+
+\begin{theorem}[Adversarial exterior data]\label{thm:main}
+For each fixed representation in \eqref{eq:rep}, there are constants
+$C,\kappa>0$ such that for all sufficiently large $n,\beta$
+\begin{equation}\label{eq:main}
+ \gamma_3\le B_3+C e^{-\kappa\beta/2}.
+\end{equation}
+The constants and entrance thresholds can be taken independently
+of $\ell\ge3$ and $r\ge1$. One may use
+\[
+ \kappa=\begin{cases}
+ \alpha/6 & \text{for }\SU(2),\\
+ \alpha(1-1/\sqrt2)/4 & \text{for }\SU(8).
+ \end{cases}
+\]
+For fixed $\ell,r$ and $n,\beta\to\infty$, the condition
+$\gamma_4>B_4$ eventually fails. In particular
+\begin{equation}\label{eq:lower}
+ \liminf_{n,\beta\to\infty}\max_{1\le j\le3}\rho_j
+ \ \ge\ \frac{1-B_3^{1/3}}{2\xi}.
+\end{equation}
+\end{theorem}
+
+Indeed $\gamma_4\le\gamma_3$ and $B_4/B_3=(1+2c)/a>1$.
+Also $(1-2\xi\max_{j\ge1}\rho_j)_+^3\le\gamma_3$.
+The right side of \eqref{eq:lower} tends to $1/2$ as $\ell$ grows,
+since $B_3\sim (1944/25)\ell^{-2}$.
+For example, it exceeds $0.370$ at $\ell=64$ and $0.417$ at
+$\ell=128$. The estimates concern the maximum over the three shapes.
+Corollary~\ref{cor:cross} removes the error in \eqref{eq:main} at
+sufficiently large fixed $n,\beta$ using a different observable.
+
+The auxiliary geometry used to prove \eqref{eq:main} has one
+nonperiodic direction of width $3r$. It is not an assumption on
+the boundary conditions of the target four-torus. Every box used
+in the auxiliary argument, including its one-step interaction
+neighborhood, can be copied to an ordinary sufficiently large
+periodic box. The test in \eqref{eq:rho} takes a supremum over
+the resulting boundary data.
+
+For any fixed mesh, this supremum is unchanged if one takes the
+essential supremum over exteriors sampled from the full Wilson law.
+For fixed bounded wing functions with nonzero variances, the
+normalized correlation is continuous in the exterior by compactness
+and strict positivity. Bounded functions approximate the $L^2$ tests
+at any given exterior, and every open exterior neighborhood has
+positive probability. These facts prove the assertion. The
+probabilities of such neighborhoods need not stay positive in the
+limit. In particular this research draft gives no obstruction to
+criteria allowing a small exceptional set of exteriors.
+
+\section{From conditional correlations to block estimates}\label{sec:blocks}
+
+\subsection{Conditional projections}
+
+Consider either $d=4$ periodic directions or $d=3$ periodic
+directions and a fourth direction $k$ of width $3r$ with arbitrary
+exterior links. The period in each tiled direction is $2rK$,
+$K>2\ell+2$. Put $I_K=(\Z/K\Z)^d$. In tiled coordinates use
+the half-open blocks
+\[
+ B_i=2ri+[0,3r)^d,\qquad i\in I_K .
+\]
+For $d=3$ each such block also covers the entire $k$ interval.
+For any set $U$ of active edges let $Q_U$ denote expectation
+conditional on its complement and $P_U=I-Q_U$. These are orthogonal
+projections on $L^2(\mu)$. Write
+\[
+ h_i=P_{B_i},\qquad H=\sum_{i\in I_K}h_i,\qquad
+ \gap H=\inf_{\Var f>0}\frac{\ip f{Hf}}{\Var f}.
+\]
+Each block is updated at rate one. The same notation for a box and
+its assigned edges is used throughout. If the periodic sup distance
+of $i,j$ is at least two, no edge belongs to both blocks and no
+plaquette meets both. Indeed, sources of links in one plaquette
+differ by at most one lattice step in each coordinate. Consequently
+the two conditionals are independent given the joint exterior,
+$h_i$ and $h_j$ commute, and $h_i h_j\ge0$.
+
+For every finite set of updates, the common kernel of the $P_U$ for
+the updated sets consists of functions of the complement of their
+union. To see this, null sets agree with those for product Haar
+measure. Under product Haar measure the conditional averages over
+these sets commute and their product averages over the union.
+Thus the same measurability conclusion holds for $\mu$.
+In particular $\ker H$ consists of constants.
+
+\begin{lemma}[An open chain of slabs]\label{lem:slabs}
+Suppose a rectangular domain is covered in one direction by
+$\ell$ successive slabs of width $3r$ and step $2r$, with all other
+widths fixed. Write $p_i$ for the complement of the conditional
+average in slab $i$, and $P$ for the complement on the whole domain.
+If the two exclusive wings of every adjacent pair have maximal
+correlation at most $\rho<1$ conditionally on its exterior, then
+\[
+        \sum_{i=1}^\ell p_i\ \ge\ (1-2\xi\rho)_+ P .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix the exterior of an adjacent pair and subtract constants in
+this conditional Hilbert space. The ranges $M,N$ of the two
+conditional averages consist of functions on the two exclusive
+wings. Their inner products are bounded by $\rho$ times the
+product of their norms. Thus $M+N$ is closed by
+$\norm{u+v}^2\ge(1-\rho)(\norm u^2+\norm v^2)$.
+Write $p=I-Q_M$ and $q=I-Q_N$, where the $Q$'s are orthogonal
+projections onto the indicated ranges.
+
+For $u\in M$ put $w=qu$. Then
+$\norm w\ge\sqrt{1-\rho^2}\norm u$ and
+$\norm{Q_M w}\norm u\ge|\ip uw|=\norm w^2$.
+It follows that $\norm{p w}\le\rho\norm w$.
+Decomposing $f=f_*+u+v$, with $f_*$ orthogonal to $M+N$,
+$u\in M$, $v\in N$, gives
+\[
+ \Re\ip{pf}{qf}
+ =\norm{f_*}^2+\Re\ip{pv}{qu}
+ \ge-\rho\norm{pf}\norm{qf}.
+\]
+The same inequality holds on the full space after integration
+and Cauchy--Schwarz. Nonadjacent slabs commute with nonnegative
+product. For $s_i=\norm{p_i f}$ and $S=\sum_i p_i$ we obtain
+\[
+ \norm{Sf}^2\ge\sum_i s_i^2-2\rho\sum_{i=1}^{\ell-1}s_i s_{i+1}
+       \ge(1-2\xi\rho)\ip f{Sf}.
+\]
+The last inequality uses the largest eigenvalue $2\xi$ of the
+path adjacency matrix. Its sine eigenvectors have entries
+$\sin(\pi ji/b)$, $1\le j\le\ell$. The kernel observation and
+the spectral theorem give the claim.
+\end{proof}
+
+For a translated $\ell^d$ cube $C$ of centers write $P_C^*$ for
+$P_{\cup_{i\in C}B_i}$ and $H_C=\sum_{i\in C}h_i$.
+The support has width $(2\ell+1)r$ in each tiled direction.
+Apply Lemma~\ref{lem:slabs} along the first tiled coordinate, then
+inside each slab along the second and so on. The union of two
+adjacent slabs at each step is precisely one of \eqref{eq:shapes}.
+Every final block occurs once. Conditioning successively on the
+exterior of the domain being split proves
+\begin{equation}\label{eq:local}
+        H_C\ge \gamma_d P_C^* .
+\end{equation}
+For $d=3$ the original $k$ width supplies one of the $3r$
+directions at every split, so $j=1,2,3$ suffice. The bound holds
+trivially if any factor of $\gamma_d$ vanishes.
+
+\subsection{Finite-size comparisons}
+
+We give the counting details in this setting. The strategy of
+comparing translated local squares with a global square goes back
+to Knabe \cite{knabe}. For related weighted comparisons and
+inverse-square thresholds see \cite{lx,ll}.
+
+\begin{proposition}\label{prop:gap}
+For the blocks above,
+\begin{equation}\label{eq:gap}
+ \gap H\ \ge\ \frac{a^d\gamma_d-A_d}{\lambda_d}.
+\end{equation}
+A simpler counting estimate is
+\begin{equation}\label{eq:gapcount}
+ \gap H\ \ge\
+ \frac{\gamma_d-C_d/\ell}{1-2/\ell},
+ \qquad C_3=16,\quad C_4=74 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We may assume $\gamma_d>0$. Take a real unit $\ell^2$ weight
+$w$ supported on $\{1,\ldots,\ell\}^d$ and periodize it. Set
+\[
+ Y_z=\sum_i w(i-z) h_i,\qquad
+ D(s)=\sum_x w(x)w(x+s),\qquad
+ \alpha_w=\ell^{-d}\left(\sum_x w(x)\right)^2 .
+\]
+For $C_z=z+\{1,\ldots,\ell\}^d$, the range of each contributing
+$h_i$ is in the range of $P_{C_z}^*$. Thus
+\begin{align*}
+ \Big(\sum_x w(x)\Big)\ip f{Hf}
+ &=\sum_z\ip{P_{C_z}^* f}{Y_z f},\\
+ \sum_z\norm{P_{C_z}^* f}^2
+ &\le\ell^d\gamma_d^{-1}\ip f{Hf}.
+\end{align*}
+Cauchy--Schwarz and expansion now give
+\begin{equation}\label{eq:sandwich}
+ \alpha_w\gamma_d\ip f{Hf}\le\sum_z\norm{Y_z f}^2
+ =\sum_{i,j}D(i-j)\Re\ip{h_i f}{h_j f}.
+\end{equation}
+If $\lambda>0$ majorizes $D(s)$ for $\norm s_\infty\ge2$,
+subtract $\lambda\norm{Hf}^2$ from the last sum. All terms for
+these far displacements can be discarded in an upper bound.
+
+For constant normalized $w$ on its support, $\alpha_w=1$,
+$D(s)=\prod_\nu(1-|s_\nu|/\ell)_+$ with shortest displacements,
+and $\lambda=1-2/\ell$ works. The remaining quadratic form is at
+most
+\[
+ \left[1-\lambda+\sum_{j=1}^d 2^j\binom dj
+     \left|(1-1/\ell)^j-\lambda\right|\right]\ip f{Hf}
+\]
+by $2|\ip uv|\le\norm u^2+\norm v^2$.
+The bracket is $16/\ell-12/\ell^2+8/\ell^3$ for $d=3$ and
+$74/\ell-168/\ell^2+96/\ell^3-16/\ell^4$ for $d=4$.
+This proves \eqref{eq:gapcount} by the spectral theorem.
+
+For \eqref{eq:gap}, use the tensor product of the one-dimensional
+weights $w_0(j)=j(b-j)/\sqrt{R_b}$ for $1\le j<b$, zero elsewhere.
+Direct summation gives
+\begin{align*}
+ R_b&=\sum_{j=1}^{b-1}j^2(b-j)^2=b(b^2-1)(b^2+1)/30,\\
+ \sum_{j=1}^{b-1}j(b-j)&=b(b^2-1)/6,\qquad
+ \alpha_w=a^d,\\
+ D_0(1)&=c,\qquad D_0(2)=\frac{(b-3)(b-2)(b+5)}{b(b^2+1)},
+\end{align*}
+where $D_0$ is the one-dimensional autocorrelation. It is decreasing
+in the nonnegative shift up to the end of the support. Indeed
+$w_0$ is a positive sum of indicators of nested intervals with the
+same center, and every pairwise intersection length decreases
+weakly with the shift. The period assumption prevents overlap
+of two distinct copies. For $b\ge4$,
+\[
+ \lambda_3\ge\lambda_4\ge D_0(2).
+\]
+For the latter inequality the difference is
+\[
+ \frac{5(b-2)}{27b(b^2+1)^4}
+ (27b^5(b-4)+315b^4+144b^3+169b^2-148b+81)\ge0.
+\]
+Hence $\lambda=\lambda_d$ works for every far displacement.
+
+The remaining form has scalar kernel
+$\one_{\{\norm s_\infty\le1\}}(c^{\norm s_1}-\lambda_d)$
+acting on the Hilbert-space-valued array $i\mapsto h_i f$.
+The discrete Fourier transform bounds it above by
+$\ip f{Hf}$ times the maximum of
+\begin{equation}\label{eq:symbol}
+ \prod_{\nu=1}^d(1+2c x_\nu)
+ -\lambda_d\prod_{\nu=1}^d(1+2x_\nu),\qquad -1\le x_\nu\le1,
+\end{equation}
+where $x_\nu$ is the cosine of the corresponding frequency.
+The expression is separately affine and attains its maximum
+at a corner. With $j$ negative signs, its value divided by
+$(1+2c)^d$ is $u^j-pv^j$, where
+\[
+ v=-1/3,\qquad p=\frac{3c}{1+2c},\qquad
+ u=\frac{1-2c}{1+2c}=1-p+pv .
+\]
+For $j=0$ the value is $1-p$. For $j\ge1$ the polynomial
+$1+x+\cdots+x^{j-1}$ is nondecreasing on $[-1/3,1]$.
+On the negative part the derivative is an alternating sum with
+decreasing magnitudes, and on the positive part all terms are
+nonnegative. Therefore $1-u^j\ge p(1-v^j)$.
+The maximum in \eqref{eq:symbol} is
+$(1+2c)^d(1-p)=A_d$.
+Combining with \eqref{eq:sandwich} proves
+$\lambda_d H^2\ge(a^d\gamma_d-A_d)H$ and then \eqref{eq:gap}.
+\end{proof}
+
+\section{A frustrated wall}\label{sec:wall}
+
+\subsection{Geometry and energy bookkeeping}
+
+Use $d=3$ on the tube from Section~\ref{sec:blocks}, choosing
+$K>2\ell+2$ divisible by three. In lattice units denote the periodic
+coordinates by $x,y,t$ of common even period $L=2rnK$, and the
+normal coordinate by $k=0,\ldots,M-1$ with $M=3rn$. Thus
+$6\mid L$. Put $P=L^3$. All positive edges based in the tube
+are active, including the upward links from $M-1$ to $M$.
+Fix all exterior links to $I$ except the tangential links at $k=-1$,
+where the data are $A_y=A_t=I$ and
+\begin{equation}\label{eq:exterior}
+ A_x(y)=\begin{cases}
+   (-1)^{\lfloor(y+1)/3\rfloor} I & \text{for }\SU(2),\\
+   (-1)^y I & \text{for }\SU(8).
+ \end{cases}
+\end{equation}
+The incoming normal links at $k=-1$ are fixed to $I$.
+For a tangential edge at $k=0$ let $V_e=A_e^{-1} U_e$.
+Its reverse carries $V_e^{-1}$ by centrality. The normal plaquette
+immediately below the edge has cost $s(V_e)$.
+
+Write $T_m$ for the sum of tangential plaquette costs at layer $m$
+and $X_m$ for the sum of normal plaquette costs from $m$ to $m+1$.
+The total cost involving active links is
+\begin{equation}\label{eq:wall}
+ S_0+B,\qquad
+ S_0=T_0+\sum_{e\ {\rm tangential\ at}\ 0}s(V_e),\qquad
+ B=\sum_{m=1}^{M-1}T_m+\sum_{m=0}^{M-1} X_m .
+\end{equation}
+For a bottom $xy$ plaquette with base $(x,y,t)$, write $F$ for
+its holonomy in the orientation $+x,+y,-x,-y$ and let
+\[
+ E(x,y,t)=s(F)+\tfrac12\sum_{i=1}^4s(V_i),\qquad
+ F=A_x(y)A_x(y+1)^{-1} V_1V_2V_3V_4 ,
+\]
+using the four signed boundary links in order.
+The sum of the $E$ uses each $x,y$ link cost once.
+For estimates involving centers use the fundamental norm
+$\norm U^2=p^{-1}\tr(U^*U)$, so that $\norm{U-I}^2=2f(U)$ on
+the group. Distances are invariant under left and right multiplication.
+
+We construct unit cells in the three periodic coordinates, of widths
+$1,w,1$ respectively, with $w=3$ for $\SU(2)$ and $w=1$ for $\SU(8)$.
+Use indices $v=(x,u,t)$ for the closed cell
+\[
+ [x,x+1]\times[wu,wu+w]\times[t,t+1]
+\]
+on the periodic wall. There are $P/w$ cells. Each receives a good
+or bad label, depending on links on this closed cell. A good cell
+carries one of two signs. In each case we will prove
+\begin{equation}\label{eq:energy}
+ S_0\ge e_0P+\kappa\#\{\text{bad cells}\}
+\end{equation}
+and exhibit a flat bottom connection with trivial periods attaining
+$S_0=e_0P$. The coefficient $\kappa$ is as in
+Theorem~\ref{thm:main}. No constraint is imposed on $B$ in
+\eqref{eq:energy}.
+
+\subsection{Two choices for the negative edge in \texorpdfstring{$\SU(2)$}{SU(2)}}
+
+Here $\tau$ is real. For $\tau\ne0$ let $z=\sgn\tau$, and set
+$\theta(U)=\arccos|\tau|\in[0,\pi/2]$ even when $\tau=0$.
+The angle $\arccos(\Re\tau(U^*W))$ is the spherical distance
+between the unit vectors $U,W$ for the normalized real Frobenius
+inner product. This distance is invariant under multiplication
+on either side. In particular a product of matrices equal to
+$-I$ has sum of distances to $I$ at least $\pi$.
+
+For $\tau\ge0$, $s(U)\ge1-\tau$ since $1-\tau^2\ge1-\tau$.
+For $\tau<0$,
+\[
+ s(U)-2\alpha=(1+\tau)\big[(1-\alpha)(1-\tau)-\alpha\big]
+                 \ge\alpha(1+\tau).
+\]
+Here we used $\alpha\le1/3$. In particular
+\begin{equation}\label{eq:angle}
+ s(U)\ge 2\alpha\one_{\{\tau<0\}}+
+   \alpha(1-|\tau|)\ge 2\alpha\one_{\{\tau<0\}}+
+   \frac{4\alpha}{\pi^2}\theta(U)^2 .
+\end{equation}
+The last inequality follows by bounding $\sin(\theta/2)$ below
+by its chord on $[0,\pi/4]$ in the variable $\theta/2$.
+
+The sign $A_x(y)A_x(y+1)^{-1}$ in $F$ is $-I$ precisely when
+$y=3u+1$. Call these plaquettes frustrated. If all five traces
+on a frustrated plaquette are nonnegative, then
+$F^{-1}V_1V_2V_3V_4=-I$. The sum of their angles is at least
+$\pi$. By $s(U)\ge1-\tau$ and weighted Cauchy--Schwarz,
+\[
+ E\ \ge\ \frac{4}{\pi^2}
+    \left(\theta(F)^2+\tfrac12\sum_i\theta(V_i)^2\right)
+       \ \ge\ \frac4{1+4\cdot2}=\frac49 .
+\]
+If a trace is negative, \eqref{eq:angle} gives $E\ge\alpha$.
+Thus every frustrated plaquette costs at least $\alpha$.
+Whenever its cost is less than $4\alpha/3\le4/9$, the face
+trace is positive and exactly one edge trace is negative.
+Two negative edges or a negative face would cost at least
+$2\alpha$. A zero trace would contribute at least $1/2$.
+On an unfrustrated plaquette with $E<\alpha$ all five traces
+are positive.
+
+For the cell $(x,u,t)$ set $y_*=3u+1$. Call the cell good if the four
+positive-direction $y$ links $V_y(i,y_*,j)$ with $i=x,x+1$,
+$j=t,t+1$ have nonzero traces with opposite signs across $x$
+and equal signs across $t$.
+Use the sign at $(x,y_*,t)$ as its label $\sigma_v$.
+A cell failing this test is bad. Write $F_{yt}$ for the actual
+bottom $yt$ holonomy. Charge to the cell
+\begin{align*}
+ C_v={}&\tfrac12\sum_{j=t,t+1}\sum_{y=3u}^{3u+2} E(x,y,j)\\
+       &+\tfrac12\sum_{i=x,x+1}\left(
+       s(F_{yt}(i,y_*,t))+\sum_{y=y_*}^{y_*+1}s(V_t(i,y,t))
+       \right).
+\end{align*}
+Here $\sum_{j=t,t+1}$ and $\sum_{i=x,x+1}$ each have two terms.
+We have $\sum_v C_v\le S_0$, since each included term occurs
+twice with coefficient $1/2$. The two frustrated plaquettes give
+$C_v\ge\alpha$.
+
+If $C_v<\alpha+\alpha/6$, then on both time faces the frustrated
+plaquette has $E<4\alpha/3$ and its two unfrustrated neighbors
+have $E<\alpha/3$. The two horizontal edge traces on the
+frustrated plaquette are therefore positive. Its two vertical
+links have opposite signs. Each cost in the second line of $C_v$
+is less than $\alpha/3$, so its matrix has positive trace.
+
+Suppose a column of vertical links changes sign across $t$.
+For the $yt$ plaquette in that column, the actual product
+identity has no exterior frustration. Extract the signs of all
+five matrices from the identity. The remaining product is $-I$,
+so the sum of the five nearest-center angles is at least $\pi$.
+After subtracting $\alpha$ from $C_v$ for the two negative
+edges on the two frustrated faces, \eqref{eq:angle} still
+charges the angle terms. The two vertical links have weight
+$1/4$ each. The $yt$ face and its two time links have weight
+$1/2$ each. Thus
+\[
+ C_v-\alpha\ge \frac{4\alpha}{\pi^2}
+     \frac{\pi^2}{2\cdot4+3\cdot2}=\frac{2\alpha}{7},
+\]
+a contradiction. This proves goodness, hence \eqref{eq:energy}
+with $e_0=\alpha/3$ and $\kappa=\alpha/6$.
+
+To attain the lower bound take $V_x=V_t=I$ and
+$V_y(x,y,t)=(-1)^x I$ for $y=3u+1$, with $V_y=I$ elsewhere.
+Then $U=A V$ is flat. Its $x$ periods are trivial since $L$
+is even and its $y$ periods are trivial since $L/3$ is even.
+There is one negative vertical edge per frustrated plaquette in the
+oriented description of $E$, and all other costs outside those $E$'s
+vanish on the wall.
+
+In the $(x,t)$ plane at fixed $u$, define
+\begin{equation}\label{eq:sign2}
+ m_v=(-1)^x\sigma_v \quad\text{on good cells},\qquad
+ m_v=0 \quad\text{on bad cells}.
+\end{equation}
+Two neighboring good cells have the same $m$ by their shared
+vertical links. Reflection $x'\mapsto 2x+1-x'$ exchanges the two
+columns of this cell, preserves the law by \eqref{eq:exterior} and
+changes the sign of $m_v$. In particular $\E m_v=0$.
+
+\subsection{Two orientations in \texorpdfstring{$\SU(8)$}{SU(8)}}
+
+Set $\zeta=e^{\mathrm i\pi/4}$ and $a_*=1-1/\sqrt2$.
+Write $\tau=\rho e^{\mathrm i\phi}$, choosing any phase if
+$\rho=0$. Write the eigenvalues of $U$ as
+$e^{\mathrm i(\phi+\theta_j)}$, with $-\pi\le\theta_j\le\pi$.
+Then $\sum_j\sin\theta_j=0$ and the mean of $\cos\theta_j$ is
+$\rho$. The scalar $z=e^{\mathrm i(\phi+\bar\theta)}$, with
+$\bar\theta$ the mean angle, satisfies $z^8=1$ by the determinant.
+The inequality
+\[
+ |\theta-\sin\theta|\le \tfrac\pi2(1-\cos\theta)
+ \quad (|\theta|\le\pi)
+\]
+follows by differentiating on $[0,\pi]$. The difference of the
+right and left sides there vanishes at both endpoints and changes
+from increasing to decreasing once. Averaging gives
+$|\bar\theta|\le(\pi/2)(1-\rho)$. Hence
+\[
+ |\tau-z|\le3h(U),\qquad \norm{U-zI}^2\le6h(U),\qquad
+ s(U)\ge\alpha f(zI)+(1-4\alpha)h(U).
+\]
+
+Every bottom $xy$ plaquette now has $F=-V_1V_2V_3V_4$.
+Call it oriented if the four $V_i$ along this circuit are all
+within distance strictly less than $1/2$ of $\zeta^\sigma I$
+for the same $\sigma\in\{1,-1\}$.
+We claim
+\begin{equation}\label{eq:8}
+ E\ge 2a_*\alpha,\qquad
+ E\ge (5/2)a_*\alpha\quad\text{if the plaquette is not oriented}.
+\end{equation}
+Suppose $E<(5/2)a_*\alpha$. Since $a_*<3/10$ and
+$\alpha\le1/9$,
+\[
+ h(F)+\tfrac12\sum_i h(V_i)\le E/(1-\alpha)<3/32 .
+\]
+Each $h$ is less than $3/16$, hence $\rho>9/10$ for each of
+the five matrices. The sum of $1-\cos\theta_j$ is then less
+than $8/10$. Thus $|\theta_j|<\pi/2$ for every eigenangle
+relative to the trace phase.
+
+For $W=z^{-1}U$ let $L(U)^2$ be the mean of
+$(\theta_j-\bar\theta)^2$. The centered angles sum to zero.
+The chord bound for the sine used in \eqref{eq:angle} gives
+\[
+ \norm{W-I}^2\le L(U)^2\le \tfrac18\sum_j\theta_j^2
+   \le \frac{\pi^2}{4}(1-\rho)
+   \le\frac43 h(U)<\frac14 .
+\]
+Here $\pi^2/(4(1+\rho))<4/3$. Also
+$|\tau(W-I)|\le L(U)^2/2$ by the zero sum and
+$|e^{\mathrm i x}-1-\mathrm i x|\le x^2/2$.
+The same bounds hold for $W^{-1}$.
+
+It remains to check that the rounded centers respect the product.
+Write $W_0=(z_F^{-1}F)^{-1}$ and $W_i=z_i^{-1}V_i$
+for $1\le i\le4$. Use $L_0=L(F)$, $L_i=L(V_i)$.
+The product $W_0\cdots W_4=\eta I$ is central, where
+$\eta=-z_F/\prod_i z_i$. Telescoping the product and
+subtracting its linear part gives
+\[
+ |\eta-1|\le\sum_j|\tau(W_j-I)|
+     +\sum_{i<j}\norm{W_i-I}\,\norm{W_j-I}
+     \le\tfrac12\Big(\sum_j L_j\Big)^2 .
+\]
+In detail, write the $j$th telescoping term as
+$W_0\cdots W_{j-1}(W_j-I)$. Expanding its prefix around $I$
+by another telescoping sum gives the pairs above by trace
+Cauchy--Schwarz and unitarity. The bound is less than
+$\tfrac12\cdot9\cdot(4/3)\cdot(3/32)=9/16$ by weighted
+Cauchy--Schwarz. The nearest nontrivial eighth root of unity
+is at distance $2\sin(\pi/8)>9/16$. Thus $z_F=-\prod_i z_i$.
+
+For clarity, consider the finite minimization
+$f(z_F I)+\sum_i f(z_i I)/2$ and write $z_i=\zeta^{k_i}$
+with $|k_i|\le4$. Below $(5/2)a_*$ no edge can have $|k_i|\ge3$.
+If one has $|k_i|=2$, the remaining budget is less than $a_*$,
+so $z_F=1$ and at most one other edge can be nontrivial.
+The sum of exponents then cannot be $4$ modulo eight.
+Thus only exponents $0,\pm1$ remain. If $z_F=\zeta^{\pm1}$,
+at least three exponents are nonzero, costing at least
+$(5/2)a_*$ including the face. All other nonidentity face
+values already exceed the budget. With $z_F=1$ all four
+exponents must coincide and equal $1$ or $-1$. These two
+configurations cost $2a_*$. This proves \eqref{eq:8}.
+
+Here the cell $(x,u,t)$ has $u=y$. Call it good if both bottom-wall
+$xy$ plaquettes based at $(x,y,t)$ and $(x,y,t+1)$ are oriented.
+Take $\sigma_v$ from the first. There is no requirement that the
+two orientations coincide. Charging the mean of their $E$'s
+to the cell proves \eqref{eq:energy} with $e_0=2a_*\alpha$
+and $\kappa=a_*\alpha/4$.
+For equality put $\epsilon=(-1)^{x+y}$ and take
+\[
+ V_x=\zeta^\epsilon I,\qquad V_y=\zeta^{-\epsilon} I,
+ \qquad V_t=I .
+\]
+Each oriented product of the four $V_i$ equals $-I$.
+The connection $U=A V$ is flat with trivial periods by evenness
+of $L$ and alternation of the powers of $\zeta$.
+
+In the $(x,y)$ plane at fixed $t$ put
+\[
+ m_v=(-1)^{x+y}\sigma_v\quad\text{on good cells},\qquad
+ m_v=0\quad\text{on bad cells}.
+\]
+Neighboring good cells have the same $m$. They traverse a shared
+edge in opposite directions, so the two orientations are opposite.
+Complex conjugation preserves the law and interchanges the signs,
+giving $\E m_v=0$.
+
+\section{A comparison confined to the wall}\label{sec:partition}
+
+We need an energy estimate with entropy proportional to $P$,
+uniform in the full depth $M$. Denote the partition function of
+$B$ alone by $Z_B$ and its law by $\mu_B$, on the same active edges.
+The partition function $Z$ includes $S_0+B$.
+
+\begin{lemma}\label{lem:comparison}
+For every fixed $\varepsilon>0$ there are constants
+$C_\varepsilon,H_\varepsilon$ such that for $M,L,\beta$ sufficiently
+large, with $M>H_\varepsilon$,
+\begin{equation}\label{eq:compare}
+       Z/Z_B\ge
+       \exp\left[-\beta(e_0+\varepsilon)P-C_\varepsilon P\right].
+\end{equation}
+The thresholds and $C_\varepsilon$ are independent of the depth
+and the period once the indicated lower bounds hold.
+\end{lemma}
+
+\begin{proof}
+First fix an integer $H\ge2$ smaller than $M$.
+Under $\mu_B$ condition on the edges based at heights $\ge H$.
+The cost depending on the other links is
+\[
+ D_H=\sum_{j=1}^{H-1}T_j+\sum_{j=0}^{H-1}X_j .
+\]
+Restrict all $4HP$ lower links to a small fixed neighborhood
+of $I$, chosen after $H$. Terms below the top crossing then
+cost at most $P$ in total by continuity. There are $3P$
+crossing plaquettes in $X_{H-1}$, each costing at most two.
+The conditional partition function is at least
+$\exp[-7\beta P-C_H P]$ by positivity of the Haar volume
+of that neighborhood. The numerator of the event $D_H>8P$
+is at most $\exp[-8\beta P]$. Hence
+$\mu_B(D_H\le8P)\ge1/2$ for $\beta$ sufficiently large at fixed $H$.
+It follows by a union bound that some fixed $m\in\{1,\ldots,H-1\}$
+satisfies
+\begin{equation}\label{eq:layer}
+     \mu_B\big(T_m\le8P/(H-1)\big)\ \ge\ 1/(2(H-1)).
+\end{equation}
+
+Here is a deterministic comparison in layer $m$. Write $U_m(e)$
+for its tangential links. For each integer $b_0\le L$ there
+are group elements $g(v)$ on its vertices such that
+\begin{equation}\label{eq:tree}
+ \sum_{e=(v,v')}s\big(g(v)g(v')^{-1}U_m(e)^{-1}\big)
+       \le 12P/b_0+12b_0^5 T_m .
+\end{equation}
+Partition each coordinate into consecutive intervals of length
+$b_0$ and possibly a shorter last interval. There are at most
+$3\lceil L/b_0\rceil L^2$ seam edges, including the periodic
+seam, each costing at most two. Within each resulting cube or
+shorter box, follow paths from its lower corner in coordinate
+order. Let $g(v)$ be the inverse of the path product to $v$.
+For an internal edge the path to $v$ followed by $e$ differs
+from the path to $v'$ by at most $2b_0$ plaquette interchanges.
+The distance $\sqrt{s(W)}$ to the identity is proportional to
+the Frobenius distance in representation $\mathcal R_p$.
+It is invariant under conjugation and subadditive under products.
+Thus the squared cost in this distance is at most
+$(2b_0)^2$ times the sum of plaquette costs in the box, even
+allowing repeated interchanges. There are at most $3b_0^3$
+internal edges per box. Summing proves \eqref{eq:tree}.
+
+Choose $b_0$ first and then $H$ sufficiently large that
+$12/b_0+96b_0^5/(H-1)\le\varepsilon/2$. On the event in
+\eqref{eq:layer} fix the links based at heights $\ge m$.
+Below them we exhibit a configuration of cost at most
+$(e_0+\varepsilon/2)P$ for the terms $S_0+D_m$.
+At height zero use the specified minimizing flat connection.
+Because its periods are trivial it has the form
+$U_0(v,v')=f_0(v)f_0(v')^{-1}$, obtained by inverse parallel
+transport from a fixed vertex. At each height $0<j<m$ take
+$f_j=I$ and $U_j(v,v')=f_j(v)f_j(v')^{-1}$.
+Put $f_m=g$, and for $j<m$ use the normal links
+$f_j(v)f_{j+1}(v)^{-1}$. All normal plaquettes below $X_{m-1}$
+are flat. At the last crossing the cost is the left side of
+\eqref{eq:tree}, by conjugation invariance. This also covers $m=1$.
+
+Vary each lower link in a neighborhood of its target value.
+By translation invariance of Haar measure and uniform continuity,
+the total increase is at most $\varepsilon P/2$ at a product
+volume cost bounded below by $\exp(-C'_\varepsilon P)$.
+Indeed there are at most $4HP$ such links with $H$ already
+fixed. In the conditional expectation of $e^{-\beta S_0}$
+under $\mu_B$, the denominator involving the lower links is
+at most one by $D_m\ge0$. The construction gives a pointwise
+lower bound on the numerator for every exterior in
+\eqref{eq:layer}. Integrating and absorbing the factor
+$1/(2(H-1))$ proves \eqref{eq:compare}.
+\end{proof}
+
+\section{Reflection and order on a two-dimensional plane}
+\label{sec:order}
+
+\subsection{Chessboard bound}
+
+For a set $X$ of wall cells let $p(X)$ be the probability under
+$\mu$ that every cell of $X$ is bad. Let $\mathcal T$ denote
+the cell torus of size $L\times(L/w)\times L$.
+We give the reflection and contour arguments explicitly, following
+the general chessboard method reviewed in \cite{biskup}.
+
+\begin{lemma}\label{lem:chess}
+For $M,L,\beta$ sufficiently large,
+\[
+              p(X)\le q^{|X|},\qquad q=e^{-\kappa\beta/2}.
+\]
+\end{lemma}
+\begin{proof}
+On the event for the full torus, \eqref{eq:energy} gives
+$S_0\ge(e_0+\kappa/w)P$. Since $Z/Z_B=\E_B e^{-\beta S_0}$,
+Lemma~\ref{lem:comparison} with $\varepsilon=\kappa/(4w)$ gives
+\[
+ p(\mathcal T)\le
+       \exp\left[-3\beta\kappa P/(4w)+C_\varepsilon P\right]
+       \le q^{P/w}
+\]
+for sufficiently large $\beta$.
+
+Each cell-torus period is even. Reflect across two opposite
+cell-boundary planes perpendicular to one periodic direction.
+These are planes of vertices of the fine lattice, at integer
+positions for $x,t$ and multiples of $w$ for $y$.
+The links parallel to these planes and lying in them are fixed
+pointwise by the reflection, including the links normal to the
+wall. A reversed link is inverted. The data $A_x$ are invariant
+under reversal in $x$ and constant along $t$. For $y$ reflections
+in the $\SU(8)$ example parity is preserved. In the $\SU(2)$
+example the function $\lfloor(y+1)/3\rfloor$ is the nearest
+integer to $y/3$, so reflection at $y=3u$ changes that integer
+to $2u$ minus itself. Thus \eqref{eq:exterior} is preserved.
+
+Badness is carried to badness by each reflection. In the $\SU(2)$
+case a $y$ reflection reverses the central vertical links, preserving
+the signs of their traces under inversion. The other two
+reflections permute the columns or the time levels. In the $\SU(8)$
+case reversal of the $xy$ circuit interchanges the two possible
+orientations, and reflection in $t$ exchanges the two tested
+plaquettes. This explains the use of both time levels in the test.
+
+Condition on all active links lying in the two cut planes.
+The two half configurations are conditionally independent and
+identified by reflection. In fact every remaining plaquette
+uses edges from just one open half together with possible cut
+links. Cell events may touch the cut planes, and are measurable
+in the corresponding closed half.
+Let $X^+,X^-$ be formed by separately duplicating each half of
+the array of marked cells by reflection. Conditional independence
+and then Cauchy--Schwarz in the cut variables give
+\[
+         p(X)^2\le p(X^+)p(X^-).
+\]
+If $p(\mathcal T)=0$, one can replace it by any positive number
+in the normalization below and finally send that number to zero.
+Otherwise set $a_0=p(\mathcal T)^{1/|\mathcal T|}$.
+Maximize $p(X)/a_0^{|X|}$ over all marked arrays, taking a
+maximizer with the fewest nearest-neighbor disagreements of the
+marking. The two duplicated arrays are also maximizers since
+$|X^+|+|X^-|=2|X|$.
+If the marking is nonconstant, choose the cut through at least
+one disagreement. The two duplications remove all disagreements
+across the cuts and double each internal disagreement in just one
+of the two arrays. The average number of disagreements strictly
+decreases, a contradiction. Thus a constant marking maximizes
+the ratio, with maximum one. This proves the lemma.
+\end{proof}
+
+\subsection{Contours}
+
+Choose the two-dimensional plane specified for the representation,
+with coordinates $(x,t)$ or $(x,y)$. It is a square torus of side $L$.
+On this plane $m_v\in\{-1,0,1\}$ has zero mean, zeros are bad
+cells, and adjacent nonzero values agree.
+Temporarily fill zeros with $+1$ to obtain Ising signs.
+Every disagreement edge has at least one bad endpoint.
+For a fixed simple dual circuit of length $l$ the probability
+that all crossed edges are disagreements is at most
+\[
+ 2^l q^{l/4}.
+\]
+Indeed one can choose a bad endpoint of every crossed edge in
+at most $2^l$ ways. Each chosen cell is incident to at most four
+edges. Apply Lemma~\ref{lem:chess} to every such choice.
+
+The dual edges crossing disagreements have even degree at every
+dual vertex. Decompose them into edge-disjoint simple circuits
+by splitting closed trails at repeated vertices.
+If two filled signs differ, a path joining them has an odd total
+number of crossings. Some circuit has odd intersection with the
+path. Either it has length at least $L$, or it lifts to a closed
+simple circuit in the plane surrounding a lift of one endpoint.
+For the latter assertion, a shorter circuit has zero winding
+and a bounding box with spans at most $l/2$. Its interior projects
+injectively, so odd crossing parity separates the endpoints.
+In the long case there are $L^2\le l^2$ choices of a starting
+dual vertex. In the short case one can start within sup distance
+$l+1$ of one endpoint, with at most $2(2l+3)^2\le 20l^2$
+choices for $l\ge4$. At most $4^l$ paths start at any one vertex.
+Allowing for a zero at either endpoint yields, uniformly in $v,v'$,
+\begin{equation}\label{eq:contour}
+  \Pp(m_v\ne m_{v'})\le
+  2q+20\sum_{l=4}^\infty l^2(8q^{1/4})^l=:J(q).
+\end{equation}
+For $8q^{1/4}\le1/2$, $J(q)\le(2+1080\cdot 8^4)q$,
+using $\sum_{j\ge0}(j+4)^2 2^{-j}=54$.
+Only the order $J(q)=O(q)$ will matter.
+
+\subsection{A local sign has small energy}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose $v=(0,0,0)$ and let $v'$ have $x$ coordinate $L/2$
+and the other coordinates unchanged. By the wall construction,
+\[
+ \E m_v=0,\qquad \Var m_v\ge1-q,\qquad
+ \E|m_v-m_{v'}|^2\le4J(q).
+\]
+Each of the two signs uses links with sources in a cell of
+coordinate spans at most $1,w,1$. For $rn\ge3$ a given cell
+can meet at most two block intervals per axis, by width $3rn$
+and step $2rn$. Indeed the admissible left endpoints of a block
+interval meeting sources in a span of $w$ steps lie in an
+interval of length at most $3rn-1+w<4rn$.
+At most eight blocks can therefore affect $m_v$.
+None can affect $m_{v'}$, since $L/2=rnK>3rn+1$.
+For such a block $i$ the exterior function $m_{v'}$ approximates
+$m_v$ in the conditional variance estimate
+\[
+ \norm{h_i m_v}^2\le\norm{m_v-m_{v'}}_{L^2(\mu)}^2\le4J(q).
+\]
+All other blocks give zero. Thus
+\begin{equation}\label{eq:smallgap}
+   \gap H\le\frac{32J(q)}{1-q}.
+\end{equation}
+This estimate concerns the auxiliary tube at fixed physical
+period and width. No growth in the number of blocks is needed.
+
+Each rectangular conditional law used in \eqref{eq:local} on
+this tube has the form tested in \eqref{eq:rho}. The period
+condition prevents winding of the testing boxes or their
+one-step neighborhoods, and exterior values are unrestricted.
+Combining \eqref{eq:gap} for $d=3$ with \eqref{eq:smallgap}
+gives
+\[
+   \gamma_3\le B_3+
+      \frac{\lambda_3}{a^3}\frac{32J(q)}{1-q}.
+\]
+Since $a\ge5/6$ and $0<\lambda_3\le1$, this proves
+\eqref{eq:main} and the stated consequences.
+\end{proof}
+
+\input{boundary/fundamental}
+\input{boundary/smaller}
+\input{boundary/crossings}
+\input{boundary/embedding}
+\input{boundary/real}
+
+\section{Scope and checks}
+
+The order in these proofs is induced by fixed exterior links.
+Theorem~\ref{thm:main} uses a tensor summand on which the center
+acts trivially. Theorems~\ref{thm:fund} and \ref{thm:small} use
+the fundamental trace alone and are independent of the cell
+calculation in \cite{surface}. The projection argument of
+Theorem~\ref{thm:embedded} depends on the specified inputs of
+that companion draft. The proofs do not exhibit such order under ordinary
+periodic boundary conditions. They do not identify any massless
+state in the physical transfer spectrum. The choice of a physical
+period before taking $n\to\infty$ is compatible with the order of
+limits in \cite[\S4]{oa}. No result about existence or uniqueness
+of a continuum limit is used.
+
+The companion directory \texttt{checks/boundary/} contains
+finite tests of the center minimizations, boundary patterns,
+reflection permutations, marking counts, planar crossings,
+angle bounds and finite-size coefficients, and numerical
+checks of the two-column decomposition. The analytic estimates above, including the
+uniform partition function comparison and the contour argument,
+require mathematical review independently of those computations.
+
+\begin{thebibliography}{9}
+\bibitem{wilson}
+K.~G. Wilson, \emph{Confinement of quarks},
+Phys.\ Rev.\ D \textbf{10} (1974), 2445--2459.
+\href{https://doi.org/10.1103/PhysRevD.10.2445}{doi:10.1103/PhysRevD.10.2445}.
+
+\bibitem{oa}
+OpenAI, \emph{Continuum Yang--Mills Theory}, manuscript,
+15 November 2026, in particular pp.~14 and 22.
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115/blob/main/continuum-yang-mills-theory.pdf}{Manuscript in the Yang--Mills group archive}.
+
+\bibitem{knabe}
+S.~Knabe, \emph{Energy gaps and elementary excitations for certain
+VBS-quantum antiferromagnets}, J.\ Stat.\ Phys.\ \textbf{52} (1988),
+627--638.
+\href{https://doi.org/10.1007/BF01019721}{doi:10.1007/BF01019721}.
+
+\bibitem{lx}
+M.~Lemm and D.~Xiang, \emph{Quantitatively improved finite-size
+criteria for spectral gaps}, \href{https://arxiv.org/abs/2112.07756}{arXiv:2112.07756}.
+
+\bibitem{ll}
+M.~Lemm and A.~Lucia, \emph{On the critical finite-size gap scaling
+for frustration-free Hamiltonians},
+\href{https://arxiv.org/abs/2409.09685}{arXiv:2409.09685}.
+
+\bibitem{biskup}
+M.~Biskup, \emph{Reflection positivity and phase transitions
+in lattice spin models}, especially Sections 5 and 6.
+\href{https://arxiv.org/abs/math-ph/0610025}{arXiv:math-ph/0610025}.
+
+\bibitem{surface}
+\emph{An ordered surface for the fundamental Wilson action of
+$\SU(2)$}, companion research draft in this collection,
+\texttt{notes/surface.tex}, Sections 1--4.
+\end{thebibliography}
+\end{document}

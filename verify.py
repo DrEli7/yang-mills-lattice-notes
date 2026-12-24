@@ -25,6 +25,8 @@ CHECKS = {
     "weak": ("identities.py", "scaling.py"),
     "purity": ("constants.py", "examples.py"),
     "slow": ("check_slow.py",),
+    "surface": ("check_surface.py",),
+    "boundary": ("check_boundary.py", "check_small.py", "check_embedding.py"),
 }
 LEAN = ("Schur.lean", "Doubling.lean")
 
