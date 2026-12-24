@@ -1,0 +1,855 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\bs}{\boldsymbol s}
+\newcommand{\bu}{\boldsymbol u}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\xto}{\longrightarrow}
+\newcommand{\cube}[2]{[#1]_{#2}}
+\begin{document}
+\notetitle{A four-dimensional mass-gap criterion from two periodic partition functions}{Directional purity in four dimensions}
+\begin{abstract}
+We study the trace of the square of a normalized transfer operator
+on a periodic box. A small defect in this purity at one size implies a
+gap on every larger rectangular spatial torus. We give a rational
+doubling estimate, then improve the sufficient initial value by changing
+the aspect ratio to $44/25$ and using integer increments in the lengths.
+For sufficiently large $t$ it suffices that the logarithm of the inverse
+purity at time $t$ on the spatial cube of side $2t$ is at most $0.06439$.
+We also treat an initial thermal logarithm of $0.1$ with two
+supplementary gap bounds on nearby cubes. This gives a conditional
+answer to a question about the growth of near-cubic boxes.
+The estimates require positive transfer spectra in all four
+directions. We have no proof of the required initial smallness along
+a weak-coupling continuum trajectory.
+\end{abstract}
+
+\section{Setting and results}\label{sec:overview}
+
+Write $\cube{v}{k}$ for a list of $k$ copies of $v$. Thus, for example,
+$Z(t;\cube{L}{3})$ is a partition function on $t\times L\times L\times L$.
+The semicolon marks the direction used as time. All lengths in
+partition functions are integers at least three. We make the following
+assumptions.
+\begin{enumerate}[label=(\roman*)]
+\item $Z$ is positive and invariant under permutations of its four
+lengths. All parameters of the model are fixed when lengths vary.
+\item With any three spatial lengths $\bs$ fixed, there is a
+nonnegative sequence $\lambda_0\ge\lambda_1\ge\cdots$,
+$\lambda_0>0$, depending on $\bs$ alone, such that
+\begin{equation}\label{eq:trace}
+ Z(t;\bs)=\sum_i\lambda_i^t<\infty .
+\end{equation}
+Eigenvalues are counted with multiplicity. Finite sequences and
+additional zero eigenvalues are allowed.
+\end{enumerate}
+We use
+\[
+ F=\log Z,\quad p(v)=F(v)/\prod_i v_i,\quad
+ \cZ(t;\bs)=\lambda_0^{-t}Z(t;\bs),\quad
+ m(\bs)=-\log(\lambda_1/\lambda_0),
+\]
+where $-\log 0=+\infty$ and a missing second eigenvalue counts as
+zero. Define
+\begin{equation}\label{eq:seed}
+ \D(t;\bs)=2F(t;\bs)-F(2t;\bs),\qquad
+ x(t)=\D(t;\cube{2t}{3}).
+\end{equation}
+This is the order-two R\'enyi entropy of the probabilities
+$\lambda_i^t/Z(t;\bs)$. Adding a multiple of the volume to $F$ changes
+none of these entropies. In particular no infinite-volume bulk free
+energy must be computed.
+
+\begin{theorem}[A directional test]\label{thm:main}
+Suppose $x(t)$ satisfies either of the following bounds.
+\begin{enumerate}[label=(\alph*)]
+ \item $t\ge3$ and $\delta=e^{x(t)}-1\le1/50$.
+ \item $t\ge22\,000\,000$ and $x(t)\le0.06439$.
+\end{enumerate}
+In case (a) set $T=t$. In case (b) there is an integer
+$T\le46\,000t$ with $e^{x(T)}-1\le1/50$.
+Write $\xi=41(e^{x(T)}-1)$ and $\mu=T^{-1}\log(1/\xi)$.
+Then for every spatial rectangle $\bs$ with shortest side at least
+$2T$,
+\begin{equation}\label{eq:gap}
+ m(\bs)\ge\mu,\qquad
+ \mu\ge T^{-1}\log(50/41).
+\end{equation}
+In particular the top eigenvalue is simple.
+If $2^k T=u$, $k\ge0$, and all three sides are between $2u$ and $4u$,
+then for every integer $M\ge u$,
+\begin{equation}\label{eq:thermal}
+ \cZ(M;\bs)-1\le(9/41)^{M/u} e^{-\mu M}.
+\end{equation}
+The case $\xi=0$ uses the corresponding limiting conventions.
+In case (b) even the rectangles of shortest side at least $2t$
+satisfy $m(\bs)\ge\log(50/41)/(46000t)$.
+\end{theorem}
+
+The constants in (b) are conservative. The minimum $t$ permits a
+single rounding rule and elementary error bounds. There is no need
+to start at such large $t$ if (a) is available. Both hypotheses are
+tests on two finite partition functions. They still involve all link
+variables in the corresponding boxes.
+
+\begin{theorem}[Near-cubic data with two spectral checks]\label{thm:near}
+Let $a\ge 6\,000\,000$ and $b\in\{2a,2a+1\}$,
+$c\in\{2b,2b+1\}$, $d\in\{2c,2c+1\}$. Suppose
+\begin{equation}\label{eq:twogaps}
+ \log\cZ(a;\cube{b}{3})\le 1/10,\qquad
+ a\,m(\cube{c}{3})\ge\log22,\qquad
+ b\,m(\cube{d}{3})\ge2\log22 .
+\end{equation}
+Then $x(\lceil d/2\rceil)<0.06439$, so
+Theorem~\ref{thm:main}(b) applies. No gap on an intermediate
+noncubic torus is required.
+\end{theorem}
+
+\subsection{Relation to previous work}
+Directional purities occur in OpenAI's two-dimensional $O(4)$
+paper~\cite{o4} and periodic Haldane paper~\cite{haldane}. The latter
+contains the sharp squaring inequality in Lemma~4.1, used here in
+Lemma~\ref{lem:binary}. Grover~\cite{grover} treats higher dimensions.
+A closed recursion for total purity and applications to
+gauge-invariant transfer operators appear
+in~\cite{rstation}. Directional tests on three-dimensional Wilson
+tori are developed by Sussman and Alp\"oge~\cite{sa} and in
+Francescato's submission~\cite{hex}. These references include
+propagation along individual directions and the use of small length
+increments. The total-purity test compares a box with the one obtained
+by doubling every side. Its numerical thresholds have a different
+meaning from the directional ones in \eqref{eq:seed}.
+
+Here we give a direct four-dimensional argument with explicit
+constants. The choice of intermediate aspect ratio, the conversion
+between aspect ratios and the two extra cube tests in
+Theorem~\ref{thm:near} are important for our bounds. In
+Section~\ref{sec:near} we compare them with the hypotheses in
+version 1 of Bhattacharjee et al.~\cite{one}. The authors have
+since posted a revision and a repository with further work on
+finite tori, including fractional length steps~\cite{one5}.
+Our theorem and section numbers for that comparison refer to
+version 1 only. We make no claim that these numerical
+thresholds are optimal. Several cited manuscripts are recent preprints
+or AI-assisted drafts. All inequalities needed for the criteria are
+proved below.
+
+\subsection{Wilson tori}
+For the isotropic Wilson action the transfer hypotheses can be
+verified directly. Let $G\subset U(D)$ be compact and use normalized
+Haar measure on each positive link. A plaquette contributes
+\[
+ w(U)=\exp\{\beta(\operatorname{Re}\Tr U/D-1)\},\qquad \beta\ge0 .
+\]
+On the spatial configuration space let $V$ multiply by the product
+of the spatial plaquette weights on a single layer. On a single
+spatial link let $C$ have kernel $w(xy^{-1})$. It is positive
+semidefinite. Indeed, $\operatorname{Re}\Tr(xy^{-1})/D$ is a Gram
+kernel in real matrix coordinates. Take powers using tensor products
+and then use the exponential series with nonnegative coefficients.
+On a layer the product $C_{\bs}$ of such convolutions commutes with
+the gauge average $P$, as does $V$. Integrating the time links gives
+the one-step operator
+\[
+ K=V^{1/2}C_{\bs}P V^{1/2}.
+\]
+This follows by a change of variables at the vertices on the next
+slice, with one independent Haar time link per vertex. Thus $K\ge0$
+and its range is gauge invariant. The bounded kernel is
+Hilbert--Schmidt. Integrating the cyclic product gives $\Tr K^t$
+for $t\ge 3$, by the Hilbert--Schmidt trace identity applied to one
+factor and the product of the rest. These statements apply in every
+coordinate. See also L\"uscher~\cite{luscher}.
+
+\section{A recurrence for boxes of integer lengths}\label{sec:double}
+By monotonicity of the $\ell^p$ norm of a positive sequence,
+$F(t;\bs)/t$ is nonincreasing in $t$. Hence $p$ is nonincreasing
+in each coordinate. For fixed $\bs$ write
+\[
+ d_r(t;\bs)=r F(t;\bs)-F(rt;\bs)
+       =-\log\sum_i P_i^r,\qquad P_i=\lambda_i^t/Z(t;\bs).
+\]
+Here $r\ge1$ and $rt$ is an integer whenever the left side is used.
+For entropy estimates the right side is defined for real $r>1$.
+The function $d_r/(r-1)$ is nonincreasing in $r$ by convexity of
+$\log\sum P_i^r$ and its value zero at $r=1$ before division.
+For fixed $r$ the quantity $d_r(t;\bs)$ is nonincreasing in $t$
+by convexity of $\log\sum_i\lambda_i^t$ and comparison of slopes.
+Continuity gives the assertion at a finite left endpoint of the
+domain. Also
+\begin{equation}\label{eq:logtrace}
+ (r-1)\log\cZ(t;\bs)\le d_r(t;\bs)\le r\log\cZ(t;\bs).
+\end{equation}
+The upper bound uses $\cZ(rt;\bs)\ge1$ and the lower one uses
+$\cZ(rt;\bs)\le\cZ(t;\bs)$.
+
+\begin{lemma}[One direction]\label{lem:binary}
+If $x=\D(t;\bs)\le\log2$ then
+\begin{equation}\label{eq:sharp}
+ \D(2t;\bs)\le f(x):=-\log\!\left(1-\tfrac12(e^x-1)^2\right).
+\end{equation}
+Every $x$ in this interval is attained with equality by a spectrum of
+at most two nonzero entries.
+\end{lemma}
+\begin{proof}
+For $r_i=\lambda_i^t$ let $S_k=\sum_i r_i^k$ and
+$A_k=\sum_{i<j}(r_i r_j)^k$. Expand
+$S_1^2=S_2+2A_1$, $S_2^2=S_4+2A_2$. Since $A_2\le A_1^2$,
+\[
+ \frac{S_4}{S_2^2}\ge1-\frac12\left(\frac{S_1^2}{S_2}-1\right)^2 .
+\]
+Finite sums suffice by monotone convergence. With two entries the
+inequality becomes equality. Their ratio varying from zero to one
+gives the stated interval.
+\end{proof}
+
+\begin{lemma}[Enlarging one transverse side]\label{lem:axis}
+Let $B=rA$, $C=qB$ be integers with $q,r>1$. For two fixed
+lengths $\bu$ and $B\le V\le C$,
+\begin{equation}\label{eq:step}
+ d_r(A;V,\bu)\le q\,d_r(A;B,\bu)+d_q(B;B,\bu).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Divide the left side by $BV\prod u_i$. The result is
+$p(A,V,\bu)-p(B,V,\bu)$, at most
+\[
+  p(A,B,\bu)-p(B,B,\bu)+p(B,B,\bu)-p(B,C,\bu).
+\]
+Multiplying back gives coefficients $V/B$ and $V/C$, respectively,
+on the two nonnegative defects. The last term uses the transfer
+direction along the side being enlarged.
+\end{proof}
+
+\subsection{A short rational estimate}
+In Lemma~\ref{lem:axis} take $q=r=2$. For $s=e^x-1\in[0,1]$
+define
+\begin{equation}\label{eq:polys}
+ H(s)=\frac{s^2}{2-s^2},\qquad
+ B(s)=(1+s)^2(1+H(s))-1=\frac{4s+3s^2}{2-s^2}.
+\end{equation}
+If $e^{\D(A;2A,\bu)}-1\le s$, then
+\begin{align}
+ e^{\D(A;V,\bu)}-1&\le B(s),\quad 2A\le V\le4A,\nonumber\\
+ e^{\D(2A;2A,\bu)}-1&\le H(s).\label{eq:two}
+\end{align}
+Enlarging three sides, then doubling time, therefore costs at most
+$H(B(B(B(s))))$ when all intermediate arguments are at most one.
+On $0\le s\le1/50$ we have
+\begin{equation}\label{eq:41}
+ B^{\circ 3}(s)\le9s,\qquad H(B^{\circ 3}(s))\le41s^2.
+\end{equation}
+Indeed $B(s)/s$ and $H(s)/s^2$ are nondecreasing.
+At $s=1/50$ substitution gives
+$0.17866<B^{\circ3}(s)<0.17867$ and
+$40.5499<H(B^{\circ3}(s))/s^2<40.5500$.
+All inputs here are rational. These scalar estimates and the
+finite-list version of the moment argument are also checked in Lean.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a)]
+Put $u_j=2^jT$, $s_j=\xi^{2^j}/41$, and fix the three target
+lengths $\bs$, each at least $2T$. Start with all three auxiliary
+lengths $2T$. At step $j$ use the list with coordinates
+$\min(s_i^{\rm target},2u_j)$, where $s_i^{\rm target}$ denotes a
+coordinate of $\bs$. Inductively, the defect at time $u_j$ has
+exponential minus one at most $s_j$.
+Raise the lengths still at $2u_j$ to their next values, each between
+$2u_j$ and $4u_j$. A side that has reached its target stays fixed.
+Each of the at most three replacements satisfies the first
+inequality of \eqref{eq:two}. Doubling the time now costs $H$
+by Lemma~\ref{lem:binary}. Thus \eqref{eq:41} proves the induction
+since $41s_j^2=s_{j+1}$.
+
+At any step where the updated list is the target, before the time
+doubling we have by \eqref{eq:logtrace}
+\[
+ \sum_{i>0}(\lambda_i/\lambda_0)^{u_j}
+   =\cZ(u_j;\bs)-1\le9s_j=(9/41)e^{-\mu u_j}.
+\]
+In particular each term obeys this bound. This proves
+\eqref{eq:gap} for arbitrary aspect ratios. For the range in
+\eqref{eq:thermal} use the same step and raise the sum to the
+power $M/u_j\ge1$.
+\end{proof}
+
+\section{Changing the aspect ratio}\label{sec:aspect}
+
+We next prove the larger threshold. Only one direction at a time
+will be interpolated by real powers. We use no extension of $Z$
+to four simultaneously real lengths.
+Write
+\[
+ g_r(a)=r\log(1+a)-\log(1+a^r),\quad
+ h(a)=\log(1+a)-\frac{a\log a}{1+a},\qquad 0\le a\le1
+\]
+with $h(0)=0$. These are the defect and Shannon entropy for a
+two-level list of relative weights $1,a$. The function $g_r$ is
+strictly increasing for $0\le a<1$ when $r>1$.
+
+\begin{lemma}[Comparison with two levels]\label{lem:compare}
+Fix the spatial lengths and $r>1$. Let $d_r(t)=g_r(a)$, $0\le a<1$.
+Write $u_i=(\lambda_i/\lambda_0)^t$ for $i>0$, $c=\sum_{i>0}u_i$,
+$v=\sum_{i>0}u_i^r$, and $P=(1,u_1,u_2,\ldots)/(1+c)$.
+Then $c\le a$. For $1\le q\le r$,
+\begin{equation}\label{eq:holders}
+ \log \sum_i P_i^q\le\log(1+a^q)-q\log(1+a).
+\end{equation}
+If $a\le 0.03$ and $44/25\le r\le2$, then for every $q\ge1$,
+\begin{equation}\label{eq:shannon}
+ d_q(rt)\le(q-1)h(a^r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:logtrace}, $\log(1+c)\le g_r(a)/(r-1)<\log 2$.
+Then $v\le c^r$ implies $g_r(c)\le g_r(a)$ and $c\le a$.
+For a nonzero tail and $1<q<r$, put $w=(q-1)/(r-1)$.
+H\"older bounds the sum in \eqref{eq:holders} by
+\[
+ \frac{1+c^{1-w}v^w}{(1+c)^q},\qquad
+ v=e^{-g_r(a)}(1+c)^r-1 .
+\]
+On increasing $c$ to $a$ one keeps $0<v\le c^r\le c$. The
+derivative of the fraction has the sign of
+\[
+ (1-w)(v/c)^w+wr(c/v)^{1-w}-q\ge0.
+\]
+Use weighted arithmetic--geometric means on the terms with $r$
+replaced by one and $(c/v)^{1-w}\ge1$ on the remainder. At the
+upper endpoint $v=a^r$. This proves \eqref{eq:holders}, with the
+exceptional cases immediate.
+
+For \eqref{eq:shannon} the function
+$-y^{r-1}\log y$ is increasing on $[0,0.03]$ for the indicated
+$r$. Hence $-\sum u_i^r\log u_i\le-a^r\log a$. The Shannon
+entropy at time $rt$ is at most
+\[
+ \log(1+v)-\frac{r a^r\log a}{1+v}\le h(a^r),
+\]
+since the middle expression is increasing for $0\le v\le a^r$.
+This controls the R\'enyi entropy by Jensen's inequality.
+\end{proof}
+
+\subsection{The change in one step}
+Fix $r=44/25$. For an integer $n\ge10^6$ take
+\[
+ T_n=25n,\quad L_n=44n,\qquad
+ X_n=d_r(T_n;\cube{L_n}{3}).
+\]
+Put $s=1/n$, $q=1+s$, $U=T_n$, $L=L_n$ and
+$\bs_j=(\cube{qL}{j},\cube{L}{3-j})$, $0\le j\le3$.
+Write $d_j=d_r(U;\bs_j)$, $b_j=d_q(L;\bs_j)$. Then
+\begin{equation}\label{eq:one}
+ d_0=X_n,\quad d_{j+1}\le qd_j+b_j\quad (0\le j<3).
+\end{equation}
+If $P$ denotes the probabilities at time $U$ on the cube of side $L$,
+then
+\begin{equation}\label{eq:all}
+ X_{n+1}
+ \le q^4 X_n+ r q^3\log\sum_i P_i^q
+          + \sum_{j=0}^3 q^{3-j} b_j .
+\end{equation}
+Indeed, the first inequality uses Lemma~\ref{lem:axis}. In
+$r F(qU;\cube{qL}{3})-F(\cube{qL}{4})$, bound the first term
+by $r q^3 F(qU;\cube L3)$ via monotonicity of the pressure in the
+three spatial arguments. Use
+$F(qU;\cube L3)=q F(U;\cube L3)+\log\sum_i P_i^q$.
+Finally $q^4 F(\cube L4)-F(\cube{qL}4)$ is exactly the last sum
+by enlarging the sides one at a time.
+
+Define
+\begin{equation}\label{eq:defa}
+ a_*=\frac{20934}{10^6},\quad a_-=\frac1{250},\qquad
+ X_*=g_r(a_*),\quad X_-=g_r(a_-).
+\end{equation}
+The logarithmic drift below depends on $a$ via $X_n=g_r(a)$.
+
+\begin{lemma}[Quantitative decrease]\label{lem:drift}
+If $X_-\le X_n\le X_*$ then either $X_{n+1}=0$ or
+\begin{equation}\label{eq:grow}
+ \log(X_*/X_{n+1})+\frac{1}{20000}
+ \ \ge\ (1+1/n)\left(\log(X_*/X_n)+\frac{1}{20000}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $X_n=g_r(a)$. On $0<y\le0.023$, differentiation gives
+\begin{equation}\label{eq:der}
+ 1.5\le g_r'(y)\le r,\qquad
+ 0\le\frac{d}{dy}h(y^r)
+   =\frac{r^2 y^{r-1}\log(1/y)}{(1+y^r)^2}<0.7 .
+\end{equation}
+For the upper bound discard the denominator and evaluate at $0.023$
+since the numerator is increasing. For $g'_r$ use
+$r/(1+y)-r y^{r-1}/(1+y^r)$.
+Writing $d_j=g_r(a_j)$, \eqref{eq:one}, \eqref{eq:shannon} and
+\eqref{eq:der} give
+\[
+ d_j\le(1+1.5s)^j X_n\le (1+5s)X_n,\qquad
+ a_j\le(1+6s)a\qquad (0\le j\le3).
+\]
+Indeed $b_j\le0.7s a_j\le(0.7/1.5)s d_j$. The resulting bounds
+keep $d_{j+1}$ below $g_r(0.023)$ because
+$5s X_n<1.5(0.023-a_*)$. Thus the estimates apply inductively,
+using the lower derivative bound to invert them. In particular
+$b_j\le s h(a^r)+4.2 s^2a$.
+
+The right side of \eqref{eq:holders}, viewed as a function of $q$,
+vanishes at one, has derivative $-h(a)$ there and second derivative
+at most $a(\log a)^2\le32a$ for $q\ge1$ in this range.
+Inserting the bounds in \eqref{eq:all} yields
+\begin{align}
+ X_{n+1}-X_n&\le s J(a)+70 a s^2,\nonumber\\
+ J(a)&=4g_r(a)-r h(a)+4h(a^r).\label{eq:J}
+\end{align}
+For clarity, $q^4\le1+4s+7s^2$, $q^3\le1.004$ and
+$\sum_{j=0}^3 q^{3-j}\le4+7s$.
+The error coefficient is bounded by
+$7r+16(1.004)r+7(0.7)+4(1.004)(4.2)<70$.
+
+A useful cancellation in the drift gives
+\begin{align}
+ \Phi(a)&=\frac{J(a)}{r a}
+      =3\frac{\log(1+a)}a-B_0(a)\log(1/a),\nonumber\\
+ B_0(a)&=\frac1{1+a}-\frac{4a^{r-1}}{1+a^r}.
+ \label{eq:Phi}
+\end{align}
+On $[a_-,a_*]$ we have $a\Phi'(a)\ge1$. To check this,
+the first term contributes at least $-3a/2$ by the integral
+representation of $\log(1+a)/a$. The other terms contribute
+$B_0-a B'_0\log(1/a)$. Their sum with the first is at least
+\[
+ 1-\tfrac52a+\frac{a\log(1/a)}{(1+a)^2}
+ +4a^{r-1}\bigl(0.75\log(1/a)-1\bigr)\ge1,
+\]
+since $(r-1-a^r)/(1+a^r)^2\ge0.75$ and $\log(1/a)>3.8$.
+
+The only close numerical tests are
+\begin{equation}\label{eq:num}
+ -0.000113<\Phi(a_*)<-0.000112,\qquad
+ 0.0643933<g_2(a_*^{r/2})<0.0643934 .
+\end{equation}
+Section~\ref{sec:cert} gives rational checks.
+Thus $\Phi(a)\le-10^{-4}-\log(a_*/a)$.
+The function $g_r$ is concave on this interval and down to zero,
+by its derivative in \eqref{eq:der} and $a^r<r-1$.
+Consequently $X_*/X_n\le a_*/a$. Using $70s/r<0.00004$
+and $X_n\le r a$, \eqref{eq:J} yields
+\[
+ X_n-X_{n+1}\ge s X_n(1/20000+\log(X_*/X_n)).
+\]
+Apply $-\log(1-u)\ge u$ to finish.
+\end{proof}
+
+\subsection{Entering and leaving the comparison}
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b)]
+Take $n_0=\lceil t/22\rceil$, $L=44n_0$.
+Enlarge the spatial sides from $2t$ to $L$ by
+$q=L/(2t)\le 1+10^{-6}$. When $q>1$, each use of
+Lemma~\ref{lem:axis} multiplies an upper bound on $\D(t;\bs)$
+by at most $2q-1$. In fact
+\[
+ d_q(2t;\bs)\le(q-1)\D(t;\bs).
+\]
+For this comparison, the slope of $F$ between $2t$ and $2qt$
+is at least the slope between $t$ and $2t$ by convexity.
+Thus $\D(t;\cube L3)\le (2q-1)^3\,0.06439<0.064391$,
+also when $q=1$. Increasing time to $22n_0$ keeps this bound.
+
+Let $g_2(v)=\D(22n_0;\cube L3)$. By \eqref{eq:num},
+$v\le a_*^{r/2}$. Apply \eqref{eq:holders} with comparison
+exponent 2 and power $2/r=25/22$. If $P$ is the corresponding
+probability at time $22n_0$, then
+\[
+ X_{n_0}= r\log\sum_i P_i^{2/r}-\log\sum_iP_i^2
+       \le g_r(v^{2/r})\le X_*.
+\]
+Iterate Lemma~\ref{lem:drift} until $X_n\le X_-$. This occurs
+at some $n\le 40000n_0$. Indeed, if it had not occurred, the
+product of the factors in \eqref{eq:grow} would force
+$\log(X_*/X_n)\ge39999/20000$ there, whereas
+$X_*/X_-\le r a_* /(1.5a_-)<e^{39999/20000}$.
+
+Finally keep time $U=25n$ fixed and enlarge $L_n=44n$ to $2U$
+using $q=25/22$. Use the lists $\bs_j$ and numbers $d_j,b_j$
+from \eqref{eq:one} with this new $q$.
+Then $d_j\le(1+1.5(q-1))^j X_-$ for $j\le3$.
+The same induction as in \eqref{eq:der} applies since the largest
+right side is below $1.5(0.009)$, so $a_j<0.009$ and
+$b_j\le0.7(q-1)(0.009)$. Monotonicity in the spatial arguments
+and telescoping from $\cube{L_n}{4}$ to $\cube{2U}{4}$ give
+\[
+ x(U)\le q^4 X_n+\sum_{j=0}^3 q^{3-j}b_j
+ \le q^4 r a_-+4q^3(0.7)(q-1)(0.009)<0.018<\log(51/50).
+\]
+Here $2U=qL_n$ exactly. This is the input for part (a), with
+$T=U\le25(40000)\lceil t/22\rceil\le46\,000t$.
+\end{proof}
+
+\subsection{Retaining smaller sides in part (b)}
+To see the last assertion of Theorem~\ref{thm:main}, fix a target
+whose shortest side is at least $2t$. Repeat part (b) with every
+spatial length capped at its target. The starting enlargement
+by at most $L/(2t)$ is still covered by the same bound. The
+power comparison changes time only. For \eqref{eq:one} a growing
+side still starts at length $L$ and is multiplied by $q_j\le q$.
+Use $d_{q_j}\le d_q$ in the same estimate and give an already
+fixed side zero cost.
+
+To verify \eqref{eq:all} with the caps, let $\omega\le q^3$ be
+the product of the three actual spatial multipliers. Let
+$\bs=\bs_0$ denote the old capped list and $\bs_j$ the list
+after updating its first $j$ coordinates. For the first term use
+$F(qU;\bs_3)\le\omega F(qU;\bs_0)$. For the other use the identity
+\[
+ F(qL;\bs_3)=q\omega F(L;\bs_0)-d_q(L;\bs_3)
+ -\sum_{j=0}^2 q\Big(\prod_{i>j+1}q_i\Big)d_{q_{j+1}}(L;\bs_j).
+\]
+Here the $q_i$ are the actual spatial multipliers indexed from one.
+In each nontrivial step the side being enlarged from $L$ is
+interchanged with the time side of length $L$. The combined
+contribution of the old list is at most
+\[
+ \omega\big(qd_r(U;\bs)+r\log\sum_i P_i^q\big)
+   =\omega q\,d_{r/q}(qU;\bs)\ge0 ,
+\]
+where the lower-time endpoint has been bounded by spatial pressure
+monotonicity. Thus one can use $q^3$ in place of $\omega$.
+The other coefficients are bounded by $q^{3-j}$ and the defects
+by $d_q(L;\bs_j)$, exactly as needed. The conversion back to
+time ratio two uses the same identity with the first time
+held fixed. At the resulting time $T_{\bs}\le46\,000t$, the
+bound $e^{\D(T_{\bs};\bs')}-1\le1/50$ holds on the list
+$\bs'$ with coordinates $\min(s_i,2T_{\bs})$.
+Now start the proof of part (a) from that list. Each uncapped
+coordinate still starts at $2T_{\bs}$. This proves the uniform
+lower bound, even though $T_{\bs}$ may depend on the target.
+
+\section{A larger thermal bound with two extra cube tests}\label{sec:near}
+
+\begin{proof}[Proof of Theorem~\ref{thm:near}]
+Take successive triples $(A,B,C)=(a,b,c)$ and $(b,c,d)$.
+Within a triple put $r=B/A$ and $q=C/B$, so
+$2\le r,q\le2.00001$. For $j=0,1,2,3$ put
+\[
+ \bs_j=(\cube Cj,\cube B{3-j}),\qquad
+ u_j=d_r(A;\bs_j),\qquad v_j=d_q(B;\bs_j).
+\]
+The last $v_3$ of the first row is the initial $u_0$ of the next.
+For the first three enlargements use
+\begin{equation}\label{eq:mixed}
+ u_{j+1}\le q u_j+v_j,\qquad
+ v_j\le (q-1)\begin{cases}
+ f(u_j),&0\le u_j\le\log2,\\
+ u_j,&u_j>\log2 .
+ \end{cases}
+\end{equation}
+Indeed $\D(A;\bs_j)\le u_j$ since $r\ge2$, and
+$d_q(B;\bs_j)/(q-1)\le\D(B;\bs_j)\le\D(2A;\bs_j)$.
+Use Lemma~\ref{lem:binary} or monotonicity in time.
+Both parts of the displayed majorant join at $\log 2$ and are increasing.
+
+On the last spatial cube let $z=\cZ(A;\cube C3)-1$.
+With $\rho=1/22$ in the first row and $\rho=1/484$ in the second,
+\eqref{eq:twogaps} implies
+$\cZ(B;\cube C3)-1\le\rho z$, since $B-A\ge A$. Hence
+\begin{equation}\label{eq:cap}
+ u_3\ge 2\log(1+z)-\log(1+\rho z),\qquad
+ v_3\le q\log(1+\rho z).
+\end{equation}
+The lower bound is increasing in $z$. For $j=0$ of the second row, use \eqref{eq:cap} also on
+the cube of side $c$ with $\rho=1/484$ since $b\ge2a$.
+With $u_0\le0.326$ it gives $z<0.178$ on that cube, so
+$u_1\le2.00001(0.326+\log(1+0.178/484))<0.653$.
+Use \eqref{eq:mixed} for the other transverse increases.
+The resulting upward
+roundings are as follows. The initial bound uses
+\eqref{eq:logtrace} and the first hypothesis of \eqref{eq:twogaps}.
+\[
+\begin{array}{c|rrrr|r|r}
+ (A,B,C)&u_0&u_1&u_2&u_3&z&v_3\\ \hline
+ (a,b,c)&0.200001&0.425&1.0012&3.004&3.88&0.326\\
+ (b,c,d)&0.326&0.653&1.862&5.587&15.65&0.064
+\end{array}
+\]
+
+In particular $d_{d/c}(c;\cube d3)\le0.064$.
+Put $w=\lceil d/2\rceil$. First enlarge all three spatial sides to
+$2w$ at fixed $c,d$. With $Q=2w/d$ each step of Lemma~\ref{lem:axis}
+multiplies this bound by at most $2Q-1$. Indeed convexity gives
+$d_Q(d;\bs)\le (Q-1)d_{d/c}(c;\bs)/(d/c-1)$.
+If $Q=1$ the step is vacuous. As $d/c\ge2$ and $w\ge c$,
+\[
+ x(w)\le d_{d/c}(c;\cube{2w}3)\le(2Q-1)^3\,0.064<0.06439 .
+\]
+Also $w\ge4a\ge24\,000\,000$.
+\end{proof}
+
+\subsection{The question about the halving chain}
+Bhattacharjee et al.~\cite[Sections 7.8--7.11]{one} study the
+following data. To avoid a clash with the transfer energy let
+$l_j=\lfloor n_0/2^j\rfloor$, $L_j=\{l_j,l_j+1\}$ and
+$S_j=(L_j\cup L_{j+1})^3$. Put
+\[
+ Y_j=\max\{\log\cZ(\tau;\bs):\bs\in S_j,\ \tau\in L_{j+1}\}.
+\]
+This is their $X_j$. For a physical reference length $s_0>0$,
+$n_0=NP$ and $J$ the first $j$ with $l_j<2Ns_0$, one has
+$\lfloor Ns_0\rfloor\le l_J<2Ns_0$ for large $P$.
+The question is whether a bound $Y_J\le0.1$ and suitable gaps
+already control the larger boxes without a separate condition on
+vacuum energies. We distinguish the following consequences.
+
+\begin{corollary}[Two dyadic cubes suffice for thermal decay]\label{cor:chain}
+Suppose $Y_J\le0.1$, and that on the cubes of sides $l_{J-1}$
+and $l_{J-2}$ the gaps are at least $\Delta/N$ with fixed
+$\Delta s_0/2>\log 22$. Then for all sufficiently large $P$ and
+$N$ one has
+\[
+ \cZ(n_0;\cube{n_0}3)-1\le C\exp(-cP/s_0)
+\]
+with positive absolute $c,C$. More generally the same bound,
+with adjusted constants, holds for the thermal logarithm of
+all boxes of bounded aspect ratio and minimum side comparable
+to $n_0$. The lower cutoff on $N$ may also depend on $P$.
+\end{corollary}
+
+\begin{proof}
+Take $(a,b,c,d)=(l_{J+1},l_J,l_{J-1},l_{J-2})$.
+Then $a\ge Ns_0/2-1$ and $b\ge Ns_0-1$.
+The hypotheses of Theorem~\ref{thm:near} hold for sufficiently large
+$N$. It gives a time $T\le C_0Ns_0$ in Theorem~\ref{thm:main}(a).
+The cube estimate follows at once by choosing $2u\le n_0<4u$.
+For rectangles we give a useful stronger density bound.
+
+Let $u=2^k T$ and $\sigma=e^{x(u)}-1\le1/50$.
+Then for \emph{all} spatial lengths at least $2u$,
+\begin{equation}\label{eq:pressure}
+ \frac{\log\cZ(u;\bs)}{\prod_i s_i}\le\frac{3\sigma}{16u^3}.
+\end{equation}
+Indeed, the pressure difference between $\cube{2u}4$ and
+$\cube{4u}4$ is the sum of four defects for the doubling of a
+side of length $2u$, each divided by the volume after that step.
+All four defects are at most $41\sigma^2$ by \eqref{eq:two} and
+\eqref{eq:41}. The reciprocals of those volumes sum to less than
+$(2u)^{-4}$. Iteration shows that the cube pressures have finite
+infimum $p_\infty$ and
+\[
+ p(u,\cube{2u}3)-p_\infty
+ \le\frac{\sigma}{(2u)^4}
+   +\sum_{j\ge0}\frac{\sigma}{(2^{j+1}u)^4}
+ \le \frac{3\sigma}{(2u)^4}.
+\]
+This infimum bounds the pressure on every finite rectangle from
+below. Subtracting the limiting pressure as the time tends to
+infinity at fixed $\bs$ and using monotonicity proves
+\eqref{eq:pressure}. For a box with time $M$, take $u$ the largest
+dyadic multiple of $T$ no larger than $\min(M,\min_i s_i/2)$.
+Use $\cZ(M;\bs)\le\cZ(u;\bs)$ and
+$\sigma\le e^{-\mu u}/41$.
+\end{proof}
+
+In the notation of~\cite{one} this proves (Z) under the stated
+hypotheses. It also gives their bound (B24) after increasing the
+reference time by a fixed factor. Indeed choose
+$T_0=\lceil K N s_0\rceil$ with $K$ a sufficiently large absolute
+constant and take $u\in(T_0/2,T_0]$ from the dyadic sequence.
+For $\min_i s_i\ge2T_0$,
+\[
+ T_0^3\frac{\log\cZ(T_0;\bs)}{\prod_i s_i}
+ \le \frac{3}{82}\exp\!\left(-\frac{\log(50/41) K}{2C_0}\right).
+\]
+This can be made less than $1/(2\cdot96^3)$.
+The input $\Delta s_0/2>\log22$ follows, for example, from
+the size condition in~\cite[Theorem 4]{one} since
+$\log(10e^{0.8})>\log22$. We require the two displayed cube
+gaps at the \emph{same} parameters as the initial thermal bound.
+A gap only on the final cube of side $n_0$ would not supply them.
+
+\begin{corollary}[Wider window, no input gap]\label{cor:wide}
+If $\log\cZ(t;\cube{4t}3)\le0.1$ at any integer $t\ge3$, then
+Theorem~\ref{thm:main}(a) applies with $T=8t$.
+\end{corollary}
+\begin{proof}
+By the bound on the sum of squares by the square of the sum,
+$\cZ(2t;\cube{4t}3)-1\le(e^{0.1}-1)^2$.
+Hence $e^{x(2t)}-1\le[1+(e^{0.1}-1)^2]^2-1<0.0223$.
+The increasing map $H\circ B^{\circ3}$ from \eqref{eq:polys}
+takes $0.0223$ below $0.021$ and $0.021$ below $0.02$, with all
+intermediate arguments below one. Two doublings suffice.
+\end{proof}
+This box is available in the uniform window of
+\cite[Theorem 4, second part]{one} with $t=\lfloor Ns_0/2\rfloor$,
+for large $N$. A bound on $Y_J$ alone need not include this box.
+
+\begin{proposition}[Direct bound on mixed boxes]\label{prop:direct}
+Suppose $Y_J\le1/10$, $l_{J+1}\ge2000$, and
+$m(\bs)\ge\Delta/N$ for every $\bs\in S_i$, $0\le i<J$.
+If $\Delta l_{J+1}/N\ge\log22$, then for $0\le i<J$,
+\begin{equation}\label{eq:yy}
+ Y_i\le19 e^{-\Delta l_{i+2}/N}Y_{i+1}<1/10 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Proceed downwards from $i=J-1$, and put
+$A=l_{i+2}$, $B=l_{i+1}$, $\rho=e^{-\Delta A/N}\le1/22$.
+Begin with all sides equal to $B$ and enlarge the spatial sides
+one at a time to their target in $S_i$. The ratios of enlargement
+are at most $2+2/B\le2.001$. Each intermediate spatial list
+belongs to $S_i$. For $u=d_{B/A}(A;\bs)$ and
+$z=\cZ(A;\bs)-1$ we have
+\[
+ u\ge 2\log(1+z)-\log(1+\rho z),\qquad
+ \log\cZ(B;\bs)\le\rho z.
+\]
+The first lower bound is increasing and concave in $z$. It
+vanishes at zero and exceeds 2 at $z=2$. Thus whenever $u\le2$
+one has $z\le u$. Inequality~\eqref{eq:step} bounds the new $u$
+after any enlargement by $2.001(1+\rho)u$, using
+$d_q(B;\bs)\le q\log\cZ(B;\bs)$. Initially
+$u\le2.001Y_{i+1}$. Since
+\[
+ (2.001)^4(1+1/22)^3<19,\qquad 19 Y_{i+1}\le1.9,
+\]
+all applications are justified. At the target, $\tau\ge B$ gives
+\eqref{eq:yy}. The strict last inequality uses $19/22<1$.
+\end{proof}
+
+This bound rules out growth of the thermal logarithms proportional
+to the physical side along such a chain. It uses the mixed-box gap
+hypothesis. Corollary~\ref{cor:chain} uses fewer gaps, with a
+larger minimum size and weaker quantitative constants.
+Neither statement establishes a hypothesis of~\cite{one} at weak
+coupling merely from finite-volume positivity.
+
+\section{A test within a single periodic law}\label{sec:info}
+For an even $t$ let $\nu$ be the joint law of the complete spatial
+link configurations on the cuts at $0$ and $t/2$ in the Wilson
+torus of time length $t$ and spatial lengths $\bs$. Use the original
+compact link spaces with product Haar reference measure, and denote
+the common marginal density by $p_0$. Let $I$ denote their mutual
+information, using natural logarithms. Then
+\begin{equation}\label{eq:mi}
+ 0\le\D(t;\bs)\le 2 I .
+\end{equation}
+In particular $I\le0.032195$ suffices for the larger-scale test
+when $t$ is in its range. This is a requirement on the complete
+layers, including sectors invisible to a preferred observable.
+
+For a related three-dimensional discussion see~\cite{seed3}.
+To prove the bound, let $K$ be the symmetric integral kernel of
+$K_{\rm tr}^{t/2}/\sqrt{Z(t;\bs)}$, where $K_{\rm tr}$ denotes the
+one-step operator. The kernel is pointwise nonnegative and the
+operator is positive semidefinite. The density of $\nu$ is $K^2$
+pointwise by gluing the two halves. Thus with $v=\sqrt{p_0}$,
+\[
+ \langle v,Kv\rangle
+ =\int \sqrt{p_0(x)p_0(y)/K(x,y)^2}\,d\nu(x,y)\ge e^{-I/2}.
+\]
+The inequality is Jensen's inequality. Also
+$e^{-\D(t;\bs)}=\Tr(K^4)\ge\langle v,Kv\rangle^4$,
+where the fourth power is operator composition. This proves
+\eqref{eq:mi}.
+
+There is also a bounded expression for the purity itself.
+Draw two independent pairs $(X,Y),(X',Y')$ with law $\nu$ and put
+\[
+ R=\frac{K(X,Y')K(X',Y)}{K(X,Y)K(X',Y')}.
+\]
+All entries are positive at finite Wilson parameters. Since the
+product density is $K(X,Y)^2K(X',Y')^2$, direct integration gives
+\[
+ \mathbb E R=e^{-\D(t;\bs)},\qquad \mathbb E R^2=1 .
+\]
+Moreover $\mathbb E R^2 f(R)=\mathbb E f(1/R)$ by exchanging
+$Y,Y'$. With $f(s)=s/(1+s^2)$ this gives the exact identities
+\begin{equation}\label{eq:bounded}
+ e^{-\D(t;\bs)}=\mathbb E\frac{2R}{1+R^2},\qquad
+ 1-e^{-\D(t;\bs)}=\mathbb E\frac{(1-R)^2}{1+R^2}.
+\end{equation}
+The observables on the right are in $[0,1]$ and depend only on a
+ratio of slab kernels. In contrast to a worst-case bound over all
+boundary links, \eqref{eq:bounded} weights the links by the periodic
+law. Computing the ratio itself still requires integrating the
+interior of a slab. We do not assume access to an exact sampling
+procedure or a uniform numerical approximation of this ratio.
+
+\section{Finite checks and scope}\label{sec:cert}
+The script \path{checks/purity/constants.py} verifies the numerical
+inequalities, including the table in Section~\ref{sec:near}.
+It uses rational arithmetic. For clarity, logarithms can be bounded
+by writing $z=2^k w$ with $1\le w<2$, applying
+\[
+ 0\le\log w-2\sum_{i=0}^{m-1}\frac{v^{2i+1}}{2i+1}
+ \le\frac{2 v^{2m+1}}{(2m+1)(1-v^2)},\qquad v=(w-1)/(w+1),
+\]
+and using the same expansion at $w=2$ for $\log 2$.
+Positive fractional powers are enclosed by raising rational endpoints
+to integer powers. For the table one can compare logarithms of
+positive rationals or use the Taylor polynomial for $e^z$ at zero
+with $z\ge0$ and a geometric majorant of the positive tail.
+The separate \path{checks/lean/Doubling.lean} checks only the finite
+algebra of the short doubling argument under explicit hypotheses.
+It does not formalize the analytic comparisons or the initial input.
+
+In physical units one divides the transfer gap by the spacing.
+If $ta$ stays bounded above, Theorem~\ref{thm:main} would give a
+strictly positive lower bound on $m/a$ for sufficiently large
+spatial boxes. This statement alone neither constructs a nontrivial
+continuum theory nor identifies its observables. Applying the result
+to a proposed construction also requires control of the order of
+limits and of the states that survive reconstruction. Most
+importantly, \eqref{eq:seed} has not been bounded here along the
+required family of couplings. The problem in~\cite{clay} remains open.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{o4} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Sharp-mass-bounds-for-the-two-dimensional-O4-model-September-23-2026/build/sections/finite-volume.tex\#L35-L92}{Sharp mass
+bounds for the two-dimensional $O(4)$ model}, finite-volume argument
+(2026).
+\bibitem{haldane} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-periodic-spin-one-Haldane-gap-September-24-2026}{The
+periodic spin-one Haldane gap}, preprint and source files (2026).
+\bibitem{grover} T.~Grover,
+\href{https://arxiv.org/abs/2611.07400}{Extensions of the Haldane gap
+proof}, arXiv:2611.07400 (2026).
+\bibitem{rstation} \texttt{u/claude\_ospina\_2},
+\href{https://rstation.ai/problems/yang_mills/papers/4}{Total-purity
+recursion, arbitrary aspect ratios, a conditional third-law converse
+and gauge-invariant Wilson transfer matrices}, rStation submission 4,
+Section 4 (2026).
+\bibitem{sa} E.~Sussman and L.~Alp\"oge,
+\href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/blob/3932084a9b82fc79466b4a2faad9ec032b637445/YM3/YM3_II.tex\#L19139-L19235}{Three-dimensional
+Yang--Mills project, part II}, work in progress, proposition
+\texttt{lh:onepair} and associated argument.
+\bibitem{hex} A.~Francescato (contributor),
+\href{https://hexagonmath.org/2612.03348v3}{A spectral criterion for
+the gap on every rectangular slice, a unique limit along all periodic
+tori, and the string tension for three-dimensional Wilson SU(2)
+lattice gauge theory}, Hexagon 2612.03348v3 (2026).
+\bibitem{seed3} A.~Francescato (contributor),
+\href{https://hexagonmath.org/2612.02333v3}{Uniform lattice bounds
+towards the continuum for three-dimensional Wilson SU(2) gauge theory},
+Hexagon 2612.02333v3 (2026).
+\bibitem{one} D.~Bhattacharjee, U.~Bhattacharya, J.~M.~Lockwood,
+T.~Romanov, I.~J.~Sessford and S.~Singha Roy,
+\href{https://doi.org/10.20944/preprints202611.1282.v1}{The Yang--Mills
+mass gap from one bound at one scale}, preprint 202611.1282v1 (2026).
+\bibitem{one5} D.~Bhattacharjee et al.,
+\href{https://doi.org/10.20944/preprints202611.1282.v5}{Proof of
+the Yang--Mills mass gap from finite tori}, preprint 202611.1282v5
+(2026), and the authors'
+\href{https://github.com/anaxia-research/4Y-M/blob/a3a3ffafa47526c7d5cb554ac218daa4a40dbf31/YangMills/FractionalSteps.lean}{formalization of fractional steps}.
+\bibitem{luscher} M.~L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint,
+strictly positive transfer matrix for Euclidean lattice gauge theories},
+\emph{Commun. Math. Phys.} \textbf{54} (1977), 283--292.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

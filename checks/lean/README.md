@@ -1,4 +1,8 @@
-# Lean check of the four-link Schur estimate
+# Lean checks
+
+See [the four-axis doubling argument](DOUBLING.md) for the finite purity recursion.
+
+## Four-link Schur estimate
 
 [Schur.lean](Schur.lean) formalizes the scalar argument in [the heat-bath paper](../../notes/heatbath.tex), under the displayed hypotheses on the two blocks and their interaction.
 

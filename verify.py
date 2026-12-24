@@ -23,8 +23,10 @@ CHECKS = {
     ),
     "transfer": ("verify.py",),
     "weak": ("identities.py", "scaling.py"),
+    "purity": ("constants.py", "examples.py"),
+    "slow": ("check_slow.py",),
 }
-LEAN = ("Schur.lean",)
+LEAN = ("Schur.lean", "Doubling.lean")
 
 
 def main():

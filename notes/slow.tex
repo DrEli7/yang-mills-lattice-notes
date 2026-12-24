@@ -1,0 +1,1356 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\uv}{\mathcal U}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\LH}{\mathcal L}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\mH}{\mathfrak m}
+\begin{document}
+\notetitle{Slow modes of block heat baths and the reflected spectrum}{Slow modes and reflection positivity}
+\begin{abstract}
+A defect tending to zero in a quadratic estimate for a heat-bath
+generator can leave a large space of slow modes. We give conditions
+under which these modes do not create low positive energies in
+reflection-positive two-point functions. One condition uses tightness
+of a finite list of conditional information densities at each fixed
+physical period. Another uses the number of time frequencies seen by
+the slow modes. If low positive energies persist, the slow projection
+must carry weight on all but a bounded number of frequencies, with
+a quantitative lower bound for sets of frequencies. This also gives
+a test by one-sided linear prediction. A separate criterion uses one band of time
+frequencies and drops the quadratic estimate entirely.
+A family of finite spin models
+shows why a condition on slow modes is needed. The estimates required
+along a four-dimensional Wilson continuum trajectory remain open.
+\end{abstract}
+
+\section{Setting and results}\label{sec:setup}
+Work on the four-dimensional torus of physical period $R$ and
+spacing $a$. Fix $r>0$ and require
+\[
+    r/a\in\mathbb N,\qquad R=2rN,\qquad N\ge 6\ \text{even}.
+\]
+First let $a\downarrow0$ at fixed $R$, then let $R\to\infty$.
+The elementary variables lie at sites or on positively oriented
+edges, each edge assigned to its source. They take values in standard
+Borel spaces. The probability law has positive density with respect to
+a product law. Assume invariance under all lattice translations $\tau_s$
+in time and under site reflections $J_b$ in the planes $t=b,b+R/2$.
+Here $s,b$ are integer multiples of $a$. We use linear pullbacks on
+complex $L^2$ that move supports in the indicated direction, with
+$J=J_0$, $J_r J=\tau_{2r}=T$ and $JT^n=T^{-n}J$. In the gauge case
+a reflected edge taken backwards contributes its inverse.
+We take the first argument of the inner product conjugate linear.
+
+Assume site reflection positivity
+\begin{equation}\label{eq:rp}
+     \ip{J_b f}{f}\ge0
+\end{equation}
+for functions of a closed half torus. For edge variables this means
+edges with both endpoints in that half, including the tangent wall
+edges. The nearest-neighbor spin action and the real Wilson plaquette
+action with these symmetries satisfy \eqref{eq:rp}. Given the two
+walls, the open sides are conditionally independent and reflected
+copies, so the expression is the mean square of a conditional mean.
+For background on lattice gauge positivity see \cite{OS}.
+
+For a set of elementary variables $D$ write $Q_D$ for conditional
+expectation given the exterior of $D$. Define
+\begin{equation}\label{eq:H}
+   B_z=2rz+[0,3r)^4,\qquad
+   h_z=I-Q_{B_z},\qquad H=\sum_{z\in(\Z/N\Z)^4}h_z .
+\end{equation}
+The box denotes the variables assigned to points inside it, modulo
+the periods. Distances of block indices use circular distances.
+We require $h_z$ and $h_w$ to commute whenever
+$\norm{z-w}_\infty\ge2$. This follows for nearest-neighbor and
+plaquette actions since the boxes then share neither a variable
+nor an interaction term. Each $h_z$ is an orthogonal projection,
+and $H$ commutes with $T$. We use no commutation with $J$.
+
+\subsection{A defective quadratic estimate}
+Our main hypothesis is that, for every bounded $f$,
+\begin{equation}\label{eq:assume}
+    \norm{Hf}_2^2\ \ge\
+    g\,\ip f{Hf}-\epsilon_{a,R}\norm f_\infty^2,\qquad
+    g>0,\qquad \lim_{a\downarrow0}\epsilon_{a,R}=0
+       \quad\text{for each fixed }R .
+\end{equation}
+The number $g$ is independent of the period. No uniform decay of the
+defect in $R$ is required. We distinguish $H$, which generates
+resampling in auxiliary time, from physical time translation.
+Use the constants
+\begin{equation}\label{eq:rate}
+ \eta=\arcosh(1+g/54),\qquad m=\eta/(4r),\qquad q=e^{-2rm}.
+\end{equation}
+
+A test $F$ is a family of real functions $F_{a,R}$ with uniformly
+bounded supremum norm and support in a fixed bounded physical
+box. Its spatial support may be translated. Write $[-b,b]$ for
+a common time interval containing the support and choose an integer
+$n_0\ge1$ with $n_0r>b+2r$. We study the limits
+\begin{equation}\label{eq:Cr}
+  C_R(n)=\lim_{\uv}\ip{JF_{a,R}}{T^n F_{a,R}},
+  \qquad C(n)=\lim_{\vol}C_R(n),\qquad n\in\Z .
+\end{equation}
+The symbols denote successive limits in the order specified above.
+For definiteness they may be taken along nonprincipal ultrafilters
+on sequences of cutoffs and periods. If ordinary subsequential limits
+are given, use ultrafilters extending those subsequences. All tests
+in an assertion use the same choices. Limits of bounded scalars
+preserve sums, products, inequalities and continuous functions.
+
+At fixed $R$, complete the space of families uniformly bounded in
+supremum norm in the seminorm $(\lim_{\uv}\norm{f_{a,R}}_2^2)^{1/2}$,
+after quotienting by zero seminorm. Denote this Hilbert space by
+$\LH_R$ and the image of $F$ by $F_R$. The operators in
+\eqref{eq:H} descend to bounded operators, since the number of
+blocks is independent of $a$ at fixed $R$. Denote the resulting
+generator by $H_R$ and set
+\[
+    P_R=\id_{\{0\}}(H_R),\qquad
+    E_{R,j}=\frac1N\sum_{n=0}^{N-1}
+       e^{-2\pi\ii jn/N}T^n,\qquad
+    w_R(j)=\norm{E_{R,j}P_RF_R}^2 .
+\]
+The $E_{R,j}$ are the time-frequency projections. Section~\ref{sec:flow}
+relates $P_R$ to the low spectrum before the cutoff limit.
+
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:rp}--\eqref{eq:assume}, the tails of \eqref{eq:Cr}
+have representations
+\begin{equation}\label{eq:moment}
+    C(\pm n)=\int_{[0,1]}x^{n-n_0}\dd\mu_\pm(x),\qquad
+      n\ge n_0,\qquad \mu_\pm\ge0 .
+\end{equation}
+Each of the following hypotheses suffices for
+$\mu_\pm((q,1))=0$.
+\begin{enumerate}[label=\textup{(\Alph*)},ref=\Alph*]
+ \item\label{it:half}
+ Slow functions can be recovered from either closed half torus for
+ the two reflections $J_0,J_r$, in the sense of
+ \eqref{eq:recover}. Tightness of the exchange ratios in
+ Section~\ref{sec:half} is sufficient.
+ \item\label{it:info}
+ For the finite merging scheme of Section~\ref{sec:info}, the
+ positive tails of the conditional information densities
+ \eqref{eq:info} are tight as $a\downarrow0$ for each fixed $R$.
+ Bounded conditional mutual information suffices.
+ \item\label{it:rank}
+ There are sets $A_R\subset\Z/N\Z$ with $|A_R|\to\infty$ and
+ $\sum_{j\in A_R}w_R(j)=o(N^{-s})$ for every $s>0$. It also
+ suffices that $\liminf |A_R|/N>0$ and $\sum_{j\in A_R}w_R(j)\to0$.
+ \item\label{it:pred}
+ The slow part satisfies the linear prediction condition
+ \begin{equation}\label{eq:pred}
+     \inf_{\substack{p\in\C[z]\\p(0)=1}}\,
+        \lim_{\vol}\norm{p(T)P_RF_R}^2=0 .
+ \end{equation}
+\end{enumerate}
+In \ref{it:rank} all limits follow the chosen period sequence or
+ultrafilter. Under any of these hypotheses,
+\begin{equation}\label{eq:diff}
+ 0\le C(n)-C(n+1)
+ \le q^{n-n_0}\big[C(n_0)-C(n_0+1)\big],\qquad n\ge n_0 .
+\end{equation}
+The same conclusion holds with $C(n)$ replaced by $C(-n)$.
+\end{theorem}
+
+\begin{remark}
+Equation~\eqref{eq:pred} asks whether the slow part can be approximated
+in mean square by finite linear combinations of its strictly future
+translates. The infimum follows the period limit. At fixed
+period the polynomial $1-z^N$ always gives zero error. The tests
+\ref{it:rank} and \ref{it:pred} allow different hypotheses on
+different observables. Conditions \ref{it:half} and \ref{it:info}
+work for every test at once.
+\end{remark}
+
+\subsection{What the estimate transfers}
+Inequality \eqref{eq:diff} follows immediately from
+\eqref{eq:moment} after removing $(q,1)$. It passes to pointwise
+limits of reflected pairings of tests $F^{(k)}$ with a common $n_0$.
+Their supremum bounds may grow with $k$. The values at each fixed
+separation must converge, or at least the successive differences
+must converge.
+
+For example, suppose a limiting positive-time Hilbert space has
+a nonnegative self-adjoint physical Hamiltonian $K$. Suppose also
+that for a dense set of vectors $v$ the numbers
+$\ip v{e^{-2rnK}v}$ for all sufficiently large $n$ are such limits.
+Then $\id_{(0,m)}(K)=0$. Indeed \eqref{eq:diff} rules out spectral
+mass on each compact subinterval of $(0,m)$ by integrating
+$e^{-2rnE}(1-e^{-2rE})$ there. A bounded spectral projection
+vanishing on a dense set vanishes everywhere. This conclusion
+allows an arbitrary zero-energy subspace. Constructing a continuum
+theory and verifying the hypotheses for the Wilson action remain
+separate problems \cite{JW}.
+
+A different hypothesis in Section~\ref{sec:band} only asks about
+the low spectrum of $H_R$ on selected time frequencies. It uses
+no quadratic estimate and gives an explicit lower bound in
+\eqref{eq:explicit}. The same successive-difference argument
+applies with the rate so obtained.
+
+\section{Locality of the decaying part}\label{sec:flow}
+Since $0\le H_R\le N^4 I$, taking the cutoff limit of
+\eqref{eq:assume} and then using density gives
+\begin{equation}\label{eq:spect}
+     H_R^2\ge g H_R,\qquad
+     \operatorname{spec}(H_R)\subset\{0\}\cup[g,N^4] .
+\end{equation}
+Thus $P_R$ need not be the projection onto constants. In fact for
+any $0<\lambda<g$ we have
+\begin{equation}\label{eq:finite}
+  w_R(j)=\lim_{\uv}
+    \norm{\id_{[0,\lambda]}(H) E_{R,j} F_{a,R}}_2^2 .
+\end{equation}
+On the right the Fourier sum is evaluated before the cutoff limit.
+All polynomial moments of the spectral measures converge by the
+construction of $\LH_R$. Continuous upper and lower approximations
+to the indicator can differ solely in $(0,g)$, proving
+\eqref{eq:finite}. In particular an upper bound on the dimension
+of the full low spectral space at fixed cutoff can be used for
+condition \ref{it:rank}. If that dimension is at most $N-b_R$
+for sufficiently fine meshes and $b_R\to\infty$, at least $b_R$
+frequencies have zero weight after the cutoff limit. For each
+fixed $R$ the list of possible missing sets is finite.
+
+We give the locality estimate directly. The square-root dependence
+of the decay rate on a small spectral gap also occurs in
+frustration-free systems \cite{GH}. Here we keep the
+zero-mode projection in the estimate.
+
+\begin{lemma}\label{lem:flow}
+For bounded families $U,V$ at fixed period, let $I_U,I_V$ be sets
+of block indices containing all blocks that can meet their
+supports, uniformly over the mesh. Let $d$ be the minimum circular
+distance between the time indices of those sets. Then
+\begin{equation}\label{eq:off}
+ \big|\ip{U_R}{(I-P_R)V_R}\big|
+ \le \frac2g\,e^{-\eta d/2}
+     \ip{U_R}{H_R U_R}^{1/2}\ip{V_R}{H_R V_R}^{1/2}.
+\end{equation}
+An empty index set gives zero on the left.
+\end{lemma}
+\begin{proof}
+Work in $\LH_R$ and omit $R$ from the notation. Let
+$u_s=e^{-sH}V$ and $w_i=\exp(\eta\,d_{\rm time}(i,I_V))$.
+Use the energy
+$\mathcal E_w(s)=\sum_iw_i^2\norm{h_i u_s}^2$.
+Differentiating and using $h_i^2=h_i$ gives
+\begin{equation}\label{eq:weighted}
+ \mathcal E'_w(s)=-2\Big\|\sum_iw_i h_i u_s\Big\|^2
+   -\sum_{i,j}(w_i-w_j)^2\Rea\ip{h_i u_s}{h_j u_s}.
+\end{equation}
+A commuting pair has nonnegative inner product, because the
+product of its projections is a projection. Among the remaining
+indices $j$ at most $2\cdot3^3=54$ have time coordinate different
+from that of $i$. For each such pair,
+$(w_i-w_j)^2\le 2(\cosh\eta-1)w_iw_j$.
+Bounding twice the product by the sum of the squares yields
+$\mathcal E'_w\le108(\cosh\eta-1)\mathcal E_w=2g\mathcal E_w$.
+The unweighted energy satisfies
+$\mathcal E'_1\le-2g\mathcal E_1$ by \eqref{eq:spect}.
+At $s=0$ the two energies agree.
+
+Integrate $-\frac{d}{ds}\ip U{u_s}$ over $s\ge0$ and use
+\[
+ \Big|\sum_i\ip{h_i U}{h_i u_s}\Big|
+   \le \ip U{HU}^{1/2}\ip V{HV}^{1/2}
+       \min(e^{-gs},e^{-\eta d+gs}).
+\]
+Splitting the integral at $s=\eta d/(2g)$ proves \eqref{eq:off}.
+\end{proof}
+
+Set $|n|_N=\min_{k\in\Z}|n+kN|$. For a test $F$, the number of
+blocks meeting its support is bounded independently of $a,R$.
+The time distance between the blocks meeting $JF$ and $T^n F$ is
+at least $|n|_N-O_F(1)$. Consequently
+\begin{equation}\label{eq:tail}
+  C_R(n)=\ip{P_R JF_R}{T^n P_RF_R}+D_R(n),
+  \qquad |D_R(n)|\le C_F q^{|n|_N}.
+\end{equation}
+Here and below $C_F$ denotes a finite constant which may depend
+on the test and the fixed parameters. We use $P_R JF_R$ in this
+order, since the orientation of boundary edges in
+\eqref{eq:H} can break reflection symmetry of the covering.
+
+\subsection{A finite-size source of the defect}
+For clarity, the following observation illustrates how a bound on
+typical exteriors can enter \eqref{eq:assume}. Suppose at fixed
+period that a family of local generators $X_z=\sum_i b_{zi}h_i$
+with real coefficients satisfies
+\[
+     \sum_z X_z^2\le d_0 H^2+A H,\qquad
+     \sum_z\sum_i b_{zi}^2 h_i=H,\qquad d_0>0 .
+\]
+For each $z$ suppose that, conditional on the exterior of the union
+of the blocks in $X_z$, one has
+$X_z^2\ge\Gamma\sum_i b_{zi}^2 h_i$ except on an event of
+exterior probability $\delta_{z,a}$. These block operators act
+fiberwise under that conditioning. On the exceptional fibers use
+$X_z^2\ge0$ and
+$\norm{h_i f}_{2,\mathrm{fiber}}^2\le\norm f_\infty^2$.
+If $\Gamma\ge0$ and $\Gamma>A$, this gives \eqref{eq:assume} with
+\[
+    g=(\Gamma-A)/d_0,\qquad
+    \epsilon_{a,R}=\frac{\Gamma}{d_0}
+          \sum_z\delta_{z,a}\sum_i b_{zi}^2.
+\]
+The constants controlling $g$ must be uniform. The error only has
+to vanish at each fixed period. This observation does not bound
+the exceptional probabilities in a particular model.
+
+\section{Positive moments from reflection}\label{sec:mom}
+For $i,j\ge0$, the two Hankel matrices with entries
+$C(n_0+i+j)$ and $C(n_0+1+i+j)$ are positive semidefinite on
+finite vectors. Indeed, take the reflected Gram matrices of the
+translates $T^i\tau_{n_0r}F$ and $T^i\tau_{(n_0+1)r}F$,
+respectively. For every finite list of indices the supports are
+in the positive half when $R$ is large enough. The identities use
+$J\tau_s=\tau_{-s}J$. Replacing $F$ by $JF$ gives the same two
+assertions for $C(-n)$ since the tests are real.
+
+For either sign define the moment functional
+$L(x^j)=C(\pm(n_0+j))$. In the polynomial seminorm
+$\norm p_L^2=L(\overline p p)$, the sequence
+$\norm{x^i p}_L$ is bounded because the moments are bounded.
+Cauchy--Schwarz makes it log convex,
+$\norm{x^i p}_L^2\le\norm{x^{i-1}p}_L\norm{x^{i+1}p}_L$ for
+$i\ge1$. It is therefore nonincreasing, including the case of a
+zero term. Multiplication by $x$ descends to a contraction on
+the completed quotient. It is self-adjoint by symmetry and positive
+by the shifted Hankel condition. The spectral measure of the
+constant polynomial one proves \eqref{eq:moment}.
+
+\begin{lemma}\label{lem:static}
+Suppose $TP_RF_R=P_RF_R$ at the specified periods. Then
+$\mu_\pm((q,1))=0$.
+\end{lemma}
+\begin{proof}
+The first term in \eqref{eq:tail} is independent of $n$. Taking
+the period limit and then $n\to\infty$ identifies its limit
+with $\mu_+(\{1\})=\mu_-(\{1\})$. Subtracting this atom leaves
+a positive moment sequence bounded by $C_F q^n$. Any mass on
+a compact subinterval of $(q,1)$ contradicts this bound.
+\end{proof}
+
+\section{Recovery from half tori}\label{sec:half}
+Let $D_{b,+}$ consist of the variables in the open positive half
+of the torus for $J_b$. A link belongs to $D_{b,+}$ when at least
+one endpoint lies strictly in that half. The complement consists
+exactly of the links with both endpoints in the closed negative
+half. Define $D_{b,-}$ symmetrically. For $b=0,r$ and either sign,
+hypothesis \ref{it:half} is the implication
+\begin{equation}\label{eq:recover}
+   \sup_a\norm{f_a}_\infty<\infty,\quad
+   \lim_{\uv}\ip{f_a}{H f_a}=0
+   \quad\Longrightarrow\quad
+   \lim_{\uv}\norm{f_a-Q_{D_{b,\pm}} f_a}_2=0 .
+\end{equation}
+We require it for the real families at each fixed $R$. No bound
+on the rate of recovery as $R$ grows is imposed.
+
+\begin{lemma}\label{lem:lift}
+For each real bounded family $F$, the vector $P_R F_R$ has a
+representative $k_a$ with $\norm{k_a}_\infty\le\sup_a\norm{F_{a,R}}_\infty$
+and $\lim_{\uv}\ip{k_a}{H k_a}=0$.
+\end{lemma}
+\begin{proof}
+The semigroup $e^{-sH}$ is a contraction in supremum norm, as is
+seen by expanding
+$e^{-sN^4}\exp(s\sum Q_{B_z})$. For integers $j\ge1$ let
+$f^j_a=e^{-jH}F_{a,R}$.
+The images of these families are $e^{-jH_R}F_R$ by the uniformly
+convergent operator series at fixed $R,j$. They converge in norm
+to $P_R F_R$. Choose decreasing sets $U_\ell\in\uv$ on which
+$a\le1/\ell$ and all $L^2$ distances between the first $\ell$
+families differ from their limits by at most $1/\ell$.
+On $U_1$ take $k_a=f^{\ell(a)}_a$ for the largest $\ell(a)$
+with $a\in U_{\ell(a)}$, and put $k_a=0$ elsewhere. Comparing with
+each fixed $f^j_a$ and then sending $j\to\infty$ gives the claimed
+representative. The energy limit follows from boundedness of $H_R$.
+\end{proof}
+
+Apply \eqref{eq:recover} to this representative. The vector
+$k=P_R F_R$ lies in the closed subspace of functions of either
+half, so $k-J_bk$ lies in the positive-half subspace. By
+\eqref{eq:rp},
+\[
+      0\le \ip{J_b(k-J_bk)}{k-J_bk}=-\norm{k-J_bk}^2 .
+\]
+Both reflections fix $k$, hence so does $T=J_r J_0$.
+Lemma~\ref{lem:static} proves case \ref{it:half}.
+
+\subsection{Merging overlapping sets}
+We give a sufficient test for \eqref{eq:recover}. Suppose the two
+sets to be merged are $A\cup B$ and $B\cup C$, where $A,B,C$
+are disjoint and $e$ denotes the exterior of their union.
+After integrating out $B$, let $\mu_e$ be the law of the two
+wings $(u,v)$ on $A,C$ given $e$. Its density with respect to a
+product reference law is denoted by $K_e(u,v)$. All the ratios
+below are unchanged by multiplying $K_e$ by positive factors
+depending on one wing alone.
+
+Given $e$, take two independent samples $(u,v),(u',v')$ from
+$\mu_e$, and denote the joint law including $e$ by $L$. Put
+\begin{equation}\label{eq:exchange}
+   X=\log\frac{K_e(u,v)K_e(u',v')}{K_e(u,v')K_e(u',v)}.
+\end{equation}
+The image $L'$ obtained by exchanging $v,v'$ satisfies
+$\dd L'/\dd L=e^{-X}$, and the exchange changes the sign of $X$.
+
+\begin{proposition}\label{prop:exchange}
+For $\norm f_\infty\le M$ let
+$\delta=\norm{f-Q_{A\cup B} f}_2^2+\norm{f-Q_{B\cup C}f}_2^2$.
+Then for every $t\ge0$,
+\begin{equation}\label{eq:exchangebound}
+    \norm{f-Q_{A\cup B\cup C}f}_2^2
+    \le (\tfrac12+e^t)\delta+2M^2 L(X>t) .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $G=\E(f\mid e,u)$, $K=\E(f\mid e,v)$.
+Under $L$, $\E|G-K|^2\le 2\delta$. Under $L'$ the two
+functions are conditionally independent given $e$, and each
+has conditional mean $\E(f\mid e)$. Thus
+\[
+ \E_{L'}|G-K|^2=2\norm{f-\E(f\mid e)}_2^2-\delta .
+\]
+On $X\ge-t$ use the density bound $e^t$. On the complement use
+$|G-K|\le2M$ and $L'(X<-t)=L(X>t)$.
+\end{proof}
+
+If $\lim_{t\to\infty}\lim_{\uv}L(X>t)=0$ at every merger,
+then recovery from each of the two exteriors implies recovery
+from the exterior of their union. One takes the cutoff limit
+before sending $t\to\infty$. For example, writing $\nu_e$ for
+the product of the marginals of $\mu_e$, expansion of the four
+logarithms gives, when finite,
+\[
+   \E_L X=2\E_e\big[\KL(\mu_e\Vert\nu_e)
+                         +\KL(\nu_e\Vert\mu_e)\big].
+\]
+Here $\KL$ denotes relative entropy. Since $L(X<-t)\le e^{-t}$,
+a uniform bound on this sum at fixed $R$ suffices.
+
+\subsection{An explicit list of mergers}\label{sec:tree}
+Use a cell length $h=r$ for \eqref{eq:recover}. In each nonperiodic
+interval of length $M h$ use overlapping subintervals
+$[jh,(j+2)h)$ for $j=0,\ldots,M-2$, starting from its left endpoint.
+Merge from left to right. In a periodic direction of length $M h$,
+first cover $[0,(M-1)h)$ in this way. Finally merge the interval
+$[(M-2)h,(M+1)h)$ taken modulo $M h$. This last intersection has
+two components of length $h$, so there is a buffer at the seam.
+Use Cartesian products, merging along one coordinate at a time.
+In time intersect the sets with $D_{b,\pm}$, which fixes the
+treatment of tangent edges at the walls. The box convention
+uses the indicated physical intervals even if a cut falls between
+fine sites.
+
+For $h=r$ each initial interval of length $2r$ begins at an
+integer multiple of $r$, hence fits in a block interval of
+\eqref{eq:H}. The length-$3r$ seam interval starts at an even
+multiple of $r$. Therefore each leaf $U$ is contained in some
+$B_z$. For $U\subset B_z$,
+$\norm{f-Q_U f}_2\le\norm{h_z f}_2$ by nesting of conditional
+expectations. Applying \eqref{eq:exchangebound} finitely many
+times at fixed $R$ proves \eqref{eq:recover} whenever all the
+listed exchange ratios have tight positive tails.
+
+\section{One-sided conditional information}\label{sec:info}
+There is another way to control what survives the resampling.
+It permits the two wings to share discrete labels almost perfectly.
+Use the merger scheme of Section~\ref{sec:tree} on the \emph{whole}
+torus, periodic in all four directions, with $h=r/3$. Each leaf
+has coordinate widths at most $r$. Any fine time translate of
+a leaf still fits in a block $B_z$, since a length-$r$ interval
+beginning anywhere fits inside one of the intervals
+$[2jr,(2j+3)r)$.
+
+At every merger define the information density, evaluated under
+the actual joint law, by
+\begin{equation}\label{eq:info}
+   L_e=\log\frac{\dd\mu_e}{\dd\nu_e}(u,v).
+   \qquad
+   \lim_{t\to\infty}\lim_{\uv}\PP(L_e>t)=0 .
+\end{equation}
+The tail condition on the right is hypothesis \ref{it:info}.
+The exterior is sampled with its true marginal. Since
+$\PP(L_e<-t)\le e^{-t}$, bounded conditional mutual information
+$\E_e\KL(\mu_e\Vert\nu_e)$ suffices. All bounds here can depend
+arbitrarily on $R$. For a pair of identical fair bits corrupted
+by a flip with probability $\epsilon$, $L_e\le\log 2$ whereas the
+exchange in \eqref{eq:exchange} has an unbounded positive tail
+as $\epsilon\downarrow0$ on the event of two distinct unflipped
+samples.
+
+\subsection{The orbit of a slow function is atomic}
+Fix $R$ and a real bounded family $k_a$ with
+$\lim_{\uv}\ip{k_a}{H k_a}=0$. Let $\Gamma$ be any countable
+group of time translations, each specified by a sequence of
+lattice shifts, with addition modulo the physical period. Consider
+the random array
+\begin{equation}\label{eq:orbit}
+             X_\gamma=\lim_{\uv}^{\rm law}\tau_\gamma k_a,
+             \qquad \gamma\in\Gamma .
+\end{equation}
+This denotes a joint limiting law, obtained by taking the limits
+of integrals of continuous functions on a compact countable product
+of intervals. The resulting probability is invariant under index
+shifts by $\Gamma$.
+
+\begin{lemma}\label{lem:atomic}
+Under \eqref{eq:info} the law of \eqref{eq:orbit} is supported
+on countably many atoms. Each atom has a finite $\Gamma$-orbit.
+\end{lemma}
+\begin{proof}
+Quantize any finite set of coordinates at finitely many thresholds
+which have zero probability under the corresponding limiting
+marginals. Call the resulting finite label $Y_a$ before taking
+the limit, and $Y$ afterwards. For every leaf $U$,
+\[
+    \norm{\tau_\gamma k_a-Q_U\tau_\gamma k_a}_2^2
+      \le \ip{k_a}{H k_a}.
+\]
+Indeed the inverse translate of $U$ lies inside some $B_z$.
+Quantizing the conditional expectations at the same thresholds
+therefore gives a predictor of $Y_a$ from the exterior of $U$
+with error tending to zero. This follows by first excluding a
+small neighborhood of the thresholds and then using the norm
+bound.
+
+For any observed variables $D$, let
+$s_D=-\log \PP(Y_a\mid D)$ denote the negative log conditional
+probability evaluated at the realized label. Thus $s_D\ge0$.
+At a leaf, $s_{\mathrm{exterior}}$ tends to zero in probability.
+Indeed for a predictor with error $\delta$, the expected deficit
+$1-\PP(Y_a\mid D)$ is at most $2\delta$, by summing the squares
+of the conditional label probabilities.
+
+For a merger use $e,u,v$ as in Section~\ref{sec:half}. Let
+$L_{e,Y_a}$ be the information density of $u,v$ conditional on
+\emph{both} $e$ and $Y_a$. Bayes' rule gives the pointwise identity
+\begin{equation}\label{eq:point}
+  s_e=s_{e,u}+s_{e,v}-s_{e,u,v}+L_e-L_{e,Y_a}.
+\end{equation}
+For instance, the likelihood ratio defining $L_{e,Y_a}$ is the
+one defining $L_e$ times
+$\PP(Y_a\mid e,u,v)\PP(Y_a\mid e)/
+ [\PP(Y_a\mid e,u)\PP(Y_a\mid e,v)]$.
+The negative tail of $L_{e,Y_a}$ is at most $e^{-t}$ at level
+$-t$, uniformly in the label. Use \eqref{eq:point} recursively,
+dropping $-s_{e,u,v}$. The resulting upper bound for
+$-\log\PP(Y_a)$ is a sum of leaf terms and, at each merger, the
+positive part of $L_e$ and the negative part of $L_{e,Y_a}$.
+The tree has finitely many nodes depending only on $R/r$.
+The union bound and \eqref{eq:info} imply tightness of
+$-\log\PP(Y)$ uniformly over the chosen finite quantizations
+and finite coordinate lists. More explicitly, with $D_*$ the
+total number of terms, the probability that this quantity exceeds
+$D_* t$ is bounded by the sum over mergers of
+$\lim_{\uv}\PP(L_e>t)+e^{-t}$ for $t>0$. Passage to the finite
+limiting labels uses convergence of every cell probability.
+
+Take nested finite partitions of the array space of this kind
+that separate all points. The negative log probability of the
+cell containing the sample increases to the negative log
+probability of its singleton. Uniform tightness shows that
+the singleton has positive mass almost surely. There can be
+only countably many such points. Every index shift preserves
+the law, so each atom is permuted among the finitely many
+atoms of its own mass.
+\end{proof}
+
+\subsection{Fine translations remove the possible permutations}
+We now use time averages over a vanishing physical interval.
+Put $M_a=\lfloor\sqrt{r/a}\rfloor$ and
+\[
+         \bar F_{a,R}=\frac{1}{M_a}
+               \sum_{j=0}^{M_a-1}\tau_{2ja} F_{a,R}.
+\]
+For any fixed integer $d$, a shift by $2da$ changes this average
+by $O_F(|d|/M_a)$ in norm. Fix $R$ and apply Lemma~\ref{lem:lift}
+to $k=P_R\bar F_R$. Use the countable group generated by $T$
+and the translations
+\[
+     \delta_{\ell,a}=2a\left\lfloor\frac{r}{\ell a}\right\rfloor,
+     \qquad \ell=1,2,\ldots .
+\]
+Write the group additively, denoting the $2r$ displacement by
+$t_*$, and set $\varepsilon_\ell=t_*-\ell\delta_\ell$.
+It is a sequence of shifts by at most $2\ell a$ in multiples
+of $2a$.
+
+Take the joint limit \eqref{eq:orbit} with the translates $Y_\gamma$
+of $\bar F_{a,R}$ appended. The conditional expectation
+$W=\E(Y_0\mid (X_\gamma)_{\gamma\in\Gamma})$ is invariant under
+each $\varepsilon_\ell$ because $Y_{\varepsilon_\ell}=Y_0$
+in $L^2$ and the array law is stationary. On an orbit of $d$
+atoms take $\ell=d!$. The permutation induced by $\ell\delta_\ell$
+is then the identity there. Hence $W$ is invariant under $t_*$
+on each orbit. It follows that
+\[
+   \ip{(T-I)k}{\bar F_R}
+    =\E[(X_{t_*}-X_0)Y_0]=\E[(X_{t_*}-X_0)W]=0.
+\]
+Since $T$ commutes with $P_R$, the left side equals
+$\ip{(T-I)k}{k}=-\norm{(T-I)k}^2/2$ for the real vector $k$.
+Thus $TP_R\bar F_R=P_R\bar F_R$. This argument requires no
+divisibility of $r/a$ by any particular $\ell$.
+
+Finally, the averaging preserves the reflected tails. Fix
+$n\ge n_0$ and $R$ sufficiently large for this $n$. Before the
+cutoff limit set
+\[
+    c_j=\ip{JF_{a,R}}{\tau_{2rn+2ja}F_{a,R}} .
+\]
+For $|j|\le L_a=\lfloor r/(2a)\rfloor$ the sequence is bounded
+by $\sup\norm F_\infty^2$ and convex. Indeed the second
+difference at $j$ is the reflected square of
+$\tau_{rn+(j+1)a}F_{a,R}-\tau_{rn+(j-1)a}F_{a,R}$.
+The relevant supports stay in the closed positive half.
+The secant slopes to the two ends bound
+$|c_j-c_0|\le 2\sup\norm F_\infty^2\,|j|/L_a$
+for $|j|\le L_a$. The pairing for the averaged functions is
+the mean of $c_{i+j}$ for $0\le i,j<M_a$, so the difference
+vanishes in the cutoff limit. The same argument applies to $JF$
+for the other tail. Lemma~\ref{lem:static} applied to the
+averages now proves case \ref{it:info}.
+
+\subsection{A substitute using a coarse random variable}
+The preceding argument needs atomicity only. Here is a distinct
+sufficient condition, useful when local sampling is easier to
+estimate than the conditional densities. Denote the full fine
+configuration by $U$. Fix $R$ and a finite list $D_1,\ldots,D_s$
+of boxes of widths at most $r$, independent of the accuracy.
+Suppose that for every small $\epsilon>0$ and all sufficiently
+fine meshes there is a random variable $V$ coupled with $U$ such
+that
+\[
+     I(U;V)\le L_{\epsilon,R}<\infty .
+\]
+Here $I$ is mutual information. Suppose a sample $\widetilde U$
+constructed from $V$ and $s$ conditionally independent random
+seeds satisfies
+\[
+  \norm{\mathcal L(V,U)-\mathcal L(V,\widetilde U)}_{\rm TV}
+       \le\epsilon ,
+\]
+where total variation is the supremum over events. Changing the
+$i$th seed may change the output only on $D_i$.
+
+Take a finite quantized orbit label $Y_a$ as in the proof of
+Lemma~\ref{lem:atomic}. Its recovery from outside each $D_i$
+fails with probability $o_{\uv}(1)$ under the true law, hence
+at most $\epsilon+o_{\uv}(1)$ under the simulated law.
+Resampling one seed at a time gives two conditionally independent
+simulations whose labels disagree with probability at most
+$2s(\epsilon+o_{\uv}(1))$. The two-replica total variation error
+is at most $2\epsilon$, by conditioning on $V$ and using the
+product bound. Thus for two true replicas with common $V$ the
+probability of distinct labels is at most
+$2(s+1)\epsilon+o_{\uv}(1)$.
+
+The mutual information of their labels is at most
+$L_{\epsilon,R}$ by data processing. Under the product of their
+marginals the event of identical labels of marginal probability
+at most $e^{-t}$ has probability at most $e^{-t}$. Applying
+the relative entropy inequality to this binary event bounds its
+true probability by $(L_{\epsilon,R}+\log 2)/t$. Consequently
+\[
+  \PP\big(-\log\PP(Y_a)>t\big)
+       \le 2(s+1)\epsilon+
+           (L_{\epsilon,R}+\log2)/t+o_{\uv}(1).
+\]
+Here and in the proof of Lemma~\ref{lem:atomic}, $\PP(Y_a)$
+inside a random expression denotes the mass of the realized
+label. First take the cutoff limit, then $t\to\infty$, then
+$\epsilon\downarrow0$. This proves the same atomicity conclusion,
+hence the same spectral bound.
+
+For example, a multiscale Markov chain from the fine field to
+$V$ would supply the simulation if its reverse kernels admit
+local approximations by independent seeds with sufficiently
+small sums of errors and of physical dependence radii. More
+precisely, if each reverse kernel has total variation error
+$\epsilon_i$ averaged over its true input, replacing the kernels
+from the output end backwards costs at most $\sum_i\epsilon_i$.
+At each replacement the input law is still the true one and the
+already replaced subsequent kernels contract total variation.
+If the dependence radii sum to less than $r/4$, group seeds
+at all levels according to a fixed physical partition into
+cubes of width at most $r/3$. Replacing one group affects only
+the corresponding cube enlarged by $r/4$ on each side in
+each direction. These enlarged boxes have widths less than
+$r$. This example assumes the information bound on $V$
+separately. No such estimates are claimed for a particular
+renormalization procedure.
+
+\section{How many time frequencies can be absent?}\label{sec:rank}
+We now prove both remaining criteria. The following result uses
+the finite circular time spectrum \emph{after} the cutoff limit.
+It gives information even when the set of missing frequencies
+varies with the period. For $A\subset\Z/N\Z$ put
+$w_R(A)=\sum_{j\in A}w_R(j)$.
+
+\begin{theorem}\label{thm:rank}
+If either measure in \eqref{eq:moment} charges $(q,1)$, there
+exist $c>0$ and integers $K\ge1$, $D>1$ such that
+\begin{equation}\label{eq:rank}
+   w_R(A)\ \ge\ c\big(|A|/N\big)^D
+   \quad\text{for every } A\subset\Z/N\Z,\quad |A|\ge K ,
+\end{equation}
+for periods in a set belonging to $\vol$. In particular at most
+$K-1$ frequencies can have zero weight there. The constants can
+depend on the test, $g,r$ and the chosen limits.
+\end{theorem}
+
+\subsection{A representation on the finite ring}
+Write $B_R(n)=(C_R(n)+C_R(-n))/2$, $M=N-2n_0$, and take $N$
+large enough for $M\ge2$. We first establish that some positive
+measure $\sigma_R$ on $[0,1]$, of uniformly bounded mass, satisfies
+\begin{equation}\label{eq:ring}
+     B_R(n_0+j)=\int_{[0,1]}(x^j+x^{M-j})\dd\sigma_R(x),
+                  \qquad 0\le j\le M .
+\end{equation}
+Use $0^0=1$. Define $L(x^j)=B_R(n_0+j)$ for $j\le M$.
+The reflected Gram arguments in Section~\ref{sec:mom} still
+work for polynomial degrees at most $M/2$ and $M/2-1$,
+respectively. At the last translate for the first Gram matrix
+the shift is $r(N-n_0)=R/2-rn_0$, leaving enough room for the
+support. Thus $L$ is nonnegative on squares and on $x$ times
+squares of the indicated degrees.
+
+Every real polynomial $p$ of degree at most $M$ nonnegative
+on $[0,\infty)$ is a sum of these two types. To see this,
+factor $p(t^2)$ as the squared modulus of a complex polynomial
+of degree at most $M$, using even multiplicities at real roots.
+Average over $t,-t$ to separate the squared even and odd parts
+and use $x=t^2$. By finite-dimensional separation, the vector
+of moments belongs to the cone generated by
+\[
+        \frac{(1,x,\ldots,x^M)}{1+x^M},
+                \qquad 0\le x\le\infty .
+\]
+Indeed the dual inequalities are precisely nonnegativity of
+$L$ on the above polynomials. The generating set is compact
+with first plus last coordinate one, so the cone is closed.
+Symmetry under reversing the moments lets us average each
+generator with its reversal. Replacing $x>1$ by $1/x$
+then gives \eqref{eq:ring}, including the endpoint $x=\infty$.
+The mass is bounded by $B_R(n_0)$.
+
+\subsection{Interpolation of the slow cross spectrum}
+Let $z_j=e^{2\pi\ii j/N}$, $u_j=2-z_j-z_j^{-1}$, and write
+\[
+    \rho_R(j)=\Rea\ip{E_{R,j}P_R JF_R}{E_{R,j}P_R F_R}.
+\]
+The coefficients are even in $j$ since the vectors before Fourier
+projection are real. From \eqref{eq:tail}, with
+$d_R(n)=(D_R(n)+D_R(-n))/2$,
+\begin{equation}\label{eq:fourier}
+   B_R(n)=\sum_j z_j^n\rho_R(j)+d_R(n),
+   \qquad |d_R(n)|\le C_F q^{|n|_N} .
+\end{equation}
+
+\begin{lemma}\label{lem:interp}
+There are functions
+\begin{equation}\label{eq:stieltjes}
+  f_R(u)=A_R(u)+\int_{[0,1/2]}\frac{\dd\gamma_R(v)}{u+v},
+    \qquad 0<u\le4 ,
+    \qquad f_R(u_j)=N\rho_R(j)\quad (j\ne0),
+\end{equation}
+where $\gamma_R$ are positive measures of bounded mass and the
+real functions $A_R$ extend to uniformly bounded holomorphic
+functions on a fixed complex neighborhood of $[0,4]$.
+\end{lemma}
+\begin{proof}
+At an $N$th root $z=e^{\ii\theta}\ne1$ use the Fourier sum in
+\eqref{eq:fourier} with exponent $-n$. The terms $|n|_N<n_0$
+from $B_R$ form a bounded-degree polynomial in
+$u=2-2\cos\theta$. The even Fourier sum for $d_R$ is a polynomial
+in $u$ with coefficients of size $O_F(q^n)$ in the basis
+$\cos(n\theta)=T_n(1-u/2)$, including the single term at $N/2$.
+For any fixed $1<\lambda<\min(2,1/q)$ these basis functions are
+bounded by $\lambda^n$ on a common complex neighborhood of $[0,4]$.
+Indeed in $u=2-z-z^{-1}$ the two roots $z$ stay in the annulus
+$\lambda^{-1}<|z|<\lambda$ there. This handles the error uniformly.
+
+For $n_0\le n\le N-n_0$ use \eqref{eq:ring}. The contribution
+at a fixed $0\le x<1/2$ is
+\[
+      2\sum_{n=n_0}^{N-n_0} x^{n-n_0} T_n(1-u/2),
+\]
+also uniformly bounded on that neighborhood. For
+$1/2\le x<1$, start from the full sum
+\[
+  \sum_{n=0}^{N-1}(x^n+x^{N-n})z^{-n}
+      =(1-x^N)\frac{1-x^2}{(1-x)^2+xu}.
+\]
+This is a geometric sum, valid also at $x=1$ by continuity for
+$z\ne1$. Subtract the terms with $|n|_N<n_0$ and multiply by
+$x^{-n_0}$. The subtractions again give bounded-degree
+polynomials. The remaining part has the second form in
+\eqref{eq:stieltjes}, with $\gamma_R$ the pushforward from
+$[1/2,1]$ under $v=(1-x)^2/x$ of
+\[
+           x^{-n_0-1}(1-x^N)(1-x^2)\dd\sigma_R(x).
+\]
+All constants are uniform because $n_0$ is fixed.
+\end{proof}
+
+Take limits along $\vol$. After shrinking the neighborhood,
+$A_R$ converge locally uniformly with all derivatives to a
+holomorphic function $A$ by the uniform bound and Cauchy
+estimates. Equivalently take the ultralimit in a compact family
+of restrictions. The $\gamma_R$ converge weakly to a positive
+measure $\gamma$. Consequently $f_R$ and their derivatives
+converge on compact subintervals of $(0,4]$ to
+\begin{equation}\label{eq:f}
+           f(u)=A(u)+\int_{[0,1/2]}\frac{\dd\gamma(v)}{u+v}.
+\end{equation}
+
+If $f$ vanished identically there, the weak limit of
+$\sum_j\rho_R(j)\delta_{z_j}$ would be supported at $1$.
+Indeed its total variation is bounded by
+$\norm{P_R JF_R}\norm{P_R F_R}$ and
+\eqref{eq:stieltjes} gives uniform vanishing of
+$N\rho_R(j)$ on compact arcs away from $1$.
+Equation~\eqref{eq:fourier} would then give
+$(C(n)+C(-n))/2=c_0+O_F(q^n)$ for $n\ge0$.
+By positivity in \eqref{eq:moment} this would exclude mass on
+$(q,1)$ for both measures. Under the hypothesis of
+Theorem~\ref{thm:rank}, $f$ is therefore nonzero as an analytic
+function on $(0,4]$.
+
+\subsection{Uniform control near the zero frequency}
+The singular endpoint $u=0$ requires care. We claim there
+exist $L\ge1$, $c_1>0$ and a bounded number of intervals
+covering $(0,4]$, possibly depending on $R$, such that on each
+interval some derivative $f_R^{(l)}$, $0\le l\le L$, has
+absolute value at least $c_1$. As elsewhere, this holds on a
+set of periods belonging to $\vol$. On any compact subinterval
+away from zero this follows from the nonzero analytic limit,
+compactness and convergence of derivatives.
+
+For the endpoint, first choose $k\ge0$ and $c_2>0$ such that
+$|f^{(k)}(u)|\ge c_2$ for all sufficiently small $u>0$. If the
+support of $\gamma$ stays away from zero this follows by
+analyticity at zero. Otherwise there are constants $b_0,h>0$
+with $|A^{(k)}(u)|\le b_0 k!h^{-k}$ near zero for all $k$.
+For $0<u<h/4$ the absolute value of the $k$th derivative of
+the integral in \eqref{eq:f} is at least
+$k!\,\gamma([0,h/4]) (2/h)^{k+1}$, which dominates that bound
+for some $k$.
+
+For this fixed $k$ write $s_R=(-1)^k f_R^{(k)}=a_R+b_R$,
+where $|a'_R|\le M_0$ by analyticity and
+$b_R=k!\int(u+v)^{-k-1}\dd\gamma_R(v)$ is decreasing and convex.
+Choose $\delta>0$ sufficiently small that
+$M_0\delta<c_2/16$ and $|s_R(\delta)|\ge c_2/2$ by convergence.
+If $s_R(\delta)>0$ then $s_R\ge c_2/4$ throughout $(0,\delta]$.
+Otherwise, at any $u$ with $|s_R(u)|\le c_2/4$ one has
+$b_R(u)-b_R(\delta)\ge 3c_2/16$. Convexity gives
+\[
+        s'_R(u)\le M_0-\frac{3c_2}{16\delta}
+                   <-\frac{c_2}{8\delta}.
+\]
+Thus the central range $[-c_2/4,c_2/4]$ can be traversed only
+downwards, on at most one interval. Its complement consists
+of at most two intervals. This proves the claim with derivatives
+of orders $k,k+1$ near zero.
+
+\subsection{Counting grid points}
+For $0\le i<j\le N/2$ the cosine grid satisfies
+\[
+  u_j-u_i=4\sin(\pi(i+j)/N)\sin(\pi(j-i)/N)
+              \ \ge\ 16(j-i)^2/N^2 .
+\]
+On an interval of the preceding cover with $l\ge1$, suppose
+$M_1\ge2l+1$ of these grid points have $|f_R|\le\epsilon$.
+Select $l+1$ of them with index gaps at least
+$\lfloor(M_1-1)/l\rfloor$. The corresponding $u$ gaps are
+at least $c_l(M_1/N)^2$. The explicit divided-difference formula
+at these $l+1$ nodes bounds the divided difference in absolute
+value by $(l+1)\epsilon[c_l(M_1/N)^2]^{-l}$, whereas the mean
+value theorem bounds it below by $c_1/l!$. For $l=0$ there
+are no such points when $\epsilon<c_1$. Including the other
+half of the grid and the possible exception $j=0$ gives
+\begin{equation}\label{eq:count}
+  \#\{j:N|\rho_R(j)|\le\epsilon\}
+       \le C_*+ C_* N\epsilon^{1/(2L)},\qquad 0<\epsilon\le1 .
+\end{equation}
+We have enlarged $C_*\ge1$ for the larger $\epsilon$.
+
+For $|A|\ge4C_*$ take $\epsilon=(|A|/(4C_* N))^{2L}$.
+At least $|A|/2$ of its points have
+$|\rho_R(j)|>\epsilon/N$. On the other hand,
+\[
+        \sum_{j\in A}|\rho_R(j)|
+          \le \norm{P_R JF_R}\,w_R(A)^{1/2}.
+\]
+This proves Theorem~\ref{thm:rank} with $D=4L+2$ and hence
+case \ref{it:rank} of Theorem~\ref{thm:main}.
+
+\subsection{Linear prediction}
+For completeness we deduce case \ref{it:pred} directly. Let $w$
+be the weak limit along $\vol$ of $\sum_j w_R(j)\delta_{z_j}$
+and $\mH$ normalized Haar measure on the circle
+$\TT=\{z:|z|=1\}$. Under the
+hypothesis of Theorem~\ref{thm:rank}, \eqref{eq:rank} implies
+\begin{equation}\label{eq:holder}
+                  w(A)\ge c\,\mH(A)^D
+\end{equation}
+for every Borel set $A$. First use finite unions of closed arcs,
+by the closed-set inequality for weak convergence and uniform
+spacing of $z_j$. Approximate a compact set by decreasing such
+unions, then use inner regularity of $\mH$.
+
+Write $w=W\mH+w_{\rm s}$ for its Lebesgue decomposition.
+Applying \eqref{eq:holder} to $\{W\le\epsilon\}$ with a carrier
+of the singular part removed yields
+$\mH(W\le\epsilon)\le(\epsilon/c)^{1/(D-1)}$.
+Thus $\int\log W\dd\mH>-\infty$. For each polynomial with
+$p(0)=1$ the circle mean of $\log|p|$ is nonnegative by Jensen's
+formula. The arithmetic-geometric mean inequality now gives
+\[
+  \lim_{\vol}\norm{p(T)P_RF_R}^2
+    =\int |p|^2\dd w
+    \ge \exp\left(\int\log W\dd\mH\right)>0 .
+\]
+The right side is independent of $p$, contradicting
+\eqref{eq:pred}. This uses the elementary lower-bound direction
+of the classical prediction formula discussed in \cite{Bingham}.
+
+
+\section{A test on a band of time frequencies}\label{sec:band}
+There is a separate way to use the weighted estimate. In this
+section drop \eqref{eq:assume} entirely. Choose any $g>0$,
+use \eqref{eq:rate} and write $\kappa=-\log q=\eta/2$.
+Use the same bounded test, reflected moments and spaces $\LH_R$
+as before. Define
+\[
+   P_R^{<g}=\id_{[0,g)}(H_R),\qquad
+   w_{R,g}(j)=\norm{E_{R,j}P_R^{<g}F_R}^2,\qquad
+   \nu_g=\lim_{\vol}\sum_j w_{R,g}(j)\delta_{z_j}
+\]
+with a weak measure limit. In particular $H_R$ may have positive
+spectrum arbitrarily close to zero. Let
+\[
+  \omega_x(G)=\int_G \frac{1-x^2}{|z-x|^2}\dd\mH(z),
+               \qquad 0<x<1
+\]
+be harmonic measure of a Borel set $G$ seen from $x$ in the disk.
+
+\begin{theorem}\label{thm:band}
+Let $G$ be invariant under complex conjugation and assume the
+absolutely continuous part of $\nu_g$ vanishes on $G$. Then
+every $x\in(0,1)$ in the support of either measure in
+\eqref{eq:moment} satisfies
+\begin{equation}\label{eq:harmonic}
+             -\log x\ \ge\ \kappa\,\omega_x(G).
+\end{equation}
+In particular a sufficient condition to exclude a neighborhood
+of $1$ from below is
+\begin{equation}\label{eq:bandtest}
+     \kappa\int_G\frac{\dd\mH(e^{\ii\theta})}{1-\cos\theta}>1 .
+\end{equation}
+\end{theorem}
+
+For example, take the two arcs $\delta<|\theta|<2\delta$,
+$0<\delta\le\pi/2$. The integral in \eqref{eq:bandtest} equals
+$1/(\pi\sin\delta)$. Thus it suffices that
+\[
+                 g>54\big(\cosh(2\pi\sin\delta)-1\big).
+\]
+A uniform lower bound by this $g$ on the corresponding sectors
+of $H_R$ would suffice, with no information about other sectors.
+One can test this before removing the cutoff. It is enough that
+$\ip f{Hf}\ge g\norm{\sum_{z_j\in G} E_{R,j}f}_2^2
+-\epsilon_{a,R}\norm f_\infty^2$ with $\epsilon_{a,R}\to0$ at
+fixed $R$. This passes to $\LH_R$ and $H_R$ commutes with the
+time projections. The arcs are open, so their zero low spectral
+weight persists in the weak limit.
+
+Explicitly, writing $\lambda=-\log x$, the Poisson kernel equals
+$\sinh\lambda/(\cosh\lambda-\cos\theta)$. Fatou's lemma applied
+to \eqref{eq:harmonic} divided by $\lambda$ gives
+\eqref{eq:bandtest} as a sufficient condition. On the two arcs,
+$\sinh\lambda\ge\lambda$ and
+\[
+ \frac{1-\cos\theta}{\cosh\lambda-\cos\theta}
+      \ge\frac{1-\cos\delta}{\cosh\lambda-\cos\delta}
+\]
+give the explicit lower bound on the physical energy
+\begin{equation}\label{eq:explicit}
+  \frac{\lambda}{2r}\ \ge\
+     \frac1{2r}\arcosh\left[
+          1+(1-\cos\delta)
+            \left(\frac{\kappa}{\pi\sin\delta}-1\right)
+                              \right]
+  \qquad(\kappa>\pi\sin\delta).
+\end{equation}
+If $\nu_g$ is singular on the entire circle, \eqref{eq:harmonic}
+gives the full rate $m$ of \eqref{eq:rate}.
+
+\subsection{A filtered estimate}
+Let $p(z)=\sum_{i=0}^{d}p_i z^i$ be a real polynomial with
+$\sup_{\TT}|p|\le1$.
+For $n\ge n_0$ and $n+2d\le N/2$, we claim
+\begin{equation}\label{eq:filter}
+ \left|\sum_{i,j=0}^d p_i p_j C_R\big(\pm(n+i+j)\big)\right|
+ \le C_F\left(q^n+
+      \left(\sum_l |p(z_l)|^4 w_{R,g}(l)\right)^{1/2}\right).
+\end{equation}
+The constant is independent of $n,d,R,p$.
+For the plus sign use $U=p(T)F_R$, for the minus sign
+$U=p(T^{-1})F_R$. The quantity on the left is the absolute
+value of $\ip{JU}{T^{\pm n}U}$. Each of $U,JU$ has norm and
+energy bounded by those of $F_R,JF_R$ respectively, since
+$Jp(T)=p(T^{-1})J$ and $H_R$ commutes with $T$.
+The block time distance between $JU$ and $T^{\pm n}U$ is
+at least $n-O_F(1)$. Indeed their translates differ by
+$\pm(n+i+j)$ time steps, all within half a period.
+
+Integrate the derivative of
+$\ip{JU}{e^{-sH_R} T^{\pm n}U}$ from $0$ to $s_*=\kappa n/g$.
+The weighted part of the proof of Lemma~\ref{lem:flow} used
+no spectral assumption. It bounds the change by
+\[
+       C_F e^{-\eta n}\int_0^{s_*} e^{gs}\dd s
+                       \le C'_F q^n .
+\]
+At $s_*$ the contribution from $H_R\ge g$ also costs at most
+$C_F q^n$. In the remaining inner product move the polynomial
+from the first factor to the second. In absolute value this
+gives at most $\norm{JF_R}\norm{p(T^{\pm1})^2P_R^{<g}F_R}$,
+which proves \eqref{eq:filter}. For each fixed $n,p$, take
+the period limit to obtain
+\begin{equation}\label{eq:filter2}
+    \int_{[0,1]} x^{n-n_0}p(x)^2\dd\mu_\pm(x)
+    \le C_F\left(q^n+
+          \left(\int_{\TT}|p(z)|^4\dd\nu_g(z)\right)^{1/2}\right).
+\end{equation}
+
+\subsection{A choice of analytic filters}
+Remove a symmetric Haar-null carrier of the singular part
+of $\nu_g$ from $G$. This does not change harmonic measure,
+and now $\nu_g(G)=0$. For each $n$ choose a symmetric compact
+set $K_n\subset\TT\setminus G$ carrying all but at most
+$q^{2n}$ of $\nu_g$. Choose a symmetric open neighborhood
+$O_n$ of $K_n$ with $\mH(O_n\setminus K_n)\le1/n$.
+Let $h_n$ be continuous, real, even under conjugation,
+between zero and one, equal to one on $K_n$ and supported in
+$O_n$. In the open disk put
+\[
+   P_n(z)=\exp\left(-\frac{\kappa n}{2}
+            \int_{\TT}\frac{\zeta+z}{\zeta-z}
+                      h_n(\zeta)\dd\mH(\zeta)\right).
+\]
+This analytic function has real Taylor coefficients and modulus
+at most one, since the real part of the integrand kernel
+is the Poisson kernel. Use $P_n(sz)$ with $0<s<1$ in
+\eqref{eq:filter2}, via its uniformly convergent Taylor sums
+rescaled if necessary to have supremum at most one. Then take
+$s\uparrow1$ at fixed $n$. The fourth power of the boundary
+modulus converges uniformly to $\exp(-2\kappa n h_n)$ by
+the Poisson approximation of continuous functions. Its integral
+against $\nu_g$ is at most $(1+\nu_g(\TT))q^{2n}$.
+On each compact interval $I\subset(0,1)$ the left integrand
+converges uniformly. Dropping the part outside $I$ gives
+\[
+      \int_I x^{n-n_0}P_n(x)^2\dd\mu_\pm(x)\le C'_F q^n .
+\]
+
+For $x\in I$ the Poisson kernel is bounded by a constant $B_I$.
+Also $h_n\le\id_{\TT\setminus G}+\id_{O_n\setminus K_n}$.
+Therefore
+\[
+   P_n(x)^2\ge
+       \exp\big(-\kappa n[1-\omega_x(G)]-\kappa B_I\big).
+\]
+If \eqref{eq:harmonic} failed at a point of either support, one
+could take $I$ of positive mass with
+$\log x+\kappa\,\omega_x(G)$ bounded below by a positive
+constant on $I$, by continuity. Dividing the preceding integral
+bound by $q^n$ and letting $n\to\infty$ gives a contradiction.
+This proves Theorem~\ref{thm:band}.
+
+
+\subsection{Combining several bands}
+The argument gives an integrated test when the available lower
+bounds vary with frequency. Let $0=b_0<b_1<\cdots<b_L=g$
+and let $\ell$ be an even Borel function on $\TT$ taking these
+values. Assume that for every $i\ge1$ the absolutely continuous
+part of $\nu_{b_i}$ vanishes on $\{\ell\ge b_i\}$.
+Then for the same support points $x$,
+\begin{equation}\label{eq:profile}
+       -\log x\ \ge\ \frac{\kappa}{g}
+             \int_{\TT}\ell(z)\frac{1-x^2}{|z-x|^2}\dd\mH(z).
+\end{equation}
+Indeed split $[0,g)$ into the intervals $[b_i,b_{i+1})$ in the
+proof of \eqref{eq:filter2}. The square-root term there is
+replaced by the upper bound
+\[
+  \sum_{i=0}^{L-1} e^{-\kappa n b_i/g}
+                 \left(\int |p|^4\dd\nu_{b_{i+1}}\right)^{1/2}.
+\]
+For each $i$ use the previous construction of $h_{i,n}$, taking
+as the excluded set $\{\ell\ge b_{i+1}\}$ up to a Haar-null
+set and using $\nu_{b_{i+1}}$ for the compact approximation.
+Use $h_n=\max_i(1-b_i/g)h_{i,n}$ in the analytic filter.
+The displayed sum is $O(q^n)$, since $h_n\ge1-b_i/g$
+on the corresponding compact sets. Off a set of Haar measure
+at most $L/n$, $h_n\le 1-\ell/g$. This proves
+\eqref{eq:profile} by the same compact-interval argument.
+
+For instance, suppose $\psi$ is even, nonnegative and continuous
+on the circle and
+\[
+     H_R\ \ge\ \sum_j \psi(z_j) E_{R,j}
+\]
+as a quadratic form. A bounded-family defect vanishing in the
+cutoff limit is again permissible before this inequality.
+The measure $\nu_b$ vanishes on the open set $\{\psi>b\}$.
+Approximating $\min(\psi,g)$ from below using the largest
+threshold strictly below $\psi$ or zero proves
+\eqref{eq:profile} for $\ell=\min(\psi,g)$.
+
+In particular, it suffices that for some fixed neighborhood of
+$\theta=0$ one has
+\begin{equation}\label{eq:quadratic}
+       \psi(e^{\ii\theta})\ge c(1-\cos\theta),
+                  \qquad c>27\pi^2/2 .
+\end{equation}
+To check the constant, choose $0<\theta_*<\pi$ inside that
+neighborhood and $\theta_g=\arccos(1-g/c)<\theta_*$ for small
+$g$. As $-\log x$ tends to zero, divide \eqref{eq:profile}
+by $-\log x$ and use Fatou's lemma as before. The resulting
+necessary inequality for an accumulation at one is
+\[
+  1\ \ge\ \frac{\kappa}{g}
+       \int_{\TT}\frac{\min(\psi(e^{\ii\theta}),g)}
+                         {1-\cos\theta}\dd\mH(e^{\ii\theta})
+   \ \ge\ \frac{\kappa}{\pi g}\left[
+      c\theta_g +g\big(\cot(\theta_g/2)-\cot(\theta_*/2)\big)\right].
+\]
+The last expression tends to $\sqrt{2c/27}/\pi$ as $g\downarrow0$,
+giving the exclusion. In particular a lower bound proportional
+to $|\theta|^\alpha$ near zero, with $0<\alpha<2$ and any
+fixed positive coefficient, also suffices. These are
+sufficient constants only. No such bound for a Wilson scaling
+family has been established here.
+\subsection{Few slow frequencies without a defect estimate}
+Even if the weak limit $\nu_g$ has full support, the finite
+frequency counts can help.
+\begin{corollary}\label{cor:few}
+Suppose that sets $S_R$ of $d_R=o(N)$ frequencies carry all
+of $w_{R,g}$. Then $\mu_\pm((q,1))=0$. More generally, with
+$\epsilon_R=w_{R,g}(S_R^c)\to0$, the conclusion holds if
+$d_R=o(\min\{N,\log(1/\epsilon_R)\})$, interpreting
+$\log(1/0)=\infty$.
+\end{corollary}
+\begin{proof}
+Enlarge $S_R$ by its reflection if necessary, at most doubling
+its size. Keep $d_R$ for the resulting size and take the real polynomial
+$p(z)=\prod_{l\in S_R}\big((z-z_l)/2\big)$. Thus $\sup_\TT|p|\le1$.
+Choose
+\[
+     n=\left\lfloor\min\left\{N/4,\,
+                 \log(1/\epsilon_R)/(2\kappa)\right\}\right\rfloor .
+\]
+Then $n\to\infty$, $d_R=o(n)$ and
+$\epsilon_R^{1/2}\le q^n$. Apply \eqref{eq:filter} for both
+signs and average. By \eqref{eq:ring} the resulting sum is
+\[
+ \int_{[0,1]}\!
+   \left[x^{n-n_0}p(x)^2+
+     x^{N-n_0-n-2d_R}\big(x^{d_R}p(1/x)\big)^2\right]\dd\sigma_R(x)
+       \le 2C_F q^n ,
+\]
+where the reversed polynomial is evaluated by continuity at zero.
+
+If the symmetric limiting moment measure
+$(\mu_++\mu_-)/2$ charges $(q,1)$, then
+$\sigma_R([x_1,x_2])$ is bounded below along $\vol$ for some
+$q<x_1<x_2<1$. To see this, take the weak limit of $\sigma_R$
+in \eqref{eq:ring}. For each fixed $j$ the reflected term has
+the same limit as $\int x^M\dd\sigma_R$ because
+$\sup_{[0,1]}x^{M-j}(1-x^j)\to0$. Hence the symmetric limiting
+measure is the weak limit of $\sigma_R$ plus a possible atom
+at one, by polynomial density. Now each factor of $p(x)$
+has modulus at least $(1-x_2)/2$ on $[x_1,x_2]$. The first
+term of the last integral alone is bounded below by a positive
+constant times $x_1^{n-n_0}[(1-x_2)/2]^{2d_R}$, contradicting
+the upper bound. This proves the corollary.
+\end{proof}
+\section{Why the defective estimate alone is insufficient}\label{sec:counter}
+Here is a finite-state example with nearest-neighbor interactions,
+strictly positive weights, site reflection positivity and hypercubic
+symmetry. It has an increasing number of spin components and
+cutoff-dependent couplings. It is outside the class of Wilson
+actions. Its continuum correlations need not have full rotation
+symmetry.
+
+Take $r=1$, $a=1/n$ and $R$ a fixed multiple of four as above.
+At each site let
+\[
+   \phi_{\mu j}\in a^3\Z\cap[-a^{-1},a^{-1}],
+   \qquad 0\le\mu\le3,\quad 1\le j\le n .
+\]
+Write $\delta_\nu$ for the forward difference without division by
+$a$. Use counting measure with density proportional to the
+exponential of minus
+\begin{equation}\label{eq:example}
+ S=\sum_{x,\mu,j}\left[
+  a^{-12}\sum_{\nu\ne\mu}|\delta_\nu\phi_{\mu j}(x)|^2
+   +\tfrac12a^2|\delta_\mu\phi_{\mu j}(x)|^2
+   +\frac{a^4}{2j^2}|\phi_{\mu j}(x)|^2\right].
+\end{equation}
+Axis permutations permute the labels $\mu$, while reflection in
+one coordinate leaves them unchanged. Conditioning on the two
+site planes proves \eqref{eq:rp}.
+
+\subsection{The cutoff limit of the block generator}
+Call a configuration flat in the transverse directions if each
+$\phi_{\mu j}$ depends only on $x_\mu$. A violation costs at
+least $a^{-6}$ from a single difference. The all-zero configuration
+has weight one. Thus the probability of a violation satisfies
+\begin{equation}\label{eq:bad}
+    p_{a,R}\le\exp\left(
+       4n(Rn)^4\log(2n^4+1)-n^6\right)\longrightarrow0
+\end{equation}
+for each fixed $R$. On the flat set, every block exterior determines
+the full configuration because each transverse slice has a point
+outside the block. For a bounded $f$ use this reconstruction
+to predict $f$ from the exterior, using a value of modulus at most
+$\norm f_\infty$ even on inconsistent data. This gives
+\[
+       \norm{h_z f}_2^2\le4p_{a,R}\norm f_\infty^2 .
+\]
+In particular \eqref{eq:assume} holds for every chosen $g>0$
+with defect $4gN^4p_{a,R}$. On $\LH_R$ the generator is zero,
+and $P_R=I$.
+
+\subsection{The remaining one-dimensional law}
+On the flat set the different $(\mu,j)$ give independent paths
+of length $M=R/a$. The action on one such path with coordinates
+$y_l$ is
+\[
+     S_j(y)=\frac{R^3}{2}
+      \sum_{l=0}^{M-1}\left[
+         \frac{(y_{l+1}-y_l)^2}{a}+\frac a{j^2}y_l^2\right],
+        \qquad y_M=y_0 .
+\]
+The continuous Gaussian on $\R^M$ with this action has covariance
+at displacement $d=0,\ldots,M$ equal to
+\begin{equation}\label{eq:gauss}
+  G_j(d)=\frac{a}{2R^3\sinh\lambda}
+        \frac{e^{-\lambda d}+e^{-\lambda(M-d)}}{1-e^{-\lambda M}},
+  \qquad \cosh\lambda=1+\frac{a^2}{2j^2}.
+\end{equation}
+Indeed applying $R^3/a$ times the cyclic difference operator
+$2\cosh\lambda-I_{\rm shift}-I_{\rm shift}^{-1}$ gives a unit
+mass at zero. In particular the variances stay bounded above
+and away from zero at fixed $j,R$.
+
+To justify replacing the discrete law by this Gaussian, spread
+each discrete point uniformly over its cube of side $a^3$.
+For $x$ in the cube centered at $y$,
+$S_j(x-y)\le C_R a^4$, hence
+\[
+          |S_j(x)-S_j(y)|\le a^2 S_j(x)+C_R a^2
+\]
+by Cauchy--Schwarz. Under the continuous Gaussian,
+$\E\exp(a^2 S_j)=(1-a^2)^{-M/2}=1+O_R(a)$.
+This bounds the $L^1$ error of the density ratio before
+normalizing, since $|e^u-1|\le e^{|u|}-1$.
+Outside the union of allowed cubes, the continuous Gaussian
+has probability at most $C_{R,j} M e^{-c_{R,j}/a^2}$ by
+\eqref{eq:gauss} and the union bound. The spread law therefore
+converges in total variation to the corresponding continuous
+Gaussian along the sequence of dimensions. Rounding changes
+a fixed coordinate's sign only within distance $a^3$ of zero,
+an event with vanishing probability. For fixed $j$,
+$\lambda/a\to 1/j$, so after the two limits the correlation
+coefficient at displacement $t$ in the preferred direction is
+$e^{-|t|/j}$. The order of limits in \eqref{eq:bad} is essential.
+
+\subsection{Positive energies approach zero}
+Use the bounded local scalar
+\[
+   F_{a,R}=\sum_{j=1}^n 2^{-j}
+           \prod_{\mu=0}^3\operatorname{sgn}\phi_{\mu j}(0),
+       \qquad \operatorname{sgn}(0)=0 .
+\]
+It has mean zero by the independent sign symmetries and $JF=F$.
+For a centered Gaussian pair of correlation coefficient $\rho$,
+the sign correlation equals $(2/\pi)\arcsin\rho$. To see this,
+write the pair as projections of an isotropic planar Gaussian
+onto directions making angle $\arccos\rho$ and count directions
+giving opposite signs. Using \eqref{eq:bad} and first truncating
+the absolutely convergent sum over $j$, the limiting two-point
+function at $x\in\R^4$ is
+\[
+       \sum_{j\ge1}4^{-j}
+        \prod_{\mu=0}^3\frac{2}{\pi}\arcsin(e^{-|x_\mu|/j}) .
+\]
+This decays to zero at large separation. On the time axis it is
+a positive sum of exponentials with energies $(2l+1)/j$, $l\ge0$,
+by the power series of $\arcsin$. Each energy $1/j$ has coefficient
+at least $2\cdot4^{-j}/\pi$ in this expansion. At $x=e^{-2r/j}$
+the corresponding lower bound for the shifted measure in
+\eqref{eq:moment} is $2\cdot4^{-j}x^{n_0}/\pi$. Thus that measure
+charges $(q,1)$ for every $q<1$, even though \eqref{eq:assume}
+holds with arbitrary $g$. The small defect allows all physical
+fluctuations of this test to survive the resampling limit.
+
+\section{Checks and limitations}
+The accompanying source in \texttt{checks/slow} checks finite
+instances of the projection and exchange identities, the
+periodic covering, the Fourier formula in
+Lemma~\ref{lem:interp}, both directions of the temporal filters,
+and the Gaussian inverse \eqref{eq:gauss}. Numerical tests also
+compare the Poisson integral with the angular formula and check
+the asymptotic constant in \eqref{eq:quadratic}. These checks do not verify compactness,
+limiting estimates or any infrared condition for Wilson
+measures. The distinction between a positive-energy exclusion
+for a specified family of tests and a physical mass gap for a
+constructed theory remains essential.
+
+\begin{thebibliography}{9}
+\bibitem{OS}
+K.~Osterwalder and E.~Seiler,
+\href{https://doi.org/10.1016/0003-4916(78)90039-8}{Gauge field
+theories on a lattice}.
+\bibitem{GH}
+D.~Gosset and Y.~Huang,
+\href{https://arxiv.org/abs/1509.06360}{Correlation length versus
+gap in frustration-free systems}.
+\bibitem{Bingham}
+N.~H.~Bingham,
+\href{https://arxiv.org/abs/1108.0368}{Szeg\H{o}'s theorem and
+its probabilistic descendants}.
+\bibitem{JW}
+A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

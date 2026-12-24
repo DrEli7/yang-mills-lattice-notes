@@ -12,12 +12,24 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [Directional purity in four dimensions](papers/purity.pdf) | A conditional finite-volume test. A logarithmic defect at most 0.06439 on a sufficiently large box gives a uniform transfer gap on larger spatial tori. The initial estimate on a continuum trajectory is open. | [TeX](notes/purity.tex) · [checks](checks/purity) · [Lean](checks/lean/DOUBLING.md) |
+| [Slow modes and reflection positivity](papers/slow.pdf) | Sufficient conditions for a defective block heat-bath estimate to exclude low positive energies. A counterexample shows why the defect estimate alone is insufficient. | [TeX](notes/slow.tex) · [checks](checks/slow) |
 | [Low energies at weak coupling](papers/weak.pdf) | For an even spatial torus and infinite time, $m_{\rm lat}\le C_G/\min(\sqrt\beta,L)$. A smeared loop observable has an explicit joint energy and momentum limit at shorter distances. | [TeX](notes/weak.tex) · [checks](checks/weak) |
 | [Fixed plaquette correlations](papers/plaquette.pdf) | For a fixed spatial plaquette, $n^8\operatorname{Cov}(\beta W_0,\beta W_n)\to\dim(G)/(2\pi^4)$ in the stated intermediate range. | [TeX](notes/plaquette.tex) · [checks](checks/plaquette) |
 | [Static sources and string tension](papers/sources.pdf) | A Coulomb energy estimate with finite-volume corrections and an upper bound on rectangular string tension. The probes carry external charges. | [TeX](notes/sources.tex) · [checks](checks/sources) |
 | [Heat baths and the transfer gap](papers/heatbath.pdf) | At fixed spacing for SU(2), a transfer mass above 0.164 through $\beta=0.60$ and above 0.033 through $\beta=0.63$. A separate rectangular area estimate extends to $\beta=0.70$. | [TeX](notes/heatbath.tex) · [rational checks](checks/heatbath) · [Lean](checks/lean) |
 | [Transfer spectrum and mass series](papers/transfer.pdf) | At strong coupling for SU(2), separation of the lowest band, two mass expansions through degree 16 in $u=I_2(\beta)/I_1(\beta)$ and remainder estimates for $0<u\le10^{-3}$. | [TeX](notes/transfer.tex) · [data and checks](checks/transfer) |
 | [Continuous-time SU(2) Hamiltonian](papers/hamiltonian.pdf) | A volume-uniform lower bound, an eighth-order band expansion and a cutoff estimate for absolute levels. The Hamiltonian coupling $t$ has its own normalization. | [TeX](notes/hamiltonian.tex) · [data and checks](checks/hamiltonian) |
+
+## A finite-volume target
+
+For the Wilson partition function on a four-dimensional torus, define
+
+$
+x(t)=\log\!\left(\frac{Z(t,2t,2t,2t)^2}{Z(2t,2t,2t,2t)}\right).
+$
+
+Hold all bare parameters fixed when changing the lengths. The [directional purity note](papers/purity.pdf) gives two sufficient tests. The rational one requires $\exp x(t)-1\le 1/50$ at any integer $t\ge3$. The second requires $x(t)\le0.06439$ for integer $t\ge22{,}000{,}000$. The large minimum size covers discretization errors in a change of aspect ratio. The observable is the order-two Rényi entropy of a normalized transfer matrix power.
 
 ## What is missing
 
@@ -34,7 +46,7 @@ python -m pip install -r requirements.txt
 python -B -X utf8 verify.py
 ```
 
-Select groups by name, for example `python -B -X utf8 verify.py weak heatbath`. With Lean 4.34.1 available, add `--lean` to include the standalone Lean check. Its [scope](checks/lean/README.md) is the scalar Schur estimate and the earlier rational certificates through 0.57. The later interval calculations are in Python.
+Select groups by name, for example `python -B -X utf8 verify.py weak heatbath`. With Lean 4.34.1 available, add `--lean` to include the standalone Lean checks. They cover the [finite doubling calculation](checks/lean/DOUBLING.md), the [scalar Schur estimate](checks/lean/README.md) and the earlier heat-bath certificates through 0.57. The later interval calculations are in Python.
 
 The short suite reads the stored series. The [Hamiltonian instructions](checks/hamiltonian) and [transfer instructions](checks/transfer) describe the more expensive re-enumerations. In the order-16 transfer calculation, two orders of integration agreed on 13,690,691 calls, of which 5,116,188 returned nonempty tables. A further calculation using different spatial weights agrees through order 12. The computations share geometric and analytic assumptions. Checks of coefficients, sample identities and interval bounds cannot establish the infinite-volume or continuum arguments.
 
