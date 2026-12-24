@@ -1,0 +1,19 @@
+{
+  "n": 8,
+  "order": 16,
+  "checked_by_edge": true,
+  "calls": 0,
+  "nonempty": 0,
+  "rows": [
+    {
+      "s": 2,
+      "orbits": 1,
+      "kept": 0,
+      "raw": {}
+    }
+  ],
+  "D": {
+    "A1": {},
+    "E": {}
+  }
+}

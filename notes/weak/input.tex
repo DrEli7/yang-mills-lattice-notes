@@ -1,0 +1,372 @@
+\section{Unconditional input on smaller boxes}\label{sec:input}
+We give the local estimate used to enter the first box. The proof uses
+only a first variation. We include it here to specify the probability
+and moment quantifiers independently of the companion plaquette paper.
+
+\subsection{Transfer and site reflections}
+On the product Haar space of $3L^3$ spatial links let $M$ denote
+multiplication by the exponential of minus half the spatial action.
+The one-link kernel $B(u,v)=\exp[-b^2 W(uv^{-1})]$ defines a positive
+trace class operator with zero kernel as a linear map. Indeed the
+exponential has an absolutely converging character expansion with
+positive contributions from all tensor words in the defining representation
+and its dual. Every irreducible occurs, by density of their matrix
+coefficients and Peter--Weyl orthogonality. The trace is the integral
+of the continuous diagonal. Thus $\T=M B^{\otimes 3L^3}M$ is positive
+and injective. Its integral kernel is strictly positive. The top
+eigenvalue $\lambda_0$ is simple and its eigenfunction is strictly
+positive, by the extremal quotient and strict positivity. This
+eigenfunction is invariant under the spatial vertex gauge group and
+translations. Integrating temporal links gives the projection onto the
+gauge invariants, commuting with $\T$. The partition function at even
+time period $T_0$ is $\tr_{\rm inv}\T^{T_0}$ and $T=\T/\lambda_0$ on
+that subspace. These are the conventions used throughout, cf.\ \cite{lus}.
+
+An insertion over finitely many layers gives a bounded kernel after
+retaining an extra step on either side. The remaining normalized powers
+converge in trace norm to the vacuum projection. This constructs the
+infinite-time law on cylinder functions, with general local insertions
+gauge averaged if necessary. The finite-box Gibbs conditional laws
+also pass to this limit. Their finite-range kernels are continuous in
+the external variables. Test first against exterior continuous cylinder
+functions and then use a monotone class argument.
+
+Cut an even periodic lattice at two parallel vertex planes half a
+period apart. Given the tangential links on both, the two halves,
+including their respective normal links, are conditionally independent
+and interchanged by reflection. For a vector $Y$ supported in one
+closed half, let $\Theta Y$ be its reflection, with reversed links
+inverted. Conditional Jensen, first with one side fixed and then with
+both sides integrated, gives for $q\ge1$
+\begin{equation}\label{eq:jensen}
+ \norm{Y}_{L^q}\le \norm{Y+\E(Y\mid\mathrm{planes})}_{L^q}
+            +\norm{\E(Y\mid\mathrm{planes})}_{L^q}
+         \le \tfrac32\norm{Y+\Theta Y}_{L^q}.
+\end{equation}
+Pass this local inequality to infinite time. We only apply it to the
+original measure.
+
+\subsection{A joint plaquette bound}
+For $b\ge1$, a row integral of $B$ is at most $C b^{-D}$. Restrict all
+spatial links to a ball of radius $c/b$ about the identity and use its
+normalized indicator in the full-space quotient. Each plaquette then
+costs a bounded action, giving
+$(c' b^{-D})^{3L^3}\le\lambda_0\le(C b^{-D})^{3L^3}$.
+For fixed $0<\gamma<1$ the logarithm of the partition function ratio
+at $\gamma\beta$ and $\beta$, divided by four-volume, consequently has
+a bounded limsup as $T_0\to\infty$.
+
+For each unit four-cell $v$ put $F_v=\exp(c b^2\sum_{f\subset v}W(U_f))$,
+where $0<c<1/4$. On a finite torus maximize
+$|A|^{-1}\log\E\prod_{v\in A} F_v$ over nonempty cell sets. Reflecting
+each half onto the other gives two sets whose sizes sum to $2|A|$.
+Conditional Cauchy--Schwarz shows that each nonempty copy of a maximizer
+is a maximizer. Choose a maximizer containing a rectangular block of
+largest possible volume. If one side has length $a$ less than its period,
+duplicate at its end the half containing its last $\min(a,\text{half-period})$
+layers. The block gets larger, a contradiction. Hence all cells maximize.
+Each face occurs four times. Cover a finite set of faces $A$ using at
+most $|A|$ cells, use the partition function bound and integrate the
+resulting exponential tail to obtain
+\begin{equation}\label{eq:chess}
+ \E\exp(c b^2\sum_{f\in A}W(U_f))\le e^{C|A|},\qquad
+ \left\|\sum_{f\in A}|U_f-I|^2\right\|_{L^q}
+           \le C(|A|+q)b^{-2}\quad(q\ge1).
+\end{equation}
+
+\begin{lemma}[First variation at one face]\label{lem:small}
+Write $k_j(z)=(1+|z|_\infty)^{-j}$ and measure distances between cells
+using their initial vertices. Fix an orthonormal color component $A$,
+a face $f$ and $t_0\le t\le c_0\min(\sqrt b,L)$. There are a smooth
+cutoff $0\le\chi\le1$, a local differentiation $\mathcal D_f$ and a
+scalar $Z_f$ such that, with $F_f=b\PiG(U_f-I)$, every smooth cylinder
+function $Y$ satisfies
+\begin{equation}\label{eq:first}
+ \E(\chi F_f^A Y)=
+ \E\{\chi\mathcal D_fY+(\chi Z_f+\mathcal D_f\chi)Y\}.
+\end{equation}
+On the cutoff support the speed on edge $e$ is at most $C k_3(e-f)/b$.
+For even $4\le q\le c_1t/\log(2t)$,
+\[
+ \Pro(\chi\ne1)\le C e^{-ct},\qquad
+ \norm{\chi Z_f}_{L^q}\le C\sqrt q\,t^{-2},\qquad
+ \norm{\mathcal D_f\chi}_{L^q}\le Ct^{-10}.
+\]
+\end{lemma}
+
+\subsection{A local inverse with moving colors}
+We prove Lemma~\ref{lem:small}. At first use an auxiliary radius $S$,
+with $S^2/b$ and $S/L$ sufficiently small. Work in an unwrapped local
+box of radius $100S$. For a root $o$ let $P_x$ go from $o$ to $x$
+by moving monotonically in a fixed coordinate order. Write
+\[
+ Q_{xy}=P_x U_{xy}P_y^{-1},\quad V_p=P_x U_pP_x^{-1},\quad
+ F_p=b\PiG(V_p-I)
+\]
+for edges and faces starting at $x$. The notation $F_f$ agrees with the
+statement when $o$ is the base of $f$.
+
+For each straight strip $P$ of width one, including individual faces,
+put $Y_P=b^2\sum_{p\in P} W(U_p)$. Let $\chi$ be the product of smooth
+cutoffs on $Y_P/(B_0S)$ equal to one below one and zero above two.
+On the good region $\mathcal G$ all $Y_P\le3B_0 S$. There are polynomially
+many strips. By \eqref{eq:chess} choose $B_0$ so that
+$\Pro(\chi\ne1)\le C e^{-c S}$. On $\mathcal G$ the sum of the link-product
+deviations $|U_p-I|$ along any strip is at most $CS/b$ by Cauchy--Schwarz.
+Interchanging a unit step with the subsequent coordinate runs costs at
+most three such strips. Hence
+\begin{equation}\label{eq:tree}
+ |Q_e-I|\le a=CS/b,\qquad
+ |U_\Gamma-I|\le CS^2/b,\qquad
+ \sum_{p\ \mathrm{in\ box}} |F_p|\le CS^4.
+\end{equation}
+The middle estimate holds for closed paths of a bounded number of
+coordinate segments in the local box, by interchanging runs. The last
+uses $O(S^3)$ strips in each orientation.
+
+Let $\dd$ be exterior forward difference, $\delta$ its counting adjoint.
+For a positive edge $e=(x,y)$, use the variation $D_e^A$ induced by
+$U_e\mapsto P_x^{-1}e^{sA/b}P_x U_e$ if $P_x$ avoids $e$.
+Otherwise $e$ is a tree edge and we use $U_e P_y^{-1}e^{sA/b}P_y$.
+Each direction has zero Haar divergence since the frame used is
+independent of the differentiated link. For $D_h=\sum h_e^A D_e^A$,
+put $w_z(h)=\sum_{e\in P_z}\pm h_e$. Then
+$bD_h Q_{xy}=w_x Q_{xy}-Q_{xy}w_y+h_e Q_{xy}$, also on tree edges
+where $Q_e=I$. In the frame at the base of $p$ let $T_{pe}$ be the
+$Q$-prefix up to an insertion, before a forward link and after a reversed
+one. Write $\sigma_{pe}$ for the boundary sign. Direct differentiation of
+the Wilson action $\cS$ gives
+\begin{align}
+ D_h\cS&=\ip F{(\dd+E_1)h},&
+ (E_1h)_p&=\sum_e\sigma_{pe}(\Ad_{T_{pe}}-I)h_e,\label{eq:treeS}\\
+ D_h F_p&=(\dd h)_p+(B_1h)_p+b^{-1}[w_x(h),F_p],\nonumber\\[-3pt]
+ (B_1h)_p&=\sum_e\sigma_{pe}\{\PiG((\Ad_{T_{pe}}h_e)V_p)-h_e\}.\nonumber
+\end{align}
+Only local incidences contribute. In particular $|B_1|\le Ca$ blockwise.
+
+For coordinates $i<j<k$, reordering $ijk$ to $kji$ in two ways gives
+\begin{equation}\label{eq:bianchi}
+ V_{ij}(\Ad_{Q_j}V_{ik}(x+\hat j))V_{jk}
+ =(\Ad_{Q_i}V_{jk}(x+\hat i))V_{ik}(\Ad_{Q_k}V_{ij}(x+\hat k)).
+\end{equation}
+Unmarked arguments are $x$. In a neighborhood of $I$ the inverse
+of $Z=\PiG(V-I)$ is $\exp(Z+O(|Z|^3))$. Take the logarithm of
+the right side times the inverse of the left. Holding the prefixes
+fixed, integrate the first derivative along the line from zero to the
+six $Z$'s. The leading signed sum is $\dd F/b$. The remaining coefficients
+give a local operator $E_2$ with
+\begin{equation}\label{eq:closure}
+ \ip F{(\delta+E_2)k}=0,\quad |E_z|\le Ca,\quad
+ D_e^A E_z=b^{-1}(c_{ez}\ad_A+O(a))\one_{e\in\Gamma_z},
+ \qquad E=(E_1,E_2).
+\end{equation}
+Here $k$ is a three-form, $z$ labels an individual block, $|c_{ez}|\le C$,
+and $\Gamma_z$ consists of the local links and their endpoint paths.
+Indeed all first order prefix corrections and all second order
+product-logarithm terms are commutators. The derivative formula for
+$Q$ gives the last assertion, with the sign of a commutator reversed
+on taking its adjoint.
+
+On the infinite lattice $\Delta=\dd\delta+\delta\dd$ has symbol
+$\sum_i4\sin^2(p_i/2)$ on every component. Let $G_\infty$ be its scalar
+Green kernel, $D_0=(\dd,\delta)$ on pairs of one- and three-forms, and
+$K=(\delta G_\infty,\dd G_\infty)^{\mathsf t}$ on two-forms.
+Then $D_0 K=I$. Cut the kernel off smoothly at radius $s$ about each
+source, identically one through $s$, zero beyond $2s$, obtaining
+$K_s$ with link part $H_s$. For $s\ge8$,
+\begin{align}
+ |K_s|&\le C k_3,&\qquad
+ \norm{|K_s|}_{1\to1}+\norm{|K_s|}_{2\to2}&\le Cs,\nonumber\\
+ D_0K_s&=I+J_s,&
+ |J_s|+s|\nabla J_s|&\le Cs^{-4},\qquad \norm{\dd H_s}_{2\to2}\le C .
+ \label{eq:cutkernel}
+\end{align}
+Indeed a smooth frequency annulus at frequency $u$ contributes at
+most $C_Au^{2+j}(1+u|x|)^{-A}$ to $\nabla^jG_\infty$ by integration by
+parts. Summing gives $C_j k_{2+j}$. The product rule puts $J_s$ in
+$s-2\le |x|_\infty\le2s+2$ with the indicated differences in either
+variable. The kernel of $\dd H_s$ is a projection kernel multiplied
+by a smooth cutoff plus a shell term of bounded absolute row and
+column sums. The cutoff's Fourier series has bounded $L^1$ norm by
+rescaling and periodizing a rapidly decreasing function.
+
+Take a face weight $\theta$ and set $X_\theta=\ip{\theta}F$,
+$s_j=S2^{-j}$, $m=\max\{j:s_j\ge8\}$. Use
+\begin{align*}
+ \eta_0=\theta,\qquad u_j=K_{s_j}\eta_j,\qquad
+ \eta_{j+1}=-E u_j,\qquad (h,k)=\sum_{j=0}^m u_j .
+\end{align*}
+Propagation is bounded by $\sum_j(2s_j+C)<8S$ for large $S$. Thus
+\[
+ D_h\cS=X_\theta+X_{\rho},\qquad
+ \rho=\sum_{j=0}^m J_{s_j}\eta_j-\eta_{m+1}.
+\]
+Use deterministic majorants, replacing blocks by upper bounds on their
+norms. For $1\le p\le\infty$ in counting measure,
+\begin{equation}\label{eq:envelope}
+ \norm{\bar\eta_j}_p\le(Ca S)^j2^{-j(j-1)/2}\norm{\bar\theta}_p .
+\end{equation}
+The last weight is smaller than any fixed inverse power times the initial
+norm. For a new source starting at step $j$ let $L_j$ be the summed
+kernel of all subsequent outputs, including this step.
+From $L_j=K_{s_j}-L_{j+1}E K_{s_j}$, with $L_m=K_{s_m}$,
+\begin{equation}\label{eq:chains}
+ |L_j|\le C k_3,\qquad |L_j-K_{s_j}|\le C a k_2 .
+\end{equation}
+Here $k_3*k_3\le C k_2$ by splitting at half the separation and summing
+annuli. Use $k_2\le CS k_3$ on the support for each further convolution
+and take $CaS$ small.
+
+For deterministic $\theta$, denote the link part by a superscript $(1)$.
+In $\Div h=\sum_{e,A}D_e^A h_e^A$ one differentiates
+\[
+ D_e^A h=-\sum_{j<m}L_{j+1}^{(1)}(D_e^A E)u_j .
+\]
+For a fixed differentiated block the leading color-diagonal kernel
+$H_{s_{j+1}}$ times the leading commutator in \eqref{eq:closure}
+gives zero because $\ip A{[A,v]}=0$. The rest costs at most $Ca/b$
+per input block, since both $k_2,k_3$ have bounded sums on $\Gamma_z$.
+Thus
+\begin{equation}\label{eq:div}
+ |\Div h|\le C(a S/b)\norm{\bar\theta}_1 + Cb^{-1}\norm{v}_1 .
+\end{equation}
+The last term allows weights satisfying
+$|D_e^A\theta_y|\le Cb^{-1}v_y\one_{e\in\Gamma'_y}$, where $\Gamma'_y$
+consists of a bounded number of coordinate runs. It comes from
+contracting $L_0^{(1)}D_e^A\theta$. This includes conjugations by
+transport around bounded-run paths.
+
+All variables requiring a local chart are used with the smooth cutoff,
+then extended by zero. Haar integration by parts reads
+\begin{equation}\label{eq:ibpsmall}
+ \E(\chi X_\theta Y)=
+ \E\{\chi D_hY+\chi(\Div h-X_\rho)Y+(D_h\chi)Y\}.
+\end{equation}
+
+\subsection{Closing the moment bound by reflection}
+Take $S=A_* t$ with a large fixed integer $A_*$. Allow weights supported
+within $Ct$ of a center, globally bounded by $Ct^{-2}$ and with
+$v_y\le Ct^{-2}$ there. The source is close enough to the root that all
+paths fit in the local box. On $\mathcal G$,
+\[
+ \norm{h}_\infty\le C_{A_*}/t,\quad \norm{h}_2\le C_{A_*}t,\quad
+ \norm{\dd h}_2+|\Div h|+|D_h X_\theta|\le C_{A_*}.
+\]
+Use \eqref{eq:cutkernel}--\eqref{eq:div} and $\norm{\bar\theta}_2\le C$.
+For the last term the $B_1$ correction costs $Ca\norm h_2\norm\theta_2$.
+The paths have $\norm w_\infty\le C_{A_*}$. Frame and weight derivatives
+cost at most $C_{A_*}t^{-2}b^{-1}\sum|F_p|\le C_{A_*}t^2/b$.
+A link differentiation at speed $1/b$ of $b^2W$ costs $O(\sqrt S)$
+on the good region. Hence all cutoff derivatives needed in
+\eqref{eq:ibpsmall} cost a fixed polynomial in $S$. For
+$q\le c_1t/\log(2t)$ choose $c_1$ small to make both
+$\norm{D_h\chi}_{L^q}$ and $\norm{(1-\chi)X_\theta}_{L^q}$ at most
+$Ct^{-10}$, using \eqref{eq:chess} and the factor $Ce^{-c S/(2q)}$.
+Taking $Y=X_\theta^{q-1}$ for even $q$, applying H\"older and solving
+the resulting quadratic gives
+\begin{equation}\label{eq:unitcoefficient}
+ \norm{X_\theta}_{L^q}\le C_{A_*}\sqrt q+
+           \norm{\one_{\mathcal G}X_\rho}_{L^q}.
+\end{equation}
+The coefficient of the last term is exactly one.
+
+Let $\mathcal M$ be the supremum of the left side for deterministic
+one-color, one-orientation weights bounded by $t^{-2}$ in a box of
+radius $t$, with root within $50S$ of the center. It is finite by
+\eqref{eq:chess}. When forming the inverse with a new root within $3t$
+of the center, for each column of $J_s$ partition its support into
+$O((1+s/t)^4)$ boxes of radius $t$. Then
+\begin{equation}\label{eq:shell}
+ \norm{\one_{\mathcal G}X_{J_s\eta}}_{L^q}
+       \le C t^2s^{-4}(1+s/t)^4\norm{\bar\eta}_1\mathcal M .
+\end{equation}
+Pull out the deterministic bound on each scalar $\eta_y$ before taking
+the norm of its deterministic column. This works even for random weights.
+By \eqref{eq:envelope}, the steps $j\ge1$ cost at most
+$C_{A_*}(S^2/b)\mathcal M$ in total, and the terminal weight
+costs $O(t^{-10}\sqrt q)$.
+For a deterministic weight of sum zero in each component, supported
+within $Ct$ with $C$ independent of $A_*$, the first shell obeys
+$\norm{J_S\theta}_\infty\le C t^3 S^{-5}$ by the source difference.
+Its cost is at most $(C/A_*)\mathcal M$. For a random weight smaller
+by a factor $C_{A_*} S^2/b$ on $\mathcal G$ the same factor is available
+in \eqref{eq:shell}.
+
+Choose the reflection plane normal to one of the face axes at distance
+$2t+2$ from the center. Move the root to the center's projection on it.
+First conjugate the entire vector sum, which preserves its norm. The
+difference from the new rooted sum consists of weights smaller by
+$C S^2/b$ on $\mathcal G$ by \eqref{eq:tree}, with derivatives as in
+\eqref{eq:div}. All new paths lie in the same closed half. Apply
+\eqref{eq:jensen} to the new sum. The reflection reverses the chosen
+face orientation. To write it as the inverse of a positive face based
+at the usual corner takes one additional link conjugation.
+Since $\PiG(V^{-1}-I)=-\PiG(V-I)$, the sum with its reflection has
+a deterministic zero-sum weight plus further small random weights.
+Apply \eqref{eq:unitcoefficient} to these contributions separately.
+Converting vector norms to finitely many components costs only a
+fixed dimensional constant. Consequently
+\[
+ \mathcal M\le C_{A_*}\sqrt q+
+              (C/A_*+C_{A_*}S^2/b)\mathcal M .
+\]
+First choose $A_*$ large, then $c_0$ small. This gives
+$\mathcal M\le C\sqrt q$.
+
+Finally restart the inverse at radius $t$ with a unit face source at
+the root. Use \eqref{eq:shell} with the bound just proved, paying
+$C\sqrt q\,t^{-2}2^{4j}\norm{\bar\eta_j}_1$ per shell.
+The sum is at most $C\sqrt q\,t^{-2}$ by \eqref{eq:envelope}.
+The divergence costs $Ct^2/b^2\le Ct^{-2}$ by \eqref{eq:div}.
+Taking $Z_f=\Div h-X_\rho$ proves Lemma~\ref{lem:small}, including
+the speed bound by \eqref{eq:chains}.
+
+\begin{proposition}[Entering a box]\label{prop:enter}
+Suppose $b\ge N$, $L\ge 8N$. For any coordinate rectangle of area $a$
+and perimeter $d_0$ inside a box of side $N$, and any even
+$4\le q\le c\sqrt N/\log(2N)$,
+\begin{equation}\label{eq:rectangle}
+ b\norm{U_{\partial\Box}-I}_{L^q}
+       \le C\sqrt q\left(\sqrt{d_0}+a/N\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Compare the two monotone corner-to-corner paths around the rectangle.
+The matrix difference $Y$ has norm $|U_{\partial\Box}-I|$.
+Swap adjacent steps row by row, so that all intermediate paths have
+boundedly many runs. Thus $Y=\sum_f P_f(U_f^{\pm1}-I)Q_f$ with
+prefixes and suffixes of this type, using the appropriate base corners.
+Replacing the middle factors by $\pm F_f/b$ costs $C(a+q)/b^2$ in
+$L^q$, since the normal remainder is bounded by $C|U_f-I|^2$ and
+\eqref{eq:chess} applies to the whole set. At any base corner the first
+variation follows by choosing the corresponding oriented face, or
+by absorbing a bounded prefix into the path.
+
+For one real component $Y_i$, write $V=\norm{Y_i}_{L^q}$. Expand one
+factor in $\E Y_i^q$ and use \eqref{eq:first} at every face with the
+same $t\asymp\sqrt N$ chosen small enough. The derivative of a path
+coefficient costs $C/b$ since $k_3$ sums on a coordinate line. For the
+derivative of $Y_i^{q-1}$ use its original boundary paths. In particular
+\[
+ \sum_{f\in\Box}|\chi_f\mathcal D_f Y_i|
+ \le(C/b)\sum_{e\in\partial\Box}\sum_{f\in\Box}k_3(e-f)
+ \le C d_0/b
+\]
+since the inner sum is two-dimensional. On the discarded region keep
+the factor $1/b$ and apply \eqref{eq:chess} and H\"older. This gives
+\[
+ V^q\le C\left(\frac{a\sqrt q}{bN}+\frac{a+q}{b^2}
+            +\frac{a\sqrt q}{b}t^{-10}\right)V^{q-1}
+        +\frac{C q d_0}{b^2}V^{q-2}.
+\]
+Solving the quadratic proves the claim.
+\end{proof}
+
+Write $\ell=\log(2N)$. With $q=2\lceil\ell\rceil$ in \eqref{eq:rectangle},
+Markov's inequality and the union bound over $O(N^6)$ rectangles give
+simultaneously, except with probability $O_A(N^{-A})$,
+\begin{equation}\label{eq:allrect}
+ b|U_{\partial\Box}-I|\le C_A\sqrt\ell\left(\sqrt s+a/N\right)
+\end{equation}
+where $s$ is the longer side. Throughout, $A$ denotes a fixed large
+probability exponent when used as a subscript in such estimates.

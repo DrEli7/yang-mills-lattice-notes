@@ -1,0 +1,64 @@
+"""Run the shorter offline research checks. See each checks/ directory for longer runs."""
+
+import argparse
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parent
+CHECKS = {
+    "hamiltonian": (
+        "check_bounds.py", "certificate.py", "check_estimates.py", "check_cutoff.py",
+        "check_local.py", "haar_fourth.py", "reproduce.py --case smoke",
+    ),
+    "plaquette": (
+        "check_free.py", "check_group.py", "check_strips.py", "check_rectangles.py",
+        "check_chains.py", "check_powers.py",
+    ),
+    "sources": ("check_strips.py", "check_cubes.py", "check_coulomb.py", "check_green.py"),
+    "heatbath": (
+        "certify_face.py", "certify_extension.py", "certify_mixed.py", "check_geometry.py",
+        "check_layer.py",
+    ),
+    "transfer": ("verify.py",),
+    "weak": ("identities.py", "scaling.py"),
+}
+LEAN = ("Schur.lean",)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("groups", nargs="*", help="Defaults to all of " + ", ".join(CHECKS))
+    parser.add_argument("--lean", action="store_true", help="Also check the Lean arguments.")
+    args = parser.parse_args()
+    if not __debug__:
+        parser.error("Re-run with assertions on. Remove -O and unset PYTHONOPTIMIZE.")
+    groups = args.groups or CHECKS.keys()
+    for group in groups:
+        if group not in CHECKS:
+            parser.error("Unknown group " + group)
+    count = 0
+    start = time.monotonic()
+    for group in groups:
+        for command in CHECKS[group]:
+            print(f"\n[{group}] {command}", flush=True)
+            subprocess.run(
+                [sys.executable, "-B", "-X", "utf8", *command.split()],
+                cwd=ROOT / "checks" / group, check=True,
+            )
+            count += 1
+    if args.lean:
+        for name in LEAN:
+            print(f"\n[lean] {name}", flush=True)
+            subprocess.run(
+                ["lean", "-DwarningAsError=true", str(Path("checks") / "lean" / name)],
+                cwd=ROOT, check=True,
+            )
+            count += 1
+    print(f"\nCompleted {count} commands in {time.monotonic()-start:.1f} s.")
+    print("These checks exercise parts of the arguments. They do not establish the full claims.")
+
+
+if __name__ == "__main__":
+    main()

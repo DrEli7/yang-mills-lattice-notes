@@ -1,0 +1,930 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\good}{\mathcal G}
+\newcommand{\ellS}{\mathcal L}
+\newcommand{\gdn}[2]{\|#1\|_{#2,\good}}
+\newcommand{\sfK}{\mathsf K}
+\newcommand{\sfP}{\mathsf P}
+\newcommand{\sfD}{\mathsf D}
+\newcommand{\sfL}{\mathsf L}
+\newcommand{\sfJ}{\mathsf J}
+\newcommand{\sfH}{\mathsf H}
+\newcommand{\sA}{A_*}
+\newcommand{\trr}{\operatorname{tr}_{\R}}
+\newcommand{\ie}{\mathbf e}
+\numberwithin{equation}{section}
+
+\begin{document}
+\notetitle{Static sources and string tension bounds in four-dimensional Wilson theory}{Static sources and string tension}
+\begin{abstract}
+We study the energy extracted from long rectangular Wilson loops for a compact connected matrix group in a faithful irreducible unitary representation. The proposed weak-coupling estimate for this energy is the three-dimensional lattice Coulomb energy, including its self-energy term, with additive error $O_\gamma(\beta^{-1-\gamma})$ for separations up to a small multiple of $\beta^\gamma$, for each fixed $0<\gamma<1/3$. We give the finite-volume correction, a static-force asymptotic and an upper bound $O_\delta(\beta^{-5/3+\delta})$ on rectangular string tension for every $\delta>0$. The argument combines a joint exponential bound for narrow strips, conditional rotations of time links and a spatial Coulomb frame. All estimates concern external charges. The positive mass gap in the vacuum sector and the construction of a continuum theory remain open here.
+\end{abstract}
+
+\section{The proposed estimates}
+
+Let $G\subset U(d)$ be a positive-dimensional compact connected Lie group. Assume the defining representation $\varrho$ is faithful and complex irreducible. Write $D=\dim_{\R}G$, $b=\sqrt\beta$, and
+\[
+ \trr X=d^{-1}\operatorname{Re}\Tr X,\qquad
+ \ip XY=\trr(X^*Y),\qquad W(U)=1-\trr U=\tfrac12|U-I|^2 .
+\]
+This real inner product also defines the orthogonal projection $\pi$ onto $\g$. We use complex Hilbert spaces for operator theory, taking the real part of the normalized Hilbert--Schmidt product in real-valued identities. The action on a periodic four-dimensional lattice is $\Sc=\beta\sum_p W(U_p)$. Each geometric plaquette occurs once. Positive links have product Haar reference measure and negative links are their inverses. Path products are taken from left to right.
+
+Take an even spatial period $L$ in each of three directions. First send the even time period to infinity at fixed $L$. In this vacuum state let
+\[
+  w_L(r,n)=\E\trr U_{\partial([0,r]\times[0,n])},
+  \qquad V_L(r)=-\lim_{n\to\infty}\frac1n\log w_L(r,n),
+\]
+where $r$ is the separation along one spatial axis and $n$ is time in lattice steps. Use $w,V$ for a subsequential local limit as $L\to\infty$ through even periods. For a given $\beta$ the choice of this subsequence is arbitrary. We do not assume uniqueness of the infinite-volume state.
+
+On $\Z^3$, set $\Delta=\dd^*\dd$ for the forward gradient $\dd$. Denote its Green function by $G_3$, and write
+\[
+ E_r=G_3(0)-G_3(r\ie_1),\qquad
+ G_3(u)=\int_{[-\pi,\pi]^3}
+ \frac{e^{\mathrm i k\cdot u}}{\sum_{a=1}^3 4\sin^2(k_a/2)}
+                       \frac{\dd^3 k}{(2\pi)^3}.
+\]
+The subscript $3$ indicates spatial dimension. We abbreviate $G_3(r\ie_1)$ to $G_3(r)$.
+
+\begin{theorem}[Static sources, proposed statement]\label{thm:static}
+Fix $0<\gamma<1/3$ and put $M_\gamma=\min(\beta^\gamma,L)$. For all sufficiently large $\beta,L$ and integers $1\le r\le c_\gamma M_\gamma$,
+\begin{equation}\label{eq:main}
+ \boxed{\left|\beta V_L(r)-D E_r\right|\le C_\gamma M_\gamma^{-1}.}
+\end{equation}
+In every local limit above the same bound holds for $V$ with $M_\gamma=\beta^\gamma$. Uniformly over these limits, if $r\to\infty$ and $r=o(\beta^\gamma)$ as $\beta\to\infty$, then
+\begin{equation}\label{eq:force}
+ \beta r^2\{V(r+1)-V(r)\}\longrightarrow \frac{D}{4\pi}.
+\end{equation}
+For each sufficiently large fixed $\beta$, the following joint limit exists along every way of sending both integer lengths to infinity, and satisfies
+\begin{equation}\label{eq:string}
+ \sigma_{\rm W}=\lim_{r,n\to\infty}-\frac{\log w(r,n)}{rn},
+ \qquad 0\le \sigma_{\rm W}\le C_\gamma\beta^{-1-2\gamma}.
+\end{equation}
+The constants may depend on the group, the representation and $\gamma$.
+\end{theorem}
+
+In particular $\sigma_{\rm W}=O_\delta(\beta^{-5/3+\delta})$ for every fixed $\delta>0$. The endpoint is left open. The estimates permit zero string tension. The potential here includes the energy of the two static sources. The leading term $DG_3(0)/\beta$ drops out of a force measurement. The two-source transfer operator acts in a different sector from the physical vacuum operator. Even a positive lower bound on $V(r)$ cannot by itself provide the mass gap in the continuum problem of Jaffe and Witten \cite{JW}. For a separate discussion of confinement criteria involving center symmetry and correlation decay, see \cite{Ch}.
+
+\subsection{Strategy and notation}
+
+An orthonormal real basis of $\g$ is denoted by $A$ under summation. Adjoint invariance of the inner product and Schur's lemma give
+\begin{equation}\label{eq:cas}
+ -\sum_A A^2=D I .
+\end{equation}
+The normalized trace fixes the constant. In the lower bound we rotate the time links using spatial Green potentials with poles at the endpoints. A commutator term in the conditional information estimate needs part of a positive square from the two endpoint actions. We control the random remainder jointly over arbitrarily many time steps.
+
+For the upper bound we construct a local frame by solving a spatial Coulomb condition. Its change over a single time step is compared to a conditional action derivative. A second integration by parts controls a term with a random weight in this comparison. We verify overlap with the state selected by the straight path. Finally, separate log convexity of the two side lengths gives \eqref{eq:force} and \eqref{eq:string} by secant estimates.
+
+We use $x=0$, $y=r\ie_1$, $k_j(u)=(1+|u|_\infty)^{-j}$, and the spatial cube $B=[-S,S]^3\cap\Z^3$ with $4r\le S$. A kernel written $C k_j$ uses the distance between its two arguments, measured at base vertices. Bounded shifts change constants only. Symbols $c,C$ may vary between estimates. We use counting norms $\ell^p$ for arrays and probability norms $L^p$ for random variables. All local cubes, including fixed enlargements in the proofs, fit without wrapping by taking $S\le c_\gamma L$ and the time period sufficiently large.
+
+\section{Transfer matrices and a joint estimate for strips}\label{sec:transfer}
+
+\subsection{The two-source sector}
+
+Here and later one can choose any coordinate as the transfer direction. On a transverse section let $X$ denote its collection of links, embedded in the direct sum of the real matrix spaces. Define
+\begin{equation}\label{eq:transfer}
+ T_0(X,Y)=M(X)e^{-\beta |X-Y|^2/2}M(Y),\qquad
+ M(X)=\exp\left(-\tfrac\beta2\sum_{p\ {\rm in\ section}}W(X_p)\right).
+\end{equation}
+This kernel acts in product Haar space. It is positive definite and trace class. Indeed, the middle factor is the restriction of a Euclidean Gaussian kernel and has a feature representation by the Fourier transform of a Gaussian probability measure. The resulting feature map, including $M$, has square-integrable norm. Strict positivity of the quadratic form follows because the Gaussian has full frequency support and the Fourier transform determines the finite measure with density $M f$ on the embedded compact section. The kernel is continuous and pointwise positive, so its largest eigenvalue $\lambda_0$ is simple and has a positive normalized eigenfunction $\Omega$. These are the transfer properties needed here, in the normalization of \eqref{eq:transfer}. See also \cite{Luscher}.
+
+Let $P$ denote the projection obtained by averaging the section vertex action $(gX)_{ij}=g_iX_{ij}g_j^{-1}$. This action commutes with $T_0$, so $P\Omega=\Omega$. Integrating links along the transfer axis gives $\Tr(P T_0^N)$ for the partition function at period $N$. Equivalently, successive vertex changes set the axial links to $I$ except at one seam, where integration gives the remaining projection. This uses invariance of product Haar measure. In the original time direction, the normalized powers of $T_0$ converge to the vacuum projection. The trace formula with a fixed number of inserted layers gives the local limits defining the cylinder state.
+
+Write $K=T_0/\lambda_0$, now acting entrywise on matrix-valued functions with the normalized Hilbert--Schmidt inner product. Its restriction to
+\[
+ \HH_{xy}=\{F:F(gU)=g_xF(U)g_y^{-1}\}
+\]
+is a positive self-adjoint contraction. For unitary-valued $F$ in this space, $\Omega F$ has norm one. If $U^t$ denotes the spatial layer at time $t$ and $P_z(0,n)$ is the time transport at $z$, the seam construction on the complement of the time interval yields
+\begin{equation}\label{eq:charge}
+ \ip{\Omega F}{K^n\Omega F}
+ =\E\trr\big(F(U^0)^*P_x(0,n)F(U^n)P_y(0,n)^{-1}\big).
+\end{equation}
+Indeed, setting the time links in the interval to $I$ changes the endpoint matrices by exactly the two transports on the right. For the straight spatial path $F_{\rm s}$ from $x$ to $y$ this is $w_L(r,n)$. Thus $w_L$ is the $n$th moment of a probability measure $\mu_{\rm s}$ on $[0,1]$, positive for finite $n$ by injectivity. Taking $n$th roots gives $V_L(r)=-\log\sup\supp\mu_{\rm s}$.
+
+\subsection{Several strips on a common section}
+
+\begin{lemma}[Strip estimate]\label{lem:strips}
+Consider a finite even torus with period $N$ in the selected transfer direction. Translate $m$ distinct positively oriented section links along this axis by $\ell$ steps, $1\le\ell<N$. Let $R_j$ be the $m$ resulting width-one rectangles. Even if their boundaries share links,
+\begin{equation}\label{eq:strip}
+ \log\E_{\rm tor}\exp\left(\frac{c\beta}{\ell}
+                    \sum_{j=1}^m |U_{\partial R_j}-I|^2\right)\le Cm .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Place the seam outside the selected interval and denote its first and last sections by $X$ and $Y$. Write $\Delta_j=X_j-Y_j$ for the selected links. In this gauge $|\Delta_j|=|U_{\partial R_j}-I|$. For a real vector $h$ supported on these links, consider the entire family
+\[
+ T_z(X,Y)=e^{z\ip h{X-Y}}T_0(X,Y),\qquad z\in\C .
+\]
+Telescoping the exponential in the chosen gauge gives
+\begin{equation}\label{eq:tilted}
+ \E_{\rm fixed}e^{z\ip h\Delta}
+  =\frac{\Tr(P T_0^{N-\ell} T_z^\ell)}{Z_0},\qquad Z_0=\Tr(P T_0^N).
+\end{equation}
+The scalar on the left can depend on the choice of gauge. Only its even moments averaged over directions will be used.
+
+\emph{Restricting the vertex representations.}
+For a positive integer $k$ let $\Pi_k$ be the sum of the isotypic projections for the following vertex representations. At untouched vertices the type is trivial. At each of the at most $2m$ endpoints $v$ use a type occurring in $(\varrho\oplus\overline\varrho)^{\otimes j_v}$, with $j_v\ge0$ and $\sum_v j_v\le4k$. Multiplication by $\ip hX$ adds one such factor at each endpoint of a selected link. The coefficient of degree $j$ in $T_z$ uses $j$ multiplications in total on the two sides of $T_0$. Between multiplications $T_0$ preserves types. Starting at $P$ and working to degree $2k$, every intermediate type therefore belongs to $\Pi_k$. Replacing $T_z$ in \eqref{eq:tilted} by $\Pi_k T_z\Pi_k$ leaves these Taylor coefficients unchanged. The possible multiplicity of each type can be infinite.
+
+For any unit-modulus multiplication operator $D_0$ one has
+\begin{equation}\label{eq:phase}
+ \Tr(\Pi_k D_0 T_0^N D_0^*)\le e^{C(m+k)} Z_0.
+\end{equation}
+To see this, write a type projection as the average of vertex actions $R_g$ against $\dim(\lambda)\overline{\chi_\lambda(g)}$. Kernel positivity implies
+\[
+ |\Tr(R_g D_0 T_0^N D_0^*)|\le\Tr(R_g T_0^N).
+\]
+Splitting $T_0^N$ at time $N/2$ justifies the trace through two Hilbert--Schmidt kernels, also for measurable phases. A type contributes at most $(\dim\lambda)^2 Z_0$. For a fixed assignment $(j_v)$ the sum of squared dimensions is at most $(2d)^{2\sum_v j_v}$, and there are at most $\binom{4k+2m}{2m}$ assignments. This proves \eqref{eq:phase} without commuting the phase past the projection.
+
+\emph{A Gaussian translation.}
+Write $z=u+\mathrm i v$. Complete the square by translating the left embedded coordinate by $-uh/\beta$, while retaining $M(X)$. With the Gaussian feature operators $A_u$ corresponding to that translation, and $D_0(X)=e^{\mathrm i v\ip hX}$, we obtain
+\[
+ T_z=e^{u^2|h|^2/(2\beta)}D_0 A_u^* A_0 D_0^*,
+ \qquad A_u^*A_u=A_0^*A_0=T_0 .
+\]
+The translation takes place in the ambient Euclidean space. Schatten H\"older applied to the two feature operators gives
+\[
+ \begin{aligned}
+ \|\Pi_k T_z\Pi_k\|_{\mathfrak S_N}
+ &\le e^{u^2|h|^2/(2\beta)}
+      \big\{\Tr[(\Pi_kD_0T_0D_0^*\Pi_k)^N]\big\}^{1/N}\\
+ &\le e^{u^2|h|^2/(2\beta)}(e^{C(m+k)}Z_0)^{1/N}.
+ \end{aligned}
+\]
+The second inequality uses scalar Jensen in an eigenbasis of the positive compression, followed by \eqref{eq:phase}. Since $\|P T_0^{N-\ell}\|_{\mathfrak S_{N/(N-\ell)}}=Z_0^{(N-\ell)/N}$, the compressed version of \eqref{eq:tilted} is bounded in modulus by
+$\exp(C(m+k)+\ell |z|^2 |h|^2/(2\beta))$.
+
+\emph{Recovering the norm.}
+Use Cauchy's coefficient estimate on $|z|^2=2k\beta/(\ell |h|^2)$ for $h\ne0$. Average over a standard Gaussian $h$ in $2d^2m$ real orthonormal coordinates. The Gaussian moments are
+$\E_h\ip h\Delta^{2k}=(2k-1)!!\,|\Delta|^{2k}$ and $\E_h|h|^{2k}\le(2d^2m+2k)^k$. Using $(2k)!/(2k-1)!!=2^k k!$ gives
+\[
+ \E_{\rm fixed}|\Delta|^{2k}
+    \le e^{C(m+k)}\left(\frac{C(m+k)\ell}{\beta}\right)^k .
+\]
+This norm is gauge invariant. Using $k!\ge(k/e)^k$ and $(1+m/k)^k\le e^m$ in the exponential series proves \eqref{eq:strip} for small enough $c$.
+\end{proof}
+
+\subsection{Weighted costs over time}
+
+Let $R_{a,t}$ be a translate of a fixed spatial strip of length $\ell_a$ at time $t$. If $\alpha_a\ge0$ and $\sum_a\alpha_a\ell_a\le c\beta$, then
+\begin{equation}\label{eq:weighted}
+ \log \E\exp\left(\sum_{t=0}^{n-1}\sum_a\alpha_a |U_{\partial R_{a,t}}-I|^2\right)
+ \le \frac{Cn}{\beta}\sum_a\alpha_a\ell_a .
+\end{equation}
+For each $a$, take its long spatial direction as the transfer axis. The $n$ translates start at distinct links of that transverse section. Apply \eqref{eq:strip} with H\"older weights $\alpha_a\ell_a/(c\beta)$ and allocate any unused weight to the constant one. The same proof includes elementary time plaquettes, with their spatial direction as transfer axis and $\ell_a=1$. These arguments apply first on a torus with time period greater than $2n$, and then in its time limit.
+
+Fix an ordering of the spatial coordinates. From $x$ to $i$ follow a path moving along each coordinate once in this order, and write $P_i^t$ for its product in layer $t$. The resulting tree frame has links $Q_{t,e}=P_i^t U_{ij}^t(P_j^t)^{-1}$ for $e=(i,j)$. Commuting one step past the later coordinate segments writes each $Q_{t,e}$ as a product of conjugated width-one rectangles of lengths $O(S)$, with a bounded number of factors. Reversals do not change their deviations in norm. Write
+\[
+ p_z(i)=k_1(i-z),\qquad p(i)=p_x(i)+p_y(i).
+\]
+Let $R_{t,e}$ denote the holonomy of the time plaquette on $e$ at step $t$. Condition on all spatial layers and write $\E_t$ for the conditional expectation over that step's time links. Define
+\[
+ B_t^{\rm err}=\sum_{e=(i,j)\subset B}p(i)^2
+       \left(|Q_{t,e}-I|^2+\E_t W(R_{t,e})\right).
+\]
+For any fixed $C_1$ and $S\le c\min(L,\beta^{1/3})$,
+\begin{equation}\label{eq:timecost}
+ \log\E\exp\left(\frac{C_1}{\beta}\sum_{t=0}^{n-1}B_t^{\rm err}\right)
+                    \le C n S^2/\beta^2 .
+\end{equation}
+Indeed, conditional Jensen allows replacing the conditional expectations by the actual plaquettes for this upper estimate. With weights at most $C p(i)^2/\beta$, the sum of weights times lengths in \eqref{eq:weighted} is at most $C S^2/\beta$ since $\sum_{i\in B}p(i)^2\le CS$. We use \eqref{eq:timecost} at arbitrarily large $n$, without independence of consecutive spatial layers.
+
+\section{A lower bound from rotations of the time links}\label{sec:lower}
+
+\subsection{Spatial potentials}
+
+In three dimensions $G_3(u)>0$, $|G_3(u)|\le C k_1(u)$ and $|\nabla G_3(u)|\le C k_2(u)$. Also,
+\begin{equation}\label{eq:green}
+ G_3(r)=\frac1{4\pi r}+O(r^{-3}),\qquad G_3(r)\ge c/(1+r).
+\end{equation}
+Positivity follows from the heat kernel representation. For the expansion, subtract $|k|^{-2}$ times a smooth cutoff equal to one near zero from the Fourier multiplier. On each frequency annulus of radius $a\le1$ the remainder has derivatives of order $l$ bounded by $C_l a^{-l}$. Integrating by parts there gives $C_m a^3(1+a|u|)^{-m}$ and summing dyadically gives the stated error. The singular term has the usual Euclidean Green kernel up to a rapidly decaying error away from zero. The same argument with a difference factor gives the gradient bound.
+
+Take a smooth cutoff $\zeta$ equal to one on $[-1/2,1/2]^3$ and zero outside $(-3/4,3/4)^3$. Set $f_z(i)=\zeta(i/S)G_3(i-z)$ for $z=x,y$. Both poles are in the constant region. The kernel bounds and summation of the gradient energy in the tail give
+\begin{equation}\label{eq:potentials}
+ \begin{aligned}
+ |f_z(i)|&\le C p_z(i), &|\dd f_z(e)|&\le C p_z(i)^2,\\
+ \ip{\dd f_z}{\dd f_{z'}}&=G_3(z-z')+O(S^{-1}),&z,z'&\in\{x,y\}.
+ \end{aligned}
+\end{equation}
+For example, the gradients changed by the cutoff occur at distance at least $cS$ from both poles, with squared norm summable beyond there at cost $O(S^{-1})$. The uncut pairing follows by the Fourier formula.
+
+\subsection{The conditional derivative}
+
+Fix the spatial layers. Time links at distinct steps are conditionally independent, as each time plaquette uses only one step. In the current step change frames so that its initial layer uses the tree above. Its final layer can use any frame. Denote the time links in these coordinates by $Z_i$ and write
+\[
+ R_e=Z_i U'_{ij}Z_j^{-1}Q_e^{-1},\qquad M_{xy}=Z_x\otimes\overline{Z_y}.
+\]
+The conditional norm of the average of $M_{xy}$ is unchanged by these frame choices. Equip $\C^d\otimes\overline{\C^d}$ with its real inner product. For a fixed unit vector $v$, put
+\[
+ w=\E_t M_{xy}v,\qquad A^x=A\otimes I,\quad A^y=I\otimes\overline A,
+ \qquad T(w)=\sum_A|(A^x+A^y)w|^2 .
+\]
+Here $w$ is a vector for this step. The notation $w(r,n)$ always denotes the scalar loop expectation.
+
+Let $J_{z,A}$ denote the derivative of the conditional action under $Z_i\mapsto e^{s f_z(i)A}Z_i$. We call an action derivative of this kind a score, with the sign fixed by $\E_t[J_{z,A}F]=\E_t[\partial_{z,A} F]$. This identity is Haar integration by parts because the vector field has zero divergence. Define $Y=\sum_{z,A}A^z w\,J_{z,A}$. Then $\E_tY=0$, and
+\begin{equation}\label{eq:X}
+ X:=\E_t\ip Y{M_{xy}v-w}
+     = 2 D E_r |w|^2+G_3(r)T(w).
+\end{equation}
+In fact the derivative acts at both endpoints with matrix $\sum_{z'} f_z(z') A^{z'}$. Thus the pairing equals $\sum_{z,z',A}G_3(z-z')\ip{A^z w}{A^{z'}w}$. Completing the square and using \eqref{eq:cas} gives \eqref{eq:X}.
+
+\subsection{The mixed commutator}
+
+For simultaneous left rotations in directions $H_i$, set $K_j=\Ad_{Q_e}H_j$. The moving plaquette has the form $e^{sH_i}R_e e^{-s K_j}$. Its second action derivative per unit $\beta$ is
+\begin{equation}\label{eq:hessian}
+ W''(0)=\trr\left(\big[-(H_i-K_j)^2+[K_j,H_i]\big]R_e\right).
+\end{equation}
+The first term is bounded above by $|H_i-K_j|^2$ since $-(H_i-K_j)^2$ is positive semidefinite. Hence
+\begin{equation}\label{eq:hessbound}
+ \begin{aligned}
+ W''(0)\le{}&|H_i-H_j|^2
+     + C(|Q_e-I|+|R_e-I|)|[H_i,H_j]|\\
+     &+C\big(|Q_e-I|^2+W(R_e)\big)(|H_i|+|H_j|)^2 .
+ \end{aligned}
+\end{equation}
+Indeed, expanding the squared norm about $Q_e=I$ gives a linear correction $-2\ip{H_i}{[\pi(Q_e-I),H_j]}$. Adjoint invariance bounds this by $C|Q_e-I||[H_i,H_j]|$. The commutator in \eqref{eq:hessian} has trace zero, so it pairs with $R_e-I$. Replacing $K_j$ by $H_j$ in this latter pairing costs only a product of the two link deviations. The expansions extend to all group values by compactness.
+
+In a real orthonormal basis of the tensor space write
+\[
+ X_l=\sum_A(A^x w)_l A,\qquad Y_l=\sum_A(A^y w)_l A .
+\]
+The score for $H_i=f_x(i)X_l+f_y(i)Y_l$ is the $l$th component of $Y$. Conditional integration by parts identifies the second moment of this score with the expectation of the second derivative of the conditional action. Summing \eqref{eq:hessbound} over $l$ and the spatial edges, the first term contributes at most $\beta(X+C|w|^2/S)$ by \eqref{eq:potentials}. The last term contributes at most $C\beta B_t^{\rm err}|w|^2$.
+
+For the middle term, $[X_l,Y_l]=[X_l,Y_l+X_l]$. Hence $\sum_l|[X_l,Y_l]|\le C|w|\sqrt{T(w)}$ by \eqref{eq:cas}. Its scalar coefficient obeys
+\[
+ h_e=|f_x(i)f_y(j)-f_x(j)f_y(i)|\le C p_x(i)p_y(i)p(i),
+ \qquad \sum_{e=(i,j)}\frac{h_e^2}{p(i)^2}\le \frac{C}{1+r}.
+\]
+The latter bound follows by summing $k_2(i-x)k_2(i-y)$ in three dimensions, separating the two balls of radius $r/2$ and the successive exterior annuli. Cauchy--Schwarz and \eqref{eq:green} now bound the mixed term by
+$\beta G_3(r)T(w)/2+C\beta B_t^{\rm err}|w|^2$. This leaves
+\[
+ \E_t|Y|^2\le\beta\left\{X+\tfrac12G_3(r)T(w)
+                  +C(S^{-1}+B_t^{\rm err})|w|^2\right\}.
+\]
+
+Since $\E_t|M_{xy}v-w|^2=1-|w|^2$, apply Cauchy--Schwarz to \eqref{eq:X} and use $X^2/(X+q)\ge X-q$ for $X,q\ge0$, with the zero case immediate. Part of the square $G_3(r)T(w)$ absorbs the mixed term. Dropping the rest yields
+\[
+ 1-|w|^2\ge\beta^{-1}\{2D E_r-C(S^{-1}+B_t^{\rm err})\}|w|^2 .
+\]
+If the braces are positive they are bounded above uniformly, so expand the logarithm. Otherwise use the unit bound on the norm of the average. Taking the supremum over $v$ gives
+\[
+ \|\E_t M_{xy}\|\le\exp\left\{-\frac{D E_r}{\beta}
+                  +\frac{C}{\beta}\big(S^{-1}+B_t^{\rm err}+\beta^{-1}\big)\right\}.
+\]
+
+\subsection{Multiplication over the time steps}
+
+The action $F\mapsto Z_xF Z_y^{-1}$ is represented by $M_{xy}$. Both straight path endpoint matrices in \eqref{eq:charge} have normalized Hilbert--Schmidt norm one. Conditional independence thus bounds the absolute conditional loop expectation by the product of the last norm estimates. Applying \eqref{eq:timecost} before the time limit gives, for every $n\ge1$,
+\begin{equation}\label{eq:lowerloop}
+ w_L(r,n)\le\exp\left\{-\frac{n}{\beta}
+             \big[D E_r-C(S^{-1}+S^2/\beta)\big]\right\}.
+\end{equation}
+The calculation first bounds the finite-torus expression at fixed $n$ and time period $>2n$. All constants are independent of that period. Consequently
+\begin{equation}\label{eq:lower}
+ \beta V_L(r)\ge D E_r-C(S^{-1}+S^2/\beta),
+ \qquad 4r\le S\le c\min(L,\beta^{1/3}).
+\end{equation}
+For $S/4<r\le L/2$ one may instead use disjoint cubes of radius $\lfloor S/40\rfloor$ at the two poles with independent tree frames. The supports of the two potentials and their neighboring links are then disjoint. The same argument has $X=2D G_3(0)|w|^2$ and no mixed term, giving \eqref{eq:lower} with $G_3(0)$ in place of $E_r$.
+
+\section{Local variation of the four-dimensional field}\label{sec:local}
+
+The upper estimate needs two moment bounds. One is for deterministic weights on a single time slice. The other involves weights depending on the spatial configuration itself. We give the local argument for both. It uses a finite number of corrections at one cutoff radius and a second, smaller, radius for estimating their errors.
+
+\subsection{Scales and good events}
+
+It suffices to treat $2/7\le\gamma<1/3$, since a larger exponent gives the result at every smaller exponent. For the rest of the proof, fix
+\begin{equation}\label{eq:scale}
+ \sigma=\frac1{2\gamma}-\frac32,\quad
+ \eps=\sigma/100,\quad b\ge S^{3/2+\sigma},\quad
+ 4r\le S\le c_\gamma L,\quad \ellS=\log(2S).
+\end{equation}
+Thus $0<\sigma\le1/4$. All geometric expansion factors below are fixed before the periods are taken large. The constant $c_\gamma$ can be decreased to allow for them. We use $S$ large enough throughout.
+
+On a local four-dimensional box of radius $C_*S$, require every width-one coordinate strip of length $l$, including single plaquettes, to satisfy
+\[
+ |U_{\partial R}-I|\le C S^\eps \sqrt l/b .
+\]
+The probability that one of these inequalities fails is $O_J(S^{-J})$ for every fixed $J$, by \eqref{eq:strip} and a union bound over a polynomial number of strips. We also have
+\begin{equation}\label{eq:single}
+ \|b\,|U_f-I|\|_{L^p}\le C_p
+\end{equation}
+for every face $f$ and each fixed moment order $p$. Use nested fixed thresholds and a smooth product cutoff $\chi$ in $b^2|U_{\partial R}-I|^2/(lS^{2\eps})$. It equals one on the smaller event and vanishes outside the larger event $\good$. We write $\gdn{Y}{p}=\|Y\Id_{\good}\|_{L^p}$. The box and cutoff may be translated to the test in question.
+
+Choose a root $o$ and an order of the four coordinates. Write $P_i$ for the resulting coordinate transport from $o$, and use the tree frame
+\[
+ Q_e=P_i U_eP_j^{-1},\qquad V_p=P_i U_p P_i^{-1},\qquad
+ F_p=b\pi(V_p-I),\qquad X_\theta=\sum_p\ip{\theta_p}{F_p}.
+\]
+Here $e=(i,j)$ and $p$ is based at $i$. We use $p$ as a face index only in sums or subscripts where the meaning is clear. On $\good$ all relevant frames satisfy
+\begin{equation}\label{eq:agood}
+ |Q_e-I|\le a:=C_0 S^{1/2+\eps}/b,\qquad
+ |F_p|\le C S^\eps,\qquad aS=O(S^{-\sigma+\eps}).
+\end{equation}
+Indeed, one step can be commuted past the later coordinate segments using at most three strips. Any closed path made of a fixed number of coordinate segments of total length $O(S)$ has holonomy within $CaS$ of $I$ by commuting the segments one step at a time. Constants here may depend on $C_*$.
+
+\subsection{Differentiation and the cube identity}
+
+For each link $e=(i,j)$ and basis vector $A$, take the derivative $D_e^A$ along
+\[
+ U_e(s)=P_i^{-1}e^{sA/b}P_i U_e .
+\]
+If $P_i$ contains $e$, the link lies on the tree, $P_j$ avoids it, and we use $U_e(s)=U_eP_j^{-1}e^{sA/b}P_j$ instead. The chosen frame in either formula is independent of the variable being differentiated, so each field has zero Haar divergence. Write $D_h=\sum_{e,A}h_e^A D_e^A$ and let $w_i(h)$ be the signed sum of $h$ along $P_i$. Tree links satisfy $Q_e=I$. The product rule gives
+\[
+ bD_h Q_e=w_i(h)Q_e-Q_e w_j(h)+h_e Q_e .
+\]
+If $T_{pe}$ is the $Q$ prefix to the insertion in the oriented face $p$ (after traversing the edge in the reverse case) and $\sigma_{pe}$ is signed incidence, then
+\begin{equation}\label{eq:fields}
+ \begin{aligned}
+ D_h\Sc&=\ip F{(\dd+E_1)h},
+ & (E_1h)_p&=\sum_{e\in\partial p}\sigma_{pe}(\Ad_{T_{pe}}-I)h_e,\\
+ D_h F_p&=(\dd h)_p+(\mathcal B h)_p+b^{-1}[w_i(h),F_p],\\[-2pt]
+ (\mathcal B h)_p&=\sum_{e\in\partial p}\sigma_{pe}
+               \{\pi((\Ad_{T_{pe}}h_e)V_p)-h_e\}.
+ \end{aligned}
+\end{equation}
+All array pairings sum over positions and components. Here $\dd$ is forward exterior difference and $\delta=\dd^*$ in counting measure.
+
+The second identity used in the inversion is
+\begin{equation}\label{eq:bianchi}
+          \ip F{(\delta+E_2)k}=0
+\end{equation}
+for every three-form $k$ supported in the box. To see it, reorder the three steps $i,j,l$ into $l,j,i$ in both ways at a vertex $u$. With unsuffixed faces and links based there, this gives
+\[
+ V_{ij}(\Ad_{Q_j} V_{il}(u+\ie_j)) V_{jl}
+  =(\Ad_{Q_i} V_{jl}(u+\ie_i)) V_{il}
+                   (\Ad_{Q_l} V_{ij}(u+\ie_l)).
+\]
+Multiply the right side by the inverse of the left side. In local coordinates $Z=\pi(V-I)$ write $V=\exp X(Z)$, where $X(Z)=Z+O(|Z|^3)$ since $\pi(X^2)=0$ for $X\in\g$. Take the local logarithm of the six factors. Hold the conjugating links fixed and integrate the derivative along the segment from $0$ to the six $Z$'s. After multiplication by $b$, the linear part is $\dd F$ and the remaining terms are a block matrix times $F$. Its adjoint is $E_2$, giving \eqref{eq:bianchi} exactly.
+
+Set $E=(E_1,E_2)$. Every nonzero block at position $u$ uses only a fixed neighborhood in the $Q$ variables. On the good set,
+\begin{equation}\label{eq:blocks}
+ |E_u|+|\mathcal B_u|\le Ca,\qquad
+ D_e^A E_u=b^{-1}\{c_{eu}\ad_A+O(a)\}\Id_{\{e\in\Gamma_u\}},
+ \qquad |c_{eu}|\le C .
+\end{equation}
+Here $\Gamma_u$ is a fixed number of local links and coordinate paths from the root to their endpoints. In fact the first variation of a conjugation is a commutator, and the quadratic part of the logarithm of a product of exponentials is a sum of pairwise commutators. Hence the linear part of each coefficient after integration consists of inner derivations. Differentiating the local $Q$ variables gives \eqref{eq:blocks}. The adjoint changes the sign of an inner derivation.
+
+\subsection{A compactly supported approximate inverse}
+
+On $\Z^4$ let $\Delta_4=\dd\delta+\delta\dd$ on forms, and let $G_4$ denote its Green kernel. The Laplacian acts as the same scalar operator on each component. Put
+\[
+ \sfD=(\dd,\delta),\qquad
+ \sfK=\binom{\delta G_4}{\dd G_4},\qquad
+ \sfD\sfK=I.
+\]
+For a smooth bump $\rho$ equal to one on the unit cube and supported in the double cube, define
+$\sfK_t(u,v)=\rho((u-v)/t)\sfK(u,v)$ for $t\ge8$. Its link component is $\sfH_t$. Then
+\begin{equation}\label{eq:freek}
+ \begin{aligned}
+ |\sfK_t(u,v)|&\le C k_3(u-v),&
+ \|\sfK_t\|_{\ell^q\to\ell^q}&\le Ct\quad(1\le q\le\infty),\\
+ \sfD\sfK_t&=I+\sfJ_t,&
+ \|\dd\sfH_t\|_{2\to2}&\le C,\\
+ |\sfJ_t(u,v)|&\le Ct^{-4},&
+ |\nabla_v\sfJ_t(u,v)|&\le Ct^{-5}.
+ \end{aligned}
+\end{equation}
+The last kernel is supported where $t-2\le |u-v|_\infty\le 2t+2$. For a verification, frequency annuli as in \eqref{eq:green} give $|\nabla^j G_4|\le C_j k_{2+j}$. The product rule gives the shell bounds, and the absolute sum of $k_3$ to distance $O(t)$ is $O(t)$. Finally $\dd\delta G_4$ has a bounded Fourier multiplier, an orthogonal projection at nonzero frequencies. Multiplying its kernel by the smooth cutoff convolves the multiplier with a uniformly $L^1$ bounded function, by periodizing the rescaled Fourier transform of $\rho$. Differentiating the cutoff contributes a kernel of uniformly bounded absolute sum. This proves the link derivative estimate.
+
+Fix an integer $m>8/\sigma$ for the number of corrections. For a possibly random source $\theta$, use
+\begin{equation}\label{eq:iter}
+ \begin{aligned}
+ \eta_0&=\theta,\qquad u_j=(h_j,k'_j)=\sfK_t\eta_j,\qquad
+ \eta_{j+1}=-E u_j\quad (0\le j<m),\\
+ (h,k')&=\sum_{j=0}^{m-1}u_j,\qquad
+ \mathfrak r=\sum_{j=0}^{m-1}\sfJ_t\eta_j-\eta_m .
+ \end{aligned}
+\end{equation}
+All supports lie at distance at most $m(2t+C)$ from the original source. In applications $t\le S$ for $S$ sufficiently large. Choose the surrounding box accordingly. By telescoping,
+$(\sfD+E)(h,k')=\theta+\mathfrak r$. Equations \eqref{eq:fields} and \eqref{eq:bianchi} give $D_h\Sc=X_\theta+X_{\mathfrak r}$. Integration by parts with a smooth test $Y$ gives
+\begin{equation}\label{eq:ibp}
+ \E[\chi X_\theta Y]
+ =\E\!\left[\chi D_hY+
+       \{\chi(\Div h-X_{\mathfrak r})+D_h\chi\}Y\right],
+ \qquad \Div h=\sum_{e,A}D_e^A h_e^A .
+\end{equation}
+Quantities defined locally are multiplied by cutoffs supported inside their coordinate domains and extended by zero. This identity holds first on finite tori and passes to the cylinder state for local smooth tests.
+
+\subsection{Absolute bounds and the derivative of the inverse}
+
+For $|\theta|\le\bar\theta$ on $\good$ with a deterministic entrywise bound, replace each kernel by its absolute bound and each $E$ block by $Ca$ on its fixed stencil. This gives deterministic bounds
+\begin{equation}\label{eq:envelope}
+ |\eta_j|\le\bar\eta_j,\qquad
+ \|\bar\eta_j\|_{\ell^q}\le(Cat)^j\|\bar\theta\|_{\ell^q},\qquad
+ \|h\|_{\ell^2}\le Ct\|\bar\theta\|_{\ell^2},\qquad
+ \|\dd h\|_{\ell^2}\le C\|\bar\theta\|_{\ell^2}.
+\end{equation}
+For $q$ the full range in \eqref{eq:freek} is allowed. The last estimate applies the signed kernel $\dd\sfH_t$ to each $\eta_j$. The remainder from $\eta_m$ in probability $L^p$ on $\good$ is bounded by $C_p(Cat)^m\|\bar\theta\|_{\ell^1}$ using \eqref{eq:single}. In the applications $\|\bar\theta\|_{\ell^1}\le CS^2$, so this is $O(S^{-4})$ by \eqref{eq:agood}.
+
+Let $\sfL_j$ be the sum of all remaining response kernels starting at step $j$, defined by $\sfL_{m-1}=\sfK_t$ and $\sfL_j=\sfK_t-\sfL_{j+1}E\sfK_t$. Then
+\begin{equation}\label{eq:Lbound}
+ |\sfL_j(u,v)|\le C k_3(u-v),\qquad
+ |(\sfL_j-\sfK_t)(u,v)|\le Ca k_2(u-v).
+\end{equation}
+Indeed $k_3*k_3\le C k_2$ in four dimensions by splitting the sum according to the distance to the two arguments. In the support at distance $O_m(t)$ we have $k_2\le C_m t k_3$, so each further insertion costs at most $C_m at$. The bounds also hold for the sum of absolute contributions. Along a bounded number of coordinate segments both $k_2$ and $k_3$ have bounded sums, uniformly in the center.
+
+Write $\Div_* h$ for the divergence keeping $\theta$ fixed, and use the superscript $(1)$ for the link component of a kernel. Differentiating \eqref{eq:iter} yields
+\begin{equation}\label{eq:divder}
+ D_e^A h=\sfL_0^{(1)}D_e^A\theta
+    -\sum_{j=0}^{m-2}\sfL_{j+1}^{(1)}(D_e^A E)u_j,\qquad
+ |\Div_*h|\le C at\|\bar\theta\|_{\ell^1}/b .
+\end{equation}
+For the bound, contract the second term at link $e$ against $A$, then sum over $e,A$. For each input block at $u$ the leading kernel $\sfH_t$ is scalar in color. Its leading derivative term from \eqref{eq:blocks} vanishes by $\ip A{[A,v]}=0$. The other terms are bounded by $Ca/b$ times the sums of $k_3$ or $k_2$ along $\Gamma_u$, by \eqref{eq:Lbound}. Summing with $\sum_j\|u_j\|_{\ell^1}\le Ct\|\bar\theta\|_{\ell^1}$ proves the claim. The first term of \eqref{eq:divder} will require a separate estimate for each random source.
+
+The derivative of a strip cutoff along a normalized link direction is polynomially bounded in $S$ on the transition region. For example the derivative of the holonomy costs $O(1/b)$ per occurrence, and $b|U_{\partial R}-I|\le CS^\eps\sqrt l$ there. The fixed-length inverse expansion also has polynomial bounds. Throughout, products involving cutoff derivatives times a fixed polynomial in the local variables with polynomial moment bounds cost $O_J(S^{-J})$ for any requested $J$ by H\"older and the strip tails. On the complement of the good set we estimate the original observables with \eqref{eq:single} before discarding the cutoff. No upper bound on $b$ is assumed.
+
+\section{The auxiliary scale and single-layer moments}\label{sec:moments}
+
+\subsection{A reflection estimate with distant roots}
+
+The only shell estimate needed below permits an $S^{1/2}$ loss over a bound at the full scale. This allows us to use
+\[
+ R=\lfloor S^{3/4}\rfloor .
+\]
+The root can be a distance of order $S$ from a test of radius $R$. We keep the good set on the larger box when moving this root.
+
+\begin{lemma}\label{lem:small}
+With \eqref{eq:scale}, fix an even integer $p\ge4$. On a four-dimensional box of radius $R$, let $v$ be a deterministic real weight with $|v|\le R^{-2}$ on a single face orientation. For any fixed coordinate order and root at distance at most $C_{\rm root}S$ from its center,
+\[
+     \left\|\sum_f v_f F_f\right\|_{L^p}\le C_p .
+\]
+Here $C_{\rm root}$ is a fixed geometric factor, chosen large enough for all subsequent shell applications. The constant $c_\gamma$ in \eqref{eq:scale} is taken correspondingly small.
+\end{lemma}
+
+\begin{proof}
+Let $\mathfrak H$ be the supremum of these norms over positions, weights, roots and orders at the given $S,L,\beta$. It is finite by \eqref{eq:single}. Choose an integer $\sA$ sufficiently large, and take $t=\sA R$ for \eqref{eq:iter}. For large $S$ this is at most $S$. The enclosing box for \eqref{eq:agood} contains the old root, all paths, and the $m$ corrections. For example first fix $C_{\rm root}>20(m+1)$ and then $C_*>100(C_{\rm root}+m+1)$, increasing either factor if a later fixed enlargement requires it.
+
+Consider two classes of scalar tests $X_\theta$, computed with a new root at distance $O(R)$ from the support. In the first class the weights have deterministic size $O(R^{-2})$, radius $O(R)$ and zero sum in each orientation and color. The constants in this description are independent of $\sA$. In the second class the weights are finite sums of
+\begin{equation}\label{eq:random}
+    v_f(\Ad_{U_{\Gamma_f}}-I)A
+\end{equation}
+where $\Gamma_f$ is a closed path based at the new root with boundedly many coordinate segments of total length $O(S)$. On $\good$ the second class has the additional factor $CaS$ in its size bound by \eqref{eq:agood}. Its derivative in direction $D_e^{A'}$ is bounded by $C|v_f|/b$ on the path and vanishes elsewhere. We choose these test functions globally by their path formulas.
+
+For either class, \eqref{eq:envelope} gives $\|h\|_{\ell^2}\le C_{\sA}R$ and $\|\dd h\|_{\ell^2}\le C_{\sA}$. The absolute row bound gives $\|h\|_\infty\le C_{\sA}/R$. The support of $h$ has radius $O_{m,\sA}(R)$, so even on the long paths in \eqref{eq:random}, the sum of $|h|$ is at most $C_{\sA}$. By \eqref{eq:fields} and the product rule, on $\good$,
+\[
+ |D_hX_\theta|\le C_{\sA}(1+aR+S^\eps R^2/b)\le C_{\sA}.
+\]
+Here the first two terms pair $\theta$ with $\dd h$ and $\mathcal B h$ in $\ell^2$. The last term includes the tree paths and the derivative of the random weight. By \eqref{eq:divder} the fixed-source divergence costs at most $C_{\sA} a R^3/b$. The source derivative costs $C R^2/b$ by summing $k_3$ along the paths in \eqref{eq:random}. Both are bounded by constants since $R\le S^{3/4}$ and \eqref{eq:scale} holds.
+
+Put $U=\|X_\theta\|_{L^p}$. Taking $Y=X_\theta^{p-1}$ in \eqref{eq:ibp}, using the cutoff estimates and H\"older, gives
+\[
+ U^p\le C_{\sA,p}(1+U^{p-2}+U^{p-1})
+             +\gdn{X_{\mathfrak r}}{p}\,U^{p-1}.
+\]
+For $U\ge1$ divide by $U^{p-1}$, using a larger constant also for $U<1$. The resulting estimate retains a unit coefficient on the residual.
+\begin{equation}\label{eq:unit}
+              U\le C_{\sA,p}+\gdn{X_{\mathfrak r}}p .
+\end{equation}
+
+For each fixed source column $u$, split the support of $\sfJ_t(\cdot,u)$ into $O(\sA^4)$ boxes of radius $R$. Its pointwise bound is $C t^{-4}$, so
+\[
+       \gdn{X_{\sfJ_t\eta_j}}p
+           \le C R^{-2}\|\bar\eta_j\|_{\ell^1}\mathfrak H .
+\]
+This uses a deterministic bound on each random coefficient $\eta_j(u)$ first, then the deterministic test in that column. All roots used in the definition of $\mathfrak H$ are allowed at these centers. Corrections with $j\ge1$ therefore cost at most $C_{\sA}aS\mathfrak H$ by \eqref{eq:envelope}. So does $j=0$ for the second class. For the first class the zero sum and the source difference estimate in \eqref{eq:freek} imply $\|\sfJ_t\theta\|_\infty\le C R^3 t^{-5}$. Its contribution is at most $C \sA^4 R^2 R^3 t^{-5}\mathfrak H=(C/\sA)\mathfrak H$ with $C$ independent of $\sA$. The final $\eta_m$ contributes $O(S^{-4})$.
+
+We explain why these two test classes suffice. Take a coordinate normal belonging to the face orientation. Use a site reflection plane at distance $2R+2$ from the original box center in that direction, and put the new root at its orthogonal projection. Transport the entire old vector sum to that root by a fixed coordinate path. Its norm is unchanged. The difference from the new vector sum has components of the second class, by closing each old path with the new one. The new sum $Y_0$ and its reflection $\Theta Y_0$ are independent and identically distributed conditionally on the links tangent to the two reflecting planes on the even torus. Indeed no plaquette uses links in the interiors of both halves, and the new paths stay in the same closed half. With $m_\partial$ their conditional mean, conditional Jensen gives
+\[
+ \|Y_0\|_{L^p}\le \|Y_0+m_\partial\|_{L^p}+\|m_\partial\|_{L^p}
+       \le \tfrac32\|Y_0+\Theta Y_0\|_{L^p}.
+\]
+The norm inequality passes to the cylinder state for these local functions. Reflection reverses the face and shifts its base to a neighboring corner. After an extra edge transport and $\pi(V^{-1}-I)=-\pi(V-I)$, the resulting sum is a deterministic zero-sum test plus a bounded number of tests of the second class, component by component. The number of terms is independent of $\sA$.
+
+Combining these estimates in \eqref{eq:unit} gives
+\[
+ \mathfrak H\le C_{\sA,p}+(C/\sA+C_{\sA}aS)\mathfrak H.
+\]
+First choose $\sA$ large and then $S$ large so that the coefficient is at most $1/2$. This proves the lemma.
+\end{proof}
+
+\subsection{The full-scale shell and the layer estimate}
+
+Return to $t=S$. By Lemma~\ref{lem:small}, splitting each shell column into $O((S/R)^4)$ boxes of radius $R$ gives
+\[
+ \gdn{X_{\sfJ_S\eta_j}}p
+ \le C_p (S/R)^4 R^2 S^{-4}\|\bar\eta_j\|_{\ell^1}
+ \le C_p S^{-3/2}\|\bar\eta_j\|_{\ell^1}.
+\]
+The same estimate for $p=2$ follows by monotonicity of probability norms. Combining with \eqref{eq:envelope}, for $\|\bar\theta\|_{\ell^1}\le CS^2$ we obtain
+\begin{equation}\label{eq:shell}
+       \gdn{X_{\mathfrak r}}p
+           \le C_p S^{-3/2}\|\bar\theta\|_{\ell^1}+O(S^{-4}).
+\end{equation}
+
+\begin{lemma}[Weights on a layer]\label{lem:layer}
+Fix any finite moment order $p$. Suppose a deterministic face weight $\theta$ is supported at base vertices in a single layer inside a cube of radius $O(S)$, with $\|\theta\|_{\ell^1}\le CS$ and $\|\theta\|_{\ell^2}\le C$. Take a coordinate root within $O(S)$ of the support. Under \eqref{eq:scale},
+\[
+                         \|X_\theta\|_{L^p}\le C_p .
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to use even $p\ge4$. For a bounded number of coordinate segments $P$ of total length $O(S)$ with multiplicities counted, \eqref{eq:Lbound} and $k_3*k_3\le C k_2$ give
+\[
+ \sum_u\left(\sum_{e\in P} k_3(e-u)\right)^2
+    \le C\sum_{e,e'\in P} k_2(e-e')\le CS.
+\]
+Thus $\sum_{e\in P}|h_e|\le C\sqrt S\|\theta\|_{\ell^2}$. Pairing the local terms in \eqref{eq:fields} in $\ell^2$, and using $|F|\le CS^\eps$ in the path term, gives
+\[
+ |D_h X_\theta|\le C(1+aS+S^{3/2+\eps}/b)\le C.
+\]
+The divergence costs at most $Ca S^2/b$ by \eqref{eq:divder}. The shell costs $O_p(S^{-1/2})$ by \eqref{eq:shell}. Use \eqref{eq:ibp} with $X_\theta^{p-1}$ as in \eqref{eq:unit}. This proves the claim.
+\end{proof}
+
+This argument uses only the two indicated norm bounds. In particular it applies to each deterministic row of a three-dimensional first difference of a Green kernel, truncated to the layer. The later comparison of scores contains a random weight and needs its own derivative estimate.
+
+\section{A local spatial Coulomb frame}\label{sec:frame}
+
+\subsection{Free-boundary kernels in three dimensions}
+
+Retain all vertices, internal edges and complete plaquettes of $B$. Write $G^{(j)}$ for the inverse Hodge Laplacian on $j$-forms, acting on the complement of constants for $j=0$. With the same counting adjoint $\delta$ as before, define
+\[
+ K^0=G^{(0)}\delta,\qquad K_i^x=K_i^0-K_x^0,\qquad
+ \sfP=\dd K^0,\qquad I-\sfP=\delta G^{(2)}\dd
+ \quad\text{on links}.
+\]
+The last identity follows from the Hodge decomposition on a cube, which has no harmonic one-forms. We need
+\begin{equation}\label{eq:boxkern}
+ \begin{aligned}
+ |K^0(i,e)|&\le C k_2(i-e),&
+ |(\delta G^{(2)})(e,p)|&\le C k_2(e-p),\\
+ |\sfP(e,f)|&\le C k_3(e-f),&
+ |\nabla_p(\delta G^{(2)})(e,p)|&\le C k_3(e-p),\\
+ |\nabla_e K^0(i,e)|&\le C k_3(i-e).
+ \end{aligned}
+\end{equation}
+
+For completeness, number each vertex coordinate from $0$ to $m_0-1$ with $m_0=2S+1$. Extend by reflection to a periodic lattice of side $2m_0$. In a direction outside the form index extend evenly about the vertex reflection $j\mapsto-1-j$. In a direction in the form index extend oddly about the link-base reflection $j\mapsto-2-j$, setting the two crossing links to zero. The one-dimensional difference and adjoint commute with these extensions between degrees. Tensoring the interval complexes makes the Laplacian the scalar difference operator in each component. Each component in positive degree has at least one odd direction. This also verifies the absence of harmonic one-forms.
+
+The scalar heat kernel on $\Z^3$ has $l$th differences bounded by
+\[
+ C_{l,N}(1+t)^{-(3+l)/2}\big(1+|u|/\sqrt{1+t}\big)^{-N}
+\]
+by scaling its Fourier integral near zero and integrating by parts. For $t\le m_0^2$, sum reflected images. The nearest images in the box do not reduce the separation beyond bounded shifts, and later images recede in multiples of $m_0$. For $t\ge m_0^2$, the Fourier sum with the constant mode removed is bounded after $l$ differences by $C_l m_0^{-3-l}e^{-ct/m_0^2}$. Integrating in $t$ gives \eqref{eq:boxkern}. If the pole is a distance at least $cS$ from the boundary, the same argument compares the scalar kernel to $G_3$ at every vertex with an error $O(S^{-1})$ and its link difference with an error $O(S^{-2})$. For the undifferentiated kernel one includes the subtraction of the constant mode also at small times.
+
+\subsection{The equation for the frame}
+
+In one spatial layer use the tree $P_i$ rooted at $x$ and the links $Q_e$. On a slight enlargement of the good event \eqref{eq:agood} solve for
+\begin{equation}\label{eq:coulomb}
+ g_i=e^{\phi_i},\qquad \phi_x=0,\qquad
+ B_e=g_i Q_e g_j^{-1},\qquad \delta\pi(B-I)=0 .
+\end{equation}
+Here $B_e$ is a group element on a link of the cube $B$. Write $q=\pi(Q-I)$ and $\mathcal N(\phi)=\pi(B-I)-q+\dd\phi$. Taylor expansion, using that the transformed link equals $I$ when $Q_e=I$ and $\phi_i=\phi_j$, gives
+\[
+ \begin{aligned}
+ \|\mathcal N(\phi)\|_\infty
+   &\le C\|\phi\|_\infty(\|\dd\phi\|_\infty+a),\\
+ \|\mathcal N'(\phi)v\|_\infty
+   &\le C\{\|\phi\|_\infty\|\dd v\|_\infty
+               +(\|\dd\phi\|_\infty+a)\|v\|_\infty\}.
+ \end{aligned}
+\]
+The absolute row sums of $K^x$ and $\sfP$ are at most $CS$ and $C\ellS$. Hence $\phi\mapsto K^x(q+\mathcal N(\phi))$ is a contraction on a ball of radius $C_1 a$ for the norm $\max(S^{-1}\|\phi\|_\infty,\ellS^{-1}\|\dd\phi\|_\infty)$. Its Lipschitz bound is $C S\ellS a=o(1)$, and $C_1$ can be taken larger than twice the normalized bound at zero. The fixed point solves \eqref{eq:coulomb}, depends smoothly on the links, and is equivariant under simultaneous conjugation. It satisfies
+\begin{equation}\label{eq:rough}
+ \|\phi\|_\infty\le CSa,\qquad
+ \|\dd\phi\|_\infty+\|B-I\|_\infty\le C\ellS a .
+\end{equation}
+For a globally defined unitary trial function, multiply $\phi$ by a smooth cutoff depending only on the layer's spatial links before exponentiating. A product of class functions of $Q_e$ gives a cutoff equal to one on the required event and supported inside the solution region. Extend by $g_i=I$ off that region. This preserves conjugation equivariance and $\|g-I\|_\infty\le CSa$ everywhere. We differentiate the equations only where the cutoff equals one.
+
+\subsection{Improvement to the plaquette scale}
+
+For any fixed face orientation and color, view the array $F$ of tree-frame face components as a scalar array on one spatial slice. Extend the finite array by zero to $\Z^3$ and set
+\[
+                    Z^{\rm pot}=\dd G_3 F,\qquad F=\delta Z^{\rm pot}.
+\]
+The row weights for $Z^{\rm pot}$ are bounded by $C k_2$ and have $\ell^2$ norm at most $C$ and $\ell^1$ norm at most $CS$. Lemma~\ref{lem:layer} bounds all fixed moments at each vertex or edge. Taking a union bound over $B$ and its immediate neighbors gives
+\begin{equation}\label{eq:potentialgood}
+                  \max|Z^{\rm pot}|\le C S^\eps
+\end{equation}
+except on an event of probability $O_J(S^{-J})$ for any prescribed $J$, by taking a sufficiently high fixed moment. This applies to each spatial face type at the two layers needed, and also to all types of time plaquettes based in the first layer, using a four-dimensional tree with time as the first coordinate in its order. Its restriction to the initial spatial slice is the prescribed spatial tree.
+
+We add these requirements to the nested good events. They admit smooth cutoffs in $|Z^{\rm pot}|^2/S^{2\eps}$. A single normalized link derivative has polynomial cost in $S$. Indeed $D_e^A F_f$ is bounded by local constants and terms involving $|F_f|/b$ from the path, and the deterministic kernel has absolute sum $O(S)$. The conclusions about cutoffs after \eqref{eq:divder} still apply.
+
+For $k(i)$ any row of a first difference of a Green kernel as in \eqref{eq:boxkern}, or a bounded sum of such rows, we can control a random conjugation by the bound
+\begin{equation}\label{eq:smoothing}
+       \left|\sum_i k(i)\Ad_{g_i} F_i\right|\le C S^\eps\ellS .
+\end{equation}
+To prove it, use $F=\delta Z^{\rm pot}$ and transfer one difference to $k(i)\Ad_{g_i}$ extended by zero off the relevant index set. The sum of absolute differences of the kernel is $O(\ellS)$ by \eqref{eq:boxkern}. The extra sum over the two-dimensional boundary of each truncated coordinate box is also $O(\ellS)$ by the $k_2$ estimate. Differences of the conjugation are $O(a\ellS)$ by \eqref{eq:rough}, multiplied by an absolute kernel sum $O(S)$. This proves \eqref{eq:smoothing} using $aS=o(1)$.
+
+Set $\xi=\pi(B-I)$. By the Coulomb equation and a local four-link expansion,
+\[
+ \xi=\delta G^{(2)}\dd\xi,\qquad
+ (\dd\xi)_p=b^{-1}\Ad_{g_i}F_p+O(\|B-I\|_\infty^2).
+\]
+Consequently $\|\xi\|_\infty\le C S^\eps\ellS/b+CS\|B-I\|_\infty^2$. The norm of $\pi(U-I)$ is comparable to $|U-I|$ near the identity, so \eqref{eq:rough} permits absorption of the quadratic remainder. With a sufficiently large fixed constant in $\tau=C S^\eps\ellS/b$ this yields
+\begin{equation}\label{eq:sharp}
+           \max_e|B_e-I|\le\tau,\qquad
+           \max_i|g_i-I|\le CS\tau
+           \qquad\text{on }\good.
+\end{equation}
+The second bound follows by summing the first along the tree, where $Q_e=I$ and $g_x=I$.
+
+\subsection{Derivatives of the frame}
+
+Write $O_i=g_iP_i$ and take $D_{e'}^{A'}$ on one initial spatial link. Let $Y_i=b(D_{e'}^{A'}O_i)O_i^{-1}$, so $Y_x=0$. Then
+\begin{equation}\label{eq:frameDer}
+ bD_{e'}^{A'}B_e=Y_i B_e-B_eY_j+
+                  \Id_{\{e=e'\}}(\Ad_{g_i}A')B_e .
+\end{equation}
+The right multiplication case of the tree derivative gives the same expression since its $Q_{e'}=I$. Define
+\[
+ U_e^{\rm ins}=\Id_{\{e=e'\}}\pi((\Ad_{g_i}A')B_e),\qquad
+ (\mathcal C Y)_e=\pi\big(Y_i(B_e-I)-(B_e-I)Y_j\big).
+\]
+Differentiating \eqref{eq:coulomb} gives $Y=K^x(U^{\rm ins}+\mathcal C Y)$. A single entry of the kernel is bounded and the row sum controlling the error gives $C S\tau=o(1)$. Thus
+\begin{equation}\label{eq:singleder}
+ \|Y\|_\infty\le C,\qquad b|D_{e'}^{A'}g_i|\le C,\qquad
+ (\dd Y)_e=\sfP(e,e')\Ad_{g_{e'^-}}A'+O(\tau\ellS).
+\end{equation}
+The derivative of $g_i$ is obtained by subtracting at most one passage along its tree path. The last estimate uses $\dd K^x=\sfP$ and the row sum $O(\ellS)$.
+
+For any direction $h$ replace the insertion term in \eqref{eq:frameDer} by $(\Ad_{g_i}h_e)B_e$. The same estimates give
+\begin{equation}\label{eq:allDer}
+ \begin{aligned}
+ \|Y(h)\|_\infty+b\|D_hg\|_\infty&\le CS\|h\|_\infty,\\
+ \|\dd Y(h)\|_\infty+b\|D_hB\|_\infty&\le C\ellS\|h\|_\infty .
+ \end{aligned}
+\end{equation}
+For the last term use $Y_i B_e-B_eY_j=(Y_i-Y_j)+O(\tau\|Y\|_\infty)$ and $S\tau=o(1)$. Only the components of $h$ on this spatial layer enter the derivatives of $g_i,B_e$.
+
+\section{A time step in the new frame}\label{sec:step}
+
+\subsection{The spatial current}
+
+Take two consecutive layers in the respective frames $O_i^t=g_i^t P_i^t$. Here $Z_i$ denotes the original time link. Put
+\[
+ T_i=O_i^0 Z_i (O_i^1)^{-1} Z_x^{-1},\qquad
+ B'_e=Z_xB_e^1Z_x^{-1},\qquad B_e=B_e^0.
+\]
+In particular $T_x=I$. The time plaquette at $e=(i,j)$ in this frame is
+\[
+ C_e=T_iB'_e T_j^{-1}B_e^{-1},\qquad
+ \Phi_e=b\pi(C_e-I)=\Ad_{g_i^0}F_{0,e}.
+\]
+Here $F_{0,e}$ is the face variable in the tree with time first. It is based at $(0,i)$. For $z\in B$ let $f^z=G^{(0)}(\delta_x-\delta_z)$, where $\delta_x,\delta_z$ denote point masses, and $j_e^z=f^z(i)-f^z(j)$. Then
+\[
+ \sum_{e=(i,j)\subset B}j_e^z(T_i-T_j)=T_x-T_z,\qquad
+ |j_e^z|\le C(k_2(i-x)+k_2(i-z)),\qquad
+ \sum_e|j_e^z|\le CS .
+\]
+The first identity holds entrywise by the free-boundary equation. Write $j_e=j_e^y$.
+
+Use the exact identity
+\[
+ T_i-T_j=(C_e-I) B_e T_j+(B_e-I)T_j-T_i(B'_e-I).
+\]
+On summing with $j^z$, the terms $\pi(B_e-I)$ and $\pi(B'_e-I)$ vanish by \eqref{eq:coulomb} in the two layers, including the common conjugation of $B'$. For any unitary matrix in the group, $|(I-\pi)(U-I)|\le C|U-I|^2$ by Taylor expansion and compactness. Hence with $M_0=\max_i|T_i-I|$,
+\[
+ \left|I-T_z-b^{-1}\sum_e j_e^z\Phi_e\right|
+             \le CS(\tau^2+\tau M_0).
+\]
+The sum divided by $b$ is bounded by $C\tau$ on $\good$ by \eqref{eq:smoothing}. Taking the maximum and using $S\tau=o(1)$ yields $M_0\le C\tau$. In particular, on $\good$,
+\begin{equation}\label{eq:TY}
+             \left|b(I-T_y)-\sum_e j_e\Phi_e\right|\le C S b\tau^2 .
+\end{equation}
+The square of this bound is $O(S^{-1})$. A linear error of order $S b\tau^2$ in the final energy could be too large.
+
+\subsection{A cutoff potential for the time rotation}
+
+The potential $f^y$ of the free-boundary current generally takes nonzero boundary values. Extending it by zero when rotating time links would introduce costs on plaquettes crossing the boundary. Instead take
+\[
+          \tilde f=f_x-f_y,\qquad \tilde j_e=\tilde f(i)-\tilde f(j)
+\]
+with the cutoff functions in \eqref{eq:potentials}. By \eqref{eq:boxkern}, its kernel comparison and \eqref{eq:potentials},
+\begin{equation}\label{eq:cutcurrent}
+ |\tilde j_e-j_e|\le CS^{-2},\qquad
+ \tilde f(x)-\tilde f(y)=2E_r,\qquad
+ \sum_e\tilde j_e^2=2E_r+O(S^{-1}).
+\end{equation}
+Indeed the noncentral images have gradient $O(S^{-2})$ for the two interior poles. Where the cutoff changes the potential, the uncut gradients and the contribution from the cutoff derivative are each $O(S^{-2})$.
+
+For each basis vector $A$, let $\partial_A$ rotate the time links in the original coordinates by
+\[
+ Z_i\mapsto (O_i^0)^{-1}e^{s\tilde f(i)A/b}O_i^0 Z_i
+\]
+inside $B$ and leave all others fixed. Write $J_A=\partial_A\Sc$ and $J=\sum_A J_A A$. Since the support is strictly inside $B$,
+\begin{equation}\label{eq:score}
+ J_A=\sum_{e=(i,j)\subset B}
+             \ip{\tilde f(i)A-\tilde f(j)\Ad_{B_e}A}{\Phi_e}.
+\end{equation}
+To keep $j_e$ distinct from the head of a link we write $e=(i,v)$ below. With $g_i=g_i^0$, the difference $J_A-\ip A{\sum_e j_e\Phi_e}$ equals $X_\theta$ for the following weight on time faces based in the initial layer, given by
+\begin{equation}\label{eq:theta}
+ \theta_e=\Ad_{g_i^{-1}}
+       \big\{(\tilde j_e-j_e)A-\tilde f(v)(\Ad_{B_e}A-A)\big\}.
+\end{equation}
+
+\begin{lemma}[Comparison of the score and the current]\label{lem:score}
+The random weight \eqref{eq:theta} satisfies
+\begin{equation}\label{eq:scoreL}
+                         \|X_\theta\|_{L^2}\le CS^{-1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the good event \eqref{eq:sharp} and \eqref{eq:cutcurrent} give the deterministic bounds
+\begin{equation}\label{eq:thetaen}
+ \bar\theta_e=C(S^{-2}+\tau p(i)),\qquad
+ \|\bar\theta\|_{\ell^1}\le CS,\qquad
+ \|\bar\theta\|_{\ell^2}\le CS^{-1/2}.
+\end{equation}
+For the last two use $\sum_i p(i)\le CS^2$, $\sum_i p(i)^2\le CS$, and $S\tau=o(1)$. Outside $\good$ the original weight is bounded by $C p(i)$, so \eqref{eq:single} controls all required fixed moments with polynomial costs. Use the full four-dimensional integration by parts \eqref{eq:ibp}, with $t=S$, the enlarged cutoff including \eqref{eq:potentialgood}, and the tree with time first. In particular the spatial links in \eqref{eq:theta} are integrated variables here.
+
+\emph{The source derivative in the divergence.}
+The part with the weight fixed costs at most $CaS^2/b$ by \eqref{eq:divder}. Only an initial spatial link $e'$ differentiates the source. For the link $e=(i,v)$ underlying its time face, \eqref{eq:frameDer} and \eqref{eq:singleder} yield
+\[
+ b(D_{e'}^{A'}B_e)B_e^{-1}
+  =(\Id_{\{e=e'\}}-\sfP(e,e'))\Ad_{g_i} A'+O(a\ellS^2).
+\]
+In fact $\sfP(e,e')$ is bounded by $Ck_3(e-e')$. Replacing $g_{e'^-}$ by $g_i$ next to this coefficient costs $O(a\ellS)$ by taking differences of $g$ along a shortest path using \eqref{eq:rough}. The other errors use $\|Y\|_\infty\le C$ and $\tau\le C a\ellS$. Differentiating \eqref{eq:theta} now gives
+\begin{equation}\label{eq:thetader}
+ \begin{aligned}
+ bD_{e'}^{A'}\theta_e={}&
+   -\tilde f(v)(\Id_{\{e=e'\}}-\sfP(e,e'))
+                     [A',\Ad_{g_i^{-1}B_e}A]\\
+   &+O(S^{-2}+a\ellS^2 p(i)).
+ \end{aligned}
+\end{equation}
+The derivative of the outer conjugation uses the second estimate of \eqref{eq:singleder} and is included in the error.
+
+The leading kernel $\sfH_S$ in $\sfL_0^{(1)}$ annihilates the displayed commutator upon contraction against $A'$. Its absolute row sum along the three-dimensional slice is $O(\ellS)$. The remainder kernel in \eqref{eq:Lbound} has slice sum $O(aS)$. For its pairing with the commutator, retain the spatial projection factor in \eqref{eq:thetader}. At fixed $e$ the sum is then bounded by
+\[
+        Ca\sum_{e'}k_2(e-e')k_3(e-e')\le C'a
+\]
+before multiplication by $|\tilde f(v)|/b$. Using its row sum alone in this term would lose a factor $S$. For the error in \eqref{eq:thetader} the row sums suffice. Altogether
+\begin{equation}\label{eq:fullDiv}
+ |\Div h|\le C\left\{\frac{a S^2}b+
+        \frac{(\ellS+aS)(S+a\ellS^2 S^2)}b\right\}\le C S^{-1/2}.
+\end{equation}
+The last step uses $S^{5/2+\eps}/b^2\le S^{-1/2-2\sigma+\eps}$ to absorb the logarithms. The residual has $\gdn{X_{\mathfrak r}}2\le C S^{-1/2}$ by \eqref{eq:shell} and \eqref{eq:thetaen}.
+
+\emph{The derivative of the test.}
+The inverse bounds \eqref{eq:envelope}, \eqref{eq:Lbound} and the support on a three-dimensional slice give
+\[
+ \|h\|_{\ell^2}\le C\sqrt S,\qquad
+ \|\dd h\|_{\ell^2}\le CS^{-1/2},\qquad
+ \|h\|_\infty\le H:=C\ellS(S^{-2}+\tau).
+\]
+The two local terms in $D_hF$ from \eqref{eq:fields} paired with $\theta$ cost $C(S^{-1}+a)$. The tree term costs at most $C S^{2+\eps} H/b$ using a path of length $O(S)$, $\|F\|_\infty\le CS^\eps$ and the $\ell^1$ bound for the weight. By \eqref{eq:allDer},
+\[
+ b|D_h\theta_e|
+     \le C\big\{(S^{-2}+\tau p(i))S H+p(i)\ellS H\big\}.
+\]
+The pairing of this derivative with $F$ therefore costs $C S^{2+\eps}\ellS H/b$ after restoring $1/b$. All these terms are $O(S^{-1})$. The largest power to check is $S^{2+2\eps}\ellS^3/b^2$, which is $O(S^{-1-2\sigma+2\eps}\ellS^3)$.
+
+Finally set $Y=X_\theta$ in \eqref{eq:ibp}. Including the small cutoff errors gives
+\[
+ \|X_\theta\|_{L^2}^2\le C/S+C S^{-1/2}\|X_\theta\|_{L^2}.
+\]
+Solving the quadratic proves \eqref{eq:scoreL}.
+\end{proof}
+
+\subsection{An exact conditional inner product}
+
+Set $Y=b(I-T_y)$. From \eqref{eq:TY} and Lemma~\ref{lem:score},
+\begin{equation}\label{eq:YJ}
+                         \E|Y-J|^2\le C/S .
+\end{equation}
+For clarity, the estimate outside $\good$ does not incur a power of the unrestricted upper size of $b$. With $g_i=I$ the same increment is a product of a bounded number of width-one strips of length $O(S)$ up to conjugation, since the underlying spatial tree is a coordinate path. Its deviation times $b$ has fixed $L^p$ norms $O_p(\sqrt S)$ by \eqref{eq:strip}. The global extension of $g$ satisfies $\sup b|g-I|\le CSba$, polynomial in $S$. The score has polynomial moments by \eqref{eq:score} and \eqref{eq:single}. These bounds suffice by H\"older.
+
+We now condition on the spatial layers and use the full conditional law without the good-event cutoff. The frames are independent of the time links in this calculation. Differentiating both $Z_y$ and the inverse at $x$ gives
+\[
+          \partial_A Y=\tilde f(x)T_y A-\tilde f(y) A T_y .
+\]
+Conditional Haar integration by parts followed by \eqref{eq:cas} yields
+\begin{equation}\label{eq:exact}
+ \E\ip JY=\sum_A \E\ip A{\partial_A Y}
+             =2D E_r\,\E\trr T_y\le 2D E_r .
+\end{equation}
+
+For the second moment $\E J_A^2=\E\partial_A^2\Sc$, use \eqref{eq:hessian} with $R_e=C_e$, $Q_e=B_e$, $H_i=\tilde f(i)A$, $H_j=\tilde f(j)A$. The two velocity factors $1/b$ cancel the action coefficient $\beta$. The directions $H_i,H_j$ commute. In this case the \emph{absolute} difference of \eqref{eq:hessian} from $|H_i-H_j|^2$ is at most
+\[
+ C(\tilde f(i)^2+\tilde f(j)^2)\big(|B_e-I|^2+W(C_e)\big).
+\]
+Indeed the change of the squared norm is exactly $\tilde f(i)\tilde f(j)|\Ad_{B_e}A-A|^2$. For the positive semidefinite part of the real trace, $I-(C_e+C_e^*)/2$ has operator norm at most $d W(C_e)$. The commutator term is of order $|B_e-I|\,|C_e-I|$ times the squared coefficients. Using $\sum_i\tilde f(i)^2\le CS$, \eqref{eq:sharp}, \eqref{eq:single}, \eqref{eq:cutcurrent} and the rare-event bounds gives
+\[
+ \E|J|^2=2D E_r+O(S^{-1}+S\tau^2).
+\]
+Since $S\tau^2=O(S^{-1})$, \eqref{eq:YJ} and \eqref{eq:exact} imply
+\begin{equation}\label{eq:Ybound}
+ \E|Y|^2=2\E\ip JY-\E|J|^2+\E|Y-J|^2\le 2D E_r+C/S .
+\end{equation}
+This exact pairing is what allows a squared error estimate in \eqref{eq:YJ} to give the required energy accuracy.
+
+\section{The straight path, volume limits and secants}\label{sec:finish}
+
+\subsection{Overlap with the straight state}
+
+Take the trial function $F_{\rm c}=g_yP_y$. Under a vertex transformation $u$, the tree links are conjugated by $u_x$ and the construction of $g_y$ is equivariant under this conjugation. Hence $F_{\rm c}(uU)=u_xF_{\rm c}(U)u_y^{-1}$. Write $s=\Omega F_{\rm s}$ and $c=\Omega F_{\rm c}$, both unit vectors in $\HH_{xy}$. By cyclicity of the trace the one-step matrix in \eqref{eq:charge} for $F_{\rm c}$ has the same real trace as $T_y^{-1}$. Equation \eqref{eq:Ybound} gives
+\[
+    \ip c{(I-K)c}=\frac{1}{2\beta}\E|Y|^2
+                       \le \beta^{-1}(D E_r+C/S).
+\]
+The tree path $P_y$ is exactly the straight path since $y$ is on the first spatial axis. By \eqref{eq:sharp} and the small exceptional probability,
+\[
+          \|c-s\|^2\le C S^2\tau^2+O_J(S^{-J})\le C/S .
+\]
+The estimate uses $S^{2+2\eps}\ellS^2/b^2\le S^{-1-2\sigma+2\eps}\ellS^2$.
+
+Put $q=\sup\supp\mu_{\rm s}$ and let $P_0=\Id_{[0,q]}(K)$. Since $P_0s=s$, one has $\|P_0c\|^2\ge1-C/S$. Consequently
+\[
+ (1-q)(1-C/S)\le\ip c{(I-K)c}.
+\]
+In particular $1-q=O(\beta^{-1})$, so expanding $-\log q$ yields
+\begin{equation}\label{eq:upper}
+                  \beta V_L(r)\le D E_r+C'/S .
+\end{equation}
+This argument compares the trial state to the spectral support of the specified path without assuming that the two vectors see the same lowest eigenvalue.
+
+\subsection{Passage to an infinite spatial volume}
+
+Fix $\beta,r,S$ and a local limit through even spatial periods. Along a further subsequence the $2\times2$ matrix of spectral measures for $s,c$ converges weakly on $[0,1]$ to a positive semidefinite matrix measure. Its diagonal entries have mass one, and the moments of its $s$ entry are fixed by $w(r,n)$ in the chosen local limit. The total mass for $c-s$ is at most $C/S$, and the energy moment for $c$ still has the preceding bound. If $q$ now denotes the top of the support of the limiting $s$ entry, positivity on $(q,1]$ forces the cross entries there to vanish. Thus the $c$ entry has mass at most $C/S$ in that interval, and \eqref{eq:upper} holds in the limit. The lower estimate \eqref{eq:lowerloop} passes directly for each $n$.
+
+In finite volume take $S=\lfloor c_0 M_\gamma\rfloor$ with $c_0$ small, reducing the allowed constant in $r\le c_\gamma M_\gamma$ to ensure $4r\le S$. In the spatial limit take $S=\lfloor c_0\beta^\gamma\rfloor$. In either case \eqref{eq:scale} holds for the working exponents, and $S^2/\beta\le S^{-1}$. Combining \eqref{eq:lower} and \eqref{eq:upper} proves \eqref{eq:main}.
+
+\subsection{Separate log convexity}
+
+The time direction is handled by the moment representation. In a finite torus choose the separation axis as transfer direction. Multiplication by the transverse path of length $n$ maps invariant scalar functions isometrically to the two-source matrix space. Call the map $\mathcal J$. Place the seam on the complementary segment of length $L-r$. As in \eqref{eq:charge}, the rectangle inserts $\mathcal J$ and $\mathcal J^*$ at the ends of the interval of length $r$. In orthonormal eigenbases of the physical and charged transfers this gives
+\[
+ Z_0\, w_{\rm tor}(r,n)=
+   \sum_{\alpha,\eta}|\ip{\psi_\eta}{\mathcal J\psi_\alpha}|^2
+           \lambda_\alpha^{\,L-r}\lambda_\eta^{\,r},
+       \qquad 0\le r<L .
+\]
+The brackets in this spectral sum are complex Hilbert space inner products. The complementary transfer acts in the invariant space, while the interval transfer acts in the charged space. Each term is nonnegative. Cauchy--Schwarz gives log convexity in $r$ at successive integers in this range. This is the concavity mechanism for static potentials discussed in \cite{Bachas}.
+
+Take the time limit and then the chosen spatial limit with the individual lengths fixed. Both log convexity inequalities persist. We have $w(0,n)=w(r,0)=1$, and \eqref{eq:single} gives $w(1,1)>0$ at large $\beta$. Separate log convexity gives $w(r,n)\ge w(1,1)^{rn}>0$ by successive ratio comparisons. Thus $A(r,n)=-\log w(r,n)$ is finite, nonnegative and discretely concave in each length. Its time slope at infinity equals $V(r)$ by the spectral formula or by monotonicity of $A(r,n)/n$. In particular $V$ is discretely concave, nonnegative and nondecreasing, since a negative difference would force negative values in the tail.
+
+\subsection{The force and rectangular tension}
+
+Let $h=\lfloor\eta r\rfloor$ with $0<\eta<1/2$ fixed. By concavity, for $h\ge1$,
+\[
+ \frac{V(r+h)-V(r)}h\le V(r+1)-V(r)
+                 \le\frac{V(r)-V(r-h)}h .
+\]
+If $r\to\infty$ and $r=o(\beta^\gamma)$, multiply by $\beta r^2$. For fixed $\eta$ the two bounds tend respectively to $D/(4\pi(1+\eta))$ and $D/(4\pi(1-\eta))$ by \eqref{eq:main} and \eqref{eq:green}. The potential error contributes $O_\eta(r/\beta^\gamma)$ on these secants. Letting $\eta\downarrow0$ proves \eqref{eq:force}.
+
+Separate concavity and the zero values on the axes give monotonic decrease of $A(r,n)/(rn)$ in each length. Hence
+\[
+ \sigma_{\rm W}=\inf_{r,n\ge1}\frac{A(r,n)}{rn}
+        =\lim_{r\to\infty}\frac{V(r)}r,\qquad
+ 0\le\sigma_{\rm W}\le \frac{V(2r)-V(r)}{r}.
+\]
+Take $r$ a small fixed multiple of $\beta^\gamma$, rounded down, with $r,2r$ both in the interval of \eqref{eq:main}. The common self-energy cancels, leaving $O_\gamma(\beta^{-1-2\gamma})$. This proves \eqref{eq:string} and completes the argument for Theorem~\ref{thm:static}.
+
+\section{Scope of the checks}
+
+The accompanying scripts in \texttt{checks/sources} test the Green function normalization, the free-boundary current and cutoff, the ordered cube identity and tree derivatives, the Coulomb equation and its derivative, the commutator sign in \eqref{eq:hessian}, the endpoint trace in \eqref{eq:exact}, and the projection in \eqref{eq:phase} on a finite example. These checks can detect errors in a proposed identity. The uniform estimates, the reflection argument and the volume limits require analytic review.
+
+The following points are particularly useful for independent review.
+
+\begin{enumerate}
+ \item In the proof of Lemma~\ref{lem:strips}, the compression only preserves the required Taylor coefficients. Neither the full exponential nor the phase multiplication need preserve the chosen vertex types.
+ \item In \eqref{eq:hessbound}, the two endpoint directions need not commute. The positive term $G_3(r)T(w)$ in \eqref{eq:X} pays for the first-order mixed error.
+ \item In Lemma~\ref{lem:small}, the new root lies on the reflection wall. The extra paths that compare the two roots enter through the random weights \eqref{eq:random}. The coefficient of $\mathfrak H$ for the deterministic part has to decrease as $\sA$ increases.
+ \item In \eqref{eq:smoothing}, the spatial conjugation is random. The deterministic potential estimates are used before transferring a difference to the weights.
+ \item The cut-off current $\tilde j$ in \eqref{eq:cutcurrent} vanishes at the box boundary. The divergence estimate \eqref{eq:fullDiv} uses the spatial gradient projection jointly with the remainder of the inverse.
+ \item The energy bound \eqref{eq:Ybound} controls the trial state. The argument leading to \eqref{eq:upper} also uses its overlap with the straight path, including after the volume limit.
+\end{enumerate}
+
+At fixed weak coupling the range in \eqref{eq:main} is finite. The sign of the asymptotic string tension at that coupling, possible screening for the chosen representation and the spectrum above the source-free vacuum are separate questions. A continuum mass-gap result would still require constructing nontrivial local gauge-invariant observables in the limit and controlling the full excitation spectrum above the vacuum in physical units. All quantities here are in lattice units.
+
+\begin{thebibliography}{9}
+
+\bibitem{Luscher}
+M. L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories},
+\emph{Communications in Mathematical Physics} \textbf{54} (1977), 283--292.
+
+\bibitem{Bachas}
+C. Bachas,
+\href{https://doi.org/10.1103/PhysRevD.33.2723}{Concavity of the quarkonium potential},
+\emph{Physical Review D} \textbf{33} (1986), 2723--2725.
+
+\bibitem{Ch}
+S. Chatterjee,
+\href{https://arxiv.org/abs/2006.16229}{A probabilistic mechanism for quark confinement},
+arXiv:2006.16229.
+
+\bibitem{JW}
+A. Jaffe and E. Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills theory},
+Clay Mathematics Institute, Millennium Prize problem description.
+
+\end{thebibliography}
+\end{document}

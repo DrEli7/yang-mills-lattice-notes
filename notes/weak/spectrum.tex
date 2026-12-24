@@ -1,0 +1,164 @@
+\section{The low-energy spectral measure}\label{sec:spectral}
+Fix the moment orders needed for products through degree four and
+the exceptional-event estimates. Choose $N$ as the largest power of
+two at most $c Q$ with $c>0$ sufficiently small for the second
+application. Thus $R=o(N)$, and any fixed number of translates at
+distances $O(R)$ lies in one common interior chart. All estimates
+from now on use a fixed $M$.
+
+\subsection{The response to an entire current}
+For a current $v$ as in \eqref{eq:rootfluct}, now of side $R$ and
+paired with one unit color, let $h=C_Nv=G_1v$ and $Y_v=\ip v\xi$.
+Since $v$ is divergence free and its absolute traffic has bounded
+energy, $\norm h_\nabla^2=\ip v{C_Nv}\le C$. In particular $Y_v$ has
+bounded conditional moments. The full relative Hessian error in
+\eqref{eq:hess} need not tend to zero. We show separately that
+\begin{equation}\label{eq:currentbound}
+         \Nc{S_h-\Ec S_h}{2}\le C M R/b .
+\end{equation}
+Every directional component of $v$ has sum zero. At distance $u\ge C_0 R$
+from its support center, the source kernel differences give
+\[
+          |h|\le C R^2 u^{-3},\qquad
+          |\nabla h|\le C R^2 u^{-4}.
+\]
+Here $C_0$ is a sufficiently large fixed constant. Inside radius
+$C_0R$, use $\norm h_4+\norm{\nabla h}_2\le C$.
+Thus
+\begin{equation}\label{eq:sourcebounds}
+   \norm h_2+\norm{\nabla h}_{4/3}\le CR,\qquad
+   \norm{h}_{\infty,\partial}\le C R^2/N^3 .
+\end{equation}
+In \eqref{eq:move} on interior links use the conditional second moments
+of $B$. By Minkowski and \eqref{eq:sourcebounds} the spatial norms
+$\norm{B\nabla h}_{4/3}$ and $\norm{Bh}_2$ have conditional second
+moments bounded by $C M^2R^2$, with local shifts allowed.
+At distance comparable to $N$ use instead $\norm B_4\le CMN$ and
+the displayed far estimates. This costs $CM R^2/N$ in each norm.
+Use the pointwise far bound in \eqref{eq:sourcebounds} with
+$\norm{B_{\rm tan}}_{3,\partial}\le CMN$. In detail, the wall
+contribution against the other variation $k$ is bounded directly by
+\[
+  C\norm{h}_{\infty,\partial}
+       N\,\norm{B_{\rm tan}}_{3,\partial}\norm{k}_{3,\partial}
+             \le CM R^2 N^{-1}\norm{k}_\nabla .
+\]
+For higher terms use
+$\norm{B^2h}_{4/3}\le\norm B_4\norm{Bh}_2$, and for $J''$
+use \eqref{eq:Jsecond} and $\norm k_2\le CN\norm k_\nabla$.
+The Brascamp--Lieb estimate now proves \eqref{eq:currentbound}.
+
+For a finite list of the prescribed currents, integration by parts
+along $C_Nv_1$ gives
+\begin{equation}\label{eq:wick}
+ \Ec\left[Y_{v_1}\prod_{j=2}^l Y_{v_j}\right]=
+ \sum_{j=2}^l\ip{v_j}{C_Nv_1}\Ec\prod_{i\ne1,j}Y_{v_i}
+            +O_l(MR/b)+\ee .
+\end{equation}
+The error is the covariance of the score with the product, controlled
+by \eqref{eq:currentbound} and the fixed moments. At fixed $l$ this
+is Wick's recursion up to $o(1)$. Replace $C_N$ by the scalar
+infinite-lattice Green kernel on these currents, at cost $O(R^2/N^2)$
+by the counting norm bound $\norm{v}_{\ell^1}\le CR$.
+
+Use \eqref{eq:replace} for each probe. Their conditional colored
+products are used only in the chosen chart. For the invariant squares
+all gauge transformations disappear. In the original measure,
+$\norm{|X_R|}_{L^q}\le C_q R^2$ for fixed $q$ by \eqref{eq:chess}.
+Thus H\"older removes the restriction to the chart and good exteriors
+in any required fixed product of squares. The $o(1)$ estimates in
+\eqref{eq:replace} are in the integrated norm $\norm\cdot_{q,*}$,
+which suffices for this step.
+
+\subsection{The Fourier limit}
+With initial-vertex phases and negative Fourier exponent,
+\[
+       R^{-1}\widehat v_R(p/R)\longrightarrow\widehat j(p).
+\]
+Indeed the transform is the product of the transform of $w_R$ with
+the signed sum along a single square. The two geometric sums divided
+by $R$ give $a(p_1),a(p_2)$ and translations of the reversed sides
+give the factors in \eqref{eq:current}. Repeated summation by parts
+on the samples of $\phi$ gives
+$R^{-1}|\widehat v_R(p/R)|\le C_j(1+|p|)^{-j}$ for each fixed $j$
+on the expanding zone $[-\pi R,\pi R]^3$. At time separation $n$,
+the spatial transform of the scalar Green kernel is
+\[
+   \frac{e^{-|n|\omega(k)}}{2\sinh\omega(k)},\qquad
+   \omega(k)=2\operatorname{arsinh}
+                    \sqrt{\sum_{i=1}^3\sin^2(k_i/2)} .
+\]
+Substitution in the one-dimensional time equation gives the unit
+source at zero. At $k=0$ use local integrability. For $n/R\to t\ge0$,
+$x_R/R\to y$, substitute $k=p/R$. The two currents contribute $R^2$,
+the inverse denominator contributes another $R$ and the volume element
+contributes $R^{-3}$. By $\sinh\omega(k)\ge c|k|$ and rapid decay,
+dominated convergence gives $H_0(t,y)$ for a single color.
+Consequently \eqref{eq:wick} yields
+\begin{equation}\label{eq:covlimit}
+ \E O_R\to D H_0(0,0),\qquad
+ \Cov(O_R(0,0),O_R(n,x_R))\to 2D H_0(t,y)^2 .
+\end{equation}
+The two cross pairings give the factor two. Since $\widehat\phi(0)=1$,
+$\widehat j$ is nonzero on an open set near zero, so $H_0(0,0)>0$.
+
+\subsection{Joint convergence and the gap}
+\begin{proof}[Conclusion of Theorem~\ref{thm:gap}]
+Let $\mu_R$ be the joint probability in $\Psi_R$. For each integer $l\ge0$
+and $x_R/R\to y$,
+\begin{align}
+ \int e^{-lE+\ii p\cdot x_R/R}\,\dd\mu_R(E,p)
+    &=\ip{\Psi_R}{T^{lR}U(x_R)\Psi_R}\nonumber\\
+    &=\frac{\Cov(O_R(0,0),O_R(lR,x_R))}{\Var O_R}
+          \ \longrightarrow\ \frac{H_0(l,y)^2}{H_0(0,0)^2}.
+ \label{eq:joint}
+\end{align}
+Taking $l=0$ and a single unit spatial shift shows
+$\int|k_i|^2\,\dd\mu_R\to0$, since $k_i^2\le(\pi^2/2)(1-\cos k_i)$.
+Thus rounding $Ry$ to $x_R$ has vanishing effect on all these
+transforms. The characteristic functions at $l=0$ give tightness
+and convergence in momentum. The moments at $y=0$ give convergence
+in law of $e^{-E}\in[0,1]$ by polynomial density, with no atom at
+zero in the limit. This gives tightness in energy. Polynomials in
+$e^{-E}$ and Fourier uniqueness identify any subsequential joint
+limit from \eqref{eq:joint}. The independent sum in \eqref{eq:law}
+has these transforms.
+
+The density in \eqref{eq:density} has support $\R^3$ since the Fourier
+factors are analytic and their product is not identically zero.
+For prescribed momentum $p$ the pair $p/2\pm v$ with $v\perp p$
+attains every energy in $[|p|,\infty)$. Equality in the triangle
+inequality requires a collinear pair, a null event. This proves
+the support assertion. In particular $R m_{\lat}\to0$ for every
+$R\to\infty$ with $R=o(Q)$, by the positive probability of every
+small open energy interval and orthogonality to the vacuum.
+
+If $Qm_{\lat}$ were unbounded along a sequence $Q\to\infty$, pass
+to a subsequence on which it tends to infinity. First taking
+$R=\lfloor\sqrt Q\rfloor$ gives $m_{\lat}\to0$ there. Now take
+$R=\lceil1/m_{\lat}\rceil$. This is an allowed sequence with
+$R m_{\lat}\ge1$, a contradiction. Strict positivity at finite $L$
+follows from compactness and simplicity of the top eigenvalue.
+\end{proof}
+
+\begin{corollary}\label{cor:onset}
+Write $F_0=H_0(0,0)$ and let $\mu_R^E$ be the energy marginal.
+The following small-energy weight uses two successive limits.
+\[
+  \lim_{\epsilon\downarrow0}\epsilon^{-8}
+  \lim_{\substack{R\to\infty\\R/Q\to0}}\mu_R^E((0,\epsilon))
+            =\frac{1}{40320\,\pi^4 F_0^2} .
+\]
+\end{corollary}
+\begin{proof}
+For $\theta\in\mathbb S^2$ one has
+$|\widehat j(r\theta)|^2=r^2(1-\theta_3^2)+O(r^4)$ uniformly. Odd
+powers vanish by reality of the current. The integral of the angular
+factor is $8\pi/3$, so $|P_i|$ has density
+$r^3/(6\pi^2 F_0)+O(r^5)$ as $r\downarrow0$. The energy law, being a
+convolution, is absolutely continuous. Since
+$\int_0^1 x^3(1-x)^3\,\dd x=1/140$, its density at energy $E$ is
+$E^7/(5040\pi^4 F_0^2)+O(E^9)$. Apply weak convergence at fixed
+$\epsilon$ and integrate. No estimate uniform down to a varying
+infrared threshold is asserted.
+\end{proof}

@@ -1,0 +1,83 @@
+=== check_free.py ===
+Hodge, projection, coexact, shell, local variance, diagonal errors 2.366e-16 1.110e-16 2.647e-17 4.153e-17 1.138e-16 1.110e-16
+n       n^4 P(n)             3/2 n^8 P(n)^2      quadrature delta
+  2       0.1784434825638       0.0477631147042      1.39e-16
+  4       0.1549814431486       0.0360288715806      2.78e-17
+  8       0.1106870573507       0.0183774369974      9.71e-17
+ 16       0.1033692383350       0.0160277991509      4.86e-16
+ 32       0.1018200347447       0.0155509792131      2.40e-15
+ 64       0.1014451213018       0.0154366689539      6.93e-15
+128       0.1013521202811       0.0154083784282      5.23e-15
+Continuum 0.10132118364233778 0.015398973382026506
+Band leakage bound 0.34422579938847264
+=== check_group.py ===
+Vertices, edges, faces, cubes: 81 216 216 96
+U(1) right derivatives 40 maximum residuals Q, F, S, cube, color 6.029e-12 6.622e-11 8.910e-10 2.334e-15 0.000e+00
+SU(2) right derivatives 40 maximum residuals Q, F, S, cube, color 1.000e-11 7.314e-11 1.025e-10 7.906e-15 1.332e-15
+SU(3) right derivatives 40 maximum residuals Q, F, S, cube, color 1.438e-11 8.041e-11 3.193e-10 1.591e-14 3.553e-15
+=== check_strips.py ===
+orders, edge words, single-step equalities, negative steps 24 48000 86400 43200
+max row count, max column count 6 50
+sample weighted Cauchy inequality 12853502 <= 1657612320
+=== check_rectangles.py ===
+Rectangle cases 576
+Positive, negative swaps 6480 6480
+Largest number of runs in an open factor 5
+Largest planar k_3 sum 52310347/21952000 <= 9
+Open word rejected
+=== check_chains.py ===
+Inverse recursions and marked derivative identities 30
+Linear color diagonal and quadratic entries 12
+Missing quadratic terms detected 4
+Same-color cancellations 12
+=== check_powers.py ===
+Power-window margins at sigma = 0 and sigma = 1/4
+strip correction at a power scale             0    7/40
+chain contraction                             0  29/160
+divergence linear part                        0    7/16
+divergence remainder                          0   27/40
+weighted source derivative                  1/2 149/160
+linear path sum                               1   19/16
+frame variation before square root            0  99/160
+differentiated shell source                 1/2 149/160
+pairing of differentiated field               0  29/160
+leading path derivative                     1/2 149/160
+other path derivatives                      1/2 149/160
+differentiated divergence                     0 109/160
+diagonal Taylor error                         0 107/160
+quadratic pairing term                        0 109/160
+quadratic shell term                          1   23/16
+quartic remainder                           1/2   19/16
+gamma 2/7 sigma 1/4 coarse kappa 1/16 kappa 1/8
+gamma 3/10 sigma 1/6 coarse kappa 1/24 kappa 1/12
+gamma 8/25 sigma 1/16 coarse kappa 1/64 kappa 1/32
+gamma 33/100 sigma 1/66 coarse kappa 1/264 kappa 1/132
+gamma 333/1000 sigma 1/666 coarse kappa 1/2664 kappa 1/1332
+Exponents after division by the target      rho      S    log
+chain contraction                             0      0      0
+divergence Taylor remainder                   0   -1/2      1
+divergence linear part                        0      0   -1/2
+divergence nonlinear part                     0      0   -1/2
+source derivative, kernel change              0   -1/2   -1/2
+source derivative, prefix error               0      0   -1/2
+linear path sum                               0     -1   -1/2
+source path sum                               0   -3/2   -1/2
+residual path term                            0      0      0
+squared source term                           0     -1      0
+differentiated shell source                   1   -1/2    1/2
+spatial summation by parts                    0      0      0
+path with h0                                  1   -1/2   -1/2
+other paths                                   1   -1/2   -1/2
+differentiated input                          3      0      0
+differentiated outer kernel                   2      0      0
+one-block Taylor error                        2   -1/2      0
+two-block Taylor error                        2   -1/2      1
+higher local blocks                           2      0      0
+higher differentiated outputs                 2      0      0
+quadratic local remainder                     2      0      0
+quadratic shell remainder                     1     -1      0
+quartic expansion remainder                   2   -1/2   -3/2
+Rejected unrefined outer kernel               2      0      1
+Rejected uniform bound on all three blocks     2      0      1
+Rejected unprocessed single-face error        1      1     -1
+Rejected exceptional-set error alone         -1     -8      0

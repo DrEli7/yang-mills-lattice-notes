@@ -1,0 +1,190 @@
+\section{Constructing a conditional Coulomb chart}\label{sec:chart}
+Fix $1\le M\le\ell^2$ for all sufficiently large $N$. We assume
+\begin{equation}\label{eq:window}
+             N\le L/8,\qquad MN/b\le c_*
+\end{equation}
+for a sufficiently small constant $c_*$. We specify below how the
+first, then the second, entry event is produced. For now it suffices
+that, with probability at least $1-O(N^{-4A})$, a gauge with
+$U_e=\exp(A_e/b)$ satisfies
+\begin{equation}\label{eq:entry}
+ \norm A_{P,\av}\le c_2 M,\qquad
+ \norm{A_{\rm tan}}_{P,\av}\le c_2 M\quad\text{on each wall}.
+\end{equation}
+The constant $c_2$ is small and fixed. The gauge on boundary vertices
+must be measurable using only the boundary links. All other gauge
+choices may depend on the interior. The two small constants in
+\eqref{eq:window} and \eqref{eq:entry} will be chosen independently
+of $N$. The probability exponent $A$ is chosen before taking limits.
+
+\subsection{Dyadic interpolation}
+On a grid of spacing $s$ use straight products for its links. Suppose
+frames $P_v\in G$ are already given at these vertices. Write
+$a_s(e)=b|P_v U_{vw}P_w^{-1}-I|/s$ for the link $e=(v,w)$ and
+$A_s=\max a_s$. At the corners start with the transported frame from
+one corner along coordinate runs of the full grid. For a vertex of
+the grid of spacing $s/2$, round each midpoint coordinate to the two
+neighboring coarse positions with equal weights. Transport each frame
+so obtained along a prescribed shortest coordinate path to the vertex.
+Average these matrices and project to the nearest point of $G$ in the
+ambient matrix space. At an old vertex this keeps the old frame.
+The projection is smooth in a fixed tube by compactness and smoothness
+of $G$. At distance at most $h$ from $G$ its derivative has norm at most
+$1+Ch$, by the orthogonal differential on $G$. It commutes with left
+and right multiplication by group elements. Define a fixed fallback
+at each vertex separately outside the tube. All paths for vertices
+on a given wall stay on that wall, and the starting corner paths use
+only boundary edges. Consequently the boundary transformation is
+measurable in the required variables, even off the entry event.
+
+For each fine link let $\omega_s$ be a sum of $b|U_{\partial\Box}-I|/s$
+over a fixed bounded list of rectangles in its neighboring cells.
+They arise when reordering at most a fixed number of coordinate runs
+of lengths $s/2$ or $s$. Each interchange uses a single rectangle.
+One may take all such templates from the half-grid in a fixed number of
+neighboring cells, using only templates on a wall for its tangential
+links. Put $W_s=\max\omega_s$. Let $J_s a_s$ take the coarse link on
+the same longitudinal segment and average over transverse midpoint
+roundings. For $s(A_s+W_s)/b$ sufficiently small,
+\begin{equation}\label{eq:interp}
+ a_{s/2}\le J_s a_s+C\omega_s+C(s/b)(A_s+W_s)^2.
+\end{equation}
+To see the coefficient, orient the fine link from a coarse longitudinal
+coordinate to a midpoint. In half of the paired roundings the two
+ends come from the same coarse vertex, and in half they differ by a
+coarse link. Only the latter pay that link's deviation. Before projection
+the difference is thus at most $s(J_s a_s/2+C\omega_s)/b$.
+All terms in either average and the segment connecting the averages
+after transport are within $Cs(A_s+W_s)/b$ of a common frame. This follows
+by joining their coarse origins by at most four coarse steps and
+reordering. The projection bound gives \eqref{eq:interp}.
+
+For each link direction put uniform mass on its longitudinal segments
+and the trapezoidal probability weights in every transverse coordinate
+(half weight at each endpoint). Fine segments push forward to uniform
+coarse segments. Rounding transverse midpoints pushes the trapezoidal
+measure exactly to the corresponding coarse measure. Thus $J_s$ is an
+$\ell^P$ contraction in these probability norms, in the bulk and on
+each wall. At $s=1$ the norms are comparable to the normalized counting
+norms in \eqref{eq:entry}. The comparison is made only at the last step.
+
+\subsection{First entry}
+By \eqref{eq:allrect}, with the requisite high probability,
+\[
+  A_N\le C_A\sqrt\ell,\qquad
+  W_s\le C_A\sqrt\ell(s^{-1/2}+s/N).
+\]
+The first estimate uses a bounded number of corner path interchanges.
+The second sums over dyadic $s$ to $C_A'\sqrt\ell$. If $A_s\le C_0\sqrt\ell$
+at all previous levels, the quadratic terms sum to $C C_0^2 N\ell/b$
+for $C_0$ sufficiently large. Choose $C_0$ first, then impose
+$N\sqrt\ell/b$ sufficiently small. Induction gives the assumed bound at
+every step, and justifies every tube projection. Passing to the small
+logarithms costs a fixed factor. This proves \eqref{eq:entry} with
+$M=C_A''\sqrt\ell$ whenever $b/(N\sqrt\ell)$ is sufficiently large.
+We will only need this entry at $b/N\gtrsim \ell^3$.
+
+\subsection{Fixing the interior gauge}
+Given \eqref{eq:entry}, put $X=0$ on the boundary and transform by
+$\exp(-X_x/b)$ at a vertex $x$. Then
+\begin{equation}\label{eq:gaugetrans}
+ B_e(X)=b\log(e^{-X_x/b}e^{A_e/b} e^{X_y/b})
+       = A_e+(\dd X)_e+\cR_e(X),\qquad e=(x,y).
+\end{equation}
+On a fixed constant times $M$ ball for $\norm{\dd X}_{P,\av}$ we have
+$\norm X_\infty\le CNM$ by \eqref{eq:riesz}. Every individual scaled
+link logarithm is at most $CMN^{4/P}$. The logarithm is evaluated in a
+fixed identity neighborhood by \eqref{eq:window}. Writing its variables
+as $X_x/b$, $(\dd X)_e/b$, $A_e/b$, the derivative in the first vanishes
+when both other variables vanish. The derivative in the second differs
+from identity by at most $CMN/b$. Thus
+\[
+ \norm{\cR(X)-\cR(Y)}_{P,\av}
+     \le C(MN/b)\norm{\dd(X-Y)}_{P,\av}.
+\]
+Indeed the first-variable difference is bounded by
+$C\norm{X-Y}_\infty(\norm A_{P,\av}+
+ \norm{\dd X}_{P,\av}+\norm{\dd Y}_{P,\av})/b$.
+It follows from \eqref{eq:riesz} that
+$\dd X=-\dd G_0\delta(A+\cR(X))$ has a fixed point in the ball.
+Taking $c_2,c_*$ sufficiently small gives
+\begin{equation}\label{eq:innerchart}
+       \delta B=0,\qquad \norm{B}_{P,\av}<M/4
+\end{equation}
+on the free links. Tangential boundary values are unchanged.
+
+In the space $\cH$ define
+$\cK_M=\{B:\sum_{e\ {\rm free}}|B_e|^P<N^4 M^P\}$.
+Two representatives in this set with fixed boundary frames, related by
+a gauge $g$ equal to one on the boundary, must coincide. Indeed
+$\norm{\dd g}_{P,\av}\le CM/b$, so $\norm{g-I}_\infty\le CNM/b$
+by \eqref{eq:riesz} on matrix components. Its small logarithm
+$X=-b\log g$ satisfies $\norm{\dd X}_{P,\av}\le CM$.
+Using the first representative as $A$, both $X$ and zero solve
+the same contractive equation on that larger ball. This argument
+does not require the gauge action on all configurations to admit
+a global section.
+
+Let $D_B X$ be the derivative at zero of \eqref{eq:gaugetrans} with
+$B$ in place of $A$. Put $T_B=D_B-\dd$ and $L_B=\delta D_B$. We have
+\begin{align}
+ (T_B X)_e&=(2b)^{-1}[B_e,X_x+X_y]
+            +O(|B_e|^2/b^2)(|X_x|+|X_y|),\nonumber\\
+ \norm{G_0^{1/2}(L_B-\Delta_0)G_0^{1/2}}_{2\to2}
+       &\le C MN/b .\label{eq:FPsmall}
+\end{align}
+The second bound follows by pairing with $\dd Z$, using
+$\norm B_4\le CMN$ and $\norm X_4\le C\norm{\dd X}_2$ for Dirichlet
+vertices. Consequently $L_B$ is invertible with positive determinant.
+
+\subsection{The chart law}
+Condition on the exterior including the tangential links. Apply the
+chosen boundary frames and a fixed extension to the interior depending
+only on the exterior. The configuration-dependent interior frames used
+to show entry lead to the same slice representative by uniqueness.
+They are never used as a Haar-preserving change of variables. Every
+plaquette touching a free edge lies in the closed box. On the image
+of $\cK_M$ times the internal vertex group the preceding uniqueness
+and \eqref{eq:FPsmall} give a single chart. With respect to Euclidean
+volume in $\cH$ the conditional law restricted to this chart has
+density proportional to $\exp(-\Phi)$, where
+\begin{align}
+ \Phi(B)&=V(B)+J(B),\qquad
+ V(B)=\sum_p b^2 W\left(\prod_{e\in\partial p}^{\to}
+                           \exp(\pm B_e/b)\right),\nonumber\\
+ J(B)&=-\sum_{e\ {\rm free}}\log j(B_e/b)
+          -\log\det(G_0^{1/2} L_B G_0^{1/2}).\label{eq:action}
+\end{align}
+Here $j$ is the exponential-coordinate Haar density with $j(0)=1$.
+Use the prescribed small boundary logarithms on good exteriors.
+To compute the Jacobian at the identity vertex transformation, the
+slice directions give the identity and the other columns are $D_B X$.
+Project them to the orthogonal complement of $\cH$ using the isometry
+$\dd G_0^{1/2}$. The resulting determinant differs from that in
+\eqref{eq:action} by a constant. Haar invariance gives the same volume
+at all other group parameters. The product of link densities remains.
+
+We use $\Ec$ for this normalized restricted conditional law.
+If the entry event fails with probability $O(N^{-4A})$, then outside
+a set of exterior conditions of probability $O(N^{-2A})$ the conditional
+probability of \eqref{eq:innerchart} in the original law is at least
+$1-N^{-2A}$. Call these exteriors good, also requiring the stated
+boundary bounds. By uniqueness the outer part $\norm B_{P,\av}\ge M/4$
+has $\Ec$-probability at most $2N^{-2A}$. A smooth cutoff $\zeta$ in
+$\sum |B_e|^P/(M^PN^4)$ can be taken one through $M/3$ in normalized
+norm and zero from $2M/3$ on. Its first derivatives have polynomial
+bounds and are supported in this rare part.
+
+We write $\ee$ for an error bounded by any preassigned $C_JN^{-J}$
+after choosing $A$ large enough. In particular for constant slice
+directions $h$ and the polynomially bounded tests used below,
+\begin{equation}\label{eq:restrictibp}
+       \Ec\partial_h f=\Ec[f\partial_h\Phi]+\ee.
+\end{equation}
+Insert $\zeta$ before integrating by parts and then remove it. Bounds
+on tests, derivatives and any finite sums used here are polynomial
+in $N$ uniformly in $b$ under \eqref{eq:window}. In $b$ times a loop
+deviation use the sum of its link deviations first. For the action
+multiply out local variations before bounding them. The choice of
+$A$ can depend on the finite list of moments required. We keep $\ee$
+separate from inverse powers of $b$.

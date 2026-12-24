@@ -1,0 +1,121 @@
+\section{Relative boundary conditions and spatial estimates}\label{sec:geometry}
+Let $\Lambda=[0,N]^4\cap\Z^4$ with $N$ a power of two. A free cell
+is one not contained in the boundary. Thus vertices are free only
+in the interior, and normal links reaching the boundary are free.
+For the relative complex set all other entries to zero. The maps
+$\dd,\delta$ below are relative unless otherwise indicated.
+Write
+\[
+ \Delta_0=\delta\dd,\quad \Delta_1=\delta\dd+\dd\delta,\quad
+ G_i=\Delta_i^{-1}\ (i=0,1),\quad \cH=\ker\delta
+ \quad\text{on free links}.
+\]
+On vertices the boundary is Dirichlet. The $i$-link component lives at
+$N$ midpoints longitudinally and $N-1$ interior vertices in each
+transverse coordinate. Its Laplacian is Neumann at the longitudinal
+ends and Dirichlet transversely. This follows by tensoring the interval
+complex, or by cancellation of mixed differences. Denote the collection
+of componentwise nearest differences, including transverse differences
+to the zero values, by $\nabla$. With counting norms
+\begin{gather}
+ \norm{h}_\nabla=\norm{\nabla h}_2=\ip h{\Delta_1 h}^{1/2},
+ \qquad \norm h_2\le CN\norm h_\nabla ,\nonumber\\
+ \Pi=I-\dd G_0\delta,\qquad
+ C_N=G_1-\dd G_0^2\delta=G_1\Pi .\label{eq:CN}
+\end{gather}
+All components have at least one Dirichlet direction. The first matrix
+$\Pi$ is the projection onto $\cH$. The second is the covariance of
+the quadratic form $\norm{\dd h}_2^2$ restricted to $\cH$, extended by
+zero on gradients. Indeed $\Delta_1\dd=\dd\Delta_0$.
+
+\subsection{Kernel and projection estimates}
+For each fixed $j$, $j$ lattice differences in either or both variables
+of $G_0,G_1,C_N$ have kernels bounded by $C_j k_{2+j}$. When the source
+is at least $cN$ from the boundary the difference from the corresponding
+infinite-lattice kernel is bounded by $C_{c,j}N^{-2-j}$. The infinite
+transverse kernel is $C_\infty=\delta\dd\Delta^{-2}$.
+All powers with a singular zero frequency here are defined after
+applying the displayed differences.
+
+For details, the free scalar heat kernel satisfies
+\[
+ |\nabla^j p_t(z)|\le C_{j,A} u^{-4-j}(1+|z|/u)^{-A},
+        \qquad u=1+\sqrt t .
+\]
+For $t\ge1$ rescale frequencies near zero by $\sqrt t$ and integrate
+by parts in the Fourier integral. Away from zero all required derivatives
+decay exponentially. For $t<1$ use the same integral without rescaling.
+Through time $N^2$ sum images of period $2N$ with odd extensions in
+Dirichlet and even extensions in midpoint Neumann directions. For
+an interior source all nonoriginal images have distance at least $cN$.
+All but a bounded number of images have distances growing at least
+proportionally to $N$ times the image index. After time $N^2$ the
+finite sine and cosine bases give $C_j N^{-4-j}e^{-ct/N^2}$.
+Integrate these bounds. In $\dd G_0^2\delta$ use
+$\int_0^\infty t\,\dd e^{-t\Delta_0}\delta\,\dd t$, absorbing the extra
+power of $t$ by two differences. This proves both assertions, including
+mixed differences at valid links.
+
+For the rest of this paper put $P=32$ and set
+$\norm u_{P,\av}=N^{-4/P}\norm u_P$ in the bulk, with $N^{-3/P}$
+on a wall. A fixed multiplicity of components is included in the sum.
+We shall use
+\begin{equation}\label{eq:riesz}
+ \norm{\dd G_0\delta}_{P\to P}\le C,\qquad
+ \norm X_\infty\le CN^{1-4/P}\norm{\dd X}_P\quad(X|_{\partial\Lambda}=0).
+\end{equation}
+The second follows from $X=G_0\delta\dd X$ and the $k_3$ estimate.
+For the first, each block has $\ell^2$ norm at most one and kernels
+bounded by $Ck_4$ with source difference $Ck_5$. Zero pad the missing
+transverse positions to a cube of side $N$. The kernel extends as zero
+there by Dirichlet oddness. Decompose the input at height $\lambda$
+on maximal dyadic subcubes with average absolute value above $\lambda$.
+If the entire cube qualifies the weak $(1,1)$ estimate is trivial.
+Replacing values on those cubes by their averages gives a good part
+bounded by $16\lambda$ and of no larger $\ell^1$ norm. Use the $\ell^2$
+estimate there. On a bad cube of side $s$, subtracting a single kernel
+column costs at most $C\sum_{|z|\ge Cs}s k_5(z)\le C'$ outside a fixed
+enlargement. The total enlarged volume is at most $C\norm u_1/\lambda$.
+This proves uniform weak $(1,1)$, and interpolation and duality give
+\eqref{eq:riesz}.
+
+\subsection{Weighted estimates}
+Fix an interior point $x$ and let $r(z)=1+|z-x|_\infty$. We also use
+the same weights on nearby cells. Local shifts by a bounded distance
+only change the constants. Write
+\[
+       |h|_s=\norm{r^s\nabla h}_2 .
+\]
+For a sufficiently small fixed $\kappa>0$ and $|s|\le\kappa$,
+\begin{equation}\label{eq:hardy}
+ \norm{r^s h}_4+\norm{r^s h}_{3,\partial}
+       +\norm{r^{s-1}h}_2\le C |h|_s,\qquad
+       \norm h_2\le C N^{1-s}|h|_s .
+\end{equation}
+The boundary norm may include a fixed-width collar. Here is a proof.
+For $s=0$ extend a component by zero transversely and by even reflection
+longitudinally, followed by a cutoff on scale $N$. Its full gradient
+norm is controlled by $\norm h_\nabla$ by Poincar\'e. Multilinear
+interpolation and the four-dimensional Sobolev inequality give the
+$\ell^4$ bound. The Euclidean Hardy inequality, obtained by integrating
+$\operatorname{div}((z-x)/|z-x|^2)=2/|z-x|^2$, gives the third term.
+On each unit cube the interpolated $L^2$ and $L^4$ norms are equivalent
+to the vertex norms by finite dimensionality. For the weighted $L^2$
+lower comparison use $|z-x|^{-2}\ge c r(y)^{-2}$ for every vertex $y$
+of the cube. The trace estimate follows by telescoping $|h|^3$ normally
+and using $\norm h_4^2\norm{\nabla h}_2$. Apply these inequalities
+to $r^s h$. The extra gradient term costs $C|s|\norm{r^{s-1}h}_2$
+and can be absorbed. Finally use $\norm{r^{-s}}_4\le CN^{1-s}$.
+
+Choose an isometry $D_0'$ from Euclidean space onto $(\cH,\norm\cdot_\nabla)$.
+For clarity write $D_*=D_0'$ below, so $D_*D_*^*=C_N$.
+Let $Q_*=\nabla D_*$. Then $Q_*^*Q_*=I$ and
+\begin{equation}\label{eq:weightedprojection}
+ \norm{r^s Q_*Q_*^* r^{-s}}_{2\to2}\le C_s\qquad (|s|<2).
+\end{equation}
+Indeed the kernel of $\nabla C_N\nabla^*$ is bounded by $C k_4$.
+On two dyadic annuli $r\asymp 2^i,2^j$ with $|i-j|\ge2$, the
+unweighted block has norm at most $C2^{-2|i-j|}$ by its Hilbert--Schmidt
+norm. On adjacent annuli use the projection norm one. The weighted
+bounds sum geometrically. The collar and its missing edges present no
+extra multiplicity.

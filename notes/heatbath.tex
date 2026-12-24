@@ -1,0 +1,1879 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sph}{\mathbb S^3}
+\newcommand{\lat}{\mathrm{lat}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\id}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\gap}{gap}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\arcosh}{arcosh}
+\begin{document}
+\notetitle{From a four-link heat bath to the Wilson transfer gap in four dimensions}{Heat baths and the transfer gap}
+\begin{abstract}
+We give a computer-assisted argument for quantitative bounds in the
+four-dimensional $\SU(2)$ Wilson model at fixed lattice spacing.
+The heat-bath operator on a single plaquette, conditional on the exterior,
+is reduced to maximal correlations for five partitions of four links.
+A sharp covariance estimate for a tilted sphere and a comparison with
+the product of three links give transfer mass bounds above $0.164$ for
+$0<\beta\le0.60$ and above $0.033$ through $\beta=0.63$.
+The proof uses rational enclosures for the different field lengths.
+We derive uniqueness through $0.63$ and prove separate two-sided
+area bounds for rectangular loops through $0.70$. A finite-size
+criterion remains unverified at weak coupling.
+The estimates do not construct a continuum theory or settle the
+Yang--Mills Millennium Problem.
+\end{abstract}
+
+\section{Model and results}\label{sec:results}
+Choose one orientation for each edge of the unit lattice $\Z^4$,
+with $U_e\in\SU(2)$ and $U_{-e}=U_e^{-1}$ for the reverse orientation.
+For an elementary plaquette $P$ write $U_P$ for its ordered holonomy.
+Take product Haar probability $\nu$ and the law
+\begin{equation}\label{eq:wilson}
+ \dd\mu=\frac{1}{Z}
+  \exp\!\left(\sum_P\beta_P\,\frac{\tr U_P}{2}\right)\dd\nu,
+ \qquad 0\le\beta_P\le b .
+\end{equation}
+We use even periodic lengths of at least four, or a Cartesian product
+of finite integer intervals with all edges between its vertices dynamic.
+In the latter case exterior edges can be fixed arbitrarily. Include all
+plaquettes meeting a dynamic edge. Setting crossing couplings to zero
+implements the free boundary condition.
+
+Let $Q_i$ be conditional expectation given all dynamic links except $i$,
+$h_i=I-Q_i$, and $H=\sum_i h_i$. The gap of $H$ is its spectral
+infimum orthogonal to constants. For homogeneous $\beta_P=\beta>0$,
+the physical transfer operator is normalized to have vacuum eigenvalue
+one. In finite periodic space or in the infinite-volume reflection
+representation of Section~\ref{sec:transfer}, denote it by $K$, and
+denote its unit vacuum by $\Omega$. Put
+\[
+ m_{\lat}=-\log\norm{K|_{\Omega^\perp}} .
+\]
+This is a mass in units of one inverse lattice spacing. The following
+statements include a finite arithmetic step specified in
+Section~\ref{sec:cert}.
+
+\begin{theorem}\label{thm:main}
+For each $b$ in the table, the heat-bath bounds for \eqref{eq:wilson}
+are uniform in volume, couplings and fixed exterior. The associated
+infinite-lattice Gibbs measure is unique. For homogeneous $0<\beta\le b$
+the transfer bounds hold in every allowed finite periodic space with
+infinite time and in the infinite-volume vacuum representation.
+\begin{center}
+\upshape
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$b$ & Conditional face gap $\ge$ & $\gap H\ge$ & $m_{\lat}>$\\
+\midrule
+$0.40$ & $0.922$ & $0.532$ & $0.50$\\
+$0.50$ & $0.875$ & $0.250$ & $0.28$\\
+$0.60$ & $0.848$ & $0.088$ & $0.164$\\
+$0.625$ & $0.836$ & $0.016$ & $0.067$\\
+$0.63$ & $0.834$ & $0.004$ & $0.033$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a centered fundamental spatial plaquette trace with time decay
+rate $m_P$, the excitation satisfies
+\[
+ m_{\lat}\le m_P\le -4\log v+38\beta,\qquad
+ v=\frac{I_2(\beta)}{I_1(\beta)} .
+\]
+Here $I_j$ denotes the modified Bessel function of the first kind.
+\end{theorem}
+
+\begin{theorem}\label{thm:area}
+Take homogeneous couplings $\beta_P=\beta$ with $0<\beta\le0.70$.
+Fix an ordered pair of distinct coordinate axes and any subsequential
+limit of even periodic lattices with all lengths tending to infinity.
+For positive integers $r,n$ let $w(r,n)$ be the expected normalized
+fundamental trace in that limit around a rectangle with sides $r,n$
+along the two axes, respectively. Put $v=I_2(\beta)/I_1(\beta)$ and
+$p_\star=P(\beta)$ as in \eqref{eq:spinrate}.
+Then $6p_\star<1$, $w(r,n)>0$ and
+\[
+ \arcosh\!\left(\frac{1}{2p_\star}-2\right)
+ \le \sigma_{\rm W}
+ :=\lim_{r,n\to\infty}-\frac{\log w(r,n)}{rn}
+ \le -\log v .
+\]
+Moreover $\sigma_{\rm W}=\log(4/\beta)+O(\beta)$ as $\beta\downarrow0$.
+\end{theorem}
+
+Strong-coupling uniqueness and clustering have precedents, including
+the approach in \cite{SZ}. Our aim is to make the constants and the
+passage from a local stochastic operator to a physical spectrum
+checkable. The proof of the loop bound uses a separate estimate on a bipartite
+layer. It requires no uniqueness beyond the range of
+Theorem~\ref{thm:main}. Section~\ref{sec:finite}
+gives a sufficient local condition at general $\beta$. None of the
+fixed intervals above reaches the weak-coupling limit $\beta\to\infty$
+required by the continuum program in \cite{JW}.
+
+\section{The conditional problem on four links}\label{sec:face}
+Set $H_P=\sum_{i\in P,\ i\ {\rm dynamic}}h_i$. The finite-volume
+density has a positive minimum and a finite maximum. Comparing each
+conditional variance by its variational definition as a squared
+distance to the functions independent of the updated coordinate, and
+using the product variance inequality for Haar measure, gives a positive
+finite-volume gap with kernel the constants. This comparison alone is
+volume dependent.
+
+Distinct links share at most one plaquette. Links sharing none are
+conditionally independent given the rest, so their projections commute.
+Each dynamic link occurs in six plaquettes, including those of zero
+coupling. Consequently
+\begin{equation}\label{eq:face}
+ H^2=\sum_P H_P^2-5H+
+     2\!\!\!\!\!\sum_{\{i,j\}\ {\rm sharing\ no\ face}}\!\!\!\!\! h_i h_j
+ \ \ge\ \sum_P H_P^2-5H .
+\end{equation}
+In a vertex box, two dynamic edges of one plaquette imply at least
+three interior vertices. The product structure of the box then includes
+the fourth. A plaquette thus has zero, one or four dynamic edges.
+For one, $H_P^2=H_P$. If every conditional four-link gap is at least
+$h\le1$, integrating the conditional inequality $H_P^2\ge h H_P$
+and applying the spectral theorem gives
+\begin{equation}\label{eq:gap}
+ H^2\ge(6h-5)H,\qquad \gap H\ge 6h-5 .
+\end{equation}
+
+Identify $\SU(2)$ with the unit quaternions $\sph$, so
+$\tr U/2=\Re U$. Left and right multiplication and inversion are real
+orthogonal transformations. Orient the four links around a given face
+and condition on the rest. Each of the five other faces at a link
+contributes a linear field of length at most $b$ on that link alone.
+The resulting law has the form
+\begin{equation}\label{eq:four}
+ \dd\mu_\square\ \propto\
+ e^{\alpha\Re(x_1x_2x_3x_4)}\prod_{i=1}^4\dd\nu_{a_i}(x_i),\qquad
+ \dd\nu_a(x)=\frac{e^{a\cdot x}}{C(|a|)}\dd\nu(x),
+\end{equation}
+where $0\le\alpha\le b$, $|a_i|\le5b$ and $C(t)=2I_1(t)/t$ with
+$C(0)=1$. Here $\nu$ on a single link is normalized surface area.
+We allow arbitrary field directions and lengths in these ranges.
+
+For the local estimates work with real $L^2$ spaces. All operator
+bounds extend to the complex spaces by complexification. Write
+$P_A f=\E[f\mid (x_i)_{i\in A}]$ and abbreviate $P_{\{i,j\}}=P_{ij}$.
+The projection $Q_i$ retains the complementary triple. Maximal
+correlation $\rho(X,Y)$ is the norm of conditional expectation between
+the two centered $L^2$ spaces, equivalently the supremum of
+$|\E f(X)g(Y)|$ for centered unit functions. Every bound conditional on
+fixed links will be uniform in their values.
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Retained sizes $(k,l)$ & Fixed links & Integrated links $z$ &
+Bound & At $b=0.57$\\
+\midrule
+$(1,1)$ & $2$ & $0$ & $p$ & $0.57/\sqrt{12}$\\
+$(1,1)$ & $1$ & $1$ & $q$ & $0.07860$\\
+$(1,1)$ & $0$ & $2$ & $r$ with \eqref{eq:r} & $0.03735$\\
+$(1,2)$ & $0$ & $1$ & $s$ & $0.07940$\\
+$(1,3)$ & $0$ & $0$ & $t$ & $0.15580$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table allows all choices and orders of the indicated groups.
+The letter $t$ will also serve as a field length when used as the
+argument of a scalar function. Define
+\[
+ s_n(t)=I_{n+1}(t)/I_1(t),\quad r_j(t)=I_{j+1}(t)/I_j(t)
+ \quad(j\ge1),\quad s_0=1,\quad s_n(0)=0\quad(n\ge1).
+\]
+Choose a rational upper bound $U$ for $s_1(5b)$ as in
+Section~\ref{sec:cert}. For $0\le\eta\le1/2$ put
+$u_i=s_1(|a_i|)/U$ and $w_i^2=1-\eta u_i^2$. The weighted entry means
+\begin{equation}\label{eq:r}
+ \rho(x_i,x_j)\le r\,u_k u_l\,\frac{w_iw_j}{1-\eta},
+ \qquad \{i,j,k,l\}=\{1,2,3,4\}.
+\end{equation}
+
+\section{Conditional correlation of two links}\label{sec:pair}
+For $t=|a|$, $\E_{\nu_a}x=s_1(t)a/t$ and
+$\Cov_{\nu_a}(x)=\nabla^2\log C(|a|)$. The transverse eigenvalue is
+$s_1(t)/t$ and the axial eigenvalue is $s_1'(t)$. The Bessel integral
+and recurrence give
+\begin{equation}\label{eq:bess}
+ r_j(t)=
+ \frac{\int_{-1}^1 u e^{tu}(1-u^2)^{j-1/2}\dd u}
+      {\int_{-1}^1 e^{tu}(1-u^2)^{j-1/2}\dd u}
+ =\frac{t}{2(j+1)+t r_{j+1}(t)} .
+\end{equation}
+The first expression is increasing in $t$ since its derivative is a
+variance. Symmetrizing shows that it averages
+$|u|\tanh(t|u|)$, so increasing $j$ lowers it by reweighting toward
+zero. Thus $s_1(t)/t=1/(4+t r_2(t))$ decreases and dominates the axial
+eigenvalue, with common limit $1/4$ at zero.
+
+\begin{lemma}\label{lem:poincare}
+On the unit three-sphere,
+$\lambda(t)\Var_{\nu_a}f\le\E_{\nu_a}|\nabla f|^2$ holds with
+$\lambda(t)=3$ for all $t=|a|\ge0$. One may take
+$\lambda(t)=3+0.108t^2$ on $0\le t\le18/5$.
+\end{lemma}
+\begin{proof}
+Write $u$ for the axial coordinate and $D=1-u^2$. The weighted
+Laplacian is
+\[
+ L=D\partial_u^2+(tD-3u)\partial_u+D^{-1}\Delta_{\mathbb S^2}.
+\]
+For a nonconstant angular mode it suffices to use the lowest
+eigenvalue $2$ of $-\Delta_{\mathbb S^2}$ on that space. For the
+resulting radial operator $-L_1$ use the positive comparison function
+$\sqrt D\,\exp(-ctu+\delta t^2u^2)$ with $c=1/5$.
+For a nonconstant radial eigenfunction differentiate its equation.
+Its derivative $g$ solves
+\[
+ -Dg''+(5u-tD)g'+(3+2tu)g=\lambda g .
+\]
+This operator is symmetric in weight $D^{3/2}e^{tu}$. Here use
+$\exp(-ctu+\delta t^2u^2)$ with $c=2/5$. In both cases the operator
+applied to its positive comparison function divided by that function is
+\[
+ 3+t^2\big[(c-c^2-2\delta)D+10\delta u^2
+       -(2-4c)\delta tuD-4\delta^2 t^2 u^2 D\big].
+\]
+Such a quotient bounds the bottom of the corresponding quadratic
+form from below by its infimum. Indeed, writing a test function as
+the comparison function times a ratio leaves the integral of the
+squared derivative of the ratio with a nonnegative weight.
+Boundary terms vanish since smooth nonconstant angular modes are
+$O(\sqrt D)$ and smooth radial eigenfunctions have bounded derivatives
+at the poles. The compact elliptic eigenfunction expansion suffices.
+
+Take $\delta=0$ for the first assertion. For $\delta=1/75$ the first
+two terms in brackets sum to at least $2/15$. Since
+$|u|D\le 2/(3\sqrt3)<0.39$ and $u^2 D\le1/4$, the bracket is at least
+\[
+ 2/15-(6/375)(18/5)(0.39)-(18/5)^2/75^2>0.108 .
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:pair}
+Conditional on the other two links in \eqref{eq:four}, one may take
+$p=b/\sqrt{12}$ even without an upper bound on the external lengths.
+For $b=3/5$ and external lengths in $[0,3]$ bounded below, respectively,
+by $A,C$ with $A\le C$, a further bound is
+\begin{equation}\label{eq:grad}
+ p_{\rm gr}(A,C)=
+ \frac{b}{\sqrt{(3+0.108 v_0^2)
+ (4+u_0^2/(6+u_0^2/8))}},\qquad
+ v_0=(A-b)_+,\quad u_0=(C-b)_+ .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Orthogonal changes of variables give a density proportional to
+$\exp(a\cdot x+c\cdot y+\alpha x\cdot y)$. Write
+$Tf(x)=\E[f(y)\mid x]$. Differentiating in any unit tangent direction
+and applying conditional Cauchy--Schwarz yields
+\[
+ |\nabla Tf(x)|^2\le \alpha^2 V_y\Var(f\mid x),
+ \qquad V_y\ge\sup_x\norm{\Cov(y\mid x)} .
+\]
+Apply Lemma~\ref{lem:poincare} to $x\mid y$ with uniform constant
+$\lambda_x$ and average over $y$. Then
+\[
+ \norm{Tf}^2-\norm{T^*Tf}^2
+ \le\frac{\alpha^2 V_y}{\lambda_x}(\norm f^2-\norm{Tf}^2).
+\]
+The smooth kernel is compact, and equality of two functions of
+separate arguments almost surely forces both constant by strict
+positivity. Thus the top centered singular value is below one.
+Using a corresponding singular vector and cancelling the common
+factor proves $\rho\le\alpha\sqrt{V_y/\lambda_x}$. Always
+$V_y\le1/4$ and $\lambda_x\ge3$. For the refinement both conditional
+field lengths are at most $18/5$ and at least $v_0,u_0$, respectively.
+Use \eqref{eq:bess} twice to get
+$r_2(u_0)\ge u_0/(6+u_0^2/8)$ and apply the stronger Poincar\'e bound.
+\end{proof}
+
+\subsection{A sharp Lipschitz estimate on the tilted sphere}
+Use Euclidean chord distance and put
+\[
+   \kappa(t)=r_1(t)/t,\qquad l(t)=r_2(t)/t,\qquad
+   \kappa(0)=1/4,\quad l(0)=1/6 .
+\]
+Both functions decrease. In particular $1/l=6+t r_3\le 6+t r_2
+=2+1/\kappa$ by \eqref{eq:bess}.
+
+\begin{lemma}\label{lem:chord}
+For every $h\in\R^4$, $t=|h|$, and unit vector $v$,
+\begin{equation}\label{eq:chord}
+ \left|\Cov_{\nu_h}(f,v\cdot x)\right|
+           \le \kappa(t)\operatorname{Lip}(f).
+\end{equation}
+Equality is attained by $f(x)=v\cdot x$ when $v\perp h$.
+\end{lemma}
+\begin{proof}
+Write $S$ and $B$ for expectation on the sphere and solid unit ball
+tilted by $e^{h\cdot x}$ and $e^{h\cdot z}$, respectively. The latter
+is the projection onto the first four coordinates of the tilted
+surface measure on $\mathbb S^5$ with parameter $(h,0,0)$. Indeed
+$(z,\sqrt{1-|z|^2}\cos\phi,\sqrt{1-|z|^2}\sin\phi)$ has area element
+$\mathrm dz\,\mathrm d\phi$. Its radial and angular factors cancel.
+The axial density is proportional to $e^{tu}(1-u^2)^{3/2}$. With
+$l=l(t)$, $\kappa=\kappa(t)$ and $s=r_2'(t)$,
+\[
+   S x=\kappa h,\qquad Bz=l h,\qquad B|z|^2=1-2l,\quad
+   \Cov_B(v\cdot z,h\cdot z)=(v\cdot h)s .
+\]
+For the third identity each omitted coordinate has second
+moment $l$ by transverse differentiation of the log normalizer.
+
+We need only a radial Poincar\'e bound for the tilted five-sphere.
+Its radial generator is $D\partial_u^2+(tD-5u)\partial_u$ with
+$D=1-u^2$. Differentiation gives the symmetric operator
+\[
+       -D\partial_u^2+(7u-tD)\partial_u+5+2tu
+\]
+in weight $D^{5/2}e^{tu}$. The positive comparison function
+$e^{-2tu/7}$ gives quotient $5+10t^2D/49$. For $t>0$ a second
+comparison function is $z_0^{-2}$ with $z_0=1+u+1/(2t)$.
+The corresponding quotient is
+\[
+   5+2t-\frac{14u+(1-u)}{z_0}-\frac{6D}{z_0^2}
+   \ \ge\ 5+2t-\frac{7(1+u)}{z_0}\ \ge\ 2t-2 .
+\]
+Use the same endpoint argument as in Lemma~\ref{lem:poincare}.
+The radial gap is at least $\lambda=\max(5,2t-2)$, which is at
+least $t$ and hence at least $\kappa t^2$. For any smooth $g$
+on the ball, first average its lift over rotations fixing the axis.
+This preserves its covariance with the axial coordinate and cannot
+increase the Dirichlet integral, by Jensen. The tangential gradient
+of the lift is bounded by the Euclidean gradient of $g$. Consequently
+\begin{equation}\label{eq:ballcov}
+ |\Cov_B(g,h\cdot z)|\le
+           t\sqrt{s/\lambda}\big(B|\nabla g|^2\big)^{1/2}.
+\end{equation}
+At $t=0$ the covariance is zero.
+
+Take a real $1$-Lipschitz $f$. Extend it by
+$\inf_{x\in\sph}(f(x)+|x-z|)$ and mollify. These smooth functions
+have $|\nabla f|\le1$ and converge uniformly on the closed ball.
+It suffices to work with such a smooth function. Put $a=v\cdot h$.
+The tilted ball volume divided by the tilted boundary area is
+$\kappa$, by the divergence theorem applied to $v e^{h\cdot z}$
+with $v$ parallel to a nonzero $h$, and by continuity at zero.
+Using $vf e^{h\cdot z}$ and $zf e^{h\cdot z}$ next gives
+\[
+  S[(v\cdot x)f]=\kappa B[v\cdot\nabla f+a f],\qquad
+  Sf=\kappa B[z\cdot\nabla f+(4+h\cdot z)f].
+\]
+Since $\kappa(4+t^2 l)=1$, centering gives
+\[
+ \Cov_S(f,v\cdot x)
+   =\kappa B[(v-\kappa a z)\cdot\nabla f]
+         -\kappa^2a\Cov_B(f,h\cdot z).
+\]
+Set $g=f-v\cdot z$ and $U^2=B|\nabla g|^2$.
+Then $v\cdot\nabla f\le1-|\nabla g|^2/2$.
+Substitute $g+v\cdot z$ in the terms multiplied by $a$ and apply
+\eqref{eq:ballcov} and Cauchy--Schwarz to get
+\begin{align*}
+ \Cov_S(f,v\cdot x)
+ &\le\kappa-\kappa^2a^2(l+s)-\tfrac12\kappa U^2
+      +\kappa^2|a| U\left(\sqrt{1-2l}+t\sqrt{s/\lambda}\right)\\
+ &\le\kappa+\kappa^2a^2\left[
+       \kappa(1-2l)-l+(\kappa t^2/\lambda-1)s\right]\le\kappa .
+\end{align*}
+The second line completes the square in $U$ and uses
+$(x+y)^2\le2(x^2+y^2)$. The last sign follows from
+$1/l\le 2+1/\kappa$ and $\lambda\ge\kappa t^2$.
+Apply the same argument to $-f$. The transverse covariance computed
+above proves sharpness.
+\end{proof}
+
+\begin{corollary}\label{cor:sharp}
+With the conditional pair of Lemma~\ref{lem:pair}, and lower bounds
+$A,C$ on the lengths of the external fields, one can take
+\begin{equation}\label{eq:sharp}
+ p=\min\left\{1,\ b\sqrt{\kappa((A-b)_+)\kappa((C-b)_+)}\right\}.
+\end{equation}
+In particular $b/4$ is a uniform bound on the correlation.
+\end{corollary}
+\begin{proof}
+Write $Tf(x)=\E_{\nu_{c+\alpha x}} f$ as in Lemma~\ref{lem:pair}.
+Differentiate the expectation in the field along the straight
+segment joining $c+\alpha x$ and $c+\alpha x'$. Every point of the
+segment has norm at least $(C-b)_+$. By \eqref{eq:chord},
+$\operatorname{Lip}(Tf)\le b\kappa((C-b)_+)\operatorname{Lip}(f)$.
+There is a symmetric estimate for $T^*$ with $A$ in place of $C$.
+If the centered norm $\rho$ is positive, a top singular vector
+$f$ satisfies $T^*Tf=\rho^2 f$. It has a smooth representative
+because the kernels are smooth with positive marginal densities.
+The identity holds everywhere by full support. Thus the Lipschitz
+seminorm of $f$ is finite and positive. Apply both estimates and
+cancel this seminorm.
+\end{proof}
+
+\section{From five correlations to a face gap}\label{sec:schur}
+\subsection{The single-link space}
+Inside $L^2_0(\mu_\square)$ let $\cA$ be sums of centered
+single-link functions and $\cB=\cA^\perp$. For $F=\sum_i f_i(x_i)$
+normalize $\sum_i\norm{f_i}^2=1$ and put $c=\norm F^2-1$.
+The matrix of the bounds \eqref{eq:r} with zero diagonal gives
+$|c|\le c_*=3r$ by Schur's test against the positive vector $w$.
+Indeed, after division by $w_i$ each row sum is $r/(1-\eta)$ times
+\[
+ (1-\eta x^2)yz+(1-\eta y^2)xz+(1-\eta z^2)xy
+\]
+for the other three normalized lengths. Its derivative in $x$ is
+$y+z-\eta yz(2x+y+z)\ge0$ on the unit cube, and likewise in the
+other coordinates. In particular $3r<1$ makes $\cA$ closed and the
+sum representation unique by the resulting two-sided norm bound.
+
+There is a refinement when one length, say $u_1$, is at most $x$.
+Put
+\begin{equation}\label{eq:schur}
+ Y_0=\frac1{1-\eta},\quad g(x)=Y_0(1-\eta x^2)+2x,\quad
+ \lambda(x)=\frac{g(x)-Y_0+\sqrt{(g(x)-Y_0)^2+12Y_0}}{2}.
+\end{equation}
+After scaling by $w$, rows other than the first sum to at most $rg(x)$
+and their first entry is at most $rY_0$. Since $g(x)\le3$,
+$\lambda(x)\le3$. Multiply the first component of the test vector
+by $3/\lambda(x)$. The new first row sum is at most $r\lambda(x)$
+and the others at most $r[g(x)+(3/\lambda(x)-1)Y_0]=r\lambda(x)$.
+Thus we may use $c_*=r\lambda(x)$.
+
+\subsection{The complementary space}
+Let $G\in\cB$ have unit norm. Set
+\[
+ \mathcal L=\sum_i Q_i=4I-H_P,\qquad
+ S=\ip G{\mathcal L G}=\sum_i\norm{Q_i G}^2,\qquad
+ R_2=\sum_{i<j}\norm{P_{ij}G}^2 .
+\]
+When the pair $i,j$ has complement $k,l$, subtract $P_{kl}G$
+from $Q_iG$ and $Q_jG$ and use $p$ conditionally on $x_k,x_l$.
+This gives
+\[
+ 2\ip{Q_iG}{Q_jG}
+ \le p(\norm{Q_iG}^2+\norm{Q_jG}^2)+2(1-p)\norm{P_{kl}G}^2,
+ \quad
+ S^2\le\norm{\mathcal L G}^2\le (1+3p)S+2(1-p)R_2 .
+\]
+We give two estimates for $R_2$ so the different numerical arguments
+can be checked separately.
+
+For the first, maximal correlation between disjoint pairs is at most
+$w_*=\sqrt{s^2+q^2+p^2}$. Indeed, project a centered function of
+$x_1,x_2$ first onto $x_3$, then onto $x_3,x_4$. The first projection
+costs at most $s$ in norm. Given $x_3$, the second increment uses
+the conditional correlation of $x_4$ with $(x_1,x_2)$. For the
+adjoint direction, reveal $x_1$ then $x_2$ to a centered function
+of $x_4$. The two orthogonal increments have squared norms at most
+$q^2$ and $p^2$ times its squared norm, using conditional centering
+at each step. Averaging proves the claim. Each $P_{ij}G$ is centered
+given either coordinate. Distinct intersecting pairs therefore use
+$q$ given their shared link. Each pair has four intersecting pairs
+and one disjoint pair, so
+\[
+ R_2^2\le\norm{\sum_{i<j}P_{ij}G}^2\le(1+4q+w_*)R_2 .
+\]
+Solving the preceding quadratic for $S$ proves
+\begin{equation}\label{eq:gamma1}
+ \ip G{H_P G}\ge\gamma,\qquad
+ \gamma=4-\tfrac12\left(z_0+\sqrt{z_0^2+8(1-p)(1+4q+w_*)}\right),
+ \quad z_0=1+3p .
+\end{equation}
+
+For the second estimate, sum over the three pairs avoiding $i$ and
+write $R_i'$ for the corresponding sum of squared norms. All three
+pairs intersect. The sum of these projections has norm at most
+$\sqrt{(1+2q)R_i'}$ and lies in the range of $Q_i$. Its inner
+product with $Q_iG$ equals $R_i'$, hence
+$R_i'\le(1+2q)\norm{Q_iG}^2$. Summing gives
+$2R_2\le(1+2q)S$. Thus
+\begin{equation}\label{eq:gamma2}
+ \norm{\mathcal L G}^2\le aS,\qquad
+ a=2+2p+2q(1-p),\qquad \gamma=4-a .
+\end{equation}
+Retaining the projection onto $F$ improves this estimate. Put
+$y=|\ip F{\mathcal L G}|$. Since $F\perp G$,
+$S^2+y^2/(1+c)\le aS$, in particular $S\le a$ and
+\begin{equation}\label{eq:improved}
+ \ip G{H_P G}\ge\gamma+\frac{y^2}{a(1+c)} .
+\end{equation}
+
+\subsection{A signed estimate for the mixed term}
+Let $R_i=Q_i f_i$, $R=\sum_i R_i$, and $d=\sum_i\norm{R_i}^2\le t^2$.
+Then
+\[
+ H_P F=F-R,\quad \ip F R=c+d,\quad \ip F{H_P F}=1-d,\quad
+ y=|\ip R G| .
+\]
+For two links $i,j$ condition on the other pair $Y$. Write
+$b_i=\E[f_i\mid Y]$, $a'_i=f_i-b_i$ and similarly for $j$.
+On the conditional centered spaces let $T$ map functions of $x_i$
+to functions of $x_j$ by conditional expectation. Then
+\[
+ R_i-b_i=T a'_i,\qquad R_j-b_j=T^*a'_j,\qquad
+ \ip{R_i-b_i}{R_j-b_j}_{Y}=\ip{TT^*T a'_i}{a'_j}_{Y}.
+\]
+Also $\ip{a'_i}{a'_j}_{Y}=\ip{T a'_i}{a'_j}_{Y}$. For
+$\theta=3p^2/4$ we have
+$\max_{0\le x\le p}|x^3-\theta x|=p^3/4$. The polar decomposition
+therefore bounds $\norm{TT^*T-\theta T}$ by $p^3/4$. Average and use
+$\norm{b_i}\le s\norm{f_i}$ to get
+\[
+ \ip{R_i}{R_j}\le\theta\ip{f_i}{f_j}
+     +\big[(1-\theta)s^2+p^3/4\big]\norm{f_i}\norm{f_j}.
+\]
+Summing over pairs and removing the component of $R$ along $F$ gives
+\begin{equation}\label{eq:loss}
+ y^2\le D(c,d):=d+\theta c+3(1-\theta)s^2+3p^3/4
+                 -\frac{(c+d)^2}{1+c}.
+\end{equation}
+
+\subsection{The scalar test}
+Fix a proposed $h$, put $d_*=t^2$, and let $e(c,d)=1-h(1+c)-d$.
+Require $e(c_*,d_*)>0$ and $\gamma>h$. For the first estimate
+\eqref{eq:gamma1} put $\kappa=1$. For \eqref{eq:improved} put
+\[
+ \kappa=1-\frac{e(c_*,d_*)}{a(1+c_*)},
+\]
+which is checked positive. The determinant of the form of $H_P-hI$
+on $F,G$ is bounded below by
+\begin{equation}\label{eq:test}
+ B(c,d)=e(c,d)(\gamma-h)-\kappa D(c,d).
+\end{equation}
+Indeed the mixed term costs $y^2$ in the determinant and in the
+second estimate $1-e(c,d)/(a(1+c))\le\kappa$. This argument uses
+only forms on the two spaces and requires no invariance of either.
+The derivatives of $B$ are
+\begin{align*}
+ \partial_c B&=-h(\gamma-h)+\kappa\left(1-\theta-\frac{(1-d)^2}{(1+c)^2}\right),\\
+ \partial_d B&=-(\gamma-h)+\kappa\left(\frac{2(c+d)}{1+c}-1\right).
+\end{align*}
+Both are maximized at $(c_*,d_*)$ on $|c|\le c_*<1$, $0\le d\le d_*<1$.
+Checking their negativity and $B>0$ at that corner proves the claimed
+gap. Pure components follow directly from their diagonal estimates.
+
+\subsection{Retaining the four separate field lengths}\label{sec:mixed}
+For the final certificates write $L_i=|a_i|$, $m_*=\min_i L_i$ and
+$X_i=\norm{f_i}$, so $\sum_i X_i^2=1$. Use common caps $p,q$
+and, for each singleton $i$, bounds $s_i$ for its correlation with
+any disjoint pair and $\sqrt{d_i}$ for its correlation with the
+complementary triple. We retain the sign of $c$ in \eqref{eq:loss}
+and use its upper bounds only after a linear estimate.
+
+First let $c_0=r\lambda(x)$ be the bound from \eqref{eq:schur} for
+$x\ge s_1(m_*)/U$, $x\le1$. A second Schur estimate is
+\begin{equation}\label{eq:separate}
+ |c|\le\sum_i H_i X_i^2,\qquad
+ H_i=\frac{3r(1-\eta u_i^2)}{(1-\eta)(3-2u_i)} .
+\end{equation}
+Indeed, use the positive test vector $v_i=(3-2u_i)/w_i$ for the
+matrix in \eqref{eq:r}. For the other three normalized lengths
+$z_1,z_2,z_3$,
+\[
+ \sum_{\rm cyclic}(3-2z_1)z_2z_3
+ =3(z_1z_2+z_2z_3+z_3z_1-2z_1z_2z_3)\le3 ,
+\]
+since each partial derivative is nonnegative on the unit cube.
+Hence the $i$th scaled row sum is at most $H_i$. Applying
+$2X_iX_j\le X_i^2v_j/v_i+X_j^2v_i/v_j$ proves
+\eqref{eq:separate}. For any $0\le\tau\le1$ we now have
+\[
+ c\le\sum_i C_i X_i^2,\quad C_i=(1-\tau)c_0+\tau H_i,\qquad
+ d\le\sum_i d_i X_i^2 .
+\]
+
+In the proof of \eqref{eq:loss}, the term from $b_i,b_j$ now
+uses $s_i s_j X_i X_j$. Since
+$2\sum_{i<j}s_i s_j X_i X_j\le3\sum_i s_i^2 X_i^2$, the same
+argument gives
+\[
+ y^2\le d+\theta c+3(1-\theta)\sum_i s_i^2 X_i^2+
+                  3p^3/4-\frac{(c+d)^2}{1+c}.
+\]
+Choose $d_0\ge\max_i d_i$ and use \eqref{eq:gamma2} with the
+common caps. Require $\gamma>h>5/6$, $c_0<1$ and
+\[
+ \delta=1-h(1+c_0)-d_0>0,\qquad
+ k=1-\frac{\delta}{a(1+c_0)}\in(0,1).
+\]
+By \eqref{eq:improved} the determinant is at least
+$e(c,d)(\gamma-h)-k y^2$, since $e(c,d)\ge\delta$ and
+$0<1+c\le1+c_0$. For a number $\xi$, use
+$(c+d)^2/(1+c)\ge2\xi(c+d)-\xi^2(1+c)$ and put
+\begin{align*}
+ A_c&=h(\gamma-h)+k(\theta-2\xi+\xi^2),\\
+ A_d&=\gamma-h+k(1-2\xi),\qquad A_s=3k(1-\theta).
+\end{align*}
+If these coefficients are positive, substitution bounds the
+determinant below by $\sum_i X_i^2 B_i$, where
+\begin{equation}\label{eq:mixed}
+ B_i=(1-h)(\gamma-h)-k(3p^3/4+\xi^2)
+                 -A_c C_i-A_d d_i-A_s s_i^2 .
+\end{equation}
+It thus suffices to check the sign conditions and $B_i>0$ for
+each admissible pair $(m_*,L_i)$. The common $p,q$ are chosen
+before applying the cubic approximation and the complementary
+space estimate. This avoids any monotonicity assumption on the
+final determinant as a function of these caps.
+
+\section{Harmonic estimates for the correlations}\label{sec:harmonics}
+\subsection{Reduction to two products}
+Write $\phi_n$ for a column of all real degree-$n$ spherical harmonics
+on $\sph$, orthonormal in Haar probability. With $d_n=n+1$, the
+addition formula reads
+\[
+ \phi_n(x)\cdot\phi_n(y)=d_n U_n(x\cdot y),\qquad
+ U_n(\cos\vartheta)=\frac{\sin((n+1)\vartheta)}{\sin\vartheta},
+ \qquad |\phi_n(x)|=d_n .
+\]
+Indeed the rotation-invariant reproducing kernel is the zonal
+harmonic $U_n$ times a constant, fixed on the diagonal by dimension
+$d_n^2$. The functions $U_n(\Re x)$ are the irreducible characters
+of $\SU(2)$. We can use
+$\phi_1(x)=2x$ and $\phi_2(x)=\sqrt{12}(xx^{\mathsf T}-I/4)$,
+the latter in the traceless real symmetric matrices with Frobenius
+inner product. Integration against the axial measure
+$(2/\pi)\sin^2\vartheta\dd\vartheta$ gives
+$\E_{\nu_a}\phi_n=s_n(|a|)\phi_n(a/|a|)$, with an arbitrary axis for
+zero field. For example the character integral at the field axis is
+$(I_n-I_{n+2})/C=d_n s_n$ by recurrence.
+
+Under $\nu_a$, a spin is a fixed unit quaternion times a random
+quaternion with conjugation-invariant law. Its central factor has
+degree-$n$ representation average $s_n(|a|)I$. Moving such a factor
+past another independent quaternion preserves its central law and
+independence by conditioning on that quaternion. In each row of the
+table in Section~\ref{sec:face}, absorb fixed links, move the central
+parts of the integrated links together, and average them. The
+singleton retained group makes the other retained group consecutive
+in cyclic order after these operations. Therefore we obtain two
+products $X,Y$, with one inverted as needed, and a joint density
+proportional to the following kernel relative to independent prior
+laws $\nu_X,\nu_Y$. It is given by
+\begin{equation}\label{eq:kernel}
+ K(X,Y)=1+\sum_{n\ge1}\lambda_n\phi_n(X)\cdot\phi_n(Y),\qquad
+ \lambda_n=s_n(\alpha)\!\prod_{i\ {\rm integrated}}\!s_n(|a_i|).
+\end{equation}
+Here and through Section~\ref{sec:cert}, $K$ denotes this local kernel.
+The priors are axial about some unit vectors, with coefficients
+$x_n=\prod_{i\in X}s_n(|a_i|)$ and similarly $y_n$ for $Y$. This
+follows from the scalar representation averages under convolution.
+Conditionally on the products the original groups retain their own
+prior conditional laws independently. Projecting both functions onto
+the products contracts their norms, so the full maximal correlation
+equals that for $X,Y$. If $\lambda_1=0$ the kernel is constant.
+The series converge absolutely and uniformly by \eqref{eq:bess}.
+
+\subsection{Centering and a directional bound}
+Assume $\lambda_1>0$. In the direct sum of harmonic spaces put
+$\Phi=\bigoplus_{n\ge1}\sqrt{\lambda_n}\phi_n$,
+$m_X=\E_{\nu_X}\Phi$, $m_Y=\E_{\nu_Y}\Phi$ and
+\[
+ K_X=1+\Phi(X)\cdot m_Y,\quad K_Y=1+\Phi(Y)\cdot m_X,\quad
+ Z=1+m_X\cdot m_Y,\quad B_0=I+m_Y m_X^{\mathsf T}.
+\]
+The actual $X$ marginal has density $K_X/Z$. The rank-one inverse
+formula gives the exact identity
+\begin{equation}\label{eq:center}
+ K-K_XK_Y/Z=(\Phi(X)-m_X)^{\mathsf T}B_0^{-1}(\Phi(Y)-m_Y).
+\end{equation}
+Define
+\[
+ G_X=\int\frac{(\Phi-m_X)(\Phi-m_X)^{\mathsf T}}{K_X}\dd\nu_X,
+ \qquad M_X^2=\norm{m_X}^2=\sum_{n\ge1}d_n^2\lambda_n x_n^2 ,
+\]
+and analogously $G_Y,M_Y$. Set $\rho_0=M_XM_Y<1$ and
+$L=(1-\rho_0)^{-1}$. For functions centered under the actual
+marginals, the subtracted product in \eqref{eq:center} contributes
+zero. By Cauchy--Schwarz, for a unit such function $f$,
+$u=\int f(\Phi-m_X)\dd\nu_X$ satisfies
+$|v^{\mathsf T}u|^2\le Z v^{\mathsf T}G_Xv$ for any vector $v$.
+Hence the two factors $\sqrt Z$ cancel the joint normalization, and
+$\norm{B_0^{-1}}\le L$ implies
+\begin{equation}\label{eq:scalar}
+ \rho(X,Y)\le L\sqrt{\norm{G_X}\norm{G_Y}}.
+\end{equation}
+
+For a second bound, when $\rho_0>0$ let $x=m_X/M_X$, $y=m_Y/M_Y$,
+$W_X=I+(L-1)xx^{\mathsf T}$ and $W_Y=I+(L-1)yy^{\mathsf T}$.
+A direct expansion gives
+\[
+ B_0 W_X B_0^{\mathsf T}-W_Y^{-1}
+   =(L-1)(x+y)(x+y)^{\mathsf T}\ge0 .
+\]
+Inverting and using Cauchy--Schwarz gives
+$|u^{\mathsf T}B_0^{-1}v|^2\le(u^{\mathsf T}W_Xu)(v^{\mathsf T}W_Yv)$.
+For $\rho_0=0$ the same statement holds with identity weights.
+Write $D_X(L')$ for the diagonal operator acting by $1$ on transverse
+degree-one directions of the $X$ prior, and by $L'\ge1$ on its axial
+degree-one direction and all higher degrees. Then $W_X\le D_X(L)$
+because $m_X$ has no transverse degree-one component. If
+\[
+ \norm{D_X(L')^{1/2}G_X D_X(L')^{1/2}}\le \lambda_1 d_X(L')
+\]
+and likewise on the other side, the two available bounds are
+\begin{equation}\label{eq:two}
+ \rho(X,Y)\le\lambda_1
+ \min\!\left\{L\sqrt{d_X(1)d_Y(1)},\ \sqrt{d_X(L)d_Y(L)}\right\}.
+\end{equation}
+One may replace $L$ by an upper bound throughout by enlarging the
+diagonal weights. This refinement keeps the transverse variance at
+its original scale.
+
+\subsection{Moments through degree four}
+Let $e$ be the axis of $\nu_X$, $T=e\cdot X$, $u=x_1$, and
+$m_j=\E_{\nu_X}T^j$. Expanding the character polynomials gives
+\[
+ m_1=u,\quad m_2=(1+3x_2)/4,\quad
+ m_3=(u+x_3)/2,\quad m_4=(2+9x_2+5x_4)/16 .
+\]
+All expectations in this subsection use the prior. Put
+$\psi_j=\phi_j-\E\phi_j$ and define
+\begin{align*}
+ V&=1-x_2,\qquad V_\parallel=1+3x_2-4u^2,\\
+ W&=\max\{16(m_4-m_2^2),\,8(m_2-m_4),\,\tfrac85(1-2m_2+m_4)\},\\
+ J&=\max\{8|m_3-um_2|,\,2\sqrt{24}\,(u-m_3)/3\}.
+\end{align*}
+The transverse and axial eigenvalues of $\E\psi_1\psi_1^{\mathsf T}$
+are $V$ and $V_\parallel\le V$, since $x_2\le u^2$ by
+\eqref{eq:bess} and monotonicity in the order. The norms of
+$\E\psi_2\psi_2^{\mathsf T}$ and $\E\psi_1\psi_2^{\mathsf T}$ are
+bounded by $W,J$. To see the constants, given $T$, the transverse
+part of $X$ is $\sqrt{1-T^2}$ times a uniform $z\in\mathbb S^2$.
+The axial and mixed degree-two coordinates are $4(T^2-m_2)$ and
+$\sqrt{24}\,TX_\perp$. A transverse traceless symmetric unit matrix
+$A$ gives $\E(z^{\mathsf T}Az)^2=2/15$. These three orthogonal types
+give the three entries for $W$, and the first two types pair with
+the linear coordinates to give $J$.
+
+For a unit coefficient vector $a$ put $Y_1=a\cdot\psi_1$ and let
+$Y_2$ denote any unit-coefficient linear combination of $\psi_2$.
+For any unit vector $\xi$ put
+\begin{align*}
+ C_1&=\max\{|m_3-2um_2+u^3|,\ (u-m_3)/3\},\\
+ C_*&=4\sqrt{C_1^2+(um_2-m_3)^2/9},\\
+ M_4&=\max\{m_4,\ m_2-m_4,\ (1-2m_2+m_4)/5\},\\
+ N_4&=\max\{m_4-4um_3+6u^2m_2-3u^4,\\
+ &\hspace{19mm}m_2-m_4-2u(u-m_3)+u^2(1-m_2),\
+                      (1-2m_2+m_4)/5\},\\
+ B_*&=\min\{V,4\sqrt{M_4N_4}\}.
+\end{align*}
+Then
+\begin{equation}\label{eq:moments}
+ \begin{aligned}
+ |\E[(\xi\cdot X)Y_1^2]|&\le C_*,&
+ \E[(\xi\cdot X)^2Y_1^2]&\le B_*,\\
+ \E[|\xi\cdot X|\,|Y_1Y_2|]&\le\sqrt{B_*W},&
+ \E|Y_1Y_2|&\le\sqrt{VW}.
+ \end{aligned}
+\end{equation}
+Indeed the axial component of $\E[XY_1^2]/4$ is a convex combination
+of $m_3-2um_2+u^3$ and $(u-m_3)/3$. Its transverse component is
+$2a_\parallel a_\perp(um_2-m_3)/3$ with $a_\parallel=e\cdot a$.
+The fourth moment of any unit linear combination of $X$ is a convex
+combination of the three entries of $M_4$ with coefficients
+$\tau^2,2\tau(1-\tau),(1-\tau)^2$, where $\tau$ is the squared
+axial coefficient. Replacing $X$ with $X-ue$ gives the three entries
+of $N_4$. This uses the transverse moments $1/3,1/5$ of a coordinate
+of $z$. Cauchy--Schwarz and $|\xi\cdot X|\le1$ now give the remaining
+bounds.
+
+\subsection{Weighted low degrees and the full tail}
+Put $R_n=\lambda_n/\lambda_1$ and abbreviate
+\[
+ P=4\lambda_1 y_1,\qquad E=\sum_{n\ge2}d_n^2\lambda_n y_n,\qquad
+ E_0=E-6\lambda_2 y_2,\qquad m=(1-P-E_0)^{-1}.
+\]
+Here $P$ is a scalar. Since the degree-two kernel is $3(4v^2-1)$,
+for the unit axis $\xi$ of the other prior we have
+\[
+ K_X\ge1+P\,\xi\cdot X-E_0,\qquad |K_X-1|\le P|\xi\cdot X|+E .
+\]
+The certificate checks $1-P-E_0>0$. For $L'\in\{1,L\}$ define
+\begin{align*}
+ A&=[1+E_0+m(2P+E_0)E_0]\max\{V,L' V_\parallel\}
+       +L'(P C_*+P^2m B_*),\\
+ M&=L'm W R_2,\\
+ O&=L'\sqrt{R_2}\,[J+m(P\sqrt{B_* W}+E\sqrt{VW})],\\
+ D_{\rm ev}&=1+\sum_{\substack{n\ge2\\ n\ {\rm even}}} d_n^2 x_n .
+\end{align*}
+Here $R_2$ denotes a harmonic ratio, independently of
+Section~\ref{sec:schur}. A sufficient value in \eqref{eq:two} is
+\begin{equation}\label{eq:side}
+ d_X(L')=\tfrac12(A+M+\sqrt{(A-M)^2+4O^2})
+              +L'mD_{\rm ev}(R_3+R_4).
+\end{equation}
+For the first diagonal block use the reciprocal of the lower bound
+on $K_X$ and $1/(1+z)=1-z+z^2/(1+z)$. Its constant term and the
+bounds independent of $\xi\cdot X$ multiply the exact weighted
+variance $\max\{V,L' V_\parallel\}$. The remaining linear and
+quadratic terms use \eqref{eq:moments}, with at most $L'$ for the
+squared coefficient norm. This proves $A$. Use $1/K_X\le m$ on the
+second diagonal block. For the mixed block use
+$|1/K_X-1|\le m(P|\xi\cdot X|+E)$, which gives $O$. The first term
+of \eqref{eq:side} is the larger eigenvalue of the resulting two by
+two norm bound.
+
+For the tail, $D_{\rm ev}$ bounds the density of the prior symmetrized
+under $X\mapsto-X$. For odd degrees starting at three, first bound
+$1/K_X$ by $m$ and the centered variance by the uncentered second
+moment. The square is then even. Haar orthogonality and decreasing
+$R_n$ bound this block by $L'mD_{\rm ev}R_3$, and the even tail
+starting at four similarly uses $R_4$. To justify addition of these
+bounds, let $S$ send coefficient vectors to their weighted centered
+harmonic combination divided by $\sqrt{K_X}$ in $L^2(\nu_X)$.
+The normalized matrix being estimated is $S^*S$ with the common
+$\sqrt{\lambda_1}$ removed from $S$. The operator $SS^*$ of equal
+norm is the sum of the three positive operators for the low, odd-tail
+and even-tail domains. This accounts for the mixed terms between
+different domains.
+
+\section{Rational certificates}\label{sec:cert}
+Three Python certificates in \texttt{checks/heatbath} implement finite
+inequalities. The local reductions, harmonic identities and
+infinite-volume arguments require analytic justification separately.
+All decimal inputs below denote exact rationals.
+
+\subsection{Outward enclosures}
+Let $B=5b$ and $\overline s_n$ be the computed upper bound for $s_n(B)$,
+with $U=\overline s_1$. At a rational endpoint $t$, the positive
+series for $I_j(t)/(t/2)^j$ is summed through term $15$. Its terms and
+the next ratio are
+\[
+ T_k=\frac{(t/2)^{2k}}{k!(k+j)!},\qquad
+ r_0=\frac{t^2}{64(16+j)} .
+\]
+The omitted terms lie between zero and $T_{15}r_0/(1-r_0)$.
+Divide opposite endpoints for the Bessel ratios. The functions
+\texttt{up}, \texttt{down} round towards $+\infty,-\infty$ in
+multiples of $10^{-12}$. The function \texttt{root} rounds a square
+root up to this grid by integer square root and a final squared
+comparison. Other arithmetic uses rational fractions.
+
+Both $s_n$ and $s_n/s_1$ are increasing by the product representation
+in terms of \eqref{eq:bess}, so $\lambda_n$ and $R_n$ may use all
+integrated field lengths at $B$ and $\alpha=b$. For a prior from
+$k$ spins the terms $(n+1)^2s_n(B)^k$ from $n=10$ on have successive
+ratio at most $(12/11)^2(B/24)^k$. Thus the term at $10$ divided
+by one minus this ratio bounds the full tail, also for $D_{\rm ev}$,
+$M_X^2$ and the contributions of that prior to $E,E_0$. In $E_0$
+use coefficient $3$ for degree two directly.
+
+For $k=1$ subdivide the field length interval $[0,B]$. For
+$k\in\{2,3\}$ subdivide $x_1\in[0,U^k]$ using
+\[
+ \left(\frac{2^n}{(n+1)!}\right)^k x_1^n\le x_n
+ \le \min\{\overline s_n^{\,k},\,\kappa_n^{\,k}x_1^n\}.
+\]
+Indeed $s_n/s_1^n=\prod_{j=1}^n(r_j/r_1)$, and each factor is at
+least $2/(j+1)$ by \eqref{eq:bess} and $r_{j+1}\le r_2$. For
+$\kappa_n$ use the product of upper bounds on the factors. The
+first is one. For $j\ge2$ divide $[0,B]$ into $32$ equal intervals
+$[a,c]$ and take the maximum over them of
+\[
+ \min\!\left\{1,\frac{4+c r_2(c)}{2(j+1)+a r_{j+1}(a)}\right\},
+\]
+with upper bound $c/(6+c^2/(8+c^2/10))$ for $r_2(c)$ and lower
+bound $a/(2(j+2)+a^2/(2(j+3)))$ for $r_{j+1}(a)$.
+In the moment arithmetic, the product $u(u-m_3)$ is nonnegative
+since $u-m_3=(u-x_3)/2\ge0$. Hence a lower endpoint for $u$ times
+a possibly negative lower endpoint for $u-m_3$ is still a valid
+lower bound.
+
+Each retained prior has one scalar interval. Starting with the
+whole rectangle, evaluate the upper bound \eqref{eq:two} using
+\eqref{eq:side}. If the target is unresolved, split the less
+subdivided axis and visit both closed children. An unresolved
+rectangle at the depth limit raises an error. For $z=2$ extract
+$u_k u_l$ in \eqref{eq:r} from $\lambda_1$ before bounding it, using
+$s_1(b)U^2$ for the remaining coefficient. Multiply each side bound
+$d_X$ by $(1-\eta)/w_i^2$ and similarly for $Y$. A zero integrated
+field is covered by the constant kernel case. These operations
+estimate the entire parameter set without sampling spin values.
+
+\subsection{Nine rows through \texorpdfstring{$0.57$}{0.57}}
+The first two certificates work independently of
+Lemma~\ref{lem:chord} and of the three-link comparison below. We
+retain their bounds at $0.57$ and $0.60$ for that reason.
+The script \texttt{certify\_face.py} uses $p=b/\sqrt{12}$ rounded up,
+$\eta=3U^2/5$, the first bound of \eqref{eq:two}, $c_*=3r$ and
+\eqref{eq:gamma1}. It checks the following inputs, the scalar test,
+the ordered projection norms below and the conversion to mass.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$b$ & $q$ & $r$ & $s$ & $t$ & $h$ & $m_{\lat}>$\\
+\midrule
+$0.10$ & $.005$ & $.0011$ & $.005$ & $.026$ & $.995$ & $1.76$\\
+$0.20$ & $.013$ & $.0031$ & $.013$ & $.051$ & $.984$ & $1.12$\\
+$0.30$ & $.027$ & $.0091$ & $.027$ & $.076$ & $.958$ & $.75$\\
+$0.40$ & $.045$ & $.0171$ & $.045$ & $.102$ & $.922$ & $.50$\\
+$0.45$ & $.054$ & $.0221$ & $.054$ & $.116$ & $.900$ & $.39$\\
+$0.50$ & $.064$ & $.0281$ & $.064$ & $.130$ & $.875$ & $.28$\\
+$0.55$ & $.075$ & $.0351$ & $.075$ & $.149$ & $.845$ & $.138$\\
+$0.56$ & $.077$ & $.0361$ & $.0775$ & $.1525$ & $.8395$ & $.098$\\
+$0.57$ & $.0786$ & $.03735$ & $.0794$ & $.1558$ & $.83425$ & $.037$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last row the four searches for $q,r,s,t$ visit respectively
+$4257,1279,603,347$ nodes including internal nodes. At the upper
+corner $\gamma\ge1.4963935$ and \eqref{eq:test} is at least
+$0.0000743$. The resulting lower bound on $\gap H$ is $11/2000$.
+
+\subsection{A directional estimate at \texorpdfstring{$0.60$}{0.60}}
+The script \texttt{certify\_extension.py} reuses the outward enclosures
+and uses the second bound in \eqref{eq:two}. Put $b=3/5$, $\eta=1/5$,
+and $m_*=\min_i|a_i|$. The targets are
+\begin{align*}
+ p&=\min\{0.1666,p_{\rm gr}(m_*,m_*)\},&
+ r&=0.03955,\qquad t=0.1615,\\
+ q&=\min\{0.0844,\,0.0786+0.003(3-m_*)\},\\
+ s&=\min\{0.0844,\,0.0805+0.0028(3-m_*)\}.
+\end{align*}
+The cap $0.1666$ is checked for all two-link external lengths in
+$[0,3]$ using either \eqref{eq:grad} at the left endpoints or the
+harmonic estimate. The further minimum follows from
+Lemma~\ref{lem:pair}. For $q$ the code replaces $m_*$ by the smaller
+right endpoint of the two retained lengths. For $s$ it uses the right
+endpoint for the singleton. These are upper bounds on $m_*$, so
+the tests against decreasing targets are sufficient. In order
+$p,q,r,s,t$ the search visits $761,4045,6517,2771,465$ nodes.
+
+Divide $[0,3]$ for $m_*$ into $120$ equal closed intervals. On
+$[a,c]$ evaluate $p,q,s$ at $a$. In \eqref{eq:schur} use the upper
+endpoint enclosure for $s_1(c)$ divided by $U$ as $x$, since at
+least one normalized length is no greater. Use \eqref{eq:gamma2}
+and \eqref{eq:improved} with $h=0.8338$. The least certified
+corner bound \eqref{eq:test} across these intervals is at least
+$0.000112227$, attained among the computed lower bounds in the
+interval with left endpoint $2.25$. Thus \eqref{eq:gap} gives
+$\gap H\ge7/2500$. For propagation between arbitrary links we use
+the uniform $p=0.1666$, which gives $m_{\lat}>0.026$.
+
+\subsection{A tilted reference law for three links}\label{sec:tilt}
+We now use Lemma~\ref{lem:chord}. Define, for $0<b\le0.63$,
+\[
+ \widehat p(L)=\frac{b}{4+y^2/(6+y^2/8)},\qquad y=(L-b)_+ .
+\]
+By \eqref{eq:bess} and \eqref{eq:sharp}, $\widehat p(m_*)$ is a
+common bound for conditional pairs. We need a corresponding
+estimate when one of the groups consists of three links.
+
+\begin{lemma}\label{lem:triple}
+Under \eqref{eq:four}, the squared maximal correlation of link $i$
+with its complementary triple is at most
+\begin{equation}\label{eq:triple}
+ d_i=0.264\, b\,\widehat p(L_i).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Reduce to the product $X$ of the triple and the singleton $Y$ as
+in \eqref{eq:kernel}, writing the interaction as $e^{\alpha X\cdot Y}$.
+Conditional on $X$, the law of $Y$ is a tilted sphere with external
+field length $L_i$ before the interaction. The chord argument of
+Corollary~\ref{cor:sharp} shows that conditional expectation from
+functions of $Y$ to functions of $X$ multiplies the Lipschitz
+seminorm by at most $\widehat p(L_i)$. We bound the reverse
+operator by comparing the product prior to a single tilted sphere.
+
+\smallskip\noindent\textbf{Product coefficients.}
+Let $F(z)$ be the density of the prior of $X$ relative to Haar
+probability, where $z=e\cdot X$ and $e$ is its axis. Write
+$u=x_1=\prod_{j\ne i}r_1(L_j)$. For $u=0$ the prior is Haar,
+and Lemma~\ref{lem:chord} gives a reverse factor at most $b/4$.
+For $u>0$ put
+\[
+ s=u^2,\qquad y=4u z,\qquad W=\frac{3x_2}{4u^2},
+ \qquad V=\frac{x_3}{u^3}.
+\]
+Using $d_n U_n(z)$ through degree three gives
+\begin{equation}\label{eq:prior}
+ F(z)=1+y+W(y^2-4s)+V(y^3/2-4sy)+R(z).
+\end{equation}
+All bounds on this prior are computed at $b=0.63$ so that $B=3.15$.
+The outward enclosures above give
+\[
+ u\le U^3\le1/5,\quad W\le3\kappa_2^3/4\le0.338,\quad
+ V\le\kappa_3^3\le0.103,\quad
+ |R|\le\sum_{n\ge4}d_n^2 s_n(B)^3\le0.0005 .
+\]
+
+For a sharper lower bound on $W$ write $Q(t)=r_2(t)/r_1(t)$.
+The recurrence gives
+\[
+ Q(t)=\frac23+\left(1-\frac{2r_3(t)}{3r_2(t)}\right)r_2(t)^2,
+ \qquad \frac34\le \frac{r_3(t)}{r_2(t)}\le\frac45 .
+\]
+The lower ratio follows from \eqref{eq:bess} and $r_4\le r_3$.
+For the upper ratio subdivide $[0,B]$ into $128$ equal intervals
+$[a,c]$. Using the recurrence successively, the code checks
+\[
+ \frac{6+t r_3(t)}{8+t r_4(t)}
+ \le\frac{6+c^2/(8+c^2/(10+c^2/12))}{8+a^2/(10+a^2/12)}
+ \le4/5 .
+\]
+The ratios at zero are interpreted by continuity. If
+$q_*=(\prod_{j\ne i}Q(L_j))^{1/3}$, H\"older's inequality in the
+form $\prod_j(A_j+B_j)^{1/3}\ge\prod_j A_j^{1/3}+\prod_j B_j^{1/3}$
+for three factors gives
+\[
+ q_*\ge2/3+(7/15)u^{2/3}q_*^2,\qquad
+ W=3q_*^3/4,\qquad V\ge(3/4)^3(4W/3)^2 .
+\]
+The last inequality uses $r_3/r_2\ge3/4$ in each factor.
+On each band $[\ell,r]$ in the table, verify $t_0^3\le\ell^2$.
+Starting at $q=2/3$, replace $q$ ten times by the larger of $q$ and
+the downward rounding of $2/3+(7/15)t_0 q^2$. This gives
+$W\ge3q^3/4\ge W_0$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\ell$ & $r$ & $t_0$ & $W_0$ & Bernstein coefficients $\ge$\\
+\midrule
+$0$ & $.155$ & $0$ & $2/9$ & $.002902073$\\
+$.155$ & $.18$ & $.288$ & $.302$ & $.004323267$\\
+$.18$ & $.19$ & $.318$ & $.313$ & $.003026500$\\
+$.19$ & $.20$ & $.33$ & $.32$ & $.001264471$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallskip\noindent\textbf{Prior comparison.}
+Let $F_0(z)=e^y/C(4u)$ be the density of $\nu_{4ue}$. We claim
+\begin{equation}\label{eq:priorcompare}
+ 0.806\le F/F_0\le1.0308 .
+\end{equation}
+In the positive series for $C(4u)$ the terms after $2s$ have
+ratio at most $4s/6$ to their predecessors. Hence
+$1+2s\le C(4u)\le1+2.06s$. Replace $R$ in \eqref{eq:prior} by
+$\pm0.0005$ to obtain $F_\pm$. Then
+\[
+ L=(1+2s)F_-\le F C(4u)\le (1+2.06s)F_+
+ \le M=(1+2.06s)F_++4(2.06)(W+Vy)(s-r^2)^2 .
+\]
+The lower bound also holds when $F_-<0$ by positivity of $F$.
+Here $|y|\le4r$ and $W+Vy\ge W_0-4r(0.103)>0$. The last expression
+is the tangent in $s$ at $r^2$. Thus $L$ is concave and $M$ is
+affine in $s$, and each is affine in $W,V$ separately. It suffices
+to check the endpoints of
+\[
+ [\ell^2,r^2],\quad [W_0,0.338],\quad
+ [(3/4)^3(4W_0/3)^2,0.103]
+\]
+for $s,W,V$ respectively, allowing $|y|\le4r$ independently.
+
+With $P_j(y)=\sum_{k=0}^j y^k/k!$, Taylor's theorem gives
+$P_5(y)\le e^y\le P_6(y)+1/5000$ since
+$3(4/5)^7/7!<1/5000$. Check positivity of the two polynomials
+\[
+ L-0.806(P_6+1/5000),\qquad 1.0308P_5-M .
+\]
+On each of $16$ equal subintervals $[a,a+w]$ of $[-4r,4r]$,
+substitute $y=a+w t$. For $\sum_{j=0}^n b_j t^j$ the Bernstein
+coefficients are $\sum_{j=0}^k b_j\binom{k}{j}/\binom{n}{j}$,
+$0\le k\le n$, by the binomial theorem. Their minimum bounds
+the polynomial below on $[0,1]$ because the Bernstein basis is
+nonnegative and sums to one. The last column of the table gives
+the minimum over both tests, all corners and all subintervals,
+rounded down. This proves \eqref{eq:priorcompare}.
+
+\smallskip\noindent\textbf{Normalization after a further tilt.}
+For $|h|\le b$ put $Z=\E_{\nu_h}F$, $Z_0=\E_{\nu_h}F_0$.
+Let $v_n$ be the outward upper bound for $s_n(0.63)$ and set
+\[
+ T=\sum_{n\ge3}d_n^2 s_n(3.15)^3,\qquad
+ T_0=\sum_{n\ge3}d_n^2 s_n(0.8).
+\]
+By \eqref{eq:bess},
+$0\le u-s_1(4u)\le(2/3)u^3$. Indeed,
+$s_1(4u)=u/(1+u r_2(4u))$ and $r_2(4u)\le2u/3$.
+Also
+\[
+ (4W_0/3)u^2\le x_2\le0.451u^2\le(2/3)s_1(4u)^2
+                \le s_2(4u)\le (2/3)u^2 .
+\]
+For the middle comparison use
+$(2/3)(1-2/75)^2>0.451$. The addition formula bounds the
+absolute expectation of $d_nU_n(e\cdot X)$ under $\nu_h$ by
+$d_n^2 v_n$, and one can use $v_3$ throughout the tails. Thus
+\begin{align*}
+ Z &\ge Z_*:=1-4(1/5)v_1-9(0.451)(1/5)^2v_2-Tv_3
+                   \ge0.873397208 ,\\
+ |Z-Z_0|&\le4(2/3)r^3v_1+9(2/3-4W_0/3)r^2v_2
+                      +(T+T_0)v_3<0.006Z_* .
+\end{align*}
+The strict comparison is checked in each band with both tails
+rounded up. Multiplying \eqref{eq:priorcompare} by $Z_0/Z$ puts
+the density of $\mu_h=F\,\nu_h/Z$ relative to
+$\sigma=\nu_{h+4ue}$ between $0.8$ and $1.037$.
+
+\smallskip\noindent\textbf{Covariance and contraction.}
+The variational formula for variance bounds $\Var_{\mu_h}$ between
+$0.8\Var_\sigma$ and $1.037\Var_\sigma$. Set
+$c=(1.037+0.8)/2$ and $d=(1.037-0.8)/2$. Polarizing the centered
+difference of the forms on $af\pm a^{-1}g$ and optimizing $a>0$
+gives
+\[
+ |\Cov_{\mu_h}(f,g)-c\Cov_\sigma(f,g)|
+ \le d\sqrt{\Var_\sigma(f)\Var_\sigma(g)} .
+\]
+For chord-$1$-Lipschitz $f$ and $g(X)=v\cdot X$ with $|v|=1$,
+the variances are at most $1/3$ and $1/4$ respectively, by
+Lemma~\ref{lem:poincare} and the coordinate covariance bound.
+Use smooth approximation as in Lemma~\ref{lem:chord}. That lemma
+then gives
+\[
+ |\Cov_{\mu_h}(f,g)|\le c/4+d/\sqrt{12}<0.264 .
+\]
+The conditional law of $X$ given $Y$ is $\mu_{\alpha Y}$.
+Every point on the chord joining two values of $\alpha Y$ has
+norm at most $b$. Differentiating along that chord bounds the
+reverse Lipschitz factor by $0.264b$. Both conditional kernels
+are smooth with strictly positive marginals. Applying the
+singular-vector argument of Corollary~\ref{cor:sharp} to their
+composition proves \eqref{eq:triple}.
+\end{proof}
+
+\subsection{Three certificates through \texorpdfstring{$0.63$}{0.63}}
+The script \texttt{certify\_mixed.py} checks the arithmetic of
+Lemma~\ref{lem:triple} and applies Section~\ref{sec:mixed} with
+$\eta=1/5$, $\tau=0.45$ and $\xi=1/8$. For each row set $B=5b$,
+and use
+\[
+ \widehat q(L)=\min\{M,q_0+q_1(B-L)\},\qquad
+ \widehat s(L)=\min\{M,S_0+S_1(B-L)\}.
+\]
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$b$ & $M$ & $q_0$ & $q_1$ & $S_0$ & $S_1$ & $r$ & $h$\\
+\midrule
+$.60$ & $.0844$ & $.0786$ & $.0030$ & $.0805$ & $.0028$ & $.03955$ & $.848$\\
+$.625$ & $.0905$ & $.0853$ & $.0025$ & $.0867$ & $.0028$ & $.04312$ & $.836$\\
+$.63$ & $.0915$ & $.08655$ & $.0026$ & $.08785$ & $.00275$ & $.04375$ & $.834$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Using the second bound of \eqref{eq:two}, check $q=\widehat q(m_*)$,
+$r$ as in \eqref{eq:r} and $s_i=\widehat s(L_i)$. For $q$ use the
+smaller right endpoint of the two retained fields, for $s_i$ the
+right endpoint of the singleton. Both targets decrease weakly.
+The remaining caps are $p=\widehat p(m_*)$ and \eqref{eq:triple}.
+
+Divide $[0,B]$ into $120$ equal intervals numbered from zero,
+taking the same tie rule for all fields at shared endpoints.
+On a bin $[a,c]$ for $m_*$ use
+$p=\widehat p(a)$, $q=\widehat q(a)$, $d_0=0.264b\,p$.
+Use the upper enclosure of $s_1(c)/U$ for $x$ in \eqref{eq:schur}
+to get $c_0$. On a bin for $L_i$ take the left endpoint for
+$s_i,d_i$ and the right endpoint for the upper enclosure of
+$u_i$ in \eqref{eq:separate}. Indeed $H_i$ increases with $u_i$
+since its derivative has the sign of $1-3\eta u_i+\eta u_i^2>0$.
+All enclosures include both endpoints. Since $m_*\le L_i$ there
+are $120\cdot121/2=7260$ bin pairs. The code checks all sign
+conditions of Section~\ref{sec:mixed} and obtains the following
+bounds for \eqref{eq:mixed}. The indices give a minimizing pair
+among the computed bounds.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$b$ & Nodes $q,r,s$ & Indices & $B_i\ge$ & $6h-5$ & $p$ for propagation & $m_{\lat}>$\\
+\midrule
+$.60$ & $4045,6517,2771$ & $(117,119)$ & $.000039434$ & $.088$ & $.15$ & $.164$\\
+$.625$ & $3145,5603,1597$ & $(99,119)$ & $.000223161$ & $.016$ & $.15625$ & $.067$\\
+$.63$ & $3177,17537,2447$ & $(96,119)$ & $.000024240$ & $.004$ & $.1575$ & $.033$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The uniform propagation bound here is $p=b/4$ by
+Corollary~\ref{cor:sharp}.
+
+\subsection{Conversion to transfer mass}
+For all three methods the strict mass test for a proposed $m$ is
+$(12p\sinh m)^2<6h-5$. The series for $\sinh$ is summed through
+degree $37$, bounding the tail by the geometric ratio
+$m^2/(38\cdot39)$. The displayed decimals for lower bounds are
+rounded down after verification. We make no claim of optimality.
+
+\section{Ordered updates and infinite volume}\label{sec:propagate}
+We give the conversion of a uniform heat-bath gap $g>0$ into a
+directional rate. This is an ordered projection estimate of the
+type used in the detectability lemma and its applications to
+clustering \cite{AAV,GH}. Only bounded projections occur.
+
+\begin{lemma}\label{lem:angle}
+Suppose the conditional maximal correlation for links sharing a
+plaquette is at most $p\le1$. For such a pair,
+\[
+ \norm{h_iQ_j f}\le\norm{h_i f}+p\norm{h_j f},\qquad
+ \Re\ip{h_i f}{h_j f}\ge-p\norm{h_i f}\norm{h_j f}.
+\]
+\end{lemma}
+\begin{proof}
+Condition on the remaining variables and remove the conditional
+constant. Write $A,B$ for the two single-coordinate spaces onto
+which $Q_i,Q_j$ project. For $v\in B$, $T=Q_jQ_iQ_j|_B$ satisfies
+$0\le T\le p^2 I$. Thus
+\[
+ \norm{h_j h_i v}^2=\norm{Q_i v}^2-\norm{Q_jQ_i v}^2
+ =\ip v{T(I-T)v}\le p^2\norm{h_i v}^2 .
+\]
+Set $v=Q_j f$ and take the inner product of $h_i v$ with
+$f-h_j f$. Moving $h_i$ to $f$ in the first term and projecting
+onto the range of $h_j$ in the second proves the first assertion.
+For the second, on $A+B$ write $f=a+b$. Then
+$h_i f=h_i b$ and its projection onto the range of $h_j$ has norm
+at most $p\norm{h_i f}$. Extend to the closure by continuity.
+On $(A+B)^\perp$ both projections $h_i,h_j$ act as identity and
+the orthogonal contribution is nonnegative. Average over the
+conditioning using Cauchy--Schwarz, or the triangle inequality in
+$L^2$ for the first assertion.
+\end{proof}
+
+\subsection{Contraction of an ordered product}
+Choose any coordinate as time. Apply the $Q_i$ first on spatial
+links in even time slices, then all time links, then spatial links
+in odd slices. Call this product in order of application $Q$.
+Within a spatial group take directions in order, and for each
+direction use two colors according to the parity of the sum of
+the other two spatial coordinates. Color time links by parity
+of the sum of all three spatial coordinates. Links within a color
+class share no face. The construction also works for vertex boxes.
+
+Let $d_j$ be the norm discarded at update $j$ and $C_{ij}=1$
+when $i$ precedes $j$ and the two share a face, with zero otherwise.
+Just after update $i$, its $h_i$ component vanishes. Later updates
+use Lemma~\ref{lem:angle} or commuting projections. Hence
+\[
+ \sum_i\norm{h_iQf}^2\le p^2\norm C^2\sum_j d_j^2
+     =p^2\norm C^2(\norm f^2-\norm{Qf}^2).
+\]
+To see $\norm C<12$, number the six colors in each spatial group
+from one to six. Put $A_{ij}=0$ for $i\ge j$, otherwise $4$ for
+equal directions and $2$ for different directions. These bound the
+row and column counts for the corresponding blocks. Indeed a
+spatial edge has four parallel spatial neighbors in its slice and
+two of each color in each transverse spatial direction. A time
+edge has six parallel neighbors. Between spatial links of one
+slice parity and time links the row and column counts are bounded
+by four and six respectively, with roles exchanged for the
+opposite block. Between the two spatial groups both counts are at
+most two. Using the geometric mean of row and column bounds for
+each block, and the matrix of block norms on the direct sum, gives
+\[
+ \norm A<8.1,\qquad
+ \norm C\le
+ \left\|\begin{pmatrix}8.1&4.9&2\\0&6&4.9\\0&0&8.1\end{pmatrix}\right\|<12 .
+\]
+The first script verifies the two strict inequalities for the
+Euclidean norm by finding a positive rational vector $v$ with
+$D^{\mathsf T}Dv$ strictly below the squared bound times $v$ entrywise
+for each matrix $D$. Here $4.9^2>24$.
+
+Since $Q$ preserves centering, for $p>0$ the positive contraction
+$D=Q^*Q$ satisfies on the centered space
+\begin{equation}\label{eq:sweep}
+ \norm D\le a=\frac{1}{1+g/(12p)^2}.
+\end{equation}
+If the interaction vanishes identically one can simply use any
+positive upper cap $p$.
+
+\subsection{Propagation and the Chebyshev estimate}
+Count both endpoints of every edge in its time support. If a
+function is independent of the link being updated, that update fixes
+it. Otherwise only links sharing a plaquette can be added to its
+support. A spatial group of fixed slice parity can advance the
+support by one time step at either end, since the new spatial
+endpoints have opposite parity. The time group stays in the same
+intervals between adjacent time slices with their endpoints.
+Starting at slice zero, one application of $D$ passes through
+even, time, odd, reversed odd, reversed time and reversed even
+groups. The two consecutive odd groups jointly extend by at most
+one. The reach is at most three, and the next initial even group
+cannot advance from odd endpoints. Inductively $D^k$ reaches at
+most the interval $[-2k-1,2k+1]$. An arbitrary initial interval
+can first be enlarged to even endpoints. The same statement holds
+on a torus up to the first encounter across a period.
+
+Let $T_k$ denote the first-kind Chebyshev polynomial and set
+\[
+ \mathcal P_k(x)=\frac{T_k(2x/a-1)}{T_k(2/a-1)},\qquad
+ m_0=\arsinh\!\left(\frac{\sqrt g}{12p}\right).
+\]
+Since $2/a-1=\cosh(2m_0)$, we have $\mathcal P_k(1)=1$ and
+$\norm{\mathcal P_k(D)}\le2e^{-2km_0}$ on the centered space.
+For centered spatial functions $f$ at zero and $g_1$ at distance
+$n>2k+1$ on both sides of a period, every partial update in $D^j f$,
+$j\le k$, either fixes the current function or acts on a link
+absent from $g_1$. Self-adjointness of the update thus gives
+$\ip{g_1}{D^j f}=\ip{g_1}f$. Taking the polynomial combination proves
+\begin{equation}\label{eq:clustering}
+ |\ip{g_1}f|\le2e^{-2km_0}\norm{g_1}\norm f .
+\end{equation}
+For supports with time projections in intervals at distance $n$,
+the enlargement to even endpoints costs at most one step per end.
+Choosing the largest admissible $k$ gives an upper bound of the
+form $2e^{-m_0(n-C_0)}\norm{g_1}\norm f$ with an absolute constant,
+for instance $C_0=6$. This estimate includes time links and applies
+also in nonperiodic boxes.
+
+\subsection{Boundary comparison}
+In a vertex box interpolate from free boundary to the desired fixed
+exterior by multiplying all crossing couplings by $\tau\in[0,1]$.
+For a bounded local function $f$, differentiating the expectation
+gives the sum of covariances with $\beta_P\tr U_P/2$ over crossing
+plaquettes. Each such face has just one dynamic edge. Choose a
+separating coordinate for each face and apply \eqref{eq:clustering}
+to the centered observables. If the support is at depth $R$, the
+integrated difference is bounded by
+\[
+ C_f|\partial\Lambda|e^{-m_0 R},
+\]
+uniformly in exterior values. Along increasing cubes the bound
+tends to zero. Compactness of the configuration space gives
+subsequential limits, and the finite-range conditional kernels
+are continuous on continuous local functions. Thus the limits
+satisfy the Gibbs equations. Conditioning any Gibbs state on the
+exterior of the same cubes gives the same local expectations in
+the limit, proving uniqueness. This also proves convergence of the
+free and periodic local laws, with couplings matching locally in
+the limit. The argument applies to the indicated boxes without
+requiring a comparison for general perforated domains.
+
+\section{The physical transfer spectrum}\label{sec:transfer}
+\subsection{Finite periodic space}
+Assume homogeneous $\beta>0$. Denote by $B$ the convolution with
+kernel $e^{\beta\Re(xy^{-1})}/C(\beta)$ on a link. Its eigenvalues
+are $s_n(\beta)>0$ by the harmonic decomposition above. If there
+are $N$ spatial links on a slice, put
+\[
+ M=\exp\!\left(\frac\beta2\sum_{P\ {\rm spatial}}\frac{\tr U_P}{2}\right),
+ \qquad \cT=M B^{\otimes N}M .
+\]
+Write $(g\cdot U)_{xy}=g_xU_{xy}g_y^{-1}$ for a vertex gauge
+transformation. Integrating time links amounts to replacing the
+next spatial argument $U'$ of the kernel by $g\cdot U'$ and
+averaging over the vertex group. This inserts the orthogonal
+projection onto gauge-invariant functions. It commutes with
+$\cT$, so the physical transfer $T$ is its restriction to those
+functions, up to the common normalization already removed
+\cite{Luscher}. The operator is positive and trace class, by the
+summable harmonic expansion and bounded $M$. Its continuous,
+strictly positive kernel gives a simple largest eigenvalue
+$\lambda_0$ and a continuous strictly positive normalized
+eigenfunction $\Omega$, automatically gauge invariant by simplicity.
+Set $K=T/\lambda_0$.
+
+Sending the even time period to infinity in the transfer trace,
+the centered correlation of a bounded gauge-invariant slice
+function $f$ with its translate by $n$ becomes
+$\ip{\Omega f}{K^n\Omega f}$. Here centering is with respect to
+$\Omega^2\dd\nu$. The variance prefactor in \eqref{eq:clustering}
+converges as well. A positive spectral measure with these moments
+is supported in $[0,e^{-m_0}]$, since any positive mass above that
+endpoint violates the exponential bound at large $n$. As $\Omega$
+has a positive minimum, these centered vectors span a dense subspace
+of the physical vacuum complement. The spectral projection above
+$e^{-m_0}$ therefore vanishes there.
+
+\subsection{Infinite-volume reflection representation}
+Consider bounded continuous gauge-invariant cylinder functions
+supported in nonnegative times. Write $\Theta$ for time reflection
+fixing slice zero, reversing temporal links and complex conjugating
+the observable. Denote nonnegative time translations by $\tau_n$.
+In finite periodic space at infinite time put
+$A_f=\Omega\,\E[f\mid U^0]$ for the slice at zero. Conditional on
+the separating slice, the two sides are independent. The transfer
+kernel gives a stationary slice process with one-step kernel
+conjugate by $\Omega$ to the normalized gauge-averaged transfer.
+In particular
+\[
+ \E[(\Theta f)\tau_n g]=\ip{A_f}{K^n A_g}.
+\]
+This holds also for cylinders containing temporal links, by first
+conditioning on the slices bounding the separating time interval.
+Gauge invariance puts $A_f$ in the physical space.
+
+Take spatial local limits. The reflection form remains positive
+semidefinite, and the one-step translation form lies between zero
+and the reflection form, as in finite space. Equivalently the
+translated squared seminorm is bounded by the original one, by
+the two-step identity. Quotient by null vectors and complete to
+obtain a Hilbert space with positive self-adjoint contraction $K$
+and vacuum the class of the constant one. Continuous local
+functions suffice by density, since reflection seminorm is
+dominated by ordinary $L^2$ norm. For a centered cylinder the
+moments against its translates are truncated correlations of
+separated supports, so \eqref{eq:clustering} gives the same spectral
+support bound. Density removes any additional vacuum and proves
+$m_{\lat}\ge m_0$. Together with \eqref{eq:gap} and
+Section~\ref{sec:cert} this proves the lower bounds of
+Theorem~\ref{thm:main}.
+
+\subsection{A nonzero plaquette excitation}
+Let $f=\tr U_P-\E\tr U_P$ on a spatial face and put
+$C_j=\ip{\Omega f}{K^j\Omega f}$, $v=s_1(\beta)$.
+The conditional density of one link given all others is at least
+$e^{-12\beta}$ relative to Haar probability, since six faces
+contribute. The Haar variance of a fundamental trace is one.
+Conditioning on the other links and taking the infinite-time limit
+therefore gives $C_0\ge e^{-12\beta}$.
+
+Let $I$ consist of the four links of the face, $w=M\Omega$,
+$J=B^{\otimes(N-4)}$ on the rest, and put
+\[
+ A=\int w\dd\nu_I,\qquad F=\int wf^2\dd\nu_I,\qquad
+ \norm G_J^2=\ip G{JG}.
+\]
+The vacuum equation gives $w=\lambda_0^{-1} M^2 B^{\otimes N}w$.
+Varying $I$ changes at most $1+4\cdot3=13$ spatial plaquettes.
+The ratio of $M^2$ values is at most $e^{26\beta}$ and that of
+the four convolution kernels at most $e^{8\beta}$. Consequently
+$F\ge e^{-34\beta}A\,\nu_I(f^2)$ pointwise and the same comparison
+holds for their $J$ norms since the integral kernel is nonnegative.
+
+As a function on $I$, $f$ belongs to the sum of the constants
+and the product of four fundamental representation spaces. Hence
+$B^{\otimes4}\ge v^4 |f\rangle\langle f|/\nu_I(f^2)$.
+The vacuum equation, this projection bound and $C(\beta)\ge1$
+give
+\[
+ \lambda_0 C_1\ge\frac{v^4}{\nu_I(f^2)}\norm F_J^2,\qquad
+ \lambda_0 C_0=\ip{wf^2}{B^{\otimes N}w}
+             \le e^{4\beta}\norm A_J\norm F_J .
+\]
+Thus $C_1/C_0\ge v^4 e^{-38\beta}$, also in every corresponding
+spatial local limit. The spectral support supremum is at least
+this moment ratio. Its negative logarithm equals the decay rate
+$m_P=\lim_{j\to\infty}-j^{-1}\log(C_j/C_0)$ by the elementary
+limit of $L^j$ norms of a positive measure. This proves the remaining
+claim of Theorem~\ref{thm:main}.
+
+\section{Rectangular Wilson loops}\label{sec:loops}
+We prove Theorem~\ref{thm:area} separately from the four-link gap.
+The conditional spin approach is related to the probabilistic
+confinement mechanism in \cite{Chatterjee}.
+
+\subsection{A layer of time links}
+Condition on all spatial links of an even periodic lattice.
+Time links in different unit time intervals are conditionally
+independent. In each interval the time links form spins $X_i\in\sph$
+on a three-dimensional torus with nearest-neighbor potentials
+$\beta X_i\cdot R_{ij}X_j$ for orthogonal $R_{ij}$ determined by the
+fixed spatial links, $R_{ji}=R_{ij}^{-1}$. The common sign change
+implies $\E X_i=0$. We estimate this layer for every choice of these
+rotations.
+
+For $0<\beta\le 7/10$ let
+\begin{equation}\label{eq:spinrate}
+ V_*=\frac{547}{200},\quad
+ P(\beta)=\frac{\beta}{4}\left(
+   1-\frac{\beta^2 V_*^2}
+            {24 V_*+\tfrac32\beta^2 (V_*^2+V_*+5+1/16)}\right).
+\end{equation}
+We will use $6P(\beta)<1$. The gain over $\beta/4$ comes from
+averaging over the five other neighbors before taking a Lipschitz
+seminorm.
+
+\begin{lemma}\label{lem:five}
+Let $Z_1,\ldots,Z_5$ be independent spins with respective laws
+$\nu_{h_i}$ where $|h_i|\le6\beta$. For every fixed $|z|\le1$,
+\[
+       \beta\,\E\kappa\left(\beta\left|z+\sum_i Z_i\right|\right)
+             \le P(\beta).
+\]
+\end{lemma}
+\begin{proof}
+Set $m_i=\E Z_i$, $C_i=\Cov(Z_i)$, $V=\sum_i\tr C_i$,
+$w=z+\sum_i m_i$, $T=|z+\sum_i Z_i|^2$ and $M=\E T=V+|w|^2$.
+We have $C_i\le I/4$, and $\tr C_i=1-|m_i|^2$.
+Since $|m_i|\le r_1(4.2)<0.673$, we get $V\ge5(1-0.673^2)>V_*$.
+Here replacing $r_6(4.2)$ by zero in \eqref{eq:bess} and taking five
+backward steps gives the required upper bound. The centered expansion
+of $T$ contains the five linear terms $2(w-m_i)\cdot(Z_i-m_i)$ and
+the ten pair terms $2(Z_i-m_i)\cdot(Z_j-m_j)$, $i<j$, which are
+orthogonal by independence and centering. In particular
+\begin{align*}
+ \Var T&=4\sum_i (w-m_i)^\top C_i(w-m_i)
+                  +4\sum_{i<j}\tr(C_iC_j)\\
+       &\le\sum_i|w-m_i|^2+2V
+        \le3|w|^2+2|w|+5+V\\
+       &\le 19 M-18 V_*+5+1/16 .
+\end{align*}
+The first line uses $|Z_i|=1$, and the last uses
+$2|w|\le16|w|^2+1/16$.
+
+The recurrence gives
+$\kappa(t)\le1/(4+t^2/(6+t^2/8))=\tfrac14(1-t^2/(24+3t^2/2))$.
+Cauchy--Schwarz now yields, with $c=3\beta^2/2$,
+\[
+ \E\frac{T}{24+cT}\ge
+ \frac{M^2}{24M+c\E T^2}
+ \ge\frac{M^2}{24M+c(M^2+19M-18 V_*+5+1/16)} .
+\]
+The last expression is increasing for $M\ge V_*$. Its derivative
+has the sign of $(24+19c)M+2c(5+1/16-18V_*)$, which is positive
+since $24-17c>0$. Substitute $V_*$ to finish.
+\end{proof}
+
+The function $P(\beta)$ increases on this range. If the subtracted
+fraction in \eqref{eq:spinrate} is $J(\beta)$, then
+$\beta J'(\beta)\le2J(\beta)$ and $3J(\beta)\le3\beta^2 V_*/24<1$.
+At the upper endpoint
+\[
+       6P(7/10)=4099413787/4099686820<1 .
+\]
+
+\subsection{Alternating the two parity classes}
+For a function of the spins on just one parity class let $d_i(f)$
+be its Lipschitz seminorm in spin $i$, uniform in all other spins.
+Let $w_i(f)$ be the supremum, over product laws on the other spins
+of this class with factors $\nu_h$, $|h|\le6\beta$, of the
+Lipschitz seminorm in $i$ \emph{after} averaging over these laws.
+Set both quantities to zero off the class. In particular
+$w_i(f)\le d_i(f)$. Write $K f$ for the function on the opposite
+class obtained by conditional expectation. Its kernel is a product,
+with $i$th field $H_i=\beta\sum_{j\sim i}R_{ij}X_j$.
+For the nearest-neighbor adjacency matrix $A$ we claim the
+componentwise inequalities
+\begin{equation}\label{eq:walk}
+        d(K f)\le(\beta/4) A w(f),\qquad
+        w(K f)\le P(\beta) A w(f).
+\end{equation}
+Indeed change spin $j$ of the opposite class along the chord between
+two unit vectors, extending the kernel by the same tilted product
+formula. Differentiate this product one factor at a time. For the
+term indexed by a neighbor $i$, integrate the other factors first.
+They define an allowed product average even on the interior of the
+chord. By Lemma~\ref{lem:chord}, the absolute derivative per unit
+chord length is at most $\beta\kappa(|H_i|)w_i(f)$.
+Use $\kappa\le1/4$ for the first estimate. For the second fix any
+of the product averages allowed in $w_j$ on the opposite class.
+The other five rotated neighbors of $i$ are independent under this
+average with field lengths at most $6\beta$. Lemma~\ref{lem:five}
+applies at every point of the fixed chord. Integrate in its parameter,
+then take the two suprema. This proves \eqref{eq:walk}. Independence
+has been used only for the conditional kernels or for the chosen
+product averages in the definition of $w$.
+
+For real spin coordinates $F$ at $x$ and $G$ at $y$ set $F_n=K^nF$,
+$G_n=K^nG$, with the two conditional maps alternating. The initial
+seminorms are bounded by the respective unit vectors. Writing
+$p=P(\beta)$ and $C_0=\beta/(4p)$, we have for all $n\ge0$
+\[
+     d(F_n)\le C_0 p^n A^n {\bf e}_x,\qquad
+     d(G_n)\le C_0 p^n A^n {\bf e}_y .
+\]
+The oscillations tend to zero, by telescoping over spins and $6p<1$.
+If $x,y$ have the same parity, the covariance identity conditional
+on the opposite class expresses $\Cov(F_n,G_n)$ as
+$\Cov(F_{n+1},G_{n+1})$ plus an expected product-law covariance.
+The absolute value of the latter is at most
+$4\sum_i d_i(F_n)d_i(G_n)$, by the martingale differences that
+reveal one spin at a time. If the parities differ, replace $F$
+by $F_1$ at the outset and use the same recursion for $F_{n+1},G_n$.
+Summing, using symmetry of $A$, gives in either case
+\[
+       |\Cov(F,G)|\le 4 C_0^2 [(I-p A)^{-1}]_{xy}.
+\]
+For separation $r$ on a coordinate axis the path expansion of
+the resolvent converges as the spatial periods tend to infinity
+at fixed $r$, since the contribution at length $j$ is bounded
+by $(6p)^j$. In the infinite lattice weight each step with the
+exponential of its signed axial displacement times $\zeta>0$.
+The result is
+\[
+ [(I-pA)^{-1}]_{xy}\le C_\zeta e^{-\zeta r},\qquad
+ C_\zeta=(1-4p-2p\cosh\zeta)^{-1},\quad
+ 0<\zeta<\arcosh(1/(2p)-2).
+\]
+The bound is uniform in the spatial links. Each matrix entry of
+a spin is a linear combination of two real coordinates with
+coefficients of modulus at most one. Each has mean zero. In the
+limit the conditional products of two such entries at $x,y$ are
+therefore bounded, in absolute value, by
+$16C_0^2 C_\zeta e^{-\zeta r}$, with an error tending uniformly
+to zero on the finite tori.
+
+The time-line pair for one interval acts on matrices by
+$D\mapsto\E[X_x D X_y^*]$. Its four by four matrix, up to
+vectorization convention, is $\E(X_x\otimes\overline X_y)$.
+Its operator norm is at most four times the entry bound. The
+two spatial lines at the ends of the rectangle have unit normalized
+Hilbert--Schmidt norm. Multiplication over independent intervals
+conditional on the spatial links and then passage to any periodic
+limit at fixed $r,n$ prove
+\begin{equation}\label{eq:area}
+       |w(r,n)|\le(64 C_0^2 C_\zeta e^{-\zeta r})^n .
+\end{equation}
+
+\subsection{A lower bound and log convexity}
+First take a time plaquette in a finite torus, omit just its
+interaction and denote expectation by $\E_0$. For each $j\ge1$,
+$\E_0 U_j(\tr U_P/2)\ge0$. Indeed, inserting the character replaces
+the corresponding single-link kernel in that step by the
+representation projection divided by $d_j$, positive by character
+orthogonality. The other convolution factors, the spatial
+multipliers and gauge averaging preserve positivity of the transfer
+step. The trace against the positive power of the ordinary transfer
+is nonnegative. Restoring only the omitted coupling, denoted here by
+$\alpha$, yields
+\[
+ w(1,1)=
+ \left.\frac{\mathrm d}{\mathrm d\alpha}
+ \log\!\left[C(\alpha)\left(1+\sum_{j\ge1}d_j s_j(\alpha)
+             \E_0 U_j(\tr U_P/2)\right)\right]\right|_{\alpha=\beta}
+ \ge s_1(\beta).
+\]
+The series is locally uniformly differentiable by the Bessel
+expansion, and its coefficients $s_j$ increase with $\alpha$.
+
+We detail the spectral log-convexity argument, related to
+\cite{Bachas}. On a spatial slice use matrix-valued functions
+with the normalized Hilbert--Schmidt inner product and the
+covariance condition $F(g\cdot U)=g_x F(U)g_y^{-1}$. Write
+$\Pi_{xy}$ for the orthogonal projection onto this space, given by
+averaging $g_x F(g^{-1}\cdot U)g_y^{-1}$. Let $D$ be the restriction
+of $\cT\otimes I$ to this space, which is invariant under the operator.
+Multiplication by the spatial line from $x$ to $y$ defines an
+isometry $A$ from the physical scalar space into this space.
+For time period $N_t$ and $0\le n\le N_t$ the rectangular expectation
+on the torus is
+\begin{equation}\label{eq:trace}
+ \frac{\Tr(T^{N_t-n} A^* D^n A)}{\Tr(T^{N_t})}.
+\end{equation}
+Indeed the integral kernel of $(\cT\otimes I)\Pi_{xy}$ acts by
+integrating $\cT(U,g\cdot U')g_x F(U')g_y^{-1}$ over $g,U'$.
+The $n$ insertions produce the two temporal sides with opposite
+orientations, while $A,A^*$ supply the spatial sides. The other
+steps give the usual gauge averages. This proves \eqref{eq:trace}
+including the normalized trace of the loop.
+
+In eigenbases the numerator is a sum of
+$\lambda_i^{N_t-n}\mu_j^n|A_{ji}|^2$ for eigenvalues of $T,D$.
+Cauchy--Schwarz proves log convexity in $n$ at interior integers,
+including comparisons to zero length. Interchanging the two axes
+gives the same in $r$. These inequalities pass to the infinite-volume
+limit. From $w(r,0)=w(0,n)=1$ and $w(1,1)\ge v>0$, successively in
+each coordinate, $w(r,n)\ge v^{rn}$ and
+$-(rn)^{-1}\log w(r,n)$ decreases weakly in each side. Its double
+limit equals its infimum. Combining this with \eqref{eq:area}
+and then taking $\zeta$ to its upper endpoint gives the stated
+two-sided bounds.
+
+Finally $P(\beta)=(\beta/4)(1+O(\beta^2))$ as $\beta\downarrow0$
+by \eqref{eq:spinrate}. Expanding the bounds gives
+$\sigma_{\rm W}=\log(4/\beta)+O(\beta)$.
+
+\section{A weighted finite-size criterion}\label{sec:finite}
+Return to any fixed homogeneous $\beta>0$. The following sufficient
+condition takes inspiration from finite-size gap criteria
+\cite{LX,LL}. Its local quotient has squared weights in the
+denominator.
+
+\begin{theorem}\label{thm:finite}
+For even $\ell\ge6$ use the weights constructed below, on the
+internal links of a box of $\ell-1$ vertices per side, with all
+other links fixed. With the actual conditional heat-bath projections put
+\[
+ X=\sum_i a_i h_i,\qquad Y=\sum_i a_i^2 h_i,\qquad
+ \Gamma_\ell=\inf_{\rm exterior}\ \inf_{\ip f{Yf}>0}
+   \frac{\norm{Xf}^2}{\ip f{Yf}},\qquad
+ c=\cos(\pi/\ell).
+\]
+If $\Gamma_\ell>1-c$, then on every even torus of periods at least
+$\ell+2$,
+\[
+ \gap H\ge g_\ell=\frac{\Gamma_\ell-1+c}{c},\qquad
+ m_{\lat}\ge\arsinh\!\left(\frac{\sqrt{g_\ell}}{12p}\right),
+ \qquad p=\min\{1,\beta/4\}.
+\]
+The mass statement refers to infinite time at such spatial periods
+and the corresponding infinite-space local subsequential limits.
+\end{theorem}
+
+\begin{proof}
+Define a symmetric transverse unit vector on integer coordinates
+\[
+ u(j)=\sqrt{2/\ell}\cos(\pi j/\ell)\id_{\{|j|<\ell/2\}} .
+\]
+It is the principal Dirichlet path vector on $\ell-1$ sites, with
+one-step autocorrelation $c$. On half-integers $s=j+1/2$ average
+$(u(j)+u(j+1))/2$, then remove the two outer points
+$|s|=(\ell-1)/2$ to obtain $v_0$. By symmetry
+\[
+ \ip{v_0/\norm{v_0}}{u(\cdot-1/2)}=\norm{v_0},\qquad
+ \norm{v_0}^2=\frac{1+c}{2}-\frac{\sin^2(\pi/\ell)}{\ell}>c .
+\]
+The strict inequality follows from $\ell>2(1+c)$. The unit vector
+$\delta$ equally supported on $\pm1/2$ has overlap
+$(1+c)/\sqrt\ell<\sqrt c$ with the same shift for $\ell\ge6$.
+Normalize a convex combination of $v_0$ and $\delta$ to obtain a
+symmetric nonnegative unit vector $v_*$ with both half-step
+overlaps $\ip{v_*}{u(\cdot\pm1/2)}=\sqrt c$. The endpoints give
+strict opposite signs, so a solution exists in the open segment.
+One can take the first solution along the segment.
+
+For edge $i$ with midpoint $x$ in direction $j$, the weight centered
+at the vertex $z$ is
+\[
+ a_i(z)=v_*(x_j-z_j)\prod_{k\ne j}u(x_k-z_k).
+\]
+Use the center at zero for the local quotient. Positive weights
+are precisely on the internal edges of the stated box. Each
+vector of weights indexed by translations has squared norm one.
+Parallel edges of a plaquette differ by one transverse step,
+giving overlap $c$. Perpendicular edges of the plaquette give two
+half steps, with overlap $\sqrt c\sqrt c=c$.
+
+For parallel collinear edges the largest nonzero-shift overlap
+of $v_*$ is at most $\cos(\pi/(\ell-1))<c$, using the path
+eigenvalue on its $\ell-2$ sites for the unit shift.
+Indeed all profiles are symmetric and nonincreasing away from
+the center. The overlap of two such profiles is nonincreasing in
+the distance between their centers, both on the line and on the
+periodic lattice. For a proof expand each profile in nonnegative
+combinations of nested centered interval indicators. If the sum
+of their lengths is at most the period, the overlap is constant
+under containment, then decreases to zero. For larger sums pass
+to complementary intervals, adding the constant excess over the
+period. This also works for half-integer centers. At the nearest
+shifts there are no wraparound contributions for periods at
+least $\ell+2$. Thus every pair of distinct edges has overlap
+at most $c$.
+
+For the translates $X(z),Y(z)$ average the local form inequality
+over exteriors and sum over $z$. Since $\sum_z Y(z)=H$,
+commutation and positivity of products for pairs sharing no plaquette
+and exact equality of the overlaps for pairs sharing a face yield
+\[
+ \Gamma_\ell H\le\sum_z X(z)^2\le cH^2+(1-c)H .
+\]
+The spectral theorem gives $g_\ell$, and the ordered product and
+transfer arguments give the mass statement, using
+Lemma~\ref{lem:pair} or the trivial cap one. No uniqueness under
+arbitrary boundary conditions is required for those subsequential
+limits.
+\end{proof}
+
+\subsection{A finite test in the presence of a strict margin}
+For a threshold $\theta>1-c$ conjugate the conditional space by
+the square root of its density to product Haar $L^2$. The conjugate
+of $Q_i$ is a fiberwise projection onto the square root of the
+conditional density for coordinate $i$. Write $P_0$ for the
+projection onto the square root of the full local density. A
+uniform strictly positive lower bound on
+\[
+ A=X^2-\theta Y+P_0
+\]
+suffices. Conversely if $\Gamma_\ell>\theta$ this lower bound
+exists. The smallest positive link weight is positive for the fixed
+box, and the local density has two-sided uniform bounds over
+exterior values. Product comparison gives a uniform positive gap
+for $Y$ orthogonal to the conditional constants. On the remaining
+line $P_0$ acts by one.
+
+Partition every internal and relevant exterior copy of $\sph$
+into cells of positive Haar measure and diameter at most $\delta$.
+For instance use
+$(\sqrt t\,e^{i\alpha},\sqrt{1-t}\,e^{i\varphi})\in\mathbb C^2$
+with independent uniform $t\in[0,1]$ and two uniform angles.
+Choose a representative in each cell. Since quaternion multiplication
+preserves length in either unit argument, telescoping bounds the
+error of the unnormalized log density by
+$\epsilon=4\beta N_P\delta$, where $N_P$ counts the affected
+plaquettes. Normalization bounds ratios of square roots by
+$e^{\pm\epsilon}$, also on each conditional fiber. The norm
+error of each projection is at most $2(e^\epsilon-1)$ by expanding
+a difference of unit rank-one projections. Thus for
+$a=\sum_i a_i$, $b_2=\sum_i a_i^2$ the representative model obeys
+\[
+ \norm{A-\widetilde A}\le
+       2(e^\epsilon-1)(2a^2+\theta b_2+1).
+\]
+
+To retain the entire continuous space, split each coordinate into
+cell constants and functions of mean zero on every cell. Decompose
+the tensor product according to the subset of coordinates of the
+second kind. For a coordinate in that subset $\widetilde Q_i=0$
+and $\widetilde h_i=I$. Other projections see only its cell label.
+Fixing these labels leaves a finite matrix times an identity on the
+within-cell multiplicities. The approximate $P_0$ is zero off the
+empty-subset block. Enumerating exterior labels, subsets and their
+internal labels thus gives a finite list of matrices. A certified
+lower bound on each smallest eigenvalue strictly exceeding the
+displayed error proves the desired positivity. With computable
+parameters and a strict uniform margin, refinement and increasing
+arithmetic precision can be run together until this succeeds.
+The test has no asserted termination in the absence of such a margin.
+
+\section{Scope of the estimates}
+The threshold $1-c$ is at most $\pi^2/(2\ell^2)$. The arithmetic
+in Section~\ref{sec:cert} establishes the small-$\beta$ face
+inequalities only. The separate weighted-box spectra have yet to
+be bounded at weak coupling. Even a family with
+$g_\ell\gtrsim a_{\rm lat}^2$ as the lattice spacing $a_{\rm lat}$
+vanishes would still require appropriate control of the scaling
+trajectory, observables, limiting state and continuum axioms.
+The present argument concerns a single compact gauge group at
+fixed cutoff.
+
+\begin{thebibliography}{99}
+\bibitem{Luscher}
+M.~L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a
+selfadjoint, strictly positive transfer matrix for Euclidean lattice
+gauge theories}.
+\bibitem{AAV}
+A.~Anshu, I.~Arad and T.~Vidick,
+\href{https://arxiv.org/abs/1602.01210}{A simple proof of the
+detectability lemma and spectral gap amplification}.
+\bibitem{GH}
+D.~Gosset and Y.~Huang,
+\href{https://arxiv.org/abs/1509.06360}{Correlation length versus
+gap in frustration-free systems}.
+\bibitem{LX}
+M.~Lemm and D.~Xiang,
+\href{https://arxiv.org/abs/2112.07756}{Quantitatively improved
+finite-size criteria for spectral gaps}.
+\bibitem{LL}
+M.~Lemm and A.~Lucia,
+\href{https://arxiv.org/abs/2409.09685}{On the critical finite-size
+gap scaling for frustration-free Hamiltonians}.
+\bibitem{Bachas}
+C.~Bachas,
+\href{https://doi.org/10.1103/PhysRevD.33.2723}{Concavity of the
+quarkonium potential}.
+\bibitem{SZ}
+H.~Shen, R.~Zhu and X.~Zhu,
+\href{https://arxiv.org/abs/2204.12737}{A stochastic analysis
+approach to lattice Yang--Mills at strong coupling}.
+\bibitem{Chatterjee}
+S.~Chatterjee,
+\href{https://arxiv.org/abs/2006.16229}{A probabilistic mechanism
+for quark confinement}.
+\bibitem{JW}
+A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

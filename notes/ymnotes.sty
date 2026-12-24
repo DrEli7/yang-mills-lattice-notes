@@ -1,0 +1,62 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ymnotes}[2026/12/24 Wilson lattice research notes]
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{lmodern}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{graphicx,xcolor}
+\RequirePackage[left=27mm,right=27mm,top=28mm,bottom=26mm,headheight=23pt,headsep=12pt,footskip=22pt]{geometry}
+\RequirePackage{microtype,enumitem,booktabs,tabularx,fancyhdr}
+\RequirePackage{xurl}
+\RequirePackage{titlesec}
+\definecolor{ymink}{HTML}{132C41}
+\definecolor{ymteal}{HTML}{056860}
+\definecolor{ymrule}{HTML}{B6CFCA}
+\definecolor{ymgray}{HTML}{485F71}
+\RequirePackage[colorlinks=true,linkcolor=ymteal,urlcolor=ymteal,citecolor=ymteal,
+    pdfborder={0 0 0},pdfdisplaydoctitle=true,bookmarksnumbered=true,unicode=true]{hyperref}
+\urlstyle{same}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt,parsep=1pt}
+\raggedbottom
+\linespread{1.055}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.2pt plus 0.8pt minus 0.3pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\widowpenalty=9000
+\clubpenalty=9000
+\newcommand{\ymrunning}{Research notes}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ymrule}\leaders\hrule height .45pt\hfill}}
+\fancyhead[L]{\small\sffamily\bfseries\color{ymteal}YANG--MILLS\quad / \quad LATTICE NOTES}
+\fancyhead[R]{\small\sffamily\color{ymgray}\ymrunning}
+\fancyfoot[L]{\small\sffamily\color{ymgray}Research draft\hspace{0.8em}\textperiodcentered\hspace{0.8em}Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{ymteal}\thepage}
+\newcommand{\notetitle}[2]{%
+  \gdef\ymrunning{#2}%
+  \hypersetup{pdftitle={#2},pdfauthor={},pdfsubject={Yang--Mills lattice research notes}}%
+  \par\noindent{\color{ymteal}\rule{31pt}{3pt}}\par\vspace{9pt}%
+  \noindent\begin{minipage}{\linewidth}\raggedright
+  \sffamily\bfseries\color{ymink}\fontsize{22}{26.5}\selectfont #1\par
+  \end{minipage}\par\vspace{9pt}}
+\renewenvironment{abstract}{\par\begingroup\small\setlength{\parindent}{0pt}
+  \noindent\textsf{\textbf{\color{ymteal}Abstract}}\quad\ignorespaces}%
+  {\par\endgroup\vspace{5pt}}
+\titleformat{\section}{\large\sffamily\bfseries\color{ymink}}{\textcolor{ymteal}{\thesection}}{0.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ymteal}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{ymspec}{8pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{ymink}}{.}{0.5em}{}
+\theoremstyle{ymspec}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\endinput

@@ -1,0 +1,346 @@
+\section{The conditional mean and its local equation}\label{sec:mean}
+All interior estimates in this section hold a fixed positive fraction
+of $N$ from the walls. In intermediate estimates the fraction can be
+decreased. Constants may depend on these fixed fractions. For an
+interior link component $i$ put $h_i=C_N{\bf e}_i$, and set
+$S_h=\partial_h W_*$. By \eqref{eq:restrictibp}, subtracting the
+identity for $f=1$,
+\begin{equation}\label{eq:pointstein}
+ \Ec(\xi_i f)=\Ec\partial_{h_i}f-\Cc(S_{h_i},f)+\ee .
+\end{equation}
+Here $\partial_{h_i}V_2=B_i+\text{constant}$ on the slice.
+Two uses, with $f=B_j$ and then a score, yield
+\begin{equation}\label{eq:pair}
+ \Cc(B_i,B_j)=C_N(i,j)-\Ec W_*''[h_i,h_j]
+                     +\Cc(S_{h_i},S_{h_j})+\ee .
+\end{equation}
+
+\subsection{A first interior estimate}
+Write $S_0=CMN^{4/P}$ for the crude pointwise bound on all links.
+The kernel estimates give
+$|h_i|\le C k_2(\cdot-i)$, $|\nabla h_i|\le C k_3(\cdot-i)$ and
+$\norm{h_i}_2\le C\sqrt\ell$. Equations \eqref{eq:move}, \eqref{eq:hardy}
+and \eqref{eq:Jsecond} imply
+\begin{equation}\label{eq:roughscore}
+ \cD_0 S_{h_i}\le C\left(S_0\sqrt\ell/b+
+                              S_0^2N\sqrt\ell/b^2\right).
+\end{equation}
+Indeed for the first term pair $k_3|k|$ by Cauchy--Schwarz with
+$\norm{r^{-1}k}_2$ and $\norm{k_2}_2$ on the box. The term containing
+$\nabla k$ is immediate. On the walls use
+$\norm{h_i}_{3/2,\partial}\le C$ and \eqref{eq:hardy}.
+For two link components at bounded separation, \eqref{eq:pair} gives
+\begin{equation}\label{eq:roughpair}
+ \Cc(B_i,B_j)=C_N(i,j)-b^{-1}V_3''(m)[h_i,h_j]
+          +O((S_0^2+S_0^4 N^2/b^2)\ell/b^2)+\ee .
+\end{equation}
+The parenthesis times $\ell/b$ is bounded for $P=32$ under our
+assumptions. We will improve the remainder only in a particular
+contraction of this formula.
+
+Take $q_0=\Ec W_*'(B)$ in the ambient field, using free components.
+The slice stationarity equations show that
+$\Pi(\delta\dd m+q_0)$ is negligible componentwise. Here $\delta\dd m$
+denotes the derivative of the quadratic action including the fixed
+boundary. Subtract this small projection from $q_0$ to form $q$. Then
+on the interior, with no error term,
+\begin{equation}\label{eq:meanexact}
+ \dd(\delta\dd m+q)=0,\qquad
+               \Delta^2 m=-\delta\dd q.
+\end{equation}
+Indeed the projected-away directions are gradients, $\dd^2=0$ and
+$\delta m=0$ in the interior. The projection is small by applying
+\eqref{eq:restrictibp} to the projections of coordinate directions.
+
+For a box of radius $u\ge1$ contained in a fixed interior, write
+$\norm{\cdot}_{p,u}=u^{-4/p}\norm{\cdot}_{\ell^p(\text{box})}$ and
+$M_u=M(N/u)^{4/P}$. We have
+\begin{equation}\label{eq:qcoarse}
+ \norm{q-b^{-1}\cN(m)}_{P/3,u}\le C M_u^3/b^2+\ee .
+\end{equation}
+To see this, $\sum_{ij}a_{eij}C_N(i,j)=0$ by color.
+The first correction in \eqref{eq:roughpair} before the factor $b^{-1}$
+is bounded by $C k_5*|m|+CM/N$ by moving derivatives as in
+\eqref{eq:move} and using the wall norm. Its local normalized $P$-norm
+is at most $C M_u$ by the global counting norm and summability.
+The higher local action gradient is bounded by
+$C b^{-2}\Ec B_{\loc}^3$ and has the desired norm by Jensen.
+For $J'$ use \eqref{eq:Jsecond}, $J'(0)=0$ and summability of $k_6$.
+These estimates prove \eqref{eq:qcoarse} also in boxes of bounded radii.
+
+\begin{lemma}\label{lem:mean}
+In the interior, $|m|+N|\nabla m|\le C M$.
+\end{lemma}
+\begin{proof}
+For $\Delta^2 z=-\delta\dd f$ on a box of radius $2u$ about $x$,
+$u$ sufficiently large, we use
+\begin{equation}\label{eq:interiorbi}
+ |z(x)|+u|\nabla z(x)|
+ \le C\big(\norm z_{P,2u}+u^2\norm f_{P/3,2u}\big).
+\end{equation}
+Add $C_\infty*(\chi f)$ to $z$ with a cutoff one on a slightly smaller
+box and supported in the original one. The convolution and $u$ times
+its first differences have the asserted $f$ bound by H\"older with
+$k_2,k_3$, since $P/3>4$. The sum is biharmonic inside.
+A fundamental solution for $\Delta^2$ in four dimensions is
+$B_0(y)=\int_0^\infty t(p_t(y)-p_t(0))\,\dd t$.
+The heat kernel bounds give $|\nabla^j B_0|\le C_j k_j$ for $j\ge1$,
+and integration by parts in $t$ gives $\Delta^2 B_0=\one_{\{0\}}$.
+For $j=0,1$ multiply the kernel for the $j$th difference at the
+evaluation point by a cutoff supported inside the biharmonic box,
+one near the center, with derivatives on a shell of scale $u$.
+For $j=0$ first subtract $B_0(\lfloor u\rfloor\hat e_1)$, so the
+undifferentiated kernel is bounded on that shell by summing first
+differences along paths in a comparable annulus. Move $\Delta^2$ to
+the cut-off kernel. The error is supported in the shell and bounded
+by $C u^{-4-j}$ there, by the discrete product rule. This gives
+\eqref{eq:interiorbi} by summing.
+
+Inside a fixed intermediate box let $d(x)$ be one plus the distance
+to its complement and set
+\[
+ H_1=\sup_x \frac{|m(x)|+d(x)|\nabla m(x)|}{M_{d(x)}}.
+\]
+Bounded $d$ is covered by $S_0$. Otherwise put $u=\lfloor d(x)/8\rfloor$.
+All local neighborhoods needed on the right of \eqref{eq:interiorbi}
+have comparable $d$. In $\cN(m)$ bound the difference in supremum
+by $CH_1 M_u/u$ and the other factor by $CM_u$ in normalized $P$-norm.
+Since $uM_u\le NM$, \eqref{eq:qcoarse} and \eqref{eq:interiorbi} give
+\[
+       H_1\le C+C(NM/b)H_1+C(NM/b)^2+\ee .
+\]
+Absorption proves the assertion on a fixed smaller box.
+\end{proof}
+
+\subsection{A sharper local covariance}
+In particular $\Nc{B_y}{q}\le C_q M$ at interior links. We record
+estimates that separate the difference of two sources from a single
+source. Let $h^{(l)}$ be $h_i$ for $l=0$ and $h_i-h_{i'}$ for $l=1$,
+where the second source is a bounded translation with identical
+direction and color. With $r$ centered at $i$, we have
+\[
+ |h^{(l)}|\le C r^{-2-l},\qquad |\nabla h^{(l)}|\le C r^{-3-l}.
+\]
+On each dyadic annulus $r\asymp u$ in the box, the $\ell^p$ norm of
+$B_{\loc}$ for $p\le P$ is bounded by $C_q M u^{4/p}$ in any fixed
+conditional $L^q$. For the inner annuli this follows from pointwise
+moments and Minkowski, increasing $q$ if necessary. For $u\asymp N$
+it follows from the deterministic bulk norm. On the walls the
+background tangential values have the corresponding three-dimensional
+bound.
+
+For $|s|\le\kappa$ and fixed $q\ge2$ it follows that
+\begin{equation}\label{eq:score}
+ \Nc{\cD_s S_{h^{(l)}}}{q}
+ \le C_q\sum_{1\le u\lesssim N\ {\rm dyadic}}
+       \left(\frac{M}{b}u^{-l-s}+\frac{M^2}{b^2}u^{1-l-s}\right).
+\end{equation}
+For the first summand in \eqref{eq:move}, pair
+$r^{-s}B_{\loc}\nabla h^{(l)}$ in $\ell^{4/3}$ with the other
+variation in weighted $\ell^4$. For the other summand use
+$r^{-s}B_{\loc}h^{(l)}$ in $\ell^2$. The trace term is of order
+$CM N^{-l-s}$ before division by $b$. The higher action Hessian
+uses $r^{-s}B_{\loc}^2 h^{(l)}$ in $\ell^{4/3}$.
+For the measure term use $k_6*k_{2+l}\le C k_{2+l}$ from
+\eqref{eq:Jsecond}, splitting the sum at half distance.
+
+In particular \eqref{eq:score} is $O_q(M/b)$ for
+$(l,s)=(1,-\kappa),(0,\kappa)$. For $(0,0)$ it gives
+$O_q(M\ell/b)$. By Lemma~\ref{lem:weighted},
+\begin{align}
+ |\Cc(S_{h_i-h_{i'}}, S_{h_j})|&\le C M^2/b^2+\ee,\nonumber\\
+ |\Ec(\xi_i\xi_j\xi_k)|&\le CM/b+\ee
+ \label{eq:mixed}
+\end{align}
+for indices a bounded distance apart. For the second inequality apply
+\eqref{eq:pointstein} to $\xi_j\xi_k$, whose derivative has zero mean.
+Its $\cD_{-\kappa}$ has bounded second moment by the local evaluation
+bound from \eqref{eq:hardy}. For the first inequality the centers
+in the weights may be shifted by bounded distances.
+
+In \eqref{eq:pair} subtract the free part and the signed cubic
+correction, and denote the remaining bilinear form on sources by
+$R(i,j)$. With one source replaced by a difference it satisfies
+\begin{equation}\label{eq:mixedrest}
+       |R(i,j)-R(i',j)|\le C M^2/b^2+\ee .
+\end{equation}
+Indeed use \eqref{eq:mixed} for the score term. The higher action
+Hessian costs $C M^2 b^{-2}\sum_u u^{-1}$ on dyadic annuli by the
+extra decay of the differenced response. The determinant contribution
+has the same bound by \eqref{eq:Jsecond}. On ordinary nearby sources
+\eqref{eq:roughpair} and Lemma~\ref{lem:mean} in
+\eqref{eq:move} already give
+\begin{equation}\label{eq:ordinary}
+      \Cc(B_i,B_j)=C_N(i,j)+O(M/b)+\ee
+\end{equation}
+since $k_5$ sums and the outer annuli and walls cost $O(M/N)$.
+
+\subsection{Freezing the fluctuation terms}
+For each edge at $x$ put $\bar m$ equal to the directionwise constant
+field with values $m(x)$. The following estimate concerns the difference
+from the \emph{full} Wilson gradient evaluated at the mean.
+\begin{proposition}\label{prop:freeze}
+There is a translation-invariant linear map $L_*$ on constant backgrounds
+such that, in the interior,
+\begin{equation}\label{eq:force}
+ (\delta\dd m+q)_e= V'(m)_e+b^{-2}(L_*\bar m)_e+\rho_e,\qquad
+ |\rho_e|\le C\left(\frac{M}{N b^2}+\frac{M^2}{b^3}\right)+\ee .
+\end{equation}
+For $a$ constant let $H_j(a)=V_{j,\infty}''(a)$, let $\trz$ mean the
+trace per site of a translation-invariant operator, and let $J_{2,0}$
+be the quadratic density of \eqref{eq:Jpoly} on the infinite lattice.
+Then $L_*a$ is the gradient of
+\begin{equation}\label{eq:Q}
+ \mathcal Q(a)=J_{2,0}(a)+\tfrac12\trz(C_\infty H_4(a))
+                    -\tfrac14\trz(C_\infty H_3(a)C_\infty H_3(a)).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The projection correction in $q$ is negligible. For the cubic action
+consider $\sum_{ij}a_{eij}\Cc(B_i,B_j)$. Its free term vanishes.
+The contracted $R$ term is $O(M^2/b^2)+\ee$ by \eqref{eq:mixedrest}.
+Indeed move the two source positions to $x$ in turn, preserving
+directions and colors. The fully moved term vanishes by
+\eqref{eq:NN}. The two differences each have an extra decaying response.
+The same trick for the remaining correction gives
+\begin{align}
+ &\sum_{ij}a_{eij} V_3''(m)[h_i,h_j]\nonumber\\
+ &\qquad=\sum_{ij}a_{eij} V_{3,\infty}''(\bar m)
+              [C_\infty{\bf e}_i,C_\infty{\bf e}_j]+O(M/N).
+ \label{eq:freeze3}
+\end{align}
+Here are the estimates after subtracting the fully moved term on both
+lattices. Move the difference off the background as in \eqref{eq:move}.
+One of the two responses has a source difference. The product of
+the responses with one additional spatial difference therefore costs
+$C k_6$ in the bulk. The outer region and wall term each cost $CM/N^2$.
+In the inner region the background change costs $CM r/N$ pointwise,
+which sums against $k_6$. For the kernel change use the comparison
+in Section~\ref{sec:geometry}, also for the mixed differences.
+The error is bounded by
+\[
+ CM \sum_{|z|\le CN}
+      \big(N^{-2}k_4(z)+N^{-3}k_3(z)+N^{-4}k_2(z)\big)
+             \le C M\ell/N^2 .
+\]
+In particular only the contracted term requires this stronger freezing
+bound. A single undifferenced pair can lose an extra logarithm.
+
+In $\Ec V_4'(B)-V_4'(m)$ a single centered factor averages to zero.
+With two centered factors use \eqref{eq:ordinary}, replace $C_N$ by
+$C_\infty$ locally and freeze the remaining $m$ at cost $O(M/N)$.
+Three centered factors cost $O(M/b)+\ee$ by \eqref{eq:mixed}.
+Thus the error before $b^{-2}$ is $O(M/N+M^2/b)+\ee$.
+For the gradients of all higher action terms together, expand at $m$
+through first order. The linear term has zero expectation, and the
+third derivative bound following \eqref{eq:cubic} and the interior
+moments bound the remainder by $CM^2/b^3$.
+
+For the measure term one has
+\begin{equation}\label{eq:Jforce}
+ \Ec J'(B)_e=b^{-2}(A_N m)_e+O(M^2/b^3).
+\end{equation}
+To check this, apply Taylor's formula to $J'_e$ through first order.
+On the segment from zero to $B$, its second derivative uses three
+derivatives of the negative log determinant or of the one-link
+Haar term. Differentiating the inverse gives
+$\partial\mathsf K_B=-\mathsf K_B(\partial T_B)\mathsf K_B$.
+After factoring out $Cb^{-3}$ the two background insertions are
+bounded by a sum of local squares, two-point terms with kernel $k_6$
+and the triangle
+\[
+ \sum_{y,z} k_3(x-y)k_3(y-z)k_3(z-x)|B_y|\,|B_z|.
+\]
+Use $2|B_y|\,|B_z|\le |B_y|^2+|B_z|^2$ and $k_3*k_3\le C k_2$.
+The remaining sum is bounded by $C\sum_y k_5(x-y)|B_y|^2$.
+Its expectation is $O(M^2)$ by local moments and the bulk norm on
+the outer region. This proves \eqref{eq:Jforce}. By \eqref{eq:Jpoly},
+the $k_6$ bound and Lemma~\ref{lem:mean},
+$(A_N m)_e=(A_\infty\bar m)_e+O(M/N)$.
+
+Combining the expressions proves the error in \eqref{eq:force}.
+We identify the three linear terms. The last one just computed is the
+gradient of $J_{2,0}$. Pairing two arguments of $V_4'$ gives the
+gradient of the second term of \eqref{eq:Q}. In the last trace the
+two equal contributions on differentiation and the identity
+$(V_3''')_{eij}=2a_{eij}$ give minus the sum on the right of
+\eqref{eq:freeze3}, with coefficient one. Translation invariance
+identifies a constant variation per site with fixing the differentiated
+link and summing all other positions. To justify the trace manipulation
+replace $C_\infty$ by
+$\int_0^T t\,\delta\dd e^{-t\Delta}\,\dd t$ and use the same heat
+cutoff for $\mathsf K$ in \eqref{eq:Jpoly}. The kernels and first
+differences have the same bounds uniformly in $T$. After fixing a link
+the real-space sums are dominated by $C_a k_5$ for the cubic term
+and $C_a k_6$ for the two-kernel determinant term. In Fourier variables
+$H_3(a;p)=O_a(|p|)$ by \eqref{eq:cubic}. All trace integrands are
+bounded near zero by $C_a|p|^{-2}$. Dominated convergence on both
+sides gives the stated trace per site.
+\end{proof}
+
+\subsection{A constant-background cancellation}
+\begin{lemma}\label{lem:ward}
+The quadratic form in \eqref{eq:Q} vanishes identically.
+\end{lemma}
+\begin{proof}
+Reflecting one coordinate changes the sign of just that component
+of a constant background. On the infinite lattice the action,
+the Haar factors, the divergence condition and the gauge derivative
+transform equivariantly. The trace per site is unchanged, since
+reflection only permutes and reverses link coordinates and preserves
+the per-site trace. Thus there are no cross terms between directions.
+It suffices to evaluate on a background with only one direction
+nonzero. More generally take commuting components $a_i$.
+
+Write $t=1/b$ and complexify the color space. In a joint eigenspace
+of the skew operators $\ad_{a_i}$ write their eigenvalues as
+$\ii\lambda_i$. For fixed momentum $p\ne0$ on the four-torus put
+\[
+ q_i=e^{\ii p_i}-1,\qquad v_i=e^{\ii(p_i+t\lambda_i)}-1,\qquad
+ E_{ii}=\frac{e^{\ii t\lambda_i}-1}{\ii t\lambda_i}
+\]
+with $E$ diagonal, defined by continuity at zero. The right-trivialized
+differential of the exponential is $E$ after factoring out the scale.
+A vertex variation in these coordinates has symbol $E^{-1}v$.
+The normalized determinant in \eqref{eq:action} thus has factor
+$F=q^*E^{-1}v/|q|^2$. The Haar factor is $\det E$. We sum over the
+entire complexified color space and take real parts of logarithms.
+
+Let $S$ have as columns an orthonormal basis of $q^\perp$.
+The background is flat. The first variation of its plaquette is
+$v_i(Eh)_j-v_j(Eh)_i$ in right-trivialized coordinates. Thus the
+full action Hessian on the slice has symbol
+$H_S=S^*E^*(|v|^2I-vv^*)ES$. Computing the squared volume of the
+four columns $[ES,v/|v|]$ gives
+\begin{equation}\label{eq:flatdet}
+ \frac{\det H_S}{|q|^6}
+       =\left(\frac{|v|^2}{|q|^2}\right)^2|\det E|^2|F|^2.
+\end{equation}
+Indeed this volume is $|\det E|^2|q^*E^{-1}v|^2/(|q|^2|v|^2)$
+and also $\det H_S/|v|^6$.
+
+On the slice at $t=0$ the inverse Hessian lifted back to link
+coordinates is $C_\infty(p)$. Expanding half the logarithm of the
+left side of \eqref{eq:flatdet} to second order gives the last two
+terms of \eqref{eq:Q} before integrating. The first term subtracts
+$\log|\det E|+\log|F|$ at the same order. The sum is thus
+\[
+ [t^2]\log\frac{|v|^2}{|q|^2}
+    =\tfrac12(\lambda\cdot\nabla_p)^2
+                     \log\left(4\sum_i\sin^2(p_i/2)\right).
+\]
+This function is $O_a(|p|^{-2})$ and has zero integral. Remove a ball
+of radius $\eta$ about zero. The periodic boundary terms cancel and
+the remaining flux is $O_a(\eta^2)$. Let $\eta\downarrow0$.
+We have taken the coefficient at each fixed nonzero $p$ before
+integrating, without differentiating a translated singular logarithm
+under its integral. The trace justification in
+Proposition~\ref{prop:freeze} completes the proof.
+\end{proof}
+
+The cancellation is for a coefficient at zero external momentum.
+It makes no assertion about a particle mass. For example the quartic
+action on constant backgrounds still has density
+$\frac12\sum_{i<j}|[a_i,a_j]|^2$ with derivative
+$-\sum_{j\ne i}[a_j,[a_j,a_i]]$ in component $i$. This part is already
+included in the unexpanded $V'(m)$ in \eqref{eq:force}.

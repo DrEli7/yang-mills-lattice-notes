@@ -1,0 +1,136 @@
+\section{Passing to a box of side comparable to \texorpdfstring{$\min(b,L)$}{min(b,L)}}\label{sec:second}
+We next supply the entry assumption without a growing $M$.
+The first use of Theorem~\ref{thm:curve} is restricted to smaller boxes
+where \eqref{eq:allrect} already gave entry. Fix $A$ as large as needed
+for the intended second application. All moment orders in this section
+are finite and may depend on $A$.
+
+\begin{proposition}\label{prop:second}
+There are constants $M\ge1$ and $C$ independent of $N,b,L$ for which
+\eqref{eq:entry} holds with probability at least $1-O(N^{-4A})$
+when $N$ is a sufficiently large power of two, $L\ge8N$ and $b\ge CN$.
+The boundary frames are functions of the prescribed tangential links.
+\end{proposition}
+\begin{proof}
+Take a power of two $S\asymp N/\ell^3$. On each unwrapped $S$-box,
+including translates crossing a wall of the target $N$-box,
+the first entry applies with $M_S=C'\sqrt{\log(2S)}$.
+For any required finite list of moment orders and probability exponents
+all the smallness requirements hold once $N$ is large, since
+$b/S\gtrsim\ell^3$. In particular the constants in the estimates on
+these smaller boxes can be chosen uniformly for $b\ge N$.
+
+Put $\delta_0=1/1000$. For every rectangle of longer side at most $Cs$
+used by the dyadic interpolation, subdivision into rectangles of
+longer side at most $S/32$ and Corollary~\ref{cor:perim} give
+\begin{equation}\label{eq:subdivide}
+ b\norm{U_{\partial\Box}-I}_{L^q}
+            \le C_q(1+s/S)^2\sqrt s .
+\end{equation}
+Indeed each smaller rectangle is interior to an $S$-box, and joining
+two adjacent rectangles concatenates their holonomies up to conjugation.
+Repeated use of the triangle inequality suffices. At each grid
+spacing the number of required rectangles is at most $C(N/s)^4$.
+Take $q$ sufficiently large in \eqref{eq:subdivide}. Markov and a
+union bound, using $(1+N/S)^2\le C\ell^6$, give simultaneously
+\begin{equation}\label{eq:dyadmax}
+ W_s\le C
+ \begin{cases}
+  s^{-1/4},&s>N^{\delta_0},\\
+  N^{1/100}s^{-1/2},&s\le N^{\delta_0},
+ \end{cases}
+ \qquad A_N\le C N^{-1/4}.
+\end{equation}
+For example at the larger spacings the ratio of the threshold to the
+moment bound is at least $c N^{\delta_0/4}/\ell^6$ apart from a
+constant depending on $q$. The failure probability is $O(N^{-4A})$
+by fixing $q$ before taking $N$ large. The bound at small spacings
+will only be used for the nonlinear projection error.
+
+\subsection*{Averaging the smaller templates}
+Partition the target box, and separately each of its three-dimensional
+walls, into cubes of side $S/32$. For $s\le N^{\delta_0}$, group local
+rectangles of the same shape and orientation by this partition and
+by their half-grid offset. The finite list of shapes in
+\eqref{eq:interp} is independent of both scales. For an upper bound on
+a partial group use the complete set of grid translates in the
+partition cube, allowing the translated rectangles to extend a bounded
+multiple of $s$ past its faces. Thus each complete group has
+$n\asymp(S/s)^d$ members with $d=4$ or $3$ and bounded overlap
+multiplicity of its link paths. Here $d$ temporarily denotes the
+dimension of the grid. The group and paths fit inside a fixed smaller
+interior of an $S$-box. For a wall use an $S$-box straddling it in
+the original lattice, which has no physical boundary there.
+
+Consider
+\[
+    Y=\left(n^{-1}\sum_{\Box}|b(U_{\partial\Box}-I)|^P\right)^{1/P}.
+\]
+Its value is gauge invariant. For the smaller box, outside a set of
+exteriors of arbitrarily small polynomial probability, require also
+$\sup_f |K_f|\le S^{-19/10}$ on the interior used. This follows from
+\eqref{eq:curvb} by raising the fixed moment order and taking a union
+bound. Equations \eqref{eq:prefix} and \eqref{eq:loopmean}, the latter
+now used as a deterministic bound by the sum of the $|K_f|$, give
+$\Ec Y\le C\sqrt s$ by Jensen. Indeed $s^2 S^{-19/10}$ is bounded
+in the present range.
+
+The derivative of each $b$-scaled holonomy in direction $h$ has
+norm at most a constant times the sum of $|h_e|$ along its boundary.
+Thus by H\"older, bounded overlap and \eqref{eq:hardy},
+\[
+ |\partial_h Y|\le C n^{-1/P}s^{1-1/P}\norm h_P
+                 \le C n^{-1/P}s^{1-1/P}\norm h_\nabla .
+\]
+This bound also holds as a Lipschitz estimate at nondifferentiability
+points. In the worst case $d=3$ it gives
+$\cD_0Y/\sqrt s\le C S^{-3/32}s^{9/16}\le C N^{-1/20}$.
+By \eqref{eq:BL} with a sufficiently large fixed moment, every such
+$Y$ is at most $C\sqrt s$ with arbitrarily high polynomial probability.
+Remove the exceptional exteriors and the restriction of each smaller
+box separately and take a union bound. There are only polynomially
+many boxes and templates. No independence between the charts is used.
+Since each template appears with bounded multiplicity, summing the
+$P$th powers over the partition gives, with the probability required
+in the proposition,
+\begin{equation}\label{eq:omegabar}
+     \norm{\omega_s}_{P,\mathrm{grid}}\le C s^{-1/2}
+           \qquad(s\le N^{\delta_0})
+\end{equation}
+in the probability weights of Section~\ref{sec:chart}, both in the
+bulk and for the tangential versions on every wall. Enlarging the
+groups for boundary templates increases the total number of
+translates by at most a fixed factor.
+
+\subsection*{Induction for the frames}
+From \eqref{eq:interp} and \eqref{eq:dyadmax},
+\[
+ A_s\le C_0(s^{-1/4}+N^{1/100}s^{-1/2})
+\]
+at every level. In fact, summing all previous linear errors gives this
+bound with a fixed smaller constant when $C_0$ is chosen large.
+Assuming the bound at earlier levels, the quadratic errors sum to
+at most
+\[
+     C C_0^2 b^{-1}(N^{1/2}+N^{1/50}\ell)=O(N^{-1/2}).
+\]
+This is smaller than even the top-level allowance $N^{-1/4}$. Moreover
+$s(A_s+W_s)/b=o(1)$ uniformly, so the nearest-point projections are
+legitimate. Finally sum \eqref{eq:interp} in the grid probability norms
+using the exact contraction of $J_s$, \eqref{eq:omegabar} on the
+small spacings, \eqref{eq:dyadmax} on larger ones and the same quadratic
+error. The two geometric sums are bounded independently of $N$. At
+unit spacing convert to the normalized counting norms and take small
+logarithms. This gives fixed bounds for $A_e=b\log U_e$ in the
+constructed frames. Take the constant $M$ large enough for
+\eqref{eq:entry} and then $b/N$ large enough for \eqref{eq:window}.
+The boundary measurability established earlier applies unchanged.
+\end{proof}
+
+The order of these choices is consequential. For any fixed test moment
+in the final box choose its required failure exponent first. The
+argument on $S$-boxes uses only finitely many higher orders, all
+determined by that exponent. Their constants are independent of
+the final value of $b/N$ for $b\ge N$ and sufficiently large $N$.
+There is no appeal to a bound on a larger scale to prove entry at a
+smaller one.

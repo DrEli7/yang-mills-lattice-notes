@@ -1,0 +1,91 @@
+\section{The claim and its scope}\label{sec:result}
+Let $G\subset U(d)$ be a compact connected matrix Lie group of positive
+real dimension $D$. Use its defining faithful representation, the real
+inner product $\ip XY=d^{-1}\operatorname{Re}\tr(X^*Y)$ and the induced
+norm $|X|$. Write $\PiG$ for orthogonal projection onto its Lie algebra
+$\g$. In four lattice dimensions with unit spacing take independent
+normalized Haar measure on the positively oriented edges as reference
+measure. The density is proportional to
+\[
+ \exp\left[-b^2\sum_f W(U_f)\right],\qquad
+ W(U)=1-d^{-1}\operatorname{Re}\tr U=\tfrac12|U-I|^2,\qquad b=\sqrt\beta .
+\]
+Each geometric elementary square $f$ occurs once. Negative edges carry
+the inverse and products follow path order. Space has even period $L$
+in each of three directions. Take the even time period to infinity first.
+
+Let $T$ be the physical transfer operator divided by its top eigenvalue,
+$H=-\log T$ and $U(x)=\exp(\ii k\cdot x)$ spatial translation,
+$k\in[-\pi,\pi)^3$. The letter $U$ denotes a translation only with
+a spatial argument. Let $m_{\lat}$ be the bottom of $H$ on the orthogonal
+complement of the vacuum.
+
+\begin{theorem}[Proposed weak-coupling estimate]\label{thm:gap}
+Put $Q=\min(b,L)$. For $Q$ sufficiently large the estimate is
+\[
+ 0<m_{\lat}(\beta,L)\le \frac{C_G}{Q}.
+\]
+More precisely, let $R$ be any sequence of integers tending to infinity
+with $R/Q\to0$. The joint spectral probabilities of $(RH,Rk)$ in the
+unit vectors below converge weakly to the law of
+\begin{equation}\label{eq:law}
+        (|P_1|+|P_2|,\ P_1+P_2)
+\end{equation}
+for independent, identically distributed vectors $P_1,P_2$ on $\R^3$.
+Their density is given in \eqref{eq:density}. The support of the law
+in \eqref{eq:law} is the closed forward cone, with zero measure on its
+boundary.
+\end{theorem}
+
+\subsection{A one-slice vector}
+Fix a nonnegative $\phi\in C^\infty_c((1,2)^3)$ with integral one. The
+normalization $Z_R=R^{-3}\sum_x\phi(x/R)$ tends to one. From a base vertex
+in a slice, use relative coordinates to go to $(x_1,x_2,0)$ by a monotone
+staircase. At each successive first coordinate $j$ move in the
+second coordinate to $\lfloor j x_2/x_1\rfloor$. Next go to $x$ in the
+third direction. Complete the path by a square $\Box_x$ of side $R$ in
+directions $1,2,-1,-2$, then retrace the stem.
+Denote the resulting rooted loop by $\Gamma_x$. Set
+\begin{equation}\label{eq:probe}
+ X_R=b\sum_x w_R(x)\PiG(U_{\Gamma_x}-I),\qquad
+ w_R(x)=\frac{\phi(x/R)}{R^3Z_R},\qquad O_R=|X_R|^2 .
+\end{equation}
+The vector $X_R$ transforms by conjugation at the base vertex. Thus
+$O_R$ is gauge invariant and has spatial support of diameter $O(R)$.
+With $\psi$ the normalized positive vacuum, use
+\[
+     \Psi_R=(O_R-\E O_R)\psi/\sqrt{\Var O_R}.
+\]
+The limiting variance will be strictly positive.
+
+Use the transform with exponent $-\ii p\cdot x$. Put
+\begin{align}
+ a(s)&=\int_0^1 e^{-\ii s u}\,\dd u,\nonumber\\
+ \widehat j(p)&=\widehat\phi(p)\big((1-e^{-\ii p_2})a(p_1),
+                     (e^{-\ii p_1}-1)a(p_2),0\big),\label{eq:current}\\
+ H_0(t,y)&=\int_{\R^3}e^{-t|p|+\ii p\cdot y}
+       \frac{|\widehat j(p)|^2}{2|p|}\frac{\dd^3p}{(2\pi)^3},\qquad t\ge0,
+       \nonumber\\
+ f(p)&=\frac{|\widehat j(p)|^2}{(2\pi)^3\,2|p|\,H_0(0,0)} .\label{eq:density}
+\end{align}
+Here $P_i$ has density $f$. In particular every open interval of positive
+energies has positive limiting probability. The fixed-plaquette question
+in \cite{prob} requires separate control of the overlap of a different
+vector with small energies. We do not assume any such overlap.
+
+\subsection{Strategy and status}
+The key issue is the conditional mean. Strict convexity controls the
+centered field but allows a slowly varying random background.
+We first identify the linear part of a local correction to the action
+gradient. It vanishes after including the gauge determinant, the Haar
+density and two fluctuation terms. This gives an equation for the actual
+plaquettes of the mean connection. A reflection across a plane through
+the root compares two opposite orientations and bounds that curvature
+in moments. We use this argument twice. The first use gives improved
+loop bounds on smaller boxes. The second permits an averaged constraint
+on a larger box.
+
+This paper is a research draft. All limiting statements here refer to
+lattice observables at the specified scales. None gives a lower bound on
+the continuum spectrum in physical units. In particular we do not
+construct the interacting theory in \cite{jw}.

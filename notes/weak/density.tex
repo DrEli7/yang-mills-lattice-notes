@@ -1,0 +1,175 @@
+\section{The density and fluctuation estimates}\label{sec:density}
+We work on a good exterior. Ambient link derivatives mean derivatives
+of the explicit formula \eqref{eq:action} before restricting to the
+linear slice, where its determinant is positive. Use
+\[
+ V=V_2+b^{-1}V_3+b^{-2}V_4+\cdots,\qquad
+ V_2=\tfrac12\sum_f|(\dd B)_f|^2,\qquad W_*=\Phi-V_2 .
+\]
+In the action include the prescribed boundary values in $\dd B$.
+Each $V_i$ is a sum of homogeneous local polynomials. For the four signed
+logarithms $Z_1,\ldots,Z_4$ in face order,
+\begin{equation}\label{eq:cubic}
+ V_3=\tfrac12\sum_f\left\langle(\dd B)_f,
+                                  \sum_{i<j}[Z_i,Z_j]\right\rangle .
+\end{equation}
+This follows by expanding the group product and using
+$W(e^X)=|X|^2/2+O(|X|^4)$. For a face let $B_{\loc}$ be the maximum
+of $|B|$ there or in a fixed enlargement. Local derivatives of order
+$l\le3$ of the remainder after $V_4$ are bounded by
+$C b^{-3}B_{\loc}^{5-l}$. The analogous second derivative estimate
+after $V_3$ is $C b^{-2}B_{\loc}^2$.
+
+\subsection{Moving a difference}
+For arbitrary free link variations $h,k$, extended by zero on tangential
+links, \eqref{eq:cubic} gives
+\begin{equation}\label{eq:move}
+ |V_3''(B)[h,k]|\le C\sum_{\loc} |B|
+       \big(|\nabla h||k|+|h||\nabla k|\big)
+       +C\sum_{\partial}|B_{\rm tan}|\,|h||k|.
+\end{equation}
+Here products use boundedly many fixed local shifts. If a difference
+hits $B$, perform summation by parts on that coordinate line and expand
+a first difference of the product. An end value of $B_j$ from
+$\nabla_i B_j$ is a tangential link on an $i$-wall. When another
+coordinate is already on a wall the whole face lies there and its
+variations vanish. Thus the boundary term involves only fixed links
+in the background slot. In the interior $\cN(B)=V_3'(B)$ vanishes
+for a directionwise constant field. The undifferentiated factors can
+then be taken outside a total difference. It follows that
+\begin{equation}\label{eq:NN}
+ |\cN_e(B)|\le C B_{\loc}\max_{\loc}|\nabla B|,\qquad
+ \cN_e(B)=\sum_{i,j}a_{eij}B_i B_j,\quad a_{eij}=a_{eji}.
+\end{equation}
+Indices include position, direction and color. The sum of $a_{eij}$
+over the two positions at fixed directions and colors is zero, by
+polarization. Also $a_{eij}$ vanishes when $i,j$ have the same color
+by invariance of the inner product and antisymmetry of the bracket.
+
+\subsection{Determinant kernels}
+Write $\mathsf K=G_0\delta$. By the determinant identity for rectangular
+products the last term of \eqref{eq:action} is $-\log\det(I+T_B\mathsf K)$.
+The local map $T_B$ has blocks $O(|B_e|/b)$ and derivatives of order
+$j\ge1$ bounded by $C_j b^{-j}$. Only its own edge and two vertices
+are involved. The kernel
+\begin{equation}\label{eq:dressed}
+ \mathsf K_B=\mathsf K(I+T_B\mathsf K)^{-1}
+           \quad\text{satisfies}\quad |\mathsf K_B(x,e)|\le C k_3(x-e).
+\end{equation}
+Indeed H\"older gives $\sup_x\sum_z k_3(x-z)|B_z|\le CMN$.
+Use
+$k_3(x-z)k_3(z-y)\le C k_3(x-y)(k_3(x-z)+k_3(z-y))$
+at each convolution. Under \eqref{eq:window} the Neumann series thus
+converges absolutely entrywise, with a geometric majorant. Two
+ambient derivatives of $J$ yield
+\begin{equation}\label{eq:Jsecond}
+       |J''(B)_{ef}|\le Cb^{-2} k_6(e-f).
+\end{equation}
+The term with two first derivatives uses two dressed kernels,
+and the second derivative of $T_B$ and the Haar term are local.
+The linear term of $J$ is zero because the Haar density is even and
+$\tr(\ad_X)=0$. Write $T_B=b^{-1}T_1+b^{-2}T_2+\cdots$ with the
+$B$ arguments suppressed. Then $J''(0)=b^{-2}A_N$ where
+\begin{equation}\label{eq:Jpoly}
+ J_2(B)=\tfrac12\ip B{A_N B}
+       =J_{{\rm Haar},2}-\tr(T_2\mathsf K)
+                           +\tfrac12\tr(T_1\mathsf K T_1\mathsf K).
+\end{equation}
+For $e$ at distance $cN$ or more from the wall and $|f-e|\le cN/2$,
+$A_N$ differs from its infinite-lattice counterpart by at most
+$C_c N^{-3} k_3(e-f)$, by Section~\ref{sec:geometry}. This includes
+the local term.
+
+\subsection{Convexity}
+With the weights from \eqref{eq:hardy}, for any $|s|\le\kappa$ we have
+\begin{equation}\label{eq:hess}
+   |W_*''(B)[h,k]|\le C(MN/b+M^2N^2/b^2)|h|_s |k|_{-s}.
+\end{equation}
+Indeed $\norm B_4+\norm{B_{\rm tan}}_{3,\partial}\le CMN$.
+In \eqref{eq:move} use bulk exponents $4,2,4$ and wall exponents
+$3,3,3$. The weights cancel up to fixed local shifts. For higher
+terms apply H\"older to $B_{\loc}^2|h||k|$. For \eqref{eq:Jsecond}
+use bounded row and column sums and the final estimate of
+\eqref{eq:hardy}. We decrease $c_*$ to make the coefficient in
+\eqref{eq:hess} sufficiently small. In particular the Hessian of
+$\Phi$ on the slice is bounded below by half the free form.
+
+For a differentiable scalar function put
+$\cD_s f(B)=\sup_{0\ne h\in\cH}|\partial_h f(B)|/|h|_s$.
+The Brascamp--Lieb inequality on a convex domain gives
+$\Vc f\le 2\Ec(\cD_0 f)^2$, for instance by the Euclidean Neumann
+case in \cite{km}. Applying this bound to $|f-\Ec f|^{q/2}$ and using
+H\"older gives, for fixed $q\ge2$,
+\begin{equation}\label{eq:BL}
+     \Nc{f-\Ec f}{q}\le C_q \Nc{\cD_0 f}{q}.
+\end{equation}
+Indeed the square of the lower moment on the right of the variance
+identity is controlled inductively, starting with exponents at most
+two. Smooth approximation suffices for the Lipschitz tests below.
+Write $m=\Ec B$ and $\xi=B-m$, extending $m$ by its given boundary
+values. Every $\xi_e$ has bounded fixed conditional moments by
+\eqref{eq:CN} and the bounded diagonal of $G_1$.
+
+\subsection{A spatially weighted covariance bound}
+The purpose of the next lemma is to pair a point response with a
+differenced response without losing a logarithm.
+
+\begin{lemma}\label{lem:weighted}
+For real tests smooth up to the boundary with the polynomial bounds in
+\eqref{eq:restrictibp}, including the first derivatives, one has
+\begin{equation}\label{eq:wcov}
+ |\Cc(f,g)|\le C\Nc{\cD_{-\kappa}f}{2}
+                  \Nc{\cD_{\kappa}g}{2}+\ee.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use Euclidean coordinates $B=D_* y$. Denote the transformed potential
+by $\widehat\Phi$ and the positive Neumann operator by
+$\mathcal L=-\Delta_y+\nabla_y\widehat\Phi\cdot\nabla_y$.
+The domain is a bounded smooth convex set since $P$ is even and the
+homogeneous defining function has nonzero gradient on its level
+surface. Solve $\mathcal L u=f-\Ec f$ with zero normal derivative and
+mean zero. Existence follows by the coercive weak formulation on
+mean-zero functions. Smoothness follows by elliptic regularity for
+the smooth Neumann problem on this fixed finite-dimensional domain.
+No dimension-uniform elliptic regularity constant is used.
+
+Put $v=\nabla_y u$. The differentiated equation in the interior is
+\[
+ \mathcal L v+\nabla_y^2\widehat\Phi\,v=\nabla_y f .
+\]
+Testing by $v$ and then $|v|^2v$ gives
+\begin{equation}\label{eq:vcontrol}
+ \Nc{\nabla_y v}{2}\le C\Nc{\nabla_y f}{2},
+ \qquad \Nc v4\le C\Nc{\nabla_y f}{4}.
+\end{equation}
+The integration by parts boundary term with outward normal $n$ is
+$-\ip{\partial_n v}v=\mathrm{II}(v,v)\ge0$, from tangential
+differentiation of $\partial_n u=0$, and the same term times $|v|^2$
+for the second test. The interior derivative terms are nonnegative
+and the Hessian is at least $I/2$.
+
+Let $T_w=Q_*^*r^{2\kappa}Q_*$. Then
+\[
+ \ip v{T_w v}=\norm{r^\kappa Q_*v}_2^2,\quad
+ \norm{r^{-\kappa}Q_*T_wv}_2\le C\norm{r^\kappa Q_*v}_2
+\]
+by \eqref{eq:weightedprojection}. Test the differentiated equation
+by $\zeta^2 T_w v$. The cutoff is important because $T_w v$ need not
+satisfy a useful boundary condition. The derivative term involving
+$\nabla_y v$ twice is nonnegative. The cross term is at most
+\[
+ C N^{2\kappa}\Nc{\nabla_y v}{2}\Nc v4\Nc{\nabla_y\zeta}{4}
+\]
+and is negligible by \eqref{eq:vcontrol} and the rare collar bound.
+For the Hessian write $\nabla_y^2\widehat\Phi=I+D_*^*W_*''D_*$.
+By \eqref{eq:hess} the second term costs at most a small constant
+times $\norm{r^\kappa Q_*v}_2^2$. The right side costs at most
+$C\cD_{-\kappa}f\,\norm{r^\kappa Q_*v}_2$. Absorb and remove $\zeta$
+using \eqref{eq:vcontrol} once more. This gives
+\[
+       (\Ec\norm{r^\kappa Q_*v}_2^2)^{1/2}
+           \le C\Nc{\cD_{-\kappa}f}{2}+\ee.
+\]
+Now $\Cc(f,g)=\Ec\,\partial_{D_*v}g$ gives the result.
+\end{proof}

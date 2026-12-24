@@ -1,0 +1,93 @@
+\section{Consequences and limits of the argument}\label{sec:limits}
+
+At each fixed $\beta$ one can take any local weak limit of the
+infinite-time laws along even spatial periods tending to infinity.
+Such subsequences exist by compactness. For a centered, continuous,
+gauge-invariant local one-slice function $F$ of positive variance,
+the normalized temporal covariances in a limiting law are moments
+of a probability $\nu_F$ on $[0,1]$. Indeed, at finite $L$ the
+spectral probabilities of $T$ lie on that compact interval, and the
+limit of each moment is specified by a local correlation. Polynomials
+are dense, so the probability is unique. We allow atoms at both ends.
+Define
+\[
+   m_{\rm cyl}^{+}(\beta)=
+   \inf_F\ \inf\{-\log s:s\in\supp\nu_F,\ 0<s<1\},
+\]
+with an empty infimum taken as $+\infty$. An atom at $s=1$ alone
+does not furnish a positive energy.
+
+\begin{corollary}\label{cor:infinite}
+For all sufficiently large $b$ and for every such periodic limit,
+$m_{\rm cyl}^{+}(\beta)\le C_G/b$. This quantity could be zero.
+\end{corollary}
+\begin{proof}
+Along any sequence $b\to\infty$, $R\to\infty$, $R=o(b)$, take the
+centered $O_R$ in the chosen law at each $b$. Its variance tends to the
+same strictly positive limit as in \eqref{eq:covlimit}. Its normalized
+correlations at times $lR$ converge to the right side of
+\eqref{eq:joint} at $y=0$. To see both assertions, at the $j$th
+parameter choose a period $L_j\ge j b_j$ along that law's defining
+subsequence, large enough to approximate the mean, second moment
+and product expectations for $0\le l\le j$ with error below $1/j$.
+Each list is finite at fixed $j$. The finite-period result applies to
+the diagonal sequence.
+
+Thus the laws of $s^R$ converge by their moments. Every interval
+$(e^{-c},e^{-a})$ with $0<a<c<\infty$ has positive limiting probability
+by \eqref{eq:law}. Consequently $R m_{\rm cyl}^{+}\to0$. The
+subsequence argument at the end of Section~\ref{sec:spectral} now
+applies verbatim on any sequence where $b m_{\rm cyl}^{+}$ would tend
+to infinity. In particular the first choice $R=\lfloor\sqrt b\rfloor$
+rules out infinite values on that sequence eventually.
+\end{proof}
+
+At finite period, convergence also forces multiple levels. For every
+fixed integer $j$ the $j$th strictly positive energy, listed even
+without counting multiplicity, is at most $C_{G,j}/Q$ for all
+sufficiently large $Q$. In fact, choose $j$ disjoint nonempty intervals
+inside $(0,\varepsilon)$, with $\varepsilon>0$ arbitrary. The spectral
+probability on each is eventually positive for every admissible
+sequence of $R$. Thus $R$ times the $j$th energy tends to zero, and
+the same subsequence argument proves the assertion. There is no
+uniformity here in a growing $j$.
+
+\subsection{What would have to change for a continuum theorem}
+If a lattice spacing $a$ is introduced, the physical generator has
+scale $H/a$. The argument controls distances $R=o(\min(b,L))$ only.
+It gives no construction of observables at a fixed nonzero physical
+separation along a proposed interacting scaling trajectory. Even a
+family of upper bounds tending to zero in lattice units leaves open
+the behavior after division by $a$. A positive gap for the continuum
+theory would require a nontrivial limiting theory, control of the
+vacuum sector and a lower bound above it for the full physical
+spectrum, under the hypotheses of \cite{jw}.
+
+\subsection{Scope of the computational checks}
+The scripts in \texttt{checks/weak} exercise finite identities, including
+the relative Laplacian, projection, a flat-background determinant and
+the Fourier conventions for the current. They cannot verify the
+uniform probability estimates. Critical points for a mathematical
+review are the collar in \eqref{eq:wcov}, the cancellation in the
+conditional mean equation, the use of reflection in the original
+measure and the choice of moment orders in Proposition~\ref{prop:second}.
+
+\begin{thebibliography}{9}
+\bibitem{prob}
+S. Chatterjee, \href{https://arxiv.org/abs/1803.01950}{Yang--Mills for
+probabilists}, arXiv:1803.01950.
+\bibitem{jw}
+A. Jaffe and E. Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute, Millennium Prize
+problem description.
+\bibitem{lus}
+M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a
+selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge
+theories}, \emph{Communications in Mathematical Physics} \textbf{54}
+(1977), 283--292.
+\bibitem{km}
+A. V. Kolesnikov and E. Milman,
+\href{https://arxiv.org/abs/1310.2526}{Brascamp--Lieb type inequalities on
+weighted Riemannian manifolds with boundary}, arXiv:1310.2526.
+\end{thebibliography}

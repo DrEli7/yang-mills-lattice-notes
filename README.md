@@ -1,0 +1,48 @@
+# Yang–Mills lattice notes
+
+**Research drafts · Independent review pending**
+
+These notes investigate the spectrum of lattice gauge theories as a step toward the [Yang–Mills existence and mass gap problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/). They do **not** solve that problem. The [Jaffe–Witten statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf) concerns a nontrivial quantum field theory on four-dimensional continuum spacetime, for every compact simple gauge group.
+
+OpenAI Codex assisted extensively with the manuscripts, computations and internal reviews. A theorem label identifies a claim with a proposed proof. No external mathematical review is implied. The repository is independent of OpenAI and the Yang–Mills research group.
+
+## Reading guide
+
+In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\operatorname{Tr}U_p/d)$. Each note specifies the group, representation, boundary conditions and order of limits.
+
+| Manuscript | Main claim to check | Source and computation |
+| --- | --- | --- |
+| [Low energies at weak coupling](papers/weak.pdf) | For an even spatial torus and infinite time, $m_{\rm lat}\le C_G/\min(\sqrt\beta,L)$. A smeared loop observable has an explicit joint energy and momentum limit at shorter distances. | [TeX](notes/weak.tex) · [checks](checks/weak) |
+| [Fixed plaquette correlations](papers/plaquette.pdf) | For a fixed spatial plaquette, $n^8\operatorname{Cov}(\beta W_0,\beta W_n)\to\dim(G)/(2\pi^4)$ in the stated intermediate range. | [TeX](notes/plaquette.tex) · [checks](checks/plaquette) |
+| [Static sources and string tension](papers/sources.pdf) | A Coulomb energy estimate with finite-volume corrections and an upper bound on rectangular string tension. The probes carry external charges. | [TeX](notes/sources.tex) · [checks](checks/sources) |
+| [Heat baths and the transfer gap](papers/heatbath.pdf) | At fixed spacing for SU(2), a transfer mass above 0.164 through $\beta=0.60$ and above 0.033 through $\beta=0.63$. A separate rectangular area estimate extends to $\beta=0.70$. | [TeX](notes/heatbath.tex) · [rational checks](checks/heatbath) · [Lean](checks/lean) |
+| [Transfer spectrum and mass series](papers/transfer.pdf) | At strong coupling for SU(2), separation of the lowest band, two mass expansions through degree 16 in $u=I_2(\beta)/I_1(\beta)$ and remainder estimates for $0<u\le10^{-3}$. | [TeX](notes/transfer.tex) · [data and checks](checks/transfer) |
+| [Continuous-time SU(2) Hamiltonian](papers/hamiltonian.pdf) | A volume-uniform lower bound, an eighth-order band expansion and a cutoff estimate for absolute levels. The Hamiltonian coupling $t$ has its own normalization. | [TeX](notes/hamiltonian.tex) · [data and checks](checks/hamiltonian) |
+
+## What is missing
+
+An energy measured in lattice steps is divided by the spacing $a$ to obtain a physical energy. A strong-coupling lower bound at fixed spacing gives no such bound along an interacting continuum trajectory. A weak-coupling **upper** bound tending to zero is compatible with very different physical spectra. In particular, the small-energy power law in the weak-coupling note takes two successive limits. It gives no uniform estimate at arbitrarily small physical energies.
+
+The [Yang–Mills group submissions](https://github.com/yang-mills-group/submissions) include a [November 2026 continuum construction manuscript](https://github.com/yang-mills-group/OpenAI-informal-20261115) and separate assessments. The lattice calculations here can be read without assuming that construction. The external manuscripts are linked for context.
+
+## Reproduction
+
+Start in the repository root. A tested environment uses CPython 3.13.9 and the versions in [requirements.txt](requirements.txt). The following commands install the dependencies and run local checks with assertions enabled.
+
+```sh
+python -m pip install -r requirements.txt
+python -B -X utf8 verify.py
+```
+
+Select groups by name, for example `python -B -X utf8 verify.py weak heatbath`. With Lean 4.34.1 available, add `--lean` to include the standalone Lean check. Its [scope](checks/lean/README.md) is the scalar Schur estimate and the earlier rational certificates through 0.57. The later interval calculations are in Python.
+
+The short suite reads the stored series. The [Hamiltonian instructions](checks/hamiltonian) and [transfer instructions](checks/transfer) describe the more expensive re-enumerations. In the order-16 transfer calculation, two orders of integration agreed on 13,690,691 calls, of which 5,116,188 returned nonempty tables. A further calculation using different spatial weights agrees through order 12. The computations share geometric and analytic assumptions. Checks of coefficients, sample identities and interval bounds cannot establish the infinite-volume or continuum arguments.
+
+To typeset the papers, install a LaTeX distribution with pdfLaTeX, Latin Modern and the packages in [ymnotes.sty](notes/ymnotes.sty). The builder uses a temporary directory, disables shell escape, checks the final log for unresolved references and layout problems, and writes to `build/` by default.
+
+```sh
+python -B -X utf8 build.py
+python -B -X utf8 build.py transfer weak
+```
+
+The PDFs in [papers](papers) are provided for reading. The sources and human-readable tables are the primary record. For a correction, please identify the paper, the equation or paragraph, and the first inference that fails.

@@ -1,0 +1,244 @@
+\section{Reflection and the curvature of the mean}\label{sec:curve}
+Define
+\[
+  K_f=b\PiG(U_f(m)-I),\qquad U_e(m)=\exp(m_e/b).
+\]
+This section estimates a nonlinear function of the conditional mean,
+not the mean of the original plaquette. Write $\norm{\cdot}_{q,*}$
+for the $L^q$ norm over good exteriors with their original probabilities,
+extending by zero elsewhere. For chart variables also integrate the
+normalized chart law. This convention differs from restricting the
+original law by a factor $1+O(N^{-2A})$ on the good exteriors.
+In particular, on these exteriors its mass in the chart is at least
+$1-N^{-2A}$.
+
+\begin{theorem}[Mean curvature]\label{thm:curve}
+Assume \eqref{eq:window} and the entry hypothesis \eqref{eq:entry}
+with sufficiently large probability exponent. Then, on each fixed
+smaller interior box, for any prescribed fixed $q\ge2$,
+\begin{equation}\label{eq:curvb}
+              \sup_f \norm{K_f}_{q,*}\le C_q N^{-2}.
+\end{equation}
+The constants in the hypothesis may be chosen for the required moments.
+\end{theorem}
+
+\subsection{A local equation for plaquettes}
+First, by \eqref{eq:meanexact}, \eqref{eq:force} and
+Lemma~\ref{lem:ward}, $\dd(V'(m)+\rho)=0$ in the interior.
+By differentiating the true plaquette product we have
+$V'(m)=(\delta+E_1^*)K$ for a local matrix with blocks $O(M/b)$.
+Here the insertion on a positive link \emph{before} multiplication
+by that link must include the logarithmic-coordinate derivative
+\[
+      R_e=\int_0^1\Ad_{\exp(s m_e/b)}\,\dd s=I+O(M/b).
+\]
+Thus in \eqref{eq:treeS} replace $\Ad_{T_{fe}}$ by
+$\Ad_{T_{fe}} R_e$, with the signed prefix convention there and the
+link matrices $U_e(m)$ themselves as the local frame. Likewise
+\eqref{eq:bianchi} applied to those matrices gives
+$\dd K=-E_2^* K$ with blocks $O(M/b)$. It follows that
+\begin{equation}\label{eq:curvlap}
+       \Delta K=-\dd(E_1^* K+\rho)-\delta E_2^* K,\qquad
+       N^3\norm{\rho}_{\infty,\mathrm{int}}\le C+\ee .
+\end{equation}
+For the last bound use $MN/b\le c_*$ and $M\ge1$.
+
+For a ball of radius $2u$ inside the region of \eqref{eq:curvlap},
+let $B_u$ be the maximum of $\norm{K_f}_{q,*}$ there including a fixed
+collar. For the same orientation and $|y-x|\le s\le u/4$,
+\begin{equation}\label{eq:osc}
+ \norm{K(y)-K(x)}_{q,*}\le
+      C(s/u+u M/b)B_u+C u\norm{\rho}_{\infty,\mathrm{int}} .
+\end{equation}
+Cut off the sources inside the parentheses and the $E_2^*K$ term,
+equal to themselves on a smaller ball. Convolve their differences
+with $G_\infty$. The $k_3$ kernel gives the last two bounds by
+Minkowski, uniformly also for the values of the convolution near $x$.
+What remains is harmonic. Its first difference at an interior point
+is bounded in this norm by $C/u$ times the largest point norm on the
+ball. This follows by the proof of \eqref{eq:interiorbi} with a cut-off
+first difference of $G_\infty$ and one Laplacian. The shell kernel is
+$O(u^{-5})$. Summing along a path gives \eqref{eq:osc}. The estimate
+uses the supremum of pointwise probability norms throughout.
+
+\subsection{Replacing a path by its mean connection}
+Consider a path $\Gamma$ of length at most $C s$ made of a fixed number
+of monotone pieces inside a fixed interior region. Each piece meets
+a ball of radius $a$ in $O(1+a)$ steps. Consequently $k_2$ has bounded
+sum along the path from any origin. For any prefix $P$,
+\begin{equation}\label{eq:prefix}
+ \Nc{U_P-\Ec U_P}{q}\le C_q\sqrt{s}/b,\quad
+ b|\Ec U_\Gamma-U_\Gamma(m)|
+       \le C(s/b+s^{3/2}M\ell/b^2)+\ee=:d_s .
+\end{equation}
+These inequalities are entrywise, with analogous fixed-dimensional
+matrix norm bounds. For the first, each derivative of a link costs at
+most $C/b$. Apply \eqref{eq:BL} and the $k_2$ kernel estimate in
+\eqref{eq:CN}.
+
+For the second inequality telescope the product, retaining the original
+prefix and replacing the suffix by its values at $m$. Taylor expand the
+individual signed link at its mean. Its quadratic error has expectation
+$O(b^{-2})$ by the bounded moments of $\xi$. The derivative is a
+deterministic map of norm $O(1/b)$ applied to a component $\xi_i$.
+Use \eqref{eq:pointstein} on the original prefix. The directional derivative
+along $h_i$ costs $C/b$ by the path sum of $k_2$. The score covariance
+costs $CM\ell\sqrt s/b^2$ by \eqref{eq:score}, \eqref{eq:BL} and the
+first prefix estimate. Summing after multiplying by $b$ proves
+\eqref{eq:prefix}. In particular $d_s\le C$ for $s\le N$,
+and $d_s=o(1)$ for $s=o(N)$.
+
+Let $\Gamma_z$ be a rooted transported square as in \eqref{eq:probe}
+with side $s$, or its reflection. The three chosen axes may include
+the Euclidean time direction. By translations and permutation take
+the root at the origin at first. Use the plane normal to the first
+axis through the root for reflection. The entire original path lies
+in its closed positive half. Let $B_{\rm near}$ be the supremum of
+$\norm{K_f}_{q,*}$ in a box containing these paths and both square
+surfaces. The bound
+\begin{equation}\label{eq:loopmean}
+ b\norm{U_{\Box_z}(m)-I}_{q,*}\le C s^2 B_{\rm near}
+\end{equation}
+follows by interchanging adjacent steps in the two paths around the
+square. The inverse of the coordinate $\PiG(U_f(m)-I)$ is uniformly
+Lipschitz here by Lemma~\ref{lem:mean}. More precisely in the
+root frame
+\begin{equation}\label{eq:looplinear}
+ \left\|b\PiG(U_{\Gamma_z}(m)-I)
+           -\sigma\sum_{f\subset\Box_z} K_f\right\|_{q,*}
+     \le C(s M/b)s^2 B_{\rm near}
+\end{equation}
+where faces are positively oriented and $\sigma$ is $+1$ for the
+original loop and $-1$ for its reflection. In the interchange formula
+each inserted $U_f-I$ has a prefix and suffix of length $O(s)$,
+including the original stem and its reverse. Their deviations from
+the identity at $m$ are $O(sM/b)$ by Lemma~\ref{lem:mean}. A shifted
+face corner costs a bounded additional length. For a reversed face
+use the exact sign change under $\PiG$. The same estimates with $s^2$
+replaced by the area hold for a rectangle.
+
+\subsection{Derivatives of the smeared loop}
+Write $X_s$ for \eqref{eq:probe} and $v_s$ for the signed sum of its
+square boundary currents with weights $w_s$. It is a divergence-free
+one-form supported in a three-dimensional slice, $\norm{v_s}_1\le Cs$,
+$\norm{v_s}_\infty\le C s^{-2}$. Use the notation
+$\ip{v_s}\xi$ for the color vector of pairings.
+We claim
+\begin{align}
+ \norm{X_s-\Ec X_s-\ip{v_s}\xi}_{q,*}
+ \le C_q \left(\frac{Ms}{b}
+       +\frac{\log(2s)}b(\sqrt s+d_s+s^2 B_{\rm near})\right).
+ \label{eq:rootfluct}
+\end{align}
+For this bound $B_{\rm near}$ can be taken at the very same exponent
+$q$. We give details since a loss here would change the scale.
+
+Let $\eta(e)$ sum the absolute weights for traversals of edge $e$
+with multiplicity. For nonnegative weights set
+$\mathcal E(\eta)=\sum_{e,f}\eta(e) k_2(e-f)\eta(f)$.
+The square portions have $\eta(e)\le C s^{-2}$ since for a specified
+link there are $O(s)$ starting points. The vertical third-coordinate
+stems satisfy the same bound. On their slice the $k_2$ row sum over
+the support is $O(s)$ and their squared $\ell^2$ norm is $O(1/s)$.
+Hence each has $\mathcal E\le C$. On the staircase plane, passage
+through a link at first coordinate $j$ fixes $jz_2/z_1$ up to a
+bounded error, for endpoint $z$. For each $z_1$ there are at most
+$Cs/(1+j)$ second coordinates. Thus
+$\eta(e)\le C/(1+|e|)$ on this plane. Its squared $\ell^2$ norm and
+the corresponding row sum are both $O(\log(2s))$. This gives
+$\mathcal E\le C\log^2(2s)$ there. One may add the three derivative
+norms separately.
+
+Differentiate the square portion of $X_s$ and subtract its linear
+current. Each insertion, after the factor $b$, differs from the signed
+identity on the Lie algebra by a matrix of $L^q$ norm $O_q(Ms/b)$.
+Indeed the individual link differential costs $O(|B_e|/b)$ beyond
+identity, and for every prefix or suffix use the sum of link deviations
+and the interior moments. In a stem insertion the two traversals combine
+to a commutator with the square holonomy. Its size is bounded by
+$C|U_{\Box_z}-I|$. By \eqref{eq:prefix} and \eqref{eq:loopmean}
+the $L^q$ norm of the latter is at most
+$C_q(\sqrt s+d_s+s^2 B_{\rm near})/b$. Neither estimate takes a maximum
+over paths in probability. More explicitly, for the random link
+derivative $g$ of a scalar component, \eqref{eq:CN} and Minkowski give
+\[
+ \norm{\ip g{C_Ng}^{1/2}}_{q,*}^2
+   \le C\sum_{e,f} k_2(e-f)\norm{g_e}_{q,*}\norm{g_f}_{q,*}.
+\]
+For each derivative class use the corresponding traffic bound and
+\eqref{eq:BL}. This proves \eqref{eq:rootfluct}. The same argument
+without any path errors bounds the conditional $L^q$ norm of
+$\ip{v_s}\xi$ by $C_q$.
+
+\subsection{Absorption on the original measure}
+\begin{proof}[Proof of Theorem~\ref{thm:curve}]
+Within a fixed interior subbox $\Omega$ let $d(x)$ be one plus distance
+to its complement and set
+\[
+ A_0=\sup_{x\in\Omega,\ i<j}d(x)^2\norm{K_{ij}(x)}_{q,*}.
+\]
+This is finite. In fact $|K_f|\le CM/N$ on this subbox by the gradient
+estimate on $m$ and $M^2/b\le c_* M/N$, sufficient at bounded $d$.
+For larger $d=d(x)$ use $u=\lfloor d/8\rfloor$ and
+$s=\lfloor\eps d\rfloor$ with $\eps$ a small fixed constant.
+We can require $s$ larger than a fixed lower threshold by adjusting
+the bounded-$d$ case. Put the root at $x$ with the first two directions
+$i,j$ and a third distinct direction. The reflected and original
+paths then lie in the region of \eqref{eq:osc}. All nearby point
+norms are bounded by $CA_0/d^2$.
+
+Denote the original and reflected probes by $X^+,X^-$. In the same
+conditional chart, applying \eqref{eq:osc}, \eqref{eq:prefix},
+\eqref{eq:looplinear} and \eqref{eq:rootfluct} gives
+\begin{equation}\label{eq:mirror}
+  \norm{X^\pm\mp s^2 K_{ij}(x)}_{q,*}\le
+        C_q+C_q(\eps+MN/b+\ell/b)(s^2/d^2)A_0 .
+\end{equation}
+Indeed $s^2u\norm\rho_\infty\le C+\ee$ by \eqref{eq:curvlap},
+the total weight is one and all other terms independent of $A_0$
+are bounded. The reflection shifts some basepoints, but all compared
+positions have distance $O(s)$ from $x$.
+
+Now use \eqref{eq:jensen} in the original Gibbs law. The norms of
+$X^+$ and $X^++X^-$ are unchanged by a simultaneous transformation
+to the chart, since the two loops have the same root on the wall.
+For the original law the rough bound
+$\norm{|X^\pm|}_{L^{2q}}\le C_q s^2$ follows by elementary plaquette
+interchanges and \eqref{eq:chess}. Thus on removing the exceptional
+exteriors and discarded chart part we obtain
+\[
+  \norm{X^+}_{q,*}\le 2\norm{X^++X^-}_{q,*}+\ee .
+\]
+For example the left norm is bounded by $(1-N^{-2A})^{-1/q}$
+times the full norm, and the discarded part on the right is bounded
+by H\"older. No assumption of reflection invariance of the chart law
+has been made. By \eqref{eq:mirror} the two leading backgrounds cancel.
+Use \eqref{eq:mirror} once more on $X^+$ alone and multiply by $d^2/s^2$.
+Taking the supremum gives
+\[
+  A_0\le C_{q,\eps}+C_q(\eps+MN/b+\ell/b)A_0 .
+\]
+Choose $\eps$ small, then $c_*$ small, then $N$ large. This proves
+the desired bound in the interior of $\Omega$.
+\end{proof}
+
+\begin{corollary}\label{cor:perim}
+Under the same hypotheses, for a rectangle of longest side $s$
+contained in a fixed smaller interior box,
+\[
+       b\norm{U_{\partial\Box}-I}_{L^q}\le C_q\sqrt s .
+\]
+Moreover for $s\to\infty$, $s=o(N)$, the probe in \eqref{eq:probe}
+satisfies
+\begin{equation}\label{eq:replace}
+         \norm{X_s-\ip{v_s}\xi}_{q,*}=o(1).
+\end{equation}
+\end{corollary}
+\begin{proof}
+For the rectangle, \eqref{eq:loopmean} and \eqref{eq:curvb} bound
+the deterministic loop contribution by $Cs^2/N^2$. Use
+\eqref{eq:prefix} on the full loop and remove exceptional configurations
+by \eqref{eq:chess}. For the smeared probe the same replacement in
+its conditional mean costs at most $C_q s^2/N^2+d_s$. The remaining
+centered error tends to zero by \eqref{eq:rootfluct}.
+\end{proof}
