@@ -1,0 +1,862 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\bs}{\boldsymbol s}
+\newcommand{\bu}{\boldsymbol u}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cl}[2]{[#1]_{#2}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ta}{\mathsf T}
+\newcommand{\nn}{\mathsf N}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{An area law from a four-dimensional transfer-matrix test}{Flux and Wilson area bounds}
+
+\begin{abstract}
+We derive a quantitative lower bound on rectangular string tension
+from a finite-volume condition on the Wilson partition function.
+At a length $T$ the condition requires a directional inverse purity
+at most $1.02$. For probes carrying a nontrivial central character
+the resulting area exponent is at least $1/(6T^2)$.
+We first obtain a flux estimate on tori with two long transverse
+sides. Repeating a one-direction extrapolation in both transverse
+directions keeps its error small on the area scale. We then recover
+the estimate on cubes of every sufficiently large size.
+The same argument works after summing over twists by a finite
+central subgroup for probes that are trivial on this subgroup.
+We do not verify the initial condition along a continuum trajectory.
+\end{abstract}
+
+\section{Result}
+
+Consider an isotropic periodic Wilson theory for a compact matrix
+group $G\subset U(d_0)$, with one Haar probability per positive
+link and plaquette weight
+\[
+ w(g)=\exp\{\beta(\operatorname{Re}\Tr(g)/d_0-1)\},\qquad\beta\ge0 .
+\]
+We use four integer lengths at least three. The parameter $\beta$
+and the group representation are held fixed for all lengths.
+The ordinary partition function is $Z_0$. The primary case of the
+test below uses $Z=Z_0$.
+
+More generally, let $A$ be a finite subgroup of the center and put
+$h=|A|^3$. Choose a seam in each coordinate. A twist
+$\omega\in A^6$ multiplies the group argument of the plaquette
+weight in plane $ij$ by $\omega_{ij}$ wherever both corresponding
+base coordinates are on the seams. Reverse orientation inverts
+the component. With $Z_\omega$ the resulting integral, take
+\[
+ Z=h^{-1}\sum_{\omega\in A^6} Z_\omega .
+\]
+For $A=\{1\}$ this is $Z_0$. The hypothesis is
+\begin{equation}\label{eq:input}
+ T\in\N,\quad T\ge3,\qquad
+ \frac{Z(T,2T,2T,2T)^2}{Z(2T,2T,2T,2T)}\le\frac{51}{50}.
+\end{equation}
+Alternatively one may start with the second test in the companion
+purity note~\cite{purity}, at $t\ge22\,000\,000$ with logarithmic
+defect at most $0.06439$. It supplies \eqref{eq:input} for some
+$T\le46\,000t$.
+
+Use a closed central subgroup $C\supseteq A$. Let $\rho$ be a
+finite-dimensional continuous unitary probe representation of dimension $d$
+such that $\rho(c)=\chi(c)I$ on $C$, with $\chi$ a nontrivial
+character of $C$ trivial on $A$. For a coordinate rectangle of
+integer sides $r,t$ set
+\[
+ W_\rho(r,t)=d^{-1}\Tr\rho(U_{\partial([0,r]\times[0,t])}).
+\]
+Here and below the base point is arbitrary. Replacing the trace
+by its real part gives the same limiting expectation.
+
+\begin{theorem}\label{thm:main}
+Assume \eqref{eq:input}. The ordinary periodic measures have a
+common local limit along every sequence of rectangular tori whose shortest side tends
+to infinity. In this
+limit, for every such probe and all positive integers $r,t$,
+\begin{equation}\label{eq:area}
+ 0\le \langle W_\rho(r,t)\rangle
+      \le \exp\!\left(-\frac{rt}{6T^2}\right).
+\end{equation}
+Moreover on the spatial cube of side $N\ge 3\cdot32^2T$ every
+electric sector invariant under $A$ across all three seams but
+nontrivial under $C$ across at least one seam has energy at least
+$N/(6T^2)$ relative to the vacuum.
+In the direct sum over magnetic twists restricted to these
+$A$-invariants, each summand with nonidentity spatial twist
+has the same energy lower bound. On the four-dimensional cube
+of side $N$,
+\begin{equation}\label{eq:area-mag}
+  \frac{\sum_{\omega\ne0} Z_\omega}{\sum_{\omega} Z_\omega}
+       \le 6\exp(-N^2/(6T^2)).
+\end{equation}
+The local limit and the magnetic statements hold also when $C=A$.
+\end{theorem}
+
+The electric energy assertion concerns the ordinary periodic
+transfer operator. In each of its $A^3$-character spaces there
+is a state of energy at most
+$17(T/N^2)\exp(-N^2/(6T^2))$ for $N\ge49152T$.
+This complementary estimate is proved in
+Proposition~\ref{prop:band}.
+The result for loops implies a lower bound on the area coefficient
+using a liminf, with the convention $-\log 0=+\infty$. The Wilson
+loop estimate at fixed spacing needs no continuum reconstruction.
+If the hypothesis holds along some cutoff sequence with spacing
+$a$ and $aT\le b$, the lower bound on the lattice string tension
+divided by $a^2$ is $1/(6b^2)$. This statement neither constructs
+a continuum Wilson loop nor addresses its perimeter renormalization.
+
+\subsection{Method and attribution}
+
+We use the tube argument of Sussman and Alp\"oge~\cite{sa}
+for three-dimensional gauge theory. Related explicit calculations
+for three dimensions are given by Francescato~\cite{fra,fracost}.
+For the final implication from a twist estimate to a Wilson bound
+see Tomboulis and Yaffe~\cite{ty} and Kanazawa~\cite{kan}.
+Our proof uses the two transfer directions in the plane of the
+loop, following the method of~\cite{sa}. We give the details for
+a central subgroup and a twist average. The two other directions
+are both enlarged. In particular an exponentially small error in
+a single length would not suffice on a sequence of cubes without a
+further argument. The choice of the transverse lengths, the return
+to ordinary cubes and the explicit four-dimensional constants are
+given below. The sources include recent research drafts. We make
+no claim of priority or optimality.
+
+\section{Thermal and pressure estimates}
+
+\subsection{Twists and traces}
+
+With any one coordinate serving as time, split a twist as $(B,E)$
+where $B$ lists the three spatial components and $E$ the three
+mixed ones oriented starting with time. These components can also
+belong to the larger group $C$. Let $V_B$ be the product of
+spatial plaquette weights in a layer, $\mathcal C$ the product
+over spatial edges of the integral operators with kernel
+$w(xy^{-1})$, and $P_{\rm g}$ the average over vertex gauge
+transformations. Use the operator
+\[
+ K_B=V_B^{1/2}\mathcal C P_{\rm g} V_B^{1/2}.
+\]
+It is positive semidefinite. Indeed $\mathcal C$ and $V_B$
+commute with $P_{\rm g}$, and the one-link kernel is a positive
+sum of powers of a real Gram kernel. It is Hilbert--Schmidt
+on the compact configuration space with probability Haar measure.
+Let $U_E$ denote the unitary action of multiplying spatial links
+crossing each of three cuts by the specified central elements.
+The cuts run through the seam coordinates. With the sign matching
+the orientation of the twist, integration over the time links gives
+\[
+ Z(B,E;l)=\Tr U_E K_B^l,\qquad
+ Z(l;\bs)=\Tr K^l,\qquad
+ K=\bigoplus_{B\in A^3} K_B\big|_{\operatorname{ran}\Pi_A},
+ \qquad \Pi_A=\frac1h\sum_{E\in A^3} U_E .
+\]
+The list $\bs$ denotes the other three lengths. Indeed the mixed
+twist inserts a change of variables on one slice and $U_E$
+commutes with $K_B$. A seam may be moved by a central change
+of variables on a slab of links. For insertions we choose seams
+away from the pattern, and move them only through unused regions.
+
+Every twisted integral is strictly positive. Using the trace
+inequality for a unitary times a positive operator we can drop
+the twists involving any chosen time axis for an upper bound.
+Repeating with other choices gives $Z_\omega\le Z_0$. Taking
+$l$-th roots with other sides fixed shows $\|K_B\|\le\|K_0\|$.
+The top of $K_0$ is simple with a positive vector $\Omega$ by
+strict positivity of the kernel, so every central cut fixes
+that vector. Thus the top of $K$ is $\lambda=\|K_0\|$.
+It will be simple under our hypothesis on the sizes used below.
+See also \cite[Lemma 2.1]{ir}.
+
+\subsection{Clamping the spatial sides}
+
+Write $\cl sk$ for $k$ copies of a length $s$, $F=\log Z$ and
+\[
+ D(u;\bs)=2F(u;\bs)-F(2u;\bs),\qquad
+ 1+r(l;\bs)=\cZ(l;\bs)=Z(l;\bs)/\lambda^l .
+\]
+Thus $D\ge\log\cZ$ at the same arguments, since
+$\cZ$ decreases in $l$. Define
+\begin{equation}\label{eq:maps}
+ H(x)=\frac{x^2}{2-x^2},\quad
+ B_*(x)=\frac{4x+3x^2}{2-x^2},\quad
+ x_0=\frac1{50},\quad x_{j+1}=H(B_*^{\circ 3}(x_j)).
+\end{equation}
+For $x\in[0,1/50]$, $B_*^{\circ3}(x)\le9x$ and
+$H(B_*^{\circ3}(x))\le41x^2$, by monotonicity of the ratios
+and substitution at the upper endpoint.
+
+For clarity we include the short recurrence from
+\cite[Section 2]{purity}. If $e^{D(u;\bs)}-1\le x\le 1$,
+doubling $u$ costs at most $H(x)$ for this same quantity.
+In fact for $r_i=\lambda_i^u$, with $\lambda_i$ the eigenvalues,
+\[
+ \frac{\sum_i r_i^4}{(\sum_i r_i^2)^2}
+ =1-\frac{2\sum_{i<k}(r_ir_k)^2}{(\sum_i r_i^2)^2}
+ \ge 1-\frac{x^2}2.
+\]
+For volume $V$, $p=F/V$ is decreasing in each side by monotonicity
+of sequence norms and rotation. Suppose one other side is $2u$,
+and increase it to $v\in[2u,4u]$. For the two remaining
+lengths $\bu$ the bound
+\[
+ D(u;v,\bu)\le 2D(u;2u,\bu)+D(2u;2u,\bu)
+\]
+follows by bounding $p(u,v,\bu)-p(2u,v,\bu)$ above by
+$p(u,2u,\bu)-p(2u,4u,\bu)$ and splitting at $p(2u,2u,\bu)$.
+Hence the cost in exponential minus one is at most
+$(1+x)^2(1+H(x))-1=B_*(x)$.
+
+For three targets $s_i\ge2T$ and $u=2^j T$, the list of spatial
+sides $\min(s_i,2u)$ gives $e^{D(u;\cdot)}-1\le x_j$.
+Start with \eqref{eq:input}, increase each unfinished side to
+$\min(s_i,4u)$, and double time. This proves the assertion by
+induction. Just before doubling we obtain
+\begin{equation}\label{eq:thermal}
+ \begin{split}
+ r(l;\bs)&\le (9x_j)^{l/u}
+    \le (9/41)^{l/u}e^{-\mu l},\qquad
+ \mu=T^{-1}\log(50/41),\\[-2pt]
+ &\hspace{1cm} l\ge u,\qquad 2T\le s_i\le4u.
+ \end{split}
+\end{equation}
+For the first inequality raise the sum over the remaining
+eigenvalues at time $u$ to the power $l/u$. In particular the
+top is simple and $\lambda_i/\lambda\le e^{-\mu}$ for all other
+eigenvalues, on any spatial torus with shortest side at least $2T$.
+The lower endpoint $2T$ in \eqref{eq:thermal} is useful for long,
+thin boxes.
+
+\subsection{Excess above the bulk pressure}
+
+Set $P=\inf p$, finite by the uniform lower bound $w\ge e^{-2\beta}$
+and the fixed normalization. Cubes with side tending to infinity
+attain this limit by monotonicity. Let $\delta=F-PV$. Sending
+the time length to infinity at fixed $\bs$ gives
+$\log\lambda\ge P\prod_i s_i$. Thus
+\begin{equation}\label{eq:d}
+ 0\le\log\cZ(l;\bs)\le \delta(l,\bs).
+\end{equation}
+From now on $a=2^{j+1}$ is a dimensionless dyadic factor,
+$s=aT=2u$ and $d_a=\delta(\cl s4)$. For every box with all
+sides at least $s$ we have $\delta\le Vd_a/s^4$.
+
+\begin{lemma}\label{lem:pressure}
+For all $a$ as above,
+\begin{align}
+ d_a&\le G_*(x_j)+\frac1{16}d_{2a},\qquad
+ G_*(x)=\sum_{i=1}^4 2^{-i}H(B_*^{\circ(i-1)}(x)),\label{eq:dda}\\
+ d_a&\le5x_j^2,\qquad
+ d_a\le\frac{e^{-0.245a}}{330}\quad\text{if } a\ge32.
+ \label{eq:ddb}
+\end{align}
+\end{lemma}
+\begin{proof}
+Double one side at a time starting with the cube of side $s$.
+In step $i$, the drop of $p$ multiplied by $2^i s^4$ is
+$D(s;\cl{2s}{i-1},\cl{s}{4-i})$. Start at time $u$ on
+the spatial cube of side $2u$, enlarge $i-1$ spatial sides,
+then double time. The preceding estimates and
+$\log(1+w)\le w$ give the summand in \eqref{eq:dda} after
+rescaling by $s^4$. Add the four drops. Iteration leaves a
+remainder tending to zero since $p(\cl v4)\to P$.
+On $[0,1/50]$ one has $G_*(x)\le4.41 x^2$ by the same
+nondecreasing ratio test as in \eqref{eq:maps}.
+Thus $d_a\le (16/15)\,4.41 x_j^2$.
+Finally $41x_4<e^{-0.245\cdot16}$ by substitution.
+The recurrence $41x_{j+1}\le (41x_j)^2$ gives the result
+since $5/41^2<1/330$.
+\end{proof}
+
+\section{How a central twist behaves under enlargement}
+
+Write the lengths as $(x,y;l_1,l_2)$, with $(x,y)$ spanning
+the plane of the loop. Denote by $Z_{\rm av}$ the integral
+obtained by multiplying the $xy$ component of each twist in
+the definition of $Z$ by an additional $c\in C$ and averaging
+over $c$ with Haar probability. Define
+\[
+ z(x,y;l_1,l_2)=1-\frac{Z_{\rm av}}{Z}.
+\]
+If $x$ serves as time, $Z-Z_{\rm av}$ is the trace of $K^x$
+on the orthogonal complement of the $C$-invariant space for
+the cut normal to $y$. The average inserts precisely this
+projection onto invariants in $Z_{\rm av}$. The same statements
+hold with $x,y$ exchanged. In particular
+\begin{equation}\label{eq:zseed}
+ 0\le z\le 1-\lambda^x/Z \le\log\cZ(x;y,l_1,l_2)\le\delta .
+\end{equation}
+
+\begin{lemma}\label{lem:directions}
+For $x'\ge x$, $y'\ge y$, and fixed transverse lengths,
+\begin{equation}\label{eq:plane}
+ z(x',y';l_1,l_2)\le (e^\delta z(x,y;l_1,l_2))^{x'y'/(xy)}
+\end{equation}
+where $\delta$ refers to the initial box. For an increase in a
+single transverse length $l$ to $l'\ge l$, choose an integer
+$k>0$ with $l-k\ge3$ and put $q=(l'-l)/k$. Suppressing
+the three fixed lengths, using $l$ for time,
+\begin{equation}\label{eq:trans}
+ z(l')\le(1+q)z(l)+q\log(1+r(l-k)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+As a function of either plane length $Zz$ is a sum of powers
+of nonnegative numbers. Thus enlarging first $x$ then $y$
+gives $(Zz)'\le(Zz)^{x'y'/(xy)}$. Divide by $Z'\ge e^{PV'}$.
+
+When using $l$ as time, the additional twist is spatial. Thus
+$Z_{\rm av}$ is an integral of positive power sums. Its logarithm
+is convex on integer lengths by H\"older, also after dividing the
+power sums by $\lambda^l$. Compare the slopes on $[l-k,l]$ and
+$[l,l']$ to get
+\[
+ (1-z(l'))(1+r(l'))\ge
+ \frac{[(1-z(l))(1+r(l))]^{1+q}}{(1+r(l-k))^q}.
+\]
+Here $Z_{\rm av}(l-k)\le Z(l-k)$ by the representation with
+$x$ as time. Since $1+r(l')\le(1+r(l))^{1+q}$, the result follows
+by $1-vw\le(1-v)+(1-w)$ for $v,w\in[0,1]$,
+$1-(1-z)^{1+q}\le(1+q)z$ and $1-e^{-b}\le b$.
+\end{proof}
+
+\subsection{A second defect}
+
+The same bounds also apply to a magnetic defect. If the coordinates
+are ordered as $(x,y;l_1,l_2)$, retain from the sum for $Z$ only
+the terms with the $l_1 l_2$ component of $\omega$ equal to the
+identity, including the original factor $1/h$. Call the result
+$Z_{\rm keep}$ and put
+\[
+ z_{\rm m}=1-Z_{\rm keep}/Z .
+\]
+When $x$ or $y$ is time, $Z z_{\rm m}$ is the power sum on the
+subcollection of magnetic summands with this component nontrivial.
+In particular the ordinary vacuum is excluded. When either
+transverse axis is time, $Z_{\rm keep}$ is a positive power sum
+times $1/|A|$. Indeed the average over mixed twists now enforces
+invariance under just the other two cuts. Thus \eqref{eq:zseed}
+and Lemma~\ref{lem:directions} hold for $z_{\rm m}$ as well.
+No nontrivial character of $C/A$ is needed for this conclusion.
+In the next section $z$ can denote either defect.
+
+\section{Two transverse directions}
+
+Take $a,s$ as in Lemma~\ref{lem:pressure}, and put
+\[
+ R=3a,\quad L=Rs=3a^2T,\quad z_a^*=z(s,s;L,L).
+\]
+The factor $R$ increases with scale. This is needed because
+\eqref{eq:trans} incurs a thermal error in the shorter box.
+For example a fixed aspect ratio with an error decaying
+exponentially in the side length would not by itself sustain
+a bound exponentially small in the area.
+
+\begin{lemma}\label{lem:tube}
+For $a\ge32$,
+\begin{equation}\label{eq:tube}
+ z_a^*\le \frac{e^{-0.168a^2}}{200a^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $z_2^*\le36d_2$ by \eqref{eq:zseed}. To pass from $a$
+to $2a$, first double $x,y$, then quadruple each transverse length
+in turn. Use \eqref{eq:trans} with $k=2s$, $q=3R/2$. For each
+transverse step, $l-k=L-2s$ and the other transverse length is
+$bL$ with $b=1$ or $4$. By \eqref{eq:d} at time $2s$ and
+monotonicity of sequence norms for the eigenvalues other than
+the first,
+\[
+ r(L-2s;2s,2s,bL)\le
+ \left(\exp((bR/2)d_{2a})-1\right)^{(R-2)/2}=:E_b .
+\]
+The first estimate of Lemma~\ref{lem:directions} and both
+applications of the second give
+\begin{equation}\label{eq:tuberec}
+ z_{2a}^*\le
+  (1+q)^2(e^{R^2d_a}z_a^*)^4+q(1+q)E_1+qE_4.
+\end{equation}
+
+For the first four steps we obtain the following strict upper
+bounds. The last row uses the unrounded recurrence, up to the
+outward rounding described below.
+\begin{center}
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$a$&2&4&8&16&32\\
+\midrule
+$d_a$&$0.001832$&$0.001146$&$0.000421$&
+ $0.0000526$&$7.77\cdot10^{-7}$\\
+$z_a^*$&$0.066$&$0.0053$&$5.4\cdot10^{-7}$&
+ $3\cdot10^{-22}$&$7\cdot10^{-83}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, start at $d_{128}\le5x_6^2$ and work
+backwards by \eqref{eq:dda}. Use the displayed bounds for $d_a$
+in \eqref{eq:tuberec}, starting with $36\cdot0.001832$.
+One can round each $x_j$ upwards to $16$ decimal places and
+each iterated bound for $z_a^*$ upwards to $120$ decimal places.
+For $0\le v\le1$ bound the exponential above by
+\[
+ \sum_{i=0}^{23}\frac{v^i}{i!}
+  +\frac{v^{24}}{24!}\frac1{1-v/25}.
+\]
+Halving the argument and squaring back handles larger $v$.
+The last entry implies \eqref{eq:tube} at $32$.
+
+For the induction assume $a\ge32$. From \eqref{eq:ddb},
+\[
+ R^2 d_a\le0.02,\qquad
+ E_1\le E_4\le
+ \left((a/50)e^{-0.49a}\right)^{(3a-2)/2}\le e^{-0.70 a^2}.
+\]
+Indeed $2R d_{2a}\le(a/55)e^{-0.49a}\le0.01$,
+$e^v-1\le1.01v$ on $[0,0.01]$, and $\log(a/50)\le a/100$
+by maximizing $\log(a/50)/a$. Since $1+q\le5a$,
+\[
+ z_{2a}^*\le25a^2\left(
+   e^{0.08}(200a^2)^{-4} e^{-0.672a^2}+e^{-0.70a^2}\right).
+\]
+Each contribution is at most $e^{-0.672a^2}/(1600a^2)$.
+For the second one use $e^{0.028a^2}\ge40000a^4$, true at $32$
+and preserved since the ratio is increasing.
+\end{proof}
+
+\begin{proposition}\label{prop:cube}
+For $N\ge3072T$ and $X,Y\ge s$, with $L=3a^2T\le N<4L$
+and $s=aT$ as above,
+\begin{equation}\label{eq:cube}
+ z(X,Y;N,N)\le (0.72)^{XY/s^2}\exp(-XY/(6T^2)).
+\end{equation}
+\end{proposition}
+\begin{proof}
+There is a unique dyadic $a\ge32$ in the statement. First keep
+the plane sides at $s$ and increase the transverse sides one by one
+from $L$ to $N$. Now use $k=s$, $q=(N-L)/s\le3R$.
+The thermal term at time $L-s$, with the other transverse length
+at most $4L$, is bounded by
+\[
+ E=\left(e^{4R d_a}-1\right)^{R-1}\le
+  \left((a/25)e^{-0.245a}\right)^{3a-1}\le e^{-0.66 a^2}.
+\]
+Here the shorter time used before taking powers is $s$.
+We used $4R d_a\le 0.01$, $\log(a/25)\le a/50$ and
+$0.225(3-1/32)>0.66$. Twice using \eqref{eq:trans} gives
+\[
+ z(s,s;N,N)
+ \le 100a^2\left(\frac{e^{-a^2/6}}{200a^2}+e^{-0.66a^2}\right)
+ \le 0.51 e^{-a^2/6}.
+\]
+The last comparison follows at $32$ and the ratio of the second
+contribution to $e^{-a^2/6}$ decreases. At this box
+$\delta\le16 R^2 d_a\le0.32$. Use $0.51e^{0.32}<0.72$
+and \eqref{eq:plane} to finish.
+\end{proof}
+
+Take $Y=N$ and use $X$ as time. For each eigenvalue $\nu$
+of $K$ in the charged complement or in a magnetic summand
+counted by $z_{\rm m}$,
+\[
+ \nu^X \le Zz,\qquad
+ \nu/\lambda\le \exp(-N/(6T^2))
+\]
+by taking $X$-th roots and letting $X$ increase.
+The untwisted $A$-invariant sector is a summand of $K$.
+Rotate the choice of axes. This proves both energy assertions.
+For \eqref{eq:area-mag}, apply \eqref{eq:cube} to each one of
+the six possible magnetic components with a complementary
+choice of plane and use the union bound.
+
+\subsection{The width of the ordinary electric band}
+
+\begin{proposition}\label{prop:band}
+Suppose $N\ge49152T$. In every $A^3$-character space of the
+ordinary spatial cube the largest transfer eigenvalue obeys
+\[
+ 0\le -\log(\lambda_{\chi,0}/\lambda)
+       \le \frac{17T}{N^2}\exp(-N^2/(6T^2)).
+\]
+\end{proposition}
+\begin{proof}
+Set $l=2\lceil N^2/(2T)\rceil$ and $\eps=e^{-N^2/(6T^2)}$.
+We first show $z_{\rm m}(N,N;N,l)\le\eps$. Choose $a$ as in
+Proposition~\ref{prop:cube}, now $a\ge128$. Once again increase
+the two transverse lengths from $L$, the first to $N$ and the
+second to $l$. The same error $E$ works for both since the
+\emph{other} transverse length never exceeds $4L$.
+We have
+$1+(N-L)/s\le10a$ and $l/s\le145a^3$. Hence
+\begin{align*}
+ z_{\rm m}(s,s;N,l)
+ &\le 1500a^4\left((200a^2)^{-1}e^{-0.168a^2}+e^{-0.66a^2}\right)
+ \le \tfrac12 e^{-a^2/6},\\
+ \delta(s,s,N,l)&\le 1740a^4 d_a\le 0.1 .
+\end{align*}
+For the first bound compare each contribution with
+$\tfrac14e^{-a^2/6}$ at $128$, then use the decreasing ratios.
+Similarly use \eqref{eq:ddb} for the second.
+Apply \eqref{eq:plane} to prove the claimed estimate at $N,N$.
+
+Write $S_\chi(v)$ for the ordinary trace in character space $\chi$
+at time $v$ and use $\one$ for the trivial character.
+Each nonzero pure time twist has at least one nontrivial component
+in the union of the three magnetic events just estimated, one for
+each plane complementary to that component. Consequently
+\[
+ \frac1h\sum_{E\ne0} Z(0,E;l)\le 3\eps Z(l;\cl N3),\qquad
+ S_\chi(l)\ge S_\one(l)-6\eps Z(l;\cl N3).
+\]
+The last inequality follows by Fourier projection,
+and $S_\chi(v)\le S_\one(v)\le Z(v;\cl N3)$ by positivity.
+By \eqref{eq:thermal} at $l$ and $l/2$,
+$r(l;\cl N3)\le\eps$, $r(l/2;\cl N3)\le\sqrt\eps$,
+since $\log(50/41)>1/6$. For the eigenvalues of this ordinary
+sector set $y_j=(\lambda_{\chi,j}/\lambda)^{l/2}$ in decreasing order.
+Then
+\[
+ \sum_j y_j^2\ge1-7\eps,\qquad \sum_j y_j\le1+\sqrt\eps .
+\]
+As $\eps<10^{-4}$, $y_0\ge(1-7\eps)/(1+\sqrt\eps)\ge1-2\sqrt\eps$
+and $\sum_{j>0}y_j\le3\sqrt\eps$. Thus $y_0^2\ge1-16\eps$,
+which gives the proposition on taking logarithms.
+\end{proof}
+
+\section{From flux to a Wilson rectangle}
+
+Let $\widehat{\E}$ denote expectation with respect to the
+normalized sum of twisted densities. Thus each unnormalized
+integral has factor $1/(hZ)$, with seams outside the rectangle.
+Here $z$ is the first, electric defect, and we use $X,Y$
+as the periods in the two directions of the loop. We claim that
+for $0<r\le X/2$, $0<t<Y$,
+\begin{equation}\label{eq:loop}
+ 0\le \widehat{\E}W_\rho(r,t)
+   \le (2d^2)^{t/Y}\,z(X,Y;l_1,l_2)^{rt/(XY)} .
+\end{equation}
+
+\subsection{Opening the loop}
+
+Take the $Y$ direction as time. Introduce static sources at
+the endpoints $-,+$ of the spatial path, with separation $r$.
+Use matrix-valued wave functions with fiber norm
+$(\Tr F^*F/d)^{1/2}$. For the source transfer $K_{\rm s}$
+replace $P_{\rm g}$ in each summand of $K$ by the average of
+\[
+ F(U)\longmapsto \rho(g_-)^{-1} F(g\cdot U)\rho(g_+),\qquad
+ (g\cdot U)_{ab}=g_a U_{ab}g_b^{-1}.
+\]
+This is an orthogonal projection and still commutes with
+$\mathcal C,V_B,\Pi_A$. The source transfer is positive.
+Write $\mathcal D$ for multiplication by the spatial path
+matrix in $\rho$, mapping scalars to matrices.
+It is an isometry and carries gauge invariants into the
+corresponding covariants. It respects the cut projections since
+$\rho|_A=I$.
+
+With $p_j$ the normalized trace of the closed $Y$-line at position
+$j$, in representation $\rho$, we have for one choice of
+orientation
+\begin{align}
+ Z\widehat{\E}W_\rho(r,t)
+   &=\Tr K^{Y-t}\mathcal D^*K_{\rm s}^{t}\mathcal D,\nonumber\\
+ \Tr K_{\rm s}^{Y}&=d^2 Z\widehat{\E}\,p_- \overline p_+ .
+ \label{eq:source}
+\end{align}
+Indeed in the convolution integral change the next configuration
+from $V$ to $g\cdot V$. The forward time link at $a$ is then
+$g_a^{-1}$. At the two sources the fiber map acts by the
+corresponding time link on the left and the inverse time link
+on the right, in representation $\rho$. The product between
+the two spatial paths gives the normalized trace around the loop.
+Tracing this map over the whole time circle gives the product
+of the two unnormalized traces. The remaining mixed twist can
+be taken on a single step by commutation, without acting on
+color indices. This verifies the factors in \eqref{eq:source}.
+The other loop orientation gives the complex conjugate.
+
+In eigenbases the first trace in \eqref{eq:source} is a
+nonnegative sum of products $\alpha_i^{Y-t}\nu_j^t$
+with weights $|\mathcal D_{ji}|^2$, where $\alpha_i,\nu_j$
+are eigenvalues of $K,K_{\rm s}$. The row and column sums of
+the weights are bounded by one. H\"older gives
+\begin{equation}\label{eq:holder}
+ 0\le\widehat{\E}W_\rho(r,t)
+ \le \big(\Tr K_{\rm s}^Y/Z\big)^{t/Y}.
+\end{equation}
+
+\subsection{Rotating the closed lines}
+
+Use $X$ as time and write $K'$ for the new transfer. The two
+closed lines are now multiplication by a scalar $p$ and its
+complex conjugate on the same spatial slice at two times.
+They are contractions on the projected space. In this direction
+$Z\widehat{\E}\,p_-\overline p_+$ is a trace with powers $X-r,r$
+of $K'$ and these two insertions. Split it in a joint eigenbasis
+of $K'$ and invariance under the $C$-cut normal to $Y$.
+If the eigenvector on the $X-r$ interval is invariant, the
+other one must be noninvariant for a nonzero summand.
+Indeed $p$ transforms by $\chi$ or its inverse across the cut.
+In the complementary sum the first vector is already noninvariant.
+The sum of $X$-th powers on the noninvariant space is $Zz$.
+The same weighted H\"older argument on each sum gives
+\[
+ 0\le\widehat{\E}\,p_-\overline p_+
+   \le z^{r/X}+z^{1-r/X}\le2z^{r/X}.
+\]
+This proves \eqref{eq:loop}. On a cube of side $N$ it implies
+\[
+ 0\le \widehat{\E}W_\rho(r,t)
+ \le (2d^2)^{t/N}\exp(-rt/(6T^2))
+\]
+by Proposition~\ref{prop:cube} whenever $N\ge3072T$, $2r\le N$
+and $t<N$. The ordinary cubic measure and this mixture have
+expectations differing by at most $12\exp(-N^2/(6T^2))$ on
+functions of supremum norm at most one, by \eqref{eq:area-mag}.
+For fixed $r,t$ this gives \eqref{eq:area} on every ordinary
+cubic subsequential limit.
+
+\subsection{Rectangular disorder loops}
+
+There is also a dual assertion in the ordinary theory. Let
+$c\ne1$ in $A$, and take a rectangle of $r$ by $t$ elementary
+dual squares in the $xy$ plane. Twist by $c$ the perpendicular
+plaquettes pierced by these squares. Explicitly, these are the
+plaquettes of type $uv$, for the remaining two directions $u,v$,
+with fixed $u,v$ base coordinates and $r,t$ consecutive choices
+in $x,y$. Write $D_c(r,t)$ for the product of the ratios
+$w(cU_p)/w(U_p)$ over these plaquettes. This is the rectangular
+'t Hooft disorder insertion in our convention.
+
+\begin{corollary}\label{cor:dual}
+Under \eqref{eq:input} the ordinary periodic limit satisfies
+\[
+ 0<\langle D_c(r,t)\rangle\le \exp(-rt/(6T^2)).
+\]
+\end{corollary}
+\begin{proof}
+On a cube of side $N>\max(r,t)$ denote the modified ordinary
+integral by $Z_{r,t}$. Using $y$ as time, the patch changes only
+the spatial weight $V$ on $t$ consecutive slices. Write
+$Q=\mathcal C P_{\rm g}$ and use the positive layer operators
+$Q^{1/2}VQ^{1/2}$ with modified or unmodified $V$. Their cyclic
+product has trace $Z_{r,t}$ by the kernel formula. For instance
+one can first form the cyclic product of the $VQ$ factors,
+then move half of one convolution around the trace. The remaining
+product includes at least two Hilbert--Schmidt factors
+for $N\ge3$. Thus by trace H\"older,
+\[
+ Z_{r,t}\le Z_0^{1-t/N} Z_{r,N}^{t/N}.
+\]
+Using $x$ as time gives $Z_{r,N}\le Z_0^{1-r/N}Z_{N,N}^{r/N}$.
+The last integral is the ordinary partition function with a
+single full twist. By \eqref{eq:area-mag} and $Z_\omega\le Z_0$,
+\[
+ \frac{Z_{N,N}}{Z_0}\le 6h^2 e^{-N^2/(6T^2)}\quad(N\ge3072T).
+\]
+Take the ratio and then the limit at fixed $r,t$. Strict positivity
+follows from the positive lower bound on each weight ratio.
+\end{proof}
+
+\section{Removing the restriction on aspect ratio}
+
+We give the details for periodic local limits, allowing arbitrary
+relative growth of the four lengths. This concerns a fixed lattice
+spacing and a fixed successful test. All cylinder functions in the
+argument may be taken continuous of modulus at most one. On each
+torus embed a fixed pattern away from the seams, for example with
+the seams as far as possible from the origin. For all sufficiently
+large tori any such choice gives the same local expectations as
+long as seam changes stay outside a box enclosing the pattern.
+
+\subsection{Convergence of the mixture}
+
+Let the maximum side $M$ serve as time, and let the other three
+lengths be at least $2T$. Enclose an insertion $f$ in the interior
+of $b\ge3$ time steps, where $b$ is independent of all lengths.
+For the untwisted magnetic summand let $D_f$ be the kernel obtained
+by integrating these $b$ steps with $f$ inserted and the usual half
+spatial weights at the ends. Then pointwise $|D_f|\le K_0^b$,
+so $\|D_f\|\le\lambda^b$ by comparison on absolute values.
+The mixed seams occur in the empty slab. The contribution from
+this summand to $\widehat{\E}f$ is
+\[
+ \frac1Z\Tr(\Pi_A K_0^{M-b}D_f).
+\]
+The vacuum term equals
+$(\lambda^M/Z)\langle\Omega,\lambda^{-b}D_f\Omega\rangle$.
+All other terms together have modulus at most $r(M-b;\bs)$.
+The omitted magnetic summands have total probability at most
+$r(M;\bs)$, by their positive path integrals and the vacuum term
+in the denominator. Thus
+\begin{equation}\label{eq:limit}
+ \left|\widehat{\E}f-\langle\Omega,\lambda^{-b}D_f\Omega\rangle\right|
+ \le r(M-b;\bs)+2r(M;\bs).
+\end{equation}
+
+Choose dyadic $u=2^jT$ with $2u\le M<4u$. For $M\ge2b+2$
+we may apply \eqref{eq:thermal} to \eqref{eq:limit} and to its
+analog with this time length decreased by one, keeping the same
+$u$. The vacuum comparison value is identical for both boxes,
+and the total error is at most $6e^{-\mu(M-1-b)}$.
+Reduce a longest side by one repeatedly until reaching a prescribed
+cube of side $m$ no larger than the shortest initial side, with
+$m$ sufficiently large. At each maximum length there are at most
+four reductions. Consequently the difference from the expectation
+on that cube is at most
+\[
+ 24\sum_{M>m} e^{-\mu(M-1-b)} .
+\]
+This is a Cauchy bound uniform in the starting aspect ratios.
+The resulting local limit $\pi$ is translation invariant since
+it is also a limit of ordinary periodic cubes.
+
+\subsection{Ergodicity and the ordinary measure}
+
+By \eqref{eq:limit} $\pi$ agrees on every fixed pattern with the
+limit of ordinary vacuum expectations as the spatial cube grows.
+For two functions on separated slabs at distance $k$ along the
+chosen time axis the vacuum formula inserts $(K_0/\lambda)^k$
+between two normalized slab operators. For fixed patterns and
+fixed separation the spatial seams can be chosen away from
+both patterns on every sufficiently large spatial cube. Each
+slab operator then commutes with $\Pi_A$. Indeed the change of
+variables across a spatial cut can be made on every slice of
+the slab, leaving its time links unchanged and preserving the
+insertion. This also follows after projection onto gauge
+invariants at both ends.
+Subtract the vacuum projection. The transfer estimate on the
+$A^3$-invariant part now bounds the absolute covariance by
+$e^{-\mu k}$, uniformly as the spatial cube grows. In particular
+averages of the time translates of $f$ converge in $L^2(\pi)$
+to the constant $\pi(f)$, by summing the covariance bound.
+
+For every ordinary periodic subsequential local limit $\nu$ we
+have $\nu\le h^2\pi$ as measures. In fact, on the finite torus
+the ordinary density appears in the mixture with probability
+$Z_0/(hZ)\ge1/h^2$, by $Z_\omega\le Z_0$. Apply this inequality
+to nonnegative continuous cylinder functions and pass to the
+limit. Hence the same translation averages converge in $L^2(\nu)$
+to $\pi(f)$. By translation invariance of $\nu$ their expectation
+is always $\nu(f)$. This proves $\nu=\pi$. Compactness of the
+link group guarantees existence of subsequential local limits,
+so this proves convergence and completes Theorem~\ref{thm:main}.
+
+\section{An example with both kinds of area bounds}
+
+Let $G=\{1,-1\}^2$ act diagonally with $400$ copies of its first
+sign and one copy of its second sign. Take $\beta=7\cdot401/400$,
+$A$ the first factor and $C=G$. The weights factor with parameters
+$7$ and $v=7/400$. Use $T=3$. The numerator before squaring has
+volume $V=3\cdot6^3=648$.
+
+For the first factor use the elementary flat count of~\cite{ir}.
+On any of the two tori the Haar mass of flat fields is
+$2^{3-3V'}$ at volume $V'$. Indeed there are $2^4$ choices of
+cycle signs, and a gauge orbit has $2^{V'-1}$ elements
+among $2^{4V'}$ configurations. Fields with the same plaquette
+signs and cycle data are gauge equivalent by integration along
+paths. The twisted signs fix the twist by multiplication over
+each coordinate two-torus. Any admissible list of twisted signs
+thus has the same mass as the flat list when summing the twists.
+Dividing by $8$ as prescribed for this factor gives
+\[
+  2^{-3V'}\le Z_{\rm first}\le2^{-3V'}(1+e^{-14})^{6V'} .
+\]
+
+For the second, ordinary factor, remove the constant
+$(e^{-v}\cosh v)^{6V'}$. Expanding the product leaves a sum of
+$(\tanh v)^{|S|}$ over face sets $S$ in which each edge occurs
+evenly. It includes the empty set. Every such set decomposes into
+disjoint nonempty even sets minimal for inclusion, unless it is
+empty. For each minimal set of size $m$ choose an initial face.
+At each step take the first edge of odd incidence in a fixed order.
+There must be a remaining face of the set incident to that edge,
+and there are at most five choices. Minimality guarantees that the
+procedure cannot stop early. Thus there are at most $6V'5^{m-1}$
+such sets. Moreover $m\ge5$, since the four edges of the first
+face need four different additional faces when all periods are at
+least three. Dropping disjointness in the product over distinct
+minimal sets bounds the normalized sum above by
+\[
+ \exp\!\left(6V'\sum_{m\ge5}5^{m-1}v^m\right)
+ =\exp\!\left(6V'\frac{v(5v)^4}{1-5v}\right).
+\]
+Using both upper bounds at volume $V$ and the two lower bounds
+at volume $2V$ gives the following upper bound on the log of
+the ratio in \eqref{eq:input},
+\[
+  12V\left(e^{-14}+\frac{v(5v)^4}{1-5v}\right)
+  <0.01521<\log(51/50).
+\]
+Thus a charge on the second sign and a disorder twist in the
+first sign each give an area exponent of at least $1/54$.
+For comparison the ordinary test ratio at $T=3$ is at least
+$8e^{-0.01521}$, using the flat contribution without the divisor
+in the first factor and the same estimates in reverse.
+This is an example at fixed lattice spacing with a finite product
+group. It does not model the ultraviolet limit of a simple Lie
+group.
+
+\section{Scope and reproducibility}
+
+The scalar verification in \path{checks/vortex/check_tube.py}
+uses rational arithmetic for the finite comparisons and
+the initial endpoints in the induction. The companion script
+\path{checks/vortex/check_color.py} compares a source transfer
+and a face sum in two dimensions on a finite nonabelian group.
+It also computes the charged trace directly from the projected
+spectrum, avoiding subtraction of nearly equal traces.
+The example uses \path{checks/vortex/check_binary.py} to check
+the face incidence, binary ranks and scalar comparison.
+The trace inequalities, the extraction of the bulk term and the infinite-volume argument
+are analytic. In particular the computation does not integrate
+the original Wilson theory. For a test along a proposed continuum
+trajectory one still needs a uniform estimate on the two partition
+functions with the correct bare parameters. Control on much
+larger boxes could correspond to a vanishing physical lower
+bound. The existence and mass gap problem in~\cite{clay}
+is not resolved by these conditional implications.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{purity} Companion note,
+\href{https://github.com/DrEli7/yang-mills-lattice-notes/blob/c750aa1aad0a4b51b87229bb6bbec55fd8ee526a/notes/purity.tex}{A four-dimensional mass-gap criterion from two periodic
+partition functions}, research draft.
+\bibitem{ir} Companion note,
+\href{https://github.com/DrEli7/yang-mills-lattice-notes/blob/c750aa1aad0a4b51b87229bb6bbec55fd8ee526a/notes/infrared.tex}{From
+twisted lattice partition functions to a gap for local fields},
+research draft.
+\bibitem{sa} E.~Sussman and L.~Alp\"oge,
+\href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/blob/3932084a9b82fc79466b4a2faad9ec032b637445/YM3/YM3_II.tex}{Three-dimensional Yang--Mills project,
+part II}, work in progress, Section~18.
+\bibitem{fra} A.~Francescato (contributor),
+\href{https://hexagonmath.org/pdf/2612.00919v2}{A volume-uniform transfer-matrix gap,
+a unique limit along periodic tori in common dyadic windows
+and an area law}, Hexagon 2612.00919v2 (2026), Appendix~D.
+\bibitem{fracost} A.~Francescato (contributor),
+\href{https://hexagonmath.org/pdf/2612.02790v1}{The flux cost
+and a strengthened area law for three-dimensional Wilson
+$\mathrm{SU}(2)$ lattice gauge theory}, Hexagon 2612.02790v1 (2026).
+\bibitem{ty} E.~T.~Tomboulis and L.~G.~Yaffe,
+\href{https://doi.org/10.1007/BF01206134}{Finite temperature
+$\mathrm{SU}(2)$ lattice gauge theory},
+\emph{Commun. Math. Phys.} \textbf{100} (1985), 313--341.
+\bibitem{kan} T.~Kanazawa,
+\href{https://doi.org/10.1016/j.aop.2009.04.002}{Generalizing the
+Tomboulis--Yaffe inequality to $\mathrm{SU}(N)$ lattice gauge
+theories and general classical spin systems},
+\emph{Ann. Phys.} \textbf{324} (2009), 1634--1665.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

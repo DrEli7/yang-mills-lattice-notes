@@ -1,0 +1,1528 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\skewpart}{\operatorname{skew}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dd}{\mathrm d}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Cancelling endpoint derivatives in spatial winding lines}{Endpoint cancellation and electric flux}
+
+\begin{abstract}
+A smeared winding line can be assembled from averages of open
+transports. In a plane the sum of squared edge probabilities of
+an open transport of length $S$ typically costs a factor $\log S$
+near its endpoints. We arrange adjacent transports to agree in law
+near the common endpoint and introduce auxiliary unitary matrices
+that cancel identically in the winding trace. This removes the
+logarithm in a mean-square derivative estimate. Together with a
+rectangular Wilson-loop moment bound from a companion note it gives
+lattice energies $O(\beta^{-2}\log\beta)$ in fixed electric-flux
+sectors on spatial tori with $c_0\beta<L\le c\beta^2/\log^2\beta$.
+A binary hierarchy of relative rotations improves the energy to
+$O(\beta^{-2})$ and the upper range to $c\beta^2/\log\beta$
+simultaneously for all three winding directions. The argument
+controls nonlocal states at finite spacing. A continuum gap for
+local fields remains undecided.
+\end{abstract}
+
+\section{Model and result}\label{sec:result}
+
+Let $G\subset U(d)$ be a compact matrix group in a faithful defining
+representation, with center $Z_c$. On a periodic four-dimensional
+lattice use normalized Haar measure on positive links, the adjoint
+on reversed links, and weight
+\[
+   \prod_p \exp\left[-\beta\left(1-d^{-1}\operatorname{Re}\Tr U_p\right)\right].
+\]
+Here $\beta>0$, $U_p$ is the ordered product around a plaquette,
+and each elementary square occurs once. Space has three equal
+even periods $L\ge4$. The even time period tends to infinity at
+fixed $L$ when forming vacuum expectations. All energies are
+in lattice units.
+
+Let $T$ be the positive transfer operator on the gauge-invariant
+space divided by its largest eigenvalue. Multiplication of spatial
+links crossing each of three coordinate cuts by elements of $Z_c$
+gives a symmetry $Z_c^3$. Take the action on functions by evaluation
+at the transformed configuration. On gauge-invariant functions the
+locations of the cuts do not matter. Denote the character space
+by $\mathcal H_\alpha$ and put
+\[
+        m_\alpha=-\log\|T|_{\mathcal H_\alpha}\|.
+\]
+Fix a splitting $\widehat Z_c^{\,3}\simeq\Z^{3r}\oplus D$ of the
+character group, with $r$ the dimension of the connected center
+and $D$ finite. Write $\alpha=(n,\eta)$ in these coordinates.
+
+\begin{theorem}\label{thm:main}
+For each fixed $c_0>0$ there are constants $c,C,\beta_0>0$ such that,
+for $\beta\ge\beta_0$ and
+\begin{equation}\label{eq:range}
+        c_0\beta<L\le c\,\beta^2/\log^2\beta ,
+\end{equation}
+each nontrivial $\alpha=(n,\eta)$ with
+$(1+|n|)^2\beta^{-2}\log\beta\le c$ satisfies
+\begin{equation}\label{eq:main}
+           0<m_\alpha\le C(1+|n|)^2\,\frac{\log\beta}{\beta^2}.
+\end{equation}
+\end{theorem}
+
+In particular $L m_\alpha\to0$ uniformly in this range for
+each fixed flux. At $4\le L\le c_0\beta$ with $c_0$ sufficiently
+small, the straight-line estimate in the companion note~\cite{flux}
+gives the upper bound $C(1+|n|)^2/(\beta L)$ under its smallness
+condition. That note also gives \eqref{eq:main} in the range
+\eqref{eq:range} for a fixed finite list of characters supported
+on one axis. The objective here is simultaneous control in three
+directions, including arbitrary integer powers of generators.
+
+
+\begin{theorem}[Longer segments]\label{thm:long}
+For each fixed $c_0>0$ there exist $c,C,\beta_0>0$ such that for
+$\beta\ge\beta_0$ and
+\begin{equation}\label{eq:long-range}
+        c_0\beta<L\le c\,\beta^2/\log\beta ,
+\end{equation}
+every nontrivial $\alpha=(n,\eta)$ with
+$(1+|n|)^2\beta^{-2}\le c$ satisfies
+\begin{equation}\label{eq:long}
+           0<m_\alpha\le C(1+|n|)^2\,\beta^{-2}.
+\end{equation}
+\end{theorem}
+
+The direct construction in Sections~\ref{sec:geometry}--\ref{sec:sectors}
+proves Theorem~\ref{thm:main} and isolates the cancellation of the
+first derivatives. The longer segments in Theorem~\ref{thm:long}
+require an additional argument in Sections~\ref{sec:tree}--\ref{sec:finish}.
+We give both proofs because the direct one avoids the hierarchy of
+relative rotations and the summation over contraction graphs.
+
+\begin{corollary}\label{cor:thermal}
+Let $A\subset Z_c$ be a finite subgroup. For $t\ge3$ and a
+spatial cube of side $L$, let $\widehat Z(t)$ be the sum of
+the Wilson partition functions with the six independent central
+plaquette twists in $A$, divided by $|A|^3$, as in~\cite{infrared}.
+Write $b=\beta^{-2}$. For \eqref{eq:long-range} and $3\le t\le L$
+we have
+\[
+ \log\frac{\widehat Z(t)^2}{\widehat Z(2t)}
+ \ \ge\
+ \begin{cases}
+   3\log |Z_c/A|-C (t b)^2, & Z_c\text{ finite},\\[2pt]
+   \dfrac{3r}{2}\log\!\big(1/(t b)\big)-C_A, & r>0 .
+ \end{cases}
+\]
+The trivial subgroup gives the ordinary periodic partition function.
+\end{corollary}
+\begin{proof}
+The trace representation in~\cite{infrared} is a direct sum of
+transfer operators with the same top eigenvalue as the periodic
+one. Its untwisted summand includes every electric sector trivial
+on $A^3$. Normalize by the common top eigenvalue. If $Z_t$ is
+the resulting trace then $Z_{2t}\le Z_t$, so the defect is at
+least $\log Z_t$. For $r>0$ take $n\in |A|\Z^{3r}$ with
+$|n|\le c'(t b)^{-1/2}$ and $\eta=0$, using a small fixed $c'$.
+Then $(1+|n|)^2 b\le 2b+2(c')^2/t\le c$ for large $\beta$.
+The number of these lattice points is bounded below by
+$c_A(t b)^{-3r/2}$ and each contributes at least a positive
+constant to $Z_t$ by Theorem~\ref{thm:long}.
+
+When $Z_c$ is finite use the top state of each of the
+$h=|Z_c/A|^3$ sectors, including the vacuum. The $h$ largest
+normalized eigenvalues of the $t$-th power are therefore in
+$[m,1]$ for $m=e^{-x}$, $x=Ctb$. If their sum and sum of
+squares are $S_1,S_2$, the inequality $y^2\le(1+m)y-m$
+on that interval gives
+\[
+ \frac{S_2}{S_1^2}\le \frac{(1+m)S_1-hm}{S_1^2}
+      \le\frac{(1+m)^2}{4hm}=\frac{\cosh^2(x/2)}{h}.
+\]
+Appending an entry $y$ no greater than the previous minimum
+only decreases this ratio since $y\le S_2/S_1$. Append entries
+in decreasing order and pass to the trace limit. The defect is
+at least $\log h-2\log\cosh(x/2)\ge\log h-x^2/4$.
+\end{proof}
+
+When $A$ is the entire finite center the first bound gives no
+obstruction. In particular near-degeneracy across charged sectors
+alone is consistent with a gap in the invariant subspace.
+
+\subsection{Inputs and strategy}
+
+We use the following estimates from~\cite{flux}. These are
+mathematical inputs from a research draft in this collection.
+The proof here depends on their validity.
+\begin{enumerate}[label=(\roman*)]
+\item For a coordinate rectangle with longer side $a$, provided
+all four periods are at least $4a$,
+\begin{equation}\label{eq:perim}
+       \big\|\,|U_{\partial R}-I|\,\big\|_{L^q}
+                       \le C\sqrt{qa/\beta},\qquad q\ge2 .
+\end{equation}
+Here $|X|^2=d^{-1}\Tr X^*X$ on defining matrices.
+We need \eqref{eq:perim} through $q=O(\log\beta)$.
+\item In a section use real orthonormal matrix coordinates
+for this norm, summed over its positive links. For a polynomial
+$F$ in those coordinates use
+\begin{equation}\label{eq:B}
+    \B_{\beta,m}(F;X)=\frac1{m!\,\beta^m}
+       \sum_{i_1,\ldots,i_m}
+       \|\partial_{i_1}\cdots\partial_{i_m}F(X)\|^2,\quad
+    \B_\beta(F;X)=\sum_{m\ge1}\B_{\beta,m}(F;X).
+\end{equation}
+Use absolute value for scalars and operator norm for matrices.
+The ordered sum equals the multi-index sum with denominator
+$\alpha!$. For scalar gauge-invariant $F$ supported on a spatial
+coordinate plane let $\Psi$ be its average over all $L$ translates
+in the remaining spatial direction. The directional infrared bound
+and averaging argument of~\cite{flux} give in the vacuum
+\begin{equation}\label{eq:ir}
+  \E|F-\Psi|^2\le C B_*\log(2L),\qquad
+  \E|\Psi(1)-\Psi(0)|^2\le B_*/L
+\end{equation}
+if $\E\B_\beta(F;X)\le B_*$ uniformly on the finite tori
+for all sufficiently large time periods.
+\end{enumerate}
+
+Fix a finite list of unitary tensor representations $\sigma$
+built from irreducible summands of the defining representation
+and their complex conjugates. Each $\sigma$ has some fixed
+dimension $d_\sigma$ and transforms under the center by a scalar
+character. Every character needed for a finite generating set
+can be realized this way. The defining summands separate central
+elements by faithfulness, so products and conjugates of their
+characters are dense in the continuous functions on $Z_c$ after
+taking linear span. Orthogonality of characters proves the assertion.
+
+For $\sigma$ we will construct a spatial winding trace $W$,
+supported on a plane, having that same character under the center
+cut in the winding direction and trivial on the other two cuts.
+Its key properties will be
+\begin{align}
+       W&=\Tr(P_+P_-^*),\qquad \|P_\pm\|\le1,\qquad
+       \E\|I-P_\pm^*P_\pm\|\le\beta^{-4},
+                   \label{eq:target-loss}\\
+       \E\B_\beta(W;X)&\le C L\beta^{-2}\log\beta .
+                   \label{eq:target-cost}
+\end{align}
+The two half-lines are mirror copies, lying in opposite closed
+halves of the torus. The moment and derivative estimates are
+uniform in the time period once it is at least $L$.
+
+For a segment of length comparable to $S$, a planar random path
+with two specified endpoints will have edge probabilities $p_e$
+satisfying $\sum_e p_e^2=O(\log S)$. We remove this logarithm
+from the average derivative cost of interior segments. At a common
+endpoint the same path distribution is used in both directions.
+The leading infinitesimal rotations of the adjacent transports
+therefore cancel. To organize all higher derivatives, we implement
+the rotation at the level of the product by smoothly changing the
+basis at each interior endpoint. Auxiliary unitaries cancel for
+every configuration. This allows the use of a different basis
+change for each point at which derivatives are evaluated.
+
+\section{Planar paths with the same endpoint laws}\label{sec:geometry}
+
+Use the parameters
+\begin{equation}\label{eq:scales}
+      k=\lceil K\log\beta\rceil,\qquad
+      S=\lfloor c_1\beta/\log\beta\rfloor .
+\end{equation}
+We first fix $K$ sufficiently large, then $c_1>0$ sufficiently
+small, and finally the upper-range constant $c$ in
+\eqref{eq:range}. Lower bounds on $\beta$ may be increased
+throughout. All constants are uniform over the fixed finite
+representation list.
+
+Work in an $x,y$ plane with the line winding along $x$.
+Set $N=\lfloor L/(2S)\rfloor$ and divide $[0,L/2]$ at integer
+anchors
+\[
+           0=x_0<x_1<\cdots<x_N=L/2
+\]
+with spacings in $[S,2S]$, by distributing the remainder.
+This is possible since $L/S\to\infty$ uniformly in
+\eqref{eq:range}. Let $w=2^j$ be the largest dyadic integer at
+most $S/16$. At anchor $(x_i,0)$ choose the inward horizontal
+sign $d_i=+1$ for $i<N$ and $d_N=-1$.
+
+At level $l=0,\ldots,j$ take integers $X_l,Y_l$ independently
+uniform on $[2^l,2^{l+1}-1]$. First move horizontally to
+$x_i+d_iX_l$ at the current height, then vertically to $Y_l$.
+Start at the anchor. Call the resulting open transport $C_i$
+in the representation $\sigma$. For the segment from $x_i$ to
+$x_{i+1}$ choose these paths at both ends independently except
+for a shared final height $Y_j$. Join their tips by a horizontal
+connector $H_i$ directed to the right at that height. Set
+\begin{equation}\label{eq:segment}
+        U_\gamma=C_i H_i C_{i+1}^*,\qquad
+        V_i=\E_\gamma U_\gamma .
+\end{equation}
+Each $V_i$ uses its own average. The two averages incident at
+an interior anchor use exactly the same marginal law for the
+outgoing path $C_i$. No assumption is made on the independence
+of any gauge variables. The second half is defined by reflecting
+the entire construction in $x=0$, again starting at the origin
+and ending at the antipode.
+
+All horizontal endpoint steps have height below $w$. Connectors
+have height at least $w$. The two endpoint regions are disjoint,
+and all levels within each endpoint move monotonically in each
+coordinate. Thus every path uses each unoriented link at most
+once. It has length at most $C S$. The support of a segment is
+in the horizontal interval from $x_i-2w$ to $x_{i+1}+2w$ and
+the height range $[0,2w]$. At the two reflection planes it
+stays inside the prescribed closed half. A given link belongs
+to the supports of at most a fixed number of segments, uniformly
+in all lengths. These claims also hold after reflection.
+
+\begin{lemma}[Overlap and path comparison]\label{lem:overlap}
+For a segment let $p_e$ be the probability of using unoriented
+link $e$ and let $p_{H,e}$ be the probability of using it on the
+connector. Then
+\begin{equation}\label{eq:weights}
+       \sum_e p_e^2\le C\log S,\qquad
+       \sum_e p_{H,e}^2\le C .
+\end{equation}
+For any fixed path $\gamma$ in the law and an independent sample
+$\gamma'$ let $I=|\gamma\cap\gamma'|$ denote their number of
+common unoriented links. Uniformly in $\gamma$,
+\begin{equation}\label{eq:overlap}
+        0\le I\le C S,\qquad
+        \E_{\gamma'} I\le C\log S,\qquad
+        \E_{\gamma'} I^2\le C S .
+\end{equation}
+For straight transport $U_{\rm s}$ in $\sigma$ between the anchors,
+each fixed path satisfies
+\begin{equation}\label{eq:short}
+       \big\|\,\|U_\gamma-U_{\rm s}\|\,\big\|_{L^q}
+                           \le C\sqrt{q S/\beta}\qquad (q\ge2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At level $l\ge1$ a horizontal link requires a specific preceding
+height $Y_{l-1}$, while a vertical link requires a specific
+$X_l$. Hence the probability of a given link at this level is
+at most $C2^{-l}$. The corresponding region contains at most
+$C2^l$ links of any fixed path in the law, by monotonicity near
+the endpoint. The number of links shared by the fixed path and
+this level of the random path therefore has first moment $O(1)$
+and second moment $O(2^l)$. The initial level costs a constant.
+For the connector the same bounds hold with $S$ in place of $2^l$,
+since the height is uniform on $w$ values. Summing the first
+moments and using the triangle inequality in $L^2$ for the second
+moments gives \eqref{eq:overlap}. Averaging also over $\gamma$
+gives \eqref{eq:weights}, since the expected overlap is the
+sum of squared edge probabilities.
+
+Project each horizontal run to height zero, adding vertical
+transports at its endpoints. All intermediate vertical runs cancel,
+and the resulting product along the baseline telescopes even if it
+backtracks. The difference is bounded by the sum of distances
+from the identity of the corresponding rectangular holonomies.
+Each endpoint contributes one rectangle per level, with longer
+side at most $C2^l$. The connector contributes one with longer side
+at most $3S$. They fit in the ranges of \eqref{eq:perim} since
+$L/S\to\infty$. Tensoring and restricting to the fixed summands
+costs a bounded factor by telescoping products of unitaries.
+Apply Minkowski and sum the square roots of the longer sides to
+obtain \eqref{eq:short}.
+\end{proof}
+
+To specify real polynomial extensions, choose each representation
+summand by a fixed isometric inclusion, compress each ambient link
+matrix to that block, take the indicated conjugate blocks, and
+tensor them. On reversed links use the adjoint. In the orthonormal
+coordinate directions each $m$-fold path derivative has operator
+norm at most
+\begin{equation}\label{eq:pathder}
+       C^m\id_{\{e_1,\ldots,e_m\in\gamma\}},\qquad m\ge1,
+\end{equation}
+at a group configuration. Indeed each differentiation chooses
+one of a fixed number of tensor slots on its link, which occurs
+only once. Coordinates $e_1,\ldots,e_m$ here denote the links
+of the differentiations and may repeat.
+
+\section{A polynomial close to polar decomposition}\label{sec:bernstein}
+
+A uniform derivative bound will be useful even when a segment
+average is close to singular. Put $c_j=4^{-j}\binom{2j}{j}$
+and write $(i)_j=i(i-1)\cdots(i-j+1)$, with $(i)_0=1$. Define
+\begin{align}
+ a_i&=\sum_{j=0}^i c_j (i)_j/(k)_j,\quad
+ b_i=a_{\min(i,\lfloor k/2\rfloor)}, \nonumber\\
+ g_k(x)&=\sum_{i=0}^k b_i\binom ki x^i(1-x)^{k-i},\qquad
+ \Phi(V)=Vg_k(I-V^*V).
+ \label{eq:polar}
+\end{align}
+All derivatives on complex matrices are real derivatives, measured
+in operator norm on each input and on the output.
+
+\begin{lemma}\label{lem:polar}
+For square contractions $V$ of fixed dimension,
+$\|\Phi(V)\|\le1$. If $\|I-V^*V\|\le1/8$, then
+\begin{equation}\label{eq:loss}
+       \|I-\Phi(V)^*\Phi(V)\|\le C e^{-c' k}.
+\end{equation}
+Write $L_j=\sqrt{k\min(j,k)}$ for $j\ge1$. We have
+\begin{equation}\label{eq:diff}
+        \|\dd^j\Phi(V)\|\le C^j L_j^{j-1},\quad j\ge1 ,
+\end{equation}
+with all derivatives of orders above $2k+1$ zero.
+Also $\|\dd^2\Phi(V)\|\le C$ throughout
+$\|I-V^*V\|\le1/8$. At every unitary $U$, for $k\ge2$,
+\begin{equation}\label{eq:unitary}
+    \Phi(U)=U,\qquad
+    \dd\Phi(U)[H]=\tfrac12(H-UH^*U).
+\end{equation}
+\end{lemma}
+\begin{proof}
+With $a_i$ in place of $b_i$ the Bernstein polynomial is
+$f_k(x)=\sum_{j=0}^k c_j x^j$. This follows by taking factorial
+moments of a binomial random variable. The coefficients $a_i$
+are increasing, so $0\le g_k(x)\le f_k(x)\le(1-x)^{-1/2}$
+for $0\le x<1$. Applying this to singular values proves contraction.
+
+Put $\delta=1/100$. At $0\le x\le1/8$ and $|z|\le\delta$ the
+difference $g_k(x+z)-f_k(x+z)$ involves only indices $i>k/2$,
+each coefficient difference bounded by $k+1$. Its modulus is at
+most
+\[
+ (k+1) 2^k(1+\delta)^k(1/8+\delta)^{k/2}
+             \le C e^{-c' k}.
+\]
+The omitted tail of the binomial series is exponentially small
+on the same disks. This proves \eqref{eq:loss} and gives uniform
+bounds for the first two derivatives of $g_k$ on $[0,1/8]$ by
+Cauchy's estimate. At zero $g_k(0)=1$ and $g'_k(0)=1/2$
+for $k\ge2$, which yields \eqref{eq:unitary}.
+
+For $0\le i<\lfloor k/2\rfloor$,
+\[
+ k(b_{i+1}-b_i)=\sum_{j=1}^{i+1} j c_j
+             \frac{(i)_{j-1}}{(k-1)_{j-1}}\le C,
+\]
+using $i/(k-1)\le1/2$ for $k\ge2$. The other differences
+vanish. These are precisely the coefficients of $g'_k$ in
+the Bernstein basis of degree $k-1$ after multiplication by $k$
+in the difference formula. We claim
+\begin{equation}\label{eq:strip}
+  |g'_k(x+z)|\le C e^{C k|z|^2},\qquad
+       x\in[0,1],\quad |z|\le\delta/2 .
+\end{equation}
+For $x\le1/8$ use the preceding disk estimate and Cauchy's formula.
+For $x\ge7/8$ only indices $i<\lfloor k/2\rfloor$ occur in
+the derivative, so the small factor is now $|1-x-z|^{k-1-i}$
+and the same geometric estimate works. In the middle interval
+$|x+z|+|1-x-z|\le1+C|z|^2$ by taking the real part out of
+each modulus and bounding the quadratic remainder. Summing the
+Bernstein derivatives proves \eqref{eq:strip}.
+
+For $1\le j\le k$, apply Cauchy's formula to $g'_k$ with radius
+$(\delta/2)\sqrt{j/k}$. This gives
+\begin{equation}\label{eq:scalar-der}
+           \max_{[0,1]} |g_k^{(j)}|\le C^j L_j^{j-1}
+\end{equation}
+by $(j-1)!\le j^{j-1}$. The same bound, increasing $C$, holds
+for derivatives of $g_k$ on Hermitian matrices with spectrum in
+$[0,1]$. For clarity, expand at a spectral decomposition
+$A=\sum_\ell s_\ell P_\ell$. For each of the $j!$ permutations
+of the derivative directions $H_1,\ldots,H_j$ the terms are
+products
+\[
+ P_{\ell_0}H_{\pi(1)}P_{\ell_1}\cdots H_{\pi(j)}P_{\ell_j}
+ \int_{\Delta_j} g_k^{(j)}\left(\sum_{u=0}^j t_u s_{\ell_u}\right)
+                               \dd t_1\cdots\dd t_j ,
+\]
+where $t_u\ge0$, $\sum_{u=0}^j t_u=1$. To see this for a monomial
+of degree $p\ge j$, expand the integral and use
+$\int_{\Delta_j}\prod t_u^{m_u}=\prod m_u!/(j+\sum m_u)!$,
+obtained by repeated one-dimensional integration. This gives
+the sum of monomials $\prod s_{\ell_u}^{m_u}$ with
+$\sum m_u=p-j$, as required by differentiating the matrix power.
+The simplex volume is $1/j!$, and the number of index strings
+is at most $d_\sigma^{j+1}$. This proves the derivative bound.
+It also transfers the uniform bounds for the first two derivatives
+on $[0,1/8]$.
+
+Now compose with $V\mapsto I-V^*V$. Its nonzero derivatives
+have orders one and two and norms at most two on contractions.
+With $p$ pairs of directions and $j-2p$ single directions, at
+most $j^{2p}/(2^p p!)$ partitions occur. The order of the derivative
+of $g_k$ is $j-p$, so summing these terms costs at most
+\[
+         C^j L_j^{j-1}\exp(C j^2/L_j)\le (C')^j L_j^{j-1}
+                  \qquad(1\le j\le2k+1),
+\]
+since $j/L_j\le3$ in this range. Multiplication by $V$ costs
+at most one extra differentiated factor and a factor $j$
+when hit, absorbed into the same estimate. This proves
+\eqref{eq:diff} and the local second-derivative bound.
+\end{proof}
+
+Apply $\Phi$ to each $V_i$ and define $P_+$ as the ordered product
+of these corrected averages on the positive half. Use the mirrored
+construction to define $P_-$. Under left and right unitary
+multiplication of $V$, the corrected average transforms by the
+same left and right multipliers. Each path differs from its
+baseline by contractible rectangles. It follows that
+$W=\Tr(P_+P_-^*)$ is gauge invariant, transforms by the prescribed
+character at the winding cut, and is invariant under the other
+cuts.
+
+For each segment, Jensen's inequality and \eqref{eq:short} give
+\begin{equation}\label{eq:segment-short}
+      \big\|\,\|V_i-U_{\rm s}\|\,\big\|_{L^{2k}}
+                         \le C\sqrt{k S/\beta}.
+\end{equation}
+Take $K$ in \eqref{eq:scales} large enough that $Ce^{-c' k}$
+in \eqref{eq:loss} is at most $\beta^{-9}$.
+Decrease $c_1$ so that by Markov's inequality the event
+$\|V_i-U_{\rm s}\|>1/16$ has probability at most $\beta^{-9}$.
+On its complement $\|I-V_i^*V_i\|\le 2\|V_i-U_{\rm s}\|\le1/8$.
+The expectation of the defect of each factor is thus at most
+$2\beta^{-9}$. For a product of contractions the operator norm of
+its defect is bounded by the sum of the norms of the defects of
+the factors, by telescoping. Since $N\le\beta^2$ this proves
+\eqref{eq:target-loss}. The same proof works for tensor products
+over any fixed sublist of our representations.
+
+\section{The cost of higher derivatives}\label{sec:higher}
+
+We need estimates for \eqref{eq:B} with $\beta$ replaced by
+$\beta/A$ for a fixed $A\ge1$ to account for shared supports.
+The choice of $c_1$ may depend on the finite set of such constants.
+Unless a moment is displayed, the estimates hold pointwise at
+every configuration of group elements.
+
+\begin{lemma}\label{lem:higher}
+For every segment and each fixed $A\ge1$, taking $c_1$ small
+enough, one has
+\begin{align}
+  \B_{\beta/A,1}(\Phi(V_i);X)&\le C_A(\log S)/\beta,
+        \label{eq:first-rough}\\
+  \sum_{m\ge2}\B_{\beta/A,m}(\Phi(V_i);X)&\le C_A/\beta .
+        \label{eq:higher}
+\end{align}
+\end{lemma}
+\begin{proof}
+For the first derivative use \eqref{eq:diff} with $j=1$,
+\eqref{eq:pathder} and \eqref{eq:weights}. To handle higher
+orders, set
+\[
+       l=\min(m,k),\qquad n_*=\min(m,2k+1),\qquad L_m=\sqrt{k l}.
+\]
+Let $\Gamma$ be the union of the links of $n_*$ independent
+sampled paths in the segment law. A coordinate derivative of order
+$m$ involving links $e_1,\ldots,e_m$ satisfies
+\begin{equation}\label{eq:paths-high}
+ \|\partial_{i_1}\cdots\partial_{i_m}\Phi(V_i)\|
+   \le C^m L_m^{m-1}\Pr(e_1,\ldots,e_m\in\Gamma).
+\end{equation}
+Indeed the chain rule partitions $m$ labeled differentiations into
+$j$ nonempty blocks, with $1\le j\le n_*$. Each block differentiates
+one path average. Use \eqref{eq:pathder} with independent path
+choices for the different blocks and pad to $n_*$ samples.
+For fixed $j$ there are at most $\binom mj j^{m-j}$ partitions,
+by choosing the least element in each block and assigning the rest.
+Since $j\le3 L_m$, multiplying this count by the derivative bound
+in \eqref{eq:diff} and summing over $j$ proves \eqref{eq:paths-high}.
+The argument includes repeated coordinates.
+
+Take an independent copy $\Gamma'$ and set $R=|\Gamma\cap\Gamma'|$.
+After squaring \eqref{eq:paths-high}, the sum over ordered coordinate
+lists costs at most $(2d^2 R)^m$ for given $\Gamma,\Gamma'$.
+Consequently
+\begin{equation}\label{eq:R}
+    \B_{\beta/A,m}(\Phi(V_i);X)
+       \le C_A^m (k l)^{m-1}\frac{\E R^m}{m!\,\beta^m}.
+\end{equation}
+To estimate $R$, condition on all paths in $\Gamma$.
+For each path of $\Gamma'$ let $Q_j$ be its overlap with $\Gamma$.
+The $Q_j$ are conditionally independent, $R\le\sum_j Q_j$,
+and by \eqref{eq:overlap}
+\[
+   Q_j\le C S,\qquad \E(Q_j\mid\Gamma)\le C n_*\log S,\qquad
+   \E(Q_j^2\mid\Gamma)\le C n_*^2 S .
+\]
+For the last inequality sum $n_*$ single-path overlap bounds in
+$L^2$. Put $t=\tau l/S$, where $\tau>0$ depends on $K$ and
+the geometric constants only. Then
+\[
+  \E(e^{tQ_j}\mid\Gamma)
+       \le 1+C t n_* \log S\, e^{C t S}=1+o(1/n_*) .
+\]
+The limit is uniform in $m$, since $n_*\le2k+1=O(\log\beta)$
+and we may choose $\tau$ so that $e^{C t S}\le\beta^{1/4}$.
+Using $R^2\le n_*\sum Q_j^2$, we get
+\begin{align*}
+ \E(R^2 e^{tR}\mid\Gamma)
+    &\le n_*\sum_j \E(Q_j^2 e^{tQ_j}\mid\Gamma)
+                   \prod_{u\ne j}\E(e^{tQ_u}\mid\Gamma)\\
+    &\le C n_*^4 S e^{C t S}\le C^m n_*^4 S.
+\end{align*}
+For $m\ge2$ this gives
+\[
+    \frac{\E R^m}{m!}\le
+           C^m n_*^4 S (S/l)^{m-2} .
+\]
+Insert this into \eqref{eq:R} to bound the $m$th contribution by
+\[
+        \frac{C_A^m n_*^4 l}{\beta}
+                          \left(\frac{k S}{\beta}\right)^{m-1}.
+\]
+Since $n_*^4 l\le m^5$, the series is at most $C'_A/\beta$
+after decreasing $c_1$. This proves \eqref{eq:higher}.
+\end{proof}
+
+Using the second overlap moment in this step avoids paying a
+logarithm for $m\ge2$. A bound by $\max R$ times $\E R$ in the
+second moment would retain that logarithm.
+
+\section{First derivatives at the shared endpoints}\label{sec:frames}
+
+Fix a configuration $X^0$ of group elements. For an interior anchor
+let $C$ denote the outgoing path transport there, with the marginal
+law of Section~\ref{sec:geometry}. For a real link coordinate $u$
+define, at $X^0$,
+\begin{equation}\label{eq:skew}
+     H_u=\E_C\big[(\partial_u C) C^*\big],\qquad
+     A_u=\skewpart H_u=(H_u-H_u^*)/2 .
+\end{equation}
+Here $\E_C$ averages over paths only. Both adjacent segments
+use exactly the same matrices in \eqref{eq:skew}. Write
+$p_{C,e}$ for the probability of using link $e$ in this outgoing
+path. Then $\|A_u\|\le C' p_{C,e}$ for $u$ on $e$, and
+$\sum_e p_{C,e}^2\le C'\log S$ by the geometry above.
+At this anchor set
+\begin{equation}\label{eq:Rframe}
+       R_i(X)=\exp\left(\sum_u (X_u-X^0_u) A_u\right).
+\end{equation}
+Use $R_0=R_N=I$ at the two end anchors. With the analogous
+construction on the other half, replace each segment factor by
+\begin{equation}\label{eq:change}
+          F_i(X)=R_i(X)^*\Phi(V_i(X)) R_{i+1}(X).
+\end{equation}
+For real ambient coordinates all the $R_i$ are unitary, so the
+products on the two halves are unchanged identically, also off
+the group. In particular every derivative of $W$ at $X^0$ can
+be evaluated using \eqref{eq:change} with the $A_u$ held fixed.
+This identity is why the construction needs no differentiation of
+the coefficients $A_u$ as functions of $X^0$.
+
+\begin{lemma}\label{lem:first}
+At $X=X^0$, for a segment with both anchors interior,
+\begin{equation}\label{eq:cancel}
+         \E_{X^0}\B_{\beta/A,1}(F_i;X^0)\le C_A/\beta .
+\end{equation}
+For the at most four segments touching an end anchor, the
+pointwise bound $C_A\log S/\beta$ holds instead. The latter
+pointwise bound holds on every segment.
+\end{lemma}
+\begin{proof}
+We give the calculation for the left anchor. Its path, the
+connector and the right path occupy pairwise disjoint sets of
+unoriented links within this segment even after taking the
+union over choices of paths. For a coordinate $u$ on link $e$
+of the left endpoint region,
+\[
+    \partial_u V_i=\E_\gamma[(\partial_u C) C^* U_\gamma].
+\]
+Write $\|\cdot\|_2$ for the $L^2$ norm of the operator norm over
+$X^0$. Since \eqref{eq:short} is uniform in the path, Minkowski
+and the first derivative bound \eqref{eq:pathder} give
+\begin{equation}\label{eq:dC}
+      \|\partial_u V_i-H_u U_{\rm s}\|_2
+           \le C p_{C,e}\sqrt{S/\beta}.
+\end{equation}
+The straight matrix $U_{\rm s}$ is only a comparison value at
+$X^0$. It is not differentiated here.
+
+We also have
+\begin{equation}\label{eq:Dcomp}
+   \|\dd\Phi(V_i)-\dd\Phi(U_{\rm s})\|
+             \le C\|V_i-U_{\rm s}\| .
+\end{equation}
+For distances at most $1/16$, use the local second derivative
+bound of Lemma~\ref{lem:polar} along the line segment of
+contractions. At larger distances use the uniform first derivative
+bound at both ends. The same Lipschitz estimate for $\Phi$
+itself follows from \eqref{eq:diff}. Since
+$\|\partial_u V_i\|\le C p_{C,e}$, equations
+\eqref{eq:dC}--\eqref{eq:Dcomp} and \eqref{eq:short} with $q=2$
+give
+\[
+    \|\partial_u\Phi(V_i)-\dd\Phi(U_{\rm s})[H_u U_{\rm s}]\|_2
+              \le C p_{C,e}\sqrt{S/\beta}.
+\]
+By \eqref{eq:unitary} the second term inside the norm is exactly
+$A_u U_{\rm s}$. Differentiating $R_i^*$ contributes
+$-A_u\Phi(V_i)$ at $X^0$. Replacing $U_{\rm s}$ by $\Phi(V_i)$
+costs at most $C p_{C,e}\sqrt{S/\beta}$ in $L^2$. Thus
+\[
+           \|\partial_u F_i\|_2\le C p_{C,e}\sqrt{S/\beta}.
+\]
+At the right anchor the comparison derivative of $V_i$ is
+$U_{\rm s}H_u^*$ because the outgoing path occurs with an
+adjoint. Its projected value is $-U_{\rm s}A_u$, cancelled by
+$\Phi(V_i) A_u$ from $R_{i+1}$. This gives the same bound.
+
+On a connector link we have the pointwise bound
+$\|\partial_u F_i\|\le C p_{H,e}$.
+Summing squares over all links and their $2d^2$ coordinates
+gives \eqref{eq:cancel} since
+\[
+       (S/\beta)\log S\le C,\qquad \sum_e p_{H,e}^2\le C .
+\]
+Without cancellation one may always bound a derivative in an
+endpoint region by $C p_{C,e}$ pointwise, giving the last claim.
+\end{proof}
+
+\subsection{Leibniz bounds for all orders}
+
+For use with smooth factors define $\B_{\beta,0}(F;X)=\|F(X)\|^2$.
+Suppose $F_1,\ldots,F_b$ are smooth matrix-valued functions and
+each coordinate enters at most $a$ of their supports. Then, at
+any point,
+\begin{equation}\label{eq:Leibniz}
+ \B_{\beta,m}(F_1\cdots F_b)
+   \le \sum_{m_1+\cdots+m_b=m}
+              \prod_{j=1}^b \B_{\beta/a,m_j}(F_j).
+\end{equation}
+Indeed for fixed ordered differentiations the product rule has
+at most $a^m$ assignments to factors, including repeated coordinates.
+Square by Cauchy--Schwarz and use the product inequality for
+operator norms. On summing over coordinate lists the multinomial
+count $m!/\prod m_j!$ gives \eqref{eq:Leibniz}. Sums over all
+orders use nonnegative terms.
+
+At $X^0$ each derivative of $R_i$ of order $m$ is the symmetrized
+product of its $m$ skew matrices, with coefficient $1/m!$ on each
+permutation. Thus
+\begin{equation}\label{eq:framecost}
+        \B_{\beta/A,m}(R_i;X^0)
+                  \le \frac{(C_A\log S/\beta)^m}{m!}
+\end{equation}
+by \eqref{eq:weights}, also for $R_i^*$. Apply
+\eqref{eq:Leibniz} to \eqref{eq:change}, allowing $a=3$.
+Using Lemma~\ref{lem:higher} and \eqref{eq:framecost}, the total
+cost of orders at least two is $O_A(1/\beta)$, since terms with
+two or more factors hit cost $O_A((\log S/\beta)^2)$. For order
+one keep the cancellations in Lemma~\ref{lem:first}. In summary,
+if $q_i=\B_{\beta/A}(F_i;X^0)$, then
+\begin{equation}\label{eq:both}
+    q_i\le C_A\frac{\log S}{\beta},\qquad
+    \sum_{\text{both halves}}\E q_i
+                \le C_A\frac{N+\log S}{\beta}.
+\end{equation}
+These bounds apply to the adjoints on the reverse traversal as well.
+
+Now apply \eqref{eq:Leibniz} to the full product defining $W$.
+Each coordinate occurs in the supports of only a bounded number
+$A$ of the modified factors, since $R_i$ depends only on the
+outgoing endpoint region. We may take $A=8$, for example,
+by the interval and spacing bounds in Section~\ref{sec:geometry}.
+Use \eqref{eq:both} at this $A$ and take $c_1$ small enough also
+for the preceding application with $3A$. Since
+$|\Tr V|\le d_\sigma\|V\|$ and the factors are contractions,
+\begin{align*}
+ \E\B_\beta(W;X^0)
+    &\le d_\sigma^2\,\E\left[\prod_{\text{both halves}}(1+q_i)-1\right]\\
+    &\le C e^{C N\log S/\beta}\frac{N+\log S}{\beta}
+     \le C'\frac{L\log\beta}{\beta^2}.
+\end{align*}
+Here $N\ge c'\log\beta$ and $N\log S/\beta\le C$ by
+\eqref{eq:range}--\eqref{eq:scales}, taking $c\le1$.
+The constants may depend on $c_0,c_1$.
+This proves \eqref{eq:target-cost}. In this last expectation
+the auxiliary bases need not be fixed across configurations.
+We evaluated the derivatives of one fixed polynomial $W$ pointwise
+by an identity valid for every choice of frozen bases. No factorization
+of the Wilson law was used.
+
+\section{Several directions and all center powers}\label{sec:sectors}
+
+We record the remaining argument to show how the shared endpoints
+interact with the simultaneous reflections in~\cite{flux}.
+Choose a finite list of generators of $\widehat Z_c$, with one
+tensor representation per generator as explained above. For each
+of the three spatial axes use the full list. The geometries are
+\[
+ \begin{array}{ccc}
+ \text{winding axis}&\text{positive height direction}&
+                     \text{free spatial translation}\\ \midrule
+          x&y&z\\
+          y&z&x\\
+          z&x&y
+ \end{array}
+\]
+and all baselines pass through the origin at time zero.
+Let $W_x,W_y,W_z$ denote the products of the corresponding traces
+in each row. These products are traces for the tensor products
+of the corrected halves. The zero-rank case of a trivial center
+makes the theorem vacuous.
+
+\begin{lemma}\label{lem:rp}
+At large $\beta$ in the stated range
+$\E|W_x W_y W_z|^2\ge c'>0$ uniformly, also after the time limit.
+\end{lemma}
+\begin{proof}
+Condition on all links tangent to the planes $x=0,L/2$.
+Each plaquette belongs to one closed half or lies in one plane.
+The open halves are conditionally independent, and reflection
+through $x=0$ exchanges them while fixing the conditioning links.
+In $W_x=\Tr(P_+P_-^*)$ the two tensor products of half matrices
+therefore have the same conditional law. Let $D_*$ be their
+dimension and $v_\pm$ their column vectorizations. For a
+nonnegative weight $G_0\le M_0$ measurable in the positive
+closed half, with $M_0>0$, set
+\[
+  Q=\E(v_+ v_+^*\mid\text{planes}),\qquad
+  Q_G=\E(G_0 v_+ v_+^*\mid\text{planes}).
+\]
+Conditional independence and $0\le Q_G\le M_0 Q$ give
+\[
+ \E(G_0|W_x|^2)
+   =\E\Tr(Q_G Q)
+   \ge \frac{(\E\Tr Q_G)^2}{M_0 D_*^2}
+   \ge \frac{(\E G_0-C M_0\beta^{-4})_+^2}{M_0}.
+\]
+The first inequality uses the matrix Cauchy--Schwarz bound
+$(\Tr Q_G)^2\le D_*^2\Tr Q_G^2$ and Jensen. The second follows
+from $\|v_+\|^2=\Tr P_+^*P_+$ and \eqref{eq:target-loss}.
+Use $G_0=|W_yW_z|^2$. The $y$ line lies on $x=0$, and the
+$z$ line uses only $x$ heights from $0$ to $2w<L/2$.
+Apply the same estimate next along $y$ with weight $|W_z|^2$,
+then along $z$ with weight one. All weights are bounded in terms
+of the fixed list. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply \eqref{eq:ir} with \eqref{eq:target-cost} to each individual
+trace, indexing the fixed list in all three directions by $j$.
+Write $\Psi_j$ for the corresponding spatial average in the free
+direction. Then
+\[
+    \E|W_j-\Psi_j|^2\le C L\,\frac{\log\beta\log(2L)}{\beta^2},
+        \qquad
+    \E|\Psi_j(1)-\Psi_j(0)|^2\le C\frac{\log\beta}{\beta^2}.
+\]
+The right side of the first inequality is at most $C'c$ by
+\eqref{eq:range}, with $C'$ uniform in $0<c\le1$.
+All variables are bounded by the fixed dimensions. Telescoping
+the product and using Lemma~\ref{lem:rp}, take $c$ small to ensure
+$\E\prod_j|\Psi_j|^2\ge c''>0$. Consequently for some fixed
+$\delta>0$ the event $\min_j|\Psi_j|\ge\delta$ has probability
+bounded below by a positive constant.
+
+Express $\alpha$ as the product of generator characters raised
+to integer powers $h_j$ with $\sum_j |h_j|\le C(1+|n|)$,
+using bounded representatives in the torsion group.
+For integer $h$ let
+\[
+       f_h(z)=\min(1,|z|/\delta)(z/|z|)^h
+                     \quad(z\ne0),\qquad f_h(0)=0 .
+\]
+This map has modulus at most one and Lipschitz constant at most
+$C(1+|h|)/\delta$ by telescoping phases and multiplying the phase
+difference by the smaller radial factor. Hence $F=\prod_j f_{h_j}(\Psi_j)$
+transforms by $\alpha$ and satisfies
+\[
+       \E|F|^2\ge c''',\qquad
+       \E|F(1)-F(0)|^2\le C(1+|n|)^2\,\frac{\log\beta}{\beta^2}.
+\]
+If $\Omega$ is the normalized invariant top eigenvector of $T$,
+the vacuum Rayleigh identity gives
+\[
+  1-\|T|_{\mathcal H_\alpha}\|
+    \le \frac{\langle F\Omega,(I-T)F\Omega\rangle}{\|F\Omega\|^2}
+    =\frac{\E|F(1)-F(0)|^2}{2\E|F|^2}.
+\]
+After decreasing $c$ this is at most $1/2$. Use
+$-\log(1-x)\le2x$ there. Compactness and strict positivity of
+the transfer kernel give a simple invariant top eigenvector, so
+the energy is positive in every nontrivial sector.
+\end{proof}
+
+\section{Longer segments from relative rotations}\label{sec:tree}
+
+We now prove Theorem~\ref{thm:long}. We use the same input
+estimates as before and the ordinary coordinate reflections of
+Lemma~\ref{lem:rp}. All segment averages introduced below are
+functions of the original links.
+
+\subsection{Scales and endpoint choices}
+
+Replace \eqref{eq:scales} by
+\begin{equation}\label{eq:new-scale}
+   k=\lceil K\log\beta\rceil,\quad S=\lfloor\delta\beta\rfloor,
+   \qquad J=\lceil\log_2\log\beta\rceil .
+\end{equation}
+Choose $K$ sufficiently large, then $\delta>0$ sufficiently small
+depending on $K,c_0$ and the representation list, then $c>0$
+sufficiently small in \eqref{eq:long-range}. Unless indicated,
+constants are uniform in $0<\delta\le\delta_0$ once $K$ and the
+representation list are fixed. The threshold on $\beta$ may
+depend on $\delta$.
+
+Again divide the positive half of each winding line into
+$N=\lfloor L/(2S)\rfloor$ blocks of lengths in $[S,2S]$, and
+mirror the partition. We take $\delta_0<c_0/256$, so that
+$L\ge256 S$. Each block carries a binary tree of intervals
+obtained by halving lengths as evenly as possible, down to depth
+$J$. For $0\le j\le J$ put $s_j=2^{-j}S$, and take $w_0$ the
+largest dyadic integer at most $S/64$, $w_j=2^{-j}w_0$.
+These are integer widths for large $\beta$. The lengths at depth
+$j$ belong to $[s_j/2,3s_j]$, since successive rounding changes
+the exact halved length by at most one in total. We call these
+intervals nodes and write $j(I)$ for the depth of $I$.
+
+At every anchor, including each subdivision point, specify a
+horizontal sign in the global $x$ coordinate. At a node $I$
+of depth $j$ use the path law of Section~\ref{sec:geometry} with
+width $w_j$ and the prescribed signs at both ends. Either sign
+is allowed at either end. Horizontal displacements from the
+anchors are less than $2w_j$, so the endpoints remain separated.
+The connector always runs between the two tips, oriented as
+dictated by the traversal. Write $V_I$ for the raw path average
+and $U_I$ for the straight transport. Denote the two children of
+an internal node in traversal order by $I_1,I_2$. In particular
+$U_I=U_{I_1}U_{I_2}$. All bounds of Lemma~\ref{lem:overlap}
+apply to a single node with $S$ replaced by $s_j$ and possibly
+larger constants. Indeed signs only reflect the endpoint steps,
+and the ratio of the width to the length is bounded above and
+below by positive constants. All comparison rectangles have
+longer side at most $4S$.
+
+We use two versions of the sign choices. In the reference version
+use signs pointing into the respective half at the two reflection
+walls, and mirror all signs between the open halves. In the final
+version change the signs at both wall anchors of the negative half
+to agree with their counterparts on the positive half.
+All interior signs remain unchanged. Thus in the final version
+the two ends incident at any anchor use the same sign, including
+when they belong to different blocks. When necessary use a lift
+of the coordinate interval through a wall. Only the two negative
+blocks at the walls are affected. We will estimate their change
+before invoking the second-moment lower bound.
+
+One change of polynomial extension is useful. On each positive
+link in the defining representation first apply the map
+\[
+                  X\ \longmapsto\ X(3I-X^*X)/2
+\]
+before taking the blocks and tensor products specified in
+Section~\ref{sec:geometry}. This does not change any observable
+on the group. At a unitary matrix $U$ its derivative is
+$(H-UH^*U)/2$, tangent to $U(d)$ at $U$. Compression to each
+invariant summand is tangent at the corresponding unitary
+block, since $U$ is block diagonal in an adapted basis.
+Conjugation, tensor product and adjoint preserve tangency.
+Thus for an endpoint path $C$ every $(\partial_u C) C^*$ is
+skew-Hermitian at the group configuration. Estimate
+\eqref{eq:pathder} is preserved with a new constant. Each link
+still occurs only once in any given path, and the extension of
+its factor has fixed degree and bounded derivatives on the group.
+
+\subsection{A correction that uses just three raw averages}
+
+On invertible matrices write $\mathcal P(A)=A(A^*A)^{-1/2}$.
+We use this function only for comparisons near unitaries. Set
+$r_*=8$ and use the fixed polynomial
+\[
+      Q(V)=V\sum_{j=0}^{r_*-1}c_j(I-V^*V)^j
+\]
+with the coefficients of \eqref{eq:polar}. It maps contractions
+to contractions. For three square contractions $V,V_1,V_2$ put
+\begin{align}
+ Z&=Q(V)\big[Q(V_1)Q(V_2)\big]^*,
+   & x&=\Tr((Z-I)^*(Z-I))/(4d_\sigma),\nonumber\\
+ M&=I+\chi(x)(Z-I),
+   &\chi(x)&=(1-x^{r_*})^a,\qquad
+ \Lambda(V,V_1,V_2)=\Phi(M).
+ \label{eq:Lambda}
+\end{align}
+Here $a$ is a fixed positive integer, independent of $\beta$.
+We have $0\le x\le1$. Take $a$ large enough that
+$2\sqrt{d_\sigma x}\,\chi(x)\le 1/16$ throughout the interval.
+This follows by first considering $x$ sufficiently small, then
+using geometric decay on the rest. Consequently $M$ is a convex
+combination of contractions and $\|M-I\|\le1/16$. With $\Phi$
+from \eqref{eq:polar} at degree parameter $k$,
+\begin{equation}\label{eq:all-unit}
+       \|\Lambda\|\le1,\qquad
+       \|I-\Lambda^*\Lambda\|\le C e^{-c'k}
+\end{equation}
+everywhere on the three unit balls.
+
+Define the corrected transport recursively by
+\begin{equation}\label{eq:recursive}
+ T_I=
+ \begin{cases}
+    \Phi(V_I), & j(I)=J,\\
+    \Lambda(V_I,V_{I_1},V_{I_2})\,T_{I_1}T_{I_2}, & j(I)<J .
+ \end{cases}
+\end{equation}
+The symbol $T_I$ in \eqref{eq:recursive} denotes a finite matrix.
+The unindexed $T$ remains the normalized transfer operator.
+At the root this product has $2^{J+1}-1=O(\log\beta)$ factors.
+Each raw average occurs in at most two factors. In particular
+we never substitute the full child products into the polynomial
+$\Lambda$.
+
+If each $V_I$ is changed to $R_{\rm start}^* V_I R_{\rm end}$
+with a unitary at each anchor shared by all its incident nodes,
+$Z$ at $I$ transforms by conjugation at its start. So do $M$
+and $\Lambda$, and $T_I$ transforms by the original two endpoint
+rule. This proves covariance for gauge transformations and permits
+the use of auxiliary bases in the derivative estimates. Center
+twists act by the same rule on each nonwrapping lifted block.
+Indeed all its paths have the same net crossing numbers as the
+corresponding baseline, after cancellation of oppositely oriented
+crossings. The winding trace again has the required character.
+
+\begin{lemma}[Local comparison]\label{lem:local}
+For contractions $V,V_1,V_2$ within distance $u\le1/16$ of respective
+unitaries $U,U_1,U_2$ with $U=U_1U_2$ define
+\[
+     \Lambda^0=\mathcal P(V)
+               [\mathcal P(V_1)\mathcal P(V_2)]^* .
+\]
+Then
+\begin{align}
+        \|\Lambda-\Lambda^0\|
+             &\le C(u^{r_*}+e^{-c'k}),\nonumber\\
+        \|\dd(\Lambda-\Lambda^0)\|
+             &\le C(u^{r_*-1}+e^{-c'k}). \label{eq:local}
+\end{align}
+For $\Phi(V)$ compared with $\mathcal P(V)$ both differences
+are at most $C e^{-c'k}$. Globally on the contraction balls,
+the first derivatives of $\Phi$ and $\Lambda$ are bounded by
+a constant independent of $k$. For $j\ge1$ all $j$-th derivatives
+are bounded by $(C k)^j$, and the total degree of each polynomial
+is at most $Ck$.
+\end{lemma}
+\begin{proof}
+The disk estimate for $g_k$ in Lemma~\ref{lem:polar} gives
+uniform error $C e^{-c'k}$ for the inverse square root and its
+first derivative on the indicated interval. The matrix derivative
+formula there also applies to the convergent power series for
+$(1-x)^{-1/2}$ by termwise differentiation on this compact
+subinterval. This proves the assertion for $\Phi$, including
+its use at $M$ in \eqref{eq:Lambda}.
+The truncated power series for $Q$ gives errors $C u^{r_*}$
+and $C u^{r_*-1}$ in value and first derivative, since
+$\|I-V^*V\|\le2u$. The same error orders hold for $Z$ compared
+with $\Lambda^0$. Also $\|Z-I\|\le Cu$ by compatibility of the
+unitaries. Hence $x=O(u^2)$, $\dd x=O(u)$ and $M-Z$ and its
+derivative are $O(u^{2r_*+1})$ and $O(u^{2r_*})$.
+The polar map has bounded first and second derivatives near
+the unitary group. Here one may use the ball of radius $1/2$
+around the identity for the segment between $M$ and $\Lambda^0$,
+since $\|\mathcal P(V)-U\|\le2u$ by the singular-value bound
+and $\|\Lambda^0-I\|\le6u$. Since $\mathcal P(\Lambda^0)=\Lambda^0$
+identically, this proves \eqref{eq:local}.
+
+For the global derivative bounds, $M$ is a fixed polynomial with
+derivatives of order $j$ bounded by $C^j$ on contractions,
+zero beyond a fixed degree. Compose with \eqref{eq:diff}.
+In the chain rule use at most $\binom jq q^{j-q}$ partitions
+with $q$ nonempty blocks and $q\le2k+1$. The resulting estimate
+is $(Ck)^j$, with a constant first derivative from \eqref{eq:diff}
+at $j=1$. The degree claim follows directly.
+\end{proof}
+
+\subsection{Moments of the tree and suppression of deep derivatives}
+
+For a fixed block write $\Delta_I=\|V_I-U_I\|$.
+From \eqref{eq:short} and Jensen,
+\[
+       \|\Delta_I\|_{L^q}\le C\sqrt{q\,\delta\,2^{-j(I)}} .
+\]
+Consequently on the same probability space one can choose a
+nonnegative variable $Y$ with
+\begin{equation}\label{eq:Y}
+   \Pr(Y>t)\le C e^{-c't}\quad(t\ge0),\qquad
+   \Delta_I\le C\sqrt{\delta\,(Y+j+1)\,2^{-j}}
+                  \quad\text{at every depth }j .
+\end{equation}
+Indeed apply Markov with $q=2(t+j+1)$, enlarging the constant
+in the threshold so that the failure probability is at most
+$e^{-3(t+j+1)}$. Since $\Delta_I\le2$, the threshold is
+automatic for $t+j+1\ge4\cdot2^J/(C^2\delta)$, so this requires
+only $q=O_\delta(\log\beta)$. Sum over the $2^j$ nodes and take the least
+nonnegative threshold parameter valid for every node. The variable
+$Y$ may depend on the block and the representation. Its tail
+constants are uniform.
+
+Denote the root matrix of a block by $F$. For a node $I$ write
+$D_I F$ for the first derivative in the \emph{independent} matrix
+variable $V_I$, evaluated at all the actual averages. This
+derivative excludes the subsequent link chain rule.
+
+\begin{lemma}\label{lem:deep}
+After choosing $K$ sufficiently large and $\delta$ sufficiently
+small we have
+\begin{align}
+ \E\|I-F^*F\|&\le\beta^{-7},&
+ \big\|\,\|F-U_{\rm root}\|\,\big\|_{L^2}&\le C\sqrt\delta ,
+                    \label{eq:root-loss}\\
+ \|D_I F\|&\le C\min\{1,[(Y+j+1)2^{-j}]^3\}
+          &&\text{for }j=j(I). \label{eq:deep}
+\end{align}
+In particular for each fixed $p\ge1$,
+$\big\|\,\|D_I F\|\,\big\|_{L^p}\le C_p\,2^{-2j}$.
+\end{lemma}
+\begin{proof}
+Choose $K$ so large that all the exponential errors above are
+at most $\beta^{-12}$. Each leaf has $\Delta_I\le1/16$ except
+with probability at most $\beta^{-12}$ after decreasing $\delta$,
+by \eqref{eq:Y} and $2^J\ge\log\beta$. This gives the first
+assertion of \eqref{eq:root-loss} by \eqref{eq:all-unit},
+\eqref{eq:loss} and telescoping with $O(\log\beta)$ contractions.
+
+Suppose a node $A$ of depth $i$ and all its descendants have
+$\Delta_I\le1/16$. In the product defining $T_A$ replace each
+internal correction by $\Lambda^0$ and each leaf by its polar
+unitary. The resulting product is exactly $\mathcal P(V_A)$:
+at every internal node the adjacent child product cancels the
+adjoint appearing in $\Lambda^0$. By \eqref{eq:local} and
+telescoping,
+\begin{equation}\label{eq:near-prod}
+ \|T_A-\mathcal P(V_A)\|
+     \le C[\delta(Y+i+1)2^{-i}]^4+C\beta^{-10}.
+\end{equation}
+Indeed a depth $u\ge i$ contributes at most
+$C\,2^{u-i}[\delta(Y+u+1)2^{-u}]^4$
+in addition to the exponential errors, a summable geometric
+sequence with a fourth-degree polynomial factor. For $A$ the
+root, failure of the premise has probability at most
+$C e^{-c'/\delta}$ by \eqref{eq:Y}. Use the bound two there.
+Together with
+$\|\mathcal P(V_{\rm root})-U_{\rm root}\|\le2\Delta_{\rm root}$
+on the good event this proves the second part of
+\eqref{eq:root-loss} with a constant independent of $\delta$.
+
+Globally $\|D_I F\|\le C$ since the variable occurs in at most
+two factors, all undifferentiated factors are contractions,
+and the first derivatives in Lemma~\ref{lem:local} are uniformly
+bounded. For $j\ge1$, let $A$ be the parent of $I$. If
+$(Y+j+1)2^{-j}\le1$, every node in the subtree of $A$ satisfies
+the premise of \eqref{eq:near-prod} by \eqref{eq:Y} for small
+$\delta$. The ideal product $\mathcal P(V_A)$ has zero derivative
+in the independent variable $V_I$. In the differentiated product
+compare the one or two terms with the corresponding ideal terms.
+For each differentiated factor use the derivative estimate of
+Lemma~\ref{lem:local}. For the undifferentiated factors telescope
+as in \eqref{eq:near-prod}. The resulting derivative is bounded
+by
+\[
+          C[(Y+j+1)2^{-j}]^{7/2}+C\beta^{-10}.
+\]
+At all depths in use $\beta^{-10}\le2^{-3J}$ for sufficiently
+large $\beta$. All factors outside this subtree are contractions
+independent of $V_I$, proving \eqref{eq:deep}, including depth
+zero by the global bound. Taking moments in \eqref{eq:Y}
+absorbs the polynomial $(j+1)^3$ into one power of $2^j$.
+\end{proof}
+
+\section{Derivative bounds on one tree}\label{sec:tree-cost}
+
+The proof separates the first link derivative from all higher
+orders. We write $\|\nabla H\|=(\sum_u\|\partial_u H\|^2)^{1/2}$
+with the sum over real link coordinates. The constants in estimates
+with $\beta/A$ may depend on a fixed $A\ge1$.
+
+\subsection{Common rotations down to the fine links}
+
+Use the final sign convention. At each anchor $a$ choose the
+outgoing endpoint law with width $w_0$ and the specified sign.
+At $X^0$ use \eqref{eq:skew}--\eqref{eq:Rframe} to form a
+unitary $R_a(X)$, now also at block endpoints. The skew operation
+in \eqref{eq:skew} is redundant because of the new link extension.
+All rotations are frozen at $X^0$ when differentiating. If
+$V_I$ has anchors $a,b$, write $\widetilde V_I=R_a^* V_I R_b$.
+By covariance in \eqref{eq:recursive} the root polynomial on these
+changed variables equals $\widetilde F=R_{\rm start}^* F R_{\rm end}$
+as a function of the ambient coordinates.
+
+\begin{lemma}[Local resampling]\label{lem:resample}
+For every fixed $p\ge2$ and node $I$ at depth $j$, at $X=X^0$
+we have
+\begin{equation}\label{eq:resample}
+  \big\|\,\|\nabla\widetilde V_I\|\,\big\|_{L^p(X^0)}
+                               \le C_p\sqrt{1+j}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First replace the rotations at these two anchors by ones built
+with the shorter width $w_j$. Consider a stage of radius $r=2^l$
+within the outgoing path $C$ at the start of the node.
+If coordinate $u$ on a link $e$ hits this stage, its contribution
+to the path derivative is $H_{u,l} U_\gamma$, where $H_{u,l}$
+is the stage contribution to $(\partial_u C)C^*$.
+It depends only on the choices through this stage, since the
+subsequent unitary factors cancel.
+Its norm is bounded by a constant times the indicator that this
+stage uses $e$. Let $p_{l,e}$ be that probability.
+
+If this is not the last stage, independently redraw the choices
+through level $l$ on this end, keeping the next stage coordinates
+and all later choices fixed. The modified and original paths
+coincide after arriving at the end of stage $l+1$. The terminal
+height is unchanged, so this resampling respects the law. The
+new path $\gamma'$ is independent of the redrawn prefix's
+\emph{original} choices. At the last stage take instead a fresh
+independent whole path. In both cases, uniformly for fixed old
+and new choices,
+\[
+       \big\|\,\|U_\gamma-U_{\gamma'}\|\,\big\|_{L^p(X^0)}
+                      \le C_p\sqrt{r/\beta}.
+\]
+For the nonterminal case compare the prefixes up to the common
+end of stage $l+1$. Project their horizontal runs to height zero
+as in Lemma~\ref{lem:overlap}, leaving the same final vertical
+transport. The square roots of all longer sides sum to $O(\sqrt r)$.
+For the last stage use \eqref{eq:short} and $s_j\le128w_j$.
+
+The derivative of the shorter rotation subtracts
+$(\E_\gamma H_{u,l})V_I$. Hence the difference left by this stage is
+\[
+   \E_{\gamma,\gamma'} H_{u,l}(U_\gamma-U_{\gamma'}),
+\]
+with $L^p$ norm in operator norm at most
+$C_p p_{l,e}\sqrt{r/\beta}$. This uses only conditional averaging
+over auxiliary paths at fixed field. At the terminal endpoint the
+same calculation acts on the right, with the opposite sign from
+the adjoint of $C$. For each stage
+$\sum_e p_{l,e}^2\le C$, since there are $O(r)$ edges in every
+sample and the maximum probability is $O(1/r)$. Summing over link
+coordinates by Minkowski in $L^{p/2}$ and then over the stages
+therefore costs $C_p\sqrt{s_j/\beta}$. The connector costs at most
+a constant by \eqref{eq:weights}.
+
+Finally restore width $w_0$ in the rotations. All terms through
+the shorter last stage are identical because $H_{u,l}$ depends
+only on the prefix. Each of the $j$ extra stages has squared
+gradient sum $O(1)$ by the same edge count. Their horizontal
+links have heights in disjoint dyadic ranges and their vertical
+links have columns in disjoint dyadic ranges within each outgoing
+law. Thus the additional squared sum is $O(j)$, giving
+\eqref{eq:resample}.
+\end{proof}
+
+The use of the full width $w_0$ for auxiliary rotations does not
+enlarge the support of the actual root factor beyond the two
+endpoint regions of that width. In particular intermediate
+rotations are needed only for estimating the first derivative by
+the chain rule.
+
+\begin{proposition}\label{prop:first-tree}
+For the rephased block evaluated at $X^0$,
+\begin{equation}\label{eq:first-tree}
+      \big\|\,\|\nabla\widetilde F\|\,\big\|_{L^4}\le C,
+      \qquad
+      \|\nabla\widetilde F\|^2\le C(1+Y)\log\beta .
+\end{equation}
+\end{proposition}
+\begin{proof}
+At $X^0$ all $R_a=I$. For the first estimate write the derivative
+by the chain rule in the changed variables. Lemmas~\ref{lem:deep}
+and \ref{lem:resample} and H\"older at exponents eight give
+\[
+ \big\|\,\|\nabla\widetilde F\|\,\big\|_{L^4}
+   \le\sum_I
+     \big\|\,\|D_I F\|\,\big\|_{L^8}
+     \big\|\,\|\nabla\widetilde V_I\|\,\big\|_{L^8}
+   \le C\sum_{j\ge0}2^j\,2^{-2j}\sqrt{1+j}\le C'.
+\]
+For the pointwise estimate use the original variables. At each
+depth a link lies in the supports of a bounded number of nodes
+by the widths and interval spacing. Also
+$\|\nabla V_I\|^2\le C\log S$ by \eqref{eq:weights}.
+Thus by \eqref{eq:deep} and summing the depths,
+\[
+ \|\nabla F\|\le C\sqrt{\log S}
+     \sum_{j=0}^J 2^{j/2}
+           \min\{1,[(Y+j+1)2^{-j}]^3\}
+        \le C'\sqrt{(1+Y)\log S}.
+\]
+For the last inequality split at $j=\lceil\log_2(1+Y)\rceil$.
+Above the split the geometric tail absorbs the cubic in the
+distance from the split. The two exterior rotations add at most
+$C\sqrt{\log S}$ by \eqref{eq:framecost}. This proves
+\eqref{eq:first-tree}. We also record the deterministic bound
+$\|\nabla F\|^2\le C(\log\beta)^2$ obtained by keeping the
+minimum at one in the finite sum.
+\end{proof}
+
+\subsection{Higher derivatives and two lists of paths}
+
+For the full product of tree factors, regarding the $V_I$ as
+independent variables, the derivative with respect to an ordered
+list of $r$ nodes (allowing repetitions) is bounded by
+\begin{equation}\label{eq:list-bound}
+       \|D_{I_1}\cdots D_{I_r} F\|\le(C k)^r .
+\end{equation}
+Moreover it is zero if any node occurs more than $C_0 k$ times
+for a fixed $C_0$. Indeed each differentiation can act on at most
+two factors. Lemma~\ref{lem:local} bounds the derivatives on
+them, and the other factors are contractions. Use the degree
+bound from that lemma for each of the two factors.
+
+\begin{proposition}\label{prop:higher-tree}
+For each fixed $A\ge1$ and sufficiently small $\delta$, at $X^0$,
+\begin{equation}\label{eq:higher-tree}
+      \sum_{m\ge2}\B_{\beta/A,m}(\widetilde F;X^0)
+             \le \frac{C_A(1+Y)}{\beta}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+First use $F$ without the two exterior rotations. In each
+$m$-fold link derivative, partition the $m$ labeled differentiations
+by the matrix inputs hit in the chain rule.
+Each block in the partition carries a node label and differentiates
+the corresponding raw average once for every member of the block.
+Different blocks can have the same node label. After expanding
+the square of this norm bound we have two such partitions. Apply
+\eqref{eq:pathder} to each block using an independent sampled
+path for it.
+
+For any two nodes and fixed path from the first, the overlap $I'$
+with a sampled path from the second satisfies
+\begin{equation}\label{eq:cross-node}
+   \E I'\le C\log\beta,\qquad \E (I')^2\le C s_j
+\end{equation}
+where $j$ is the second node's depth. To check this extension of
+\eqref{eq:overlap}, note that any fixed path in any node uses
+at most $C r$ links in a square of side $C' r$, since it is the
+concatenation of two monotone endpoint paths and a straight
+connector. This controls its intersections with each stage region
+of the other path, irrespective of the relative sizes of the two
+nodes. For the connector use a square of side $C s_j$.
+The stage proof of Lemma~\ref{lem:overlap} applies verbatim.
+For independent paths from nodes $I,I'$ we may therefore bound
+the second moment of the overlap by
+$C\sqrt{s_{j(I)}s_{j(I')}}$ by interchanging the two roles.
+
+First consider the terms in which both partitions have a single
+block. This is where \eqref{eq:deep} is needed. Write $a_I=\|D_I F\|$.
+After fixing the two paths, every differentiated coordinate
+must lie on a common link. There are $2d^2$ real directions per
+link. Summing the ordered $m$-tuples with weights
+$(A/\beta)^m/m!$ for $m\ge2$, the total from these terms is
+bounded by
+\begin{align}
+ &\sum_{I,I'}a_I a_{I'}\,
+        \E_{\gamma,\gamma'}\sum_{m\ge2}
+               \frac{(C_A|\gamma\cap\gamma'|/\beta)^m}{m!}
+ \nonumber\\
+ &\hspace{1cm}\le \frac{C_A}{\beta^2}
+       \left(\sum_I a_I\sqrt{s_{j(I)}}\right)^2
+       \le C_A\frac{S(1+Y)}{\beta^2}.
+       \label{eq:two-path}
+\end{align}
+The first inequality uses \eqref{eq:cross-node} and the deterministic
+bound $|\gamma\cap\gamma'|\le C S$. For the last use
+\eqref{eq:deep} and the dyadic sum in the proof of
+Proposition~\ref{prop:first-tree}.
+
+Next take two partitions with $r$ and $s$ blocks,
+$p=r+s\ge3$. Label the blocks on each side in all orders,
+allowing overcounting. This gives two ordered lists of nodes with
+multiplicity at most $C_0 k$ on each side by \eqref{eq:list-bound}.
+In particular
+\[
+            p\le C k\,2^J\le C'(\log\beta)^2 .
+\]
+Fix the two node lists and sample independent paths for their
+entries. Write $I_{uv}$ for the overlap between the $u$th path
+on the first list and the $v$th on the second. Each derivative
+has one block on each side, so specifies an edge $uv$ of a
+bipartite graph. All vertices are incident to at least one edge.
+With $m_{uv}$ the multiplicities of the edges, the number of
+assignments of the $m$ derivative positions is
+$m!/\prod_{uv} m_{uv}!$. For each position the coordinate sum
+costs at most $2d^2 I_{uv}$. Using \eqref{eq:list-bound} and
+\eqref{eq:pathder}, the total for these lists is at most
+\begin{equation}\label{eq:graph}
+  (C k)^p\,\E_{\rm paths}
+       \sum_{\substack{(m_{uv})\ge0\\\text{no isolated vertices}}}
+         \prod_{u,v}\frac{(C_A I_{uv}/\beta)^{m_{uv}}}{m_{uv}!}.
+\end{equation}
+Here extending the array sum beyond the actual degrees makes
+only an upper bound. The factor $m!$ has cancelled exactly
+against the weight in \eqref{eq:B}.
+
+There is a deterministic bound
+\begin{equation}\label{eq:all-pairs}
+          \sum_{u,v} I_{uv}\le C k S p .
+\end{equation}
+Charge each pair to its deeper node, breaking ties arbitrarily.
+A path at depth $j$ can meet only a bounded number of nodes
+at each depth $i\le j$ because the projected horizontal intervals
+at depth $i$ have disjoint interiors and lengths comparable to
+$s_i$, and each extends by at most $2w_i$ at either end.
+Each such node occurs at most $C_0 k$ times. The total charge
+to this path is at most $C k(j+1)s_j\le C k S$.
+
+In every graph in \eqref{eq:graph}, choose a spanning tree in
+each connected component. The forest spans all vertices and has
+at least $\lceil p/2\rceil$ edges since no component is a singleton.
+Require one edge of each forest pair and sum all remaining
+multiplicities freely, using $m!\ge(m-1)!$. This contributes
+an exponential factor at most
+\[
+        \exp(C_A k S p/\beta)\le\beta^{p/32}
+\]
+by \eqref{eq:all-pairs}, on taking $\delta$ sufficiently small
+after $K$ and $A$ are fixed. For each forest edge retain the
+factor $C_A I_{uv}/\beta$. Integrating leaf paths successively
+conditional on their neighbors then costs at most
+$C'_A\log\beta/\beta$ per edge by \eqref{eq:cross-node}.
+
+There are at most $(1+p^2)^p$ choices of forest and
+$(2^{J+1})^p$ choices of node lists, and fewer than $p$ splits
+of $p$. Since $p=O((\log\beta)^2)$, all these factors together
+with $(C k)^p$ and the constants and logarithms per forest edge
+are at most $\beta^{p/32}$ for large $\beta$. The resulting bound
+for $p\ge3$ summed over all orders is at most
+\[
+          \sum_{p\ge3}\beta^{p/16-\lceil p/2\rceil}
+                  \le C\beta^{-3/2}.
+\]
+Combining with \eqref{eq:two-path} proves the claim for $F$.
+For the exterior rotations use \eqref{eq:Leibniz} with $a=3$,
+applying the preceding proof at $3A$. Each rotation has cost
+$O_A(\log S/\beta)$ in positive orders and
+$O_A((\log S/\beta)^2)$ from order two by
+\eqref{eq:framecost}. The product of a positive-order rotation
+cost with the first-order cost of $F$ is at most
+$C_A(\log\beta)^3/\beta^2$ by the deterministic estimate after
+\eqref{eq:first-tree}. The products involving higher orders of
+$F$ remain bounded by a constant times the claimed bound.
+This proves \eqref{eq:higher-tree}.
+\end{proof}
+
+\section{Completion for longer segments}\label{sec:finish}
+
+Use both halves in their final sign convention and take the
+trace $W$ as in Section~\ref{sec:geometry}, with one root matrix
+$F$ per block. With the exterior rotations inserted, all intermediate
+unitaries cancel on each half, and those at the starting point
+and antipode cancel in the trace. Thus we may use
+\eqref{eq:Leibniz} on the $2N$ rephased factors and their
+adjoints. Their link supports have bounded multiplicity $A$
+as before. Take $\delta$ small enough for this fixed choice and
+the associated $3A$ in the preceding estimates.
+
+For each block $i$ write $Z_i=\beta\B_{\beta/A}(\widetilde F_i;X^0)$.
+By Propositions~\ref{prop:first-tree} and \ref{prop:higher-tree},
+with $Y_i$ from \eqref{eq:Y},
+\begin{equation}\label{eq:exp-int}
+       \E Z_i^2\le C,\qquad 0\le Z_i\le C(1+Y_i)\log\beta.
+\end{equation}
+Let $n_*=2N$. In \eqref{eq:long-range} we have
+$n_*/\beta\le 2c/(\delta\log\beta)$. Decrease $c$ so that
+$\E\exp(2n_* Z_i/\beta)\le C'$ uniformly, using the exponential
+tail in \eqref{eq:Y}.
+It follows by \eqref{eq:Leibniz}, convexity and
+Cauchy--Schwarz that
+\begin{align}
+ \E\B_\beta(W;X^0)
+   &\le d_\sigma^2\,\E\left[\exp\left(\sum_i Z_i/\beta\right)-1\right]
+      \nonumber\\
+   &\le\frac{d_\sigma^2}{n_*}
+       \sum_i \E\left[(n_* Z_i/\beta)e^{n_* Z_i/\beta}\right]
+     \le C'\frac{n_*}{\beta}
+     \le \frac{2C'L}{\delta\beta^2}.
+                    \label{eq:new-cost}
+\end{align}
+This avoids a worst-case product of derivative bounds across
+the blocks. No independence among the $Z_i$ is needed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:long}]
+For the reference sign choice, each half lies in its prescribed
+closed half-space, with all positive heights below $L/2$.
+The half-matrix loss is at most $\beta^{-4}$ in expectation by
+\eqref{eq:root-loss} and telescoping over $N\le\beta^2$ factors.
+The same holds for the fixed tensor products. Lemma~\ref{lem:rp}
+therefore gives a positive constant lower bound for the second
+moment of the product of all the reference traces.
+
+For the final choice only the two negative blocks at the walls
+change. Both versions of a changed block are within $C\sqrt\delta$
+in $L^2$ of the same straight transport by \eqref{eq:root-loss}.
+This estimate uses constants independent of $\delta$. The
+telescoping cost in $L^2$ for the entire product of traces is
+at most $C'\sqrt\delta$, because the number of changed blocks in
+the fixed representation list is bounded independently of the
+period and all other factors are contractions or bounded traces.
+Take $\delta$ small enough to preserve a positive lower bound
+on the second moment. This is an additional condition on $\delta$
+before choosing $c$. All estimates hold first at finite time
+period and then in the vacuum limit.
+
+Use \eqref{eq:ir} on the final traces with \eqref{eq:new-cost}.
+The averages $\Psi_j$ of the individual traces $W_j$ now satisfy
+\[
+     \E|W_j-\Psi_j|^2\le C_\delta L\log(2L)/\beta^2,\qquad
+     \E|\Psi_j(1)-\Psi_j(0)|^2\le C_\delta/\beta^2.
+\]
+The first bound is at most $C'_\delta c$ uniformly for $0<c\le1$
+in \eqref{eq:long-range}. Decrease $c=c(\delta)$ once more to preserve
+the joint second-moment lower bound after averaging. The bounded
+phase construction and the vacuum Rayleigh inequality at the end
+of Section~\ref{sec:sectors} now apply with $\beta^{-2}$ in
+place of $\beta^{-2}\log\beta$. This proves \eqref{eq:long}.
+\end{proof}
+
+\section{Checks and limits of the argument}
+
+The programs in \path{checks/moments} test finite cases of the path
+construction, the clipped polynomial, the first derivative at the
+common endpoints, the relative rotations in the tree, and the
+two-list counting formula for higher derivatives. They cannot
+certify the uniform estimates or the limiting Hilbert space.
+The proof uses a high-moment bound for ordinary Wilson rectangles
+and the directional infrared estimate in~\cite{flux}. The mechanism
+for the additional factor is visible in \eqref{eq:dC} and
+\eqref{eq:unitary}. A path near each interior anchor contributes
+a common infinitesimal rotation, so only its discrepancy from
+the segment comparison remains after changing the basis.
+
+The direct construction needs $kS/\beta$ small. The tree allows
+$S$ of order $\beta$ by changing how the high derivatives are
+summed and how the correction is applied. The estimates still
+require a small constant in $S/\beta$ and control of a growing
+product of blocks. The spatial averaging error contains $\log(2L)$ because
+only one transverse spatial direction is free. The argument
+uses winding observables on a finite torus, and supplies no lower
+bound for the continuum spectrum of local gauge-invariant fields.
+
+\begin{thebibliography}{9}
+\bibitem{flux}
+\emph{Rectangular Wilson loops and small electric-flux energies
+on spatial tori}, companion research draft in this collection,
+\path{notes/flux.tex}. See in particular the rectangular-loop
+theorem, the directional infrared and averaging lemmas, and the
+weighted reflection argument for simultaneous winding traces.
+\bibitem{infrared}
+\emph{From twisted lattice partition functions to a gap for local
+fields}, companion research draft in this collection,
+\path{notes/infrared.tex}. See the positive trace representation
+for the sum over center twists.
+\end{thebibliography}
+\end{document}
