@@ -1,0 +1,1210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Dir}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KL}{\mathcal D}
+\newcommand{\sfilt}{\mathcal S}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cold}{\mathsf C}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\wt}{\widetilde}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Neutral states and the size of a mass-gap test at weak coupling}{Running couplings and low energies}
+
+\begin{abstract}
+We give a conditional lower bound on the lattice size needed for
+a finite-volume gap test. The main assumption is the availability
+of a sequence of local, noisy blockings with specified estimates
+on its final density. We separate out the estimates required from
+a recent construction manuscript. For Wilson parameter $\beta$
+and one-loop coefficient $b$ in the trace convention below, a
+successful test would require $\log t\ge (1/b-o(1))\beta$.
+With the specified cumulative Gaussian filter, every fixed positive
+energy interval rescaled by the reciprocal blocking length contains
+many center-neutral states on sufficiently large spatial tori.
+The proof compares open boxes with Gaussian integrals and transfers
+a spatial matrix of correlations in trace norm. It uses equal-sided
+blocking estimates only. The results are conditional on ultraviolet
+estimates that we do not prove. They provide no lower bound on the
+physical gap and no construction of a continuum theory.
+\end{abstract}
+
+\section{Statement}
+
+Fix a compact matrix group $G\subset U(d)$ with nonabelian simple
+Lie algebra $\g$ of dimension $d_g$. The representation is faithful.
+Use the conventions
+\begin{align}
+ s(U)&=1-d^{-1}\operatorname{Re}\tr U=\tfrac12 r(U)^2,
+ &r(U)&=d^{-1/2}\norm{U-I}_{\rm HS},\nonumber\\
+ \ip X Y&=-d^{-1}\tr(XY),
+ &-\tr_{\g}(\operatorname{ad} X\operatorname{ad} Y)&=C_A\ip X Y,
+ & b&=\frac{11C_A}{24\pi^2} .\label{eq:normal}
+\end{align}
+On a lattice of unit spacing in four dimensions we use probability
+Haar measure on positive links and Wilson weight
+$\exp(-\beta\sum_p s(U_p))$, with each square counted once. Thus
+$\beta$ is the coefficient in the exponent. For the fundamental
+representation of $\mathrm{SU}(n)$, $C_A=2n^2$ by the trace of the
+commutator representation on matrices. Indeed the two left and
+right square terms give $2n\tr(XY)$ and the mixed terms vanish
+by tracelessness. In particular $1/b=3\pi^2/11$ for
+$\mathrm{SU}(2)$.
+
+Consider the infinite-time vacuum on a periodic spatial cube of
+integer side $P$. The usual positive transfer matrix divided by its
+largest eigenvalue is denoted by $T$. On the gauge-invariant space
+we keep the subspace fixed by multiplication of the links across
+each of three cuts by any elements of the center. We call this
+subspace neutral. Denote by $m_+(\beta,P)$ the infimum of
+$-\log\lambda$ over $0<\lambda<1$ in the neutral spectrum of $T$.
+Let $\mathcal N_{\beta,P}(I)$ count these energies in $I$ with
+multiplicity. We use $+\infty$ for an empty infimum.
+
+Fix $0<\sigma<1/b$. For a sufficiently large fixed odd integer $L$
+define
+\begin{equation}\label{eq:scale}
+ N=\left\lfloor\frac{\sigma\beta}{\log L}\right\rfloor,\qquad
+ D=L^N,\qquad P_0(\beta)=\left\lceil\beta^2D^4\right\rceil.
+\end{equation}
+In particular $e^{\sigma\beta}/L<D\le e^{\sigma\beta}$.
+All the estimates in this paper are in lattice units.
+
+\begin{theorem}[A conditional spectral bound]\label{thm:main}
+Suppose the blocking hypotheses in Section~\ref{sec:input}
+hold at the fixed $\sigma,L$ for all sufficiently large $\beta$.
+Under the first three hypotheses there is a constant $C$ such that
+\begin{equation}\label{eq:upper}
+  \sup_{P\ge P_0(\beta)}m_+(\beta,P)\le C/D.
+\end{equation}
+Under the fourth hypothesis as well, for every fixed interval
+$I=(a_1,a_2)$ with $0<a_1<a_2<\infty$,
+\begin{equation}\label{eq:many}
+ \lim_{\beta\to\infty}\inf_{P\ge P_0(\beta)}
+ \frac{\mathcal N_{\beta,P}(D^{-1}I)}{(P/D)^3}=+\infty.
+\end{equation}
+In this case $D\sup_{P\ge P_0(\beta)}m_+(\beta,P)\to0$.
+For any translation-invariant infinite-volume Gibbs state with a
+positive one-step reflection reconstruction on local gauge-invariant
+observables, the same upper bounds hold for the bottom of the
+strictly positive energies. In the setting of \eqref{eq:many} its
+spectral projection on $D^{-1}I$ has infinite rank for every
+sufficiently large $\beta$.
+\end{theorem}
+
+These claims imply an obstruction to tests on a much shorter scale.
+For a finite subgroup $A$ of the center let $Z_\omega$ be the
+partition function with a center twist $\omega_{ij}$ on one sheet
+of $ij$ squares for each coordinate pair, as defined in
+\cite{infrared}. A sheet fixes the two base coordinates $i,j$
+and leaves the other coordinates free. Write
+\[
+ \widehat Z_A=|A|^{-3}\sum_{\omega\in A^6} Z_\omega,\qquad
+ X_A(t)=\log\frac{\widehat Z_A(t,2t,2t,2t)^2}
+                       {\widehat Z_A(2t,2t,2t,2t)} .
+\]
+Use the same bare $\beta$ at both sizes. A test succeeds at integer $t$
+if $t\ge3$ and $e^{X_A(t)}-1\le1/50$, or if
+$t\ge22\,000\,000$ and $X_A(t)\le0.06439$. Let $t_*(\beta)$ be the
+least successful length among all choices of $A$, including the
+trivial group, with value $+\infty$ if none succeeds.
+
+\begin{corollary}\label{cor:scale}
+Assume the first three hypotheses for each $0<\sigma<1/b$,
+with $L$ allowed to depend on $\sigma$. Then
+\begin{equation}\label{eq:threshold}
+ \liminf_{\beta\to\infty}\frac{\log t_*(\beta)}{\beta}
+       \ge \frac1b .
+\end{equation}
+The same conclusion applies to any test forcing the ordinary
+neutral gap to be at least $c/t$ on all sufficiently large spatial
+cubes with a constant $c>0$ independent of $\beta$.
+\end{corollary}
+\begin{proof}
+By the directional criterion of \cite{purity} and the positive
+trace representation in \cite[Sections 2 and 3]{infrared}, a
+successful test forces a gap at least $\log(50/41)/(46000t)$
+above the simple top eigenvalue on the direct sum over spatial
+twists of the $A$-invariant subspaces. This contains the ordinary
+untwisted sector neutral for the full center and its vacuum.
+One may take $P$ arbitrarily large at each fixed $\beta,t$.
+Combining with \eqref{eq:upper} gives $t_*(\beta)\ge c'D$.
+Take logarithms and then take the supremum over $\sigma$.
+\end{proof}
+
+The order of limits matters. The conclusion \eqref{eq:many} holds
+with a fixed interval before taking $\beta$ large. It gives no
+estimate of the energy of the lightest surviving excitation in a
+continuum theory. For instance, along a trajectory with lattice
+spacing $a$ and $\beta=b\log(1/a)+o(\log(1/a))$, the blocking
+length in physical units is $aD=a^{1-b\sigma+o(1)}\to0$.
+The physical energies in $D^{-1} I$ therefore diverge for each
+fixed $I$ in the theorem. The hypothesis on $\sigma$ leaves open the regime
+where the blocking has reached order-one couplings. The problem
+posed in \cite{clay} remains open.
+
+\section{Blocking input}\label{sec:input}
+
+We isolate the external assumptions. They concern an exact finite
+probability law at a single coarse level. No thermodynamic limit of
+a scalar term in the action and no bounds for the renormalization
+of inserted fields are assumed.
+
+For each sufficiently large $\beta$ and arbitrarily large
+four-dimensional periodic cubes of side $M=RD$ we need the
+hypotheses below. More precisely we use them for every sufficiently
+large $R$ divisible by $4H$, where
+\begin{equation}\label{eq:poly}
+ \ell=\log\beta,\qquad w=\lceil\ell^2\rceil,\qquad H=\lceil\ell^8\rceil .
+\end{equation}
+It suffices to assume the conclusions whenever
+$R\ge\beta^{3/2}D^3$ and $4H$ divides $R$. We take these multiples
+to use a disjoint tiling by open boxes. Constants may depend on
+the representation, $\sigma$, $L$ and fixed auxiliary indices.
+All bounds below are uniform over the stated $\beta,R$.
+Write $V=R^4$.
+
+\subsection{Hypothesis I. Locality of the probability kernel}
+
+There is a Markov kernel sending the fine periodic Wilson law at
+$\beta$ to a coarse link law $\mu$ on the cube of side $R$.
+It is equivariant under gauge transformations at the fine vertices
+with the induced transformations at the coarse roots, under coarse
+translations and under coordinate reflections through sites.
+A coarse plaquette observable at $x$ depends conditionally only on
+the fine links and independent random inputs within distance $KD$
+of $Dx$, for a fixed $K$. We use the following two consequences.
+\begin{itemize}
+\item the conditional mean of such an observable is a cylinder
+function with that support,
+\item two such observables at coarse distance greater than $2K$
+are independent conditionally on the fine field.
+\end{itemize}
+Use maximum-norm distances, increasing $K$ for endpoints.
+The kernel may depend on $\beta$ and $R$, with the same parameters
+at every point of one torus.
+
+\subsection{Hypothesis II. A bound on the coarse density}
+
+Let $B$ be comparable to $\beta$, put $g=B^{-1/2}$ and choose
+a threshold $\tau$ with $\tau/g$ growing faster than every fixed
+power of $\ell$. Write $\mathcal G$ for the event that all coarse
+plaquette chords $r(U_p)$ are at most $\tau$. There is a
+nonnegative action $\Dir$ of the form specified below such that,
+relative to probability Haar measure on the coarse links,
+\begin{equation}\label{eq:dom}
+ \frac{\dd\mu}{\dd U}
+     \le e^{o(V)}\frac{e^{-\Dir(U)}}{Z_{\mathcal G}},\qquad
+ Z_{\mathcal G}=\int_{\mathcal G}e^{-\Dir(U)}\,\dd U .
+\end{equation}
+Here and below $o(V)/V\to0$ as $\beta\to\infty$ uniformly
+in the admitted $R$. We may take $\tau\to0$.
+
+\subsection{Hypothesis III. The action and its quadratic part}
+
+The action is a sum of nonnegative terms
+\begin{equation}\label{eq:action}
+ \Dir(U)=B\sum_p v(r(U_p))
+   +\frac{B}{2}\sum_a m_a(U)\left|
+      \sum_{p,\gamma} l_{ap\gamma}\operatorname{Ad}_{U(\gamma)}
+                             k(U_p)\right|^2 ,
+ \qquad
+ k(U)=\operatorname{proj}_{\g}\frac{U-U^\dagger}{2}.
+\end{equation}
+The index $a$ is a site together with one of a fixed finite set of
+types. The paths run from the row anchor to the plaquette base.
+A finite average over orientations is allowed, absorbing square
+roots of the weights into the coefficients. For a negative face
+the sign, and for a change of base the short connecting path, are
+included in the formula. The projection is orthogonal in the
+metric \eqref{eq:normal}, so $|k(U)|\le r(U)$.
+We require the following.
+\begin{enumerate}[label=(\alph*)]
+\item $v(r)=c_0r^2/2$ for $r\le\tau$, and
+$v(r)\ge c\tau^2$ above $\tau$, with $0<c\le c_0\le C$.
+\item $0\le m_a\le1$. The selector depends on plaquettes within
+distance $w$ of its anchor, and equals one if all those plaquettes
+are good.
+\item The real coefficients are translation invariant on the
+cover and act identically on each Lie algebra coordinate. Both
+row and column sums of their absolute values with weights
+$e^{c|\gamma|}$ are bounded by $C$ for some $c>0$. Paths on a
+torus retain their lifted lengths. The length includes any bounded
+orientation shifts, up to a fixed additive constant.
+\item Write $\mathcal L$ for the row operator with transports
+replaced by identities in common oriented coordinates. The
+flat two-form metric
+\begin{equation}\label{eq:metric}
+ \HH=c_0 I+\mathcal L^*\mathcal L,\qquad \widehat\HH(0)=I
+\end{equation}
+is taken on the infinite cover. The zero in this formula refers
+to momentum. The kernels can vary with $\beta,R$.
+\end{enumerate}
+
+\subsection{Hypothesis IV. An explicit compressed covariance}
+
+This additional hypothesis gives \eqref{eq:many}. It specifies
+only the flat covariance on curls. Let $d_1$ be the cubical exterior
+derivative from links to squares, with symbol $q\wedge$, where
+$q_i=e^{ip_i}-1$ and $\Delta=\sum_i |q_i|^2$. The Moore--Penrose
+inverse is denoted by a superscript $+$. On real momenta $p\ne0$
+assume
+\begin{equation}\label{eq:filter}
+ \widehat\cold
+   =d_1(d_1^*\widehat\HH d_1)^+ d_1^*
+   =d_1 G_0 d_1^* .
+\end{equation}
+On the right the diagonal link covariance is obtained starting
+with $G_N=\Delta^{-1}I$. Fix a positive $\kappa$ and an integer
+$J\ge4$ independently of $\beta,R$. For $m=N,\ldots,1$ set
+\begin{align}
+  B_s(u)&=\frac{\sin(su/2)}{s\sin(u/2)},&
+  b_s(k)&=\prod_{i=1}^4 B_s(k_i),&
+  e_{i,s}(k)&=\sum_{j=0}^{s-1}e^{ijk_i},\nonumber\\
+  f_s(k)&=b_s(k)^J\operatorname{diag}_{i} e_{i,s}(k),\nonumber\\
+  G_{m-1}(p)&=L^{-4}\sum_{\substack{k\in\T^4\\ Lk=p}}
+              f_L(k)G_m(k) f_L(k)^*+\kappa^{-1}I .
+              \label{eq:recur}
+\end{align}
+Here $\T=\R/(2\pi\Z)$, the frequency equality is on the torus,
+and all removable singularities in the filters use their limits.
+The recursion concerns a covariance of the \emph{quadratic data}.
+It is not a Gaussian assumption on the coarse probability law.
+
+\section{Relation to a proposed construction}\label{sec:oa}
+
+This section checks parameter conventions and explains the
+dependencies on the informal November 15 manuscript
+\cite{oa}. We treat its one-step assertions as external hypotheses.
+We have not verified the proof of the renormalization estimates,
+including their asserted uniformity in the number of steps.
+Our mathematical claim is the implication in
+Theorem~\ref{thm:main} under the explicit assumptions above.
+
+\subsection{Keeping an arbitrary bare parameter in the allowed bands}
+
+Equation (3.1) and the inner product on page 14 of \cite{oa}
+agree with \eqref{eq:normal}. Definition 3.1 identifies $\beta_N$
+with this bare coefficient. Put $\delta=1-b\sigma>0$ and, at this
+one value of $\beta$, use the reference parameters
+\[
+ \widehat\beta_m=\delta\beta+b m\log L,\qquad 0\le m\le N .
+\]
+Use one fixed smoothing index $J$, fixed block-noise coefficient
+$\kappa$, and fixed derivative and support demands as in
+\cite[Section 16.1]{oa}. Choose $L$ larger than the fixed-index
+thresholds there. In addition take
+\begin{equation}\label{eq:drift}
+ (C_J+1)\sigma/\log L<\delta/8.
+\end{equation}
+Here $C_J$ is the error bound in the one-loop shift of Theorem 9.1
+of \cite{oa}, asserted to be independent of $L$ and of the
+preceding depth. The conventions for both stage constants and
+fixed-$L$ constants are given on pages 39 and 47 of \cite{oa}.
+
+We use the following reading of the uniformity in \cite{oa}.
+Theorems 8.1 and 9.1 provide the linear, stationary and loop data
+at this fixed index. Lemma 16.1 starts a Wilson input anywhere
+in the allowed band. While the input stays in that band,
+Theorem 7.1 with the thresholds on pages 194--196 propagates all
+the caps and gives
+\begin{equation}\label{eq:running}
+ \beta_{m-1}=\beta_m-b\log L+\xi_m,\qquad |\xi_m|\le C_J+1.
+\end{equation}
+This is the estimate (16.8) there, before the selection of a
+trajectory by varying the bare parameter. For clarity, we require
+these statements for finite histories of arbitrary length consisting
+of one fixed-index plateau. Such a plateau is allowed to continue
+until the entrance thresholds for later indices are met. Here the
+initial reference inverse coupling is itself taken large and the
+finite history can vary with $\beta$. This use of the one-step
+estimates would require an additional uniformity hypothesis if
+those estimates were available only on a previously selected
+infinite schedule.
+
+The adjacent reference ratios tend to one uniformly and
+$\min_m\widehat\beta_m=\delta\beta\to\infty$. With
+$u_m=\max(1,\norm{r_{2,m}})$ in the loop norm of \cite[p.~76]{oa},
+the initial zero array gives $u_N=1$. The estimate (9.4) there
+gives $u_{m-1}\le C_J L^4+C_J L^{-2}u_m$ after enlarging $C_J$.
+Taking $C_J L^{-2}\le1/4$ keeps this bound finite for
+fixed $L$ over the entire history. The fixed-index delays needed
+for the kinetic error in (16.7) and for the remaining caps are
+therefore met under the cited statements. The shortest output
+side in native sites is $R$, much larger than the fixed-$L$
+threshold $C_L(\log\beta)^2$ in the period conditions.
+Starting at $\beta_N=\beta$, the rounding error is less than
+$b\log L$. Inductively,
+\[
+ |\beta_m-\widehat\beta_m|
+ \le b\log L+(N-m)(C_J+1)<\delta\beta/4
+\]
+for large enough $\beta$. This closes the induction in the
+band $[\widehat\beta_m/2,2\widehat\beta_m]$. It gives
+$B=\beta_0\asymp\beta$ at the endpoint without adjusting the
+specified bare parameter to attain a predetermined $\beta_0$.
+
+\subsection{Locality and endpoint density}
+
+The rule in \cite[Section 7.1, pp.~36--38]{oa} uses frames on
+patches of size $O_J(L)$, paths between them, local choices of
+predictor and independent link noise. A tag shared at a physical
+site or bond is counted once. The frame law can be sampled with
+a separate uniform random input per site given the fine field,
+followed by the bond choices with separate inputs. The weights
+of the choices can depend on the patch. The tree gauge used
+for integration is unnecessary for sampling. The prescribed
+couplings are parameters of the pushed laws, independent of the
+fields being sampled. Thus the dependence radius after $N$ steps
+is bounded by $C_J\sum_{m=1}^N L^m\le KD$. Disjoint such regions
+use disjoint random inputs. The stipulated reflection and gauge
+covariance of the kernel give Hypothesis I.
+
+At the endpoint one may take, in the notation of \cite[p.~195]{oa},
+\[
+  W=\exp((\log\log\widehat\beta_0)^2),\qquad
+  \tau=\widehat\beta_0^{-1/2}W .
+\]
+The clipped base on page 45 gives \eqref{eq:action}, with direct
+cost above $\tau$ a positive constant times $\tau r$. The logarithmic
+selector range on that page is less than $w$ at large $\beta$.
+The factorization and path estimates on pages 39--42 and
+Theorem 8.1 are the inputs to Hypothesis III. The metric here
+is the one actually used in the base action, including the
+modification in Section 8.6 of \cite{oa}. Equations
+(8.2), (8.7), (8.9) and (8.12) there lead to Hypothesis IV.
+Indeed the modification preserves the link precision
+$K_1=d_1^*\widehat\HH d_1$. The identity $K_1G_0v=v$ for
+$v\perp q$ implies \eqref{eq:filter} because the image of $d_1^*$
+is transverse and $d_1$ kills the kernel of $K_1$ at nonzero
+momentum.
+
+To see the required density comparison, remove the field-independent
+scalar in (7.4) of \cite{oa}. With the stated coefficient and
+indicator bounds the sum of the absolute corrections in the
+exponent is at most
+\[
+ C V\left(B\tau^3+B\tau^4+\Upsilon\tau^2+
+                         \widehat\beta_0^{-11/10}\right)=o(V)
+\]
+for the admitted loop bound $\Upsilon=\beta^{o(1)}$.
+The total absolute sum of forced activities is at most
+$V e^{-W^{1/5}}$ by the site-sum bound there. Discarding their
+exclusions gives an upper bound $\exp(Ve^{-W^{1/5}})$ on the
+absolute gas sum. On $\mathcal G$ the only admissible term is
+the empty family, with value one. The full density is nonnegative
+as a probability pushforward. Bounding its normalizing integral
+below by the integral on $\mathcal G$ now gives \eqref{eq:dom}.
+No comparison of the removed scalars at different volumes was
+used.
+
+\section{From a cube to a general local Gibbs law}\label{sec:cube}
+
+We now assume only the hypotheses in Section~\ref{sec:input}.
+Let $\omega$ be a translation-invariant infinite-volume Gibbs state
+for the Wilson plaquette interaction, or the vacuum law on a spatial
+torus of side $P$ and infinite time. We use the local Gibbs property
+in the sense of Dobrushin, Lanford and Ruelle. Conditioned on the
+outside links, a finite set of links has the specified Wilson
+density including every touching plaquette.
+The vacuum law on a finite spatial torus has this property.
+For instance, the standard positive Wilson transfer matrix
+\cite{luscher,infrared} has a simple positive top eigenfunction.
+The normalized powers in a periodic time trace converge to the
+top projection, in trace norm after at least two steps have been
+reserved for summability. This identifies the local limit as the
+time period goes to infinity. The finite Gibbs conditioning identity
+passes first to continuous local functions since the conditional
+density is continuous with a positive continuous denominator, and
+then to bounded Borel functions by equality of measures.
+
+On a spatial torus take the largest multiple $R$ of $4H$ no
+larger than $P/(2D)$. For $P\ge P_0(\beta)$ and $\beta$ large
+this obeys
+\begin{equation}\label{eq:R}
+ \frac{P}{3D}\le R\le\frac P{2D},\qquad R\ge\beta^{3/2}D^3.
+\end{equation}
+On the infinite lattice we can take any admitted $R$.
+Use the links with positive base point in a cube of side $M=RD$,
+identifying their labels with the positive links of a torus
+of that size. In the local Gibbs law and the periodic law the
+exponents agree except for at most $C M^3$ plaquettes at the
+boundary. Since $0\le s\le2$, the ratio of normalized conditional
+densities is bounded above by $e^{C\beta M^3}$, uniformly in
+the outside variables. This bound passes to the marginal.
+
+Apply the probability kernel of Hypothesis I for this periodic
+cube to the marginal just described. Denote the output by
+$\cP$. The kernel preserves domination, so \eqref{eq:dom} gives
+\begin{equation}\label{eq:P}
+  \frac{\dd\cP}{\dd U}\le
+  e^{o(V)}\frac{e^{-\Dir(U)}}{Z_{\mathcal G}},\qquad
+  \frac{\beta M^3}{V}=\frac{\beta D^3}{R}\le\beta^{-1/2}.
+\end{equation}
+The output need not be translation invariant across the seam.
+For observations in the interior, their conditional laws agree
+exactly with the corresponding local rules on the original link
+set. This step permits the use of the same four-dimensional
+cube hypotheses on spatial cylinders and on the infinite lattice.
+
+\section{Comparison with open Gaussian boxes}\label{sec:gauss}
+
+Partition the coarse torus into disjoint boxes $Q$ of $H^4$ sites,
+each with coordinates $0,\ldots,H-1$. The internal links have both
+ends in one box. Call all others crossing links.
+First truncate the paths in the rows of \eqref{eq:action} to
+length at most $w$, retaining the selectors. The change of action
+is at most $CBVe^{-cw}=o(V)$ on all configurations. Indeed every
+Lie coordinate is bounded, and the row tails obey the indicated
+absolute bound. For an open box retain only its internal direct
+terms and truncated rows with anchor at distance greater than
+$2w$ from the boundary. These rows and their selectors use only
+internal links. Write $\Dir_Q$ for this energy and
+\[
+ Z_Q=\int e^{-\Dir_Q}\dd U_Q,\qquad
+ \nu_Q(\dd U_Q)=Z_Q^{-1}e^{-\Dir_Q}\dd U_Q .
+\]
+On the all-good event the retained energy rules agree by translation.
+The discarded terms are nonnegative, hence
+\begin{equation}\label{eq:upper-density}
+ e^{-\Dir}\le e^{o(V)}\prod_Q e^{-\Dir_Q}.
+\end{equation}
+The matching lower estimate for $Z_{\mathcal G}$ is the next task.
+
+\subsection{An open box and its gauge choice}
+
+Choose any spanning tree of the open box. Gauge its edges to
+identity from a chosen root, retaining the root frame. For fixed
+tree links the transformation on each remaining link is an
+independent left and right Haar translation. Integrating the tree
+links therefore gives product Haar on the remaining links for
+all gauge-invariant integrands. We use this reduction for the
+energy on the small-field event below, where every selector equals
+one. On the complement only a lower bound from the direct term
+is needed. Use
+\[
+ \mathcal B_Q=\{\max_{p\subset Q}r(U_p)\le gH^3\}
+\]
+for the small-field event of the open box.
+
+\begin{lemma}\label{lem:box}
+For sufficiently large $\beta$,
+$\nu_Q(\mathcal B_Q^c)\le e^{-cH^6}$. On $\mathcal B_Q$ set
+$U_e=\exp(g A_e)$ in the tree gauge, with $A_e=0$ on the tree.
+Define the two-form $F=d_1 A$ on the squares of $Q$.
+With respect to the Gaussian probability $\Gamma_Q$ on the
+non-tree $A_e$ having energy
+\begin{equation}\label{eq:box-energy}
+ \mathcal Q_Q(A)=\tfrac12 c_0\norm{F}_2^2+
+                \tfrac12\norm{\mathcal L_Q F}_2^2 ,
+\end{equation}
+the density of the image of $\one_{\mathcal B_Q}\nu_Q$ in the
+logarithmic chart is $e^{o(1)}$ uniformly on its image and zero
+elsewhere. Here $\mathcal L_Q$ is the retained truncated flat row
+operator. The image contains $\{\max_p |F_p|\le H^3/2\}$,
+which has Gaussian probability at least $1-e^{-cH^6}$.
+Moreover on $\mathcal B_Q$
+\begin{equation}\label{eq:curvature}
+  g^{-1} k(U_p)= F_p+O(g H^C)
+\end{equation}
+in this gauge. All errors are uniform in $Q$ and in the tree.
+\end{lemma}
+
+\begin{proof}
+Restrict all links to a Haar ball of chord radius $c g$ about the
+identity. The cost of this restriction in the negative logarithm
+is at most $C H^4\ell$ by the local Haar density. The energy there
+is at most $CH^4$ by the row bounds. Outside $\mathcal B_Q$ a
+single direct term costs at least $cH^6$, using
+$\tau/g\gg H^3$. Since $H^4\ell=o(H^6)$ this gives the claimed
+probability estimate.
+
+A tree-gauged edge is the holonomy, up to conjugation, of a loop
+of length at most $2H^4+1$. Every such loop can be filled using
+$CH^5$ elementary squares counted with repetition. To see this,
+join a fixed corner to every vertex by coordinate-ordered paths.
+For each edge compare the paths to its endpoints by commuting
+one coordinate step past at most $4H$ steps. Concatenating these
+comparisons cancels the intermediate paths. Chord subadditivity
+and conjugation invariance give
+$r(U_e)\le C H^5\max_p r(U_p)$. The same additive argument gives
+\begin{equation}\label{eq:tree}
+  \max_e |A_e|\le C H^5\max_p |(d_1 A)_p|
+\end{equation}
+on the linear tree slice. In particular the quadratic precision
+in \eqref{eq:box-energy} is strictly positive there with eigenvalues
+between $cH^{-C}$ and $C$. The upper bound uses the row and column
+bounds and the bounded norm of $d_1$. The parameter $c_0$ in the
+direct term gives the lower bound.
+
+On $\mathcal B_Q$ all logarithms in this gauge are in a fixed
+identity chart with $\max_e |A_e|\le CH^8$. Taylor expansion of the
+four-link product gives \eqref{eq:curvature} and
+\[
+ g^{-2} r(U_p)^2=|F_p|^2+O(g H^C).
+\]
+Every selector equals one. Every retained transport differs from
+the identity by $O(g H^C)$ in the adjoint representation, since its
+path has length at most $w$ up to fixed shifts. The row bounds
+then give $\Dir_Q=\mathcal Q_Q+O(gH^C)$, including the sum over
+the whole box by increasing $C$. The product Haar Jacobian relative
+to Lebesgue measure on active $A_e$ is a field-independent factor
+times $\exp(O(gH^C))$. Every such error tends to zero.
+
+Conversely \eqref{eq:tree} and the same Taylor expansion place
+$\max_p |F_p|\le H^3/2$ inside the image. Under $\Gamma_Q$ the
+covariance of $F$ has norm at most $1/c_0$, by restricting the
+two-form metric in \eqref{eq:box-energy} to the image of the curl.
+A Gaussian tail bound and a union bound over the box show that
+this last event has probability at least $1-e^{-cH^6}$. Comparing
+the two integrals on the chart, with both complements negligible,
+proves the density assertion.
+\end{proof}
+
+\subsection{Joining the boxes}
+
+\begin{lemma}\label{lem:glue}
+The normalizing integral in \eqref{eq:dom} satisfies
+\begin{equation}\label{eq:profit}
+ Z_{\mathcal G}\ge e^{-o(V)}\prod_Q Z_Q .
+\end{equation}
+Consequently the density of $\cP$ with respect to the product
+of the $\nu_Q$ and independent Haar on the crossing links is
+at most $e^{o(V)}$.
+\end{lemma}
+\begin{proof}
+Gauge the disjoint trees simultaneously. On all crossing links
+require $r(U_e)\le g$ in this gauge, costing at most
+$C H^3\ell$ in negative log probability per box. The crossing links
+under the reference Haar integral stay independent Haar given
+the tree links. Within every box require $\mathcal B_Q$ and
+$|A_e|\le1$ on every active edge within $5w$ of the boundary.
+There are at most $C H^3w$ scalar coordinates in this collar.
+The Gaussian marginal on any $m$ such coordinates has covariance
+between $c I$ and $C H^C I$ by the precision bounds in
+Lemma~\ref{lem:box}. On a coordinate cube of sufficiently small
+constant width the density is at least $e^{-C m\log H}$, by
+the determinant bound and the upper bound on the marginal
+precision. The cube may be taken inside the edge-norm constraints.
+Subtracting $e^{-cH^6}$ for the possible loss outside the chart
+still leaves probability at least $e^{-C H^3 w\log H}$ under
+$\nu_Q$ after changing the constant.
+
+Every crossing plaquette now has chord at most $Cg$ and all
+plaquettes are good. For each discarded boundary row, all of
+its retained plaquettes lie in the collar or cross the boundary,
+so the row costs at most $C$. There are at most $CH^3w$ such
+rows per box, and the omitted path tails cost at most $o(V)$
+in all. The cost per site of our restrictions and of the added
+energy is therefore at most
+\[
+  C\frac{\ell+w\log H}{H}+o(1)=o(1).
+\]
+This proves \eqref{eq:profit}. Now apply \eqref{eq:P} and
+\eqref{eq:upper-density}.
+\end{proof}
+
+\subsection{A Gaussian reference for many bounded observables}
+
+The coarse observable we will use is
+\begin{equation}\label{eq:observable}
+ Y_x(U)=\exp\big(-g^{-2}|k(U_{12}(x))|^2\big).
+\end{equation}
+Here $U_{12}(x)$ is the oriented plaquette at $x$ in the first
+two directions. The observable is gauge invariant and unchanged
+by reversing time at its anchor. For each box, on $\mathcal B_Q$
+take the linear $F=d_1 A$ of Lemma~\ref{lem:box}. Otherwise draw
+a fresh $F$ with its Gaussian box law. Use independent draws in
+different exceptional boxes. Write $\mathsf P$ for the resulting
+law of all the linear curvatures $F$ starting from $\cP$,
+and $\mathsf Q$ for the product
+of the Gaussian box laws of $F$. Let $Y_x^{\rm lin}=\exp(-|F_{12}(x)|^2)$
+for internal plaquettes.
+
+\begin{lemma}\label{lem:transfer}
+Uniformly as $\beta\to\infty$,
+\begin{align}
+ \KL(\mathsf P\Vert\mathsf Q)&=o(V),\nonumber\\
+ \E\sum_{x:\,12\ \mathrm{internal}}
+              |Y_x-Y_x^{\rm lin}|^2&=o(V).
+\label{eq:entropy}
+\end{align}
+Here $\KL$ is relative entropy, and the expectation in the second
+line is in the joint construction.
+If $f$ is a continuously differentiable function of all the linear
+curvatures with Lipschitz constant at most $C\sqrt V$, then
+\begin{equation}\label{eq:concentration}
+ |\E_{\mathsf P} f-\E_{\mathsf Q} f|=o(V)
+\end{equation}
+uniformly for such $f$ with fixed $C$.
+\end{lemma}
+\begin{proof}
+Starting instead with the reference product law of
+Lemma~\ref{lem:glue}, the density of the linear output in one box
+relative to its Gaussian law is at most $e^{o(1)}+e^{-cH^6}$
+by Lemma~\ref{lem:box}. Applying the same probability rule to
+the dominated law $\cP$ yields $\dd\mathsf P/\dd\mathsf Q
+\le e^{o(V)}$. This proves the first line.
+
+Let $J_{\rm bad}$ be the number of exceptional boxes. Under the
+reference product distribution,
+\[
+ \E \exp(H^4 J_{\rm bad})
+ \le (1+e^{H^4-cH^6})^{V/H^4}=e^{o(V)}.
+\]
+The density bound of Lemma~\ref{lem:glue} and Jensen give
+$H^4\E_{\cP}J_{\rm bad}=o(V)$. On the other boxes the bounded
+Lipschitz function $e^{-|u|^2}$ and \eqref{eq:curvature} give a
+uniformly vanishing error. On exceptional boxes the error is at
+most one.
+
+For completeness, if $X,X'$ are independent copies of the whole
+centered Gaussian vector under $\mathsf Q$, its covariance has norm
+bounded by $1/c_0$. Jensen first replaces $f(X)-\E f(X)$ in an
+upper exponential moment estimate by $f(X)-f(X')$.
+Integrate the derivative of $f(X\cos v+X'\sin v)$ over
+$0\le v\le\pi/2$ and use Jensen for the uniform law on that
+interval.
+At each fixed $v$ the rotated Gaussian vector and its derivative
+are independent and have the same law as $X$. Thus
+$\log \E_{\mathsf Q}\exp(t(f-\E_{\mathsf Q} f))\le C' t^2 V$.
+For $t>0$, Jensen applied using the likelihood ratio gives
+\[
+ t(\E_{\mathsf P} f-\E_{\mathsf Q}f)
+ \le \KL(\mathsf P\Vert\mathsf Q)+C't^2 V .
+\]
+Use the same inequality for $-f$ and optimize $t$.
+\end{proof}
+
+\section{The Gaussian limit inside a box}\label{sec:limit}
+
+Consider any sequence of the data with $\beta\to\infty$.
+Pass to a subsequence along which $c_0$ and the flat row kernels
+converge. This is possible in absolute row and column norms with
+a smaller exponential weight by Hypothesis III. Use a subscript
+$\infty$ for the limiting kernels. Define the full-lattice
+covariance $\cold_\infty$ on one color by the first expression
+in \eqref{eq:filter} with $\HH_\infty$, without requiring the
+second equality. Its value at the single momentum $p=0$ does
+not affect the integral. Let
+\[
+ c(z)=\ip{\delta_{0,12}}{\cold_\infty \delta_{z,12}},\qquad
+ v=c(0).
+\]
+The symbol is real and even on this diagonal entry, by Hermitian
+symmetry and reality of the position kernel.
+
+\begin{lemma}[Convergence of covariance rows]\label{lem:strong}
+For a unit color and an internal face whose distance to the boundary
+of $Q$ is at least $\sqrt H$, translate that face to the origin.
+Extend its row of the Gaussian covariance of $F$ by zero off the box.
+It converges in $\ell^2$ to the corresponding infinite-lattice
+row. The convergence is uniform in such positions along the
+subsequence.
+\end{lemma}
+\begin{proof}
+Let $a$ be the unit source at the specified face.
+The column $F_Q$ of the real symmetric covariance is the maximizer
+over open-box curls $f$ of
+\begin{equation}\label{eq:variational}
+ 2\ip a f-c_0\norm f_2^2-\norm{\mathcal L_Q f}_2^2.
+\end{equation}
+Indeed the tree slice parametrizes all those curls bijectively,
+by subtracting a vertex gradient and using \eqref{eq:tree}.
+The maximum equals $\ip a{F_Q}$, which is also the energy
+$c_0\norm{F_Q}_2^2+\norm{\mathcal L_Q F_Q}_2^2$.
+
+On the infinite lattice the closure of curls of finitely supported
+link fields consists of square-summable closed two-forms.
+In Fourier space, $q\wedge f=0$ implies
+$f=(q\wedge)(q\wedge)^* f/\Delta$ away from zero. Removing
+a ball about zero, taking inverse Fourier transforms and then
+approximating the resulting square-summable potentials by finite
+ones proves this assertion. The maximizer of the infinite analogue
+of \eqref{eq:variational} is $\cold_\infty a$ by minimization in
+each nonzero frequency.
+
+Testing with a fixed finite curl gives the lower limit for the
+maxima, since the row kernels converge, tails are summable and
+the boundary recedes. Conversely the extended $F_Q$ are bounded
+in $\ell^2$. Any weak subsequential limit is closed by the cubical
+identity $d_2d_1=0$ on every fixed interior patch. At each fixed
+row the outputs $\mathcal L_Q F_Q$ converge to the corresponding
+limiting output by weak convergence and the row bounds.
+Lower semicontinuity of the direct norm and Fatou's lemma for
+the row squares now give the reverse bound for the maxima.
+Uniqueness identifies the weak limit. Since the two nonnegative
+energies sum to a convergent total equal to the limiting energy,
+each converges separately. The direct coefficient stays positive,
+so the norms converge. This proves strong convergence and, by the
+same argument for every moving sequence of positions, uniformity.
+\end{proof}
+
+By independence of colors, the infinite Gaussian mean of
+$Y^{\rm lin}$ and its connected two-point function are
+\begin{align}
+ m_0&=(1+2v)^{-d_g/2},\nonumber\\
+ B_0(z)&=\big((1+2v)^2-4c(z)^2\big)^{-d_g/2}
+                     -(1+2v)^{-d_g}.
+ \label{eq:nonlinear}
+\end{align}
+These formulas follow by Gaussian integration in one and two
+variables and multiplication over the colors.
+The finite-box formula uses $(1+2v_x)(1+2v_y)$ in place of
+$(1+2v)^2$, with the product of the two means subtracted.
+The denominator before taking a negative power is at least one,
+since $c(x,y)^2\le v_x v_y$.
+
+For later use, the centered finite Gaussian rows for $Y^{\rm lin}$
+converge in $\ell^1$ to the rows $B_0$, uniformly for the indicated
+interior starting points. Indeed the finite centered entries have
+absolute value at most $C |c(x,y)|^2$ by the mean value theorem.
+Lemma~\ref{lem:strong} controls the tails of these squares uniformly,
+and on each fixed finite set it gives convergence of all variances
+and covariances. The rows between different open boxes are zero.
+With starting points at distance at least $2\sqrt H$ from their
+box boundaries the same convergence holds after restricting to
+any of the translated grids used below. For their columns interchange
+the two endpoints.
+
+\section{Returning to the physical transfer operator}\label{sec:matrix}
+
+Let $Y_x$ be as in \eqref{eq:observable}. Write $f$ for its
+conditional mean at the origin under the blocking kernel given the
+bare field, interpreted using the local rule inside the cube.
+Thus $0\le f\le1$. Write $f_x$ for its translate by $Dx$ in
+the bare lattice. It is a gauge-invariant cylinder supported
+within $KD$ of its anchor and is even under time reflection there.
+The kernel can depend on $R$. We use the same kernel for all
+translations within one cube.
+
+Fix an integer $h>K+2$, also $h>J$ when Hypothesis IV is used.
+Let $\mathcal X$ consist of the spatial sites of the coarse cube
+whose three coordinates are each at distance at least $3\sqrt H$
+from the ends of their respective open-box intervals.
+Write $k=|\mathcal X|=(1-o(1))R^3$. With
+$\bar f=f-\omega(f)$ define $W$ to be the map from
+$\mathbb C^{\mathcal X}$ into the physical Hilbert space taking
+the $x$-th basis vector to the reflection vector of
+$\bar f_{(x,h)}$. These are bounded positive-time words and each
+vector has norm at most one. On a spatial torus their joint spatial
+support avoids cuts in each direction. Consequently they belong
+to the neutral sector. Indeed multiplying all links across the cuts
+through the slab preserves all weights and insertions and fixes the
+positive vacuum.
+
+Reflection reconstruction gives, for every integer $n\ge0$,
+\begin{equation}\label{eq:M}
+ M_n=W^*T^{nD}W,\qquad
+ (M_n)_{xy}=\omega\big(\bar f_{(x,0)}
+                         \bar f_{(y,2h+n)}\big).
+\end{equation}
+Here and below the infinite-volume version uses its specified
+positive one-step contraction for $T$. If reconstruction starts
+on continuous local functions, the formulas extend to bounded
+Borel cylinder functions by approximation in the local $L^2$
+norm. Cauchy--Schwarz and reflection invariance bound the
+reflection norm by that norm.
+
+\begin{proposition}[Spatial correlation matrices]\label{prop:matrix}
+Along the subsequence of Section~\ref{sec:limit}, for each fixed
+$n\ge0$,
+\begin{equation}\label{eq:trace-norm}
+ \norm{M_n-\big(B_0(y-x,2h+n)\big)_{x,y\in\mathcal X}}_1=o(k).
+\end{equation}
+The trace norm of a matrix is the sum of its
+singular values. The error holds simultaneously for any fixed
+finite list of $n$.
+\end{proposition}
+\begin{proof}
+Let $\mathcal J$ consist of coarse times at distance at least
+$3\sqrt H$ from the ends of their open intervals. Then
+$|\mathcal J|=(1-o(1))R$, and for fixed $l=2h+n$, both $j,j+l$
+remain in the interior at distance at least $2\sqrt H$
+for $j\in\mathcal J$ and large $\beta$.
+At each of these times let $Y_j$ denote the column of values of
+\eqref{eq:observable} indexed by $\mathcal X$.
+
+First, $\omega(f)=m_0+o(1)$. Sum $Y_{(x,j)}$ over this grid.
+Under $\cP$ its expectation is $k|\mathcal J|\omega(f)$ by
+locality and translation invariance of the input law. The linear
+replacement costs $o(V)$ in expectation by \eqref{eq:entropy}
+and Cauchy--Schwarz. The sum in the linear variables has gradient
+norm at most $C\sqrt V$, since $e^{-|u|^2}$ has bounded gradient.
+Thus \eqref{eq:concentration} allows replacement of the law by
+$\mathsf Q$ at further cost $o(V)$. The Gaussian expectation
+per term tends uniformly to $m_0$.
+
+Now let $U$ be any real $k$-by-$k$ matrix with operator norm at
+most one. Test the quantity
+\begin{equation}\label{eq:test}
+ \sum_{j\in\mathcal J}
+       (Y_j-m_0\one)^{\mathsf T} U(Y_{j+l}-m_0\one).
+\end{equation}
+Each centered column has norm at most $\sqrt k$.
+The total expected cost of replacing both factors by linear
+observables is at most
+\[
+ 2\sqrt{k|\mathcal J|}
+ \left(\E\sum_{x:\,12\ \mathrm{internal}}
+                      |Y_x-Y_x^{\rm lin}|^2\right)^{1/2}=o(V).
+\]
+No coordinate occurs more than once in the first list of times
+or more than once in the second.
+The same counting and the bounded gradient of the point
+observable give a Lipschitz bound $C\sqrt{k|\mathcal J|}$ for
+the linear version of \eqref{eq:test}. Apply
+\eqref{eq:concentration} again. All costs are uniform in $U$.
+
+The original pair expectations under $\cP$ are the corresponding
+bare expectations of products of the conditional means. In fact
+the two time layers use disjoint random inputs even when $x=y$,
+since $l>2K$, and no kernel support hits the outer seam.
+After dividing \eqref{eq:test} by $|\mathcal J|$, its expectation
+therefore pairs $U$ with $M_n$ up to $o(k)$ caused by the change
+of centering. For the Gaussian version, centering by the actual
+individual means changes the same pairing by $o(k)$ uniformly,
+by the uniform convergence of interior means and $\norm U_{\op}\le1$.
+The centered Gaussian matrix at each $j$ differs from the matrix
+in \eqref{eq:trace-norm} on the right by $o(1)$ in maximum
+absolute row and column sums, by Section~\ref{sec:limit}.
+Its operator norm error is $o(1)$ and the trace norm error is
+$o(k)$. Duality of operator and trace norms on real matrices now
+proves the assertion.
+\end{proof}
+
+\subsection{The gap estimate without an explicit filter}
+
+The symbol on the diagonal $12$ entry of $\widehat\cold_\infty$
+has the expansion
+\begin{equation}\label{eq:angular}
+ \frac{p_1^2+p_2^2}{|p|^2}+O(|p|)\qquad (p\to0,\ p\ne0).
+\end{equation}
+Indeed $\widehat\HH_\infty=I+O(|p|)$ by exponential summability.
+On the image of $d_1$, the inverse of the restricted quadratic
+form therefore differs from the identity by $O(|p|)$.
+The ordinary projection onto that image has diagonal entry
+$(|q_1|^2+|q_2|^2)/\Delta$.
+
+There are arbitrarily large positive integers $l$ with
+$c(y,l)\ne0$ for some spatial offset $y$. Otherwise reality
+and inversion symmetry give only finitely many time Fourier
+modes. For any nonzero spatial momentum near zero the resulting
+trigonometric polynomial in $p_4$ then equals the continuous
+symbol at every $p_4$. To justify the pointwise assertion, the
+discarded Fourier coefficients in $p_4$ vanish almost everywhere
+in the spatial variables and are continuous away from zero there.
+Evaluate the polynomial at sufficiently many distinct nonzero
+time frequencies. Its coefficients are recovered by a fixed
+Vandermonde inverse, so they extend continuously to spatial
+momentum zero. This contradicts \eqref{eq:angular}.
+
+Choose $l>2h$ and $y$ as above. By \eqref{eq:nonlinear},
+$B_0(y,l)>0$. Since the symbol is integrable, $B_0(y,l')\to0$
+as $l'\to\infty$. Take a fixed $l'>l$ making the difference
+strictly positive. Pair \eqref{eq:trace-norm} for the two times
+with the partial shift by $y$ on $\mathcal X$. A proportion
+$1-o(1)$ of the sites remain in $\mathcal X$ after this fixed
+shift. Thus the normalized trace pairing for the difference
+converges to $B_0(y,l)-B_0(y,l')>0$. On the other hand,
+\[
+ \norm{M_{l-2h}-M_{l'-2h}}_1
+ \le \norm W_{\rm HS}^2
+       \norm{T^{(l-2h)D}(I-T^{(l'-l)D})}_{\op}
+ \le k e^{-m_+(l-2h)D}.
+\]
+The whole eigenvalue-one space cancels, and zero eigenvalues of
+$T$ also contribute nothing. The same argument holds for
+continuous spectrum with $m_+$ defined by the infimum of strictly
+positive energies. If \eqref{eq:upper} were false, a sequence
+with $D m_+\to\infty$ would have a subsequence just considered.
+This contradiction proves \eqref{eq:upper}.
+
+\section{The spectral measure with the cumulative filter}\label{sec:laplace}
+
+We now use Hypothesis IV. We compute $c(y,l)$ for
+$y\in\Z^3$ and integer $l>J$. In particular the answer will be
+independent of the convergent subsequence in
+Section~\ref{sec:limit}.
+
+\subsection{The filtered curl}
+
+By the geometric sums in \eqref{eq:recur},
+$e_{i,s}(k)q_i(k)=q_i(sk)$ and the centered box multipliers
+telescope under composition. The cumulative link filter over
+$r$ steps is $f_{L^r}$. Expanding \eqref{eq:recur} gives one
+term from the bare covariance, plus one term for each independent
+noise of variance $\kappa^{-1}$ propagated through
+$r=0,\ldots,N-1$ subsequent blockings. In an inverse Fourier
+integral the factor $s^{-4}$ in the alias average cancels the
+Jacobian for $p=sk$ on each of the $s^4$ branches. Consequently
+the bare contribution to the $12$ covariance at $z=(y,l)$ is
+\begin{equation}\label{eq:bare}
+ \int_{[-\pi,\pi]^4} e^{i D k\cdot z}
+   |b_D(k)|^{2J}|e_{1,D}(k)e_{2,D}(k)|^2
+   \frac{|q_1(k)|^2+|q_2(k)|^2}{\Delta(k)}
+          \frac{\dd^4 k}{(2\pi)^4}.
+\end{equation}
+For a noise at scale $s=L^r$ replace $D$ by $s$ and the fraction
+by $\kappa^{-1}(|q_1|^2+|q_2|^2)$. The derivation uses
+\eqref{eq:filter} on the infinite cover. Values at single
+momentum points do not enter the integral.
+
+The noise terms vanish when $|l|>J$. Their only dependence on
+$k_4$ besides the phase is $|B_s(k_4)|^{2J}$ of Fourier degree
+$J(s-1)$.
+At all other displacements their absolute values are
+bounded by $C s^{-2}$. To see this set $p=sk$, use
+$|e_{i,s}|\le s$, $|q_i(p/s)|\le |p_i|/s$ and
+\[
+  |B_s(p_i/s)|\le C/(1+|p_i|),\qquad |p_i|\le\pi s .
+\]
+The resulting majorant is integrable since $J\ge4$. For the
+bare integral use the same substitution with $s=D$ and bound
+the fraction by one. The limiting bare integral is
+\begin{equation}\label{eq:bare-limit}
+ \int_{\R^4}e^{ip\cdot z}
+     \frac{p_1^2+p_2^2}{|p|^2}
+     \sinc^2(p_1/2)\sinc^2(p_2/2)
+     \prod_{j=1}^4 \sinc^{2J}(p_j/2)
+     \frac{\dd^4p}{(2\pi)^4},
+ \qquad \sinc(u)=\frac{\sin u}{u}.
+\end{equation}
+At zero displacement this integral plus the convergent series of
+noise terms defines $v>0$. These limits identify the covariance of
+Section~\ref{sec:limit}, since \eqref{eq:filter} is uniformly bounded
+by $1/c_0$ and converges almost everywhere when its flat kernels
+converge.
+
+For $p\in\R^3$ put
+\begin{equation}\label{eq:density}
+ a_J(p)=
+ \frac{p_1^2+p_2^2}{2(2\pi)^3 |p|}
+ \sinc^2(p_1/2)\sinc^2(p_2/2)
+ \prod_{j=1}^3 \sinc^{2J}(p_j/2)
+ \left(\frac{\sinh(|p|/2)}{|p|/2}\right)^{2J}
+\end{equation}
+with continuous value zero at $p=0$. Then
+\begin{equation}\label{eq:c}
+ c(y,l)=\int_{\R^3} e^{i p\cdot y-l|p|} a_J(p)\,\dd^3p ,
+                     \qquad l>J .
+\end{equation}
+In fact $\sinc^{2J}(p_4/2)$ is the characteristic function of
+the sum of $2J$ independent uniforms on $[-1/2,1/2]$.
+For each fixed $p\ne0$ the time integral with the denominator
+$p_4^2+|p|^2$ is absolutely convergent. Its value at time $l+u$
+for $|u|\le J$ is $e^{-|p|(l+u)}/(2|p|)$ with the convention
+$\dd p_4/(2\pi)$. Averaging in $u$ gives \eqref{eq:density}.
+The resulting integrand is integrable for $l>J$.
+
+\subsection{Energy and momentum of a local observable}
+
+Regard energy as the rescaled variable $E=-D\log\lambda$ of
+$T$, with $\lambda=0$ assigned $E=\infty$. Spatial momenta of
+translations by $D$ steps are taken modulo $2\pi$.
+Let $\nu_h$ be the pushforward of
+$e^{-2h|p|}a_J(p)\,\dd^3p$ by
+$p\mapsto (|p|,p\bmod 2\pi)$. Define a positive measure on
+$[0,\infty)\times\T^3$ by
+\begin{equation}\label{eq:spectral}
+ \mathcal S_h=(1+2v)^{-d_g}
+  \sum_{j\ge1}\frac{(d_g/2)_j}{j!}
+       \left(\frac{4}{(1+2v)^2}\right)^j \nu_h^{*2j}.
+\end{equation}
+Here $(x)_j=x(x+1)\cdots(x+j-1)$ and convolution adds energies
+and adds momenta modulo $2\pi$.
+The total mass of $\nu_h$ is $c(0,2h)\le v$, so the series
+converges in total variation. Expanding \eqref{eq:nonlinear} gives
+\begin{equation}\label{eq:moment}
+ B_0(y,2h+n)=
+ \int e^{-nE+i p\cdot y}\,\mathcal S_h(\dd E,\dd p),
+                  \qquad n\ge0 .
+\end{equation}
+
+The joint spectral measure of one centered reflection vector
+of \eqref{eq:M}, for the rescaled energy and translations by
+$D$ steps, converges weakly to \eqref{eq:spectral}. To check
+this statement for every fixed $y$, pair
+\eqref{eq:trace-norm} with the partial shift by $y$.
+Translation invariance makes all retained entries of $M_n$
+on that diagonal identical. Relations \eqref{eq:moment} and
+\eqref{eq:M} therefore identify every moment. Polynomials in
+$e^{-E}$ and trigonometric polynomials in $p$ are dense on
+$[0,\infty]\times\T^3$. The measure in \eqref{eq:spectral} has
+no atoms at zero or infinite energy. The convergence holds for
+the full sequence by the preceding identification on every
+convergent subsequence of kernels. The vector may change with
+$\beta,R$ because the observable is pulled back by the chosen
+probability kernel.
+
+For example its limiting low-energy weight satisfies
+\begin{equation}\label{eq:smallE}
+ \mathcal S_h([0,u]\times\T^3)
+   \sim \frac{2d_g}{(1+2v)^{d_g+2}}\,
+                       \frac{u^8}{40320\pi^4}
+                      \qquad (u\downarrow0).
+\end{equation}
+Indeed spherical integration of \eqref{eq:density} at zero gives
+energy density $s^3/(6\pi^2)+O(s^4)$ for $\nu_h$.
+The convolution integral of two leading densities on the triangle
+$s+t\le u$ is $u^8/(8!\,\pi^4)$. The terms $j\ge2$ contribute
+$O(u^{16})$ by the same mass bound and the power series.
+The limit in \eqref{eq:smallE} is taken after $\beta\to\infty$.
+A small-energy power law in this order does not imply absence
+of a physical mass gap.
+
+\section{Counting neutral states}\label{sec:count}
+
+We need both a lower trace and an upper operator norm proportional
+to the width of a selected energy window.
+
+\begin{lemma}\label{lem:density}
+On every compact interval $J_0\subset(0,\infty)$ of positive
+length, the energy marginal of $\mathcal S_h$ dominates
+$c_{J_0}\,\dd E$. Its joint measure there is bounded above by
+$C_{J_0}\,\dd E\,\dd p/(2\pi)^3$, with $0<c_{J_0}\le C_{J_0}<\infty$.
+\end{lemma}
+\begin{proof}
+The one-particle weight $e^{-2h|p|}a_J(p)$ is continuous,
+nonnegative and bounded on bounded momentum sets. Its integral
+over every sphere of positive radius is strictly positive. The
+zero directions $p_1=p_2=0$ and the zeros of the sinc factors
+do not cover a set of full surface measure. The energy density
+of $\nu_h$ is thus continuous and positive for $E>0$. Its
+two-fold convolution supplies the lower bound on $J_0$.
+
+For the upper bound first ignore reduction modulo $2\pi$ and set
+$q=p+p'$. On $0\le E\le E_*$ with $E_*\ge\sup J_0$, both
+weights are bounded by a fixed constant. For fixed $q$ the volume
+of the set $|p|+|q-p|\le E$ is
+\[
+ \frac{\pi}{6}E(E^2-|q|^2)\one_{\{E\ge |q|\}} .
+\]
+This is the ellipsoid with foci $0,q$, major semiaxis $E/2$
+and two minor semiaxes $\sqrt{E^2-|q|^2}/2$. Its volume is
+continuous with derivative bounded by $\pi (E_*)^2/2$ almost
+everywhere on this range. The change of variables from $(p,p')$
+to $(p,q)$ therefore bounds the joint density of the two-fold
+convolution. Only finitely many translates of a momentum
+fundamental domain meet $|q|\le E_*$, so reduction modulo the
+period preserves a bound.
+
+Convolution with $\nu_h^{*(2j-2)}$ increases this upper bound
+by at most the factor $\norm{\nu_h}^{2j-2}$, where the norm is
+total mass. All added energies are nonnegative. Summation using
+\eqref{eq:spectral} proves the claim.
+\end{proof}
+
+For a continuous real function $\phi$ on $[0,\infty]$, write
+$L_\phi$ for the $k$-by-$k$ matrix
+\[
+ (L_\phi)_{xy}
+    =\int \phi(E)e^{ip\cdot(y-x)}\,\mathcal S_h(\dd E,\dd p).
+\]
+With $\mathsf E=-D\log T$ and the stated convention on the
+kernel of $T$, we have
+\begin{equation}\label{eq:function}
+    \norm{W^*\phi(\mathsf E)W-L_\phi}_1=o(k).
+\end{equation}
+For polynomials in $e^{-E}$ this follows from
+\eqref{eq:trace-norm} and \eqref{eq:moment}. An approximation
+error $\eta$ in uniform norm costs at most $\eta\norm W_{\rm HS}^2$
+on the first matrix and $\eta k\norm{\mathcal S_h}$ on the
+second. The latter bound follows by integrating the rank-one
+Fourier matrices, each of trace norm $k$. This proves
+\eqref{eq:function} for each fixed $\phi$.
+
+\begin{proof}[Proof of the counting assertion in Theorem~\ref{thm:main}]
+Fix a compact $J_0$ of positive length in $I$. Take
+$0\le\phi\le1$ continuous, supported inside $J_0$, with
+$u=\int\phi(E)\,\dd E>0$. By Lemma~\ref{lem:density},
+\begin{equation}\label{eq:rank}
+ \tr L_\phi\ge c_{J_0} k u,\qquad
+ 0\le L_\phi\le C_{J_0} u I_k .
+\end{equation}
+For the upper bound integrate the squared absolute value of the
+finite Fourier sum and use orthogonality on $\T^3$.
+Let $\Pi$ project onto the range of $W^*\phi(\mathsf E)W$.
+Using \eqref{eq:function} yields
+\[
+ c_{J_0} k u\le\tr(\Pi L_\phi)+o(k)
+                 \le C_{J_0}u\,\operatorname{rank}\Pi+o(k).
+\]
+For this fixed $\phi$ and all large $\beta$ the rank is at least
+$c_{J_0}k/(2C_{J_0})$. It is bounded above by the rank of the
+physical spectral projection in the support of $\phi$ in
+rescaled units, restricted to the neutral sector on the torus.
+
+Choose any finite number of such functions with pairwise disjoint
+supports inside $J_0$. Their spectral ranks add and the same
+lower constant works for all of them. The threshold for $\beta$
+can depend on this finite list. Since $k\ge c(P/D)^3$ by
+\eqref{eq:R}, this proves \eqref{eq:many}. On the infinite
+lattice the same lower rank bound for one function holds for
+arbitrarily large $R$ at each sufficiently large $\beta$, forcing
+infinite rank. The bounds are uniform in the allowed periods and
+states. Any contrary sequence with $\beta\to\infty$ has a
+subsequence as in Section~\ref{sec:limit}, with the same limiting
+measure \eqref{eq:spectral}. Taking fixed intervals arbitrarily
+close to zero gives the remaining upper bounds.
+\end{proof}
+
+\section{Scope and finite checks}
+
+The scale in \eqref{eq:scale} can approach the one-loop
+exponential rate from below by choosing $\sigma$ closer to $1/b$
+and making the fixed choices afresh. Neither a common threshold
+in $\beta$ as $\sigma\uparrow1/b$ nor control at $\sigma=1/b$
+follows from this reasoning. Also, an infinite rank statement
+after sending the spatial period to infinity is compatible with a
+continuous energy spectrum above a strictly positive threshold.
+
+The short calculation in \path{checks/running} checks the open
+tree covariance on small boxes, finite filter identities, and
+normalizations used in the convolution and rank arguments. The
+comparison with large cubes and the uniform renormalization input
+are analytic issues outside the scope of the finite computation.
+In particular this paper does not establish the external one-step
+bounds or a successful mass-gap test at any point on a continuum
+trajectory.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{oa} OpenAI,
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115/blob/main/continuum-yang-mills-theory.pdf}{Continuum Yang--Mills theory},
+informal manuscript received November 15, 2026, archived by the
+Yang--Mills group. The equations and page references in
+Section~\ref{sec:oa} refer to this version.
+\bibitem{purity} \emph{A four-dimensional mass-gap criterion from
+two periodic partition functions}, companion research draft,
+\href{https://github.com/DrEli7/yang-mills-lattice-notes/blob/main/notes/purity.tex}{source}.
+\bibitem{infrared} \emph{From twisted lattice partition functions
+to a gap for local fields}, companion research draft,
+\href{https://github.com/DrEli7/yang-mills-lattice-notes/blob/main/notes/infrared.tex}{source}.
+\bibitem{luscher} M.~L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a
+selfadjoint, strictly positive transfer matrix for Euclidean
+lattice gauge theories}, \emph{Commun. Math. Phys.}
+\textbf{54} (1977), 283--292.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

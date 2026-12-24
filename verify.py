@@ -25,6 +25,12 @@ CHECKS = {
     "weak": ("identities.py", "scaling.py"),
     "purity": ("constants.py", "examples.py"),
     "infrared": ("binary.py", "spectral.py"),
+    "flux": (
+        "check_features.py", "check_paths.py", "check_marked.py", "check_spectral.py",
+        "check_blocks.py", "check_heights.py",
+    ),
+    "perimeter": ("check_transfer.py", "check_paths.py", "check_insertions.py"),
+    "running": ("check_running.py",),
     "slow": ("check_slow.py",),
     "surface": ("check_surface.py",),
     "boundary": ("check_boundary.py", "check_small.py", "check_embedding.py"),
