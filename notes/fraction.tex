@@ -1,0 +1,323 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A positive fraction of the two-cut weight suffices under clustering}{Partial spectral weight}
+
+\begin{abstract}
+We weaken a hypothesis on two opposite cuts of a Wilson torus
+by adding qualitative clustering in the limiting state. It then
+suffices to retain a fixed positive fraction of the weight on
+polynomially many levels, with a separate exponential bound on
+the first level omitted at a possibly different rank. Interpolation
+between two padded Schatten norms transfers clustering at fixed
+separations to products spread across the torus. A time reflection
+then replaces an exterior orthogonal projection commuting with
+the transfer by its probability. Neither a rate of clustering nor clustering
+on growing tori is assumed. The required spectral estimates remain
+open on a continuum trajectory.
+\end{abstract}
+
+\section{Hypotheses and conclusion}
+
+Use the periodic isotropic four-dimensional Wilson cubes and
+assumptions (i)--(ii) of \cite[Section 1]{products}. Write $a$
+for spacing, $M$ for the even side in steps, $R=aM$ for its
+length, and $h$ for a grid unit in steps with $ah\to1$.
+Take the ordered limits $a\to0$ at fixed $R$, then $R\to\infty$.
+Assume convergence on all fixed separated patterns used below,
+at arbitrary fixed order. Denote the limiting functional by
+$\omega$ and expectation on a cube by $\E$.
+
+Assume also two-block clustering for any such fixed words
+$B,C$ along each coordinate $\alpha$, where $\tau_\alpha$
+translates by $h$ steps.
+\begin{equation}\label{eq:cluster}
+  \lim_{m\to\infty}\omega(B\,\tau_\alpha^m C)
+                           =\omega(B)\omega(C).
+\end{equation}
+The integer $m$ tends to infinity \emph{after} the ordered limits.
+Reflected words and finite linear combinations are included.
+For example this follows from reconstruction along each axis
+with a unique vacuum, if the separated words can be placed on
+the two sides of the reflection wall in those reconstructions.
+In that case the matrix element between the two fixed vectors
+has a middle factor $e^{-tH}$ tending strongly to the vacuum
+projection.
+
+As in \cite{cuts}, put $T=K/\norm K_{\mathrm{op}}$ for the normalized
+positive transfer, $\rho_i$ for its decreasing eigenvalues
+starting at $i=0$, $z(M)=\Tr T^M$, $p_i=\rho_i^M/z(M)$.
+Equivalently $p_i$ are the squared singular values of the
+kernel given by the pointwise square root of the joint density
+on the two opposite spatial layers.
+
+\begin{theorem}\label{th:main}
+Suppose that for every sufficiently large $R$ at arbitrarily
+fine cutoffs there are integers $n_1,n_2\ge1$ such that
+\begin{equation}\label{eq:input}
+    \sum_{j<n_1}p_j\ge b,\qquad p_{n_2}\le e^{-(u-o(1))R},
+    \qquad n_1 n_2=o(R^{3l}).
+\end{equation}
+Here $b,u>0$ and the integer $l\ge1$ are fixed, with errors
+tending to zero in $R$ on the selections. Then
+\[
+               \spec H\subseteq\{0\}\cup[u/l,\infty).
+\]
+\end{theorem}
+
+For ranks bounded by $R^{B_1}, R^{B_2}$ one can take the
+smallest integer $l>(B_1+B_2)/3$. In particular, a bounded
+$z(M)$ allows $n_1=1$. If in addition the number of transfer
+levels of physical energy $-a^{-1}\log\rho_i<u$ is $o(R^3)$,
+the conclusion holds with $l=1$. Indeed take that count as
+$n_2$ and use $z(M)\ge1$.
+
+\section{A separated block at macroscopic distance}
+
+\begin{lemma}\label{lem:macro}
+Consider finitely many fixed separated patterns translated
+individually, with gaps between their supporting slabs along
+one coordinate at least $\eta M$ cyclically, $\eta>0$ fixed.
+Their joint expectation tends uniformly to the product of
+their $\omega$ values, in the ordered limits.
+\end{lemma}
+\begin{proof}
+By expanding around the limiting means it suffices to have
+one factor $Y$ with $\omega(Y)=0$ and prove a zero limit.
+Use the gap direction for transfer. Write $D$ for its slab
+kernel normalized as in \cite[Section 2]{products}, of width
+$q$ a fixed multiple of $h$ with fixed interior clearance.
+Take a fixed dyadic $p\ge4$ so large that $2/p<\eta$.
+Other slabs can be padded to length $M/p$ as in that reference,
+with Schatten $p$ norms at most $C z(M)^{1/p}$. We will
+gain a small constant on $Y$.
+
+For an integer $m>0$ fixed independently of both limits put
+$L=mh$. Interpolate on $0\le\Re w\le1$ with
+\[
+ d(w)=\frac{1-w}{2p}+\frac w2,\qquad
+ F(w)=T^{M d(w)-q-wL} D T^{wL}.
+\]
+For now work on a finite positive spectral subspace. On the
+left boundary the $2p$ norm is that of $T^{M/(2p)-q}D$.
+After division by $z(M)^{1/(2p)}$ its ordered upper limit
+is bounded by a constant independent of $m$, by the
+$2p$-fold estimate of \cite[Lemma 2.1]{products}. On the right
+boundary the squared $2$ norm divided by $z(M)$ is bounded
+by the full quantity
+\begin{equation}\label{eq:pair}
+     V_m=\frac{\Tr(T^{M-2q-2L}D T^{2L}D^*)}{z(M)}.
+\end{equation}
+Both bounds hold for compressions since the powers commute
+with the spectral projections. Take $R$ large at each fixed
+$m$ so all real empty lengths are nonnegative.
+The quantity $V_m$ is a pairing of $Y$ with its reflected
+conjugate across a gap of $2L$. Its ordered limit tends to
+zero as $m\to\infty$ by \eqref{eq:cluster}.
+
+
+At $\theta=1/(p-1)$ we have $d(\theta)=1/p$. Thus
+\begin{equation}\label{eq:interp}
+ \frac{\norm{T^{M/p-q-\theta L}D T^{\theta L}}_p}{z(M)^{1/p}}
+ \le
+ \left(\frac{\norm{T^{M/(2p)-q}D}_{2p}}{z(M)^{1/(2p)}}\right)^{1-\theta}
+ V_m^{\theta/2}.
+\end{equation}
+For clarity, in finite dimension take a norming dual matrix
+for $F(\theta)$ under the bilinear trace pairing. Keep its
+singular vectors fixed and replace every positive singular
+value $s$ by $s^{p'(1-d(w))}$, with $p'=p/(p-1)$.
+Leave zero values zero. The resulting analytic matrix has
+dual norm one on each boundary, since $\sum s^{p'}=1$.
+Apply the scalar three-lines theorem to the trace pairing
+times $z(M)^{-d(w)}$. At $\theta$ this gives
+\eqref{eq:interp} with the compressed left side and the full
+right side. Increasing the subspaces proves the displayed
+inequality, since the powers on both sides of $D$ on the
+left have strictly positive exponents and $D$ is
+Hilbert--Schmidt. No zero eigenvalue is raised to a purely
+imaginary power in this argument.
+
+These two pads use a total of $M/p-q$ steps. All pads fit
+for large $R$, with fractional lengths splitting only empty
+transfer powers. Apply trace H\"older as in \cite{products},
+using exponent $M/v$ on a remaining gap $v>0$. All factors
+of $z(M)$ cancel. The other norm bounds are independent of
+$m$ and of the translations. First take the ordered upper
+limits, then send $m$ to infinity in \eqref{eq:interp}.
+This proves the assertion.
+\end{proof}
+
+\section{Conditioning on exterior levels}
+
+Suppose now that the preceding blocks $B_i$ are separated
+along a spatial axis and are in a common time slab of
+width $q$ lattice steps, where $q/h$ is a fixed integer.
+Denote the normalized time kernel of their product by $D_x$,
+where $x$ gives their spatial centers. For any orthogonal
+projection $Q$ commuting with $T$ set
+\[
+ \E_Q\Big[\prod_i B_i\Big]
+  =\frac{\Tr(Q T^{M-q} D_x)}{z(M)},\qquad
+                \pi_Q=\frac{\Tr(QT^M)}{z(M)}.
+\]
+This is a linear insertion with no division by $\pi_Q$.
+Adding empty time on either side leaves the expression unchanged.
+
+\begin{lemma}\label{lem:ext}
+Uniformly in the centers as above and in $Q$,
+\[
+       \E_Q\Big[\prod_i B_i\Big]
+                 -\pi_Q\prod_i\omega(B_i)\ \longrightarrow\ 0
+\]
+in the ordered limits.
+\end{lemma}
+\begin{proof}
+Again center at least one factor and prove a zero limit.
+For $L=mh$ as above pair $Q T^{M/2}$ against
+$T^{M/2-q-L}D_x T^L$ by Hilbert--Schmidt Cauchy--Schwarz.
+Their trace product is the required numerator. Thus
+\[
+ \left|\E_Q\Big[\prod_i B_i\Big]\right|^2
+    \le \pi_Q\,\frac{\Tr(T^{M-2q-2L}D_x T^{2L}D_x^*)}{z(M)} .
+\]
+For each fixed $m$ the normalized trace on the right is an
+ordinary expectation of spatially separated patterns. Each
+consists of a single $B_i$ and its reflected conjugate in
+time across the gap $2L$. By Lemma~\ref{lem:macro} its ordered
+limit is the product of their individual limiting pairings.
+As $m$ increases, \eqref{eq:cluster} in time gives the limit
+$\prod_i|\omega(B_i)|^2=0$. Use $\pi_Q\le1$ throughout.
+\end{proof}
+
+This argument treats the whole projection at once. A lower
+bound on $\pi_Q$ will enter only when we recover an unprojected
+local pairing.
+
+\section{Counting the retained pairs}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Fix $r>3l$ integral and a positive-time word $F$ with clearance.
+Let
+\[
+ A=\prod_{j=1}^3(1-\tau_j)^r F,\quad
+ B_s=(\Theta_0 A)\tau_0^s A,\quad g_s=\omega(B_s),
+\]
+where $\Theta_0$ includes complex conjugation. Use $l$
+independently translated copies of $A$ at centers $x_i$ as
+in \cite[Section 3]{products}, with the first coordinates
+in $l$ disjoint intervals of length comparable to $R$ with
+macroscopic gaps, the other two in common intervals of length
+comparable to $R$. Keep all grid coordinates in
+$[0,\lfloor M/(8h)\rfloor]$ to avoid wraparound.
+Take all orientations equal. Write $P_x$
+for the product and $\mathbb A$ for the uniform average on
+the center configurations. No doubling of the intervals is
+needed. Each configuration has probability $O_l(R^{-3l})$.
+
+Fix $0<\eps<u$. Let $Q$ select the levels $j<n_1$ with
+$p_j\ge e^{-\eps R}$. Then $\pi_Q\ge b-n_1e^{-\eps R}\ge b/2$
+eventually. By Lemma~\ref{lem:ext}, for every fixed
+integer $s\ge0$,
+\begin{equation}\label{eq:low}
+   \mathbb A\,\E_Q[(\Theta_0 P_x)\tau_0^s P_x]
+                       =\pi_Q g_s^l+o(1).
+\end{equation}
+All errors involving fixed words are understood in the
+ordered limits, restricted to the chosen cutoffs.
+
+
+In an eigenbasis the summands for the projected pairing are
+those of \cite[Section 3]{cuts} with $j$ restricted by $Q$.
+\[
+ W_{ij}^x(s)=
+ \frac{|(D'_x)_{ij}|^2\rho_j^{M-2q'}}{z(M)}
+              (p_i/p_j)^{sh/M}.
+\]
+Here $D'_x$ is the kernel of $P_x$ inside $[0,q']$ with
+interior clearance. Zero levels of $T$ can be dropped.
+For $i\ge n_2$ the damping factor is bounded above by
+$\exp\{-sah(u-\eps-o(1))\}$. By Lemma~\ref{lem:ext} at
+zero delay their total after averaging is at most
+\[
+             e^{-sah(u-\eps-o(1))}\big(\pi_Q g_0^l+o(1)\big).
+\]
+
+For $i<n_2$ we recall why the Gram argument applies.
+Discard configurations of probability $O_l(\eta+R^{-1})$
+and partition the rest into boundedly many classes so different
+center pairs from two configurations in the same class have
+macroscopic separation on each axis. Indeed, on either common
+axis discard a configuration with two coordinates within
+$4\eta R$ grid units, then classify each coordinate by a bin
+of width $\eta R$ or less. On the first axis the intervals
+are already separated. The Gram bound of \cite[Lemma 2.1]{cuts}
+uses only this geometry and the differences in each word.
+The proof applies to any fixed number of centers. Its entry
+bound is $C_\eta(1+D)^{-r}$ for maximum grid distance $D$,
+summable in $3l$ dimensions. The dyadic restriction there
+was used to obtain a lower bound now supplied by
+\eqref{eq:low}.
+
+At delay zero the $W_{ij}^x(0)$ are squared coordinates of
+the Gram vectors. The projection onto the remaining rectangle
+has rank at most $n_1 n_2$. Summing its squared norms over one
+class costs at most $C_\eta n_1 n_2$, by taking the trace of
+the projected frame operator. Averaging gives
+$O_\eta(n_1n_2 R^{-3l})=o(1)$. At delay $s$ use
+$W(s)^2=W(0)W(2s)$ entrywise and Cauchy--Schwarz. The total at
+$2s$ is bounded by the full pairing, uniformly bounded by
+Lemma~\ref{lem:macro} at fixed $s$. For the discarded
+configurations the same full bound at $s$ suffices.
+
+Divide by $\pi_Q$, take the ordered limits, and let $\eta$
+and $\eps$ decrease to zero. Thus
+\[
+                         g_s^l\le e^{-su}g_0^l .
+\]
+Since $g_s=\langle[A],e^{-sH}[A]\rangle$, the spectral measure
+of $[A]$ gives zero mass to $[0,u/l)$. By \eqref{eq:cluster}
+in space the powers of each unit translation $U_j$ converge
+weakly to the projection on the constant vector. This follows
+first on the dense word vectors by polarization of the
+reconstructed pairing and then on the Hilbert space by
+unitarity. Each fixed space is therefore exactly the constants.
+By joint spectral calculus the product of differences has
+dense range in the orthogonal complement of the constants.
+The constant is fixed by $e^{-H}$, which proves the claim.
+\end{proof}
+
+\section{What changes in the test}
+
+For an abstract list with $p_0=1/4$ and the remaining $3/4$
+split equally over $\lceil e^{uR}\rceil$ levels,
+\eqref{eq:input} holds with $n_1=n_2=1$ for large $R$.
+Every polynomial rank loses asymptotically $3/4$ of the
+weight. This example distinguishes the numerical hypotheses.
+It is not proposed as a Wilson spectrum. A projection of
+vanishing probability would require quantitative control
+of the error in Lemma~\ref{lem:ext}. Also, a positive retained
+fraction alone gives no exponential estimate on $p_{n_2}$.
+
+The example and finite matrix checks in \path{checks/fraction}
+do not establish \eqref{eq:input} for any continuum sequence.
+This note provides neither a construction nor an unconditional
+mass gap for the problem of \cite{clay}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{products} \emph{A polynomial trace bound at logarithmic
+time would give a mass gap}, companion draft, \path{notes/products.tex}.
+\bibitem{cuts} \emph{A test on the joint law of two cuts of one
+Wilson torus}, companion draft, \path{notes/cuts.tex}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills theory},
+Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}
