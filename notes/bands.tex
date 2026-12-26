@@ -1,0 +1,760 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\ep}{\varepsilon}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\dist}{dist}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\spec}{spec}
+\begin{document}
+\notetitle{Restrictions on low transfer bands from reflection positivity}{Low transfer bands}
+
+\begin{abstract}
+We study a translation-invariant lattice law with reflection
+positivity at every coordinate site, bond and integer diagonal
+wall. If $m$ denotes the infimum of its positive transfer
+energies, the joint spectrum at small positive $E$ satisfies
+$E^2\ge m^2+|p|_2^2-C E^4$. For $m<2\arsinh 1$ there is no gap in the spectrum between
+$m$ and $2\arsinh 1$. If $m\le\arsinh 1$ the positive energy spectrum
+fills the entire range above $m$. When $m=0$, spectral
+points approach each coordinate light ray and every pair
+$E\ge |p|_1$ belongs to the joint spectrum. We allow
+translation-invariant mixtures. These restrictions describe
+what gaplessness would entail and do not exclude it.
+\end{abstract}
+
+\section{Assumptions and results}\label{sec:results}
+
+Use the infinite lattice $\Z^{1+d}$, $d\ge1$, and the full
+wall assumptions of \cite{cone}. Thus the probability law is
+translation invariant and reflection invariant, and the
+bounded local test algebra is reflection positive in every wall
+\[
+      z_i=n,\qquad z_i=n+\tfrac12,\qquad z_i\pm z_j=n
+                  \qquad(i\ne j,\ n\in\Z).
+\]
+The test algebra contains constants, is stable under conjugation,
+translations and these reflections and allows products on
+unions of supports. Supports are finite, and a test on a closed
+half-space must be supported there. One can use continuous
+link cylinders with both endpoints in the half-space. These
+hypotheses hold for periodic infinite-volume Wilson Gibbs laws
+by \cite[Theorem~1.1]{slab}.
+
+On the time reflection Hilbert space $\cH$ write $T$ for
+the positive contraction translating time forward by one
+and $U^x$ for spatial translation by $x\in\Z^d$.
+Let $K$ be their compact joint spectrum in $[0,1]\times\T^d$
+using transfer value $\lambda$ and angles $p_j\in[-\pi,\pi)$
+modulo $2\pi$. Set
+\[
+ \mathcal S=\{(E,p):0\le E<\infty,\ (e^{-E},p)\in K\},
+ \qquad m=\inf\{E>0:(E,p)\in\mathcal S\},
+\]
+where $\inf\varnothing=+\infty$. We count no gap between
+distinct zero-energy vectors. The gap $m$ concerns the
+orthogonal complement of the whole fixed space. We write
+$|p|_1=\sum |p_j|$, $|p|_2^2=\sum p_j^2$. We use the sharp
+component bound from \cite[Theorem~1.1]{cone},
+\begin{equation}\label{eq:component}
+          E\ge R(|p_j|),\qquad R(s)=2\arsinh(\sin(s/2)),
+          \qquad R_* = R(\pi)=2\arsinh 1 .
+\end{equation}
+
+\begin{theorem}[Euclidean lower bound at low energy]\label{thm:mass}
+There are constants $E_0>0$ and $C<\infty$ depending only
+on $d$ such that every $(E,p)\in\mathcal S$ with $0<E\le E_0$
+satisfies
+\begin{equation}\label{eq:mass}
+                       E^2+C E^4\ge m^2+|p|_2^2 .
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Energy intervals]\label{thm:intervals}
+If $m<R_*$, every $E\in[m,R_*]$ occurs in $\mathcal S$
+at some momentum. If $m\le R_*/2$, every finite $E\ge m$
+occurs.
+\end{theorem}
+
+\begin{theorem}[A necessary signature of gaplessness]\label{thm:light}
+If $m=0$, for each signed spatial basis vector $u$ there
+are points $(E_l,p_l)\in\mathcal S$ with
+$E_l\downarrow0$, $E_l>0$, and $p_l/E_l\to u$.
+Furthermore
+\begin{equation}\label{eq:inner}
+       \{(E,p): |p|_1\le E<\infty\}\subset\mathcal S .
+\end{equation}
+\end{theorem}
+
+The assumptions do not include uniqueness of the Gibbs state
+or simplicity of the transfer eigenvalue one. At a sequence
+of spacings $a\to0$, a finite limit of $(E/a,p/a)$ through
+positive spectral points satisfies the ordinary Euclidean
+spectral bound with mass $\liminf m/a$, by \eqref{eq:mass}.
+This is a constraint on existing limits. No construction
+of a continuum theory enters these statements. The use of
+diagonal reflections in the lattice spectral question goes
+back at least to Sokal \cite[pp.~374--375]{sokal}. The
+component bound and its antecedents are discussed in
+\cite{cone}.
+
+\section{A change of variables in the presence of a gap}
+\label{sec:strip}
+
+Fix one spatial coordinate, denoted by $x$. The other spatial
+coordinates are transverse. Write $\omega,p,q$ for the time,
+$x$ and transverse frequencies of the ordinary Euclidean
+spectral measure $\sigma_{A,B}$ defined by
+$\E[\overline A\,\tau_y B]=\int e^{\ii k\cdot y}\dd\sigma_{A,B}(k)$.
+For local $A,B$ set
+\[
+          \sigma^\circ_{A,B}
+                 =\sigma_{A,B}-\sigma_{A,B}(\{0\})\delta_0 .
+\]
+We allow a transverse restriction throughout. Fix a Borel
+set $Q\subset\T^{d-1}$ and weight by $\Id_Q(q)$ before
+integrating out $q$. For $d=1$ use the whole one-point space.
+Denote the two-frequency measure so obtained by $\sigma^\circ_Q$.
+Use either of the orthogonal pairs of normal vectors
+\[
+       (e_t,e_x),\qquad
+       (u,v)=(e_t+e_x,e_t-e_x).
+\]
+The associated frequency pair is respectively $(\omega,p)$
+or $(\omega+p,\omega-p)$ modulo $2\pi$.
+
+For one such normal $w$ let $T_w$ translate by the vector
+$w$ in the corresponding reflection Hilbert space. We say
+that this direction has \emph{lower bound $a$ on $Q$} when
+the joint projection of $T_w$ and transverse translations
+on $q\in Q$, $e^{-a}<\lambda<1$ vanishes. Diagonal energies
+are measured per translation by the full diagonal vector.
+
+\begin{lemma}[Removing the invariant part]\label{lem:removed}
+Use either frequency pair, with first normal $w$.
+For sufficiently large even $L$, the time Fourier coefficients
+of the two-frequency measure at $\pm(L+n)$, $n\ge0$, are
+measures in the second frequency of the form
+\[
+                \int\lambda^n\,\eta_\pm(\dd\lambda,\cdot),
+\]
+where $\eta_\pm$ are finite complex measures supported in
+$[0,e^{-a}]$ in the first variable when the direction has
+lower bound $a$ on $Q$. For $A=\Theta_w F$, $B=F$ with
+$F$ supported in $w\cdot z\ge0$, all nonnegative Fourier
+coefficients use a positive joint spectral measure, with
+$L=0$ on that side and the projection at $\lambda=1$ removed.
+\end{lemma}
+
+\begin{proof}
+Apply the tail representation in \cite[Lemma~2.1]{cone},
+including all transverse frequencies as tangential variables.
+For arbitrary local $A,B$ this expresses each tail with a
+joint spectral measure after translating the two supports
+into opposite half-spaces. Its atom at $\lambda=1$ is
+selected by the Ces\`aro mean in $n$. By
+\cite[Theorem~1.2]{cone} the ordinary Euclidean spectral
+measure consists of an integrable density and the atom at
+the origin. Thus this mean for each tangential Fourier
+coefficient equals $\sigma_{A,B}(\{0\})$ independently
+of the tangential displacement. Uniqueness of Fourier
+coefficients identifies the removed measure before any
+Borel restriction. Restrict to $Q$ and use the lower bound.
+For the stated reflected pair the positive side follows
+directly from the reflection inner product and the same
+Ces\`aro argument.
+\end{proof}
+
+\begin{lemma}[Joint continuation with a lower bound]\label{lem:strip}
+If both normals of a pair have lower bound $a>0$ on $Q$,
+the density of the corresponding two-frequency measure
+on $(-\pi,\pi)^2$ is holomorphic in the region
+\begin{equation}\label{eq:joint}
+       z_\ell=2\arctan(b\sinh w_\ell),\qquad
+       b=\tanh(a/2),\qquad
+       |\Im w_1|+|\Im w_2|<\pi/2 .
+\end{equation}
+The inverse in one variable is
+$w=\arsinh(\tan(z/2)/b)$, using the branch real for real
+$z\in(-\pi,\pi)$. In particular a point is in the region
+if both real parts lie in $(-\pi,\pi)$ and for each argument
+$z=s+\ii y$ one has
+\begin{equation}\label{eq:hyperbola}
+       H(y,s)=\frac{\sinh^2 y-\sin^2 s}{(\cosh y+\cos s)^2}
+                     <\tfrac12 b^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:removed} the geometric sums of
+\cite[Lemma~2.1]{cone} in each coordinate have possible
+poles only at $\Re z=0$, $|\Im z|\ge a$ within
+$-\pi<\Re z<\pi$. They are holomorphic, with values in the
+finite measures of the other coordinate, away from those
+cuts. The map $z\mapsto \tan(z/2)$ sends this slit strip
+biholomorphically to the plane cut along
+$\pm\ii[b,\infty)$. This follows from the exponential map
+and the Cayley transform. The map $w\mapsto b\sinh w$
+sends $|\Im w|<\pi/2$ to the same slit plane, bijectively
+as follows also from the principal inverse hyperbolic sine.
+On $|\Im w|\le\eta<\pi/2$ the inverse
+$z=\psi(w)=2\arctan(b\sinh w)$ tends uniformly to
+$\pm\pi$ at the two ends with $\psi'(w)=O_{a,\eta}(e^{-|\Re w|})$.
+The kernels remain bounded there since the cuts are separated
+from those two real endpoints.
+
+In the new coordinates multiply the pushed real measure by
+$e^{-w_1^2-w_2^2}$. Shifting the coordinate with larger
+Fourier frequency in absolute value, exactly as in the proof
+of \cite[Lemma~3.1]{cone}, gives a transform bounded by
+$C_{a,\eta}\exp(-\eta\max_j|\xi_j|)$. The uniform kernel
+and Jacobian bounds just verified justify the shift, including
+bounded dependence on the unchanged variable. Fourier inversion
+and removal of the Gaussian and the Jacobian prove
+\eqref{eq:joint}.
+
+To check \eqref{eq:hyperbola}, write
+$\tan(z/2)=(\sin s+\ii\sinh y)/(\cos s+\cosh y)$.
+If this equals $b\sinh(u+\ii v)$ with $|v|<\pi/2$ then
+\[
+    H(y,s)/b^2
+         =\sin^2 v-\sinh^2 u\cos(2v).
+\]
+This quantity is below $1/2$ precisely when $|v|<\pi/4$.
+The inequality excludes the removed imaginary cuts as well.
+\end{proof}
+
+We use the following consequence of the two-sided inversion
+in \cite[Lemma~4.1]{cone}. Suppose the density of a measure
+as in Lemma~\ref{lem:removed}, with $A=\Theta_w F$, $B=F$,
+after multiplication by a bounded nonnegative Borel test in the
+second frequency and integration there, extends across
+$\omega=\ii y$, $0\le y<c$, starting from a real neighborhood
+of zero. Its positive spectral measure with that test has
+no mass in $e^{-c}<\lambda<1$. Indeed the nonnegative
+coefficients give the transform $\int(1-\lambda z)^{-1}
+\dd\rho_+$ at $z=e^{-\ii\omega}$.
+The negative tail is holomorphic across $1<z<e^c$ and
+the real arcs on the two sides of zero give equal upper
+and lower continuations there, so the Stieltjes jump vanishes.
+The same assertion holds after averaging the unprojected
+frequencies with their translate by $(\pi,\pi)$, with the
+positive-axis contribution halved. The other term then lies
+at nonpositive transfer values. We use this last version
+when passing back from diagonal to axial directions.
+
+\section{Transferring a mass bound between two pairs of walls}
+\label{sec:mass}
+
+\begin{proposition}\label{prop:pass}
+Suppose the two coordinate directions $e_t,e_x$ have lower
+bound $0<a\le1/2$ on $Q$. Then both diagonal directions
+$u,v$ have lower bound
+\begin{equation}\label{eq:diag}
+             d(a)=4\artanh\big(\tanh(a/2)/\sqrt2\big)
+\end{equation}
+on $Q$. With transverse restriction to $Q$, the axial joint
+spectral measure at $0<E\le1/2$, $|p|\le1/2$ is supported
+where
+\begin{equation}\label{eq:back}
+       H(E,p)\ge \tfrac12\tanh^2(d(a)/2)
+                    =\frac{b^2}{(1+b^2/2)^2},
+                 \qquad b=\tanh(a/2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First take $w=u$ in Lemma~\ref{lem:removed} with a reflected
+pair. In the diagonal coordinates $(z,r)$, where
+$r\in[-\pi,\pi)$ is real, the two original frequency pairs
+are
+\begin{equation}\label{eq:preimages}
+        \left((z+r)/2,(z-r)/2\right)
+        \quad\text{and its translate by }(\pi,\pi).
+\end{equation}
+For $z$ real near zero the diagonal density is the average
+of the two axial densities at these points, by the degree-two
+map and normalized Haar measure. We continue each term to
+$z=\ii y$ for $0\le y<d(a)$, uniformly in $r$ on compact
+segments of $y$.
+
+For the first pair, $H(y/2,r/2)\le H(y/2,0)$.
+In fact, in terms of $h=\cosh(y/2)$, $x=\cos(r/2)$,
+this expression is $(h^2+x^2-2)/(h+x)^2$ and its derivative
+in $x$ is $2(hx-h^2+2)/(h+x)^3\ge0$ since $x\ge0$ and
+$h^2<2$. Here $y/2<d(a)/2\le a\le1/2$. Therefore
+\[
+      H(y/2,r/2)\le\tanh^2(y/4)<b^2/2 .
+\]
+Lemma~\ref{lem:strip} applies. For the second pair the real
+arguments reduced to $(0,2\pi)$ lie in $[\pi/2,3\pi/2]$.
+Use the original strip of \cite[Lemma~3.1]{cone} for
+the two axial directions. That lemma only uses separate
+resolvent formulas, so applies to these directions with
+the present restriction by Lemma~\ref{lem:removed}. The
+two absolute imaginary parts in the logarithmic
+coordinates are at most
+$\arctan(\sinh(y/4)/\sin(\pi/4))<\pi/4$.
+This treats the second pair including $r=0$.
+The strict bounds on compact $y$ intervals give a common
+complex neighborhood for integration over $r$.
+The inversion above with the constant tangential test
+proves \eqref{eq:diag} by density of local classes.
+Exchanging the signs of the $x$ coordinate proves it for $v$.
+
+Now use the pair $u,v$ with its lower bound $d(a)$.
+For the axial reflection pair of any positive-time local
+$F$, the measure symmetrized by $(\pi,\pi)$ has density
+given by the diagonal density at $(z+p,z-p)$, as in
+\cite[Section~4]{cone}. Suppose \eqref{eq:back} fails
+strictly at a point under consideration. The function
+$H(y,p)$ increases for $y\ge0$ there, since the derivative
+in $h=\cosh y$ is
+$2(hx-x^2+2)/(h+x)^3>0$ for $x=\cos p\in[0,1]$.
+By strictness there is a neighborhood of $p$ and a
+$c>E$ such that Lemma~\ref{lem:strip} applies to both
+arguments with $z=\ii y$, $0\le y\le c$, uniformly on
+a closed subarc about $p$. Use that subarc's indicator in
+the symmetrized inversion. The spectral projection
+vanishes near the stated point after restriction to $Q$.
+Countably many arcs and cutoffs suffice to cover the
+open violation set. The identity in \eqref{eq:back}
+follows from the double-angle formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mass}]
+Choose $E_0\le1/2$ so that \eqref{eq:component} ensures
+$|p_j|\le1/2$ for every $E\le E_0$. Also $|p_j|\le C E$.
+For $0<a\le E\le E_0$, Taylor's formula gives
+\[
+      4H(E,p_j)=E^2-p_j^2+O(E^4),\qquad
+      \frac{4b^2}{(1+b^2/2)^2}=a^2+O(a^4).
+\]
+Consequently \eqref{eq:back} implies
+$E^2\ge a^2+p_j^2-C_{\rm T} E^4$.
+With $a=0$ the last inequality follows directly from
+\eqref{eq:component}, enlarging $C_{\rm T}$ if necessary.
+
+We prove
+$E^2+C_k E^4\ge m^2+\sum_{i=1}^k p_i^2$
+by induction on $k$. At $k=0$ use the definition of $m$
+and take $C_k=k C_{\rm T}$ throughout.
+Fix a spectral point with $0<E\le E_0$. Suppose the
+result holds for $k-1$ and let $a_*$ be the nonnegative
+solution of
+\[
+            a_*^2+C_{k-1}a_*^4=m^2+\sum_{i<k}p_i^2 .
+\]
+Then $a_*\le E$. For $0<a<a_*$ choose an open transverse
+neighborhood $Q$ about the given momenta other than $p_k$
+where the right side is greater than $a^2+C_{k-1}a^4$.
+By the inductive lower bound the time direction has lower
+bound $a$ on $Q$. Interchanging time and direction $k$
+induces a unitary equivalence of reflection spaces and
+fixes the transverse frequencies, so the same holds for
+$e_k$. Apply Proposition~\ref{prop:pass} to $x=k$.
+Since the given transverse momentum is interior to $Q$,
+we obtain $E^2\ge a^2+p_k^2-C_{\rm T} E^4$ at that point.
+Let $a\uparrow a_*$, using the separate zero case when
+$a_*=0$. The equation for $a_*$ and $a_*\le E$ give the
+induction step.
+\end{proof}
+
+\section{No isolated low spectral band}\label{sec:band}
+
+\begin{lemma}\label{lem:band}
+Let $0\le a<b\le1$ with $(a,b)$ disjoint from the
+spectrum of $T$. The spatial momentum density of
+$\Id_{[b,1]}(T)[F]$, for any positive-time local test $F$,
+is real analytic off $p=0$. Here and below a density off
+zero allows an atom at zero.
+\end{lemma}
+
+\begin{proof}
+In this section $p$ again denotes the full spatial momentum.
+By \cite[Theorem~1.2]{cone},
+$\sigma_{\Theta_t F,F}$ has an analytic density
+$h(\omega,p)$ off the Euclidean origin. On every sufficiently
+small real box about $p_0\ne0$ the moments
+\[
+       h_j(p)=\int_{\T}e^{\ii j\omega}h(\omega,p)
+                                         \frac{\dd\omega}{2\pi},
+                    \qquad j\ge0,
+\]
+are holomorphic and uniformly bounded on a common complex
+neighborhood. Indeed the entire real time circle at
+$p_0$ is compact and avoids the singularity. By the
+reflection form, $h_j$ is the spatial density on the box
+of the joint measure of $[F]$ weighted by $\lambda^j$.
+
+For $c=(a+b)/2$ let
+\[
+          P_n(x)=\sum_{j\ge\lceil nc\rceil}^n
+                  \binom nj x^j(1-x)^{n-j}.
+\]
+On $[0,a]\cup[b,1]$ this approximates $\Id_{[b,1]}$ to
+error $\le e^{-\delta n}$ for some $\delta>0$. To see this
+at $x\le a$, apply exponential Markov to a binomial variable
+to get $[e^{-tc}(1-a+a e^t)]^n$, less than one to the
+$n$th power for fixed sufficiently small $t>0$. Use the
+lower tail at $b$ similarly. The sum of absolute monomial
+coefficients is at most $3^n$ by binomial expansion.
+
+Let $f_n$ be the corresponding linear combination of the
+$h_j$. On the common complex neighborhood,
+$|f_{n+1}-f_n|\le C3^{n+1}$, whereas on the real box
+\[
+              |f_{n+1}-f_n|\le 2e^{-\delta n} h_0 .
+\]
+The second inequality holds almost everywhere by domination
+of the spectral measures, hence everywhere by continuity.
+These bounds give local uniform convergence on a smaller
+complex neighborhood. For clarity, in one complex variable
+use an upper half-disk of radius $r$ centered at a real
+interior point, with coordinate $z$ relative to its center.
+The harmonic measure of the outer arc is
+\[
+           w(z)=\frac2\pi\arg\frac{r+z}{r-z}.
+\]
+The maximum principle for $\log|f_{n+1}-f_n|$ gives an
+upper bound $C-(1-w)\delta n+w n\log3$ there. The two
+corner points do not affect the bound, or one can add
+positive logarithmic barriers there and then send their
+coefficients to zero. On a small concentric half-disk
+this is at most $C-\delta n/2$. Use the lower half-disk
+as well. Repeating in each coordinate of a polydisk,
+retaining the bound $C3^{n+1}$ on the original polydisk,
+gives geometric convergence near the center. The limit
+is the asserted density by the uniform spectral approximation.
+\end{proof}
+
+\begin{proposition}\label{prop:nohole}
+If $m<R_*$, the entire interval $[m,R_*]$ is present
+in the energy spectrum.
+\end{proposition}
+
+\begin{proof}
+A missing point strictly between $m$ and $R_*$ would yield
+a closed energy subinterval $[s,t]\subset(m,R_*)$ with
+$s<t$ disjoint from the spectrum. Use
+$a=e^{-t}$, $b=e^{-s}$ in Lemma~\ref{lem:band}.
+By \eqref{eq:component} the density for energies through
+$s$ vanishes on an open spatial neighborhood with one
+coordinate near $\pi$. The punctured torus
+$\T^d\setminus\{0\}$ is connected even for $d=1$, so the
+density vanishes throughout by analytic continuation.
+By \cite[Theorem~1.2]{cone} the remaining atom is entirely
+in the fixed space. Thus no positive energy below $s$
+occurs for any local class, hence for any vector. This
+contradicts $m<s$. Closedness at finite energies supplies
+the endpoints.
+\end{proof}
+
+\section{Which sums of spectral points are allowed?}\label{sec:sums}
+
+For $z=(\lambda,p)$, $z'=(\lambda',p')$ let
+$zz'=(\lambda\lambda',p+p')$, with angles taken modulo
+$2\pi$. Write $G_d$ for the group of spatial signed
+permutations, acting on the momentum only.
+
+\begin{proposition}\label{prop:sums}
+For every $z\in K$ and any finite list $g_1,\ldots,g_n\in G_d$,
+\begin{equation}\label{eq:sums}
+                   (g_1 z)\cdots(g_n z)\in K .
+\end{equation}
+If the law is translation ergodic, the same holds with
+different points $z_i\in K$ in the separate factors.
+\end{proposition}
+
+\begin{proof}
+Work on the sigma algebra generated by the tests, so that
+local functions are dense in configuration $L^2$ by the
+bounded function monotone class theorem. Let $\cI$ denote
+the invariant sigma algebra. Every $h\in L^2(\cI)$ can be
+approximated on the positive side of any wall through the
+origin. Indeed take a local approximation and translate
+its finite support far enough into that half-space. This
+preserves its error by invariance of $h$. Reflection preserves
+$L^2(\cI)$. By reflection positivity and passage
+to the limit, the reflection restricted to $L^2(\cI)$ is a
+nonnegative self-adjoint involution, so acts as the identity.
+In particular all the signed permutations act trivially
+there.
+
+For positive-time local $F$ put
+\[
+  X_{k,x}(F)=\overline{\Theta_{e_t}F}\,\tau_{k e_t+x}F,
+   \qquad a_{k,x}(F)=\E[X_{k,x}(F)\mid\cI],
+          \qquad k\ge0,\quad x\in\Z^d .
+\]
+Almost surely these are the moments of a finite positive
+measure $\kappa_F$ supported on $K$, in the sense that
+\begin{equation}\label{eq:conditional}
+       a_{k,x}(F)=\int\lambda^k e^{\ii p\cdot x}
+                                               \dd\kappa_F(\lambda,p).
+\end{equation}
+To verify this, for bounded $\cI$-measurable $h$, the
+class $[hF]$ is defined by approximation from the positive
+half since the reflection norm is bounded by the
+configuration $L^2$ norm. Hence
+\[
+        \ip{[hF]}{T^k U^x[hF]}
+                        =\E[|h|^2 a_{k,x}(F)] .
+\]
+Take a countable algebra of rational complex combinations
+of these monomials. For each polynomial $P$ the associated
+linear combination $a_P(F)$ obeys
+$|a_P(F)|\le\|P\|_{C(K)} a_{0,0}(F)$ almost surely, and
+$a_{|P|^2}(F)\ge0$. Indeed the integrated statements follow
+from the joint spectral theorem for $[hF]$. For the first
+bound apply the real-part inequality at countably many
+dense phases and test with indicators from $\cI$. The
+countable algebra is dense in $C(K)$ and closed under
+conjugation. Thus outside a common null set we obtain a
+bounded positive functional and hence \eqref{eq:conditional}.
+The measures have mass at most $\|F\|_\infty^2$ and are
+weakly measurable by the same approximation. Their mean
+is the ordinary joint measure of $[F]$.
+
+For positive-time local $F_1,\ldots,F_n$ consider
+$\prod_j \tau_{y_j}F_j$ with each $y_j$ spatial. At every
+fixed $(k,x)$ its moment is
+\[
+                  \E\prod_{j=1}^n\tau_{y_j} X_{k,x}(F_j).
+\]
+Let $y_1=0$ and send $y_n,y_{n-1},\ldots,y_2$ successively
+to infinity, in that order. By mixing over $\cI$ from
+\cite[Corollary~5.2]{cone}, the iterated limit is
+$\E\prod_j a_{k,x}(F_j)$. At each step the factors already
+averaged are invariant and bounded. The mixing formula extends
+to all configuration $L^2$ by density. On the compact space
+$[0,1]\times\T^d$ the resulting measure is therefore
+\begin{equation}\label{eq:mix}
+       \E\left[((z_1,\ldots,z_n)\mapsto z_1\cdots z_n)_*
+                  \left(\bigotimes_{j=1}^n\kappa_{F_j}\right)\right].
+\end{equation}
+It is supported on $K$ because all the approximating
+measures are, their masses are bounded independently of the
+shifts, and the moments determine all continuous tests by
+uniform approximation.
+
+For any neighborhood $V$ of $z\in K$ choose $F$ with
+$\E\kappa_F(V)>0$ using density of the local classes. For
+$F_j=g_jF$ one has $\kappa_{F_j}=(g_j)_*\kappa_F$ by
+\eqref{eq:conditional} and invariance on $\cI$. It follows
+that \eqref{eq:mix} puts at least
+$\E[\kappa_F(V)^n]>0$ on every open neighborhood containing
+all products of the $g_j V$. Shrinking $V$ proves
+\eqref{eq:sums} by continuity. Under ergodicity the conditional
+measures are deterministic, so one can take separate
+neighborhoods and separate tests in each factor.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:intervals}]
+Proposition~\ref{prop:nohole} gives the first assertion.
+By Proposition~\ref{prop:sums} every interval $[nm,nR_*]$,
+$n\ge1$, occurs if $m\le R_*/2$. Consecutive intervals
+overlap since $(n+1)m\le nR_*$. Their union gives the result.
+\end{proof}
+
+\section{Approach to the boundary when the gap vanishes}
+\label{sec:boundary}
+
+We compare expansions in two coordinate directions using
+polynomials of the two commuting shifts. The argument uses
+an elementary polynomial separation fact.
+
+\begin{lemma}\label{lem:sep}
+Fix $0<\eta<1/2$ and let $D_\pm$ be the parts of the
+closed unit disk satisfying $\pm(\Re z-1/2)\ge\eta$.
+There are polynomials $P_k$ and constants $c,C>0$ such that
+\[
+ \sup_{D_+}|1-P_k|+\sup_{D_-}|P_k|\le C e^{-ck},\qquad
+                 \sup_{|z|\le1}|P_k(z)|\le e^{Ck},\qquad k\ge1 .
+\]
+\end{lemma}
+
+\begin{proof}
+The complement of $D_+\cup D_-$ is connected. By Runge's
+polynomial approximation theorem there is a polynomial $P$
+within $1/100$ of one on $D_+$ and zero on $D_-$.
+For this case one may integrate the Cauchy kernel around
+a rectangle surrounding $D_+$ and disjoint from $D_-$.
+Riemann sums approximate its normalized integral uniformly
+on the union. Each pole outside the union can be moved by
+short steps along a path to the exterior of a large disk,
+using the geometric series for the old resolvent in powers
+of the new one. For a step shorter than half the distance
+from the path to the union, this series converges uniformly
+on the union, as do its fixed integer powers. At the final
+pole the resolvent is uniformly approximated by its Taylor
+polynomials at zero. This gives the asserted approximation.
+Take
+\[
+       P_k(z)=\sum_{j=k}^{2k-1}
+          \binom{2k-1}{j}P(z)^j(1-P(z))^{2k-1-j}.
+\]
+For $|P|\le1/100$ the sum in modulus is at most
+$[4(1.01)^2/100]^k$. Interchange $P$ and $1-P$ for
+the other side. The disk bound follows since $P$ is fixed.
+\end{proof}
+
+\begin{proposition}\label{prop:slope}
+Suppose for some spatial coordinate $j$ and constants
+$0<\alpha<1$, $a>0$ every joint point with $0<E\le a$
+satisfies $|p_j|\le\alpha E$. Then $m>0$.
+\end{proposition}
+
+\begin{proof}
+Use coordinates $t$ and $x$ for time and the chosen
+direction. Suppress all other frequencies. For a local
+positive-time $F$ compare the two transfer expansions of
+$\E[\overline{\Theta_{e_t} F}\,\tau_{n e_t+l e_x}F]$.
+For $n\ge0$, $l\ge L$ they give
+\begin{equation}\label{eq:compare}
+      \int X^nY^l\,\dd\mu(X,Y)
+       =\int X^n Y^{l-L}\,\dd\nu(X,Y).
+\end{equation}
+Here $\mu$ is a positive measure carried by
+$(X,Y)=(e^{-E},e^{\ii p})$. The measure $\nu$ is finite
+complex and carried by $(X,Y)=(e^{\ii p},e^{-E})$.
+We include $E=\infty$ for a zero normal transfer.
+The right side uses the positive tail representation of
+\cite[Lemma~2.1]{cone} for normal $e_x$, with a sufficiently
+large shift $L$ depending on $F$. Its support satisfies
+the same slope hypothesis since exchange of $t$ and $x$
+conjugates the two reflection representations. At $E=0$
+the only pair is $(1,1)$ by \eqref{eq:component}.
+
+Equation \eqref{eq:compare} holds also with any common
+polynomial multiplier in $X,Y$, by shifting $n,l$ forward.
+Put
+\[
+         Z=\frac{1-X}{2-X-Y}\quad\text{away from }(1,1),
+             \qquad Z(1,1)=0 .
+\]
+It is legitimate to insert any polynomial in $Z$. Replace
+the denominator first by $2+\ep-X-Y$. For each $\ep>0$
+the resulting multiplier is uniformly approximable by
+polynomials of $X,Y$ on the closed bidisk by the geometric
+series. On the two actual supports the regularized ratio
+has modulus at most one, since one of $1-X,1-Y$ is real
+nonnegative and the other has nonnegative real part.
+Dominated convergence gives the assertion.
+
+On the $\mu$ side at $0<E\le a$ and $|p|\le\alpha E$,
+\[
+           Z=\frac{E}{E-\ii p}+O(E),\qquad
+           \Re Z\ge\frac{1}{1+\alpha^2}-O(E).
+\]
+On the $\nu$ side the ratio is one minus this expression.
+By decreasing $a>0$, using only the given constants, we can
+therefore put all the positive low-energy $\mu$ points
+in $D_+$ of Lemma~\ref{lem:sep} and the corresponding
+$\nu$ points in $D_-$. The common fixed point also goes
+to $D_-$.
+
+Insert $P_k(Z)$ into \eqref{eq:compare}, with
+$n/8\le l\le n/4$ integer and $n\ge16L$. On either side
+the contribution of $E>a$ costs at most
+$C_F e^{Ck-an/16}$, since $l-L\ge n/16$. On the low
+part the errors cost $C_F e^{-ck}$. Thus for
+$k=\lfloor c_1 n\rfloor$ with $c_1>0$ sufficiently small,
+\begin{equation}\label{eq:nodes}
+   |h_n(l/n)|\le C_F e^{-c_2 n},\qquad
+   h_n(z)=\int_{0<E\le a} e^{-nE+\ii n p z}\,\dd\mu .
+\end{equation}
+The rate $c_2>0$ is independent of $F$. Positivity does
+not by itself prevent phase cancellation at $l\ne0$.
+
+The slope assumption gives $|h_n(z)|\le\|\mu\|_{\tv}$
+on $|z|\le1$. Choose $N=\lfloor\rho n\rfloor$ consecutive
+nodes $x_i=l_i/n\in[1/8,1/4]$, $0<\rho<1/16$ fixed and
+$n$ large. Interpolate $h_n$ at these nodes and evaluate
+at zero. The sum of absolute Lagrange coefficients is at most
+\[
+        \sum_{i=1}^N\frac{(n/4)^{N-1}}{(i-1)!(N-i)!}
+                 =\frac{(n/2)^{N-1}}{(N-1)!}
+                 \le (C/\rho)^N .
+\]
+The error is the integral on $|z|=1$ of
+\[
+         \frac{h_n(z)}{2\pi\ii z}
+                    \prod_i\frac{-x_i}{z-x_i}\,\dd z ,
+\]
+bounded in modulus by $\|\mu\|_{\tv}3^{-N}$.
+Take $\rho$ small enough that $\rho\log(C/\rho)<c_2/2$.
+By \eqref{eq:nodes} this proves
+\[
+          0\le\int_{0<E\le a} e^{-nE}\,\dd\mu
+                         =h_n(0)\le C_F e^{-c_3 n}
+\]
+for large $n$, with $c_3>0$ independent of $F$.
+Consequently $\mu$ has no mass at $0<E<\min(a,c_3)$.
+Local density proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:light}]
+If $m=0$, Proposition~\ref{prop:slope} supplies, for each
+$j$, positive spectral energies $E_l\downarrow0$ with
+$|p_{l,j}|/E_l\to1$ by \eqref{eq:component}. By
+Theorem~\ref{thm:mass} all other components of $p_l/E_l$
+then tend to zero. Reflection supplies either sign.
+
+Take finite $E>0$ and any principal $p$ with $|p|_1\le E$.
+The vector $p/E$ belongs to the convex hull of the signed
+basis vectors. Fix the sequence just constructed for $e_1$.
+Choose integers $N_l$ with $N_l E_l\to E$ and choose
+$N_l$ signed permutations whose images of $e_1$ have
+empirical frequencies tending to the convex combination.
+By \eqref{eq:sums} their images of $(E_l,p_l)$ sum to a
+spectral point. Its energy tends to $E$ and its momentum
+to $p$ modulo $2\pi$, since $N_l|p_l-E_l e_1|_2\to0$.
+Closedness gives \eqref{eq:inner}. At $E=0$ use the class
+of the constant function.
+\end{proof}
+
+\section{Scope and checks}
+
+The restrictions apply to the whole reflection space. One
+can also use an algebra such as the gauge-invariant cylinders,
+provided the same wall assumptions hold and the products used
+above belong to it. These statements concern spectral support.
+They imply no lower bound on the spectral weight of any
+given observable at a particular momentum and no absolute
+continuity of the energy variable. In particular, the
+presence of zero-energy mixtures alone says nothing about
+the case $m=0$. The finite computations in
+\path{checks/bands/} illustrate the changes of variables,
+the separation argument and the distinction between common
+and independently sampled invariant components.
+
+\begin{thebibliography}{9}
+\bibitem{cone}
+\emph{A sharp lattice spectral cone from diagonal reflections},
+companion note, \path{notes/cone.tex}.
+\bibitem{slab}
+\emph{Reflection positivity in periodic Gibbs states of the
+Wilson lattice theory}, companion note, \path{notes/slab.tex}.
+\bibitem{sokal}
+A.~D.~Sokal,
+\href{https://www.numdam.org/item/AIHPA_1982__37_4_317_0/}{%
+\emph{An alternate constructive approach to the $\varphi^4_3$
+quantum field theory, and a possible destructive approach to
+$\varphi^4_4$}}, Ann. Inst. H. Poincar\'e A \textbf{37}
+(1982), 317--398.
+\end{thebibliography}
+\end{document}

@@ -6,40 +6,75 @@ These notes investigate the spectrum of lattice gauge theories as a step toward 
 
 OpenAI Codex assisted extensively with the manuscripts, computations and internal reviews. A theorem label identifies a claim with a proposed proof. No external mathematical review is implied. The repository is independent of OpenAI and the Yang–Mills research group.
 
+## Start here
+
+The central question in these drafts is whether one can prove a small enough [finite-volume defect](#a-finite-volume-target) at a **bounded physical length** as the lattice spacing goes to zero. The [purity argument](papers/purity.pdf) propagates such an estimate to larger boxes. The [local-field argument](papers/infrared.pdf) explains which spectrum it would control. The required initial estimate remains open.
+
+For the unconditional lattice results, start with [reflection positivity](papers/slab.pdf), [the energy and momentum spectrum](papers/bands.pdf), or [the count of low levels](papers/sharper.pdf). The [Coulomb estimate](papers/leading.pdf) concerns external sources. Its leading term does not fix the lowest energy of a local excitation.
+
 ## Reading guide
 
 In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\operatorname{Tr}U_p/d)$. Each note specifies the group, representation, boundary conditions and order of limits.
+
+### The finite-volume test and its limits
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
 | [Directional purity in four dimensions](papers/purity.pdf) | A conditional finite-volume test. A logarithmic defect at most 0.06439 on a sufficiently large box gives a uniform transfer gap on larger spatial tori. The initial estimate on a continuum trajectory is open. | [TeX](notes/purity.tex) · [checks](checks/purity) · [Lean](checks/lean/DOUBLING.md) |
 | [Center twists and local fields](papers/infrared.pdf) | A conditional passage to the local reconstructed Hamiltonian, even in the presence of a nearly degenerate electric band. A local reflected correlation bounds the necessary physical size of a successful test. | [TeX](notes/infrared.tex) · [checks](checks/infrared) |
 | [Area bounds from one test](papers/vortex.pdf) | The 1.02 test at $T$ gives a common limit of periodic boxes, an area exponent of at least $1/(6T^2)$ for the specified Wilson and disorder loops, and a narrow band in the ordinary spectrum when twists are included. | [TeX](notes/vortex.tex) · [checks](checks/vortex) |
-| [Low energies on rectangular tori](papers/multiscale.pdf) | For a nontrivial surviving center, a first obstruction reaching $\exp(c\log^2\beta)$ has two proofs. The direct one gives estimates on uneven spatial tori and a local alternative after removal of time-invariant terms. | [TeX](notes/multiscale.tex) · [checks](checks/multiscale) |
-| [A lower bound on the test length](papers/barrier.pdf) | When $Z(G)/A$ is nontrivial, either test below requires $t>\exp(\beta^{1/1024})$ for all sufficiently large $\beta$. This gives no obstruction when the entire center has been summed over. | [TeX](notes/barrier.tex) · [checks](checks/barrier) |
-| [Gaussian factors for nonlinear observables](papers/packet.pdf) | A positive kernel approximation for many simultaneous observables, with explicit control of the integrated absolute error. | [TeX](notes/packet.tex) · [checks](checks/packet) |
-| [One-sided path averages](papers/fan.pdf) | A deterministic bound on the propagation of link changes through several levels of spatial averaging. | [TeX](notes/fan.tex) · [checks](checks/fan) |
-| [Center phases and local tests](papers/averages.pdf) | A nontrivial surviving center gives at least eight low states in the indicated range. With a neutral gap hypothesis, a finite center gives one low level per sector. A local alternative detects positive energy after invariant terms are removed. | [TeX](notes/averages.tex) · [checks](checks/averages) |
-| [Paths for one comparison direction](papers/doublefan.pdf) | A path geometry for comparing both segment orientations using a single family of coordinate walls. | [TeX](notes/doublefan.tex) · [checks](checks/doublefan) |
-| [Counting low transfer energies](papers/sharper.pdf) | At weak coupling, every even cube through the stated range with finite center quotient has at least $\lvert Z(G)/A\rvert^3$ low levels counting the vacuum. If the quotient is nontrivial, either test requires $t>\exp(\beta^{1/18})$. The proof allows many levels in one sector. | [TeX](notes/sharper.tex) · [checks](checks/sharper) |
-| [Reflections and conditional independence](papers/slab.pdf) | Every periodic infinite-volume Wilson Gibbs state has all coordinate and diagonal reflections. Given a coordinate layer, the halves are independent. The state is determined by one layer and mixes modulo its invariant events. No mixing rate follows here. | [TeX](notes/slab.tex) · [checks](checks/slab) |
-| [Predicting a loop from one side](papers/onewall.pdf) | A single diagonal comparison controls two families of planar trial lines in four dimensions, using no prior gap estimate. | [TeX](notes/onewall.tex) · [checks](checks/onewall) |
-| [Parallel Wilson lines](papers/cloud.pdf) | A three-dimensional family of trial lines gives a static energy at most $C/\beta$ through a stretched exponential distance. The slab argument extends its rectangle bound to every coordinate plane in every periodic Gibbs state. | [TeX](notes/cloud.tex) · [checks](checks/cloud) |
-| [The Coulomb term of long Wilson rectangles](papers/leading.pdf) | With $N\asymp\beta^{1/64}$, the error in the scaled static energy is $O(1/N)$ through a stretched exponential separation. At long side $n\ge\sqrt\beta$ the error in the scaled logarithm is $O(n/N)$ if the short side is in this range, even for arbitrarily large $n$. | [TeX](notes/leading.tex) · [checks](checks/leading) |
 | [Neutral energies and running couplings](papers/running.pdf) | Conditional on explicit ultraviolet blocking estimates, any successful test must satisfy $\liminf_{\beta\to\infty}\log(t)/\beta\ge 1/b$. The inputs and the stronger hypothesis for counting states are open here. | [TeX](notes/running.tex) · [checks](checks/running) |
 | [Slow modes and reflection positivity](papers/slow.pdf) | Sufficient conditions for a defective block heat-bath estimate to exclude low positive energies. A counterexample shows why the defect estimate alone is insufficient. | [TeX](notes/slow.tex) · [checks](checks/slow) |
 | [An ordered SU(2) surface](papers/surface.pdf) | A fixed, oscillating exterior produces surface order in a tube with the fundamental Wilson action. The block heat-bath gap is at most $C e^{-c\beta L^2}$ under the stated conditions. | [TeX](notes/surface.tex) · [checks](checks/surface) |
 | [Boundary order and block updates](papers/boundary.pdf) | A four-box mixing criterion and an obstruction when one takes the supremum over all exterior links. The argument covers the defining representations of SU, Sp and SO in the stated dimensions. | [TeX](notes/boundary.tex) · [supplements](notes/boundary) · [checks](checks/boundary) |
+
+### Spectral geometry in infinite volume
+
+| Manuscript | Main claim to check | Source and computation |
+| --- | --- | --- |
+| [Reflections and conditional independence](papers/slab.pdf) | Every periodic infinite-volume Wilson Gibbs state has all coordinate and diagonal reflections. Given a coordinate layer, the halves are independent. The state is determined by one layer and mixes modulo its invariant events. No mixing rate follows here. | [TeX](notes/slab.tex) · [checks](checks/slab) |
+| [A sharp lattice spectral cone](papers/cone.pdf) | The joint spectrum obeys $\sinh(E/2)\ge\lvert\sin(p_j/2)\rvert$ along each axis under the indicated reflections. With the full set of walls, the Euclidean spectral density is analytic away from zero. | [TeX](notes/cone.tex) · [checks](checks/cone) |
+| [Restrictions on low transfer bands](papers/bands.pdf) | At low positive energy, $E^2+C_dE^4\ge m^2+\lVert p\rVert_2^2$. If $m\le\operatorname{arsinh}(1)$ the energy spectrum contains every finite energy above $m$. These statements allow $m=0$. | [TeX](notes/bands.tex) · [checks](checks/bands) |
+
+### Low levels and electric sectors
+
+| Manuscript | Main claim to check | Source and computation |
+| --- | --- | --- |
+| [Counting low transfer energies](papers/sharper.pdf) | At weak coupling, every even cube through the stated range with finite center quotient has at least $\lvert Z(G)/A\rvert^3$ low levels counting the vacuum. If the quotient is nontrivial, either test requires $t>\exp(\beta^{1/18})$. The proof allows many levels in one sector. | [TeX](notes/sharper.tex) · [checks](checks/sharper) |
 | [Low energies at weak coupling](papers/weak.pdf) | For an even spatial torus and infinite time, $m_{\rm lat}\le C_G/\min(\sqrt\beta,L)$. A smeared loop observable has an explicit joint energy and momentum limit at shorter distances. | [TeX](notes/weak.tex) · [checks](checks/weak) |
 | [Fixed plaquette correlations](papers/plaquette.pdf) | For a fixed spatial plaquette, $n^8\operatorname{Cov}(\beta W_0,\beta W_n)\to\dim(G)/(2\pi^4)$ in the stated intermediate range. | [TeX](notes/plaquette.tex) · [checks](checks/plaquette) |
+| [Center phases and local tests](papers/averages.pdf) | A nontrivial surviving center gives at least eight low states in the indicated range. With a neutral gap hypothesis, a finite center gives one low level per sector. A local alternative detects positive energy after invariant terms are removed. | [TeX](notes/averages.tex) · [checks](checks/averages) |
+| [A lower bound on the test length](papers/barrier.pdf) | When $Z(G)/A$ is nontrivial, either test below requires $t>\exp(\beta^{1/1024})$ for all sufficiently large $\beta$. This gives no obstruction when the entire center has been summed over. | [TeX](notes/barrier.tex) · [checks](checks/barrier) |
+| [Low energies on rectangular tori](papers/multiscale.pdf) | For a nontrivial surviving center, a first obstruction reaching $\exp(c\log^2\beta)$ has two proofs. The direct one gives estimates on uneven spatial tori and a local alternative after removal of time-invariant terms. | [TeX](notes/multiscale.tex) · [checks](checks/multiscale) |
 | [Electric flux on spatial tori](papers/flux.pdf) | An $L^q$ bound on rectangular holonomy and small transfer energies in every fixed electric-flux sector through spatial period $c\beta^2/\log^3\beta$. | [TeX](notes/flux.tex) · [checks](checks/flux) |
 | [Endpoint cancellation](papers/moments.pdf) | For fixed center charges on three axes, $m_\alpha\le C_\alpha/\beta^2$ on even spatial cubes with $c_0\beta<L\le c\beta^2/\log\beta$. | [TeX](notes/moments.tex) · [checks](checks/moments) |
-| [Perimeter asymptotics](papers/perimeter.pdf) | A Coulomb correction to the weak-coupling perimeter estimate. For the specified compact connected groups and irreducible representations, $\sigma_{\rm W}\le C_\eta\beta^{-2-\eta}$ for $0<\eta<1/3$. | [TeX](notes/perimeter.tex) · [checks](checks/perimeter) |
-| [The straight line and the static spectrum](papers/overlap.pdf) | Identification of the spectral edge seen by an ordinary Wilson rectangle with the transfer norm on local static-source states. The support requirement at fixed spatial period matters. | [TeX](notes/overlap.tex) · [checks](checks/overlap) |
-| [Screening and center characters](papers/screening.pdf) | In any periodic local limit in dimension at least three, probes trivial on the center have bounded static potential. For connected groups or groups with finite center, probes of equal center character have the same string tension. | [TeX](notes/screening.tex) · [checks](checks/screening) |
-| [Vanishing screening bounds](papers/neutral.pdf) | For connected groups in three and four lattice dimensions, a center-trivial probe has static potential at most $C/\sqrt\beta$, uniformly in its separation. A rectangle estimate uses diagonal reflections. | [TeX](notes/neutral.tex) · [checks](checks/neutral) |
+
+### External sources and Wilson rectangles
+
+| Manuscript | Main claim to check | Source and computation |
+| --- | --- | --- |
+| [The Coulomb term of long Wilson rectangles](papers/leading.pdf) | With $N\asymp\beta^{1/64}$, the error in the scaled static energy is $O(1/N)$ through a stretched exponential separation. At long side $n\ge\sqrt\beta$ the error in the scaled logarithm is $O(n/N)$ if the short side is in this range, even for arbitrarily large $n$. | [TeX](notes/leading.tex) · [checks](checks/leading) |
+| [Parallel Wilson lines](papers/cloud.pdf) | A three-dimensional family of trial lines gives a static energy at most $C/\beta$ through a stretched exponential distance. The slab argument extends its rectangle bound to every coordinate plane in every periodic Gibbs state. | [TeX](notes/cloud.tex) · [checks](checks/cloud) |
+| [Predicting a loop from one side](papers/onewall.pdf) | A single diagonal comparison controls two families of planar trial lines in four dimensions, using no prior gap estimate. | [TeX](notes/onewall.tex) · [checks](checks/onewall) |
 | [A state with two diagonal reflections](papers/taper.pdf) | A radial change of the coupling selects a translation-invariant Wilson Gibbs state with the two diagonal reflections of a prescribed plane. Two cuts compare a single-slice trial with the ordinary square. The state obeys a perimeter lower bound for center-trivial probes. | [TeX](notes/taper.tex) · [checks](checks/taper) |
+| [The straight line and the static spectrum](papers/overlap.pdf) | Identification of the spectral edge seen by an ordinary Wilson rectangle with the transfer norm on local static-source states. The support requirement at fixed spatial period matters. | [TeX](notes/overlap.tex) · [checks](checks/overlap) |
+| [Vanishing screening bounds](papers/neutral.pdf) | For connected groups in three and four lattice dimensions, a center-trivial probe has static potential at most $C/\sqrt\beta$, uniformly in its separation. A rectangle estimate uses diagonal reflections. | [TeX](notes/neutral.tex) · [checks](checks/neutral) |
+| [Screening and center characters](papers/screening.pdf) | In any periodic local limit in dimension at least three, probes trivial on the center have bounded static potential. For connected groups or groups with finite center, probes of equal center character have the same string tension. | [TeX](notes/screening.tex) · [checks](checks/screening) |
+| [Perimeter asymptotics](papers/perimeter.pdf) | A Coulomb correction to the weak-coupling perimeter estimate. For the specified compact connected groups and irreducible representations, $\sigma_{\rm W}\le C_\eta\beta^{-2-\eta}$ for $0<\eta<1/3$. | [TeX](notes/perimeter.tex) · [checks](checks/perimeter) |
 | [Static sources and string tension](papers/sources.pdf) | A Coulomb energy estimate with finite-volume corrections and an upper bound on rectangular string tension. The probes carry external charges. | [TeX](notes/sources.tex) · [checks](checks/sources) |
+
+### Tools for spatial averaging
+
+| Manuscript | Main claim to check | Source and computation |
+| --- | --- | --- |
+| [Gaussian factors for nonlinear observables](papers/packet.pdf) | A positive kernel approximation for many simultaneous observables, with explicit control of the integrated absolute error. | [TeX](notes/packet.tex) · [checks](checks/packet) |
+| [One-sided path averages](papers/fan.pdf) | A deterministic bound on the propagation of link changes through several levels of spatial averaging. | [TeX](notes/fan.tex) · [checks](checks/fan) |
+| [Paths for one comparison direction](papers/doublefan.pdf) | A path geometry for comparing both segment orientations using a single family of coordinate walls. | [TeX](notes/doublefan.tex) · [checks](checks/doublefan) |
+
+### Strong coupling at a fixed cutoff
+
+| Manuscript | Main claim to check | Source and computation |
+| --- | --- | --- |
 | [Heat baths and the transfer gap](papers/heatbath.pdf) | At fixed spacing for SU(2), a transfer mass above 0.164 through $\beta=0.60$ and above 0.033 through $\beta=0.63$. A separate rectangular area estimate extends to $\beta=0.70$. | [TeX](notes/heatbath.tex) · [rational checks](checks/heatbath) · [Lean](checks/lean) |
 | [Transfer spectrum and mass series](papers/transfer.pdf) | At strong coupling for SU(2), separation of the lowest band, two mass expansions through degree 16 in $u=I_2(\beta)/I_1(\beta)$ and remainder estimates for $0<u\le10^{-3}$. | [TeX](notes/transfer.tex) · [data and checks](checks/transfer) |
 | [Continuous-time SU(2) Hamiltonian](papers/hamiltonian.pdf) | A volume-uniform lower bound, an eighth-order band expansion and a cutoff estimate for absolute levels. The Hamiltonian coupling $t$ has its own normalization. | [TeX](notes/hamiltonian.tex) · [data and checks](checks/hamiltonian) |

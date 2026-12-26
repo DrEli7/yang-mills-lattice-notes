@@ -1,0 +1,739 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\ep}{\varepsilon}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\dist}{dist}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A sharp lattice spectral cone from diagonal reflections}{Lattice spectral cone}
+
+\begin{abstract}
+We give a direct proof that a positive one-step transfer with
+both diagonal reflection symmetries obeys
+$\sinh(E/2)\ge|\sin(p_j/2)|$ in each spatial direction.
+The assumptions are reflection positivity and translation
+invariance on the infinite lattice. The diagonal change of variables
+identifies two different frequencies. We keep both contributions
+until a one-sided spectral inversion separates them. With all
+coordinate and diagonal walls, the Euclidean spectral measure
+of any pair of local observables has a real analytic density
+away from the origin. The spatial momentum on the orthogonal
+complement of the fixed space is absolutely continuous, even
+after restriction in energy. We apply the cone to a static
+potential estimate for periodic limits of Wilson laws.
+\end{abstract}
+
+\section{Statements and assumptions}\label{sec:results}
+
+Write $D=d+1$, $d\ge1$. The lattice $\Z^D$ has time direction $e_0$
+and spatial directions $e_1,\ldots,e_d$. Let $\E$ denote expectation
+in a translation-invariant law. We use a unital algebra $\cA$
+of bounded complex local functions with the geometric actions
+of translations $\tau_y$ and reflections $\Theta_{v,c}$ in the
+walls $v\cdot z=c$ used below. The actions are linear, move the
+support by the indicated isometry and obey the group relations.
+The actions are pullbacks on configurations, preserving products
+and complex conjugation. The algebra is closed under complex conjugation. Examples include
+bounded cylinders on vertices and gauge-invariant cylinders on
+links, where the support includes both endpoints of every link used.
+
+For a specified wall assume invariance under its reflection and
+reflection positivity in the form
+\begin{equation}\label{eq:rp}
+   \E\big[\overline{\Theta_{v,c} A}\,A\big]\ge0
+           \quad\text{if }\operatorname{supp} A
+                    \subset\{z:v\cdot z\ge c\}.
+\end{equation}
+Write $\Theta_v=\Theta_{v,0}$. We complete the space of functions
+on $v\cdot z\ge0$ modulo the null space of
+$\ip{A}{B}_v=\E[\overline{\Theta_v A}\,B]$ and denote the result
+by $\cH_v$. In $\cH_{e_0}$ the time translation induces $T$ and
+spatial translations induce commuting unitaries $U_j$. We use
+normalized Haar measure on $\T=\R/(2\pi\Z)$ and its products,
+and the representative in $[-\pi,\pi)$ unless another arc
+is specified.
+
+\begin{theorem}[Spectral cone]\label{thm:cone}
+Fix $1\le j\le d$. Assume \eqref{eq:rp} for $v=e_0$ at the site
+and bond walls $c=0,-1/2$, and for $v=e_0\pm e_j$ at $c=0,-1$.
+Then $0\le T\le1$. The joint spectrum of $(T,U_j)$ satisfies
+\begin{equation}\label{eq:cone}
+ (1-\lambda)^2\ \ge\ \lambda(2-2\cos p_j)
+             \qquad (\lambda,e^{\ii p_j})\in\operatorname{spec}(T,U_j).
+\end{equation}
+For $\lambda=e^{-E}>0$, equivalently,
+\begin{equation}\label{eq:energy}
+ E\ge R(|p_j|),\qquad R(s)=2\arsinh(\sin(s/2)),\quad 0\le s\le\pi .
+\end{equation}
+The bound is sharp among laws with these symmetries.
+\end{theorem}
+
+Call the wall assumptions \emph{full} if they hold for each
+coordinate normal at $c=0,-1/2$ and each $e_i\pm e_j$, $i<j$,
+at $c=0,-1$. In the ordinary configuration $L^2$, write
+$\sigma_{A,B}$ for the finite complex measure specified by
+\begin{equation}\label{eq:fourier}
+ \E[\overline A\,\tau_y B]
+      =\int_{\T^D}e^{\ii y\cdot k}\,\dd\sigma_{A,B}(k).
+\end{equation}
+Existence follows by the spectral theorem for the commuting
+translations. This measure and the joint spectral measure in
+$\cH_{e_0}$ live on different spaces.
+
+\begin{theorem}[Regularity away from zero]\label{thm:analytic}
+Under the full wall assumptions, $\sigma_{A,B}$ has a real
+analytic density on $\T^D\setminus\{0\}$ for all $A,B\in\cA$.
+The only possible singular part is an atom at the origin.
+The spatial joint spectral measure of $(U_1,\ldots,U_d)$ on
+$\ker(1-T)^\perp$ is absolutely continuous with respect to
+$d$-dimensional Haar measure. This remains true after every
+Borel restriction in transfer energy, including $E=+\infty$
+for $\lambda=0$.
+\end{theorem}
+
+Theorem~\ref{thm:analytic} allows singularity in the energy
+variable. Theorem~\ref{thm:cone} gives a componentwise bound,
+which in units of vanishing lattice spacing gives
+$E_{\rm phys}\ge\max_j|p_{{\rm phys},j}|$ at finite limiting
+energy and momentum. The companion note \cite{bands} gives the Euclidean norm bound
+in that limit by a further argument with a transverse energy
+threshold. At $p=0$ the component bound permits arbitrarily
+small positive energies.
+
+\paragraph{Earlier work.}
+Sokal \cite[pp.~374--375]{sokal} discusses the lattice
+spectral question and preliminary work with Wightman using
+diagonal positivity. The historical discussion in
+\cite[p.~15]{hostetler} points to this passage. A recent
+working draft \cite{cl} states exactly the inequality in
+\eqref{eq:energy} as an external input to its joint transfer
+spectrum proposition. The related manuscript \cite{rp} derives
+a continuum spectral inequality. We make no priority claim
+for the lattice bound. Here we prove it at fixed spacing,
+including the two-frequency ambiguity of the diagonal lattice.
+None of those manuscripts is needed for the proofs.
+The application in Section~\ref{sec:wilson} uses the explicitly
+indicated companion results.
+
+\section{Transfer and a one-variable continuation}\label{sec:one}
+
+For a normal $v$ in the hypotheses, the shift $S=\tau_v$
+is symmetric for $\ip{\cdot}{\cdot}_v$ by the reflection
+relation and translation invariance. Moreover
+\[
+     \ip{A}{SA}_v
+       =\E[\overline{\Theta_{v,-|v|^2/2}A}\,A]\ge0 .
+\]
+Each allowed shifted wall has the required offset.
+For $a_n=\ip{A}{S^nA}_v$, the even and odd terms are therefore
+nonnegative. Symmetry and Cauchy--Schwarz for the first form
+give $a_{2n}^2\le a_0 a_{4n}$. The terms are bounded by
+$\|A\|_{L^2}^2$. Iterating gives $a_2\le a_0$, including the
+case $a_0=0$. Thus $S$ descends to a positive self-adjoint
+contraction $T_v$ on $\cH_v$. Tangential shifts commute with
+$T_v$ and act unitarily, since they preserve the form in both
+directions.
+
+We will need complex measures for correlations whose two
+arguments have no reflection relation. Fix a list of lattice
+vectors $b_1,\ldots,b_s$ perpendicular to $v$, and write
+$bn=\sum_\ell b_\ell n_\ell$. Push $\sigma_{A,B}$ forward by
+\[
+        k\longmapsto(\theta,q)
+        =(v\cdot k,(b_\ell\cdot k)_\ell)\pmod {2\pi}
+\]
+and call the result $\nu$.
+
+\begin{lemma}\label{lem:abel}
+On $0<\theta<2\pi$ this measure takes the form
+\begin{equation}\label{eq:analytic}
+       \nu(\dd\theta,\dd q)=\frac{\dd\theta}{2\pi}
+                                K(\theta,\dd q).
+\end{equation}
+The finite complex measure $K(z,\cdot)$ is holomorphic in
+total variation on $0<\Re z<2\pi$, with
+\begin{equation}\label{eq:tv}
+  \|K(z,\cdot)\|_{\tv}
+      \le C\frac{e^{L|\Im z|}}
+                     {\min(1,\dist(\Re z,2\pi\Z))}
+\end{equation}
+for some even integer $L\ge2$ depending on the supports.
+The constants may depend on the two functions.
+\end{lemma}
+
+\begin{proof}
+Write $c(m,n)=\E[\overline A\,\tau_{mv+bn}B]$. Choose
+$L=2h$ so large that both
+$A'=\Theta_v\tau_{-hv}A$ and $B'=\tau_{hv}B$ are supported
+in the positive half, and the same holds with $A,B$ interchanged.
+For $k\ge0$ the joint spectral theorem gives
+\[
+ c(L+k,n)=\ip{A'}{T_v^k\,\tau_{bn}B'}_v
+     =\int_{[0,1]\times\T^s}
+                \lambda^k e^{\ii n\cdot q}\,\dd\eta_+(\lambda,q).
+\]
+Here and below the zeroth power at zero is one. Interchanging
+the functions, changing $n$ to $-n$ and conjugating gives
+the same formula for $c(-L-k,n)$ with a measure $\eta_-$.
+All these measures are finite. For $|m|<L$ put
+$\eta_m(\dd q)=\int e^{\ii m\theta}\,\nu(\dd\theta,\dd q)$.
+Uniqueness of Fourier coefficients in $q$ gives the tail
+formulas as equalities of measures in $q$ as well.
+
+The desired function is the sum
+\begin{align}\label{eq:K}
+ K(z,\dd q)
+ &=\sum_{|m|<L}e^{-\ii mz}\eta_m(\dd q) \notag\\
+ &\quad+\int\frac{e^{-\ii Lz}}{1-\lambda e^{-\ii z}}
+                         \eta_+(\dd\lambda,\dd q)
+      +\int\frac{e^{\ii Lz}}{1-\lambda e^{\ii z}}
+                         \eta_-(\dd\lambda,\dd q).
+\end{align}
+Indeed the partial Poisson convolution in $\theta$ multiplies
+the coefficients by $r^{|m|}$, $0<r<1$. The resulting series
+converges absolutely in total variation. After geometric
+summation it tends uniformly on closed subarcs of $(0,2\pi)$
+in that norm to \eqref{eq:K}. On the other hand, the convolutions
+converge weakly to $\nu$ by uniform approximation on the torus.
+This proves \eqref{eq:analytic} as a measure identity, including
+tests with bounded Borel dependence on $q$. It leaves open
+a measure on the excluded wall $\theta=0$.
+For $a\ge0$, $|1-ae^{\ii\theta}|$ is bounded below by a
+constant times $\min(1,\dist(\theta,2\pi\Z))$, by minimizing
+over the ray. This proves \eqref{eq:tv}. Local uniform bounds
+on the kernels and their derivatives prove the stated
+holomorphy.
+\end{proof}
+
+\section{Continuation in both diagonal frequencies}\label{sec:two}
+
+Fix $j$ and keep only the frequencies $(\omega,p)=(k_0,k_j)$
+of \eqref{eq:fourier}. Denote this marginal by $\sigma$.
+The map
+\begin{equation}\label{eq:fold}
+     L_\Delta(\omega,p)=(\theta_1,\theta_2)
+                =(\omega+p,\omega-p)\pmod {2\pi}
+\end{equation}
+has kernel $\{(0,0),(\pi,\pi)\}$. Set
+$\nu=(L_\Delta)_*\sigma$. Each coordinate of $\nu$ satisfies
+Lemma~\ref{lem:abel}, with the other as tangential variable.
+Separate measure-valued continuation gives the following
+joint domain.
+
+\begin{lemma}\label{lem:diamond}
+On the open real square $(0,2\pi)^2$, $\nu$ has a density
+$H$ with respect to normalized Haar measure. This density
+is holomorphic in the domain
+\begin{equation}\label{eq:diamond}
+ 0<\Re z_\ell<2\pi,\qquad
+       |\Im w(z_1)|+|\Im w(z_2)|<\pi/2,\qquad
+       w(z)=\log\tan(z/4).
+\end{equation}
+The logarithm is real on the open real arc.
+\end{lemma}
+
+\begin{proof}
+The change of variable $w$ maps the vertical strip
+$0<\Re z<2\pi$ biholomorphically onto $|\Im w|<\pi/2$.
+Indeed $e^{\ii z/2}$ maps the first strip onto the upper
+half-plane and the Cayley transform to $\tan(z/4)$ maps this
+onto the right half-plane. In particular
+\begin{equation}\label{eq:arg}
+ \Im w(z)=
+      \arctan\!\left(\frac{\sinh(\Im z/2)}{\sin(\Re z/2)}\right).
+\end{equation}
+Write $\psi(w)=4\arctan e^w$ for the inverse, continued
+from the real line. On $|\Im w|\le\eta<\pi/2$ one has
+\begin{equation}\label{eq:strip}
+ |\Im\psi(w)|\le C_\eta,\quad
+ |\psi'(w)|\le C_\eta e^{-|\Re w|},\quad
+ \dist(\Re\psi(w),2\pi\Z)\ge c_\eta e^{-|\Re w|}.
+\end{equation}
+These follow from $\psi'=2/\cosh w$, the expansion
+$\psi(w)=4e^w+O(e^{3\Re w})$ at the left end, its reflection
+at the right end and compactness in between.
+
+Restrict $\nu$ to the open square, push it to $\R^2$ by
+$w$ in each variable, then multiply by $e^{-w_1^2-w_2^2}$.
+Call this finite measure $\rho$ and use the Fourier transform
+with negative sign. We claim that
+\begin{equation}\label{eq:decay}
+      |\widehat\rho(\xi)|
+        \le C_\eta e^{-\eta\max(|\xi_1|,|\xi_2|)}
+           \qquad (0<\eta<\pi/2).
+\end{equation}
+If the first frequency is larger in absolute value, write
+the transform as
+\[
+ \int_\R e^{-u^2-\ii\xi_1u}\,\frac{\psi'(u)}{2\pi}
+       \int_{(0,2\pi)}
+       e^{-w(q)^2-\ii\xi_2w(q)}K(\psi(u),\dd q)\,\dd u .
+\]
+The inner test has modulus at most one and the excluded
+endpoint has been explicitly removed. By
+\eqref{eq:tv} and \eqref{eq:strip} the inner integral times
+$\psi'(u)$ is uniformly bounded on the closed substrip,
+independently of $\xi_2$. Shift the $u$ contour to
+$\Im u=-\eta\operatorname{sgn}\xi_1$. The Gaussian makes the
+vertical sides tend to zero and the new line gives
+\eqref{eq:decay}. Interchanging the coordinates gives the
+other case.
+
+Fourier inversion now supplies a density with respect to
+Lebesgue measure, holomorphic for
+$|\Im w_1|+|\Im w_2|<\pi/2$. In fact on every compact
+subset one can take $\eta$ larger than the sum and still
+less than $\pi/2$ in \eqref{eq:decay}. Undo the Gaussian and
+the Jacobian by multiplying the density by
+$(2\pi)^2 e^{w_1^2+w_2^2}/(\psi'(w_1)\psi'(w_2))$.
+All factors are holomorphic there.
+\end{proof}
+
+\section{Separating the two frequencies}\label{sec:jump}
+
+Let $F\in\cA$ be supported in $t\ge0$ and take
+$A=\Theta_{e_0}F$, $B=F$ in the preceding construction.
+For $m\ge0$, $n\in\Z$, the Fourier coefficients before
+applying \eqref{eq:fold} have the representation
+\begin{equation}\label{eq:positive}
+ \int e^{\ii(m\omega+np)}\dd\sigma
+       =\ip{[F]}{T^m U_j^n[F]}
+       =\int\lambda^m e^{\ii n p}\dd\gamma(\lambda,p)
+\end{equation}
+with a positive measure $\gamma$ on $[0,1]\times\T$. We do
+not require $\sigma$ itself to be positive. Write $J$ for
+translation by $(\pi,\pi)$ on this torus of frequencies and
+put $\sigma_{\rm s}=(\sigma+J_*\sigma)/2$. The two inverse
+images under \eqref{eq:fold} have equal weights for
+$\sigma_{\rm s}$. Consequently on the inverse image of the
+open square its density is
+\[
+                   H(\omega+p,\omega-p),
+\]
+where the real parts are reduced to $(0,2\pi)$. Indeed the
+average of a test over the two inverse images pulls back to
+its $J$-average. The same identity holds for normalized Haar
+measure under this covering.
+
+Fix $0<r<\pi$ and a bounded nonnegative Borel function
+$\chi$ supported in $|p|\ge r$. Let $\kappa$ be the time
+marginal of $\chi(p)\sigma_{\rm s}$. Near real $\omega=0$ it
+has a density
+\begin{equation}\label{eq:g}
+          g(\omega)=
+          \int\chi(p)H(\omega+p,\omega-p)\,\frac{\dd p}{2\pi}.
+\end{equation}
+It extends holomorphically to a neighborhood of each compact
+segment $\omega=\ii y$, $|y|\le R'<R(r)$. In fact
+\eqref{eq:arg} gives at each of the two arguments the bound
+\[
+        |\Im w|\le
+           \arctan\!\left(\frac{\sinh(R'/2)}{\sin(r/2)}\right)
+                        <\pi/4 .
+\]
+For $|p|\ge r$ both real representatives at $\Re\omega=0$
+lie in $[r,2\pi-r]$, including $p=-\pi$. Thus the arguments
+stay in a compact subset of \eqref{eq:diamond} on some
+common neighborhood. This justifies the continuation under
+the Borel integral.
+
+\begin{lemma}[Spectral inversion]\label{lem:inversion}
+The positive measure in \eqref{eq:positive} gives zero mass to
+$\{(\lambda,p):\,|p|\ge r,\ e^{-R(r)}<\lambda\le1\}$.
+\end{lemma}
+
+\begin{proof}
+Put $b_m=\int e^{\ii m\omega}\dd\kappa(\omega)$. By uniqueness
+of the spatial Fourier coefficients in \eqref{eq:positive},
+for every $m\ge0$ one has
+\begin{equation}\label{eq:alias}
+ b_m=\tfrac12\int\left[\chi(p)\lambda^m
+                    +\chi(p+\pi)(-\lambda)^m\right]\dd\gamma
+              =\int_{[-1,1]}u^m\dd\rho_+(u)
+\end{equation}
+for a positive measure $\rho_+$. Here positivity of the
+one-step time transfer locates the second term at nonpositive
+$u$. By the negative tail in Lemma~\ref{lem:abel}, applied
+to $v=e_0$ with tangential vector $e_j$,
+for some even $L\ge2$ there is a finite complex measure
+$\rho_-$ on $[-1,1]$ with
+$b_{-L-k}=\int u^k\dd\rho_-(u)$ for $k\ge0$.
+Indeed the same two pushforwards as in \eqref{eq:alias}
+apply to $\eta_-$, since $(-1)^L=1$.
+
+First $\rho_+(\{1\})=\kappa(\{0\})=0$. The equality follows
+by taking the Ces\`aro mean of the $b_m$ for $m\ge0$ in both
+representations. The last equality follows from \eqref{eq:g}.
+For real $\omega$ near but different from zero let
+$z=e^{-\ii\omega}$. Abel summation as in Lemma~\ref{lem:abel} gives
+\begin{align}\label{eq:jump}
+ g(\omega)
+      &=G(z)+P(z^{-1})
+                 +z^{-L}\int\frac{\dd\rho_-(u)}{1-u/z},
+       & G(z)&=\int\frac{\dd\rho_+(u)}{1-uz}.
+\end{align}
+Here $P(z^{-1})=\sum_{-L<m<0}b_m z^m$.
+On real arcs avoiding $0,\pi$ the radial sums converge
+locally uniformly. Equality of continuous densities gives
+pointwise equality on the indicated punctured arc.
+
+The negative tail is holomorphic for $z\notin[-1,1]$ and
+$G$ is holomorphic off the two exterior real rays from
+$\pm1$. Fix $0<R'<R(r)$. On each side
+$0<\pm\Re\omega<\ep$ of the segment $0\le\Im\omega\le R'$,
+both sides of \eqref{eq:jump} are holomorphic, with $\ep$
+small enough. The identity theorem applies separately on
+the two sides from the corresponding real arcs. At
+$\omega=\ii y$ with $0<y<R'$ the negative terms are regular
+since $z=e^y>1$. Subtracting those terms from $g$ gives
+one holomorphic extension of \emph{both} branches of $G$
+through $(1,e^{R'})$.
+
+Consequently
+$D(w)=G(1/w)/w=\int(w-u)^{-1}\dd\rho_+(u)$ has no jump on
+$(e^{-R'},1)$. For each continuous compactly supported test
+$\varphi$ in that interval,
+\[
+ \int\varphi\,\dd\rho_+
+     =\lim_{\delta\downarrow0}
+       \int_\R \varphi(x)
+            \frac{D(x-\ii\delta)-D(x+\ii\delta)}{2\pi\ii}\,\dd x=0 .
+\]
+The first equality follows by integrating the real-line
+Poisson kernel, the second by local uniform convergence.
+Let $R'\uparrow R(r)$ and take $\chi=\Id_{\{|p|\ge r\}}$
+in \eqref{eq:alias}. Only the first term contributes at
+positive $u$, which proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cone}, apart from sharpness]
+Take the countable union of the forbidden sets in
+Lemma~\ref{lem:inversion} for rational $0<r<\pi$.
+It is exactly the complement of \eqref{eq:cone} in
+$[0,1]\times\T$. Its spectral projection annihilates the
+dense set of classes $[F]$, hence vanishes. The allowed set
+is closed, so it contains the joint spectrum.
+\end{proof}
+
+\section{Analyticity away from the origin}\label{sec:joint}
+
+We return to $\sigma_{A,B}$ in all $D$ frequencies. Assume
+the full family of walls. We first give a directional estimate
+in a neighborhood of any nonzero frequency. This time we
+recover the original measure on each local inverse image.
+
+\begin{lemma}\label{lem:der}
+For $k^*\ne0$, set $r=\max_i |k_i^*|$ in principal
+representatives. On a ball $B(k^*,c r)$ there is a basis
+of allowed normals $v$ such that for each of them
+\begin{equation}\label{eq:der}
+       \|\partial_v^n\sigma_{A,B}\|_{\tv,B(k^*,cr)}
+        \le C(C/r)^n n!\qquad(n\ge0).
+\end{equation}
+Derivatives are distributional. Constants may depend on
+$D,A,B$ but are uniform in $k^*$.
+\end{lemma}
+
+\begin{proof}
+Choose $i$ with $|k_i^*|=r$. Use $e_j$ when $|k_j^*|\ge r/4$
+and $e_i+e_j$ for each remaining $j$. These vectors form a
+basis and
+$\dist(v\cdot k^*,2\pi\Z)\ge r/4$ by the triangle inequality
+on the circle. On the indicated ball, with $c$ sufficiently
+small, the distance remains at least $r/8$.
+
+For $v=e_j$, take the other coordinate vectors for the
+tangential list in Lemma~\ref{lem:abel}. For $v=e_i+e_j$,
+use $e_i-e_j$ and every coordinate vector except $e_i,e_j$.
+Call the resulting linear torus map $P_v$. The coordinate
+$\theta=v\cdot k$ ranges in an arc of length $O(r)$ inside
+$(0,2\pi)$. Equations \eqref{eq:analytic}--\eqref{eq:tv}
+and Cauchy's formula on disks of radius $c' r$ give
+\[
+         \|\partial_\theta^n K(\theta,\cdot)\|_{\tv}
+                     \le (C/r)^{n+1} n! .
+\]
+Integrating on the arc costs $O(r)$. Inverse coordinates
+convert $\partial_v$ into $|v|^2\partial_\theta$.
+
+In the diagonal case the local inverse must be specified.
+Let $P=P_v$, $\sigma=\sigma_{A,B}$ and $\varphi(k)=e^{\ii k_i}$.
+Apply the preceding estimate to both $P_*\sigma$ and
+$P_*(\varphi\sigma)$, using $\tau_{e_i}B$ for the second.
+On a ball where $P$ is injective let $S$ denote its local
+inverse defined on the image. With both image measures
+restricted to that open image, the original measure on
+the ball is
+\[
+ \tfrac12 S_*(P_*\sigma)
+           +\tfrac12\overline\varphi\,S_*\big(P_*(\varphi\sigma)\big).
+\]
+Indeed $\varphi$ changes sign on the other inverse image.
+On compactly supported tests inside the ball there are no
+boundary derivatives from restriction. The product rule
+and $|\partial_v^\ell\overline\varphi|\le1$ give \eqref{eq:der}.
+The coordinate case uses the single global inverse.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:analytic}]
+Work in a lift of the ball in Lemma~\ref{lem:der}. For each
+$N\ge1$ choose a smooth cutoff $\zeta_N$ equal to one on
+the concentric ball of radius $cr/4$, supported inside the
+original ball and satisfying
+\[
+       \|\partial_v^a\zeta_N\|_\infty
+                     \le(CN/r)^a,\qquad 0\le a\le N .
+\]
+For example convolve the indicator of the ball of radius
+$cr/2$ with $N$ copies of a fixed smooth probability density
+rescaled to radius $cr/(8N)$. For the derivative use one
+derivative on each of $a$ different copies.
+Writing $\sigma=\sigma_{A,B}$, we obtain
+\[
+ \|\partial_v^N(\zeta_N\sigma)\|_{\tv}
+           \le C(CN/r)^N,\qquad
+ |\widehat{\zeta_N\sigma}(\xi)|
+           \le C\min\{1,(CN/(r|\xi|))^N\}.
+\]
+Indeed for every $\xi$ some basis vector has
+$|v\cdot\xi|\ge c_D|\xi|$, since there are finitely many
+choices of basis.
+
+For a derivative of total order $m$ take $N=m+D+1$.
+Fourier inversion, splitting the integral at $CN/r$, gives
+a $C^m$ density $h$ on the smaller ball with
+\begin{equation}\label{eq:cauchy}
+     |\partial^\alpha h|
+       \le C(CN/r)^{m+D}
+       \le C r^{-D}(C/r)^m m!,\qquad |\alpha|=m .
+\end{equation}
+The densities for different $m$ agree there by continuity.
+Taylor's theorem proves real analyticity. This leaves only
+the point $k=0$ as possible support of a singular measure.
+
+Now take $A=\Theta_{e_0}F$, $B=F$ as in \eqref{eq:positive}.
+The pushforward to all spatial frequencies equals the
+spatial spectral measure of $[F]$ by taking time displacement
+zero. It is absolutely continuous except possibly at
+$p=0$, with any atom there equal to
+$\sigma_{A,B}(\{0\})$. Taking Ces\`aro means of
+\eqref{eq:fourier} in positive time alone shows that this
+last number equals $\|\Id_{\{1\}}(T)[F]\|^2$.
+Theorem~\ref{thm:cone} puts all of $\ker(1-T)$ at $p=0$.
+Thus removing that space removes the whole singular part.
+Domination by the spatial measure gives the assertion
+after every Borel energy restriction. Spectral projections
+are bounded and the local classes are dense, so the
+assertion holds on the whole complement.
+\end{proof}
+
+\begin{corollary}[Mixing over the invariant space]\label{cor:mix}
+Let $\cI$ denote the invariant sigma algebra of all lattice
+translations. For $A,B\in\cA$ we have
+\[
+  \lim_{|y|\to\infty}\E[\overline A\,\tau_y B]
+     =\E\big[\overline{\E[A\mid\cI]}\,\E[B\mid\cI]\big].
+\]
+On the configuration $L^2$ closure of $\cA$, the fixed
+space of each nonzero lattice shift is the common fixed space
+within that closure. In $\cH_{e_0}$, the fixed space of
+each nonzero spatial shift is $\ker(1-T)$.
+\end{corollary}
+
+\begin{proof}
+The Riemann--Lebesgue lemma removes the integrable density
+from the limit. The remaining atom is the projection onto
+translation invariants. For a nonzero shift $y$, the set
+$e^{\ii y\cdot k}=1$ is Haar null. This proves both
+fixed-space assertions by the corresponding absolute
+continuity and density.
+\end{proof}
+
+\section{Sharpness and the infrared scale}\label{sec:sharp}
+
+\paragraph{Sharpness in Theorem~\ref{thm:cone}.}
+For $M>0$ consider a scalar centered Gaussian field with
+Euclidean covariance density
+\begin{equation}\label{eq:free}
+       \left(M^2+4\sum_{\ell=0}^d\sin^2(k_\ell/2)\right)^{-1}.
+\end{equation}
+It has all the required reflection positivities. To see this,
+first restrict the precision matrix
+$(M^2+2D)I-\operatorname{Adj}$, with nearest-neighbor adjacency,
+to finite reflection-symmetric boxes with zero exterior
+values. For site and diagonal walls no edge connects the two
+strict halves, since the normal coordinate changes by at most
+one. Conditional on the wall variables the sides are independent
+and reflected copies. For a bond wall the cross terms in the
+density have the form $\exp(\sum_x\phi_x\phi_{\theta x})$
+over paired crossing sites. Expanding the exponential yields
+a sum of squared half-integrals with nonnegative weights.
+Absolute convergence under the integral for bounded tests
+follows from $2|ab|\le a^2+b^2$, since the positive mass
+term remains. For each wall one can take boxes symmetric
+about a point of that wall. The covariance matrices converge
+on finite sets by the convergent adjacency series, whose
+ratio is bounded by $2D/(M^2+2D)<1$. Thus reflection positivity
+passes to the limit for bounded continuous local tests.
+
+For the field at the origin, obtained by bounded truncations
+in $L^2$, integration in $\omega$ gives at time $n\ge0$
+\[
+    \frac{e^{-nE(p)}}{2\sinh E(p)},\qquad
+    4\sinh^2(E(p)/2)=M^2+4\sum_{j=1}^d\sin^2(p_j/2).
+\]
+This follows by summing the two geometric Fourier tails of
+$[2(\cosh E(p)-\cos\omega)]^{-1}$.
+By uniqueness of the joint moments the entire indicated
+dispersion graph lies in the joint spectrum, since its spatial
+density is strictly positive. Set all spatial components but
+one to zero and let $M\downarrow0$ to obtain the bound in
+\eqref{eq:energy} as a limit.
+
+\paragraph{Restrictions on slow states.}
+With all the time--space diagonals, \eqref{eq:cone} gives
+\begin{equation}\label{eq:gradient}
+       \|(1-U_j)T^{1/2}\psi\|
+              \le \|(1-T)\psi\| .
+\end{equation}
+More generally $(T^k,U_j^k)$ satisfies \eqref{eq:cone}
+for every positive integer $k$, since
+$\sinh(kx)\ge k\sinh x$ for $x\ge0$ and
+$|\sin(kx)|\le k|\sin x|$.
+For $0<\delta<R(\pi)$ a unit vector of energy in
+$(0,\delta]$ satisfies
+\[
+   |p_j|\le 2\arcsin(\sinh(\delta/2))
+       \quad\text{on its spectrum},\qquad
+   \|(U^x-1)\psi\|\le 2|x|_1\sinh(\delta/2)
+\]
+where $U^x=\prod_j U_j^{x_j}$. Under the full assumptions
+every nonzero spectral projection onto such a window has
+infinite rank. A finite-dimensional invariant subspace of
+the commuting spatial unitaries would have a joint eigenvector,
+contrary to Theorem~\ref{thm:analytic}. The companion
+note \cite{bands} gives a stronger restriction on the
+possible energy intervals.
+
+\section{Implication for the Wilson estimates}\label{sec:wilson}
+
+The abstract argument uses infinite-lattice symmetries. In
+particular it does not implement a diagonal reflection on an
+ordinary rectangular torus. For the Wilson applications the
+input on infinite-volume laws is Theorem~1.1 of \cite{slab}.
+An earlier treatment of reflection positivity for periodic
+Wilson states is \cite{lp}.
+
+\begin{corollary}\label{cor:static}
+Take any periodic local limit of four-dimensional Wilson
+laws for a compact matrix group as in Theorem~1.2 of
+\cite{averages}. For fixed $0<a\le1/1024$ put
+\[
+       b=2^{16\lfloor a\log_2\beta\rfloor},\qquad
+       B_\beta=b^{\lfloor\beta^a\rfloor}.
+\]
+For sufficiently large $\beta$, each representation $\sigma$
+in the fixed finite list of probes has rectangular static
+potential and string tension satisfying
+\[
+       V_\sigma(s)\le C\beta^{-1+160a}
+           \quad(1\le s\le B_\beta/2),\qquad
+       \mathfrak s_\sigma\le C\beta^{-1+160a}/B_\beta .
+\]
+\end{corollary}
+
+\begin{proof}
+Theorem~1.1 of \cite{slab} supplies all the required walls
+for bounded continuous local tests. If the bounds fail,
+Corollary~5.1 of \cite{averages}
+provides a time-zero gauge-invariant polynomial with
+nonzero spectral weight at
+\[
+ 0<E\le4\beta^{-1+1000a}/B_\beta,\qquad
+ \dist(p_j,\pi\Z)\ge\frac{b^2}{4mB_\beta},
+                \qquad m=\lceil20\log B_\beta\rceil .
+\]
+Its spectral measure is the same here. Indeed both
+constructions give the same mixed moments of $T^n U_j^l$
+for $n\ge0$, $l\in\Z$ by the two-time correlation formula,
+and these determine the measure. On the indicated set
+\[
+       E/|p_j|\le16m\beta^{-1+1000a}/b^2
+              \le C\beta^{-1+969a}\log\beta\longrightarrow0 .
+\]
+But \eqref{eq:energy} and concavity of $R$ imply
+$E/|p_j|\ge R(\pi)/\pi>0$. This rules out the set.
+\end{proof}
+
+The conclusion concerns lattice units and the listed static
+observables. It does not prove a strictly positive mass gap,
+the uniqueness of the Gibbs law or existence of a continuum
+limit. The code in \path{checks/cone/} tests finite identities
+used in the argument, including signs at the second inverse
+image. Analytic continuation and the infinite-volume
+statements require the proofs above.
+
+\begin{thebibliography}{99}
+
+\bibitem{sokal}
+A.~D.~Sokal,
+\href{https://www.numdam.org/item/AIHPA_1982__37_4_317_0/}{%
+\emph{An alternate constructive approach to the $\varphi^4_3$
+quantum field theory, and a possible destructive approach to
+$\varphi^4_4$}}, Ann. Inst. H. Poincar\'e A \textbf{37}
+(1982), 317--398.
+
+\bibitem{hostetler}
+L.~Hostetler,
+\href{https://hexagonmath.org/pdf/2612.06251v1}{%
+\emph{Rotation invariance of planar two-point functions from
+reflection positivity: scaling limits, and from the axis to
+the plane}}, preprint, 22 December 2026, p.~15.
+
+\bibitem{cl}
+\href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/blob/3932084a9b82fc79466b4a2faad9ec032b637445/YM4/CL/YM4_CL.tex\#L2015-L2045}{%
+\emph{A scalar continuum theory from lattice Yang--Mills
+correlations}}, working draft, 9 November 2026, proposition
+\emph{The joint transfer spectrum}. The
+\href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/tree/3932084a9b82fc79466b4a2faad9ec032b637445}{Yang--Mills LLM experiment}
+describes its manuscripts, including the following two,
+as provisional and AI-assisted.
+
+\bibitem{rp}
+\href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/blob/3932084a9b82fc79466b4a2faad9ec032b637445/RP\%20O\%28d\%29\%20trick\%20\%28RP1\%29/RPM1.tex\#L1436}{%
+\emph{Rotation invariance from lattice symmetry and reflection
+positivity}}, Yang--Mills LLM experiment, subsection
+\emph{Spectral inequality}.
+
+\bibitem{lp}
+\href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/blob/3932084a9b82fc79466b4a2faad9ec032b637445/YM4/LP/YM4_LP.tex}{%
+\emph{Periodic Wilson states and reflection positivity}},
+Yang--Mills LLM experiment, 9 November 2026.
+
+\bibitem{slab}
+\emph{Reflection positivity in periodic Gibbs states of the Wilson lattice theory}, companion note,
+\path{notes/slab.tex}, Theorem~1.1.
+
+\bibitem{averages}
+\emph{Finite center phases, separation of electric sectors and
+a local alternative}, companion note, \path{notes/averages.tex}.
+
+\bibitem{bands}
+\emph{Restrictions on low transfer bands from reflection positivity},
+companion note, \path{notes/bands.tex}.
+
+\end{thebibliography}
+\end{document}

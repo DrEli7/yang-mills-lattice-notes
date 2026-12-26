@@ -51,6 +51,8 @@ CHECKS = {
     ),
     "slab": ("check_geometry.py", "check_entropy.py", "check_kernel.py"),
     "leading": ("check_currents.py", "check_information.py", "check_cuts.py"),
+    "cone": ("check_cone.py",),
+    "bands": ("check_bands.py",),
     "running": ("check_running.py",),
     "slow": ("check_slow.py",),
     "surface": ("check_surface.py",),
