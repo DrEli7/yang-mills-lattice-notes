@@ -10,7 +10,7 @@ OpenAI Codex assisted extensively with the manuscripts, computations and interna
 
 The central question in these drafts is whether one can prove a small enough [finite-volume defect](#a-finite-volume-target) at a **bounded physical length** as the lattice spacing goes to zero. The [purity argument](papers/purity.pdf) propagates such an estimate to larger boxes. The [local-field argument](papers/infrared.pdf) explains which spectrum it would control. The required initial estimate remains open.
 
-For the unconditional lattice results, start with [reflection positivity](papers/slab.pdf), [the energy and momentum spectrum](papers/bands.pdf), or [the count of low levels](papers/sharper.pdf). The [Coulomb estimate](papers/leading.pdf) concerns external sources. Its leading term does not fix the lowest energy of a local excitation.
+For the unconditional lattice results, start with [reflection positivity](papers/slab.pdf), [the energy and momentum spectrum](papers/shell.pdf), or [the count of low levels](papers/sharper.pdf). The [Coulomb estimate](papers/coulomb.pdf) concerns external sources. Its leading term does not fix the lowest energy of a local excitation.
 
 ## Reading guide
 
@@ -23,6 +23,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 | [Directional purity in four dimensions](papers/purity.pdf) | A conditional finite-volume test. A logarithmic defect at most 0.06439 on a sufficiently large box gives a uniform transfer gap on larger spatial tori. The initial estimate on a continuum trajectory is open. | [TeX](notes/purity.tex) · [checks](checks/purity) · [Lean](checks/lean/DOUBLING.md) |
 | [Center twists and local fields](papers/infrared.pdf) | A conditional passage to the local reconstructed Hamiltonian, even in the presence of a nearly degenerate electric band. A local reflected correlation bounds the necessary physical size of a successful test. | [TeX](notes/infrared.tex) · [checks](checks/infrared) |
 | [Area bounds from one test](papers/vortex.pdf) | The 1.02 test at $T$ gives a common limit of periodic boxes, an area exponent of at least $1/(6T^2)$ for the specified Wilson and disorder loops, and a narrow band in the ordinary spectrum when twists are included. | [TeX](notes/vortex.tex) · [checks](checks/vortex) |
+| [Which center subgroups can pass?](papers/split.pdf) | If $A$ passes at $T$, the center splits as $A\times H$. The successful subgroups are exactly the complements of $H$. For the indicated Wilson and disorder loops the area coefficient is at least $1/(3T^2)$. | [TeX](notes/split.tex) · [checks](checks/split) |
 | [Neutral energies and running couplings](papers/running.pdf) | Conditional on explicit ultraviolet blocking estimates, any successful test must satisfy $\liminf_{\beta\to\infty}\log(t)/\beta\ge 1/b$. The inputs and the stronger hypothesis for counting states are open here. | [TeX](notes/running.tex) · [checks](checks/running) |
 | [Slow modes and reflection positivity](papers/slow.pdf) | Sufficient conditions for a defective block heat-bath estimate to exclude low positive energies. A counterexample shows why the defect estimate alone is insufficient. | [TeX](notes/slow.tex) · [checks](checks/slow) |
 | [An ordered SU(2) surface](papers/surface.pdf) | A fixed, oscillating exterior produces surface order in a tube with the fundamental Wilson action. The block heat-bath gap is at most $C e^{-c\beta L^2}$ under the stated conditions. | [TeX](notes/surface.tex) · [checks](checks/surface) |
@@ -34,6 +35,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 | --- | --- | --- |
 | [Reflections and conditional independence](papers/slab.pdf) | Every periodic infinite-volume Wilson Gibbs state has all coordinate and diagonal reflections. Given a coordinate layer, the halves are independent. The state is determined by one layer and mixes modulo its invariant events. No mixing rate follows here. | [TeX](notes/slab.tex) · [checks](checks/slab) |
 | [A sharp lattice spectral cone](papers/cone.pdf) | The joint spectrum obeys $\sinh(E/2)\ge\lvert\sin(p_j/2)\rvert$ along each axis under the indicated reflections. With the full set of walls, the Euclidean spectral density is analytic away from zero. | [TeX](notes/cone.tex) · [checks](checks/cone) |
+| [Proximity to a relativistic mass shell](papers/shell.pdf) | If $m=0$ the joint spectrum contains all $E\ge\lVert p\rVert_2$. For small $m>0$ it comes within $O(m^3(1+\lvert\log m\rvert)^d)$ of the shell and pair sums at bounded rescaled momenta. These statements give no lower bound on spectral weights. | [TeX](notes/shell.tex) · [checks](checks/shell) |
 | [Restrictions on low transfer bands](papers/bands.pdf) | At low positive energy, $E^2+C_dE^4\ge m^2+\lVert p\rVert_2^2$. If $m\le\operatorname{arsinh}(1)$ the energy spectrum contains every finite energy above $m$. These statements allow $m=0$. | [TeX](notes/bands.tex) · [checks](checks/bands) |
 
 ### Low levels and electric sectors
@@ -53,6 +55,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [Coulomb energy on a longer scale](papers/coulomb.pdf) | In four dimensions the scaled static energy has error $O(\beta^{-1/10})$ through a distance $B>\exp(\beta^{1/18})$ for sufficiently large $\beta$. The bound applies to every periodic Gibbs state. The tension upper bound allows zero. | [TeX](notes/coulomb.tex) · [checks](checks/coulomb) |
 | [The Coulomb term of long Wilson rectangles](papers/leading.pdf) | With $N\asymp\beta^{1/64}$, the error in the scaled static energy is $O(1/N)$ through a stretched exponential separation. At long side $n\ge\sqrt\beta$ the error in the scaled logarithm is $O(n/N)$ if the short side is in this range, even for arbitrarily large $n$. | [TeX](notes/leading.tex) · [checks](checks/leading) |
 | [Parallel Wilson lines](papers/cloud.pdf) | A three-dimensional family of trial lines gives a static energy at most $C/\beta$ through a stretched exponential distance. The slab argument extends its rectangle bound to every coordinate plane in every periodic Gibbs state. | [TeX](notes/cloud.tex) · [checks](checks/cloud) |
 | [Predicting a loop from one side](papers/onewall.pdf) | A single diagonal comparison controls two families of planar trial lines in four dimensions, using no prior gap estimate. | [TeX](notes/onewall.tex) · [checks](checks/onewall) |

@@ -1,0 +1,1011 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cl}[2]{[#1]_{#2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\bs}{\boldsymbol s}
+\newcommand{\bc}{\boldsymbol c}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Which center subgroups can pass a transfer-matrix test?}{Splitting the center}
+
+\begin{abstract}
+Consider the four-dimensional Wilson partition function summed over
+twists by a finite central subgroup $A$ and divided by $|A|^3$.
+Suppose its directional inverse purity is at most $1.02$ at some
+length $T$. We show that the center splits as $A\times H$.
+The limiting response to all six center twists is the indicator
+of $H^6$, with a uniform error bounded by $\exp(-N^2/(3T^2))$
+on large cubes of side $N$. The finite subgroups that can pass
+the test at any length are precisely the complements of $H$.
+In the ordinary periodic theory this gives an area bound for
+Wilson probes with no nonzero $H$-fixed vector and for disorder twists
+outside $H$. We also estimate the low spectrum in fixed spatial
+backgrounds. The initial test is a hypothesis at fixed bare
+parameters.
+\end{abstract}
+
+\section{The test and its consequences}
+
+Take a compact matrix group $G\subset U(d_0)$ with center $C$.
+On a periodic four-dimensional rectangular lattice use independent
+Haar probabilities on the positive links and plaquette weights
+\[
+ w(g)=\exp\{\beta(\operatorname{Re}\Tr g/d_0-1)\},
+ \qquad \beta\ge0 .
+\]
+All periods are integers at least three. Hold $G$, its representation
+and $\beta$ fixed when varying the periods. For $\theta\in C^6$,
+multiply the plaquette argument in each coordinate plane $ij$ by
+$\theta_{ij}$ at prescribed seam coordinates in both $i$ and $j$,
+for all values of the other coordinates. Use
+$\theta_{ji}=\theta_{ij}^{-1}$. Write $Z_\theta$ for the integral
+and $Z_0$ for the ordinary integral. We use $1$ for a group
+identity and $0$ for a list of identities.
+
+For a finite subgroup $D\le C$ put
+\begin{equation}\label{eq:test}
+ \cZ_D=|D|^{-3}\sum_{\theta\in D^6}Z_\theta,\qquad
+ I_D(t)=\frac{\cZ_D(t,\cl{2t}3)^2}{\cZ_D(\cl{2t}4)} ,
+\end{equation}
+where $\cl vk$ denotes $k$ copies of $v$. Call $D$ successful
+if $I_D(t)\le51/50$ for some integer $t\ge3$. Throughout suppose
+\begin{equation}\label{eq:input}
+ I_A(T)\le51/50,\qquad T\in\N,\quad T\ge3,
+ \qquad m=|A|,\quad h=m^3,\quad Z=\cZ_A .
+\end{equation}
+We allow $A=\{1\}$. All integrals over compact groups below
+use Haar probability. Sums over elements of $A$ have counting
+measure unless a divisor is displayed.
+
+\begin{theorem}\label{thm:split}
+There is a unique closed subgroup $H\le C$ for which the following
+twist limit holds. On the cube of side $N\ge6144T$, uniformly in
+$\theta\in C^6$,
+\begin{equation}\label{eq:main}
+ \left|\frac{Z_\theta}{Z_0}-\one_{H^6}(\theta)\right|
+ \le \eps_N,\qquad \eps_N=\exp(-N^2/(3T^2)).
+\end{equation}
+Multiplication gives a topological group isomorphism
+$A\times H\longrightarrow C$. Write $\pi_A$ for the projection
+onto $A$ along $H$. For every finite subgroup $D\le C$,
+\begin{equation}\label{eq:classification}
+ \lim_{t\to\infty} I_D(t)
+       =\big([A:\pi_A(D)]\,|D\cap H|\big)^3 .
+\end{equation}
+In particular $D$ is successful if and only if it is a complement
+of $H$ in $C$. In this case it passes the test at every sufficiently
+large integer length.
+\end{theorem}
+
+For instance if $C$ is cyclic of order $q$, a subgroup of order
+$m$ can succeed only if $\gcd(m,q/m)=1$. For a connected center
+only the trivial finite subgroup can succeed. In a product of two
+sign groups a given subgroup $H$ of order two has two different
+complements. The example in \cite[Section 7]{vortex} supplies
+a successful subgroup of order two in such a group.
+
+\begin{theorem}\label{thm:loops}
+In the ordinary periodic local limit, for all positive integer
+sides $r,t$,
+\begin{align}
+ 0&\le\langle W_\rho(r,t)\rangle\le e^{-rt/(3T^2)}
+ &&\text{if $\rho$ has no nonzero $H$-fixed vector},\label{eq:wilson}\\
+ 0&<\langle D_c(r,t)\rangle\le e^{-rt/(3T^2)}
+ &&\text{if $c\in C\setminus H$}.\label{eq:disorder}
+\end{align}
+Here $W_\rho$ is the normalized trace around a coordinate rectangle
+in a finite-dimensional continuous unitary representation $\rho$.
+For a dual rectangle $D_c$ is the product of $w(cU_p)/w(U_p)$
+over the perpendicular plaquettes pierced by its squares.
+\end{theorem}
+
+In particular a Wilson probe with nontrivial scalar character on
+$H$ may have any character on $A$. Section~\ref{sec:band} gives
+the energy estimates, including a band of $h$ states on the
+ordinary spatial cube. We use the directional recurrence
+of \cite{purity}, the rotation of electric and magnetic twists
+of \cite{ir}, and the enlargement and loop arguments
+of \cite{vortex}. The new steps here concern the selection of
+characters at a single box, their propagation with a common
+normalization, and the recovery of an individual integral with
+six simultaneous twists. We give the estimates explicitly since
+a bound on the twists in $A^6$ alone would leave $H$ undetermined.
+
+\section{Positive traces and pressure estimates}\label{sec:pressure}
+
+\subsection{Conventions for the cuts}
+
+Choose any time axis of period $l$ and write a twist as $(B,E)$,
+with spatial components $B$ and mixed components $E$ oriented
+from time to space. The layer transfer at fixed $B$ is
+\[
+ K_B=V_B^{1/2}\mathcal C P_{\rm g}V_B^{1/2}.
+\]
+Here $V_B$ multiplies by the spatial plaquette weights,
+$P_{\rm g}$ averages vertex gauge transformations and $\mathcal C$
+is a product of link convolutions with kernel $w(xy^{-1})$.
+The latter kernel is positive semidefinite by the exponential
+series of a real Gram kernel. Both other factors commute with
+the gauge average. Thus $K_B$ is nonnegative self-adjoint and
+Hilbert--Schmidt, with a strictly positive bounded kernel.
+The action $U_E$ of multiplying the links crossing the three
+spatial cuts by their central elements commutes with $K_B$.
+Integration over time links and a change of variables at one
+time seam give, with the corresponding sign convention for $U_E$,
+\begin{equation}\label{eq:tr}
+ \begin{gathered}
+ Z(B,E;l)=\Tr U_E K_B^l>0,\qquad Z(l;\bs)=\Tr K^l,\\
+ K=\bigoplus_{B\in A^3} K_B\big|_{\operatorname{ran}\Pi_A},
+ \qquad \Pi_A=h^{-1}\sum_{a\in A^3}U_a .
+ \end{gathered}
+\end{equation}
+The three spatial periods are denoted by $\bs$. A central link
+change on a slab moves a seam without affecting the integral.
+See \cite[Section 2]{ir} for the layer calculation.
+
+The trace with a unitary insertion is bounded by that with
+the insertion removed. This deletes all mixed twists at once.
+Repeating in different directions gives $Z_\theta\le Z_0$.
+Sending $l$ to infinity at fixed $\bs$ gives
+$\|K_B\|\le\lambda=\|K_0\|$. The simple positive top eigenvector
+of $K_0$ is fixed by all cuts, by strict positivity of its kernel
+and uniqueness of the positive normalized vector. Thus $\lambda$
+is also the top of $K$. Thus $Z$ is a power sum in each
+direction, with each eigenvalue repeated according to its
+multiplicity and no extra prefactor. It is invariant under
+permutations of its lengths.
+
+\subsection{Doubling free periods with other periods held fixed}
+
+Write $F=\log Z$, $D(u;\bs)=2F(u;\bs)-F(2u;\bs)$ and
+$1+r(l;\bs)=Z(l;\bs)/\lambda^l$. We recall the bounds
+\begin{equation}\label{eq:maps}
+ \Phi(x)=\frac{x^2}{2-x^2},\qquad
+ \Psi(x)=\frac{4x+3x^2}{2-x^2},\qquad
+ x_2=1/50,\qquad x_{2s}=\Phi(\Psi^{\circ3}(x_s))
+\end{equation}
+for $s=2,4,8,\ldots$. If $e^{D(u;\bs)}-1\le x\le1$,
+doubling time costs at most $\Phi(x)$ in this quantity.
+Indeed for $p_i=\lambda_i^u$ the sum of $(p_i p_j)^2$ over
+$i<j$ is at most the square of the sum of $p_i p_j$, which
+gives $\sum p_i^4/(\sum p_i^2)^2\ge1-x^2/2$.
+
+With $k$ free directions and the remaining lengths $\bc$ fixed,
+$F$ divided by the product of the free lengths is nonincreasing
+in each free length by the monotonicity of sequence norms.
+For one other side initially $2u$, replace it by $v\in[2u,4u]$.
+Comparison of the pressures at $(u,v)$ and $(2u,v)$ with
+$(u,2u)$ and $(2u,4u)$, splitting at $(2u,2u)$, gives
+\[
+ D(u;v,\ldots)\le\frac{v}{4u}
+     \big(2D(u;2u,\ldots)+D(2u;2u,\ldots)\big).
+\]
+The new excess $e^D-1$ is thus at most $(v/(4u))\Psi(x)$,
+by convexity and $(1+x)^2(1+\Phi(x))-1=\Psi(x)$.
+
+On $[0,1/50]$ one has $\Psi^{\circ3}(x)\le9x$ and
+$\Phi(\Psi^{\circ3}(x))\le41x^2$. The ratios to $x$ and $x^2$
+are nondecreasing, so substitution at the right endpoint suffices.
+Enlarge up to three spatial sides and then double time, starting
+at \eqref{eq:input}. This gives the bound $x_s$ at time $sT/2$
+with all spatial sides $sT$. One can stop each spatial side at
+an arbitrary target at least $2T$ as soon as the next replacement
+would reach or exceed it. Just before the time doubling, using
+$\log(1+r)\le D$ at equal time and raising the sum of powers
+off one leading eigenvalue to a higher power, one obtains
+\begin{equation}\label{eq:thermal}
+ r(l;\bs)\le(9/41)^{l/u}e^{-\gamma l/T},\qquad
+ \gamma=\log(50/41),\quad u=2^jT,\quad j\ge0,\quad
+ l\ge u,\quad 2T\le s_i\le4u .
+\end{equation}
+Here $41x_{2u/T}\le(41/50)^{u/T}$. This is the stopped
+recurrence of \cite[Section 2]{purity}.
+
+Let $P_{\bc}$ be the infimum of $F$ divided by the product
+of the $k$ free periods, and let $\Delta_{\bc}$ be $F$ minus
+$P_{\bc}$ times that product. The lower bound $w\ge e^{-2\beta}$
+ensures finiteness. Increasing all free periods to infinity
+attains this pressure in the limit. For any free time direction,
+\begin{equation}\label{eq:pressure}
+ 0\le\log(1+r)\le\Delta_{\bc},\qquad
+ \Delta_{\bc}(v_1,\ldots,v_k)
+   \le\frac{\prod_i v_i}{(sT)^k}\Delta_{\bc}(\cl{sT}k)
+ \quad(v_i\ge sT).
+\end{equation}
+For the first bound send time alone to infinity at fixed other
+periods to compare $\log\lambda$ with the limiting bulk term.
+
+Take $2\le k\le4$ and integer $sT/2\ge3$. Suppose that at
+time $sT/2$ with $k-1$ other free periods $sT$ the inverse
+purity excess is at most $x$. For this step require
+\begin{equation}\label{eq:admissible}
+ 0\le\Psi^{\circ i}(x)<1\qquad(0\le i\le k-1).
+\end{equation}
+On this domain set
+\[
+ G_k(x)=\sum_{i=1}^k2^{-i}\Phi(\Psi^{\circ(i-1)}(x)),\qquad
+ J_k(x)=\Phi(\Psi^{\circ(k-1)}(x)).
+\]
+Doubling the free periods in turn gives
+\begin{equation}\label{eq:free}
+ \Delta_{\bc}(\cl{sT}k)\le G_k(x)+2^{-k}\Delta_{\bc}(\cl{2sT}k).
+\end{equation}
+At step $i$ the pressure drop times $(sT)^k$ is $2^{-i}$
+times the directional defect at time $sT$ after $i-1$ other
+doublings. Apply the transverse replacement bound $i-1$ times
+at time $sT/2$, then double time and use $\log(1+y)\le y$.
+The next input is at most $J_k(x)$. To iterate, check
+\eqref{eq:admissible} again at that input. For
+$0\le x\le1/50$ the bound $\Psi^{\circ3}(x)\le9x$ and
+$\Psi(y)\ge y$ on $[0,1]$ give the condition for every $k$
+above. Monotone ratios give $G_k(x)\le4.41x^2$ and
+$J_k(x)\le41x^2\le x$. The rescaled remainder tends to zero,
+so the full excess is at most $6x^2$, or $5x^2$ for $k=4$.
+
+Write $d_s=\Delta_{\varnothing}(\cl{sT}4)$.
+For $b=2$ freeze one period at $2T$ and let $g_2$ be the excess
+at three free periods $2T$. For $b=4,5,8,16,32$ freeze two
+periods at $bT$ and let $g_b$ be the excess at two free periods
+$\sigma_b T$, where $\sigma_5=4$ and $\sigma_b=b$ otherwise.
+We will use these upper bounds.
+\begin{center}
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+$b$ & 2 & 4 & 5 & 8 & 16 & 32\\
+\midrule
+$d_b$ & .001832 & .001146 & --- & .000421 & .0000526 & .000000777\\
+$g_b$ & .000750 & .000201 & .000524 & .0000782 & .0000103 & .000000155\\
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce the first row start at $d_{128}\le5x_{128}^2$
+and use \eqref{eq:free} backwards. For the second row the input
+is $x_{\sigma_b}$, except at $b=5$ where the two frozen periods
+require two successive maps $x\mapsto(5/8)\Psi(x)$ starting at
+$x_4$. The result is below $.026056$.
+Since $\Psi(.026056)<.054$ and $\Phi(.054)<1/50$,
+\eqref{eq:admissible} holds for $k=2$ and one application of
+$J_2$ returns below $1/50$. Use two steps of \eqref{eq:free}
+and the $6x^2$ bound at the resulting input. Finally
+$41x_{32}<e^{-.245\cdot16}$ gives
+\begin{equation}\label{eq:dlarge}
+ d_s\le e^{-.245s}/330\qquad(s\ge32\text{ dyadic})
+\end{equation}
+by squaring and $5/41^2<1/330$.
+
+\section{Selecting the characters}\label{sec:selection}
+
+Use the order $(x,y;u,v)$ for the periods, with distinguished
+plane $e=xy$ and opposite plane $f=uv$. We use the same letters
+for the axes. Write $c_e$ for a twist supported on $e$ with value
+$c$, and define
+\begin{equation}\label{eq:table}
+ R_\theta=\frac{Z_\theta}{h Z},\qquad
+ F_e(c,d)=\sum_{\substack{\omega\in A^6\\ \omega_e=1}}
+                   R_{\omega c_e d_f},\qquad c,d\in C .
+\end{equation}
+Thus $\sum_{a\in A}F_e(a,1)=1$. The $f$ component in the sum
+still runs over all of $A$. The two basic losses are
+\begin{equation}\label{eq:loss}
+ M_e=1-F_e(1,1),\qquad
+ E_f=1-\int_C\sum_{a\in A}F_e(a,d)\,\dd d .
+\end{equation}
+Equivalently $M_e$ is the probability of $\omega_e\ne1$ in the
+normalized $A$ sum. The quantity $E_f$ is the trace fraction lost
+by requiring invariance under the additional $C$ cut in plane $f$.
+Swapping $e,f$ gives $M_f,E_e$.
+
+\subsection{Two elementary propagation bounds}
+
+For $x$ or $y$ as time, $Z M_f$ is the power sum on the magnetic
+summands with the indicated component nonidentity, and $Z E_e$
+is the power sum on the orthogonal complement of the $C$ cut
+invariants in \eqref{eq:tr}. Both exclude the ordinary vacuum.
+Either loss $z$ therefore satisfies
+\begin{equation}\label{eq:seed}
+ 0\le z\le 1-\lambda^x/Z\le\log(1+r(x;y,u,v))
+     \le\Delta_{\bc}
+\end{equation}
+when $x$ is free. More generally, if $Zz$ is a sum of powers
+of nonnegative eigenvalues counted with multiplicity in each
+plane direction, and both directions are free, then
+\begin{equation}\label{eq:plane}
+ z(X,Y;u,v)\le(e^{\Delta_{\bc}}z(x,y;u,v))^{XY/(xy)},
+       \qquad X\ge x,\quad Y\ge y.
+\end{equation}
+Here $\Delta_{\bc}$ is taken at the starting box. Enlarge
+first $x$ and then $y$ using sequence norms on $Zz$. The
+bulk term cancels upon dividing by the new $Z$, since the
+product of free periods changes by the same factor.
+
+For a transverse period $l$ increased to $l'\ge l$, suppose
+$0\le z\le1$ and $Z(1-z)$ is a positive integral of power sums
+in that direction, with measures independent of $l$. For any
+integer $k>0$ with $l-k\ge3$ put $q=(l'-l)/k$. Then
+\begin{equation}\label{eq:trans}
+ z(l')\le (1+q)z(l)+q\log(1+r(l-k)).
+\end{equation}
+Indeed $\log(Z(1-z)/\lambda^l)$ is convex in $l$ by H\"older.
+Comparing slopes and using $1-z(l-k)\le1$ gives
+\[
+ (1-z(l'))(1+r(l'))\ge
+ \frac{((1-z(l))(1+r(l)))^{1+q}}{(1+r(l-k))^q}.
+\]
+Use monotonicity of $r$, $1-(1-z)^{1+q}\le(1+q)z$ and
+$1-e^{-b}\le b$ for $b\ge0$. For $z=M_f$ the retained
+trace in transverse time has just two mixed $A$ projections
+and a factor $1/m$, since the third mixed twist is fixed at
+identity. For $z=E_e$ the extra twist is now spatial, so
+the averaged trace is a positive integral. These observations
+give \eqref{eq:trans} for both losses.
+
+\subsection{Character traces and their normalization}
+
+For $\alpha\in\widehat A$, $\chi\in\widehat C$ put
+\begin{equation}\label{eq:fourier}
+ S_\alpha(d)=\sum_{a\in A}\overline{\alpha(a)}F_e(a,d),
+ \qquad p_\chi(d)=m\int_C\overline{\chi(c)}F_e(c,d)\,\dd c .
+\end{equation}
+With $x$ as time, $Z S_\alpha(d)$ and $Z p_\chi(d)$ are
+sector traces. The spatial backgrounds run through $A^3$
+translated by $d_f$. Two mixed components retain their
+$A$ projections, and the remaining cut is projected onto
+$\alpha$ for $A$ or onto $\chi$ for $C$. In the latter case
+\eqref{eq:table} has divisor $m^3$ and only two free mixed
+$A$ components. Multiplication by $m$ in \eqref{eq:fourier}
+leaves precisely the two averaging divisors. With $y$ as time
+the corresponding character is inverted.
+
+In particular $p_\chi(d)\ge0$ and
+\begin{equation}\label{eq:inv}
+ F_e(c,d)=m^{-1}\sum_\chi \chi(c)p_\chi(d),\qquad
+ S_\alpha(d)=\sum_{\chi|_A=\alpha}p_\chi(d).
+\end{equation}
+One can diagonalize the commuting cut action on each
+finite-dimensional positive eigenspace. The traces are finite,
+so the series converge absolutely, including for infinite $C$.
+With $u$ as time and $c$ fixed, the mixed $A$ averages project
+onto invariants and $d$ inserts a commuting unitary. Thus
+$F_e(c,d)$ is positive definite in $d$ and
+$0<F_e(c,d)\le F_e(c,1)$. Consequently
+\begin{equation}\label{eq:near}
+ 1-2M_e-2E_f\le S_\alpha(d)\le S_{\one}(d)\le1 .
+\end{equation}
+Indeed $1-S_{\one}(d)\le2E_f$ by expanding in characters
+of $d$, since each nonconstant term loses at most twice its
+weight. Also $S_{\one}(d)-S_\alpha(d)\le
+2\sum_{a\ne1}F_e(a,d)\le2M_e$. All these traces are real.
+
+\begin{lemma}\label{lem:select}
+On the box $(2T,2T;12T,12T)$, for every $\alpha$ and $d\in C$
+there is a unique extension $\chi_\alpha$ with
+$p_{\chi_\alpha}(d)>1-v_0$, where $v_0=.0271$.
+It is independent of $d$. The extensions form a subgroup
+$\Xi\le\widehat C$ mapping isomorphically onto $\widehat A$.
+\end{lemma}
+\begin{proof}
+Use time $x=2T$ and also $2x$, keeping $y,u,v$ fixed.
+At either time, enlarge the \emph{opposite} plane from
+$(2T,2T)$ to $(12T,12T)$. At the start the four-free-period
+excess is at most $2d_2$. By \eqref{eq:seed} and
+\eqref{eq:plane},
+\[
+ M_e,E_f\le\zeta=(2d_2 e^{2d_2})^{36}<10^{-80}
+\]
+at both times. In writing $d_2$ in this bound one may use
+the tabulated upper bound. At the shorter time freeze $y$
+alone. The free-period excess is at most $36g_2\le.027$.
+Writing $Z(x),Z(2x)$ for the two traces, this gives
+$Z(2x)/Z(x)^2\ge e^{-.054}$, since $Z(2x)\ge\lambda^{2x}$.
+
+In a fixed restriction class, squaring each sector trace at
+time $x$ includes all diagonal terms of the trace at time $2x$.
+Therefore, with $t_0=1-v_0$,
+\[
+ \sum_{\chi|_A=\alpha}p_\chi(d)^2
+ \ \ge\ \frac{Z(2x)}{Z(x)^2} S_\alpha(d;2x)
+ \ \ge\ (1-4\zeta)e^{-.054}
+ \ >\ t_0^2+(1-t_0)^2>\tfrac12 .
+\]
+The nonnegative entries sum to at most one. The largest is
+therefore above $1/2$, and if it were at most $t_0$ the sum
+of squares would be at most $t_0^2+(1-t_0)^2$. This proves
+existence and uniqueness for each $d$ separately.
+
+Since $F_e(c,d)>0$, the trivial coefficient $p_{\one}(d)$
+dominates all coefficients, so it too exceeds $t_0$.
+Pointwise $F_e(c,1)-F_e(c,d)\ge0$ gives
+\[
+ |p_\chi(1)-p_\chi(d)|\le p_{\one}(1)-p_{\one}(d)\le v_0 .
+\]
+Thus a selected character at $d=1$ still has weight greater
+than $1-2v_0$ at $d$, while every unselected character has
+weight at most $v_0$. This proves independence of $d$.
+
+Finally use the probability density $m F_e(c,1)/p_{\one}(1)$
+on $C$. The expectations of the selected characters are
+real and exceed $1-v_0$. For two of them $\chi,\psi$, apply
+$|1-\chi\psi|^2\le2|1-\chi|^2+2|1-\psi|^2$ pointwise.
+The expectation of their product exceeds $1-4v_0>.89$.
+An unselected character has expectation at most
+$v_0/(1-v_0)<.028$. Hence the selected finite set is closed
+under multiplication, proving the assertion.
+\end{proof}
+
+Set $H=\bigcap_{\chi\in\Xi}\ker\chi$. The evaluation map
+$C\to\widehat\Xi$ restricts to an isomorphism on $A$ by finite
+abelian duality and the lemma. Its kernel is $H$, so
+$C=A\times H$ topologically by compactness. In particular the
+characters trivial on $H$ are exactly $\Xi$. Rotating the
+starting box gives the same selection in every plane, since
+permutations only relabel twists and may invert the characters,
+which preserves the subgroup.
+
+\section{Propagation after the splitting}\label{sec:tube}
+
+We need an estimate uniform in the character and in the spatial
+shift, which can both change under a rotation. For $d\in H$ let
+\begin{align}
+ w_\alpha(d)&=S_\alpha(d)-p_{\chi_\alpha}(d),\nonumber\\
+ U(d)&=1-\int_H F_e(c,d)\,\dd c,\qquad
+ U=\int_H U(d)\,\dd d .\label{eq:U}
+\end{align}
+The trace $Z w_\alpha(d)$ projects onto the $\alpha$ sector
+orthogonal to the $H$-invariants on the specified cut. This
+is a power sum with multiplicities and no extra prefactor,
+as required in \eqref{eq:plane}.
+
+\begin{lemma}\label{lem:bridge}
+The quantity $U$ obeys \eqref{eq:trans} in both transverse
+directions. On every box,
+\begin{align}
+ 0\le w_\alpha(d)&\le2U(d)\le4U,\label{eq:point}\\
+ 0\le U-\frac1m\sum_{\alpha\in\widehat A}\int_H w_\alpha(d)\,\dd d
+   &=1-\int_H F_e(1,d)\,\dd d\le M_e+E_f.\label{eq:avg}
+\end{align}
+\end{lemma}
+\begin{proof}
+In transverse time the $c$ twist is spatial. Averaging $d$
+over $H$ adds an orthogonal cut projection to the existing
+mixed $A$ averages. Thus $Z(1-U)$ is a positive integral of
+power sums. We have $0<F_e(c,d)\le F_e(1,1)\le1$ by positivity
+in each direction. This verifies the hypotheses of \eqref{eq:trans}.
+
+Using $C=A\times H$ in \eqref{eq:fourier} gives
+\[
+ p_{\chi_\alpha}(d)=
+ \sum_{a\in A}\overline{\alpha(a)}
+                         \int_H F_e(ac,d)\,\dd c .
+\]
+The sum without the character is at most one by \eqref{eq:inv}
+or by the cut projection. The term at $a=1$ is $1-U(d)$,
+so $p_{\chi_\alpha}(d)\ge1-2U(d)$. Also $1-U(d)$ has
+nonnegative Fourier coefficients on $H$ and is at most one.
+Its constant coefficient is $1-U$, so $U(d)\le2U$.
+This proves \eqref{eq:point}. Average first over $\alpha$
+to get the equality in \eqref{eq:avg}. The mean of
+$S_{\one}(d)$ over $H$ equals $1-E_f$, by $A$ invariance
+in $d$ and the splitting. The omitted terms with $a\ne1$
+sum to at most $M_e$ at every $d$. This proves the last bound.
+\end{proof}
+
+\subsection{Five changes of size}
+
+For $a,L$ in units of $T$, use the box $(aT,aT;LT,LT)$
+and put $V(a,L)=\max(U,E_e,M_f)$ on it. Suppose
+$V(a,L)\le v_*$. Upon changing the plane sides to $bT$,
+$b\ge a$, the mean of $w_\alpha(d)$ over $\alpha,d$ is at most
+\begin{equation}\label{eq:meanpower}
+ \frac{(4v_*e^\Delta)^p}{4},\qquad
+ p=(b/a)^2,\qquad \Delta=\Delta_{\varnothing}(aT,aT,LT,LT).
+\end{equation}
+Indeed the initial mean is at most $v_*$ and the supremum
+at most $4v_*$, so the mean of the $p$-th powers is at most
+$(4v_*)^{p-1}v_*$. Apply \eqref{eq:plane} before averaging.
+The same bound holds separately for $E_e,M_f$ by direct
+enlargement. For the first step only, start instead with
+$v_*=v_0$ at $(a,L)=(2,12)$ and replace both $4$'s in
+\eqref{eq:meanpower} by $1$. Lemma~\ref{lem:select} gives
+$w_\alpha(d)\le v_0$ there and \eqref{eq:seed} gives
+$E_e,M_f\le36g_2\le v_0$. This first step needs no bound
+on the initial $U$.
+
+Here are all parameters up to $a=32$. The exits are strict
+upper bounds for $V(b,L')$. Each row uses the displayed
+exit of the preceding row.
+\begin{center}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$a$ & $b$ & $L$ & $L'$ & $k_1$ & $k_2$ & exit\\
+\midrule
+2 & 4 & 12 & 22 & 3 & 4 & $1.44\cdot10^{-5}$\\
+4 & 5 & 22 & 52 & 9 & 8 & $1.5\cdot10^{-6}$\\
+5 & 8 & 52 & 245 & 16 & 11 & $7\cdot10^{-12}$\\
+8 & 16 & 245 & 1225 & 61 & 28 & $5.2\cdot10^{-40}$\\
+16 & 32 & 1225 & 6144 & 264 & 120 & $2\cdot10^{-152}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the calculation bound $\Delta$ by
+$d_{\sigma_a}(aL/\sigma_a^2)^2$ using \eqref{eq:pressure}.
+To recover $U$ at $(bT,bT;LT,LT)$ add to \eqref{eq:meanpower}
+the following upper bound for $M_e+E_f$ from \eqref{eq:avg},
+\begin{equation}\label{eq:opposite}
+ 2(g_b e^{g_b})^{(L/\sigma_b)^2}.
+\end{equation}
+Indeed freeze the two periods $bT$ and apply \eqref{eq:seed}
+and \eqref{eq:plane} to the two free periods starting at
+$\sigma_b T$. This sum bounds all three losses in $V$.
+Now increase each transverse length to $L'T$ in turn, with
+$k=k_i T$ in \eqref{eq:trans}. For the other transverse length
+$DT$, where $D=L$ then $D=L'$, update the common bound $v$ by
+\begin{equation}\label{eq:update}
+ v\longmapsto (1+q)v+q
+       \big(e^{g_b D/\sigma_b}-1\big)^{(L-k_i)/\sigma_b},
+ \qquad q=(L'-L)/k_i .
+\end{equation}
+At time $\sigma_b T$ the excess in \eqref{eq:pressure} is at
+most $g_b D/\sigma_b$. Raise the thermal remainder to the power
+$(L-k_i)/\sigma_b\ge1$ to bound $r((L-k_i)T)$, then use
+$\log(1+r)\le r$. This explains both occurrences of $D$,
+which need different bounds even within the same row.
+
+\subsection{All later doublings}
+
+For dyadic $a\ge32$ put $L=6a^2$, $v_a=V(a,L)$.
+We claim
+\begin{equation}\label{eq:tube}
+ v_a e^{a^2/3}\le
+ \begin{cases}
+  1/(2a^2)&a\ge32,\\
+  10/a^4&a\ge64,\\
+  1/a^5&a\ge128 ,
+ \end{cases}
+\end{equation}
+where all applicable bounds hold. The last exit in the table
+gives $v_{32}e^{32^2/3}<1/2800$. Take $b=2a$, $L'=4L$,
+$k_1=k_2=2a$, hence $q=9a$. Use $d_{2a}$ in place of $g_b$
+in \eqref{eq:opposite} and \eqref{eq:update}, keeping all
+periods free. By \eqref{eq:dlarge},
+\[
+ \Delta\le36a^2 d_a<.044,\qquad
+ (d_{2a}e^{d_{2a}})^{9a^2}\le e^{-9a^2}.
+\]
+The error inside \eqref{eq:update} before multiplication by $q$
+is bounded in both steps by
+\[
+ (e^{12a d_{2a}}-1)^{3a-1}
+ \le\big((a/25)e^{-.49a}\big)^{3a-1}\le e^{-1.39a^2}.
+\]
+Indeed $12a d_{2a}\le.01$, $e^x-1\le1.01x$ on $[0,.01]$,
+and $\log(a/25)\le .02a$ by maximizing $\log(a/25)/a$.
+Since $1+q\le10a$, this gives
+\begin{equation}\label{eq:rec}
+ v_{2a}\le100a^2\big(64e^{.176}v_a^4+3e^{-1.39a^2}\big).
+\end{equation}
+Put $c_*=6400e^{.176}$ and $\nu=1.39-4/3$. To pass from
+the first bound of \eqref{eq:tube} to the second at $2a$,
+and then from the second to the third, use respectively
+\begin{align*}
+ c_* /(16a^2)+300a^6e^{-\nu a^2}&<10/16 &&(a\ge32),\\
+ c_*10^4/a^9+300a^7 e^{-\nu a^2}&<1/32 &&(a\ge64).
+\end{align*}
+Each left side decreases from its stated endpoint. The second
+bound implies the first, giving the induction.
+
+\subsection{Returning to large boxes}
+
+Set $n=N/T$ and choose dyadic $a\ge32$ by
+$6a^2\le n<24a^2$. Use the following classes of boxes.
+\begin{enumerate}[label=(\roman*)]
+ \item All periods equal $N$, with $N\ge6144T$.
+ \item All periods in $[N,2N]$, with $N\ge24576T$.
+ \item Three periods $N$ and one period in
+ $[N,2\lceil N^2/T\rceil]$, with $N\ge98304T$.
+\end{enumerate}
+\begin{proposition}\label{prop:boxes}
+For each of these boxes and every ordered pair of opposite planes,
+\begin{equation}\label{eq:small}
+ w_\alpha(d)\le\eta_N,\qquad M_e,E_e\le\eta_N/4,\qquad
+ \eta_N=2^{-36a^2}\eps_N <10^{-9}\eps_N
+\end{equation}
+for all $\alpha\in\widehat A$ and $d\in H$.
+\end{proposition}
+\begin{proof}
+Leave the distinguished plane at $aT,aT$. Increase the two
+transverse lengths from $LT=6a^2T$ to $D_1T,D_2T$ in this
+order, with $D_1\le D_2$. These numbers need not be integers
+in units of $T$ but the actual lengths are integers. Take
+$k=3a^2T$ in \eqref{eq:trans}. The other transverse period
+is always at most $48a^2T$, since in (iii) at most one period
+can exceed $N$. By \eqref{eq:pressure} at time $aT$ the
+common thermal error before multiplication by $q_i$ is at most
+\[
+ (e^{48a d_a}-1)^{3a}
+ \le\big((1.01\cdot48a/330)e^{-.245a}\big)^{3a}
+ \le e^{-.54a^2}.
+\]
+Here $48a d_a\le .01$ and $\log(1.01\cdot48a/330)\le a/16$
+by maximizing the ratio to $a$. Thus at the new box we have
+\begin{equation}\label{eq:last}
+ \begin{gathered}
+ \max(U,E_e,M_f)\le
+ B=(1+q_1)(1+q_2)(v_a+e^{-.54a^2}),\\
+ q_i=(D_i-L)/(3a^2),\qquad
+ \Delta\le d_a D_1D_2/a^2 .
+ \end{gathered}
+\end{equation}
+We verify $4B e^\Delta\le\tfrac12 e^{-a^2/3}$.
+
+For (i) at $a=32$ take $g=4$, and for (i),(ii) at $a\ge64$
+take $g=8$. Then $D_i\le gL$, $q_i\le2(g-1)$, and
+$\Delta\le(6g)^2 a^2d_a$ is bounded above by $p_*=.704$
+and $.0045$, respectively. The first bound of \eqref{eq:tube}
+suffices, since at the two starting values and hence above,
+\[
+ 4(2g-1)^2e^{p_*}
+     \big(1/(2a^2)+e^{-(.54-1/3)a^2}\big)<1/2 .
+\]
+For (iii), $a\ge128$, $D_1\le24a^2$ and $D_2\le1153a^4$
+by the rounding of the upper endpoint and $T\ge3$. Hence
+$1+q_1\le7$, $1+q_2\le387a^2$ and
+$\Delta\le27672a^4 d_a<.001$. Now the third bound gives
+\[
+ 4\cdot7\cdot387e^{.001}
+   \big(1/a^3+a^2e^{-(.54-1/3)a^2}\big)<1/2 .
+\]
+
+By \eqref{eq:point}, $w_\alpha(d)\le4B$, whereas $M_f,E_e\le B$.
+Apply \eqref{eq:plane} to each of these quantities on increasing
+the two remaining lengths to $X,Y\ge N$. The exponent
+$XY/(aT)^2$ is at least $36a^2$, and the exponential term
+becomes at most $\eps_N$. The extra divisor $4$ for $M_f,E_e$
+survives taking this power. Exchanging the roles of the planes
+gives \eqref{eq:small}.
+\end{proof}
+
+\section{All six twists}\label{sec:all}
+
+Fix one of the boxes in Proposition~\ref{prop:boxes} and write
+$\eta=\eta_N$. We first keep the normalization in \eqref{eq:table}.
+For any $\theta\in C^6$,
+\begin{equation}\label{eq:shift}
+ \sum_{\omega\in A^6}R_{\theta\omega}\le1 .
+\end{equation}
+Indeed, in any time direction the mixed $A$ sum inserts $\Pi_A$
+and a remaining unitary. Deleting that unitary increases the
+integral. Repeating for other time directions deletes the whole
+shift $\theta$. If the sum is restricted by $\omega_e\ne1$,
+the same deletion works for the two time axes outside $e$,
+since all the mixed $A$ sums are still complete. This leaves
+only the shift on $e$. The same reasoning holds with any
+restriction on $\omega_e$ alone.
+
+For $c,d\in H$, \eqref{eq:inv} and the trivial action of
+$\chi_\alpha$ on $H$ imply
+\[
+ 0\le F_e(1,d)-F_e(c,d)
+    \le\frac2m\sum_\alpha w_\alpha(d)\le2\eta .
+\]
+Also $F_e(1,1)-F_e(1,d)\le1-S_{\one}(d)\le2E_f$
+by the termwise inequality in $d$. Consequently
+\begin{equation}\label{eq:twoedges}
+ F_e(c,d)\ge1-\tfrac{11}4\eta,\qquad
+ F_e(c,1)\ge1-\tfrac94\eta .
+\end{equation}
+For $\theta\in H^6$ the shifted mass of $\omega_e\ne1$
+is therefore at most $9\eta/4$ by the restricted deletion
+and \eqref{eq:shift} at a single shift. In particular if
+$\vartheta\notin H^6$, decompose it as $\theta\omega$
+with $\theta\in H^6$ and $\omega\in A^6$ nonidentity.
+Selecting any $e$ with $\omega_e\ne1$ proves
+$R_\vartheta\le9\eta/4$. This bound also holds for the
+\emph{sum} over any subset of that shifted family with the
+same restriction.
+
+\begin{proposition}\label{prop:six}
+Uniformly on all three classes of boxes,
+\[
+ \begin{cases}
+  1-10^4\eta\le R_\theta\le1,&\theta\in H^6,\\
+  0<R_\theta\le3\eta,&\theta\notin H^6 .
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+When the nonidentity components of $\theta\in H^6$ are
+supported on two opposite planes $e,f$, the first estimate
+of \eqref{eq:twoedges} counts $\omega_e=1$. Discard the
+five possible events $\omega_i\ne1$ for $i\ne e$ at cost
+at most $5\cdot9\eta/4$. Thus $1-R_\theta\le14\eta$.
+This includes the cases of at most one nonidentity component.
+
+View the six planes as edges on the four coordinate vertices.
+If the support has maximum degree $d\ge2$, take a vertex of
+that degree as time. Delete the $d$ mixed shifts to give
+$\theta'$, and restore just the shift on edge $i$ to obtain
+$\theta^{(i)}$. In the fixed spatial background the commuting
+unitaries diagonalize on each positive eigenspace of the
+transfer. For phases $z_i$, telescoping and Cauchy--Schwarz
+give $1-\operatorname{Re}\prod z_i
+\le d\sum_i(1-\operatorname{Re}z_i)$. Summing with the
+nonnegative trace weights gives
+\[
+ R_{\theta'}-R_\theta
+    \le d\sum_i (R_{\theta'}-R_{\theta^{(i)}}),\qquad
+ 1-R_\theta\le d\sum_i (1-R_{\theta^{(i)}}),
+\]
+where the second inequality uses $R_{\theta'}\le1$.
+Each new support has $d-1$ fewer edges. For sizes $0$ through
+$6$ successive valid coefficients of $\eta$ are
+\[
+ 14,\quad14,\quad56,\quad224,\quad896,\quad2016,\quad8064 .
+\]
+Indeed use the previous coefficient at size $s-d+1$ times
+$d^2$, observing that $s=5,6$ forces $d=3$. The support with
+maximum degree at most one was treated first. This proves the
+claim, together with the bound outside $H^6$ above.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:split}]
+The splitting was obtained in Section~\ref{sec:selection}.
+Divide the proposition by $R_0$, using also $Z_\theta\le Z_0$.
+Since $\eta<10^{-9}\eps_N$, this gives \eqref{eq:main}.
+Testing one component at a time shows uniqueness of $H$.
+
+For a fixed finite subgroup $D$ the proposition gives, as
+$N\to\infty$ in the second class of boxes,
+\[
+ \frac{\cZ_D}{Z}
+ \longrightarrow \frac{m^3}{|D|^3}|D\cap H|^6
+ =\big([A:\pi_A(D)]\,|D\cap H|\big)^3.
+\]
+Use $|\pi_A(D)|=|D|/|D\cap H|$. Both boxes of
+\eqref{eq:test} lie in that class with $N=t$ for large $t$.
+Moreover $I_A(t)\to1$ by \eqref{eq:thermal} at times $t,2t$
+on the same spatial cube of side $2t$. This gives
+\eqref{eq:classification}. The limit equals one exactly when
+$\pi_A$ maps $D$ bijectively onto $A$, which is the complement
+condition. Conversely any successful $D$, even if it first
+passes at a different length, has $I_D(t)\to1$ by the same
+directional recurrence with $D$ as input.
+\end{proof}
+
+\section{The ordinary band and fixed spatial twists}\label{sec:band}
+
+Use a spatial cube of side $N$ and a fixed $B\in C^3$.
+Energies are $-\log(\nu/\lambda)$ for eigenvalues $\nu$ of
+$K_B$, relative to the ordinary top $\lambda=\|K_0\|$,
+with zero eigenvalues assigned infinite energy. For
+$\alpha\in\widehat{A^3}$ let $P_\alpha$ be its cut projection,
+and let $\Pi_H=\int_{H^3}U_c\,\dd c$.
+
+\begin{theorem}\label{thm:band}
+For $N\ge6144T$, if $B\notin H^3$ all energies are at least
+$N/(3T^2)$. For $B\in H^3$ the same lower bound holds on
+the orthogonal complement of the $H^3$-invariants.
+For $N\ge98304T$ and $B\in H^3$ there is exactly one energy,
+counting multiplicity, below $\gamma/T$ in each $A^3$ character
+space. Its vector is $H^3$-invariant and its energy is at most
+\begin{equation}\label{eq:width}
+ \frac{T}{2N^2}\exp(-N^2/(3T^2)).
+\end{equation}
+Every other energy in that character space is at least
+$\gamma/T+(\log20)/N$.
+\end{theorem}
+\begin{proof}
+Use time $l=N$ or, in the larger size range,
+$l=2\lceil N^2/T\rceil$. Normalize by $Z=Z(l;\cl N3)$.
+For $c\in H^3$,
+\begin{equation}\label{eq:project}
+ \frac{\Tr P_\alpha U_c K_B^l}{Z}
+    =\sum_{a\in A^3}\overline{\alpha(a)} R_{(B,ac)} .
+\end{equation}
+For $B\in H^3$ the term at $a=0$ differs from one by at
+most $10^4\eta_N$. The sum of the absolute values of all
+other terms is at most $10^4\eta_N$ by \eqref{eq:shift}.
+Thus the left side is within $2\cdot10^4\eta_N$ of one.
+When $B\notin H^3$, write $B$ as an $H^3$ component times
+a nonidentity $A^3$ component. The whole sum of absolute
+values is at most $3\eta_N$ by the restricted deletion
+following \eqref{eq:twoedges}. In all cases
+$0\le\Tr P_\alpha K_B^l/Z\le1$ by \eqref{eq:shift}.
+
+At $l=N$ subtract the $H^3$ average of \eqref{eq:project}
+from its value at $c=0$. For $B\in H^3$ this bounds the
+noninvariant trace fraction by $4\cdot10^4\eta_N$.
+Since $Z/\lambda^N\le2$ by \eqref{eq:thermal}, every eigenvalue
+in the indicated spaces satisfies $(\nu/\lambda)^N\le\eps_N$.
+For $B\notin H^3$ the same conclusion holds on the entire
+space by the bound at $c=0$. This proves both large energy
+bounds without a factor depending on the number of sectors.
+
+Now take $B\in H^3$ and $l=2\lceil N^2/T\rceil$.
+In the range of $P_\alpha\Pi_H$ write
+$y_j=(\nu_j/\lambda)^{l/2}$ in descending order and
+$u_*=\sqrt{\eps_N}$. We have
+\[
+ \sum_j y_j^2\ge1-.01u_*^2,\qquad
+ \sum_j y_j\le1+.1u_* .
+\]
+For the first inequality use the averaged \eqref{eq:project}
+and $Z(l)\ge\lambda^l$. For the second use
+$\Tr P_\alpha K_B^{l/2}\le Z(l/2)$, valid by
+\eqref{eq:shift} at every time, and \eqref{eq:thermal}.
+Indeed $\gamma>.19$ and $e^{-(.19-1/6)(N/T)^2}<1/10$.
+Thus $y_0\ge(\sum y_j^2)/(\sum y_j)\ge1-u_*/5$ and
+$\sum_{j>0}y_j\le.3u_*$. Subtracting the tail squares gives
+$y_0^2\ge1-.1\eps_N$. Since $-\log(1-.1z)\le z$ for
+$0\le z\le1$, the first energy is at most $\eps_N/l$.
+
+Finally $\Tr P_\alpha K_B^N/\lambda^N
+\le1+(9/41)^2 e^{-\gamma N/T}$ by \eqref{eq:thermal} with
+$2u\le N<4u$. The leading state contributes at least
+$1-\eps_N$, since $N\le l$. As $\gamma<.20$,
+$\eps_N<.001e^{-\gamma N/T}$ and
+$(9/41)^2+.001<1/20$. The remaining trace in the entire
+$P_\alpha$ space is below $e^{-\gamma N/T}/20$, proving
+the stated separation and multiplicity.
+\end{proof}
+
+\section{Rectangles in the ordinary theory}\label{sec:loops}
+
+\begin{proof}[Proof of Theorem~\ref{thm:loops}]
+We use the common local limit of ordinary periodic boxes under
+\eqref{eq:input}, proved in \cite[Section 6]{vortex}. It suffices
+to work on cubes and then let $N$ tend to infinity at fixed
+$r,t$. We specify the cut projection in the ordinary measure
+because a path in $\rho$ can carry nontrivial $A$ charge.
+
+Write $d=\dim\rho$ and suppose $2r\le N$, $t<N$. For the
+loop plane $e=xy$ define
+\begin{equation}\label{eq:ordinary}
+ z_H=1-\int_H\frac{Z_{c_e}}{Z_0}\,\dd c .
+\end{equation}
+With $x$ as time this is the trace fraction of $K_0^N$
+outside the invariants of the single $H$ cut normal to $y$.
+It is at most $\eps_N$ by \eqref{eq:main}. No other cut
+projection is imposed.
+
+For clarity we give the two transfer steps from
+\cite[Section 5]{vortex} in these conventions. Take $y$ as
+time and insert two sources at the endpoints $-,+$ of the
+straight $x$ path. Use matrix-valued functions with fiber norm
+$(\Tr F^*F/d)^{1/2}$. Replace $P_{\rm g}$ in $K_0$ by the
+average of
+\[
+ F(U)\longmapsto\rho(g_-)^{-1}F(g\cdot U)\rho(g_+),\qquad
+ (g\cdot U)_{ab}=g_a U_{ab}g_b^{-1}.
+\]
+The new projection commutes with the convolution and spatial
+weights, so the transfer $K_{\rm s}$ is positive.
+Multiplying a scalar function by the spatial path matrix defines
+an isometry $\mathcal D$ into this matrix space. Let $p_\pm$
+be the two normalized traces along the full $y$ circles.
+Integrating the time links gives
+\[
+ Z_0\,\E_0 W_\rho=\Tr K_0^{N-t}\mathcal D^* K_{\rm s}^t\mathcal D,
+ \qquad
+ \Tr K_{\rm s}^N=d^2 Z_0\,\E_0\,p_-\overline p_+ .
+\]
+The left and right color actions in each time step carry the
+endpoint time links in opposite orientations. Pairing the two
+path matrices in the fiber norm gives a single normalized
+trace. Closing the two source indices independently gives
+two unnormalized traces, accounting for $d^2$.
+
+In eigenbases of the two transfers the first expression is a
+nonnegative sum with coefficients $|\mathcal D_{ji}|^2$,
+whose row and column sums are at most one. Weighted H\"older
+therefore gives $0\le\E_0 W_\rho\le(\Tr K_{\rm s}^N/Z_0)^{t/N}$.
+Rotate to $x$ as time. The two closed lines now give multiplication
+by $p$ and its complex conjugate at separation $r$ in an ordinary
+trace. Write $Q_H$ for the single cut projection of
+\eqref{eq:ordinary}. Since the closed path crosses that cut
+once and $\int_H\rho(c)\,\dd c=0$, one has $Q_H p Q_H=0$.
+Split the trace in a joint eigenbasis of the transfer and $Q_H$.
+When the state on the interval of length $N-r$ is invariant,
+the other state must be noninvariant. Otherwise the first state
+already lies in the complement. Multiplication by $p$ is a
+contraction. Applying the same weighted H\"older bound to
+these two sums gives
+\[
+ \E_0\,p_-\overline p_+\le z_H^{r/N}+z_H^{1-r/N}
+       \le2z_H^{r/N},\qquad
+ 0\le\E_0 W_\rho\le(2d^2)^{t/N} \eps_N^{rt/N^2}.
+\]
+This proves \eqref{eq:wilson} in the limit.
+
+For a disorder rectangle in the dual $xy$ plane let $Z_{r,t}^c$
+be the integral with the corresponding perpendicular plaquettes
+twisted. Use $y$ as time. Only the spatial weight $V$ changes,
+on $t$ consecutive slices. With $Q=\mathcal C P_{\rm g}$, the
+trace of the cyclic product of the positive layer operators
+$Q^{1/2}VQ^{1/2}$ equals the required integral. Indeed start
+with the cyclic product of $VQ$ and move half a convolution
+around the trace, justified by the remaining Hilbert--Schmidt
+factors for $N\ge3$. Trace H\"older with exponent $N$ for
+each layer gives
+\[
+ Z_{r,t}^c\le Z_0^{1-t/N}(Z_{r,N}^c)^{t/N}.
+\]
+Repeat with $x$ as time to get
+$Z_{r,t}^c/Z_0\le(Z_{N,N}^c/Z_0)^{rt/N^2}$.
+The last twist covers a full sheet in the plane complementary
+to $xy$. If $c\notin H$, its ratio is at most $\eps_N$ by
+\eqref{eq:main}. Each local weight ratio is at least
+$e^{-2\beta}$, giving strict positivity at fixed $r,t$ as
+well. This proves \eqref{eq:disorder}.
+\end{proof}
+
+\newpage
+\section{Examples and scope}
+
+\paragraph{An excluded subgroup.}
+For $G=\mathrm{SU}(4)$ the center consists of scalar fourth
+roots of unity, and the subgroup of order two cannot pass at
+any coupling or size. Indeed the center is cyclic and its only
+subgroup of order two would have to be its own complement.
+The theorem does not say whether the trivial or full subgroup
+passes at a particular coupling. More generally, in a finite
+cyclic center a successful subgroup must include either all or
+none of each primary factor.
+
+\paragraph{Additional symmetries.}
+If a continuous automorphism of $G$ preserves the plaquette
+weight, it preserves $H$. Apply it to every link and change
+variables in the integral. The ratios in \eqref{eq:main} agree
+for a twist and its image, so the limiting indicators agree.
+For example, let $G$ be the product of two sign groups in the
+direct sum of its three nontrivial one-dimensional
+representations. The trace is unchanged by every permutation
+of these three characters induced by a group automorphism.
+These automorphisms are transitive on the three nonidentity
+elements, so $H$ must be trivial or all of $G$. No subgroup
+of order two can pass. The different multiplicities in the
+example of \cite{vortex} do not have this symmetry.
+
+\subsection{Checks and scope}
+
+The script \path{checks/split/check_bounds.py} uses rational
+bounds for the tables, the separation in Lemma~\ref{lem:select},
+and the endpoint inequalities for the inductions. It halves
+the argument of the exponential down to $[0,1]$, takes terms
+through degree $42$ and bounds the tail by the next term times
+$(1-x/44)^{-1}$. Squaring back uses outward rounding.
+For rational powers a grid upper bound is determined by
+integer comparisons. The script \path{checks/split/check_structure.py}
+tests projection factors, shifted sums and counting identities
+on finite groups. These are checks of arithmetic and algebraic
+conventions. The analytic inequalities, the group selection
+argument and the local limit require separate proofs.
+
+All conclusions are conditional on a finite-box test for the
+same bare parameters. We have no proof of such a test at
+bounded physical size along an interacting continuum trajectory.
+The area estimates concern lattice observables and do not
+construct renormalized continuum loops or settle the
+Yang--Mills existence and mass gap problem.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{purity} Companion note,
+\href{https://github.com/DrEli7/yang-mills-lattice-notes/blob/18351fe44cc367ed89c6f04cd7cbbfc1679e993f/notes/purity.tex}{A four-dimensional mass-gap criterion from two periodic
+partition functions}, research draft.
+\bibitem{ir} Companion note,
+\href{https://github.com/DrEli7/yang-mills-lattice-notes/blob/18351fe44cc367ed89c6f04cd7cbbfc1679e993f/notes/infrared.tex}{From twisted lattice partition functions to a gap for local
+fields}, research draft.
+\bibitem{vortex} Companion note,
+\href{https://github.com/DrEli7/yang-mills-lattice-notes/blob/18351fe44cc367ed89c6f04cd7cbbfc1679e993f/notes/vortex.tex}{An area law from a four-dimensional transfer-matrix test},
+research draft. See also its references for the tube argument
+of Sussman and Alp\"oge and the twist inequalities of
+Tomboulis--Yaffe and Kanazawa.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,685 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\tv}{\mathrm{TV}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\arsinh}{arsinh}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{How reflection positivity locates a small mass shell}{A small mass shell}
+
+\begin{abstract}
+We study the support of the joint transfer spectrum on a lattice
+with coordinate and diagonal reflection positivity. In lattice
+units let $m$ be the infimum of the strictly positive energies.
+For small $m>0$ and bounded $|p|/m$ we find spectral points within
+$O(m^3(1+|\log m|)^d)$ of the relativistic mass shell, with
+the constant depending on dimension and on the allowed momentum
+range. The result extends to sums of two shell points even for
+mixtures. If $m=0$, the whole Euclidean forward cone, reduced
+modulo spatial periods, is in the joint spectrum. We propagate the
+analyticity implied by a missing spectral rectangle along a
+boundary of a product of two complex strips. The estimates concern
+supports and give no lower bound on the spectral weights of
+any chosen local field. The argument does not decide whether
+a given Wilson Gibbs state has a positive gap.
+\end{abstract}
+
+\section{The problem and the claims}
+
+Use the full wall assumptions of \cite{cone,bands}. In dimension
+$1+d$, $d\ge 1$, a translation-invariant lattice probability law
+on $\Z^{1+d}$ has a unital algebra of bounded local tests, closed
+under complex conjugation, products and the lattice symmetries
+below. Supports are finite. The law is reflection invariant
+and reflection positive across every wall
+\[
+   z_i=k,\qquad z_i=k+\tfrac12,\qquad z_i\pm z_j=k
+                  \quad(i\ne j,\ k\in\Z).
+\]
+Thus $\E[\overline{\Theta F} F]\ge0$ for tests supported in a
+closed half-space with $\Theta$ the pullback by the reflection
+in its boundary. An example is a periodic infinite-volume Wilson
+Gibbs state under the hypotheses of \cite[Theorem 1.1]{slab}.
+This use of periodicity imposes no finite period on the
+configuration itself.
+
+In the Hilbert space of reflection in time zero, let $T$ be the
+one-step time contraction and let $U$ be the commuting spatial
+translations. Their joint spectrum $\cK$ is in
+$[0,1]\times\T^d$, $\T=\R/(2\pi\Z)$. Use
+\[
+ \cS=\{(E,p):0\le E<\infty,\ (e^{-E},p)\in\cK\},\qquad
+ m=\inf\{E>0:(E,p)\in\cS\},
+\]
+with $\inf\varnothing=+\infty$. The definition omits the entire
+fixed space. Use representatives in $[-\pi,\pi)$ for Euclidean
+norms $|p|$ and use the torus distance in distances to sets.
+In particular $(0,0)$ belongs to $\cS$.
+For $x\in\R^d$ write
+\[
+               h(x)=(\sqrt{1+|x|^2},x),\qquad
+               L(s)=1+|\log s|\quad(s>0).
+\]
+
+\begin{theorem}\label{th:main}
+Fix $M<\infty$. For all sufficiently small $m>0$,
+$k\in\{1,2\}$ and $|x_i|\le M$,
+\begin{equation}\label{eq:claim}
+        \dist\left(m\sum_{i=1}^k h(x_i),\cS\right)
+                              \le C_{M,d} m^3 L(m)^d .
+\end{equation}
+The threshold depends only on $M,d$. If $m=0$ then
+\begin{equation}\label{eq:massless}
+       \{(E,p): |p|\le E<\infty\}\subset\cS .
+\end{equation}
+Neither assertion requires ergodicity.
+\end{theorem}
+
+\begin{corollary}\label{cor:limit}
+Consider any such laws at spacings $\ell\downarrow0$ with
+$m/\ell\to\mu<\infty$. Each of the following points is a
+limit along the full sequence of spectral points in physical
+units $(E/\ell,p/\ell)$,
+\begin{equation}\label{eq:range}
+  (e,q),\qquad q\in\R^d,\qquad
+  e=\sqrt{\mu^2+|q|^2}\quad\text{or}\quad
+  e\ge\sqrt{4\mu^2+|q|^2}.
+\end{equation}
+For $\mu=0$ these are exactly all finite limit points.
+\end{corollary}
+
+These are statements about sets before reconstructing a continuum
+theory. A point may disappear from the support of every limiting
+local spectral measure. The term \emph{shell} imposes
+no pole, eigenvalue, multiplicity or particle interpretation.
+We do not prove a positive lower bound for $m/\ell$.
+
+\paragraph{Inputs from the companion papers.}
+We recall exactly where the previous bounds enter. The direct
+lower estimate of \cite[Theorem 1.1]{bands} says
+\begin{equation}\label{eq:outer}
+         E^2+C_d E^4\ge m^2+|p|^2\qquad(0<E\le E_d).
+\end{equation}
+If $m=0$, \cite[Theorem 1.3]{bands} gives a sequence of positive
+spectral points tending to zero with $p/E\to e_1$, the first
+spatial basis vector. We use the same paper for a two-variable
+continuation and for adding spectral points. The component
+estimate, the separation of the two frequency preimages and
+the background on lattice rotations are in \cite{cone}. We
+give the propagation argument in detail since analytic
+continuation at fixed momentum alone would not justify it.
+
+\section{A product of two strips}\label{sec:product}
+
+Write $(p,q)$ for momenta in a chosen spatial direction $x$ and
+the remaining $d-1$ directions, so that $p$ is scalar through
+the end of Section~3. Fix a Borel set $Q$ of transverse momenta.
+Take the one-point space when $d=1$. Suppose
+\begin{equation}\label{eq:gap}
+    \text{the joint projection on }
+     \{0<E<a,\ q\in Q\}\text{ vanishes},\qquad 0<a\le 1/2 .
+\end{equation}
+The same bound with $x$ as time holds by coordinate interchange.
+For $A,B$ in the local test algebra use the Euclidean spectral
+measure of $\E[\overline A\,\tau_y B]$, with Fourier characters
+$e^{\ii k\cdot y}$. Remove its atom at the origin, restrict to
+$q\in Q$ and integrate out $q$. The remaining frequencies are
+$(\omega,p)$, where $\omega$ is the real time frequency.
+Average this measure with its translate by $(\pi,\pi)$.
+The average is the pullback of the density in the two diagonal
+variables $\omega+p,\omega-p$ with normalized Haar conventions.
+Indeed the map has two preimages at every point.
+
+Take $A=\Theta_t F$, $B=F$ with $F$ a positive-time local test,
+where $\Theta_t$ reflects in time zero. Denote the averaged
+density by $H_F$. Here are two descriptions of the same function.
+
+\begin{enumerate}[label=(\roman*)]
+\item In $\omega$ it has a continuation with values in the
+finite measures on real $p$. In the upper half-plane near the
+imaginary axis the only possible singular term is
+\begin{equation}\label{eq:res}
+          \frac12\int\frac{1}{1-\lambda e^{-\ii\omega}}\,
+                     \dd\rho_F(\lambda,p).
+\end{equation}
+Here $\rho_F$ is the positive joint measure of $[F]$, restricted
+to $Q$ with the fixed part removed, then projected off $q$.
+The notation means integration over $\lambda$ only. The other
+preimage has denominator $1+\lambda e^{-\ii\omega}$ and its
+$p$ variable is shifted by $\pi$. Negative Fourier tails are
+holomorphic in the upper half-plane. These facts follow
+by summing the two tails in \cite[Lemma 2.1]{bands}. In a small
+complex disk centered at $\omega=\ii y$, $y>0$, a missing
+interval about $y$ in $\rho_F$ on a real $p$ interval therefore
+gives a measure-valued holomorphic extension there. On smaller
+closed disks the total variation is bounded.
+
+Conversely if the germ continues across the segment
+$\omega=\ii y$, $0\le y<c$, locally uniformly on an open
+real momentum interval, $\rho_F$ vanishes there for $0<E<c$.
+Test against indicators of smaller intervals and use Stieltjes
+inversion, as in \cite[Lemma 4.1]{cone} and
+\cite[Section 2]{bands}. Continuation must start at the real
+axis. It is the agreement of the two boundary values that
+excludes a measure, including an atom.
+\item Put $s=\pi/4$ and
+\begin{equation}\label{eq:z}
+ D=4\artanh(\tanh(a/2)/\sqrt 2),\qquad
+ b=\tanh(D/2),\qquad Z(w)=2\arctan(b\sinh w).
+\end{equation}
+Use the branch real on the real axis. By
+\cite[Lemma 2.2 and Proposition 3.1]{bands}, the two diagonal
+directions have lower bound $D$ and their density is holomorphic
+at $(Z(w_+),Z(w_-))$ for $|\Im w_+|+|\Im w_-|<\pi/2$.
+Set $w_\pm=v\pm u$. The latter domain is exactly the product
+\begin{equation}\label{eq:strip}
+                         |\Im u|<s,\qquad |\Im v|<s .
+\end{equation}
+Use scaled frequency variables
+\begin{equation}\label{eq:map}
+ (\Omega,P)=\Phi_a(u,v)=
+ \left(\frac{Z(v+u)+Z(v-u)}{2a},
+       \frac{Z(v+u)-Z(v-u)}{2a}\right).
+\end{equation}
+Thus $G_F(u,v)=H_F(a\Omega,aP)$ is holomorphic on
+\eqref{eq:strip}. We compose densities as functions here.
+The change of measure in real $P$ contributes just a
+constant when comparing with (i).
+\end{enumerate}
+
+For the second description the removal of the fixed part is
+important. In \cite[Lemma 2.1]{bands} the atom at the Euclidean
+origin accounts for all the removed mass, also after projection
+onto a diagonal direction.
+
+\subsection{Real momenta at the edge of the strips}
+
+In the rest of this paper all quantitative statements for bounded
+scaled momenta are uniform for sufficiently small $a$, independent
+of the state, $Q$ and $F$. Bounds for the \emph{size} of a
+holomorphic function may depend on all these data. Only radii
+and exponential rates in orders of Taylor series need to be
+uniform.
+
+\begin{lemma}\label{lem:chart}
+Fix $M<\infty$. For real $|P|\le M+1$ there is a function
+$e_a(P)$ with
+\begin{equation}\label{eq:e}
+                  e_a(P)=\sqrt{1+P^2}+O_M(a^2).
+\end{equation}
+There is a continuous curve
+$(u,v)=(u_a(P,y),\ii y)$, $0\le y\le s$, mapped to $(\ii Y,P)$,
+where $Y$ increases strictly from $0$ to $e_a(P)$. The real
+$u$ stays in a fixed compact interval. The map and its local
+inverses have uniformly bounded first derivatives on complex
+neighborhoods of fixed size along these curves. At depth
+$\ell$ below the endpoint, for $0<\ell<\ell_M$, the germ
+$H_F(a\Omega,aP)$ is holomorphic in a complex bidisk of
+radius $c_M\ell$ about $(\ii(e_a(P)-\ell),P)$.
+\end{lemma}
+
+\begin{proof}
+On each fixed compact set of $(u,v)$, for sufficiently small $a$
+the formula for $\Phi_a$ is holomorphic even across the indicated
+boundary. Since $b=a/\sqrt2+O(a^3)$, at $(u,\ii y)$ its two
+coordinates are $\ii Y$ and $P$ with
+\begin{equation}\label{eq:boost}
+ (Y,P)=\sqrt2\,(\sin y\cosh u,\cos y\sinh u)+O_M(a^2)
+\end{equation}
+uniformly with two derivatives on any of the required compacts.
+Reality is exact by oddness and conjugation of $Z$.
+On $0\le y\le s$ the limiting $P_u$ is at least one. The
+limiting determinant in $(y,u)$ is
+$2(\cos^2 y\cosh^2 u+\sin^2 y\sinh^2 u)\ge1$. Choose
+a large compact $u$ interval whose endpoint values bracket all
+$P$ in question with a margin at all $y$. The derivative bounds
+and a positive determinant persist. Solve for $u$ at fixed $P$.
+Then $\dd Y/\dd y$ is the determinant divided by $P_u$, bounded
+above and bounded away from zero. At $y=s$ this proves
+\eqref{eq:e}. The complex determinant differs from the real one
+by a fixed factor of modulus one. Uniform local inversion follows
+from the bounded inverse derivative matrices and the uniform
+second derivative bound, for example by contraction after applying
+the inverse linear part. A depth $\ell$ in $Y$ stays at least
+$c\ell$ from the boundary in $v$. Local inversion and
+\eqref{eq:strip} now give the last claim.
+\end{proof}
+
+Along any shortened segment the continuation is locally joint
+in $(\Omega,P)$, starting at the real germ. In particular by
+(i), in the portion $|P|<M+1$, the restricted joint projection
+vanishes on $0<E/a<e_a(P)$. To spell this out, take a compact
+vertical segment ending strictly below $e_a(P)$, shrink the real
+momentum interval around $P$ and cover the segment by finitely many
+inverse charts. They agree successively by continuation, also
+for nearby real momenta by continuity of the curves and local
+uniqueness. Apply inversion for every positive-time local $F$.
+Density of these classes gives the projection assertion.
+Countably many open rectangles suffice. We use the same argument
+after extending the charts.
+
+\section{How far a missing rectangle propagates}
+
+The following two estimates address distinct issues. At a fixed
+real momentum a measure-valued continuation need not be joint in
+the momentum. Once it is joint, the independent strip for $u$
+allows a radius increase to propagate a bounded distance in $u$.
+
+\begin{lemma}[From real to complex momenta]\label{lem:local}
+Let $|P_0|\le M$, $e_0=e_a(P_0)$ and $0<\delta<\delta_M$.
+Suppose the restricted projection vanishes on
+\begin{equation}\label{eq:hole}
+            |P-P_0|<\delta,\qquad |E/a-e_0|<\delta ,
+                          \qquad P=p/a .
+\end{equation}
+Then $H_F(a\Omega,aP)$ continues jointly to the complex bidisk
+of radius $c_M\delta$ about $(\ii e_0,P_0)$ for every $F$.
+Equivalently for our purposes, $G_F$ extends to a bidisk of radius
+$c'_M\delta$ about $(u_a(P_0,s),\ii s)$, agreeing with its
+values inside \eqref{eq:strip}.
+\end{lemma}
+
+\begin{proof}
+Take $\ell=\eta\delta$, with a positive $\eta<1/8$ to be
+chosen independently of $\delta$. At $\Omega_c=\ii(e_0-\ell)$
+use Lemma~\ref{lem:chart} and a smaller radius $r=c\ell$
+in both variables, with $0<c<1/4$ depending only on $M$.
+On $|P-P_0|<r$ write
+\[
+          H_F(a\Omega,aP)=
+                \sum_{n\ge0} g_n(P)(\Omega-\Omega_c)^n .
+\]
+Cauchy's estimate gives $|g_n|\le C r^{-n}$ on that disk, by
+leaving a margin in the choice of $r$.
+
+On its real diameter the continuation from \eqref{eq:res} has
+radius at least $\delta/2$ at $\Omega_c$ in the norm of finite
+measures. Indeed the positive poles are excluded by
+\eqref{eq:hole}, the shifted ones are away and the disk is in
+the upper half-plane. To identify the germs at
+$\Omega_c$, test both descriptions against any bounded Borel
+function on $I=[P_0-r,P_0+r]$. For sufficiently small $c$,
+$\inf_I e_a>e_0-\ell/2$ by the uniform derivative bound.
+The last paragraph of Section~\ref{sec:product} and the absence
+of any positive pole measure up to that height give a common
+continuation along $0\le Y\le e_0-\ell$, starting at the real
+axis. Uniqueness gives equality at the level of germs even though
+$\Omega_c$ is inside the missing rectangle. Thus the Taylor
+coefficients agree as measures on $I$, using
+$a\,\dd P/(2\pi)$ for rescaled Haar measure. With $R=\delta/4$ we have
+\begin{equation}\label{eq:l1}
+          \int_{P_0-r}^{P_0+r}|g_n(P)|\,\dd P\le C R^{-n}.
+\end{equation}
+All constants $C$ in the analytic norm bounds may depend on
+the chosen radii but are finite and independent of $n$.
+
+For completeness, Cauchy's derivative bound on the middle
+three quarters is $C_r r^{-n}$. Average about any real point
+of the middle half on an interval of radius
+$(r/8)(r/R)^{n/2}$. The derivative estimate and
+\eqref{eq:l1} give $|g_n|\le C'(rR)^{-n/2}$ on this real half.
+In the upper and lower half disks of radius $r/2$, use
+subharmonicity of $\log|g_n|$ with this estimate on the
+diameter and $C r^{-n}$ on the semicircle. On
+$|P-P_0|<c_1 r$ the harmonic measure of the diameter is at
+least $1/2$ for an absolute $c_1>0$, by scaling and continuity
+at its midpoint. Thus throughout that complex disk
+\[
+                  |g_n(P)|\le C'' (r^3 R)^{-n/4}.
+\]
+Choose $\eta$ so small that $(r^3 R)^{1/4}>3\ell$, possible
+since its ratio to $\ell$ is $(c^3/(4\eta))^{1/4}$.
+The joint series continues across the boundary with radius
+a fixed positive multiple of $\delta$ in both variables.
+Composition with \eqref{eq:map} gives the asserted extension
+in $(u,v)$. It agrees with the original function along the
+curve in Lemma~\ref{lem:chart} and in open neighborhoods
+on the interior side by uniqueness of analytic continuation.
+One may shrink the bidisk in $(u,v)$ so that the intersection
+with the original product is connected.
+\end{proof}
+
+\begin{lemma}[Propagation along the boundary]\label{lem:prop}
+Suppose $G$ is holomorphic on \eqref{eq:strip} and extends
+to the bidisk of radius $\delta_1$ around $(u_0,\ii s)$,
+where $u_0$ is real and $0<\delta_1<1/16$.
+For any fixed $U$ with $|u_0|\le U$, it continues to
+bidisks of radius at least
+\begin{equation}\label{eq:loss}
+                      c_U\delta_1/L(\delta_1)
+\end{equation}
+around every $(u,\ii s)$ with $u$ real, $|u|\le U$.
+\end{lemma}
+
+\begin{proof}
+Take $h=\delta_1/4$ and expand $G$ in $v$ at
+$v_c=\ii(s-h)$ with coefficients $a_n(u)$. They are
+holomorphic on the entire original $u$ strip. For each compact
+$B$ there, Cauchy's estimate at all radii below $h$ gives
+\[
+    D(B):=\limsup_{n\to\infty}
+      \left(\sup_{u\in B}|h^n a_n(u)|\right)^{1/n}\le 1.
+\]
+On the disk of radius $h$ centered at $u_0$, expanding in
+the additional bidisk gives $D\le 1/2$, by radius $2h$.
+Write $D_z(r)$ for $D$ of a closed disk with real center $z$
+and radius $r$. Apply Hadamard's three-circles inequality to
+the individual coefficients at $h,1/16,1/4$ and then take
+the limsup. This gives
+\[
+       D_{u_0}(1/16)
+          \le \exp\left\{-\frac{\log 2\,\log 4}
+                                   {\log(1/(4h))}\right\}.
+\]
+Move the center by at most $1/32$ at each step. A disk of
+radius $1/32$ at the new center lies inside the previous disk
+of radius $1/16$. Apply the same inequality with radii
+$1/32,1/16,1/4$. Each step retains a fraction
+$\log 4/\log 8$ of the improvement in $-\log D$.
+A bounded number of steps suffices, uniformly on $[-U,U]$,
+so $D_u(1/16)\le\exp(-c_U/L(\delta_1))$.
+This increases the joint series radius in $v$ to at least
+$h\exp(c_U/L(\delta_1))$. The series agrees on the original
+intersection and gives \eqref{eq:loss}, with a smaller constant.
+\end{proof}
+
+\begin{proposition}[One momentum at a time]\label{prop:one}
+Under \eqref{eq:gap} suppose there is a joint spectral point
+$(E,p,q)$ with $q$ interior to $Q$, $|p/a|\le M$ and
+\[
+           0<E/a\le\sqrt{1+(p/a)^2}+\epsilon ,
+             \qquad \epsilon\ge0 .
+\]
+Put $\eta=a^2+\epsilon$. For $\eta$ sufficiently small in
+terms of $M$, at every $|P_*|\le M$ there is a joint
+spectral point $(E',p',q')$ with $q'\in Q$ and
+\begin{equation}\label{eq:one}
+      |p'/a-P_*|+
+      |E'/a-\sqrt{1+P_*^2}|\le C_M\eta L(\eta).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+If the projection in \eqref{eq:hole} vanishes with $P_0=P_*$,
+apply Lemmas~\ref{lem:local} and \ref{lem:prop} to every $F$.
+Uniform inverse charts from Lemma~\ref{lem:chart} give an
+extension along every segment with $|P|\le M$ up through
+\[
+              0\le Y < e_a(P)+c_M\delta/L(\delta),
+                               \qquad \Omega=\ii Y .
+\]
+In fact the original segment and the added bidisk overlap in
+a neighborhood just below the endpoint. The constants are
+independent of $F$. Inversion from Section~\ref{sec:product}
+therefore excludes the joint spectrum at every such positive
+energy with $q$ interior to $Q$, also at $|P|=M$ by using
+a slightly larger compact interval in the argument.
+The hypothesized point and \eqref{eq:e} imply
+$c_M\delta/L(\delta)\le C_M\eta$. Taking
+$\delta=A_M\eta L(\eta)$ with $A_M$ sufficiently large gives
+a contradiction for all small $\eta$, since $L(\delta)\le L(\eta)$.
+The projection is consequently nonzero. A spectral point lies
+in the indicated rectangle with $q'\in Q$, and \eqref{eq:e}
+gives \eqref{eq:one}.
+\end{proof}
+
+\section{Moving around a small shell}\label{sec:iteration}
+
+We return to $d$-dimensional $p$. Introduce a number $r>0$
+which may be slightly smaller than the actual gap. Suppose
+\begin{equation}\label{eq:near}
+                         r\le m\le r+r^3 .
+\end{equation}
+We prove the single-point estimate in \eqref{eq:claim} with
+$r$ in place of $m$, uniformly under \eqref{eq:near}.
+Since the finite bottom above an isolated zero is attained by
+compactness, \eqref{eq:outer} gives an initial point with
+$E=m$ and $|p|\le C_d r^2$.
+
+Here is one induction step. Fix a coordinate $j$, call the
+remaining momentum $q$, and suppose a spectral point obeys
+\begin{equation}\label{eq:ind}
+    |p|\le C_0 r,\qquad
+     0<E\le \sqrt{r^2+|p|^2}+r\epsilon,\qquad
+                      0\le\epsilon=o(1).
+\end{equation}
+Set $Q$ equal to the open ball of radius $r^3$ about $q$ in
+the transverse torus and take
+\begin{equation}\label{eq:choice}
+             a=\sqrt{r^2+|q|^2}-C_1 r^3 .
+\end{equation}
+For fixed $C_0$ choose $C_1$ sufficiently large in terms of
+$C_0,d$. Then $a$ is comparable to $r$ and \eqref{eq:gap}
+holds. Indeed any violating point would have $0<E'<a=O(r)$
+and by \eqref{eq:outer}
+\[
+          E'^2+C_d E'^4
+              \ge r^2+|q|^2-O_{C_0}(r^4).
+\]
+The loss $2C_1 r^3\sqrt{r^2+|q|^2}-C_1^2 r^6$ in $a^2$
+excludes this. For $d=1$ there is no transverse ball to vary.
+
+Apply Proposition~\ref{prop:one} to the momentum $p_j$ and
+target $P_*=r x_j/a$ with $|x_j|\le M$. In that proposition
+use the compact bound $2\max(C_0,M)$ since $a\ge r/2$.
+The new scaled
+error in the input is at most $C(\epsilon+r^2)$ by
+\eqref{eq:ind} and \eqref{eq:choice}. The output is a point
+with transverse motion less than $r^3$ and
+\begin{align}
+ |p'_j-r x_j|&\le C r(\epsilon+r^2)L(r),\nonumber\\
+ E'&\le \sqrt{r^2+|p'|^2}+C r(\epsilon+r^2)L(r).
+                                                   \label{eq:step}
+\end{align}
+For the second estimate use the Lipschitz property of the norm
+in the vector $(r,p')$. The factor in the logarithm is harmless
+since the argument $\eta$ in Proposition~\ref{prop:one}
+is at least $a^2\ge c r^2$.
+
+Starting with $\epsilon=r^2$, set the coordinates one at
+a time. The number of steps is $d$, and a common bound for
+$|p|/r$ at all intermediate steps follows from the bounds on
+the target coordinates, the initial momentum and \eqref{eq:step}.
+For example use $C_0=2\sqrt d(M+2)$ and take $r$ small enough
+at all $d$ steps. After $j$ steps the upper error divided by
+$r$ is at most $C_{M,d} r^2 L(r)^j$.
+Previously set components change by at most $d r^3$ in total.
+After the last step \eqref{eq:outer} also bounds the deficit in
+energy by $C r^3$. This proves the required single-point
+estimate, uniformly under \eqref{eq:near}.
+
+\subsection{The case of zero gap}
+
+For $d=1$, \eqref{eq:massless} follows from
+\cite[Theorem 1.3]{bands}. In higher dimension we claim that
+for every unit vector $w$ there are joint points with
+$E_k\downarrow0$ and $p_k/E_k\to w$. Choose a nonzero
+component, taken by symmetry to be $w_1>0$. The axis sequence
+recalled after \eqref{eq:outer} gives scales $r_k\downarrow0$
+and joint points with $p_k/r_k\to w_1 e_1$ and
+$E_k/r_k\to w_1$. Here we take $r_k$ equal to the original
+energy divided by $w_1$.
+
+For $j=2,\ldots,d$, suppose along this sequence we have reached
+the first $j-1$ prescribed components, the others tending to zero
+in scaled units, and $E_k/r_k-|p_k|/r_k\to0$. With $q_k$
+the components other than $j$, use an open transverse ball of
+radius $r_k^3$ and
+\[
+                   a_k=|q_k|-C_w r_k^3 .
+\]
+This is comparable to $r_k$ since $|q_k|/r_k$ stays above
+$w_1/2$. The same lower-bound argument with $m=0$ gives
+\eqref{eq:gap} for large enough $C_w$. The error in the
+hypothesis of Proposition~\ref{prop:one} tends to zero, and
+the target $P_*=r_k w_j/a_k$ stays bounded. Its conclusion
+gives the $j$-th prescribed component with scaled error $o(1)$
+while preserving the earlier components to that accuracy.
+It also gives $E'_k/r_k-|p'_k|/r_k\to0$. This proves the
+claim after taking a decreasing subsequence of energies.
+
+For $E\ge|p|$ with $E>0$, choose $w=p/|p|$ when $p\ne0$
+and any unit vector otherwise. Add
+$\lfloor(E+|p|)/(2E_k)\rfloor$ copies of $(E_k,p_k)$ and
+$\lfloor(E-|p|)/(2E_k)\rfloor$ copies of $(E_k,-p_k)$.
+These are copies of a single point and its reflection, so
+\cite[Section 5]{bands} puts the sum in $\cS$. Its limit
+is $(E,p)$. Use closedness at finite energy. This proves
+\eqref{eq:massless}.
+
+\section{Sums of shell points in a mixture}
+
+Two arbitrary points of a mixture need not be available in
+the same component. Here the uniformity in \eqref{eq:near}
+is useful.
+
+Let $\cI$ be the invariant sigma algebra on the probability space
+generated by the tests. We use the following facts from the
+proof of the addition proposition in \cite[Section 5]{bands}.
+Reflections fix the invariant functions almost surely. For every
+positive-time test $F$ there is a random finite positive measure
+$\kappa_F$ on $\cK$, measurable with respect to $\cI$, satisfying
+\begin{equation}\label{eq:cond}
+ \int \lambda^n e^{\ii p\cdot x}\,\dd\kappa_F(\lambda,p)
+   =\E[\overline{\Theta_t F}\,\tau_{ne_t+x}F\mid\cI]
+                 \qquad(n\ge0,\ x\in\Z^d).
+\end{equation}
+The mean of the product convolution of $\kappa_F$ and
+$\kappa_H$ is supported on $\cK$, for any two such tests.
+Here the operation on points is
+$(\lambda,p)(\lambda',p')=(\lambda\lambda',p+p')$.
+It follows by translating one of the tests to spatial infinity
+in the moments of the product and using mixing over $\cI$.
+
+For any invariant event $B$ of positive probability the law
+conditioned on $B$ satisfies the same wall assumptions. Indeed
+its invariances follow from those of $B$. To verify positivity,
+approximate the indicator of $B$ in configuration $L^2$ by
+local functions translated into the desired half-space. Their
+products with a bounded half-space test converge in $L^2$,
+and the reflected indicator equals the original one. Pass to
+the limit in the reflection form and divide by the probability
+of $B$. All coordinate and shifted walls are covered since
+translations fix the indicator. By \eqref{eq:cond} and uniqueness
+of the moment measure, the joint measure for $[F]$ in that law
+is $\E[\kappa_F\mid B]$. Its joint spectrum is therefore
+contained in $\cK$ by density of local classes.
+
+Take $0<m$ sufficiently small. There is a local test $F_0$
+with strictly positive joint mass on
+$J=\{0<E<m+m^3\}$, since $m$ belongs to the spectrum.
+For every invariant event $B$ of positive probability contained
+in $B_0=\{\kappa_{F_0}(J)>0\}$, its conditional law has gap
+between $m$ and $m+m^3$. Consequently every such law admits the
+single-point approximation of Section~\ref{sec:iteration}
+with $r=m$. Use open balls $V_1,V_2$ about $m h(x_1),m h(x_2)$
+of twice the error bound there, understood in transfer coordinates
+by the exponential map.
+
+In the law conditioned on $B_0$ choose a local test $F$ with
+$\E[\kappa_F(V_1)\mid B_0]>0$. Restrict to the positive
+probability invariant event $B_1=B_0\cap\{\kappa_F(V_1)>0\}$
+and choose $H$ with $\E[\kappa_H(V_2)\mid B_1]>0$.
+Then $\E[\kappa_F(V_1)\kappa_H(V_2)]>0$.
+The mean convolution just described gives a spectral point in
+$V_1 V_2$. Adding the two energy and momentum errors proves
+\eqref{eq:claim} for $k=2$ and completes
+Theorem~\ref{th:main}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:limit}]
+For $\mu>0$, take $x=q/\mu$ in the one-point result.
+Every $(e,q)$ above or at the second threshold in
+\eqref{eq:range} is a sum of two mass-$\mu$ shell points.
+Indeed take spatial momenta $q/2\pm t w$ for a fixed unit
+vector $w$. Their energy sum is continuous, equals the threshold
+at $t=0$ and tends to infinity. Apply the two-point result and
+divide by $\ell$. Its error tends to zero.
+
+Suppose $\mu=0$. At indices with $m=0$, use
+\eqref{eq:massless} directly. At the remaining indices fix a
+unit vector $w$ and $R>0$. By the one-point result there are
+points $(b,p)$ with $b/\ell\to0$ and
+$p/b\to Rw/\sqrt{1+R^2}$. For a required velocity $q/e$ of
+norm less than one and $e>0$, choose $w$ along $q$ when
+nonzero and take $R$ large enough that the limiting speed
+exceeds $|q|/e$. Add copies of the point and its opposite,
+choosing the number of copies to be $\lfloor e\ell/b\rfloor$
+and the fractions to approximate the convex combination with
+velocity $q/e$. Again \cite[Section 5]{bands} allows these
+copies. A diagonal choice handles speed one by approximating
+it from below, and the origin is already present. Finally
+\eqref{eq:outer} excludes any finite spacelike limit. The
+only zero-energy momentum is zero by \cite[Theorem 1.1]{cone}.
+\end{proof}
+
+\newpage
+\section{A check on what survives a limit}
+
+The wall assumptions allow a gapless law even when every law
+in a countable mixture has a positive mass parameter. Use the
+centered nearest-neighbor Gaussian fields of \cite[Section 6]{cone}
+with masses $M_j=1/j$ and weights $2^{-j}$, $j\ge1$.
+All the symmetry and positivity tests pass to this mixture by
+linearity. The field at a site belongs to configuration $L^2$
+since its variance is bounded by $\sum_j2^{-j}j^2$.
+It can be approximated by bounded local truncations, also in
+reflection norm. Its joint measure is the weighted sum of
+the corresponding measures by linearity of moments. Each
+of those has positive density in momentum along
+\[
+     4\sinh^2(E/2)=M_j^2+4\sum_{i=1}^d\sin^2(p_i/2).
+\]
+Thus the spectral points with $p=0$ and
+$E=2\arsinh(1/(2j))$ force $m=0$. Theorem~\ref{th:main}
+applies to this example without treating two distinct mass
+parameters as belonging to the same phase.
+
+The converse warning about spectral weights is already visible
+in a two-term mixture. Use a fixed mass parameter $1$ with
+weight $1-\delta$ and a second parameter $\delta$ with weight
+$\delta$, for $0<\delta<1$. For any bounded local $F$ the
+positive joint measure is again the weighted sum. On every
+Borel set disjoint from the support of its mass-one measure
+it has weight at most $\delta\|F\|_\infty^2$. Yet the whole
+dispersion graph for parameter $\delta$ belongs to the joint
+spectrum by the site-field calculation at each fixed $\delta$.
+Even convergence of all bounded local expectations in lattice
+units would leave a question about uniform visibility. These
+examples concern Gaussian laws, without any assertion that a
+Wilson state decomposes this way.
+
+\subsection{Checks and scope}
+
+The checks in \path{checks/shell} test the strip map, the
+Taylor scales, the loss in the three-circles argument and the
+geometry of sums. Finite tests cannot justify holomorphic
+continuation or prove any existence of spectral weight.
+The hypotheses concern laws on an infinite lattice. For a
+finite torus the real spatial momenta are discrete, so replacing
+real intervals by finite sets in Lemma~\ref{lem:local} would
+invalidate the propagation argument. In a continuum limit one
+would also need control of the residues or spectral masses.
+No lower bound on the Yang--Mills mass gap is inferred.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{bands} \emph{Restrictions on low transfer bands from
+reflection positivity}, companion draft, \path{notes/bands.tex}.
+\bibitem{cone} \emph{A sharp lattice spectral cone from diagonal
+reflections}, companion draft, \path{notes/cone.tex}.
+\bibitem{slab} \emph{Reflection positivity in periodic Gibbs states
+of the Wilson lattice theory}, companion draft, \path{notes/slab.tex}.
+\end{thebibliography}
+\end{document}
