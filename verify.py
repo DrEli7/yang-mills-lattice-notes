@@ -67,7 +67,7 @@ CHECKS = {
     "surface": ("check_surface.py",),
     "boundary": ("check_boundary.py", "check_small.py", "check_embedding.py"),
 }
-LEAN = ("Schur.lean", "Doubling.lean")
+LEAN = ("Schur.lean", "Doubling.lean", "TwoCuts.lean")
 
 
 def main():
