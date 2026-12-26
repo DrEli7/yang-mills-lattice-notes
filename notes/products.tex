@@ -1,0 +1,642 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cl}[2]{[#1]_{#2}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A polynomial trace bound at logarithmic time would give a mass gap}{Products of separated words}
+
+\begin{abstract}
+We give a conditional lower bound $3/c$ on the positive
+energies in an ordered continuum limit of periodic Wilson
+lattices. On the original spatial torus of physical side $R$,
+the required hypothesis is that the vacuum-normalized transfer
+trace at physical time $c\log R$ grows at most polynomially
+in $R$. Any fixed degree is allowed. The argument uses
+arbitrarily high fixed separated moments. Products of $l$
+translated local differences have Gram matrices with bounded
+norm on families of order $R^{3l}$. Spatial reflection
+positivity gives a lower bound on the average of their delayed
+pairings. Counting pairs of transfer levels and letting $l$
+increase removes the polynomial degree from the mass bound.
+We do not prove the trace hypothesis, construct the continuum
+limit or show uniqueness of its vacuum.
+\end{abstract}
+
+\section{The test}
+
+Use the ordinary four-dimensional Wilson lattice theory with
+compact matrix group $G\subset U(D)$, normalized Haar links
+and face weight $\exp\{\beta(\operatorname{Re}\Tr U/D-1)\}$,
+$\beta\ge0$. At spacing $a$ the target period is an even integer
+$M$ in each direction and $R=aM$ in physical units. Take
+$a\to0$ at fixed $R$ and then $R\to\infty$ along specified
+sequences. All numerical lengths refer to fixed physical units.
+Let $K$ be the one-step transfer on the spatial torus of side
+$M$, $\lambda$ its top eigenvalue, $T=K/\lambda$, and write
+\[
+      z(v)=\Tr T^v,\qquad Y(v)=\log z(v),\qquad
+      X(k)=\log\frac{Z(k,\cl M3)^2}{Z(2k,\cl M3)} .
+\]
+Here $Z$ is the periodic partition function and $\cl M3$ means
+three lengths $M$. All parameters stay fixed during these
+time changes. By cubic symmetry the same data apply in each
+coordinate direction. All real trace exponents used below
+are large enough for the traces to exist. The transfer is
+positive semidefinite \cite{luscher,purity}. We use the spectral
+calculus including $0^v=0$ for $v>0$.
+
+Take integers $h$ with $ah\to1$ at each fixed period.
+Let $\tau_\alpha$ translate by $h$ steps in direction
+$\alpha=0,1,2,3$, and let $\Theta_\alpha$ be reflection at
+zero in that direction with complex conjugation. Coordinate
+reflections act on oriented links. We impose the following
+hypotheses.
+
+\begin{enumerate}[label=(\roman*)]
+\item Use the separated local words of \cite[Section 1]{window}.
+They are represented by bounded cylinder functions at every
+cutoff, with no uniform supremum bound. In each term the tested
+positions vary over a fixed compact set with positive pairwise
+clearances, and the corresponding stencils shrink in physical
+units. Assume bounded ordered upper limits in absolute value for all fixed
+separated moments used below, including fixed finite products
+of translated, conjugated and reflected copies with positive
+clearances between distinct copies. This is required at
+arbitrary fixed order, with constants allowed to depend on
+the patterns. Convergence on all fixed separated tests suffices.
+\item For positive-time words $F$ with a positive margin, assume
+the map $F\mapsto [F]$ is linear with dense image in a
+Hilbert space $\HH$, with $H\ge0$, commuting unitary spatial
+translations $U_j$, and
+\[
+ \lim_{R\to\infty}\lim_{a\to0}\E[(\Theta_0 F)\tau_0^s F]
+        =\ip{[F]}{e^{-sH}[F]},\qquad
+ [\tau_0^s F]=e^{-sH}[F],\qquad [\tau_jF]=U_j[F].
+\]
+Here $s$ is any fixed nonnegative integer. Include the
+constant, fixed translates and finite linear combinations.
+At $s=0$ polarization also gives the mixed pairings.
+The expectation is in the periodic cube. No boost covariance
+or clustering is required.
+\item For every sufficiently large $R$ there are arbitrarily
+fine cutoffs in the inner sequence at which some integer
+$k\ge3$ satisfies, for fixed $0<c<\infty$, $0\le B<\infty$,
+\begin{equation}\label{eq:test}
+         ak\le(c+o(1))\log R,\qquad z(k)\le R^B .
+\end{equation}
+The error tends to zero with $R$.
+\end{enumerate}
+
+\begin{theorem}\label{th:main}
+Under (i)--(iii),
+\[
+        \spec H\subseteq\{0\}\cup[3/c,\infty),
+                \qquad \ker H=\ker(1-U_j)\quad(j=1,2,3).
+\]
+One may replace $z(k)$ by $e^{X(k)}$ in the test.
+\end{theorem}
+
+Indeed $Y(k)\le X(k)=2Y(k)-Y(2k)\le2Y(k)$.
+The freedom to change $B$ makes the two versions equivalent.
+The statement does not identify the dimension of the common
+fixed space.
+
+The single-word argument of \cite{window} gives the exponent
+$(3-2B)/c$ for $B<3/2$ with weaker moment requirements in
+the covariant case. The issue for products is to bound
+extended configurations using only moments of \emph{fixed}
+patterns. We will use one spatial reflection for a lower
+bound, then transfer estimates in several directions for
+an upper bound. At no stage do we assume clustering on the
+scale of the torus. We first work entirely on the cutoffs
+in \eqref{eq:test}.
+
+\section{Separated slabs and finite moments}
+
+For a coordinate used as transfer direction, a slab of
+integer width $q$ containing a word strictly inside it has
+kernel $D$ formed with half spatial weights on each cut
+and divided by $\lambda^q$. With this convention the empty
+kernel is $T^q$ and a periodic expectation is the trace of the
+product in order, divided by $z(M)$. Reflection and conjugation
+of the slab gives the adjoint. Each kernel is Hilbert--Schmidt
+at a fixed cutoff. Denote the Schatten $p$ norm by $\norm{\cdot}_p$.
+
+\begin{lemma}\label{lem:pad}
+If $p\ge2$ is a power of two and $pq<M$, then
+\begin{equation}\label{eq:pad}
+       \norm{T^{M/p-q} D}_p^p
+          \le \Tr((DD^*)^{p/2}T^{M-pq}).
+\end{equation}
+For padding on the other side interchange $D$ and $D^*$ on
+the right.
+\end{lemma}
+\begin{proof}
+In finite dimension, for $C=DD^*$ and $v=M/p-q$,
+\[
+ \norm{T^v D}_{2m}^2=\norm{T^v C T^v}_m
+                          \le\norm{T^{2v}C}_m,\qquad 2m=p.
+\]
+The positive operator on the left of the inequality has the
+same eigenvalues as $T^{2v}C$. The $\ell^m$ norm of the
+eigenvalues is at most the Schatten norm, by triangularization
+and contraction under diagonal averaging with unitary signs.
+For $p=2$ the desired formula is equality. Iterating the
+inequality until this case proves \eqref{eq:pad}. Compress
+to increasing finite subspaces spanned by eigenvectors of $T$.
+The compressed kernels converge in Hilbert--Schmidt norm and
+the products on the right converge in trace norm. This gives
+the result in the stated setting.
+\end{proof}
+
+The right side of \eqref{eq:pad} divided by $z(M)$ is the
+moment obtained by joining $p$ alternating copies across
+the slab ends. We call this a fold. With fixed $p$ and
+$q=w h$ for fixed integer $w$, the fold is a fixed separated
+pattern when the original word has interior clearance.
+
+Suppose a fixed number of such slabs are separated along
+one spatial axis by at least $\eta M$ empty steps for some
+fixed $\eta>0$. For each slab take the padding on either
+side, choosing a common fixed power of two $p$ so large that
+two pads fit inside each gap. Real padding lengths are allowed.
+They split only empty powers of $T$ and the full length
+$M-pq$ in \eqref{eq:pad} is still integral.
+Use Schatten H\"older with exponent $p$ for each padded slab,
+and $M/u$ for an unused gap of length $u>0$. Their reciprocal
+exponents sum to one. Since
+$\norm{T^u}_{M/u}=z(M)^{u/M}$, the powers of $z(M)$ cancel.
+It follows that the absolute periodic expectation is bounded
+by a constant if all normalized folds are bounded. Arbitrary
+transverse translations of an individual slab make no change
+to its own fold.
+
+We will also encounter \emph{pairs} of slabs in each of
+several separated intervals. One comes from a positive-time
+word and one from a reflected, conjugated positive-time word.
+Their centers lie on the $h$ grid. In the chosen spatial
+direction take a common width $w h$ around each insertion with
+fixed interior clearance. If a pair is disjoint, assign the
+two pads at the two \emph{outer} ends of the pair. The gap
+inside needs no minimum width. If the slabs overlap, merge
+them into one slab with fixed clearance. Its longitudinal
+geometry has only finitely many possibilities, since the
+center distance is at most $w h$ in this case.
+
+Here is why the fold of a merged slab is bounded even if
+the two transverse translations are far apart. The spatial
+fold commutes with reflection and conjugation in time. Thus
+the folded product has the form $(\Theta_0 P)Q$ for positive-time
+patterns $P,Q$, each made from one member of the pair and
+its own spatial copies. Time reflection positivity bounds
+the expectation by
+\[
+       \E[(\Theta_0 P)P]^{1/2}\E[(\Theta_0 Q)Q]^{1/2}.
+\]
+In each factor a common transverse shift can be removed.
+The copies inside that factor have fixed spatial clearances
+from folding and time clearance from the time-zero wall.
+Consequently (i) applies. This argument never requires
+a bound uniform over a continuum of short relative shifts.
+
+\section{Many translates}
+
+Fix a set $J$ of $d$ spatial axes, where $d=1$ or $3$.
+Call one of them axis 1 after a possible relabeling.
+Fix a power of two $l$, and an integer $r>dl+B+2$. Set
+\begin{equation}\label{eq:word}
+      A=\prod_{j\in J}(1-\tau_j)^r F,\qquad
+      H_s(A)=(\Theta_0 A)\tau_0^s A,\qquad
+      g_s(A)=\E H_s(A) .
+\end{equation}
+All of $l,r,F,s$ are fixed as the two limits are taken.
+Use grid units $h$ for centers and write $N=\lfloor M/h\rfloor$,
+so $N$ is comparable with $R$. A full configuration $x$
+has $l$ centers $x_i$ in the $d$ selected directions. Denote
+spatial translation by a grid vector by $\tau^x$.
+
+\subsection{A lower bound without a cluster assumption}
+
+Choose integers $D_0=\lfloor N/(32l)\rfloor$,
+$b_0=\lfloor D_0/4\rfloor$ and independent first coordinates
+uniform in the intervals
+\[
+        (2i+1)D_0+[-b_0,b_0]\cap\Z,\quad 0\le i<l ,
+\]
+where the entire translated interval is restricted to integers.
+In each other selected direction choose independently and
+uniformly in $\{0,\ldots,\lfloor N/8\rfloor\}$.
+Write $\mathbb A$ for this finite average over configurations.
+There are fixed choices $A_i$ of $A$ and $\Theta_1 A$ such
+that with
+\[
+             P_x=\prod_{i=0}^{l-1}\tau^{x_i} A_i
+\]
+one has
+\begin{equation}\label{eq:lower}
+                       g_s(A)^l\le \mathbb A\, g_s(P_x).
+\end{equation}
+The expectations here are nonnegative by time reflection,
+with the plane moved by half the delay, using bond reflection
+if necessary. Equivalently use the positive transfer expansion
+below.
+
+To prove \eqref{eq:lower}, start by averaging a single copy of
+$H_s(A)$ on the first interval. Its expectation is unchanged.
+With $m$ intervals constructed, multiply the averaged product
+by its reflected conjugate across the spatial wall at $2m D_0 h$.
+All the preceding copies lie in one half-torus with clearance
+at large $R$. By reflection Cauchy--Schwarz with the constant
+word, the expectation is at least the squared modulus of the
+preceding expectation. The reflected intervals are exactly the
+next $m$ intervals in reversed order. The reflected average
+introduces independent summation indices, and reflection in
+this wall commutes with time reflection and time translation.
+Thus its copies still have the form $H_s(A_i)$ with the
+appropriate translations. Iterating gives \eqref{eq:lower}.
+
+All positions of different indices are separated on axis 1
+by a fixed fraction of the period, depending on $l$. In
+particular the single-slab estimate of Section~2 gives
+\begin{equation}\label{eq:diagonal}
+                   0\le g_s(P_x)\le C_s
+\end{equation}
+uniformly in all the centers. It suffices to regard each
+$H_s(A_i)$ as one spatial insertion. The same bound, with
+a changed constant, holds for a further fixed time fold of
+the full product of these insertions. Each resulting piece
+is still a fixed separated pattern at one center. Importantly
+$C_0$ in \eqref{eq:diagonal} does not depend on the later
+choice of delay.
+
+\subsection{Good configurations and a Gram bound}
+
+Fix a small $\eta>0$. Discard configurations for which two
+different indices differ by less than $\eta N$ on any other
+selected axis. This costs probability at most
+$C_l(\eta+N^{-1})$ by the independent uniform choices.
+Partition the retained configurations into finitely many
+classes by the bins of the individual coordinates on these
+other axes, with bin widths at most $\eta N/4$, using
+$O_\eta(1)$ bins per coordinate. For two configurations
+$x,y$ in one class, the intervals enclosing the pair
+$x_i,y_i$ for each index $i$ are separated from all the
+other pairs by a fixed positive fraction of the period on
+\emph{each} selected axis. In the one-axis case there is
+one class and no discard.
+
+\begin{lemma}\label{lem:gram}
+On each such class $\mathcal C$, the positive matrix
+\[
+       G(x,y)=\E[(\Theta_0 P_x) P_y],\qquad x,y\in\mathcal C ,
+\]
+has operator norm at most a constant $C_\eta$ independent
+of $a$ and $R$.
+\end{lemma}
+\begin{proof}
+Write $L=\max_{0\le i<l,\ j\in J}|x_{ij}-y_{ij}|$, in grid units.
+For bounded $L$
+use time reflection Cauchy--Schwarz and \eqref{eq:diagonal}.
+For sufficiently large $L$ we prove
+\begin{equation}\label{eq:off}
+                   |G(x,y)|\le C_\eta (1+L)^{-r+B}.
+\end{equation}
+
+Choose an index and axis attaining $L$ and take transfer in that
+axis. The two insertions of that pair are disjoint in this
+coordinate for large $L$. Keep the order-$r$ difference in
+that direction at one of the two insertions. The other
+differences can be expanded, with a bounded number of fixed
+translations. A reflected difference may have reversed sign
+of shift, which just reverses the indexing of the difference
+up to a sign. The other pairs are handled by Section~2,
+including merging in case of overlap.
+
+For precision, place one pad at each outer end of a disjoint
+pair, or one outer pad on each merged slab. Use $p$ so large
+in terms of the inter-pair separation that after padding
+the gaps between distinct pairs still contain at least
+$\alpha M$ steps for some fixed $\alpha>0$. Use the same
+choice on the circle if there is only one pair. At the
+differenced insertion the pad, on its outer side, moves
+with it. Denote this padded operator by $D'$. After the
+other pads are taken out, the two adjacent empty lengths
+in the successive terms are $u+mh$ and $v+(r-m)h$
+for $m=0,\ldots,r$, in one order or the reverse. Both
+$u$ and $v$ are at least $\alpha' Lh$ for large $L$. On the inner side this uses the distance $L$ of the two
+centers up to a fixed loss, on the other the inter-pair
+gap. We may decrease $\alpha'$ and increase the cutoff
+for bounded $L$. All kernels of the moving slab are the same
+after identifying its end layers by translation.
+
+After factoring out $T^u$ and $T^v$, the finite difference
+in the trace is, up to sign,
+\begin{equation}\label{eq:factor}
+   \sum_{j=0}^r {r\choose j}
+           (1-T^h)^j D' (T^h-1)^{r-j}.
+\end{equation}
+Indeed left and right multiplication by $T^h$ commute, and
+their difference can be expanded after subtracting the
+identity from both. The length $rh$ must still be included
+when assigning H\"older exponents.
+
+Take $t=\alpha'' Lh$ with $0<\alpha''<\alpha'$ small, using
+a portion of length $t$ on both sides. Give each adjacent
+factor $(1-T^h)^j T^t$ or its counterpart order
+$P=M/(t+rh/2)$ in the Schatten inequality. The two
+reciprocal exponents now account for $(2t+rh)/M$,
+exactly the length fraction removed. Choose $\alpha''$
+small enough that $P\ge 1$ and take $L$ large enough that
+$t\ge rh$. For $0\le j\le r$,
+\begin{equation}\label{eq:diff}
+   \norm{(1-T^h)^jT^t}_P
+         \le C_j (h/t)^j z(Pt/2)^{1/P}.
+\end{equation}
+In fact $\sup_{0\le x\le1}(1-x^h)^j x^{t/2}
+\le C_j(h/t)^j$ by setting $x=e^{-y}$. The other half of
+the power gives the trace. Since $Pt/2\ge M/3$ and
+$k\le M/3$ for large $R$, $z(Pt/2)\le z(k)$.
+
+Use Section~2 on all the other factors, including $D'$.
+After division by $z(M)$, the only extra trace cost is at most
+\[
+    \left(\frac{z(Pt/2)}{z(M)}\right)^{2/P}
+       \le \exp\!\left(\frac{2t+rh}{M} B\log R\right)
+       \le C(1+L)^B .
+\]
+For the last inequality take $2t+rh\le Lh/2$ and
+$ah\le2$. Then $(2t+rh)/M\le L/R$ as well as at most
+one. For $1\le L\le R$ use
+$(L/R)\log R\le\log L+1/e$, and for $L\ge R$ the
+conclusion is immediate. Combining \eqref{eq:factor} and
+\eqref{eq:diff} proves \eqref{eq:off}. With $x$ fixed there
+are at most $C_l(1+L)^{dl-1}$ choices of $y$ at distance
+$L$. Since $r-B>dl$, row sums of absolute values are
+uniformly bounded. Hermitian symmetry gives the same bound
+on columns and proves the lemma.
+\end{proof}
+
+\section{Trace ranks}
+
+Fix $dl>2B$ and $0<\delta<(dl-2B)/c$.
+We claim for each fixed integer $s\ge0$ that
+\begin{equation}\label{eq:pairing}
+      \limsup_{R\to\infty}\limsup_{a\to0}
+                 g_s(A)^l \le C_0 e^{-s\delta}
+\end{equation}
+on the chosen cutoffs. Only the bounded separated moments
+are needed for this assertion. In particular we can use it
+with an arbitrary coordinate as time.
+
+Take a common time slab $[0,q]$ with $q$ a fixed multiple
+of $h$, strictly enclosing all the positive-time insertions
+of $P_x$ with clearance at both ends. Its normalized kernel
+is $D_x$. Write $\rho_i=e^{-a E_i}$ for the transfer
+eigenvalues of $T$, with $E_i=+\infty$ at zero. In the
+transfer eigenbasis
+\[
+       g_s(P_x)=
+       \sum_{i,j}\frac{|(D_x)_{ij}|^2
+                 \rho_i^{sh}\rho_j^{M-2q-sh}}{z(M)} .
+\]
+Use $T^0=I$. The first index is the inner level and the second the outer
+one. The clearance removes any zero-eigenvalue issue. At
+zero delay the vectors
+\[
+              v_x(i,j)=
+           (D_x)_{ij}\rho_j^{(M-2q)/2}/\sqrt{z(M)}
+\]
+have Gram matrix $G$ by gluing. For a set of $D_*$ index
+pairs, with coordinate projection $Q_*$, Lemma~\ref{lem:gram}
+therefore gives
+\begin{equation}\label{eq:rank}
+             \sum_{x\in\mathcal C}\norm{Q_*v_x}^2
+                                \le C_\eta D_* .
+\end{equation}
+Indeed $\sum_{x\in\mathcal C}|v_x\rangle\langle v_x|$
+has the same norm as its Gram matrix. Take its trace
+against $Q_*$. The probability of each $x$ in the original
+average is at most $C_l R^{-dl}$. We always use the original
+probabilities, including within each class.
+
+Choose $m'>0,\eps>0$ with $m'-\eps\ge\delta$ and
+$c(m'+\eps)+2B<dl$. There are at most
+$e^{ak(m'+\eps)+2Y(k)}$ pairs with $E_i\le m'$, $E_j<\eps$,
+by retaining the corresponding terms in the squared thermal
+trace. For these pairs passing to delay $s$ costs at most
+$e^{sah\eps}$. By \eqref{eq:rank} their total contribution
+averaged over the retained configurations is at most
+\[
+       C_\eta R^{-dl}
+                  \exp\{sah\eps+ak(m'+\eps)+2Y(k)\}=o(1).
+\]
+Here the finite number of classes is absorbed into $C_\eta$.
+
+All the terms with $E_j\ge\eps$ have a vanishing bound
+uniform in $x$. In fact put $q'=2q+sh$,
+$D'=D_x^* T^{sh}D_x$, and let $Q$ project onto those
+outer levels. Hilbert--Schmidt Cauchy--Schwarz as in
+\cite[Section 3]{window} gives
+\[
+ \frac{|\Tr(D' Q T^{M-q'})|}{z(M)}
+ \le \left(\frac{\Tr(Q T^M)}{z(M)}\right)^{1/2}
+      \left(\frac{\Tr((D')^* D' T^{M-2q'})}{z(M)}\right)^{1/2}.
+\]
+The first squared factor is at most $e^{Y(k)-(R-ak)\eps}$,
+and the second is bounded by the extra time fold following
+\eqref{eq:diagonal}. The remaining terms have
+$E_i-E_j\ge\delta$, hence their sum is at most
+$e^{-sah\delta} g_0(P_x)$.
+
+Altogether \eqref{eq:lower} and \eqref{eq:diagonal} give
+\[
+       g_s(A)^l\le C_0e^{-sah\delta}
+                 +C_s C_l(\eta+N^{-1})+o(1).
+\]
+Take the ordered limits with $\eta,s$ fixed, then $\eta\downarrow0$
+at each fixed $s$. No control on the growth of $C_s$ with
+$s$ is necessary. This proves \eqref{eq:pairing}.
+
+\section{Reconstruction}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For the original time direction, \eqref{eq:pairing} gives
+\[
+                 \ip{[A]}{e^{-sH}[A]}^l\le C_0 e^{-s\delta}
+\]
+at all nonnegative integer delays. As $C_0$ does not depend
+on $s$, the spectral support of $[A]$ lies in
+$[\delta/l,\infty)$. For a fixed set of axes $J$ these
+vectors have dense span in
+\[
+       \HH_J=\left(\sum_{j\in J}\ker(1-U_j)\right)^\perp .
+\]
+In fact the product of the differences acting on the original
+dense family has range dense in this subspace, by the joint
+spectral theorem for commuting unitaries. The subspace is
+independent of $r\ge1$. First increase $\delta$ to
+$(dl-2B)/c$, then let the powers of two $l$ grow. At each
+step use the corresponding $r$ separately. By closedness
+of spectral subspaces the energies on $\HH_J$ are at least
+$d/c$.
+
+We verify that the exception for each individual unit shift
+is precisely $\ker H$. The case $d=1$ already shows
+$\ker H\subseteq\ker(1-U_j)$. To prove the reverse inclusion
+fix a power of two $l>2B$, $0<\delta<(l-2B)/c$ and
+$r>l+B+2$. Take $B_0=(1-\tau_0)^r F$. For a spatial
+direction $j$ enclose $\Theta_0 B_0$ and $B_0$ in a common
+slab of width $wh$ in this direction, before translation,
+and let $P,Q$ be the corresponding normalized kernels.
+Use $j$ as transfer direction and take $n>w$ an integer,
+$u=(n-w)h$, $v=M-2wh-u$. By entrywise Cauchy--Schwarz,
+\begin{equation}\label{eq:rotate}
+   |\E[(\Theta_0 B_0)\tau_j^n B_0]|^2
+      \le \frac{\Tr(P T^u P^* T^v)}{z(M)}
+           \frac{\Tr(Q^* T^u Q T^v)}{z(M)} .
+\end{equation}
+Both factors are now self-pairings of words with the
+order-$r$ difference in the original time direction,
+transverse to $j$. They use the slab kernels $P^*$ and $Q$
+after placing their near cut at zero. Reversing the sign
+of a difference merely changes a translation and an overall
+sign. Apply \eqref{eq:pairing} in the new direction with
+$d=1$ and delay $n-w$. Only fixed separated folds in (i)
+are needed. Taking the ordered limits first at each fixed
+$n$ gives
+\[
+        |\ip{[B_0]}{U_j^n[B_0]}|
+                      \le C e^{-(n-w)\delta/l}.
+\]
+The constant is independent of $n$. Averaging over $n$
+projects onto $\ker(1-U_j)$, so $[B_0]$ is orthogonal
+to it. The vectors $[B_0]=(1-e^{-H})^r[F]$ have dense span
+in $(\ker H)^\perp$. Thus the two kernels coincide. Taking
+all three spatial axes now proves the theorem.
+\end{proof}
+
+\section{An alternative using a fixed energy interval}
+
+No matching of individual levels across different boxes is
+needed in the trace-rank argument. One can also separate its
+two inputs. Write $N_R(u)=\#\{i:E_i\le u\}$, counting multiplicity
+and the top level, with the cutoff suppressed in this notation.
+
+\begin{corollary}\label{cor:low}
+Keep assumptions (i)--(ii). Instead of (iii), suppose that on
+arbitrarily fine cutoffs at each sufficiently large $R$, for
+some $u_0>0$, $B_0<\infty$ and $0<\theta<1$, one has
+\begin{equation}\label{eq:low}
+      N_R(u_0)\le R^{B_0},\qquad
+                   Y(\theta M)=o(R)
+\end{equation}
+along the same selections. The second condition can use
+$\lfloor\theta M\rfloor$. Then, for every power of two $l$
+with $3l>2B_0$,
+\[
+          \spec H\subseteq\{0\}\cup [u_0/l,\infty).
+\]
+The fixed spaces in Theorem~\ref{th:main} still coincide.
+\end{corollary}
+
+\begin{proof}
+Put $\theta'=(1+\theta)/2$. Splitting the trace at $u_0$
+gives
+\[
+   z(\theta'M)\le R^{B_0}
+       +\exp\{Y(\theta M)-(\theta'-\theta)R u_0\}
+      \le R^{B_0+1}
+\]
+for large $R$. This supplies the thermal estimate in the
+Gram bound with $B=B_0+1$ after one modification.
+In \eqref{eq:diff} keep a fraction $\alpha=(1+\theta')/2$
+of the power $t$ in the trace, using the remainder in the
+supremum estimate. The bound has the same form with a changed
+constant and $z(\alpha Pt)$ on the right. Since
+$\alpha Pt/M=\alpha t/(t+rh/2)$, we have
+$\alpha Pt\ge\theta'M$ once the cutoff for bounded $L$
+is large enough. Thus $z(\alpha Pt)\le R^{B_0+1}$.
+For the high outer levels use
+$\exp\{Y(\theta M)-(1-\theta)R\eps\}$ in the folding bound.
+
+For $dl>2B_0$ take $0<\delta<u_0$, $m'=u_0$ and
+$0<\eps<u_0-\delta$. The low pair count in \eqref{eq:rank}
+is at most $R^{2B_0}$. The corresponding averaged weight is
+$O_{\eta,s}(R^{2B_0-dl})$. The rest of the proof of
+\eqref{eq:pairing} is unchanged. For $d=1$ use any power
+of two larger than $2B_0$ in both the direct and rotated
+arguments. This identifies the fixed spaces. For $d=3$ use
+the specified $l$ and send $\delta$ up to $u_0$.
+\end{proof}
+
+Thus if the positive spectrum is gapless and the sublinear
+thermal logarithm holds along the sequences, the count below
+\emph{every} fixed positive physical energy must exceed every
+fixed power of $R$ in the ordered lower-limit sense. The
+corollary gives no estimate on how high an energy interval
+can be controlled or whether the sublinear condition holds.
+
+\section{Interpretation and limitations}
+
+Under (i)--(ii), let $m$ be the infimum of the strictly
+positive spectrum. If $cm<3$, then for
+$k=\lfloor c(\log R)/a\rfloor$ one must have
+\begin{equation}\label{eq:contra}
+    \liminf_{R\to\infty}\liminf_{a\to0}
+                      \frac{Y(k)}{\log R}=+\infty .
+\end{equation}
+Indeed a finite lower limit would provide a fixed $B$ and
+subsequences as in (iii), with the same reconstructed limits.
+Thus for a gapless positive spectrum the thermal trace must
+outgrow every fixed power of $R$ in this sense at each
+$c>0$. For a nontrivial reconstructed positive spectrum, a
+polynomial bound at times $o(\log R)$ would likewise be
+impossible, since it would give arbitrarily large gaps.
+
+A polynomial upper bound on the inverse purity in this window
+is still a substantial hypothesis. The proof does not control
+the number of low levels on the required Wilson trajectory.
+It separates the role of the trace estimate from any proof
+that the fixed space is one-dimensional. The latter cannot
+follow for general mixtures just from a bound allowing a
+fixed multiplicative degeneracy. Nothing here verifies the
+full existence and mass gap conditions in \cite{clay}.
+
+\paragraph{Checks.}
+The scripts in \path{checks/products} test the finite Schatten
+inequality, the allocation of trace exponents, the difference
+identity, the placement of reflected intervals and the rank
+estimate. They are finite checks of parts of the argument.
+They give no information about the actual value of $B$ or $c$
+in \eqref{eq:test} for Yang--Mills theory.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{luscher} M.~L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a
+selfadjoint, strictly positive transfer matrix for Euclidean
+lattice gauge theories}, \emph{Commun. Math. Phys.}
+\textbf{54} (1977), 283--292.
+\bibitem{purity} \emph{A four-dimensional mass-gap criterion
+from two periodic partition functions}, companion draft,
+\path{notes/purity.tex}, Section 1.
+\bibitem{window} \emph{A logarithmic time window for a continuum
+gap test on periodic tori}, companion draft,
+\path{notes/window.tex}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills theory},
+Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

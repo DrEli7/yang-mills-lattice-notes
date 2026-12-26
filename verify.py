@@ -60,6 +60,7 @@ CHECKS = {
     "pressure": ("check_entropy.py", "check_blocks.py"),
     "rates": ("check_boxes.py", "check_repair.py"),
     "window": ("check_modes.py", "check_pairs.py"),
+    "products": ("check_padding.py", "check_geometry.py", "check_reflection.py"),
     "running": ("check_running.py",),
     "slow": ("check_slow.py",),
     "surface": ("check_surface.py",),
