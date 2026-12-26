@@ -1,0 +1,498 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cl}[2]{[#1]_{#2}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\D}{\mathcal D}
+\newcommand{\bfn}{\boldsymbol n}
+\newcommand{\spec}{\operatorname{spec}}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A logarithmic time window for a continuum gap test on periodic tori}{A logarithmic time window}
+
+\begin{abstract}
+We give a conditional mass bound for a limit of four-dimensional
+Wilson theories. Let $R$ be the physical side of the target torus.
+On the same spatial torus, suppose the log trace of a vacuum-normalized
+transfer power at physical time $c\log R$ is at most
+$(b+o(1))\log R$, with $b<3/2$. Under separated-moment
+convergence and covariant reconstruction hypotheses, the
+positive-energy spectrum starts no lower than $(3-2b)/c$.
+No simple finite-volume low band is required.
+We bound the weight at any one spatial momentum by $O(R^{-3})$
+after taking local differences. This converts a count of pairs
+of transfer levels into a bound on their total visibility.
+We take the cutoff limit first. The required trace bound on
+a continuum trajectory is open, as is uniqueness of the limiting
+vacuum by this method alone.
+\end{abstract}
+
+\section{Statement and hypotheses}
+
+We use the ordinary periodic four-dimensional Wilson measure for
+a compact matrix group $G\subset U(d)$, normalized Haar links,
+and one weight $\exp\{\beta(\operatorname{Re}\Tr U/d-1)\}$ per
+elementary face of holonomy $U$, $\beta\ge0$. Write $Z$ for
+the partition function. On the spatial torus of side $M$
+in lattice steps let $K$ be the one-step transfer with
+eigenvalues $\lambda_i$ in decreasing order with multiplicity
+and maximum $\lambda>0$. Thus $Z(k,\cl M3)=\Tr K^k$,
+where $\cl M3$ denotes three copies of $M$.
+For spacing $a$, set
+\[
+   E_i=-a^{-1}\log(\lambda_i/\lambda),\qquad
+   Y(k)=\log\sum_i e^{-ak E_i},\qquad
+   X(k)=\log\frac{Z(k,\cl M3)^2}{Z(2k,\cl M3)} .
+\]
+A zero transfer value has energy $+\infty$.
+Here and throughout all comparisons on a given torus use
+its own bare parameters, including when the time length changes.
+Since $Y$ is nonnegative and nonincreasing,
+\begin{equation}\label{eq:xy}
+           Y(k)\le X(k)=2Y(k)-Y(2k)\le 2Y(k).
+\end{equation}
+
+Take $M=R/a$ an even integer. The units of length are fixed,
+so $\log R$ denotes the log of the numerical length in those
+units. First take $a\to0$ at fixed $R$, then $R\to\infty$,
+along specified sequences. Use integers $h$ with $ah\to1$ in
+the inner limit, for example $h=\lfloor1/a\rfloor$. Write
+$\tau_j$ for a spatial shift of $h$ steps in direction $j$
+and $\tau_0$ for the corresponding positive time shift.
+Let $\Theta$ reflect time through zero and conjugate the word.
+
+\begin{theorem}\label{th:main}
+Assume the following conditions on the sequences.
+\begin{enumerate}[label=(\roman*)]
+\item The separated words and moments specified below converge
+and reconstruct a dense linear family in a Hilbert space
+$\HH$ with positive-time translations $e^{-sH}$, $H\ge0$,
+and spatial translations $U(x)$. The joint energy and momentum
+spectral measure is covariant under a strongly continuous
+unitary representation of the proper orthochronous Lorentz
+group.
+\item For each sufficiently large $R$ there are arbitrarily fine
+cutoffs in its sequence with a time length $k\ge3$ satisfying
+\begin{equation}\label{eq:test}
+          ak\le(c+\eta_R)\log R,\qquad
+          Y(k)\le(b+\eta_R)\log R
+\end{equation}
+for some $c>0$, $0\le b<3/2$ and $\eta_R\ge0$ tending to zero.
+\end{enumerate}
+Then
+\begin{equation}\label{eq:gap}
+              \spec H\ \subseteq\
+                        \{0\}\cup[(3-2b)/c,\infty).
+\end{equation}
+It suffices to use $X(k)$ in place of $Y(k)$ in
+\eqref{eq:test}. This involves just two ordinary partition
+functions at the original spatial period.
+\end{theorem}
+
+For example a bounded $Y(k)$ at physical time $c\log R$
+would give the lower bound $3/c$ on positive energies.
+The same bound follows if the inverse purity $e^{X(k)}$ grows
+more slowly than every positive power of $R$. Even the bound
+$e^{X(k)}\le R$ gives $1/c$. The zero-energy subspace need
+not be simple in this argument. If the reconstruction has a
+unique vacuum and the spectrum condition, the zero-energy
+space is its span. No UV construction, nontriviality assertion
+or estimate \eqref{eq:test} for the continuum theory is supplied.
+
+\subsection{Words and the moments used}
+
+Use finite linear combinations $F$ of positive-time words.
+A term may test local fields jointly against a compact smooth
+function of their positions. Keep distinct positions in a term
+a fixed positive distance apart and away from the time-zero
+wall. At each cutoff use bounded cylinder representatives
+with supports shrinking about the tested positions in physical
+units. Allow their supremum norms to diverge. Use complex
+conjugation and reflection of the actual lattice links,
+inverting orientations where necessary. All translated and
+reflected copies below must implement the indicated operations
+in the limits. In particular for $s=0,1$, for $F$ and
+finite combinations of its fixed integer spatial translates,
+the ordered limits satisfy
+\[
+        \lim_{R\to\infty}\lim_{a\to0}
+           \E[(\Theta F)\tau_0^s F]=
+                    \ip{[F]}{e^{-sH}[F]},\qquad
+                   [\tau_j F]=U(e_j)[F] .
+\]
+Here $\E$ is the periodic expectation. Assume also bounded
+ordered upper limits of the moments obtained by the following
+operations.
+\begin{itemize}
+\item Put $F$ or $\Theta F$ inside a fixed-width spatial slab.
+Reflect and conjugate that word across either end of the slab
+and take the expectation of the product with the original.
+\item Put $A=\prod_{j=1}^3(1-\tau_j)^2 F$,
+$C_s=(\Theta A)\tau_0^s A$, $s=0,1$.
+Take the analogous reflected product of the whole pattern
+$C_s$ across an exterior time cut.
+\end{itemize}
+The widths can be fixed integer multiples of $h$ and the
+planes can have positive physical clearance. A fixed finite
+list of such choices for each $F$ suffices. These moments are
+all bounded if there is convergence on fixed separated tests
+with the indicated shifts and reflections. There are no
+products of an insertion and its conjugate at coincident points.
+The operators $U(x)$ are the spatial part of the reconstructed
+translations and commute with the time semigroup.
+
+\paragraph{Relation to other tests.}
+We use the Wilson transfer and its coordinate copies
+\cite{luscher,purity}, and a trace folding estimate as in
+\cite{ir}. A small defect at a \emph{bounded} physical time
+on an auxiliary spatial cube twice as long was used in
+\cite{ir} to obtain a gap and uniqueness in the given
+reconstruction. Here we use the target spatial period and
+allow logarithmically increasing times and defects. The criterion involving infinite-space thermal pressure
+\cite{pressure} takes the spatial limit first. Here we take the limits in the order stated in
+Theorem~\ref{th:main}. We assume no justification for changing
+that order.
+
+\section{The weight of a single momentum}
+
+Let $n=(n_1,n_2,n_3)\in\Z^3$, write $\tau^n$ for the
+corresponding spatial shifts of $h$ steps per unit, and put
+\[
+         G_F(n)=\E[(\Theta F)\tau^n F].
+\]
+This is positive definite by reflection positivity and spatial
+translation invariance. Its Fourier measure is a finite sum
+of point masses on the three-torus, by periodicity, with
+total mass $G_F(0)$. Use Fourier characters $e^{ip\cdot n}$.
+All constants below are uniform at sufficiently large $R$ and
+sufficiently small $a$ for each such $R$. They may depend on $F$.
+
+\begin{lemma}\label{lem:atom}
+For $A=\prod_{j=1}^3(1-\tau_j)^2F$ every single Fourier
+mass of $G_A$ is at most $C_F R^{-3}$. More generally taking
+the product only on a set of $d'$ axes, $1\le d'\le3$,
+each mass of the marginal on those axes is at most
+$C_F R^{-d'}$.
+\end{lemma}
+\begin{proof}
+We give the argument for all three axes and indicate the
+minor change for a subset. Write $S_j$ for shift by $e_j$
+in the argument $n$, and set
+\[
+          D_j=(1-S_j)^2(1-S_j^{-1})^2 .
+\]
+Thus $G_A=D_1D_2D_3G_F$. We claim, for a fixed sufficiently
+large integer $w$,
+\begin{equation}\label{eq:one}
+            |D_j G_F(n)|\le C_F (1+|n_j|)^{-4}
+                 \quad\text{if } |n_j|\le M/(2h),
+\end{equation}
+uniformly in the other coordinates. For $|n_j|\le 2w+6$ use
+$|G_F(n)|\le G_F(0)$ by reflection Cauchy--Schwarz.
+The other case can be taken with $\ell=n_j>2w+6$ by
+$G_F(-n)=\overline{G_F(n)}$ and symmetry of the difference.
+
+Take $j$ as transfer direction. Enclose $\Theta F$ and $F$
+separately in a common interval of width $q=wh$ before the
+shift in $j$. This is possible with interior clearance since
+the reflection in time does not affect their projections in
+direction $j$. Transverse shifts of the second insertion fit
+in the same interval. Let $B,C$ be the two resulting slab
+kernels with half weights on the cuts, the latter including
+these transverse shifts. Then the original correlation is
+\[
+        \frac{\Tr(B K^{\ell h-q} C K^{M-\ell h-q})}
+                  {\Tr K^M} .
+\]
+Here $K$ denotes transfer in direction $j$. The transverse
+shifts conjugate $C$ by a unitary commuting with $K$.
+The equality follows by integrating the slabs successively.
+
+In an eigenbasis, each summand before multiplication by its
+matrix entries has the form
+$x^{\ell h-q}y^{M-\ell h-q}$ for two nonnegative eigenvalues.
+If one vanishes, the term and its four neighbors in the
+difference vanish since both empty intervals stay positive.
+Otherwise set $z=h|\log(x/y)|$ and $B_0=M-2q$. The absolute
+central fourth difference is
+\[
+   \max(x^{B_0},y^{B_0})\,
+             e^{-(d-2)z}(1-e^{-z})^4 ,
+\]
+where $d$ is the distance to the larger endpoint in units of
+$h$, either $\ell-w$ or $M/h-\ell-w$. Both are at least
+$\ell-w$. Since $1-e^{-z}\le z$ and
+$\sup_{z\ge0} z^4 e^{-az}=(4/(ea))^4$ for $a>0$,
+the difference is at most
+\[
+                 C(1+\ell)^{-4}(x^{B_0}+y^{B_0}).
+\]
+The sum of the absolute matrix-entry products times each
+endpoint weight is bounded by Cauchy--Schwarz. After division
+by $\Tr K^M$, the squared factors are of the form
+\[
+      \frac{\Tr(B^* B K^{B_0})}{\Tr K^M},\quad
+      \frac{\Tr(B B^* K^{B_0})}{\Tr K^M}
+\]
+and the analogous expressions with $C$. These are precisely
+the close reflected moments across the two ends. Their bounds
+are independent of the transverse translation. These estimates
+also justify summation of the expansion. Thus \eqref{eq:one}
+holds without a cutoff-independent supremum norm.
+
+At $n$ choose $j$ with $|n_j|=\norm n_\infty$. The two other
+differences are fixed finite sums of translates in transverse
+directions. Consequently
+\[
+                 |G_A(n)|\le C_F(1+\norm n_\infty)^{-4},
+                       \qquad \norm n_\infty\le M/(2h).
+\]
+For $N=\lfloor M/(4h)\rfloor$ sum against
+$e^{-ip\cdot n}\prod_j (1-|n_j|/N)_+$, with $u_+=\max(u,0)$.
+The result is bounded in absolute value by a constant since the
+majorant is summable in dimension three. On the Fourier side
+each factor gives a nonnegative kernel
+$N^{-1}|\sum_{r=0}^{N-1}e^{ir\theta}|^2$ with value $N$
+at zero. The mass at $p$ therefore contributes at least
+$N^3$ times itself, with no cancellation from other points.
+Since $N$ is comparable to $R$, the first claim follows.
+For a subset restrict $n$ to those coordinates, apply only
+their differences and use $N^{d'}$ in the last comparison.
+\end{proof}
+
+\section{Counting pairs of levels}
+
+The following estimate uses the normalized trace $Y(k)$
+only on the original spatial torus. Assume \eqref{eq:test}
+and use an insertion $A$ as in Lemma~\ref{lem:atom}, with
+$d'>2b$. For each fixed nonnegative integer $s$ put
+\[
+       G_A^{(s)}=\E[(\Theta A)\tau_0^s A].
+\]
+For $s$ other than zero and one, when used, assume the same
+finite bound on the corresponding exterior folded moment.
+We prove that for every $0<\delta<(d'-2b)/c$,
+\begin{equation}\label{eq:decay}
+      G_A^{(s)}\le e^{-s ah\delta}G_A^{(0)}+o(1)
+\end{equation}
+on the selected cutoffs in the ordered limits. The error
+can depend on $s$. No limit for the individual transfer levels
+is assumed.
+
+\subsection{The long outer interval}
+
+Use a time slab of $q$ steps from time zero with $A$ strictly
+inside it. Keep a positive physical margin at each end. Its
+kernel is $D$, with the original weights, and $q$ can be a
+fixed multiple of $h$. The pairing is
+\[
+     G_A^{(s)}
+       =\frac{\Tr(D^* K^{sh}D K^{M-2q-sh})}{\Tr K^M}
+       =\sum_{i,j} W_{ij}(s)
+\]
+with nonnegative terms
+\begin{equation}\label{eq:weights}
+       W_{ij}(s)=
+       \frac{|D_{ij}|^2\lambda_i^{sh}\lambda_j^{M-2q-sh}}
+            {\Tr K^M}.
+\end{equation}
+The inner level is $i$ and the outer one is $j$.
+For $s=0$ use the identity operator between the two kernels.
+The margin allows a factor $K$ on each side of $D$,
+so terms with zero eigenvalues may be omitted.
+Use a basis also diagonalizing the spatial translations.
+A shift of just the second insertion multiplies its matrix
+entry by the character given by the difference of the two
+momenta. In particular each $W_{ij}(0)$ contributes to a
+single Fourier atom, also after restriction to the chosen axes.
+By nonnegativity,
+\begin{equation}\label{eq:pair}
+                 W_{ij}(0)\le C_F R^{-d'} .
+\end{equation}
+
+For any fixed $\eps>0$, let $Q$ project onto outer energies
+at least $\eps$. Put $r=2q+sh$ and $B_s=D^*K^{sh}D$.
+Hilbert--Schmidt Cauchy--Schwarz, with $2r<M$, gives
+\begin{equation}\label{eq:fold}
+ \frac{|\Tr(B_s Q K^{M-r})|}{\Tr K^M}\le
+ \left(\frac{\Tr(Q K^M)}{\Tr K^M}\right)^{1/2}
+ \left(\frac{\Tr(B_s^*B_s K^{M-2r})}{\Tr K^M}\right)^{1/2}.
+\end{equation}
+Indeed use factors $B_s Q K^{M/2-r}$ and $QK^{M/2}$,
+then drop $Q$ from the first squared norm. The last factor
+in \eqref{eq:fold} is bounded by the close fold of $C_s$
+as in \cite[Section 4]{ir}. The first
+squared factor is at most
+\[
+      \frac{\sum_{E_j\ge\eps}e^{-R E_j}}
+           {\sum_j e^{-R E_j}}
+                \le \exp\{Y(k)-(R-ak)\eps\}.
+\]
+It tends to zero by \eqref{eq:test}. This controls the full
+sum over the indicated outer levels, regardless of the sizes
+of the individual cutoff representatives.
+
+\subsection{The short inner interval}
+
+Choose $\eps>0$ and $m'>0$ with
+\[
+               m'-\eps\ge\delta,\qquad
+                       c(m'+\eps)+2b<d'.
+\]
+The number of levels below or at energy $u$ is at most
+$\exp(ak u+Y(k))$, by keeping their terms in the trace.
+By \eqref{eq:pair} the pairs with $E_j<\eps$ and
+$E_i\le m'$ consequently have total weight at delay $s$
+at most
+\begin{equation}\label{eq:count}
+     C_F R^{-d'} \exp\{sah\eps+ak(m'+\eps)+2Y(k)\}=o(1).
+\end{equation}
+Here we used
+$W_{ij}(s)=W_{ij}(0)\exp(-sah(E_i-E_j))$.
+The strict exponent margin in the choice of $m',\eps$
+absorbs $\eta_R$. All remaining pairs with $E_j<\eps$
+have $E_i-E_j\ge\delta$. Summing their comparison with
+delay zero proves \eqref{eq:decay}.
+
+\section{Which vectors are tested?}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Apply \eqref{eq:decay} with $d'=3$, $s=1$ and let
+$\delta$ increase to $\Delta=(3-2b)/c$ after the ordered
+limits. The selected cutoffs give the same fixed-$R$ limits
+as the full inner sequences. With
+\[
+                      D=\prod_{j=1}^3 (1-U(e_j))^2
+\]
+we obtain $\ip{v}{e^{-H}v}\le e^{-\Delta}\norm v^2$ for
+$v=D[F]$. By density and boundedness the same holds on
+the closure of the range of $D$.
+
+The exceptional set in the joint translation spectrum is the
+\emph{union} of the three sets $p_j\in2\pi\Z$. Each has
+zero spectral projection at positive energy. To see this,
+fix $j$ and use the one-parameter group of boosts in
+direction $j$. At a nonzero energy-momentum vector with
+$E>0$, the expression
+$p_j\cosh u+E\sinh u$ is a nonconstant real analytic function
+of $u$. It takes values in $2\pi\Z$ only on a null set.
+More generally the preimage of the exceptional positive-energy
+set has measure zero for every initial vector, since if
+$E=p_j=0$ the boosted energy stays zero. Integrating the
+spectral measure of any Hilbert vector over a bounded interval
+of boost parameters and using Fubini gives zero. By covariance,
+the resulting integrand is the squared norm of the exceptional
+projection applied to a continuously boosted Hilbert vector.
+It is continuous, so is zero also at boost zero. This proves
+the assertion for each $j$.
+
+The joint spectral theorem for the translations now puts the
+whole strictly positive energy space in the closure of the
+range of $D$. Applying the bound there proves \eqref{eq:gap}.
+Finally \eqref{eq:xy} proves the alternative using $X$.
+\end{proof}
+
+\subsection{A version using only coordinate transfers}
+
+For $b<1/2$ one can dispense with boost covariance under
+stronger separated-moment assumptions. Require bounded
+ordered upper limits for every fixed compact separated
+pattern used with any of the four coordinate directions
+as time, including the folds for every fixed integer delay.
+Require also $[\tau_0 F]=e^{-H}[F]$ and the analogous
+identity at the second step. The other assumptions on the
+original reconstruction stay in force.
+Then \eqref{eq:gap} still holds with the full numerator $3-2b$.
+
+To prove this, put $B=(1-\tau_0)^2 F$. Fix a spatial
+direction $j$ and an integer $n>w$ with $w$ large enough to
+enclose both $\Theta B$ and $B$ inside one spatial slab of
+width $wh$, before translation. Use axis $j$ as transfer
+direction, writing $P,Q$ for their two kernels. Put
+$r=(n-w)h$ and $v=M-2wh-r$. The squared modulus of the
+periodic expectation of $(\Theta B)\tau_j^n B$ is
+\begin{equation}\label{eq:cross}
+ \frac{|\Tr(P K^r Q K^v)|^2}{(\Tr K^M)^2}
+  \le
+ \frac{\Tr(P K^r P^* K^v)}{\Tr K^M}
+ \frac{\Tr(Q^* K^r Q K^v)}{\Tr K^M}.
+\end{equation}
+This is entrywise Cauchy--Schwarz in a transfer eigenbasis.
+The two right factors are delay $n-w$ reflected pairings
+for the slab kernels $P^*$ and $Q$. Both words have the
+second difference in the original time direction, transverse
+to $j$, possibly reversed. Reversing a difference changes
+only a translation here. The thermal hypothesis on the
+$j$-transfer is identical by cubic symmetry. Thus
+\eqref{eq:decay} applies with $d'=1$ and any
+$0<\delta<(1-2b)/c$ to both factors. Their zero-delay bounds
+are independent of $n$. Taking the ordered limits first at
+each fixed $n$ gives
+\[
+       |\ip{[B]}{U(ne_j)[B]}|\le C_B e^{-\delta(n-w)} .
+\]
+Ces\`aro averaging projects onto the fixed space of $U(e_j)$.
+Consequently $[B]=(1-e^{-H})^2[F]$ is orthogonal to that
+space. Such vectors span a dense subspace of the positive
+energy space. This removes each of the three exceptional
+sets on that space. Now use the three-axis argument as before.
+
+\section{What remains to be estimated}
+
+There is a converse lower bound on the necessary thermal
+counts. Under the covariant reconstruction hypotheses let
+$m$ be the infimum of the positive-energy spectrum, assumed
+finite. Fix $c>0$ and set
+$k=\lfloor c(\log R)/a\rfloor$ for large $R$. Then
+\begin{equation}\label{eq:necessary}
+ \liminf_{R\to\infty}\liminf_{a\to0}
+             \frac{Y(k)}{\log R}\ge \max(0,(3-cm)/2).
+\end{equation}
+Indeed a strict violation would supply $b$ between the lower
+limit and $(3-cm)/2$ and a subsequence of outer periods
+meeting \eqref{eq:test}. Theorem~\ref{th:main} would force
+$m\ge(3-2b)/c>m$. In particular a gapless positive spectrum
+would require at least $(3/2-o(1))\log R$ in the ordered
+lower-limit sense at \emph{every} fixed $c>0$.
+
+The test concerns the total ordinary trace, even for levels
+with little overlap with the chosen fields. It does not
+supply an upper bound on that trace. Nor can a measurement
+of one Wilson loop substitute for the close reflected moments
+of a dense family. The question of a positive mass for the
+theory in \cite{clay} remains open.
+
+\paragraph{Checks.}
+The scripts in \path{checks/window} check the central
+difference bounds, the Fourier estimate on periodic examples,
+the pair decomposition, the folded high-energy bound and
+the exponent margins. Finite examples cannot verify the
+continuum convergence or the trace hypothesis.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{luscher} M.~L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a
+selfadjoint, strictly positive transfer matrix for Euclidean
+lattice gauge theories}, \emph{Commun. Math. Phys.}
+\textbf{54} (1977), 283--292.
+\bibitem{purity} \emph{A four-dimensional mass-gap criterion
+from two periodic partition functions}, companion draft,
+\path{notes/purity.tex}.
+\bibitem{ir} \emph{From twisted lattice partition functions
+to a gap for local fields}, companion draft, \path{notes/infrared.tex}.
+\bibitem{pressure} \emph{Thermal pressure and the local transfer
+gap in Wilson lattice gauge theory}, companion draft,
+\path{notes/pressure.tex}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills theory},
+Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

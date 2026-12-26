@@ -59,6 +59,7 @@ CHECKS = {
     "dual": ("check_vertices.py", "check_twists.py"),
     "pressure": ("check_entropy.py", "check_blocks.py"),
     "rates": ("check_boxes.py", "check_repair.py"),
+    "window": ("check_modes.py", "check_pairs.py"),
     "running": ("check_running.py",),
     "slow": ("check_slow.py",),
     "surface": ("check_surface.py",),

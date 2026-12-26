@@ -10,7 +10,9 @@ OpenAI Codex assisted extensively with the manuscripts, computations and interna
 
 The central question in these drafts is whether one can prove a small enough [finite-volume defect](#a-finite-volume-target) at a **bounded physical length** as the lattice spacing goes to zero. The [purity argument](papers/purity.pdf) propagates such an estimate to larger boxes. The [local-field argument](papers/infrared.pdf) explains which spectrum it would control. The required initial estimate remains open.
 
-A second route uses the [thermal pressure in infinite space](papers/pressure.pdf). Exponential decay of the excess pressure as the time period grows would give a local transfer gap without a finite-torus purity test. This argument first takes the spatial volume to infinity. Its physical application requires a pressure estimate along the cutoff trajectory and control of that order of limits.
+The [logarithmic time test](papers/window.pdf) permits the inverse purity to grow with the physical side $R$. It uses the original spatial torus, with a time of order $\log R$. Its proof estimates how much of a local correlation can be carried by any one spatial momentum. The trace bound needed for this test is also open.
+
+Another route uses the [thermal pressure in infinite space](papers/pressure.pdf). Exponential decay of the excess pressure as the time period grows would give a local transfer gap without a finite-torus purity test. This argument first takes the spatial volume to infinity. Its physical application requires a pressure estimate along the cutoff trajectory and control of that order of limits.
 
 For the unconditional lattice results, start with [reflection positivity](papers/slab.pdf), [the energy and momentum spectrum](papers/shell.pdf), or [the count of low levels](papers/sharper.pdf). The [Coulomb estimate](papers/coulomb.pdf) concerns external sources. Its leading term does not fix the lowest energy of a local excitation.
 
@@ -22,6 +24,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [A logarithmic time window](papers/window.pdf) | An ordered-limit test on the target spatial torus. At time $c\log R$ a thermal log trace bounded by $(b+o(1))\log R$ with $b<3/2$ would exclude positive energies below $(3-2b)/c$ under the stated moment and reconstruction hypotheses. Vacuum uniqueness is separate. | [TeX](notes/window.tex) · [checks](checks/window) |
 | [Thermal pressure and the local gap](papers/pressure.pdf) | In every periodic infinite Gibbs state the gap above the full invariant space is at least the upper exponential decay rate of excess thermal pressure. The argument uses a displaced pair of replicas and the information density of two layers. | [TeX](notes/pressure.tex) · [checks](checks/pressure) |
 | [The large-box gap and thermal decay](papers/rates.pdf) | Once a finite-torus test passes, the gap of the tested transfer spectra tends to the pressure decay rate on all spatial rectangles. The error is $O((\log L)/L)$ for a finite limiting gap, where $L$ is the shortest side. | [TeX](notes/rates.tex) · [checks](checks/rates) |
 | [Directional purity in four dimensions](papers/purity.pdf) | A conditional finite-volume test. A logarithmic defect at most 0.06439 on a sufficiently large box gives a uniform transfer gap on larger spatial tori. The initial estimate on a continuum trajectory is open. | [TeX](notes/purity.tex) · [checks](checks/purity) · [Lean](checks/lean/DOUBLING.md) |
