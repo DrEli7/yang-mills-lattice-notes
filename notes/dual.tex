@@ -1,0 +1,425 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\op}{\mathrm{ord}}
+\newcommand{\fu}{\mathrm{all}}
+\newcommand{\sd}{\beta_*}
+\newcommand{\du}{\beta^\vee}
+\newcommand{\wh}{\widehat Z}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A uniform obstruction to a torus test in four-dimensional sign gauge theory}{Duality and the torus test}
+
+\begin{abstract}
+We bound a ratio of partition functions of the four-dimensional
+sign gauge model on two finite tori. For the ordinary ratio
+at and above the self-dual coupling, the lower bound is
+$(1+\sqrt{1-(\sqrt2-1)^2})^3>6.9698$ at every integer test
+length at least three. The sum over all twists satisfies the
+same bound at and below that coupling. The proof uses duality
+for six simultaneous twists, a ferromagnetic inequality for
+the twist variables, and the distribution of the eight electric
+characters on a cube. We obtain a quantitative excluded region
+for a sufficient gap test and discuss stability in the coupling
+for general compact matrix groups. No critical exponent or
+vanishing of the local mass gap follows.
+\end{abstract}
+
+\section{The two ratios}
+
+Write $C=\Z/2\Z$ additively and represent its elements by the
+signs $(-1)^u$. Use independent uniform signs on the positive
+edges of a four-dimensional rectangular torus, with periods
+at least three. Give a face of sign $s$ weight $\exp(\beta(s-1))$,
+$\beta\ge0$, once per geometric square. A twist
+$\eta\in\F_2^6$ changes the sign of every $ij$ face with
+its two base coordinates $i,j$ prescribed, for each pair with
+$\eta_{ij}=1$. Let $Z_\eta$ be the resulting partition function
+and $R_\eta=Z_\eta/Z_0$. Put
+\[
+       Z_{\op}=Z_0,\qquad Z_{\fu}=2^{-3}\sum_{\eta} Z_\eta,\qquad
+       I_j(t,\beta)=
+       \frac{Z_j(t,2t,2t,2t)^2}{Z_j(2t,2t,2t,2t)} .
+\]
+The two choices of $j$ are exactly the finite central subgroup
+choices in \cite{split}. We use
+\[
+ \alpha=\sqrt2-1,\qquad \sd=\tfrac12\log(1+\sqrt2),\qquad
+                    B=(1+\sqrt{1-\alpha^2})^3.
+\]
+
+\begin{theorem}\label{th:main}
+For every integer $t\ge3$ one has
+\begin{equation}\label{eq:claim}
+    I_{\op}(t,\beta)\ge B\quad(\beta\ge\sd),
+    \qquad
+    I_{\fu}(t,\beta)\ge B\quad(0\le\beta\le\sd).
+\end{equation}
+On every cube of side $N\ge3$ at $\beta\ge\sd$, each of the
+eight electric sectors in the ordinary trace has normalized
+weight at least $(1-3\alpha+2\alpha^2)/8>1/80$.
+\end{theorem}
+
+The numerical comparisons used here are
+$6.9698<B<6.97$. In particular neither of the two ratios at
+$\sd$ can pass either threshold from \cite{purity,ir}. More
+generally if either ratio is at most $b<B$, $b>0$, then
+\begin{equation}\label{eq:window}
+         |\beta-\sd|\,t^4\ \ge\ \frac{\log(B/b)}{192}.
+\end{equation}
+Indeed the log derivative in $\beta$ of a partition function
+in volume $V$ is in $[-12V,0]$, also for a sum with constant
+positive weights. The two terms in the derivative of $\log I_j$
+are a difference of numbers in $[-192t^4,0]$. Integrate from
+$\sd$. For $b=1.02$ this implies
+$t>0.316\,|\beta-\sd|^{-1/4}$ away from $\sd$.
+
+These inequalities concern the particular sufficient tests.
+They do not show that an infinite-volume correlation length
+diverges. Even a large ratio could reflect contributions from
+many nonlocal excitations. The sign group is a finite example,
+outside the target class of compact simple Lie algebras.
+
+\paragraph{Background.}
+We use Wegner's duality for generalized Ising models \cite{wegner}
+and the Griffiths--Kelly--Sherman inequality \cite{gks}.
+The transfer formulation follows \cite{ir}. We give the
+normalization and finite inequalities below to keep the
+numerical bound separate from any assumption about a phase
+diagram.
+
+\section{All six twist variables}
+
+Index the six bits in order $01,02,03,12,13,23$, starting at
+the least significant bit. Let $*$ replace every pair by its
+complement, thus reversing the six bits. The dot product is
+over $\F_2$. For $\beta>0$ let $e^{-2\du}=\tanh\beta$.
+For any torus of volume $V$ as above,
+\begin{equation}\label{eq:dual}
+ Z_\eta(\beta)=
+    \left[2^3(e^{-\beta}\cosh\beta)^6\right]^V
+              \frac18\sum_{\theta}(-1)^{\eta\cdot *\theta}
+                                          Z_\theta(\du).
+\end{equation}
+To see this, expand each factor as
+$e^{-\beta}\cosh\beta\,(1+s\tanh\beta)$ with $s$ the twisted
+sign. A face set survives the edge averages precisely when every
+edge has even incidence. On the dual torus it gives a closed
+two-cochain. Write $\theta$ for its six periods. Its intersection
+parity with the chosen seams is $\eta\cdot *\theta$, since an
+$ij$ seam is pierced by the dual complementary coordinate
+two-torus. Its weight apart from this sign and the common factor
+is $e^{-2\du n}$ for $n$ faces.
+
+For each period class, the list of negative faces at dual coupling
+ranges over exactly the closed two-cochains of that class.
+Indeed a fixed seam cochain represents the class and the link
+variables add arbitrary coboundaries. The cellular cohomology
+of the product of four circles over $\F_2$ has the six coordinate
+two-periods and four independent one-periods, by taking tensor
+products of the circle complexes. Each possible list therefore
+has $2^{V-1+4}$ preimages among $2^{4V}$ edge configurations.
+This gives the coefficient in \eqref{eq:dual}. The dual torus
+has the same periods. The map $\beta\mapsto\du$ is a decreasing
+involution with fixed point $\sd$. At that point the factor
+in square brackets is one. Also
+\begin{equation}\label{eq:switch}
+                I_{\fu}(t,\beta)=I_{\op}(t,\du)
+\end{equation}
+because the volumes cancel. The zero-coupling endpoint follows
+by continuity of the finite sums.
+
+\subsection{Correlations of the twists}
+
+In the dual model promote the six twist signs to independent
+uniform reference variables and retain all link variables.
+The density is proportional to the exponential of a sum of
+sign monomials with nonnegative coefficients. In this enlarged
+law \eqref{eq:dual} gives $R_\eta(\beta)$ as the expectation
+of the monomial of the seam signs selected by $*\eta$.
+Thus for any two twists
+\begin{equation}\label{eq:gks}
+     R_{\eta+\theta}\ge R_\eta R_\theta,\qquad
+                  R_\eta(\beta)\ \text{is nonincreasing in }\beta .
+\end{equation}
+For clarity, the needed ferromagnetic inequality can be proved
+with two independent copies of every sign, $s_i,s'_i$. Put
+$u_i=(s_i+s'_i)/2$, $v_i=(s_i-s'_i)/2$. A sum of the same
+monomial in the two copies expands with nonnegative coefficients
+and even total $v$ degree. Its difference has nonnegative
+coefficients and odd total $v$ degree. Twice a covariance is
+the expectation of a product of two such differences. Expand
+the two-copy exponential as well. Every term has nonnegative
+reference expectation, since each reference pair $(u_i,v_i)$ is
+uniform on the four signed coordinate vectors. Absolute convergence
+holds on the finite set. This proves the first inequality and,
+by differentiating in $\du$, the monotonicity since $\du$ decreases.
+In the original model all ratios are strictly positive.
+
+\subsection{Two exact identities on the cube}
+
+In this subsection a subscript on $R$ denotes the integer
+encoded by the bits. Coordinate permutations make $R$ constant
+on each orbit of the six-edge graph on four labeled vertices.
+Write
+\[
+                 x=R_1,\qquad y=R_3,\qquad z=R_7 .
+\]
+At the self-dual point the following identities hold.
+\begin{align}
+           1&=2x+4R_{15}+R_{30}+2R_{31},\label{eq:a}\\
+           1&=4y+4R_{13}+R_{30}.\label{eq:b}
+\end{align}
+Here is a short way to reproduce both rows. For every bit string
+$j$ set
+\[
+             D_j=\sum_{k=0}^{63}(-1)^{j\cdot *k} R_k-8R_j .
+\]
+At $\sd$ these vanish by \eqref{eq:dual}. For any permutation
+invariant list with $R_0=1$, group the terms in
+$-\tfrac14(D_0+D_3+D_7+D_{13})$ and
+$-\tfrac14(D_0+D_1+D_7+D_{15})$ by their smallest orbit
+representatives. The two expressions are the left sides minus
+the right sides of \eqref{eq:a} and \eqref{eq:b}. The orbit
+representatives in order are
+$0,1,3,7,11,12,13,15,30,31,63$.
+
+By \eqref{eq:gks} the right sides of \eqref{eq:a} and
+\eqref{eq:b} are at most one at every $\beta\ge\sd$.
+There is also the inequality $z\le y$. Use vertex $3$ as time
+and remove the twist on $03$. A temporal twist gives a unitary
+in the trace of a positive transfer power for the fixed spatial
+twists. Removing the temporal twist increases the trace or
+leaves it unchanged, giving $R_7\le R_3$. The same argument
+gives $y\le x$. This is the character trace formula of
+\cite[Section 2]{ir}.
+
+\section{An entropy bound for eight characters}
+
+\begin{lemma}\label{lem:poly}
+For $\beta\ge\sd$ the following eight affine inequalities
+hold, listed in the order used below.
+\begin{align*}
+    x&\ge0, & x&\le\alpha, & z&\ge0, & z&\le y,\\
+    y&\ge2\alpha x-\alpha^2, &
+    z&\ge3\alpha^2 x-2\alpha^3,\\
+    z&\le\alpha^3+3(\alpha-x),&
+    y&\le\alpha^2+(\alpha-x)/4 .
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Twists on disjoint sets of bits can be combined by
+\eqref{eq:gks}. In particular
+$y\ge x^2$, $z\ge x^3$ and
+\[
+ R_{15}\ge xz,\qquad R_{30}\ge y^2,\qquad
+ R_{31}\ge x^5,\qquad R_{13}\ge xy .
+\]
+For $30$ partition into $6$ and $24$, each a pair of incident
+edges. For $13$ use $5$ and $8$. Thus
+\begin{equation}\label{eq:constraints}
+  1\ge 2x+4xz+x^4+2x^5,\qquad 1\ge4(1+x)y+y^2 .
+\end{equation}
+The increasing polynomial $2x+5x^4+2x^5$ equals one at
+$x=\alpha$, proving the second affine bound. Tangents at
+$\alpha$ give the fifth and sixth.
+
+Since $4(1+\alpha)\alpha^2+\alpha^4=1$, the last inequality
+in \eqref{eq:constraints} implies
+$y-\alpha^2\le\alpha^2(\alpha-x)$ whenever $y\ge\alpha^2$.
+Use $\alpha^2<1/4$ to get the eighth affine bound. For the
+seventh, set $f(x)=2x+4x\alpha^3+x^4+2x^5$. Then
+$f(\alpha)=1$ and $f'(\alpha)=2+8\alpha^3+10\alpha^4<3$.
+Hence $4x(z-\alpha^3)\le1-f(x)\le3(\alpha-x)$,
+which suffices when $x\ge1/4$. For $x<1/4$ use
+$z\le x<1/4<\alpha^3+3(\alpha-1/4)$.
+\end{proof}
+
+Let $K$ denote the ordinary gauge-invariant transfer on the
+spatial cube of side $N$. On the torus with time length $N$
+write $p_j$ for the probability of a \emph{specified} electric
+character with $j$ minus signs in the trace of $K^N$.
+Fourier inversion on the three temporal twists gives
+\begin{equation}\label{eq:p}
+\begin{aligned}
+ 8p_0&=1+3x+3y+z,\qquad &8p_1&=1+x-y-z,\\
+ 8p_2&=1-x-y+z, &8p_3&=1-3x+3y-z .
+\end{aligned}
+\end{equation}
+Indeed the normalized traces for zero, one, two and three
+temporal twists are respectively $1,x,y,z$. Since
+$0\le z\le y\le x\le\alpha$, the first three numerators
+are at least $1-2\alpha$. The last is at least
+$1-3x+2x^2\ge1-3\alpha+2\alpha^2$, proving the assertion
+about individual weights.
+
+\begin{lemma}\label{lem:sqrt}
+On the entire polytope in Lemma~\ref{lem:poly},
+\[
+             \sqrt{p_0}+3\sqrt{p_1}+3\sqrt{p_2}+\sqrt{p_3}
+                                  \ \ge\ \sqrt B .
+\]
+\end{lemma}
+\begin{proof}
+Here is a finite certificate. The rows of Lemma~\ref{lem:poly}
+are numbered left to right and then down, from one to eight.
+At a vertex, at least three independent rows are equalities.
+The table lists one such triple per distinct vertex and lower
+bounds for $1000\sqrt{p_j}$ there. The first vertex is evaluated
+separately. No printed decimal approximation to a vertex is
+needed.
+\begin{center}
+\begin{tabular}{@{}crrrrc@{}}
+\toprule
+Rows & $j=0$ & $1$ & $2$ & $3$ & Weighted sum at least\\ \midrule
+$256$ & \multicolumn{4}{c}{$(x,y,z)=(\alpha,\alpha^2,\alpha^3)$}
+ & $1000\sqrt B$\\
+$457$ &587&368&276&130&2649\\
+$478$ &597&356&278&168&2667\\
+$148$ &512&237&353&440&2722\\
+$368$ &553&365&254&314&2724\\
+$356$ &500&390&288&207&2741\\
+$138$ &477&301&301&477&2760\\
+$345$ &450&388&314&217&2773\\
+$134$ &353&353&353&353&2824\\
+\bottomrule
+\end{tabular}
+\end{center}
+One procedure to check the table is to loop over the
+$\binom83=56$ triples, solve when the determinant is nonzero,
+discard points violating any row and identify identical
+solutions. Compute \eqref{eq:p} and compare $10^6p_j$ with
+the squares of the listed integers. All operations are in
+$\mathbb Q(\sqrt2)$, where a sign with opposite summand signs
+can be decided by comparing two rational squares. The script
+\path{checks/dual/check_vertices.py} performs this enumeration.
+At the first vertex $p_j=(1+\alpha)^{3-j}(1-\alpha)^j/8$.
+The binomial formula gives the stated sum. Every other row
+exceeds it since $2.649^2>6.97>B$. Positivity of the four
+affine functions on the vertices gives positivity throughout.
+The result follows by concavity of the square root.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take $N=2t$. Let $P_i$ be the individual eigenvalue probabilities
+in $K^{2t}/\Tr K^{2t}$ in a joint electric basis. Then
+\[
+       I_{\op}(t,\beta)=\left(\sum_i\sqrt{P_i}\right)^2
+       \ge\left(\sum_{j=0}^3\binom3j\sqrt{p_j}\right)^2 .
+\]
+This uses $\sqrt u+\sqrt v\ge\sqrt{u+v}$ within each sector.
+Apply Lemma~\ref{lem:sqrt} and \eqref{eq:switch}.
+\end{proof}
+
+\section{Stability of the test under changes of the coupling}
+
+The next implication is valid for any compact matrix group
+$G\subset U(n)$ with a fixed embedding, Wilson weight
+$\exp(\beta(\operatorname{Re}\Tr U_p/n-1))$ and center $C$.
+For a finite subgroup $D\subset C$ let $I_D(t,\beta)$ be the
+same ratio formed with $|D|^{-3}\sum_{\eta\in D^6}Z_\eta$.
+Let $\mathcal U$ be the set of $\beta\in[0,\infty)$ for which
+$I_D(t,\beta)\le 1.02$ for at least one such $D$ and some
+integer $t\ge3$. Write $T_*(\beta)$ for the least such length,
+or $+\infty$ outside $\mathcal U$.
+
+\begin{proposition}\label{prop:stability}
+The set $\mathcal U$ is relatively open and its subgroup $H$
+of \cite[Theorem 1.1]{split} is locally constant on it.
+The connected component containing zero has $H=C$, with
+only $D=\{1\}$ successful. For $\beta\in\mathcal U$ and
+$\beta_0\notin\mathcal U$ one has
+\begin{equation}\label{eq:universal}
+       T_*(\beta)^4|\beta-\beta_0|
+               \ge \frac1{3072}
+                   \log\frac{1.02}{1+41/2500}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Suppose $D$ passes at $T$. The first doubling in \cite{purity},
+applied to the positive trace representation of \cite[Section 2]{ir},
+gives $I_D(2T,\beta)\le1+41/2500$. Indeed the input defect
+$I_D(T,\beta)-1$ is at most $1/50$ and its next value is
+at most $41$ times its square. The log derivative bound used for
+\eqref{eq:window} applies unchanged, since $0\le1-\operatorname{Re}
+\Tr U_p/n\le2$ also on twisted faces. The test therefore
+continues to pass at $2T$ whenever the change in $\beta$ is
+less than the right side of \eqref{eq:universal} divided by
+$T^4$. This proves openness and the displayed estimate.
+
+On this neighborhood fix an integer $N\ge6144(2T)$.
+By \cite[Theorem 1.1]{split} the continuous function
+$\theta\mapsto Z_\theta/Z_0$ on $C^6$ in the cube of side $N$
+differs from the indicator of $H^6$ by less than $1/4$, uniformly.
+For each fixed twist the same ratio is continuous in $\beta$,
+hence cannot cross $1/2$ in the neighborhood. This proves that
+$H$ stays fixed. At $\beta=0$ the ordinary ratio is one and
+all twists have ratio one to the ordinary integral. Thus $H=C$
+at zero and on its component, and the characterization of
+successful subgroups in \cite{split} gives the assertion.
+\end{proof}
+
+As a consequence, success of a nontrivial finite subgroup
+somewhere implies an intervening coupling where \emph{all}
+these tests fail, including the ordinary one. This implication
+uses the finite-box criterion only. It does not identify the
+failure with a thermodynamic singularity.
+
+\begin{corollary}[A decoupled sign factor]\label{cor:factor}
+Suppose $G$ has a direct sign factor and the weight factorizes
+into the sign weight at $\sd$ and a weight on the other factor,
+within the hypotheses of Proposition~\ref{prop:stability}.
+Then no finite central subgroup can pass, even one mixing
+the two factors.
+\end{corollary}
+
+\begin{proof}
+The single-plane twist by the sign generator has ratio exactly
+$x$ of Section~2 in any cube. At $\sd$ one has
+$1/9\le x\le\alpha$. For the lower bound, in \eqref{eq:a}
+each of $R_{15},R_{30},R_{31}$ is at most $x$. Delete all
+edges of the twist graph incident to a vertex other than the
+endpoints of a chosen surviving edge, then do the same at the
+other unused vertex. Each deletion can only increase the
+ratio by the transfer trace inequality. Thus $1\le9x$.
+The resulting compact subinterval of $(0,1)$ precludes
+the indicator limit of \cite[Theorem 1.1]{split}.
+\end{proof}
+
+\paragraph{Scope of verification.}
+The two standard-library scripts in \path{checks/dual} use
+exact signs, rational arithmetic and the quadratic field
+$\mathbb Q(\sqrt2)$. They cover the two orbit identities,
+the constants in the affine bounds, the vertices and the
+orientation of the complementary planes. We check ranks and
+period pairings on two nondegenerate tori. Direct enumeration
+checks the normalization on three smaller complexes with some
+periods equal to one, allowing repeated incidences to cancel
+modulo two. These last examples are outside the test domain.
+The inequalities for all sizes use the arguments above. The self-dual example and
+the stability estimate do not give a positive physical mass
+for a four-dimensional continuum gauge theory.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{wegner} F.~J.~Wegner,
+\href{https://arxiv.org/abs/1411.5815}{Duality in generalized Ising models}.
+\bibitem{gks} D.~G.~Kelly and S.~Sherman,
+\href{https://doi.org/10.1063/1.1664600}{General Griffiths'
+inequalities on correlations in Ising ferromagnets},
+\emph{J. Math. Phys.} \textbf{9} (1968), 466--484.
+\bibitem{ir} \emph{From twisted lattice partition functions to a
+gap for local fields}, companion draft, \path{notes/infrared.tex}.
+\bibitem{purity} \emph{A four-dimensional mass-gap criterion from
+two periodic partition functions}, companion draft,
+\path{notes/purity.tex}.
+\bibitem{split} \emph{Which center subgroups can pass a
+transfer-matrix test?}, companion draft, \path{notes/split.tex}.
+\end{thebibliography}
+\end{document}
