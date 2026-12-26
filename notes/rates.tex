@@ -1,0 +1,427 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\bs}{\boldsymbol s}
+\newcommand{\bc}{\boldsymbol c}
+\newcommand{\cl}[2]{[#1]_{#2}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cinf}{\cl{\infty}3}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{The large-box transfer gap and the exact thermal decay rate}{Large boxes and thermal decay}
+
+\begin{abstract}
+We consider partition functions with positive transfer spectra
+in four directions. Assume that a two-torus purity test passes
+at one size. We show that the first transfer gap has a common
+limit on rectangular spatial boxes as their shortest side $L$
+tends to infinity. For a finite limit the error is
+$O((\log L)/L)$ with no restriction on aspect ratios.
+The limiting gap is the exponential decay rate of the excess
+thermal log partition function per spatial volume in infinite
+space. We also recover it from cubic data. We bound the error
+of truncating large transverse lengths and restore log convexity
+of the thermal density by adding two faster decaying exponentials.
+The input test remains unproved along a continuum trajectory.
+\end{abstract}
+
+\section{A statement for positive spectra}
+
+Let $Z$ be positive and symmetric in four integer lengths at
+least three. In each direction assume a representation
+\[
+             Z(t;\bs)=\sum_{i\ge0}\lambda_i(\bs)^t,
+   \qquad \lambda_0\ge\lambda_1\ge\cdots\ge0,\quad\lambda_0>0,
+\]
+finite at every allowed $t$. Extend finite lists by zeros.
+Fix all other parameters. Write $\cl{u}{k}$ for $k$ copies of
+$u$, $V(\bs)=s_1s_2s_3$, $L(\bs)=\min_i s_i$, and set
+\begin{align*}
+ F&=\log Z,& p(t;\bs)&=F(t;\bs)/(t V(\bs)),\\
+ m(\bs)&=\log(\lambda_0/\lambda_1),&
+ M&=\lim_{R\to\infty}\inf_{L(\bs)\ge R} m(\bs),\\
+ Y(t;\bs)&=F(t;\bs)-t\log\lambda_0(\bs),&
+ y(t;\bs)&=Y(t;\bs)/V(\bs).
+\end{align*}
+Use $-\log0=+\infty$. In a pressure a length $\infty$ denotes
+a monotone limit, since sequence norms decrease weakly in their
+exponent. In particular $p(\infty;\bs)=\log\lambda_0(\bs)/V(\bs)$
+by taking the time limit. Write $p_*=p(\cl{\infty}4)$ and
+\[
+        \phi(t)=t\,[p(t;\cinf)-p_*],\qquad
+        x(t)=2F(t;\cl{2t}3)-F(\cl{2t}4).
+\]
+We will see that $p_*$ is finite. All limits in $t$ use integers.
+
+\begin{theorem}\label{th:main}
+Assume for an integer $T\ge3$ that
+\begin{equation}\label{eq:seed}
+                       e^{x(T)}-1\le 1/50 .
+\end{equation}
+Then $M>0$, possibly infinite, and
+\begin{equation}\label{eq:equal}
+ \lim_{L(\bs)\to\infty}m(\bs)=M=
+ \lim_{t\to\infty}\frac{-\log\phi(t)}{t}
+ =\lim_{t\to\infty}\frac{-\log x(t)}{t}.
+\end{equation}
+The same exponential rate holds for each of
+\begin{equation}\label{eq:cubes}
+   F(\cl t4)-t^4 p_*,\qquad
+                 16 F(\cl t4)-F(\cl{2t}4).
+\end{equation}
+If $M<\infty$ there are constants $c,C>0$ such that, for
+all sufficiently large $t$ and $L=L(\bs)$, respectively,
+\begin{align}
+  c\,t^{-3}e^{-Mt} &\le\phi(t)\le C e^{-Mt},
+       &\lim_{t\to\infty}e^{Mt}\phi(t)&\ \text{exists},\label{eq:bounds}\\
+  |m(\bs)-M|&\le C\,\frac{\log L}{L}. \label{eq:aspect}
+\end{align}
+There is no upper bound on the other two lengths in
+\eqref{eq:aspect}. The limit in \eqref{eq:bounds} may be zero.
+\end{theorem}
+
+The proof uses the finite doubling theorem of \cite{purity}.
+The results on total purity in \cite{rstation} include decay of
+the cubic free energy excess along doublings. Here we seek
+the exponent itself and control of the upper as well as the
+lower limit of the gaps. The distinction between a thermodynamic
+transfer gap and the energies visible to local operators will
+matter in the application. Constants and the starting sizes in
+this note may depend on the model at its fixed bare parameters.
+
+\section{Bounds uniform in the three spatial lengths}
+
+We use two consequences of the short recurrence in
+\cite[Section 2]{purity}. With $\gamma=\log(50/41)$,
+$\mu=\gamma/T$, one has
+\begin{align}
+ m(\bs)&\ge\mu &&(L(\bs)\ge2T),\label{eq:coarse}\\
+ e^{Y(v;\bs)}-1&\le e^{-\mu v}
+      &&(v\ge T,\quad 2T\le s_i\le 2v).\label{eq:short}
+\end{align}
+For clarity, the lower endpoint $2T$ in the second line
+follows from the proof of the recurrence. For dyadic
+$u=2^j T$ the three lengths at the start of that step are
+$\min(s_i,2u)$ and after enlargement they are $\min(s_i,4u)$.
+The starting inverse purity minus one is at most
+$e^{-\mu u}/41$. Each of at most three transverse changes
+replaces its bound $s$ by $(4s+3s^2)/(2-s^2)$, and the
+three together cost at most a factor nine. The time doubling
+maps the original bound to at most $41s^2$, including the cost
+of those changes. Thus before doubling, the excited trace
+at time $u$ on the updated list is at most
+$(9/41)e^{-\mu u}$, by the log trace bound in \cite{purity}.
+For $u\le v<2u$ the updated list has reached every target
+in \eqref{eq:short}. Raise the excited weights to $v/u$ and
+bound the sum by the power of the sum. This proves the stated
+version. We will also use the sharper consequence at any
+passing time $t$.
+\begin{equation}\label{eq:reverse}
+       \inf_{L(\bs)\ge2t}m(\bs)
+           \ge -t^{-1}\log\big(41(e^{x(t)}-1)\big).
+\end{equation}
+This uses the actual starting defect in the same recurrence.
+
+\begin{lemma}\label{lem:density}
+The infimum pressure $p_*$ is finite. For every $0<\kappa<M$
+there are $R,C$ with
+\begin{equation}\label{eq:dens}
+                0\le y(t;\bs)\le C e^{-\kappa t}
+                   \qquad(t\ge R,\ L(\bs)\ge R).
+\end{equation}
+The estimate persists if any of the spatial lengths tend to
+infinity.
+\end{lemma}
+
+\begin{proof}
+We first turn a bound $Y(v;\bs)\le A e^{-a v}$ for
+$v\ge R$, $R\le s_i\le2v$, into a density bound for all
+$s_i\ge R$. At fixed $t$ and target $\bs$, set
+\[
+       v_j=2^j t,\qquad
+       \bc_j=(\min(s_i,v_j))_{i=1}^3 .
+\]
+Starting at $(v_j;\bc_j)$ double the time, then increase
+each active spatial side to its new value in $\bc_{j+1}$.
+Every changed length starts at $v_j$. Its pressure drop is at
+most the drop on sending that length to infinity with the
+other three, denoted by $\boldsymbol b$, fixed. This is
+\[
+        \frac{Y(v_j;\boldsymbol b)}{v_j V(\boldsymbol b)}
+                \le\frac{A e^{-a v_j}}{v_j V(\boldsymbol b)} .
+\]
+Indeed each component of $\boldsymbol b$ is in $[R,2v_j]$.
+All four infinite targets are allowed here by taking the path
+with all lengths equal at the start of each step.
+With $a=\mu$, $R=2T$, $A=1$, \eqref{eq:short} bounds the
+sum of drops on this path by a convergent series. Thus $p_*$
+is finite, and so are all partial limits.
+For a finite spatial target, monotonicity gives
+\[
+ y(t;\bs)\le t[p(t;\bc_0)-p(\infty;\bs)]
+       \le 4A\sum_{j\ge0} 2^{-j} e^{-a 2^jt}
+       \le8A e^{-a t}.
+\]
+For the first inequality only the first pressure in the
+difference defining $y$ has had its three spatial sides shortened.
+
+This proves a preliminary bound with exponent $\mu$. Now fix
+$\kappa<\kappa'<M$ and choose $R$ so that
+$m(\bs)\ge\kappa'$ whenever $L(\bs)\ge R$.
+For $R\le s_i\le2v$ use
+$u=\lceil (5/\mu)\log v\rceil$. At large $v$ we have
+$2T\le u<v$ and the preliminary bound gives
+\[
+           Y(u;\bs)\le 8(2v)^3e^{-\mu u}\le1 .
+\]
+Consequently
+\[
+ Y(v;\bs)\le e^{Y(v;\bs)}-1
+       \le (e-1)e^{-\kappa'(v-u)}
+       \le C e^{-\kappa v}.
+\]
+Enlarge $R$ if necessary. The first argument with $a=\kappa$
+now proves \eqref{eq:dens}. Monotonicity of the individual
+pressures gives the stated limits of their differences.
+\end{proof}
+
+For later use, increasing one side from $a$ to $b\ge a$, with
+the other directions $\boldsymbol u$ fixed, gives
+\begin{equation}\label{eq:drop}
+  0\le p(a;\boldsymbol u)-p(b;\boldsymbol u)
+       \le y(a;\boldsymbol u)/a \le C e^{-\kappa a}/a .
+\end{equation}
+Here and below all lengths in such estimates are at least
+$R(\kappa)$, with infinite lengths allowed by limits.
+If $\bs'$ is obtained from $\bs$ by that replacement in space,
+apply \eqref{eq:drop} at times $n$ and $\infty$ to get
+\begin{equation}\label{eq:clip}
+         |y(n;\bs)-y(n;\bs')|
+                      \le C(2n/a)e^{-\kappa a}.
+\end{equation}
+
+\section{The pressure exponent}
+
+One has the exact normalization
+\begin{equation}\label{eq:bridge}
+ \frac{x(t)}{16t^3}=t\,[p(t;\cl{2t}3)-p(\cl{2t}4)]
+                    =\phi(t)+O_\kappa(e^{-2\kappa t}).
+\end{equation}
+Indeed subtract $p(t;\cinf)$ from the first pressure and
+$p_*$ from the second. For these two errors send three and
+four sides, respectively, to infinity, each starting at $2t$,
+and use \eqref{eq:drop}. The logarithmic defect $x(t)$
+is nonnegative by the trace representation.
+
+Suppose first that $M<\infty$. At any $t$ with
+$e^{x(t)}-1\le1/50$, \eqref{eq:reverse} implies
+$e^{x(t)}-1\ge e^{-Mt}/41$.
+At every other $t$ it is greater than $1/50$.
+It follows in either case that
+\[
+                  x(t)\ge \log(1+e^{-Mt}/50)\ge e^{-Mt}/51.
+\]
+Together with \eqref{eq:bridge} for $\kappa>M/2$ this proves
+the lower bound in \eqref{eq:bounds}. The upper bound in
+\eqref{eq:dens} for every $\kappa<M$ now proves the two
+pressure and defect limits in \eqref{eq:equal}. If $M=\infty$,
+use the upper estimates with arbitrarily large $\kappa$
+alone. The limit of the gaps in that case follows directly
+from the definition of $M$.
+
+For both cubic expressions use
+\begin{equation}\label{eq:sandwich}
+  x(t)\le16F(\cl t4)-F(\cl{2t}4)
+            \le16[F(\cl t4)-t^4p_*]
+            \le C_\kappa t^3e^{-\kappa t}.
+\end{equation}
+For the first inequality compare $p(t;\cl{2t}3)$ with
+$p(\cl t4)$. For the last, use \eqref{eq:drop} four times.
+This proves the assertion on cubic measurements, including
+the infinite-rate case.
+
+\section{Two auxiliary exponentials}
+
+Fix $0<M<\infty$ for the rest of the proof. Set
+$\kappa=19M/20$ and take $R$ from Lemma~\ref{lem:density}.
+For any list $\bs$ with $R\le s_i\le\infty$ define
+\begin{equation}\label{eq:regular}
+       h_{\bs}(n)=y(n;\bs)+e^{-11Mn/10}+e^{-6Mn/5}.
+\end{equation}
+The expressions added here serve only to control approximation
+errors in two-by-two determinants.
+
+\begin{lemma}\label{lem:lc}
+For all sufficiently large integers $t$ uniformly in these lists,
+\begin{equation}\label{eq:det}
+         h_{\bs}(t-1)h_{\bs}(t+1)\ \ge\ h_{\bs}(t)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $\bc=(\min(s_i,4t))_{i=1}^3$. Use this \emph{same}
+finite list for $n=t-1,t,t+1$. By \eqref{eq:clip},
+$y(n;\bs)=y(n;\bc)+O(e^{-4\kappa t})$ uniformly.
+As $V(\bc)\le(4t)^3$, Lemma~\ref{lem:density} gives
+$Y(n;\bc)=O(t^3 e^{-\kappa t})$. Taylor's inequality
+for the exponential therefore gives
+\begin{equation}\label{eq:raw}
+ \begin{split}
+        y(n;\bs)&=u_n+O(e^{-9Mt/5}),\\
+      u_n&=\frac{e^{Y(n;\bc)}-1}{V(\bc)}
+          =\frac1{V(\bc)}\sum_{i>0}
+                 (\lambda_i(\bc)/\lambda_0(\bc))^n .
+ \end{split}
+\end{equation}
+Indeed the exponential remainder after division by $V(\bc)$
+is $O(t^3e^{-2\kappa t})$. The volume bound uses only the
+clipped list, even if an original side is arbitrarily long.
+
+For any positive sum $a_n=\sum_i w_i r_i^n$, $0\le r_i\le1$,
+the determinant $a_{t-1}a_{t+1}-a_t^2$ is
+\[
+         \sum_{i<j} w_i w_j(r_i r_j)^{t-1}(r_i-r_j)^2 .
+\]
+This follows first for finite sums, then by limits.
+Use it for $u_n$ with the two terms in \eqref{eq:regular}
+added. Just the pair of added terms contributes
+\[
+          (e^{-11M/10}-e^{-6M/5})^2 e^{-23M(t-1)/10}.
+\]
+All three entries are $O(e^{-19Mt/20})$. Thus replacing $u_n$
+by the true densities changes the determinant by at most
+$O(e^{-11Mt/4})$ by \eqref{eq:raw}. Since $11/4>23/10$,
+the positive contribution dominates at large $t$. All constants
+are independent of $\bs$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+Put $h_\infty=h_{\cinf}$. Successive ratios of $h_\infty$
+are nondecreasing eventually, and its $t$-th root tends to
+$e^{-M}$ by Section~3. Therefore every such ratio in the
+nondecreasing range is at most $e^{-M}$. Hence
+$e^{Mt}h_\infty(t)$ is eventually nonincreasing, nonnegative
+and bounded. The auxiliary terms vanish after this scaling.
+This proves the remaining assertions in \eqref{eq:bounds}.
+In particular, by \eqref{eq:bridge},
+\[
+                         x(t)\le C t^3 e^{-Mt}.
+\]
+Taking $t=\lfloor L/2\rfloor$ in \eqref{eq:reverse}
+proves $m(\bs)\ge M-(3\log t+C)/t$ at every sufficiently
+large $L=L(\bs)$.
+
+For the other inequality take a finite list and set
+$n=\lfloor L/8\rfloor$. By \eqref{eq:clip} at $n$ and $2n$,
+the errors on replacing its lengths by infinities are at most
+$C e^{-\kappa L}$. Hence
+\[
+          h_{\bs}(n)\le C e^{-Mn}, \qquad
+          h_{\bs}(2n)\ge c\,n^{-3}e^{-2Mn}.
+\]
+For any fixed finite spatial list the limit of the $j$-th root
+of $h_{\bs}(j)$ as $j\to\infty$ is
+$\exp(-\min(m(\bs),11M/10))$. In fact the largest excited
+ratio determines the root of the sum in \eqref{eq:raw} for
+this fixed list by the sequence norm limit. Taking $\log(1+u)$
+preserves the root when $u$ vanishes, and a zero tail causes
+no difficulty with the auxiliary terms.
+The secant slope of $\log h_{\bs}$ from $n$ to $2n$
+is at most the limiting slope by Lemma~\ref{lem:lc}. Thus
+\[
+  -M-\frac{3\log n+C}{n}
+     \le \frac{\log h_{\bs}(2n)-\log h_{\bs}(n)}{n}
+     \le -\min(m(\bs),11M/10).
+\]
+For large $n$ the minimum must be $m(\bs)$, proving
+\eqref{eq:aspect}. No quantitative estimate of the time to
+reach the root limit at a fixed list was required.
+\end{proof}
+
+\section{Consequences for Wilson theories}
+
+In the Wilson setting of \cite{ir}, take a finite subgroup
+$A$ of the center of a compact matrix group and set
+\[
+            Z=|A|^{-3}\sum_{\omega\in A^6}Z_\omega ,
+\]
+with twists on the six coordinate planes. The trivial choice of
+$A$ is allowed. The spectra here are those of the direct sum
+over spatial twists in the invariant electric sectors described
+in \cite[Section 2]{ir}. They satisfy the hypotheses on $Z$.
+For any $A$ passing \eqref{eq:seed}, the limiting gap in those
+spectra is the same number $M$. Indeed by the seam comparison
+of \cite{pressure}, the thermal density $\phi$ and $p_*$
+are independent of $A$. Thus \eqref{eq:equal} identifies
+the common value, even when the ordinary spectrum contains
+additional levels tending to zero.
+
+By Theorem~1.1 of \cite{pressure}, in every periodic
+infinite-volume Wilson Gibbs state one has
+\[
+                    m_{\rm loc}\ge M ,
+\]
+where $m_{\rm loc}$ omits the whole zero-energy space.
+If $G$ is nontrivial and $0<\beta<\infty$, $M$ must be finite
+in this application. Indeed a periodic Gibbs state exists
+by taking a subsequential local limit of periodic cubes, using
+compactness and the local Gibbs equations. In it take the
+real normalized trace of a spatial plaquette. It is gauge
+invariant and has positive variance conditional on the other
+links outside one of its links. This follows from full support
+of the one-link density and nonconstancy of the real trace
+on a nontrivial matrix group. The plaquette variable cannot
+be translation invariant, since invariants belong to the
+exterior field by \cite[Lemma 2.1]{pressure}. Subtract its
+invariant projection. The result is nonzero and gauge
+invariant, as invariants can be approximated away from any
+fixed finite gauge change. The layer transfer is injective
+on gauge-invariants by \cite{slab}. Therefore the transfer
+norm off its fixed space is positive and $m_{\rm loc}<\infty$.
+
+It also follows that success at some length, for a fixed
+choice of $A$, is equivalent to
+\[
+             \liminf_{t\to\infty}
+                   [16F(\cl t4)-F(\cl{2t}4)]=0 .
+\]
+In the direction from cubic data one can simply require that
+this nonnegative quantity be at most $\log(51/50)$ at
+\emph{one} integer $t\ge3$. The first inequality in
+\eqref{eq:sandwich} uses monotonicity alone. In the reverse
+direction the theorem gives exponential decay. The same
+equivalence holds with $F(\cl t4)-t^4p_*$ when $p_*$ is
+finite, using the extra factor sixteen in \eqref{eq:sandwich}.
+
+\paragraph{Scope and checks.}
+We have not proved $m_{\rm loc}\le M$. A low finite-volume
+level may have vanishing overlap with every fixed local
+observable. The results here also do not bound the starting
+length in physical units, or provide uniform constants in
+\eqref{eq:aspect} as the coupling varies. The scripts in
+\path{checks/rates} check a positive-spectrum family with
+unbounded aspect ratios, the pressure normalizations and
+the determinant comparison, including a failure of log
+convexity before the correction. They do not verify the
+infinite-volume estimates for a Wilson trajectory.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{purity} \emph{A four-dimensional mass-gap criterion
+from two periodic partition functions}, companion draft,
+\path{notes/purity.tex}.
+\bibitem{rstation} \texttt{u/claude\_ospina\_2},
+\href{https://rstation.ai/problems/yang_mills/papers/4}{Total-purity
+recursion, arbitrary aspect ratios, a conditional third-law converse
+and gauge-invariant Wilson transfer matrices}, rStation submission 4,
+Section 4 (2026).
+\bibitem{ir} \emph{From twisted lattice partition functions
+to a gap for local fields}, companion draft, \path{notes/infrared.tex}.
+\bibitem{pressure} \emph{Thermal pressure and the local transfer
+gap in Wilson lattice gauge theory}, companion draft,
+\path{notes/pressure.tex}.
+\bibitem{slab} \emph{Reflection positivity in periodic Gibbs states
+of the Wilson lattice theory}, companion draft, \path{notes/slab.tex}.
+\end{thebibliography}
+\end{document}
