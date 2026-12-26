@@ -61,6 +61,7 @@ CHECKS = {
     "rates": ("check_boxes.py", "check_repair.py"),
     "window": ("check_modes.py", "check_pairs.py"),
     "products": ("check_padding.py", "check_geometry.py", "check_reflection.py"),
+    "cuts": ("check_kernel.py",),
     "running": ("check_running.py",),
     "slow": ("check_slow.py",),
     "surface": ("check_surface.py",),

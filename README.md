@@ -12,6 +12,8 @@ One route asks whether one can prove a small enough [finite-volume defect](#a-fi
 
 The [polynomial trace criterion](papers/products.pdf) uses the original spatial torus. Write $R$ for its physical side in fixed units. If the inverse purity at physical time $c\log R$ is at most $R^B$ for **any fixed finite degree** $B$, the proposed bound on positive energies is $3/c$ under the stated separated-moment and reconstruction assumptions. The proof starts with [one word](papers/window.pdf), then counts products of many translated words. This test also lacks its trace estimate on a continuum trajectory and leaves vacuum uniqueness open.
 
+A [one-torus version](papers/cuts.pdf) asks about two spatial layers half a period apart. It separates how much probability is lost by a rank truncation from the size of the largest omitted term. The required approximation has not been proved for the continuum sequence.
+
 Another route uses the [thermal pressure in infinite space](papers/pressure.pdf). Exponential decay of the excess pressure as the time period grows would give a local transfer gap without a finite-torus purity test. This argument first takes the spatial volume to infinity. Its physical application requires a pressure estimate along the cutoff trajectory and control of that order of limits.
 
 For the unconditional lattice results, start with [reflection positivity](papers/slab.pdf), [the energy and momentum spectrum](papers/shell.pdf), or [the count of low levels](papers/sharper.pdf). The [Coulomb estimate](papers/coulomb.pdf) concerns external sources. Its leading term does not fix the lowest energy of a local excitation.
@@ -24,6 +26,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [Two opposite cuts on a single torus](papers/cuts.pdf) | For the square root of the measured two-cut density, polynomial-rank approximations with vanishing Hilbert–Schmidt error and exponentially small operator error would give a positive gap. The proof removes the thermal assumption from the spatial Gram bound in the products note. | [TeX](notes/cuts.tex) · [checks](checks/cuts) |
 | [A polynomial trace criterion](papers/products.pdf) | With all fixed separated moments and the stated reconstruction, a polynomial trace bound at physical time $c\log R$ would give a gap of at least $3/c$ above the full zero-energy space. Any fixed polynomial degree is allowed. Section 6 gives a second criterion based on counts below one fixed energy. | [TeX](notes/products.tex) · [checks](checks/products) |
 | [A logarithmic time window](papers/window.pdf) | An ordered-limit test on the target spatial torus. At time $c\log R$ a thermal log trace bounded by $(b+o(1))\log R$ with $b<3/2$ would exclude positive energies below $(3-2b)/c$ under the stated moment and reconstruction hypotheses. Vacuum uniqueness is separate. | [TeX](notes/window.tex) · [checks](checks/window) |
 | [Thermal pressure and the local gap](papers/pressure.pdf) | In every periodic infinite Gibbs state the gap above the full invariant space is at least the upper exponential decay rate of excess thermal pressure. The argument uses a displaced pair of replicas and the information density of two layers. | [TeX](notes/pressure.tex) · [checks](checks/pressure) |

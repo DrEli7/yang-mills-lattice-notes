@@ -1,0 +1,392 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spec}{\operatorname{spec}}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A test on the joint law of two cuts of one Wilson torus}{Two cuts on a single torus}
+
+\begin{abstract}
+We give a conditional gap criterion on the original periodic
+Wilson cube, without a change of period. Form the integral
+operator whose kernel is the square root of the joint density
+on two opposite spatial cuts. We ask for approximations of
+polynomial rank whose Hilbert--Schmidt error tends to zero
+and whose operator norm error decays exponentially in the
+physical side. Under separated-moment and reconstruction
+hypotheses this gives an explicit lower bound on the positive
+spectrum. A complex shift of an insertion gives a spatial Gram
+bound without any thermal estimate. We have not obtained the
+required approximations along a Yang--Mills continuum trajectory.
+\end{abstract}
+
+\section{The one-torus condition}
+
+We use the ordinary isotropic Wilson theory of \cite{products}
+on a periodic four-dimensional cube of even side $M$ in
+lattice steps. Its group is a compact matrix group, with
+normalized Haar links and positive Wilson weights at finite
+nonnegative coupling. Let $a$ be the lattice spacing and
+$R=aM$ the side in fixed physical units. Take $a\to0$ first
+at each fixed $R$, then $R\to\infty$ on specified sequences.
+Assume (i)--(ii) of \cite[Section 1]{products}. In particular
+all needed fixed separated Euclidean moments of local words,
+their translates and reflected copies are bounded in the ordered
+limits, at each fixed order. Positive-time words reconstruct
+a dense linear family, with time evolution $e^{-sH}$, $H\ge0$,
+and commuting spatial translations. We do \emph{not} assume
+the thermal hypothesis (iii) there.
+
+Let $\mu$ be product Haar probability on a complete spatial
+layer and $J(x,y)$ the joint density with respect to
+$\mu\otimes\mu$ of the tangential links on layers $0,M/2$.
+Define
+\begin{equation}\label{eq:S}
+          Sf(x)=\int\sqrt{J(x,y)}f(y)\,d\mu(y).
+\end{equation}
+The square root is taken pointwise. One can use the two
+actual marginal laws as reference measures instead.
+multiplication by the square roots of their densities
+implements the unitary changes of space. In particular
+$\norm S_{\HS}=1$.
+
+\begin{theorem}\label{th:one}
+Suppose for some $u>0$ and $0\le B<\infty$ there are
+approximants $L$ on arbitrarily fine cutoffs for every
+sufficiently large $R$, with
+\begin{equation}\label{eq:rank}
+   \operatorname{rank}L\le R^B,\qquad
+   \norm{S-L}_{\HS}=o(1),\qquad
+   \norm{S-L}_{\op}\le \exp\{-(u-o(1))R/2\}.
+\end{equation}
+The errors tend to zero with $R$ along these selections.
+For every power of two $l\ge1$ with $3l>2B$ one has
+\begin{equation}\label{eq:gap}
+            \spec H\subseteq\{0\}\cup [u/l,\infty).
+\end{equation}
+The kernel of $H$ is the fixed space of each spatial unit
+translation. Its dimension is not determined here.
+\end{theorem}
+
+For a bounded rank one may use any small $B>0$ at large $R$
+and take $l=1$. An operator $L$ need not itself be positive
+or be given by a probability density.
+
+\subsection{Spectral formulation}
+
+The transfer kernel of a half-period is $K^{M/2}$ for the
+one-step Wilson transfer $K$. It is pointwise nonnegative.
+By gluing the two halves,
+\[
+        J(x,y)=\frac{K^{M/2}(x,y)^2}{\Tr K^M},
+        \qquad S=\frac{K^{M/2}}{\sqrt{\Tr K^M}}.
+\]
+The second equality uses the sign of the kernel as well
+as its symmetry. Write $\rho_i$ for the eigenvalues of
+$T=K/\norm K_{\op}$, in decreasing order starting at $i=0$,
+with zeros appended as needed. Put
+\[
+           z(M)=\Tr T^M,\qquad p_i=\rho_i^M/z(M).
+\]
+The singular values of $S$ are $\sqrt{p_i}$. Consequently
+\eqref{eq:rank} is equivalent to the existence of integers
+$1\le n\le R^B$ such that
+\begin{equation}\label{eq:tails}
+          \sum_{j\ge n}p_j=o(1),\qquad
+                    p_n\le e^{-(u-o(1))R}.
+\end{equation}
+For necessity restrict $L$ to the first $n+1$ right singular
+vectors and choose a unit vector in the null space there,
+where $n$ is its rank. For the squared Hilbert--Schmidt
+error project onto the complement of the range of $L$.
+The range projection can capture at most the sum of the first
+$n$ weights, by expanding it in the left singular basis.
+Conversely keep the first $n$ singular terms.
+
+The two errors have different uses. In a list of $N$ equal
+weights the largest omitted one is $1/N$, but the first $n$
+terms miss mass $1-n/N$. Conversely a list with weights
+$1-1/R,1/R$ permits a rank-one approximation with vanishing
+Hilbert--Schmidt error, while the first omitted weight is
+only polynomially small. These are examples about spectra,
+without an assertion that a Wilson law realizes either list.
+
+\section{An unconditional comparison of many translates}
+
+We give the change to the Gram estimate in \cite{products}.
+It eliminates the thermal input in that estimate. Here
+unconditional refers to the absence of a trace bound.
+The separated-moment assumptions are still in force.
+
+Use $h$ steps per unit shift with $ah\to1$ at fixed $R$.
+Write $\tau_j$ for the shifts, with $j=0$ denoting time,
+and $\Theta_0$ for the conjugated time reflection at zero.
+For $d=1$ or $3$ selected spatial axes $J_0$ put
+\[
+       A=\prod_{j\in J_0}(1-\tau_j)^r F,\qquad
+       g_s(A)=\E[(\Theta_0 A)\tau_0^s A],\qquad r>dl ,
+\]
+where $F$ is a fixed positive-time word, $s\ge0$ is a fixed
+integer, and $r$ is an integer. In the first selected direction
+use the $l$ separated intervals of grid centers in
+\cite[Section 3.1]{products}, with independent centers in a
+common interval on each other selected axis. Keep the same
+orientations and translations there, giving products $P_x$
+of $l$ words at the centers of configuration $x$.
+The following estimates from that construction use only
+separated moments, spatial reflections and Schatten H\"older.
+\begin{itemize}
+\item $g_s(A)^l\le\mathbb A g_s(P_x)$, where $\mathbb A$ is the
+average over the centers and each configuration has probability
+at most $C_l R^{-dl}$. This is repeated reflection
+Cauchy--Schwarz on the first axis.
+\item $0\le g_s(P_x)\le C_s$ for every configuration, and
+the same uniform boundedness holds for one additional
+exterior time fold of this pairing. All insertions at distinct
+centers are separated by a fixed fraction of the period in
+the first coordinate.
+\item For any fixed small $\eta>0$ one can discard probability
+$O_l(\eta+R^{-1})$ and partition the remainder into a bounded
+number of classes depending on $\eta,l$. For $x,y$ in the
+same class the intervals occupied by different center pairs
+$(x_i,y_i)$ are macroscopically separated along every selected
+axis.
+\end{itemize}
+
+\begin{lemma}\label{lem:gram}
+For each class $\mathcal C$ the matrix
+$G(x,y)=\E[(\Theta_0 P_x)P_y]$, $x,y\in\mathcal C$,
+has operator norm at most $C_\eta$ independently of the cutoff
+and period in the indicated range. No hypothesis on $z(v)$
+at any shorter time is needed.
+\end{lemma}
+\begin{proof}
+Let $D$ be the largest grid distance between two matching
+center coordinates in $x,y$. It suffices to bound the entries
+by $C_\eta(1+D)^{-r}$ since the dimension of the index lattice
+is $dl$. Use time Cauchy--Schwarz at bounded $D$.
+At large $D$ choose an attaining pair and transfer direction.
+As in the proof of \cite[Lemma 3.1]{products}, assign the
+outer pads, leaving the $r$-th difference on the moving
+insertion. For the pair at hand both adjacent gaps retain
+length at least $\alpha Dh$ for some fixed $\alpha>0$.
+One gap uses the separation $D$ minus the fixed slab width
+and difference range. The other uses the separation between
+distinct pairs. All other differences can be expanded.
+Overlaps within the other pairs use the merged-slab estimate
+of \cite[Section 2]{products}.
+
+Consider the resulting normalized trace with the factors
+at the moving insertion replaced by
+\begin{equation}\label{eq:shift}
+               T^{v+wh}\,D'\,T^{v'+(r-w)h},
+                     \qquad w\in\mathbb C .
+\end{equation}
+Here $D'$ includes the outer pad, is independent of $w$,
+and $v,v'\ge\alpha Dh$. Its values for $w=0,\ldots,r$
+give the terms in the difference. Take disks of radius
+$\alpha D/2$ centered at any $w_0\in[0,r]$. Both real parts
+of the empty lengths stay positive and their sum stays
+constant. For a complex power with real part $b>0$,
+\[
+                \norm{T^{b+iy}}_{M/b}=z(M)^{b/M}
+\]
+by spectral calculus, with value zero on the kernel of $T$.
+Apply Schatten H\"older at each point using the two real
+parts for the two gap exponents. The other powers and pads
+have unchanged exponents. The powers of $z(M)$ cancel
+exactly as in \cite[Section 2]{products}. Thus the analytic
+function is bounded by $C_\eta$ on all these disks, without
+any shortening of the total real period.
+
+For a direct justification first truncate the two powers in
+\eqref{eq:shift} to a finite list of positive eigenvalues.
+Their Schatten bounds can only decrease. For this analytic
+trace Cauchy's inequality bounds the $r$-th derivative on
+$[0,r]$ by $C_\eta r!(2/(\alpha D))^r$. Its $r$-th forward
+difference at zero is the integral of this derivative at
+$t_1+\cdots+t_r$ over the unit $r$-cube. Remove the truncation
+at the finitely many integer arguments by convergence in
+the indicated Schatten norms. The entry bound follows.
+Summing absolute values on each row and column proves the lemma.
+\end{proof}
+
+\section{From two spectral errors to a gap}
+
+\begin{proof}[Proof of Theorem~\ref{th:one}]
+Fix $d,l$ with $dl>2B$. Take the cutoffs satisfying
+\eqref{eq:tails}. For $P_x$ write $W_{ij}^x(s)$ for the
+nonnegative terms of $g_s(P_x)$ in a transfer eigenbasis.
+Concretely, take the kernel $D_x$ of the insertion on
+$[0,q]$, divided by $\norm K_{\op}^q$, with the support
+strictly inside and $q$ a fixed multiple of $h$. Then
+\[
+ W_{ij}^x(0)=\frac{|(D_x)_{ij}|^2\rho_j^{M-2q}}{z(M)},
+       \qquad W_{ij}^x(s)=W_{ij}^x(0)(p_i/p_j)^{sh/M}.
+\]
+Interior clearance permits omission of zero eigenvalues.
+Index $j$ is on the long outer interval. For any set $Q$
+of these outer levels the time fold in \cite[Section 4]{products}
+gives
+\begin{equation}\label{eq:outer}
+               \sum_{j\in Q,i}W_{ij}^x(s)
+                              \le C'_s\left(\sum_{j\in Q}p_j\right)^{1/2}.
+\end{equation}
+This is Hilbert--Schmidt Cauchy--Schwarz against the projection
+onto $Q$ times $T^{M/2}$. Its other factor is controlled by
+the additional time fold already noted. No bound on a shorter
+trace enters this inequality.
+
+Fix $0<\eps<u$. Discard all $j\ge n$ and all $j<n$ with
+$p_j<e^{-\eps R}$. Their total probability is at most
+$\sum_{j\ge n}p_j+n e^{-\eps R}=o(1)$.
+For the remaining $j$ and $i\ge n$ the comparison with
+delay zero costs at most
+\[
+                 \exp\{-sah(u-\eps-o(1))\}.
+\]
+Thus these terms contribute at most this factor times $C_0$.
+
+For pairs $i,j<n$ use Lemma~\ref{lem:gram} and
+\cite[Section 4]{products}. Explicitly the Gram vectors have
+coordinates $(D_x)_{ij}\rho_j^{(M-2q)/2}/\sqrt{z(M)}$.
+Their squared projected norms summed within a class are at
+most the norm of the Gram matrix times the rank $n^2$ of the
+coordinate projection. Consequently the average over the
+retained configurations, with the original probabilities,
+of $\sum_{i,j<n}W_{ij}^x(0)$ is at most
+$C_\eta R^{2B-dl}=o(1)$.
+At delay $s$, write each weight as the geometric mean
+of its values at $0$ and $2s$. By Cauchy--Schwarz on the
+pairs and centers the average is at most
+\[
+                       (C_{2s} C_\eta R^{2B-dl})^{1/2}=o(1).
+\]
+This handles either sign of the energy difference.
+
+Use $C_s$ on the discarded centers and apply the lower
+reflection bound. Take the ordered limits on the selections,
+then $\eta\downarrow0$ and $\eps\downarrow0$. For each
+fixed nonnegative integer $s$ this gives
+\begin{equation}\label{eq:decay}
+       \limsup_{R\to\infty}\limsup_{a\to0}g_s(A)^l
+                                     \le C_0 e^{-us}.
+\end{equation}
+The constant on the right is independent of $s$. This
+estimate applies to any coordinate as time.
+
+In the original reconstruction send $s\to\infty$ after
+taking these limits. The spectral support of $[A]$ lies
+in $[u/l,\infty)$. The closure of the range of the
+differences is the orthogonal complement of the sum of the
+individual unit-shift fixed spaces, by joint spectral calculus.
+To identify each fixed space use the one-axis case with
+a possibly larger dyadic $l_1>2B$. It first gives
+$\ker H\subseteq\ker(1-U_j)$ for each spatial unit shift.
+For the reverse inclusion repeat the coordinate interchange
+in \cite[Section 5]{products}. Take $B'=(1-\tau_0)^r F$,
+$r>l_1$, and use direction $j$ as time for the pairing
+of $\Theta_0 B'$ with $\tau_j^m B'$. Entrywise Cauchy--Schwarz
+bounds its modulus by the geometric mean of two self-pairings
+in direction $j$, both with the original time difference
+transverse to $j$. For $m>w$ the delay is $m-w$ with $w$
+a fixed slab width in grid units. By \eqref{eq:decay} the
+limiting modulus is at most $C\exp(-u(m-w)/l_1)$.
+Averaging in $m$ shows that $[B']$ is orthogonal to
+$\ker(1-U_j)$. These vectors span a dense subspace of
+$(\ker H)^\perp$ since $[B']=(1-e^{-H})^r[F]$.
+This proves equality of the fixed spaces. The three-axis
+bound with the originally specified $l$ gives \eqref{eq:gap}.
+\end{proof}
+
+\begin{corollary}[Different ranks for the two errors]\label{cor:ranks}
+It suffices to have two approximants in \eqref{eq:rank},
+one of rank at most $R^{B_1}$ achieving the Hilbert--Schmidt
+bound, and the other of rank at most $R^{B_2}$ achieving
+the operator norm bound. In this case any power of two $l$
+with $3l>B_1+B_2$ gives \eqref{eq:gap}.
+\end{corollary}
+\begin{proof}
+Use a tail mass bound at rank $n_1$ and a bound on the
+first omitted probability at rank $n_2$. In the preceding
+proof discard $j\ge n_1$ and those $j<n_1$ of probability
+below $e^{-\eps R}$. For $i\ge n_2$ use the operator norm
+bound on the ratio as before. The retained rectangle
+$i<n_2$, $j<n_1$ has at most $R^{B_1+B_2}$ coordinates.
+Thus $2B$ is replaced throughout the argument, including
+the one-axis comparison, by $B_1+B_2$.
+\end{proof}
+
+\section{Equivalent forms and limitations}
+
+In the following statements the ranks and spectra may vary
+with the cutoff. For the same $u,B$ and the same sequences,
+\eqref{eq:tails} is equivalent to the two conditions
+\begin{equation}\label{eq:typical}
+ \begin{split}
+   \#\{i:p_i>e^{-(u-\eta_R)R}\}&\le R^B
+                         \quad\text{for some }\eta_R\to0,\\
+   \sum_{\{i:p_i<e^{-\eps R}\}}p_i&\to0
+                         \quad\text{for each fixed }\eps>0.
+ \end{split}
+\end{equation}
+The forward direction is the discarded probability estimate
+in the proof. Conversely choose $n$ to be the count in
+the first line, and use $\eps=u/2$ in the second line.
+In particular a sufficient condition for the second line is
+that the Shannon entropy of the $p_i$ be $o(R)$, by Markov's
+inequality. This entropy concerns the transfer probabilities.
+
+The logarithmic-time assumption in \cite{products} yields
+an example of the two-rank test. In fact
+if $ak\le(c+o(1))\log R$ and $z(k)\le R^{B_0}$, then
+\[
+       \sum_i p_i^{k/M}=z(k)/z(M)^{k/M}\le R^{B_0}.
+\]
+Thus the count at threshold $e^{-uR}$ is at most
+$R^{B_0+cu+o(1)}$ and the mass below $e^{-\eps R}$
+is at most $R^{B_0}e^{-(1-k/M)\eps R}$. For any fixed $\alpha>0$
+one can take $B_1=B_0+\alpha$ by keeping the probabilities at
+least $e^{-\eps R}$ for sufficiently small fixed $\eps$,
+and $B_2=B_0+cu+\alpha$ by keeping those at least $e^{-uR}$.
+Taking $u=l\delta$ for any $0<\delta<3/c$ and a sufficiently
+large dyadic $l$ gives $3l>B_1+B_2$. This recovers the
+full lower bound $3/c$ by increasing $\delta$.
+One may also test
+\eqref{eq:rank} directly, without assuming this fractional
+moment bound.
+
+For instance, at the level of abstract probability lists,
+take one probability $1-1/R$ and distribute $1/R$ equally
+over $\lceil e^{2uR}\rceil$ further levels. The test
+\eqref{eq:tails} holds with $n=1$, yet at $k/M\sim c\log R/R$
+the fractional moment above is exponentially large in $R$.
+This illustrates a difference in hypotheses only. No claim
+is made that this list occurs for a Wilson theory.
+
+The scripts in \path{checks/cuts} test the kernel normalization,
+the two approximation norms, the finite complex shift bound
+and the sum of delayed weights. They do not estimate the
+cut law of a four-dimensional continuum trajectory. The
+operator-norm precision in \eqref{eq:rank} is exponential.
+The criterion still requires a substantial infrared estimate
+and does not settle the problem of \cite{clay}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{products} \emph{A polynomial trace bound at logarithmic
+time would give a mass gap}, companion draft,
+\path{notes/products.tex}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills theory},
+Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}
