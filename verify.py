@@ -57,6 +57,7 @@ CHECKS = {
     "coulomb": ("check_paths.py", "check_witnesses.py", "check_trial.py", "check_secants.py"),
     "split": ("check_bounds.py", "check_structure.py"),
     "dual": ("check_vertices.py", "check_twists.py"),
+    "pressure": ("check_entropy.py", "check_blocks.py"),
     "running": ("check_running.py",),
     "slow": ("check_slow.py",),
     "surface": ("check_surface.py",),

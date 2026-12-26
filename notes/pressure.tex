@@ -1,0 +1,483 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Tail}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cl}[2]{[#1]_{#2}}
+\newcommand{\smin}{\mathrm{min}}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Thermal pressure and the local transfer gap in Wilson lattice gauge theory}{Thermal pressure and the local gap}
+\begin{abstract}
+For a four-dimensional Wilson lattice theory at fixed cutoff,
+we give a lower bound on every periodic Gibbs state's transfer
+gap above its entire invariant space. The bound is the upper
+exponential decay rate of the excess thermal log partition
+function per spatial volume, in infinite space.
+It does not require a small finite-torus defect.
+A variational comparison bounds the mutual information per
+volume between two layers. A chain rule then bounds the
+spectrum seen by differences from spatial conditional means.
+To identify the missing subspace we use reflection symmetry
+of a joining of two replicas with a relative displacement.
+We also give an implication for sequences of cutoffs.
+The required pressure estimate in the continuum regime remains open.
+\end{abstract}
+
+\section{Statement}
+
+Use independent normalized Haar measures on the positive edges
+of a four-dimensional lattice with compact matrix group
+$G\subset U(D)$, with inverse matrices on reversed edges.
+Each elementary square of holonomy $U$ has weight
+\[
+             w(U)=\exp\{\beta(\operatorname{Re}\Tr U/D-1)\},
+                  \qquad 0<\beta<\infty .
+\]
+A periodic Gibbs state $\nu$ on $\Z^4$ is invariant under a
+finite-index subgroup of translations and has the conditional
+laws given on finite edge sets by all incident weights. Write
+$Z$ for the ordinary periodic partition function, $F=\log Z$.
+Lengths in partition functions are integers at least three.
+Write $\cl{n}{k}$ for a list of $k$ copies of $n$. Put
+\begin{align}
+ p_*&=\lim_{n\to\infty}n^{-4}F(\cl n4),\\
+ \phi(r)&=\lim_{n\to\infty}n^{-3}F(r,\cl n3)-r p_*,
+        & M_{\rm th}&=\limsup_{t\to\infty}
+                 \frac{-\log\phi(2t)}{2t}.
+ \label{eq:phi}
+\end{align}
+Use $-\log0=+\infty$. Thus $\phi(r)$ is the excess of the log
+partition function per spatial volume. To obtain the pressure
+difference per four-volume divide it by $r$. The limits exist
+and $\phi\ge0$, as reviewed below.
+
+Let $X_j$ be all tangential links in the time layer $j$, with
+common law $\lambda$. In $L^2(\lambda)$ put
+\[
+             Tf(X_0)=\E_\nu[f(X_1)\mid X_0].
+\]
+By the companion slab result \cite{slab}, $T$ is a positive
+self-adjoint contraction and the layers form a reversible
+Markov chain. Its fixed space is $L^2(\I)$ for the completed
+translation-invariant field $\I$. In particular $\I$ is measurable
+on every layer. With site reflection the Hilbert space of the
+nonnegative half of the lattice is identified with this layer
+space by conditional expectation. Indeed conditional independence
+and reflected symmetry give the norm identity and the layer tests
+are dense there. One can also restrict to the gauge-invariant
+space. Noninvariant directions orthogonal to it are killed by $T$.
+
+\begin{theorem}\label{th:main}
+In every such Gibbs state,
+\begin{equation}\label{eq:result}
+     \norm{T\vert_{L^2(\I)^\perp}}\ \le\ \exp(-M_{\rm th}).
+\end{equation}
+In particular in a translation-ergodic state the constant is
+the only fixed direction. If a periodic state has positive
+energies arbitrarily close to zero, then for every $\epsilon>0$,
+$\phi(2t)\ge e^{-2\epsilon t}$ for all sufficiently large $t$.
+\end{theorem}
+
+This is a test in the order of limits in which the spatial
+volume is taken to infinity at fixed time extent. It is insensitive
+to a constant factor in $Z$. More generally, a fixed finite sum
+over central twists with the ordinary term included and with
+fixed positive coefficients gives the same $\phi$. Indeed a twist
+changes only $O_r(n^2)$ plaquettes for lengths $(r,\cl n3)$
+and $O(n^2)$ on an $n$-cube. Comparing the integrands costs at
+most $2\beta$ in logarithm per changed face. Neither the order
+nor any splitting of the center enters \eqref{eq:result}.
+
+The proof uses Theorem~1.1, the invariant-space and layer results
+of \cite{slab}, for $G$ and also for the block diagonal
+representation of $G\times G$. The finite-volume transfer
+construction is the Wilson one \cite{luscher}. For related uses
+of entropy in Gibbs states see \cite{kuik,gks}. For a different
+mutual information estimate on a single periodic torus see
+\cite[Section 5]{purity}. Here we first estimate an information
+density of the infinite-volume state. An individual finite
+block need not have mutual information bounded by that density
+times its volume.
+
+\section{The tail of a periodic state}
+
+Let $\Tail$ be the intersection of the completed sigma-fields
+outside increasing finite sets of links exhausting the lattice.
+
+\begin{lemma}\label{lem:tail}
+For a periodic Wilson Gibbs state, $\Tail=\I$ modulo null sets.
+\end{lemma}
+\begin{proof}
+For the inclusion $\I\subseteq\Tail$ approximate in $L^2$ by a
+cylinder function and translate that function outside the
+prescribed finite set. For the reverse inclusion, take two
+replicas $U,V$ independent conditionally on $\Tail$, with the
+common conditional law of $\nu$. This construction can use a
+conditional probability kernel on the compact metrizable
+configuration space. Equivalently the expectation of a product
+of two bounded functions is the integral of the product of
+their conditional expectations.
+
+For a unit coordinate vector $e$, form the joining with the
+second replica displaced so that evaluating $b$ on it gives
+$(\tau_e b)(V)$. Here translations move the support of functions.
+The joining is translation invariant since $\nu$ is, by
+\cite[Theorem 1.1]{slab}, and conditional expectation onto the
+translation-stable $\Tail$ commutes with translations.
+It is Gibbs for the block diagonal group in $U(2D)$ with parameter
+$2\beta$. The face weight there is the product of the original
+weights. To check the Gibbs equation on a finite set in both
+copies, test first against products of exterior functions.
+In each conditional expectation one can integrate the corresponding
+finite set by its own Gibbs kernel, since $\Tail$ is exterior
+to that set. The displacement just changes which finite set to
+use in the second copy. Products and then a monotone class give
+the asserted equation.
+
+The joining is therefore invariant under simultaneous reflection
+$\theta$ in the coordinate wall perpendicular to $e$ through zero.
+For $a,b\in L^2(\Tail)$ its two-copy pairing is
+$\ip{a}{\tau_e b}_{L^2(\nu)}$, since both factors are tail
+measurable. Applying reflected symmetry and the single-copy
+symmetry gives
+\[
+       \ip{a}{\tau_e b}
+      =\ip{\theta a}{\tau_e\theta b}
+      =\ip{a}{\tau_{-e} b}.
+\]
+Both translates are in $L^2(\Tail)$. Hence $\tau_{2e}b=b$.
+By the invariant-space assertion of \cite{slab}, invariance under
+this nonzero translation implies membership in $L^2(\I)$.
+\end{proof}
+
+In particular translation-ergodic periodic states are tail
+trivial. The relative displacement in the proof matters.
+A simultaneous reflection with zero displacement alone would
+give an identity for every invariant joining of this form.
+
+\section{Mutual information in infinite volume}
+
+Let $S_n$ be a spatial cube of $n^3$ sites. Attach a positive
+link to its starting site, even at the upper boundary. Write
+$X_{j,n}$ for the tangential list with starting sites in $S_n$.
+For random variables $Y,Z$ let $I(Y;Z)$ denote the relative
+entropy of their joint law with respect to the product of its
+marginals, using natural logarithms.
+
+\begin{proposition}\label{prop:info}
+For each integer $t\ge2$,
+\begin{equation}\label{eq:density}
+    \limsup_{n\to\infty}
+       \frac{I_\nu(X_{0,n};X_{t,n})}{n^3}\le \phi(2t).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We spell out the boundary errors. On rectangles, replacing free
+by periodic interactions changes the log integral by at most
+$C_\beta V\sum_i 1/L_i$ for volume $V$ and lengths $L_i$.
+Indeed only faces at a boundary change, each log weight is in
+$[-2\beta,0]$, and unused Haar variables integrate to one.
+The same estimate compares disjoint periodic blocks to a common
+larger torus tiled by them. Two rectangles can both tile a
+common multiple of their sides. Comparing the densities of
+their log integrals proves the existence of $p_*$ and
+\begin{equation}\label{eq:pbox}
+       |F(L_0,\ldots,L_3)-V p_*|
+                        \le C_\beta V\sum_i L_i^{-1}.
+\end{equation}
+With one period held fixed and only the others tiled, the
+three-direction version proves the other limit in
+\eqref{eq:phi}. Also $F/V$ decreases weakly in every side by
+monotonicity of the sequence norms of the transfer eigenvalues.
+Consequently $\phi(r)\ge0$, and \eqref{eq:pbox} gives
+$\phi(r)\le C_\beta$. In particular $M_{\rm th}\ge0$.
+
+Let $K_n$ be the one-step transfer kernel on the spatial
+$n$-torus. Each spatial face has half its weight exponent on
+each of the adjoining steps. The time links of a step are
+integrated with Haar measure against its temporal faces.
+The kernel is strictly positive and symmetric. The operator
+is positive semidefinite by Wilson transfer positivity, also
+recalled in \cite{purity}. Set $k=K_n^t$ in the sense of
+kernel composition. For $m\ge2$ let $Q$ have density
+\[
+       W^{-1}\prod_{j=1}^m k(x_{j-1},x_j)
+\]
+with respect to product Haar measure on $m+1$ lists.
+Before elimination of the interior variables this is an
+open chain of $mt$ steps with periodic spatial interactions.
+Opening a time seam costs $O_\beta(n^3)$ in log integral. One can leave an extra independent endpoint and first delete
+the terms at the seam in both descriptions. Thus
+\begin{equation}\label{eq:open}
+       |\log W-mt n^3 p_*|\le C_\beta(mt n^2+n^3).
+\end{equation}
+
+Let $P$ be the law of the actual lists $X_{jt,n}$ for
+$0\le j\le m$ in the infinite state. Then
+\begin{equation}\label{eq:dlr}
+             \KL(P\Vert Q)\le C_\beta(mt n^2+n^3).
+\end{equation}
+Indeed take all spatial links based in $S_n$ at times from
+$0$ through $mt$, and time links based there from $0$ through
+$mt-1$. Given their exterior, the incident-face density and
+the open-chain density on these same variables have identical
+interior factors. Terms touching a spatial seam, including
+the possible use of a link continuing past $S_n$, number
+$O(mt n^2)$. The two end layers cost $O(n^3)$. The unnormalized
+log ratio is bounded in absolute value by the asserted order,
+and normalizing at most doubles the bound. The pointwise
+comparison persists after averaging over the exterior and
+taking the indicated marginals. All the finite entropies used
+here are finite by the same bounded-weight property.
+
+Write $D_1,D_2$ for relative entropies against Haar of one
+list and two consecutive sampled lists, and let
+$A=\E_\nu\log k(X_{0,n},X_{t,n})$. Relative entropy $D(P)$
+against product Haar satisfies
+\[
+      D(P)\ge D_1+m(D_2-D_1),\qquad
+      \KL(P\Vert Q)=D(P)-m A+\log W .
+\]
+The first statement is the chain rule and convexity under
+dropping all but the preceding list from each conditioning.
+It does not assume that the spatially truncated observations
+form a Markov chain. Use \eqref{eq:open}--\eqref{eq:dlr},
+divide by $m$ and let $m\to\infty$ first. We find
+\[
+        t n^3 p_*\le A-D_2+D_1+C_\beta t n^2.
+\]
+On the other hand $\int k(x,y)^2\,dx\,dy=Z(2t,\cl n3)$ by
+symmetry and gluing. Relative entropy of the two-list law
+against this normalized square is nonnegative, so
+\[
+        F(2t,\cl n3)\ge 2A-D_2.
+\]
+Elimination of $A$ gives
+\[
+ I_\nu(X_{0,n};X_{t,n})=D_2-2D_1
+      \le F(2t,\cl n3)-2t n^3 p_*+2 C_\beta t n^2 .
+\]
+Divide by $n^3$ and take the stated upper limit.
+\end{proof}
+
+\section{From a density to the local spectrum}
+
+Fix an odd $L$ and tile space by disjoint translates of
+$[-(L-1)/2,(L-1)/2]^3\cap\Z^3$ by $Li$, $i\in\Z^3$.
+Order the blocks lexicographically by their indices. Denote the
+time-zero spatial link list of block $i$ by $B_i$. Let
+$\PP_L=\sigma(B_i:i<0)$ be the earlier-block field and
+$\Q_t=\sigma(X_t)$ the complete layer at time $t$, both completed.
+For a bounded function $f=f(B_0)$ put
+\[
+                g_L=f-\E_\nu(f\mid\PP_L).
+\]
+
+\begin{lemma}\label{lem:chain}
+For every integer $t\ge2$ one has
+\begin{equation}\label{eq:power}
+        \norm{T^t g_L}_2^2\le
+                    2\norm f_\infty^2 L^3\phi(2t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In a cube of $N^3$ complete blocks take $Y$ to be its list in
+layer $t$. The chain rule writes the mutual information in
+\eqref{eq:density}, with $n=NL$, as the sum of
+$I(B_i;Y\mid P_i)$ where $P_i$ is the list of earlier blocks
+in this finite cube. Let $f_i$ be the corresponding translate
+of $f$. Conditional Pinsker gives
+\begin{equation}\label{eq:pin}
+ \norm{\E(f_i\mid P_i,Y)-\E(f_i\mid P_i)}_2^2
+                    \le 2\norm f_\infty^2 I(B_i;Y\mid P_i).
+\end{equation}
+Indeed on each fiber the difference of the means is bounded
+by twice the supremum norm times total variation distance.
+For probability laws $P,Q$, the bound
+$2\,\mathrm{TV}(P,Q)^2\le\KL(P\Vert Q)$ follows by restricting
+to a maximizing event and its complement. Binary relative
+entropy as a function of the first probability has second
+derivative at least four and minimum zero at the second
+probability. Integrate the fiber bound to obtain \eqref{eq:pin}.
+
+Translate each summand back to the central block. For blocks
+at least $R$ blocks from the boundary, both conditioning fields
+contain the respective windows of radius $R$ and are contained
+in $\PP_L\vee\Q_t$ and $\PP_L$, respectively, in the order
+of the two terms of \eqref{eq:pin}. For nested
+fields $\mathcal A\subset\mathcal B\subset\mathcal C$,
+the $L^2$ distance of the middle projection from the largest
+is at most that of the smallest from the largest. The window
+projections converge in $L^2$ as $R\to\infty$. Thus each
+interior projection has a uniform approximation by its
+infinite-window value. The boundary fraction vanishes for
+fixed $R$ as $N\to\infty$. Summing \eqref{eq:pin}, dividing
+by $N^3$ and using Proposition~\ref{prop:info} yields
+\[
+ \norm{\E(f\mid\PP_L\vee\Q_t)-\E(f\mid\PP_L)}_2^2
+                       \le 2\norm f_\infty^2 L^3\phi(2t).
+\]
+The argument used no monotonicity of conditional information in
+the conditioning set. Projecting this difference onto $\Q_t$
+gives $\E(g_L\mid X_t)$, which equals $(T^t g_L)(X_t)$ by
+reversibility and the layer Markov property.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Fix $L,f$. If $g_L$ has a nonzero projection of norm $b$
+on $[\rho,1]$ in the spectrum of $T$, where $\rho>0$, then
+\begin{equation}\label{eq:lower}
+      b^2\rho^{2t}\le 2\norm f_\infty^2 L^3 \phi(2t)
+      \qquad (t\ge2).
+\end{equation}
+It follows that $\rho\le e^{-M_{\rm th}}$. Thus each $g_L$
+lies in the closed spectral subspace for $[0,e^{-M_{\rm th}}]$,
+including when $\phi$ vanishes on a subsequence.
+
+Next take a fixed bounded local layer function $f$. It is a
+function of the central block for every sufficiently large $L$.
+Each $\PP_L$ contains $\I$ modulo null sets. Indeed every
+invariant is layer measurable, so approximate it by a layer
+cylinder and move the cylinder far enough in the negative first
+spatial direction. Also $\PP_L$ is contained in the exterior
+field of a full spacetime cube about zero of radius
+$\lfloor L/4\rfloor$ for large $L$. Those exterior projections
+converge to the tail projection by the reverse martingale
+theorem. Lemma~\ref{lem:tail} and the nested-projection
+inequality now give
+\[
+              \E(f\mid\PP_L)\longrightarrow\E(f\mid\I)
+                               \quad\text{in }L^2.
+\]
+No nesting of the different $\PP_L$ is needed.
+It follows by closedness that $f-\E(f\mid\I)$ is in the
+same spectral subspace. Bounded local functions are dense in
+layer $L^2$, proving \eqref{eq:result}. The last statement
+of the theorem follows since positive energies tending to zero
+force $M_{\rm th}=0$.
+\end{proof}
+
+In particular, if $m_{\rm loc}$ is the infimum of positive
+finite transfer energies in this state and $E>m_{\rm loc}$,
+there is a $c_E>0$ with
+\[
+                         \phi(2t)\ge c_E e^{-2Et}
+                       \qquad(t\ge2).
+\]
+Indeed the spectral projection on $[e^{-E},1)$ is nonzero,
+so some fixed $g_L$ has nonzero projection onto it by the
+density argument. Apply \eqref{eq:lower}. One can take
+$E=m_{\rm loc}>0$ if there is an eigenvector there.
+The constant can depend on the state, cutoff, group and
+energy. No lower bound on it uniform in $E$ is asserted.
+
+\section{What a continuum application would require}
+
+Here is a version allowing divergent normalizations. Let
+$a\downarrow0$ index infinite-volume periodic Wilson Gibbs
+states, possibly at varying $\beta$, with pressure functions
+$\phi_a$ as in \eqref{eq:phi}. Assume for some $m>0$ that
+\begin{equation}\label{eq:continuum}
+       \liminf_{a\downarrow0} \frac1a
+       \limsup_{t\to\infty}\frac{-\log\phi_a(2t)}{2t}
+                          \ge m .
+\end{equation}
+Suppose a family of positive-time words $F$ has representatives
+$F_a$ in the nonnegative half-space of these states. Assume
+their reflected norms, means and reflected pairings with their
+time translates by $k_a$ steps converge to the corresponding
+quantities of a reconstruction with $a k_a\to s>0$, for one
+fixed $s$. Assume these statements on a linear family including
+the constant, dense in the reconstructed Hilbert space, with
+positive-time translations $e^{-sH}$, $H\ge0$. With $\Psi_a$
+the projection of $F_a$ onto its time-zero layer, require
+\begin{equation}\label{eq:mix}
+       \norm{\E(\Psi_a\mid\I_a)-\E\Psi_a}_2\longrightarrow0.
+\end{equation}
+The last condition is automatic in ergodic states.
+
+\begin{corollary}\label{cor:physical}
+Under these assumptions the reconstructed constant $\Omega$
+spans the kernel of $H$ and
+$\operatorname{spec}(H)\subseteq\{0\}\cup[m,\infty)$.
+\end{corollary}
+\begin{proof}
+Take $0<m'<m$. For small $a$, Theorem~\ref{th:main} bounds
+the reflected pairing at separation $k_a$, after subtracting
+the squared mean, by
+\[
+    \norm{\E(\Psi_a\mid\I_a)-\E\Psi_a}_2^2+
+    e^{-m'a k_a}\norm{\Psi_a-\E(\Psi_a\mid\I_a)}_2^2 .
+\]
+This uses conditional independence at the two cuts, so the
+unsubtracted pairing equals $\ip{\Psi_a}{T_a^{k_a}\Psi_a}$,
+and at zero delay gives $\norm{\Psi_a}_2^2$. Pass to the limit
+using \eqref{eq:mix}, then let $m'\uparrow m$. On the dense
+centered family we obtain
+$\ip{v}{e^{-sH}v}\le e^{-ms}\norm v^2$. Continuity and the
+spectral theorem give the claim.
+\end{proof}
+
+The order in \eqref{eq:continuum} matters. It would suffice,
+for example, to prove at each sufficiently small cutoff that
+$\phi_a(2t)\le C_a (1+t)^{q_a} e^{-2amt}$ at arbitrarily large
+$t$, with finite $C_a>0,q_a\ge0$. The time at which this
+starts and the prefactor need not be uniform in $a$.
+A bound on $\phi_a$ for fixed physical times alone does not
+give \eqref{eq:continuum} by this proof.
+
+A construction that first takes $a\to0$ on fixed physical
+periods and only afterward sends the periods to infinity would
+need a separate identification with the infinite-volume
+states used here, or a different argument. The finite-torus
+criterion of \cite{ir} is adapted to that other order.
+Neither identification nor \eqref{eq:continuum} is proved
+here. A gap estimate by itself does not construct a nontrivial
+continuum theory.
+
+\paragraph{Checks.}
+The scripts in \path{checks/pressure} check entropy and
+normalization identities, a conditional-information example,
+and the role of the relative displacement in a replica joining.
+The finite examples provide controls for signs, factors of two
+and the projection step. They cannot establish the Gibbs-state
+symmetries of \cite{slab}, the infinite-volume argument here
+or the physical pressure assumption.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{slab} \emph{Reflection positivity in periodic Gibbs states
+of the Wilson lattice theory}, companion draft, \path{notes/slab.tex}.
+\bibitem{luscher} M.~L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a
+selfadjoint, strictly positive transfer matrix for Euclidean
+lattice gauge theories}, \emph{Commun. Math. Phys.}
+\textbf{54} (1977), 283--292.
+\bibitem{kuik} R.~Kuik,
+\href{https://doi.org/10.1007/BF01466768}{The global Markov
+property for equilibrium states which are determined by correlations
+in a strip}, \emph{Commun. Math. Phys.} \textbf{115} (1988),
+177--189.
+\bibitem{gks} S.~Goldstein, R.~Kuik and A.~G.~Schlijper,
+\href{https://doi.org/10.1007/BF02125696}{Entropy and global
+Markov properties}, \emph{Commun. Math. Phys.} \textbf{126}
+(1990), 469--482.
+\bibitem{purity} \emph{A four-dimensional mass-gap criterion from
+two periodic partition functions}, companion draft,
+\path{notes/purity.tex}.
+\bibitem{ir} \emph{From twisted lattice partition functions to a
+gap for local fields}, companion draft, \path{notes/infrared.tex}.
+\end{thebibliography}
+\end{document}
