@@ -1,0 +1,340 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\by}{\boldsymbol y}
+\newcommand{\bx}{\boldsymbol x}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{When two spatial cuts share only a finite label}{Finite labels on opposite cuts}
+\begin{abstract}
+We express a six-box condition on log partition functions in
+terms of normalized probability laws of opposite cuts.
+The midpoint defect is a weighted sum of log Hellinger
+affinities. With the entropy bounded, small defect forces
+the cuts to be nearly independent given a common uniformly
+distributed finite label. The label is recoverable from either
+cut in the approximating law. The proof rounds a finite-rank
+projection with a small negative part to a projection generated
+by disjoint nonnegative functions. The result describes the
+structure of the hypothesis. It does not establish it along
+a continuum Yang--Mills sequence.
+\end{abstract}
+
+\section{Normalized readings}
+
+Use the transfer and symmetry hypotheses of \cite{six}, with
+a real symmetric positive semidefinite transfer operator $K$
+whose kernel is also pointwise nonnegative. For instance, take
+the ordinary Wilson transfer on a complete spatial layer with
+product Haar measure $\mu$. Fix the bare parameters and an
+even $t\ge4$. In each of the ten transverse shapes
+$\by=(y_1,y_2,y_3)$ with $1\le y_1\le y_2\le y_3\le3$ integral,
+take spatial lengths $t\by$ and time period $t$. Sort a triple
+when necessary. With the transverse lengths implicit write
+\begin{equation}\label{eq:cut}
+  P_t(x,x')=K^{t/2}(x,x')^2/Z(t),\qquad
+  S(x,x')=\sqrt{P_t(x,x')},\qquad
+  S=K^{t/2}/\sqrt{Z(t)} .
+\end{equation}
+Here $P_t$ is the density of the opposite cuts relative to
+$\mu\otimes\mu$ by gluing \cite{cuts}. Superscripts on operators
+denote composition, and $\norm S_{\HS}=1$.
+For two probability densities use
+$\Aff(P,Q)=\int\sqrt{PQ}$ and
+$\TV(P,Q)=\tfrac12\int |P-Q|$.
+
+Let $F(\bx)=\log Z(t\bx)$ for four sides, $F_j$ the value
+with $j$ threes and $4-j$ ones, and $F_c=F(2,2,2,2)$.
+The two quantities of \cite{six} are
+\begin{equation}\label{eq:six}
+       D=\frac{81F_0-F_4}{80},\qquad
+       J=2^{-4}\sum_{j=0}^4\binom4j F_j-F_c .
+\end{equation}
+Each transverse shape has readings
+\begin{align}
+ W(\by)&=F(1,\by)+F(3,\by)-2F(2,\by),\label{eq:W}\\
+ h(\by)&=\tfrac12\{3F(1,\by)-F(3,\by)\}.\nonumber
+\end{align}
+They can both be computed from the one normalized law
+$P_t$ on that shape. In fact
+\begin{align}
+ \sqrt{P_{3t}}&=\frac{S^3}{\norm{S^3}_{\HS}},
+ & h&=-\tfrac12\log\Tr S^6,\label{eq:h}\\
+ W&=-2\log\Aff(P_t,P_{3t})
+          =\log\frac{\Tr S^6}{(\Tr S^4)^2}.\label{eq:hell}
+\end{align}
+This follows from \eqref{eq:cut} and
+$\Tr S^{2j}=Z(jt)/Z(t)^j$. In \eqref{eq:h} the square root
+denotes a kernel. Both $W$ and $h$ are nonnegative.
+
+\begin{proposition}\label{prop:tel}
+With $h_j$ the value of $h$ at $j$ threes and $3-j$ ones,
+\begin{align}
+ D&=(27h_0+9h_1+3h_2+h_3)/40 ,\nonumber\\
+ J&=\sum_{i=0}^3 2^{-i-1}
+        \sum_{\alpha\in\{1,3\}^i} W(\alpha,2^{[3-i]}) .
+               \label{eq:tel}
+\end{align}
+The superscript in brackets denotes repetition.
+Let $\rho$ denote the one-cut marginal on the central
+transverse shape $(2,2,2)$, and put
+$A=\Aff(P_t,\rho\otimes\rho)$ there. Then
+\begin{equation}\label{eq:center}
+                 D\le \tfrac{27}{5}(-4\log A+3J).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Telescope $2h_j=3F_j-F_{j+1}$. For $J$, start at the center,
+replacing one successive 2 by a uniform choice of 1 or 3.
+The increase in the mean at each step is half the corresponding
+mean $W$.
+
+Let $U$ be the separately affine interpolant of the sixteen
+corner readings. The nonnegative difference $U-F$ on the grid
+is separately concave, and equals $J$ at the center by
+\eqref{eq:six}. Its value $a$ at $(1,2,2,2)$ is at most $2J$
+by midpoint concavity. For $\bar h=\sum_j\binom3j h_j/8$,
+affinity gives
+\[
+ H=2F(1,2,2,2)-F_c=\bar h-2a+J\ge\bar h-3J.
+\]
+At this shape $H=-\log\Tr S^4\le-4\log A$, using the unit
+vector $\sqrt\rho$ to bound the largest eigenvalue of $S$
+from below. Compare coefficients of $h_j\ge0$ to obtain
+$D\le(27/5)\bar h$.
+\end{proof}
+
+For example, an upper bound $I$ on mutual information on
+the central shape gives $A\ge\exp(-I/2)$ by Jensen. The
+other nine shapes enter only through $J$ in \eqref{eq:center}.
+For the individual reading $h$ one also has $h\le3I/2$
+using \eqref{eq:h} with the corresponding marginal.
+
+\section{Rounding a projection kernel}
+
+For a real orthogonal projection $Q$ of rank $d$ on
+$L^2(\mu)$, denote the negative part of its \emph{kernel} by
+$Q_-(x,y)=\max\{0,-Q(x,y)\}$. It can be nonzero even though
+$Q$ is positive semidefinite.
+
+\begin{lemma}\label{lem:round}
+Suppose $\norm{Q_-}_{L^2}\le\delta$. Put
+\[
+    e=d\delta+3\delta^2,\qquad T=3(8+2d)e.
+\]
+If $e\le1/12$ and $T<1$, there are nonnegative orthonormal
+functions $g_1,\ldots,g_d$ with disjoint supports such that
+\begin{equation}\label{eq:round}
+        \left\|Q-\sum_{i=1}^d g_i\otimes g_i\right\|_{\HS}
+                                \le4\sqrt T .
+\end{equation}
+Supports here and below are understood up to null sets.
+\end{lemma}
+
+\begin{proof}
+For an orthonormal real basis of the range, let $\phi(x)$ be
+its vector of evaluations, $R=|\phi|$, $u=\phi/R$ on $R>0$.
+Push $R^2\,d\mu$ forward by $u$ to a measure $\nu$ on the
+unit sphere. It has mass $d$ and $\int u u^\top\,d\nu=I_d$.
+With $r=u^\top v$, double integrals below use $d\nu(u)d\nu(v)$.
+Then
+\[
+ \iint r_-^2\le\delta^2,\qquad \iint r^2=d,\qquad
+       \iint r=\left|\int u\,d\nu\right|^2\le d .
+\]
+The last bound is Cauchy--Schwarz in the direction of the mean
+and isotropy. Hence $\iint_{r\ge0} r(1-r)\le d\delta+\delta^2$,
+by bounding the negative part of $r(1-r)$. Consequently
+\begin{equation}\label{eq:energy}
+             \mathcal E:=\iint r^2(1-r)\le e .
+\end{equation}
+
+\subsection*{Choosing a well-spread set of directions}
+
+Sample an ordered $d$-tuple $w_1,\ldots,w_d$ on the sphere
+with density $\det[w_i^\top w_j]/d!$ relative to $\nu^d$.
+This is the projection determinantal law \cite{hkpv}.
+For completeness, integrating the last vector of a $k$-tuple
+multiplies the preceding Gram determinant by $d-k+1$.
+Indeed the new squared volume factor is the squared length
+normal to the span of the preceding $k-1$ vectors. Its
+integral is the dimension of that complement by isotropy.
+For a dependent tuple both determinants vanish. Iterating
+proves normalization, first intensity measure $\nu$, and ordered distinct-pair intensity
+$(1-r^2)d\nu(u)d\nu(v)$. In particular the expected sum of
+$f(w_i)$ is $\int f(u)\,d\nu(u)$.
+
+Set
+\[
+ B=\sum_{i\ne j}(w_i^\top w_j)^2,\qquad
+ L=\int\sum_i(u^\top w_i)^2(1-u^\top w_i)\,d\nu(u).
+\]
+Then $\E B=\iint r^2(1-r^2)\le2\mathcal E$ and
+$\E L=\mathcal E$. Choose a tuple with $B+L\le3e$.
+
+\subsection*{Making a measurable partition}
+
+Let $W_0$ have columns $w_i$. The Gram matrix differs from
+$I_d$ in Hilbert--Schmidt norm by $\sqrt B\le1/2$.
+Polar orthogonalization gives columns $v_i$ of an orthogonal
+matrix with $\sum_i|v_i-w_i|^2\le B$ by applying
+$(s-1)^2\le(s^2-1)^2$ to the singular values $s$ of $W_0$.
+For each $u$ choose the first index $c(u)$ maximizing $u^\top w_i$.
+Since $\sum_i(u^\top w_i)^2\ge1-\sqrt B$,
+\[
+  \int |u-w_{c(u)}|^2\,d\nu
+     \le \frac{2L}{1-\sqrt B}\le4L,\qquad
+  \int |u-v_{c(u)}|^2\,d\nu\le8L+2dB\le T.
+\]
+The rotated basis $\psi_i=v_i^\top\phi$ and the functions
+$b_i=R\,\mathbf1_{\{c(u)=i\}}$ thus satisfy
+$\sum_i\norm{\psi_i-b_i}_2^2\le T$. Set $b_i=0$ where $R=0$.
+Each $b_i$ has positive norm since $T<1$. Normalizing gives
+$g_i$ with $\sum_i\norm{\psi_i-g_i}_2^2\le4T$ by the reverse
+triangle inequality. For the two isometries with these columns,
+subtract their products with their adjoints. The resulting
+Hilbert--Schmidt bound is twice the distance of the two
+isometries, proving \eqref{eq:round}.
+\end{proof}
+
+\section{One shape and ten shapes}
+
+Call a law a uniform $d$-label law if it has density
+\begin{equation}\label{eq:label}
+             P_*=\frac1d\sum_{i=1}^d \rho_i\otimes\rho_i
+\end{equation}
+for probability densities $\rho_i$ with pairwise disjoint
+supports. Conditional on a uniform label, the cuts have
+independent draws from the same law. The label is determined
+by either draw.
+
+\begin{proposition}\label{prop:shape}
+At a fixed transverse shape, put $V=e^W-1$ and
+$p_i=\sigma_i(S)^2$ in decreasing order. Set
+$r=\sum_i p_i^2$ and $d=\#\{i:p_i\ge r/2\}$. For bounded
+$d$ and sufficiently small $V$ there exists a uniform
+$d$-label law with
+\begin{equation}\label{eq:tv}
+             \TV(P_t,P_*)=O_d(V^{1/4}) .
+\end{equation}
+Conversely $\TV(P_t,P_*)\le\eps$ for such a law implies
+$W=O_d(\eps)$ and $h=\log d+O_d(\sqrt\eps)$ as $\eps\to0$.
+\end{proposition}
+\begin{proof}
+The variance identity and rounding lemma of \cite[Section 3]{six}
+give
+\[
+       \sum_i p_i(p_i/r-1)^2=V,\qquad
+       \sum_{i>d}p_i\le4V,\qquad |dr-1|\le8V .
+\]
+Here the counting estimates follow by splitting at $p_i/r=1/2$
+and using $1/x=2-x+(1-x)^2/x$ above that point.
+Let $Q$ project onto the first $d$ eigenvectors. For $8V\le1/2$,
+\begin{align*}
+ \norm{S-Q/\sqrt d}_{\HS}^2
+ &\le 4V+\frac1d\sum_{i\le d}(dp_i-1)^2\\
+ &\le 4V+4drV+128V^2\le18V .
+\end{align*}
+In the second step use $dp_i-1=dr(p_i/r-1)+(dr-1)$ and
+$p_i\ge r/2$ on the retained set. As $S$ is pointwise
+nonnegative, $\norm{Q_-}_2\le\sqrt{18dV}$. Apply
+Lemma~\ref{lem:round} with that value of $\delta$.
+The pointwise square root of \eqref{eq:label} with
+$\rho_i=g_i^2$ is $G=d^{-1/2}\sum_i g_i\otimes g_i$ by
+disjointness. Thus
+\[
+ \TV(P_t,P_*)\le\norm{S-G}_{\HS}
+                      \le \sqrt{18V}+4\sqrt{T/d}.
+\]
+The first step uses Cauchy--Schwarz on the difference of
+the pointwise squares. This proves \eqref{eq:tv}.
+
+For the converse, $\norm{S-G}_{\HS}\le\sqrt{2\eps}$,
+$G^3=G/d$ and $\norm{S^3-G^3}_{\HS}\le3\sqrt{2\eps}$
+by telescoping. Hence $\norm{S^3}_{\HS}=1/d+O(\sqrt\eps)$
+and
+$\norm{S^3/\norm{S^3}_{\HS}-G}_{\HS}\le6d\sqrt{2\eps}$.
+Use \eqref{eq:h} and \eqref{eq:hell}, with one minus the
+affinity equal to half the squared distance between the
+unit kernels.
+\end{proof}
+
+\begin{theorem}\label{th:labels}
+Along any sequence with even $t\to\infty$ and the specified
+trace representations, the following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+ \item $D$ is bounded and $J\to0$.
+ \item On each of the ten shapes the opposite-cut law is
+ within $o(1)$ in total variation of a uniform $d$-label law,
+ with a common bounded integer $d$ for that member of the
+ sequence. The densities may depend on the shape.
+\end{enumerate}
+Under (i) one can take $d$ to be the nearest integer to
+$\exp D$ eventually. The total variation error is then
+$O(J^{1/4})$ with a constant depending only on a bound on $D$.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:tel} every $W$ is at most $16J$.
+The common integer argument in \cite[Section 3]{six} applies
+because its coarse conditions hold eventually. In detail,
+the intercept of the corner interpolant in the first direction
+lies in $[0,40D]$ and changes by at most $20D/t$ per grid
+step. On the entire transverse grid of spacing $1/t$ the
+logarithm of the count in Proposition~\ref{prop:shape} differs
+from that intercept by at most $66\cdot16J$. Thus the counts
+are bounded, and adjacent counts coincide eventually since
+distinct logarithms in a fixed finite set have positive
+separation. Average at the vertices with the weights of $D$
+to identify the common count. Now use
+Proposition~\ref{prop:shape}. Conversely, its reverse bounds
+on $W,h$ give (i) by \eqref{eq:tel}.
+\end{proof}
+
+\section{What this adds to a gap test}
+
+For the purpose of a gap, the full equivalence is more
+structure than is needed. On the central shape alone,
+a lower bound $A\ge c>0$ and
+$\Aff(P_t,P_{3t})\to1$ imply the one-cube input of
+\cite{onebox} eventually. Indeed $r\ge A^4$ bounds the
+count by $2/c^4$, while the tail is at most $4V\to0$.
+Even approximate finite mixtures of products with overlapping
+supports and unequal weights on this shape suffice by
+\cite{parity}. The stronger condition (i) describes why the
+same integer and nearly equal weights arise on all ten shapes.
+
+Recovering a finite label in the approximating measure
+does not identify a vacuum sector of a continuum theory.
+For example, the labels could depend on the tori and have no
+limit on any fixed family of local fields. The transfer gap
+and its continuum interpretation require the other arguments
+and hypotheses in \cite{onebox,ranks}. The checks in
+\path{checks/partitions} cover the telescoping formulas,
+a signed-kernel obstruction, disjoint and overlapping laws,
+and the direction selection estimates for rational frames.
+They do not verify the continuum input.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{six} \emph{Six ordinary partition functions and a
+test for a mass gap}, companion draft, \path{papers/six.pdf}.
+\bibitem{cuts} \emph{A test on the joint law of two cuts
+of one Wilson torus}, companion draft, \path{papers/cuts.pdf}.
+\bibitem{hkpv} J.~B.~Hough, M.~Krishnapur, Y.~Peres and
+B.~Vir\'ag, \href{https://arxiv.org/abs/math/0503110}{Determinantal
+processes and independence}, Probability Surveys 3 (2006), 206--229.
+\bibitem{onebox} \emph{One spatial cube suffices for a
+finite-rank gap test}, companion draft, \path{papers/onebox.pdf}.
+\bibitem{parity} \emph{Can two distant cuts detect the
+parity of a random matching?}, companion draft, \path{papers/parity.pdf}.
+\bibitem{ranks} \emph{A finite partition function test allowing
+several low levels}, companion draft, \path{papers/ranks.pdf}.
+\end{thebibliography}
+\end{document}
