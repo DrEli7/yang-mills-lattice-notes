@@ -1,0 +1,546 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\bs}{\boldsymbol s}
+\newcommand{\bl}{\boldsymbol l}
+\newcommand{\cl}[2]{[#1]_{#2}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\aff}{\operatorname{Aff}}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A translated time seam and two ordinary cubes}{A translated time seam}
+\begin{abstract}
+We bound the normalized trace on a thin Wilson torus by
+two cubic partition functions and one translation
+expectation on the thin torus itself. The translation has
+three components in geometric progression. Its period
+lattice has a triangular basis with four equal diagonal
+entries. Untwisting three seams then costs nothing in the
+upper bound. The resulting test is equivalent, at fixed
+parameters, to a gap with an exponentially small thermal
+tail above some finite number of levels. We also give an
+alternative using just ground energies. Summability of the
+scaled vacuum pressure drops along a doubling sequence is
+equivalent to the same spectral property. The requisite bounds for four-dimensional
+continuum Yang--Mills theory are open.
+\end{abstract}
+
+\section{One translation on the thin torus}
+
+Use the ordinary Wilson measure for a compact matrix group,
+nonnegative inverse coupling parameter $\beta$, Haar
+probability and a common choice of face normalization.
+Keep every bare parameter fixed throughout a comparison.
+Lengths are in lattice units and $\cl t j$ denotes $j$
+copies of $t$. Write $F(\bl)=\log Z(\bl)$ for the periodic
+log partition function on a rectangular box, $F_t=F(\cl t4)$
+and $p(\bl)=F(\bl)/\vol(\bl)$ for pressure per site.
+With spatial sides $\bs$ write $K_{\bs}$ for the positive
+time transfer, $\lambda_1(\bs)$ for its largest eigenvalue,
+and
+\[
+     z(v;\bs)=\frac{\Tr K_{\bs}^v}{\lambda_1(\bs)^v},
+       \qquad p_0(\bs)=\frac{\log\lambda_1(\bs)}{\vol(\bs)} .
+\]
+The vacuum energy density in these units has sign $-p_0$.
+The trace representation in every axis implies that
+$F$ is separately convex and $p$ is separately nonincreasing
+by H\"older and sequence norm monotonicity, respectively.
+These properties persist for $p_0$ as the first length
+goes to infinity, with the convexity assertion applied
+to $\log\lambda_1$.
+
+Take integers $v\ge3$, $k\ge2$ and put
+\begin{equation}\label{eq:sides}
+   N=k^3v,\qquad L=kN,\qquad
+   b=(kv,k^2v,k^3v),\qquad vL^3=N^4 .
+\end{equation}
+Let $U_b$ act by spatial translation on the one-layer
+Hilbert space of side $L$. The quantity we use is
+\begin{equation}\label{eq:c}
+    c=\frac{\Tr(K_{\cl L3}^v U_b)}{Z(v;\cl L3)}
+                   \in(0,1].
+\end{equation}
+The numerator is a positive Wilson integral with a shifted
+time seam. The upper bound follows from unitarity. For
+even $v$, let $P$ be the joint law of two complete spatial
+layers at times $0,v/2$, and $P_b$ its translate on the
+second layer alone. The pointwise nonnegative half-period
+kernel gives $c=\aff(P,P_b)=\int\sqrt{\dd P\,\dd P_b}$
+as in \cite{shift}. Here $\dd$ denotes the measure element.
+
+\begin{theorem}\label{th:screw}
+For any integer $h$ with $2\le h\le k$, put
+\[
+    D_{N,h}=\frac{h^4 F_N-F_{hN}}{(h-1)^4}\ge0 .
+\]
+Then
+\begin{equation}\label{eq:bound}
+ 0\le\log z(v;\cl L3)
+       \le -\log c + (1-1/k)^3 D_{N,h}.
+\end{equation}
+In particular, at $h=k$ the upper bound is
+\begin{equation}\label{eq:two}
+       -\log c+\frac{k}{k-1}\big(F_N-k^{-4}F_L\big).
+\end{equation}
+If $M\ge L$, one also has
+\begin{equation}\label{eq:round}
+ \log z(v;\cl M3)\le
+         (M/L)^3\big[-\log c+D_{N,h}\big].
+\end{equation}
+\end{theorem}
+The parameter $h=2$ uses only cubes with a factor of two
+between lengths, regardless of the aspect ratio $k^4$.
+All upper bounds are invariant under addition of a common
+multiple of volume to $F$.
+
+\section{The period lattice}
+
+Let $e_j$ be the four coordinate vectors with $e_0$ in
+the time direction. The quotient lattice for the numerator
+of \eqref{eq:c} has periods
+\[
+     g=v(1,k,k^2,k^3),\qquad L e_1,\quad L e_2,\quad L e_3
+\]
+up to an immaterial reversal of the shift. For $j=0,1,2,3$
+set
+\[
+     h_j=\sum_{i=0}^j (N/k^{j-i})e_i.
+\]
+In fact $h_j$ is $k^{3-j}g$ reduced by multiples of
+$L e_i$ in the coordinates $i>j$. These columns have
+determinant $N^4=vL^3$. They generate the entire period
+lattice, since they belong to it and have the same index.
+The period matrix is now
+\[
+ \begin{pmatrix}
+   N&N/k&N/k^2&N/k^3\\
+   0&N&N/k&N/k^2\\
+   0&0&N&N/k\\
+   0&0&0&N
+ \end{pmatrix}.
+\]
+Only the choice of generators has changed. The edges and
+plaquettes are still those of the original cubic lattice.
+
+\begin{lemma}\label{lem:seam}
+The shifted integral satisfies
+\begin{equation}\label{eq:shift}
+                      c\,Z(v;\cl L3)\le Z(\cl N4).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Read coordinate $3$ as time. The transverse lattice is the
+quotient by $h_0,h_1,h_2$. It is periodic with an integer
+translation action. The last column closes time after
+$N$ steps with a transverse translation. The transfer $K$
+on this transverse lattice is positive and commutes with
+translations. Hence the shifted trace is bounded by
+$\Tr K^N$, which replaces $h_3$ by $N e_3$.
+
+For clarity, positivity here holds also on the skew
+transverse lattice. In temporal gauge the one-link kernel
+is convolution by the Wilson face weight, up to a constant.
+The real part of the defining character is the half-sum of
+that character and its conjugate. Products of characters are
+characters of tensor products, so the exponential has a
+convergent expansion with nonnegative representation
+coefficients. This gives a positive convolution operator.
+Take a tensor product over transverse links, project by
+Haar averaging at the vertices and sandwich by the square
+root of the within-layer weight. The positive convolution
+commutes with the gauge projection by left and right
+invariance of the kernel under simultaneous endpoint
+actions. This is the usual Wilson transfer construction
+\cite{luscher,purity}. The spatial identifications preserve
+the links, plaquettes and all Haar integrations. In
+particular, no geometric reflection across a slanted
+hyperplane is required.
+
+Read coordinate $2$ next, with the now straight $3$ period
+included in the transverse lattice. The identical argument
+replaces $h_2$ by $Ne_2$. Finally replace $h_1$ by $Ne_1$.
+This gives \eqref{eq:shift}.
+\end{proof}
+
+\section{Keeping track of the vacuum term}
+
+\begin{lemma}\label{lem:pressure}
+For any symmetric rectangular trace with positive spectra
+in all four directions, the bulk limit $p_*=\lim_{s\to\infty}
+p(\cl s4)$ is finite. For $N\ge3$ and integer $h\ge2$,
+\begin{align}
+  0&\le F_N-N^4p_*\le D_{N,h},\label{eq:bulk}\\
+  0&\le F_N-N^4p_0(\cl L3)
+           \le(1-1/k)^3D_{N,h}\qquad (L=kN,\ k\ge h).
+                                                   \label{eq:ground}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $P=p(\cl N4)$ and start from the cube of side $hN$.
+For fixed other sides $\bs$ at least $N$, use convexity
+in one length to obtain for $t\ge hN$
+\[
+ p(t;\bs)\ge
+ \frac{h(t-N)}{(h-1)t}p(hN;\bs)
+       -\frac{t-hN}{(h-1)t}p(N;\bs).
+\]
+Since $p(N;\bs)\le P$, changing this side from $hN$ to $t$
+increases the nonnegative deficit from $P$ by a factor at
+most $h(1-N/t)/(h-1)$. Use this on the four sides in turn.
+Sending all four to infinity gives \eqref{eq:bulk}, including
+finiteness by monotonicity. Sending the first length to
+infinity and the other three to $L$ gives \eqref{eq:ground}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:screw}]
+By Lemma~\ref{lem:seam}, $F(v;\cl L3)\le F_N-\log c$.
+Subtract $N^4p_0(\cl L3)$ and apply \eqref{eq:ground}.
+For $M\ge L$, monotonicity and $p_0(\cl M3)\ge p_*$ give
+\[
+  \log z(v;\cl M3)\le v M^3\big[p(v;\cl L3)-p_*\big].
+\]
+Use the same seam bound with \eqref{eq:bulk}.
+\end{proof}
+
+\subsection{An alternative using ground energies}
+
+There is a useful bound without translations. It holds for
+every symmetric positive trace, for all $L\ge v\ge3$.
+\begin{proposition}\label{prop:ground}
+One has
+\begin{equation}\label{eq:vacuum}
+ \log z(v;\cl L3)\le \log z(v;\cl v3)
+                  +vL^3\big[p_0(\cl v3)-p_0(\cl L3)\big].
+\end{equation}
+In particular the last term can be replaced by
+$(L/v)^3 g_v$, with
+$g_v=v^4[p_0(\cl v3)-p_*]\ge0$.
+\end{proposition}
+\begin{proof}
+With the other lengths $\bs$ fixed, an increase from
+$x$ to $y\ge x$ has
+\[
+             F(y;\bs)-F(x;\bs)\le (y-x)\log\lambda_1(\bs)
+\]
+by the trace formula. If all sides are at least $v$,
+the right side is at most the change in four-volume times
+$p_0(\cl v3)$. Start at the cube of side $v$ and grow
+three sides to $L$. Subtract $vL^3p_0(\cl L3)$ from the
+result.
+\end{proof}
+
+In fact two ground energies at one scale suffice. Set
+\[
+              d(s)=s^4[p_0(\cl s3)-p_0(\cl{2s}3)].
+\]
+The same comparison as in Lemma~\ref{lem:pressure}, now
+in three axes with log partition function
+$\log\lambda_1(\bs)$, gives for $K\ge2$
+\begin{align}
+  s^4[p_0(\cl s3)-p_0(\cl{Ks}3)]
+            &\le 8(1-1/K)^3d(s),\nonumber\\
+  d(s)&\le g_s\le 8d(s),\label{eq:three}\\
+  \log z(s;\cl{Ks}3)&\le\log z(s;\cl s3)+8(K-1)^3d(s).
+                                                   \label{eq:twoenergies}
+\end{align}
+Indeed the proof uses only separate convexity of
+$\log\lambda_1$ and monotonicity of $p_0$. The second line
+takes $K\to\infty$, and the last applies
+\eqref{eq:vacuum}. Thus the normalized trace on one cube
+and a pressure difference on two spatial cubes supply
+a finite test for any fixed required ratio $K$.
+
+\subsection{Three ordinary partition functions}
+
+The last comparison has an entirely finite version.
+Choose integers $m\ge K\ge2$ and define
+\begin{align*}
+  B_{s,m}&=F_s-m^{-4}F_{ms},\\
+  H_{s,m}&=F(ms;\cl s3)-m^{-3}F_{ms}.
+\end{align*}
+Both are nonnegative by pressure monotonicity. Then
+\begin{equation}\label{eq:threeboxes}
+    \log z(s;\cl{Ks}3)
+       \le B_{s,m}+
+           \left(\frac{K^3}{m-1}-\frac1m\right)H_{s,m}.
+\end{equation}
+Indeed start \eqref{eq:vacuum} with the first normalization
+expanded to obtain the upper bound
+\[
+       F_s+(K^3-1)s^4p_0(\cl s3)-K^3s^4p_0(\cl{Ks}3).
+\]
+Let $p_m=p(\cl{ms}4)$. By retaining the top term in the
+long cylinder,
+$s^4[p_0(\cl s3)-p_m]\le H_{s,m}/m$.
+For the negative term use
+\[
+ p_0(\cl{Ks}3)\ge p_0(\cl{ms}3)
+       \ge p_m-\frac{p(s;\cl{ms}3)-p_m}{m-1}
+       \ge p_m-\frac{H_{s,m}}{m(m-1)s^4}.
+\]
+The middle inequality is the secant bound in one axis.
+For the last step permute the axes, then shorten two
+long sides from $ms$ to $s$. Substitution gives
+\eqref{eq:threeboxes}.
+
+Thus a cube of side $s$, the cube of side $ms$ and a single
+cylinder of length $ms$ on the smaller spatial cube suffice.
+For instance take $m=K^3+1$. The coefficient on $H_{s,m}$
+is then less than one. These three readings use the
+unshifted action. They can be compared even if the bulk
+pressure is unknown.
+
+\section{Equivalent tests at fixed parameters}\label{sec:finite}
+
+Consider the following property at fixed bare parameters.
+There are $r\ge1$ and $\gamma>0$ such that on all sufficiently
+large rectangular spatial tori
+$\lambda_{r+1}/\lambda_1\le e^{-\gamma}$, and on boxes of
+any fixed bounded aspect ratio
+\begin{equation}\label{eq:tail}
+      \sum_{i>r}(\lambda_i(\bs)/\lambda_1(\bs))^t
+                            =O(e^{-\delta t}).
+\end{equation}
+Here $\lambda_i$ are in decreasing order with multiplicity,
+the minimum side tends to infinity and the constants in
+\eqref{eq:tail} may depend on the ratio bound.
+Call $r$ minimal if no smaller number has this property.
+The ranks here agree with those in \cite[Section 1]{volume}.
+Indeed for $u\le s_i\le 2u$ use \eqref{eq:tail} at $t=u$
+and absorb the constant into half the exponent for large
+$u$. For $t\ge u$ use the additional factor
+$e^{-\gamma(t-u)}$. This gives the required dyadic estimate
+there with grid multiplier one. The converse uses the
+comparable-box extension in \cite[Section 2]{volume}.
+This property concerns the transfer spectrum, including
+states that may have no local continuum limit.
+
+\begin{theorem}\label{th:equiv}
+For the periodic Wilson model the property above holds
+if and only if there are integers $k\to\infty$, $v\ge3$,
+$L=k^4v$ even, such that the expression in
+\eqref{eq:two} stays bounded. The smallest attainable
+limiting value of this expression is $\log r$ for the
+minimal rank $r$. One can replace $h=k$ by $h=2$ for the
+boundedness assertion.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:bound} a bounded expression gives a bounded
+normalized trace on spatial cubes with $L/v\to\infty$.
+The cooling and one-cube result of \cite[Section 4]{onebox}
+gives a gap above a fixed number of states and the initial
+tail estimate on its grid. The comparable-box extension
+in \cite[Section 2]{volume} gives \eqref{eq:tail}.
+
+Conversely \cite[Theorem 1.1]{volume} gives
+$F_t=t^4 p_*+\log r+O(e^{-\delta' t})$ and
+\[
+           (e^{-L^3p_*}\lambda_i(\cl L3))^L
+                        =1+O(e^{-\delta' L}),\qquad i\le r
+\]
+for some $\delta'>0$. For fixed $k$, take $v\to\infty$
+through multiples of $2r!$. We claim $c\to1$.
+Indeed diagonalize the three lattice translations on
+each transfer eigenspace. By the character bound in
+\cite[Section 6]{shift}, if any one-step eigenvalue has order
+greater than $r$, the corresponding transfer ratio $s$
+satisfies
+\[
+              1-s\ge (1-e^{-\gamma})/\lceil r/2\rceil^2 .
+\]
+This is impossible among the first $r$ states at large $L$.
+All components of $b$ are multiples of $r!$, so $U_b$
+fixes these states. The rest contributes at most the
+tail in \eqref{eq:tail} in absolute value, proving the claim.
+For each fixed $k$ the right side of \eqref{eq:two} tends to
+\[
+           \frac{k}{k-1}(1-k^{-4})\log r .
+\]
+Choose $v$ successively large for increasing $k$.
+With $h=2$ the corresponding limit for each $k$ is
+$15(1-1/k)^3\log r$, still bounded uniformly in $k$.
+Finally, on any proposed sequence $v\le L$ and
+$z(v;\cl L3)\ge z(L;\cl L3)\to r$, which proves optimality
+for \eqref{eq:two}.
+\end{proof}
+
+A second equivalent condition follows from
+Proposition~\ref{prop:ground}. It suffices that on a sequence
+$v\to\infty$ one have
+\begin{equation}\label{eq:second}
+              \sup D_{v,2}<\infty,\qquad g_v\to0.
+\end{equation}
+Choose integer ratios $L/v$ tending to infinity slowly
+enough that $(L/v)^3g_v$ stays bounded, and take $L$ even.
+This gives the same thin-torus condition. Conversely the
+fixed-parameter conclusion in \cite{volume} gives
+$D_{v,2}\to15\log r$ and $g_v=O(e^{-\delta' v})$.
+Equivalently one can ask for bounded $\log z(v;\cl v3)$
+and $d(v)\to0$ on one sequence, by \eqref{eq:twoenergies}
+and the same choice of slowly increasing ratios.
+This characterization does not use any translation on a
+cut. It applies to general positive spectra in all four
+axes with the stated symmetry.
+
+An entirely finite equivalent at fixed parameters is
+boundedness of $B_{s,m}$ and $H_{s,m}$ on some sequence
+with $m\to\infty$, $s\ge3$. Indeed take even $K$ tending
+to infinity with $K^3\le m-1$. Apply \eqref{eq:threeboxes}
+and the thin-torus result. In the reverse direction, at
+each fixed $m$ send $s\to\infty$. By \cite{volume}, the
+two expressions tend to $(1-m^{-4})\log r$ and
+$(1-m^{-3})\log r$. A diagonal choice of $s$ suffices.
+Taking $m$ much larger than $K^3$ makes the full bound
+in \eqref{eq:threeboxes} approach $\log r$ on such a choice.
+
+\subsection{A series involving only vacuum energies}
+
+There is a formulation that does not need an initial
+thermal bound at every scale. Fix $s_0\ge3$ and set
+$s_j=2^j s_0$. Define
+\begin{equation}\label{eq:vacseries}
+ d_j=s_j^4\big[p_0(\cl{s_j}3)-p_0(\cl{2s_j}3)\big]\ge0 .
+\end{equation}
+Each term uses just the leading transfer eigenvalues on
+two spatial cubes, and no bulk constant.
+
+\begin{theorem}\label{th:series}
+At fixed parameters the finite-rank property of
+Section~\ref{sec:finite} is equivalent to
+\[
+                         \sum_{j\ge0} d_j<\infty .
+\]
+It suffices that this hold for one starting length.
+If the property holds, the series converges for every
+starting length, with exponentially small summands in
+$s_j$. Symmetry and positive transfer spectra on
+rectangles suffice.
+\end{theorem}
+\begin{proof}
+Monotonicity gives $p_*\le p_0(\cl s3)\le p(\cl s4)$.
+Telescoping therefore gives
+\[
+           g_{s_j}=\sum_{i\ge j}16^{j-i}d_i,\qquad
+              \sum_j g_{s_j}\le \tfrac{16}{15}\sum_i d_i.
+\]
+Set $C_s=F_s-s^4p_*$. Grow \emph{all four} sides from
+$s$ to $2s$ using the proof of \eqref{eq:vacuum}. Then
+\begin{equation}\label{eq:growth}
+      0\le C_{2s}\le C_s+15 g_s,\qquad
+                  0\le D_{s,2}=16C_s-C_{2s}\le16 C_s .
+\end{equation}
+Summability bounds $C_{s_j}$ by
+$C_{s_0}+16\sum_i d_i$ and forces $g_{s_j}\to0$.
+Apply \eqref{eq:second}. Necessity follows from
+$0\le d_j\le g_{s_j}$ and the exponential estimate
+already proved.
+\end{proof}
+
+\section{Two orders of limits}
+
+\subsection{A finite physical range of ground energies}
+
+Let $s_0$ now vary with the cutoff with
+$0<a s_0\le S<\infty$ and $s_0\to\infty$ in lattice units.
+Suppose the following is available at arbitrarily fine
+selected cutoffs for every sufficiently large original
+physical period. Use its own bare parameters in all
+comparisons. For constants $A,B$ independent of the cutoff
+and original period assume
+\begin{equation}\label{eq:finite}
+         \log z(s_0;\cl{s_0}3)\le A,\qquad
+                 \sum_{j=0}^{J-1}d_j\le B .
+\end{equation}
+Then a sufficiently large \emph{finite} $J=J(A,B)$ gives
+a uniform positive gap above a fixed number of levels in
+physical units on sufficiently large spatial tori. Under
+the separated moment and phase reconstruction assumptions
+of \cite[Section 4]{onebox} this gives a common strictly
+positive lower bound on the positive spectrum in every
+limiting phase.
+
+Indeed, use \eqref{eq:vacuum} repeatedly with ratio two.
+For $1\le j\le J$ this gives
+\[
+       \log z(s_j;\cl{s_j}3)
+       \le \log z(s_{j-1};\cl{s_j}3)
+       \le A+8\sum_{i<j}d_i
+\]
+by induction starting from the initial thermal bound.
+Choose $b_*=\exp(A+8B+1)$ and $d=\lfloor b_*\rfloor$.
+Choose a fixed power of two $K=2^q$, $q\ge1$, large
+enough that the bounded trace test of \cite[Corollary 4.1]{onebox}
+applies to $z(s;\cl{Ks}3)\le b_*$ for large $s$.
+Choose $J\ge q-1+\lceil\max(1,16K^3B/15)\rceil$.
+For $0\le j\le J-q$ the sum of all the weighted block
+sums $\sum_{i=j}^{j+q-1}16^{j-i}d_i$ is at most
+$16B/15$, by summing first over starts for each fixed $i$.
+Thus at some such $j$
+\[
+ s_j^4[p_0(\cl{s_j}3)-p_0(\cl{Ks_j}3)]
+                  =\sum_{i=j}^{j+q-1}16^{j-i} d_i\le K^{-3}.
+\]
+Equation~\eqref{eq:vacuum} gives the test at $s=s_j$.
+The spatial side $K s_j$ has physical length at most
+$2^J S$, so the cited result gives the lower bound
+$\log 2/(d\,2^J S)$. One may replace the first input
+of \eqref{eq:finite} by $D_{s_0,2}\le A$, since
+$\log z(s;\cl s3)\le F_s-s^4p_*\le D_{s,2}$.
+The constants obtained this way can be extremely small.
+
+\subsection{A translation at logarithmic physical time}
+
+An alternative applies directly to the spatial section of
+the original torus of even side $M$, with $R=aM$. Suppose that
+at arbitrarily fine selected cutoffs at each large selected
+$R$ there are integers as in \eqref{eq:sides} with
+$L\le M$, $M/L=O(1)$,
+\[
+       av\le(c_0+o(1))\log R,\qquad
+                       D_{N,2}-\log c=O(\log R)
+\]
+for a fixed $c_0>0$, with lengths in fixed physical units.
+For example one may choose $k$ near
+$(R/(c_0\log R))^{1/4}$ and round $v$ down from $M/k^4$.
+Rounding $k$ up gives the indicated time inequality.
+Then \eqref{eq:round} supplies a polynomial bound on the
+normalized trace at this time on the original spatial
+section. Under the all-orders separated moment and
+reconstruction assumptions of \cite{products} this yields
+the positive energy bound $3/c_0$. This last application
+permits an inverse polynomial lower bound on the affinity
+when $v$ is even and the cubic defect is logarithmic.
+
+The finite checks in \path{checks/screw} compare integer
+bases, Fourier modes, determinant and oscillator readings
+in massive Gaussian examples. They do not establish
+\eqref{eq:finite}, or the required Wilson translation
+expectations and cubic estimates. The four-dimensional
+Yang--Mills problem \cite{clay} remains open.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{luscher} M.~L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint,
+strictly positive transfer matrix for Euclidean lattice gauge theories},
+\emph{Commun. Math. Phys.} \textbf{54} (1977), 283--292.
+\bibitem{purity} \emph{A four-dimensional mass-gap criterion
+from two periodic partition functions}, companion draft,
+\path{papers/purity.pdf}.
+\bibitem{shift} \emph{A mass-gap test by translating one of two
+opposite cuts}, companion draft, \path{papers/shift.pdf}.
+\bibitem{onebox} \emph{One spatial cube suffices for a
+finite-rank gap test}, companion draft, \path{papers/onebox.pdf}.
+\bibitem{volume} \emph{A finite low band and the volume
+dependence of periodic partition functions}, companion draft,
+\path{papers/volume.pdf}.
+\bibitem{products} \emph{A polynomial trace bound at logarithmic
+time would give a mass gap}, companion draft, \path{papers/products.pdf}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

@@ -8,6 +8,8 @@ OpenAI Codex assisted extensively with the manuscripts, computations and interna
 
 ## Start here
 
+The [ground energy and translated seam tests](papers/screw.pdf) give a criterion at fixed parameters using only the **leading** transfer eigenvalues on a sequence of spatial cubes. Multiply the drop in vacuum pressure from side $s$ to $2s$ by $s^4$ and sum over successive doublings. Convergence is equivalent to a uniform gap and exponentially small thermal tail above finitely many levels. A finite version uses one starting trace bound. Alternatives use three ordinary partition functions or two cubes and one translation expectation. The needed estimates at a bounded physical scale remain **open**.
+
 The [periodic charge test](papers/charge.pdf) uses two insertions of the spatially integrated off-diagonal stress, or of the centered energy density. Exponential smallness with rate $m$ at physical period $R$ would give a gap of at least $m$. This requires separated conservation at fixed period and the translation flux rule in the final theory. A rank argument identifies sufficient inputs for the first requirement. The necessary long-distance estimate is **open**.
 
 The [half-period shift test](papers/shift.pdf) compares the joint law of two opposite spatial cuts with the law obtained by translating just the second cut by half a spatial period. Exponential decay of one minus their Hellinger affinity with rate $m$ would give a local gap of at least $m$ under the separated-moment and reconstruction hypotheses. The test uses the original torus and does not require a thermal trace estimate. The decay is **open**.
@@ -52,6 +54,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [A translated time seam and two ordinary cubes](papers/screw.pdf) | Tests by shifted seams, by three ordinary partition functions, and by a series of finite-size corrections to the vacuum energy. | [TeX](notes/screw.tex) · [checks](checks/screw) |
 | [A periodic charge](papers/charge.pdf) | A two-point test on the original periodic box. A three-slab estimate transfers the charge bound to local derivatives, with the full decay rate. | [TeX](notes/charge.tex) · [checks](checks/charge) |
 | [A half-period translation](papers/shift.pdf) | One probability of odd momentum on the original torus suffices if it is exponentially small. The transverse transfer representation recovers the modes invisible to the shift. | [TeX](notes/shift.tex) · [checks](checks/shift) |
 | [Local matrix elements and the number of phases](papers/signatures.pdf) | Two finite polynomials in translations control local transitions within the exceptional band. A faithful matrix representation gives the phase count and groups the limiting probabilities. | [TeX](notes/signatures.tex) · [checks](checks/signatures) |
