@@ -63,6 +63,7 @@ CHECKS = {
     "products": ("check_padding.py", "check_geometry.py", "check_reflection.py"),
     "cuts": ("check_kernel.py",),
     "fraction": ("check_fraction.py",),
+    "parity": ("check_parity.py",),
     "onebox": ("check_onebox.py",),
     "six": ("check_six.py",),
     "ranks": ("check_ranks.py",),

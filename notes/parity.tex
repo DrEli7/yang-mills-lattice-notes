@@ -1,0 +1,358 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Can two distant cuts detect the parity of a random matching?}{Matching two sets of cuts}
+\begin{abstract}
+Take $m$ independent samples of a pair of spatial cuts on a
+Wilson torus. Permute the second cuts uniformly within one of
+the two parity classes. We bound the thermal weight outside
+the first $m-1$ transfer states by a power of the total
+variation distance between the resulting laws. This yields a
+finite-size gap test with no latent labels, disjointness or
+equal weights in its hypothesis. A second test uses only
+bounded functions on individual cuts and an overlap with a
+product law. The proofs use positivity of the operator with
+kernel equal to the pointwise square root of the cut density.
+We have no proof of the required estimates on a continuum
+Yang--Mills trajectory.
+\end{abstract}
+
+\section{The statistical experiment}
+
+Let $P$ be a joint probability density on $X\times X$ with
+respect to $\mu\otimes\mu$, where $\mu$ is a probability measure
+on a standard Borel space. Write $S(x,y)=\sqrt{P(x,y)}$
+for the pointwise square root. Assume $S$ is a real symmetric
+positive semidefinite integral operator on $L^2(\mu)$.
+Its eigenvalues $\sigma_i$ are nonnegative, in decreasing
+order with multiplicities, padded with zeros. Then
+$\sum_i\sigma_i^2=\norm S_{\HS}^2=1$.
+Write $w_d=\sum_{i>d}\sigma_i^2$.
+
+Draw $m$ independent pairs $(X_i,Y_i)$ of law $P$. Keep
+the $X$ list in order and apply an independent uniformly
+random even or odd permutation to the $Y$ list. For $m\ge2$
+let $I_m$ be the total variation distance between the two
+resulting laws. Explicitly,
+\begin{equation}\label{eq:det}
+ I_m=\frac1{m!}\int\left|\det[P(x_i,y_j)]_{i,j=1}^m\right|
+                  \,d\mu^m(\boldsymbol x)\,d\mu^m(\boldsymbol y).
+\end{equation}
+Indeed each density is a sum over $m!/2$ matchings divided
+by $m!/2$. Taking half their $L^1$ distance gives
+\eqref{eq:det}. Put $I_1=1$. With equal prior probabilities
+the best possible success probability for predicting the
+parity is $(1+I_m)/2$.
+
+\begin{theorem}\label{th:parity}
+For $d\ge1$ let $m=d+1$, $c_m=m(m+1)/2-m+1$ and
+$K_d=2d\,3^{d-1}c_m^2+3$. Then
+\begin{equation}\label{eq:bound}
+ w_d\le K_d m^{1/d} I_m^{1/d^2}.
+\end{equation}
+Conversely, with $D=d(d+1)/2$,
+\begin{equation}\label{eq:reverse}
+                 I_{D+1}\le 2(D+1)\sqrt{w_d}.
+\end{equation}
+\end{theorem}
+
+Thus indistinguishability at some fixed number of pairs is
+equivalent, up to a change in that number, to vanishing
+squared spectral tail at some fixed rank. All constants are
+independent of the state space. The two ranks can differ.
+In orthonormal coordinates on three atoms the matrix
+\[
+ S=\frac1{\sqrt{10}}
+       \begin{pmatrix}1&0&1\\0&1&1\\1&1&2\end{pmatrix}
+\]
+is positive semidefinite of rank two. Its pointwise square
+has rank three, giving $I_3=3/250$ even though $w_2=0$.
+With the positivity assumption removed, the converse rank
+ordering can also fail. The nonnegative matrix
+\[
+             \begin{pmatrix}3&0&3\\0&4&4\\3&4&5\end{pmatrix}
+\]
+has determinant $-24$, while its pointwise square is a rank-two
+Gram matrix. After Hilbert--Schmidt normalization it gives
+$I_3=0$ with a nonzero third singular value. These examples
+and their matching laws are checked in \path{checks/parity}.
+
+\section{From matching to separated densities}
+
+Use real separated sums $Q(x,y)=\sum_{\ell=1}^k
+a_\ell(x)b_\ell(y)$ with integrable factors. Neither positivity
+nor normalization is required for these approximants.
+
+\begin{lemma}\label{lem:pivot}
+There is such a $Q$ with $k\le d$ and
+\[
+                 \delta=\norm{P-Q}_1\le m I_m^{1/d}.
+\]
+\end{lemma}
+\begin{proof}
+Choose $1\le k\le d$ with $I_k>0$ and
+$I_{k+1}/I_k\le I_m^{1/d}$, using the telescoping product,
+or stopping just before the first zero. Sample the $k$ rows
+and $k$ columns with joint density
+$|\det A|/(k!I_k)$, $A=[P(x_i,y_j)]_{i,j\le k}$.
+Use those rows and columns to form
+\[
+ Q(x,y)=
+    [P(x,y_j)]_{j=1}^k A^{-1}[P(x_i,y)]_{i=1}^k ,
+\]
+where the outside arrays are a row and a column. They have
+integrable entries almost surely, and $A$ is invertible.
+The determinant with a final row $x$ and column $y$ adjoined
+is $\det A$ times $P(x,y)-Q(x,y)$. Integrating the absolute
+value gives
+\[
+             \E\norm{P-Q}_1
+               \le (k+1)I_{k+1}/I_k.
+\]
+The inequality allows singular $A$ in the full integral on
+the right. Select a sample attaining at most the expectation.
+This argument also works when the expectation is zero.
+\end{proof}
+
+\section{Bounded functions that see a transfer level}
+
+For a bounded real function $f$, define the quadratic form
+$P[f]=\int f(x)P(x,y)f(y)\,d\mu(x)d\mu(y)$.
+The following estimate accounts for taking a pointwise square
+root, which can increase ordinary matrix rank in the absence
+of positivity.
+
+\begin{lemma}\label{lem:probe}
+There is an $m$-dimensional Euclidean space of real symmetric
+matrices $H$ with associated functions $f_H$ linear in $H$,
+such that
+\[
+        \norm{f_H}_\infty\le\norm H_{\HS},\qquad
+        P[f_H]\ge c_m^{-2}\sigma_m^2\norm H_{\HS}^2 ,
+\]
+provided $\sigma_m>0$. In particular, for \emph{any}
+separated $Q$ of rank at most $d$,
+\begin{equation}\label{eq:sigma}
+                   \sigma_m^2\le c_m^2\norm{P-Q}_1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\phi(x)$ be the column of the first $m$ orthonormal
+real eigenfunctions of $S$. Write $\phi=R u$ with $R=|\phi|$
+and $|u|=1$ where $R>0$. Set $u=0$ elsewhere. Then
+$\int R^2 u u^\top\,d\mu=\mathrm{Id}_m$.
+On symmetric matrices with the Hilbert--Schmidt inner product
+let
+\[
+  \mathcal A H=\int R^2 u u^\top(u^\top H u)\,d\mu .
+\]
+It is positive, has trace $\int R^2|u|^4\,d\mu=m$ and is at
+most the identity, since $(u^\top H u)^2\le |Hu|^2$.
+Its $m$-th largest eigenvalue is at least $1/c_m$ since
+the first $m-1$ contribute at most $m-1$ to the trace.
+
+Use the first $m$ matrix eigenvectors and $f_H=u^\top H u$.
+For every bounded $f$, expansion in the real eigenfunctions
+$\phi_i$ of $S$ gives
+\begin{equation}\label{eq:psd}
+        P[f]=\sum_{i,j}\sigma_i\sigma_j
+                       \left(\int f\phi_i\phi_j\,d\mu\right)^2 .
+\end{equation}
+The finite spectral truncations converge in $L^2$ of the two
+variables and their pointwise squares in $L^1$, proving the
+identity. Keep only $i,j\le m$. This bounds $P[f_H]$ below
+by $\sigma_m^2\norm{\mathcal A H}_{\HS}^2$.
+Choose a unit $H$ annihilating the $d$ or fewer functionals
+$\int f_H a_\ell\,d\mu$ for the left factors of $Q$.
+Then $Q[f_H]=0$, proving \eqref{eq:sigma}.
+If $\sigma_m=0$ that estimate is immediate.
+\end{proof}
+
+\section{Controlling all omitted weights}
+
+An operator norm estimate alone could miss a cloud of small
+eigenvalues. We use a second consequence of the approximation
+by $Q$.
+
+\begin{lemma}\label{lem:net}
+For every separated $Q$ of rank at most $d$ with error
+$\delta=\norm{P-Q}_1$, and $0<t\le1$,
+\begin{equation}\label{eq:net}
+ w_d\le 2d\,3^{d-1}t^{1-d}\sigma_m^2
+                         +\delta+t(1+\delta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Assume the row space of $Q$ has dimension $k$ between one
+and $d$, the zero case being trivial. Give this space the
+$L^1(\mu)$ norm. Its unit sphere has a $t$-net of size
+\[
+ N\le\frac{(1+t/2)^k-(1-t/2)^k}{(t/2)^k}
+                          \le 2d\,3^{d-1}t^{1-d}.
+\]
+Indeed the open balls of radius $t/2$ at a maximal separated
+set fit disjointly in the indicated annulus. Replace each
+nonzero row divided by its norm by a nearest net element
+using a fixed rule for ties, then restore its norm.
+The resulting measurable kernel $Q'$ has
+$\norm{Q-Q'}_1\le t\norm Q_1\le t(1+\delta)$.
+
+The kernel $\sqrt{\max(Q',0)}$ has rank at most $N$, because
+every row is a nonnegative multiple of one of at most $N$
+fixed square roots of positive parts. Its squared $L^2$
+distance from $S$ is at most $\norm{P-Q'}_1$.
+Thus $\sum_{i>N}\sigma_i^2\le \delta+t(1+\delta)$ by
+orthogonal projection onto the approximating row space.
+Among the first $N$ terms, the ones past $d$ sum to at most
+$N\sigma_m^2$. This proves \eqref{eq:net}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:parity}]
+With any rank-$d$ approximant of error $\delta$,
+combine \eqref{eq:sigma} and \eqref{eq:net} with
+$t=\delta^{1/d}$ to get
+\begin{equation}\label{eq:rank}
+                       w_d\le K_d\,\delta^{1/d}.
+\end{equation}
+For $\delta=0$ let $t\downarrow0$, and for $\delta\ge1$ use
+$w_d\le1$. Lemma~\ref{lem:pivot} proves \eqref{eq:bound}.
+Conversely, let $S_d$ retain the leading $d$ terms and
+$T(x,y)=S_d(x,y)^2$. Then $T$ has separated rank at most
+$D$, norm $\norm T_1\le1$, and
+$\norm{P-T}_1\le2\sqrt{w_d}$ by Cauchy--Schwarz.
+The determinants of $T$ of size $D+1$ vanish almost everywhere.
+Expand the difference of determinants and telescope the
+products for each permutation. Each term has integral in
+absolute value at most $\norm{P-T}_1$ since all matched
+pairs involve distinct variables. This proves \eqref{eq:reverse}.
+\end{proof}
+
+\subsection{A sharper inequality for two pairs}
+
+Write $\Delta_2=1-\sum_i\sigma_i^4$. Then
+\begin{equation}\label{eq:pair}
+                       w_1\le \Delta_2\le I_2 .
+\end{equation}
+The first inequality follows from $\sum_i\sigma_i^4\le\sigma_1^2$.
+For the second, integrating the square of the two-by-two
+determinant of $S$ gives $2-2\Tr S^4=2\Delta_2$.
+Pointwise $(ad-bc)^2\le |a^2d^2-b^2c^2|$ for nonnegative
+entries. Use \eqref{eq:det}.
+
+\section{Two applications to Wilson tori}\label{sec:application}
+
+Fix the spatial side $L$ and an even time period $v$.
+Let $\mu$ be product Haar on the tangential links of a full
+spatial layer. Denote by $P_v$ the joint density of layers
+$0,v/2$. For the ordinary Wilson transfer operator $K$,
+gluing the halves of the time circle gives \cite{cuts,purity}
+\[
+     P_v(x,y)=K^{v/2}(x,y)^2/Z(v),\qquad
+     S_v=K^{v/2}/\sqrt{Z(v)},\qquad
+     \sigma_i^2=\lambda_i^v/Z(v).
+\]
+The kernel is nonnegative pointwise and positive semidefinite
+as an operator. Both properties matter here. Use fixed bare
+parameters throughout.
+
+\subsection{A test with no overlap assumption}
+
+Take $4\mid L$, $v=L/2$, and $L$ at least the threshold
+of \cite[Theorem 1.1]{onebox}. A sufficient condition for the
+gap and trace bounds in that theorem is
+\begin{equation}\label{eq:condition}
+             m K_d m^{1/d} I_m(P_v)^{1/d^2}\le\epsilon_d .
+\end{equation}
+Indeed $\Delta\le m w_d$ there. By \eqref{eq:rank} one may
+instead approximate $P_v$ in $L^1$ to sufficiently small
+error by a sum of $d$ products. A mixture of $d$ conditionally
+independent pairs suffices, with any weights and possibly
+overlapping laws on the individual cuts. In the special case
+$d=1$, $I_2(P_v)\le1/51$ implies
+$1/\sum_i\sigma_i^4-1\le1/50$ by \eqref{eq:pair}. The
+sharper one-level estimates of \cite{purity} then apply
+for $v\ge3$.
+
+\subsection{A test using functions of each cut separately}
+
+For $P=P_v$ let
+\begin{align}
+ C_m(P)&=\sup_{|f_i|\le1}
+       \det\!\left[\E_P f_i(X)f_j(Y)\right]_{i,j=1}^m ,
+                   \label{eq:bounded}\\
+ A(P)&=\int\sqrt{P(x,y)\rho(x)\rho(y)}\,d\mu(x)d\mu(y),
+                   \qquad \rho(x)=\int P(x,y)\,d\mu(y).
+\end{align}
+The functions in \eqref{eq:bounded} are real and measurable.
+The matrices are positive semidefinite by \eqref{eq:psd}.
+Taking an orthonormal basis of the matrix space in
+Lemma~\ref{lem:probe}, the resulting matrix has all
+eigenvalues at least $\sigma_m^2/c_m^2$. Hence
+\[
+       \sigma_m^2\le c_m^2 C_m(P)^{1/m},\qquad
+       \sigma_1\ge A(P)\ge
+               \exp\{-\tfrac12 D_{\rm KL}(P\Vert\rho\otimes\rho)\}.
+\]
+The first bound on $A$ uses the unit vector $\sqrt\rho$.
+The other is Jensen's inequality for the log likelihood
+ratio under $P$.
+
+Take $8\mid L$ and $v=L/4$. At time $2v$ the weights are
+the normalized squares of the time-$v$ weights. Thus
+\begin{equation}\label{eq:cool}
+      w_d(2v)
+       \le \frac{\sigma_m^2\sum_{i>d}\sigma_i^2}{\sigma_1^4}
+       \le c_m^2 C_m(P_v)^{1/m}/A(P_v)^4 .
+\end{equation}
+If $m$ times the right side is at most $\epsilon_d$ then
+the same single-cube criterion applies. This alternative
+can tolerate many tiny thermal weights at $v$, provided the
+leading weight stays sufficiently large compared with
+$C_m(P_v)^{1/(2m)}$. In particular, a bounded mutual information
+together with $C_m\to0$ suffices along a sequence.
+For $m=2$ it suffices to have vanishing covariance uniformly
+over bounded functions on the opposite cuts. Indeed each
+matrix in \eqref{eq:bounded} then differs entrywise by $o(1)$
+from an outer product. The uniformity over functions is
+essential to this argument.
+
+\subsection{Limits}
+
+With the original-volume fourth moments and phase assumptions
+of \cite[Section 5]{ranks}, a successful test on arbitrarily
+fine cutoffs for each sufficiently large original period and
+with $aL\le S_*$ gives a physical gap at least
+$\log 2/(d S_*)$. Select the finite test scale before the
+cutoff and period limits as in \cite{onebox}. The imprecision
+of one chosen parity predictor gives no upper bound on
+$I_m$, which compares the full laws. Likewise, controlling
+a finite list of observables need not control the supremum
+in \eqref{eq:bounded}. We do not establish either test for the
+continuum problem \cite{clay}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{onebox} \emph{One spatial cube suffices for a
+finite-rank gap test}, companion draft, \path{papers/onebox.pdf}.
+\bibitem{ranks} \emph{A finite partition function test allowing
+several low levels}, companion draft, \path{papers/ranks.pdf}.
+\bibitem{cuts} \emph{A test on the joint law of two cuts
+of one Wilson torus}, companion draft, \path{papers/cuts.pdf}.
+\bibitem{purity} \emph{A four-dimensional mass-gap criterion
+from two periodic partition functions}, companion draft,
+\path{papers/purity.pdf}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}
