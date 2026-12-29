@@ -1,0 +1,493 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\B}{\mathcal B}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Many neutral Wilson levels in shrinking lattice energy windows}{Growing boxes and low energies}
+
+\begin{abstract}
+We give a quantitative lower count for the weakly coupled
+Wilson transfer spectrum with both the lattice size and the
+observation time allowed to grow. On the spatial cube of side
+$L$, for $\beta\ge C L^{64}$, at least
+$c\beta^{d/2}(\log\beta)^s L^{-6d}$ levels have lattice energy
+below $C'/L^2$. Here $d$ is the group dimension and $s$ counts
+simple ideals of type $\mathfrak{su}(2)$. The estimate survives
+projection onto the trivial electric character, including for
+groups with trivial center. We control the vacuum normalization
+by Gaussian walks with a nonflat starting field. We bound the
+high-energy remainder by eliminating plaquettes in a fixed
+order. The range of this estimate does not reach a continuum
+trajectory with logarithmic running.
+\end{abstract}
+
+\section{Quantitative statements}
+
+Use a fixed nontrivial compact connected semisimple
+$G\subset U(D)$, the metric, normalized Haar links and
+periodic Wilson transfer of \cite{torons}. Thus
+\[
+ v(g)=1-D^{-1}\Re\Tr g=\frac{1}{2D}\norm{g-1}_{\rm HS}^2,\qquad
+ I_\beta=\int e^{-\beta v(g)}\,\dd g,\qquad d=\dim G .
+\]
+Set $V=L^3$, $L\ge3$, and let $n\ge3$ be a time length,
+$N=nV$. Constants denoted by $c,C$ may change and depend
+on the fixed matrix group only. Write $K=BP$, where
+$B$ is the product of the single-link probability convolutions
+$e^{-\beta v}/I_\beta$ between two half spatial weights,
+and $P$ is gauge averaging. Put
+\[
+ \lambda=\norm K_{\rm op}=\norm B_{\rm op},\quad
+ T=K/\lambda,\quad z(n)=\Tr T^n,\quad
+ D_\beta=\beta^{d/2}(\log\beta)^s.
+\]
+Here $s$ counts the $\mathfrak{su}(2)$ ideals. Denote the
+spatial momentum grid by $\mathcal K$ and set
+\[
+ \omega(k)=2\operatorname{arsinh}\norm{\sin(k/2)}_2,\qquad
+ \Lambda=\exp\Big(-d\sum_{k\in\mathcal K}\omega(k)\Big).
+\]
+For a subgroup $A\le Z(G)$ let $P_A$ be the projection to
+invariance under the $A^3$ electric seam shifts. Let
+$z_A(n)=\Tr(P_A T^n)$ and let $N_A(E)$ count energies
+$-\log\rho<E$ for the positive eigenvalues $\rho$ of $T$
+in this invariant space. Multiplicities and the vacuum count.
+The case $A=\{1\}$ gives the ordinary trace and count.
+
+\begin{theorem}\label{th:main}
+There are constants $C_0,C_1,c>0$ such that, if
+$\beta\ge C_0(nV)^8$, then
+\begin{equation}\label{eq:zlow}
+ z_A(n)\ \ge\ c D_\beta
+          (L/n)^{3d/2}\prod_{k\ne0}(1-e^{-n\omega(k)})^{-2d}.
+\end{equation}
+For $n\ge6$ under the same bound on $\beta$,
+\begin{equation}\label{eq:count}
+ N_A\left(C_1\frac{V+\log(2+n/L)}{n}\right)
+                       \ge c D_\beta (L/n)^{3d/2}.
+\end{equation}
+\end{theorem}
+
+For $n=L^5$ this yields the claim of the abstract.
+For fixed $L$ one may instead take $n$ of order $\beta^{1/8}$
+and obtain a count of at least
+$c_L\beta^{5d/16}(\log\beta)^s$ below
+$C_L\beta^{-1/8}\log\beta$. These are lower bounds. The powers
+were chosen to give substantial slack in the estimates.
+
+A further consequence concerns
+$\widehat Z_A=|A|^{-3}\sum_{\theta\in A^6}Z_\theta$ with
+the center twists of \cite{split}. For $L=2n$,
+\begin{equation}\label{eq:tw}
+ \frac{\widehat Z_A(n,L,L,L)^2}{\widehat Z_A(2n,L,L,L)}
+                \ge c D_\beta\qquad(\beta\ge C n^{32}).
+\end{equation}
+Indeed every $Z_\theta$ is at most the ordinary $Z$, by
+removing the twists meeting one transfer direction at a time.
+The insertion for those twists is unitary and the remaining
+transfer is positive semidefinite, so taking the absolute trace
+cannot exceed the trace without the insertion. All integrands
+are positive. Comparing numerator and denominator with the
+ordinary expressions costs at most a fixed factor $|A|^9$.
+The ordinary ratio is $z(n)^2/z(2n)\ge z(n)$. Apply
+\eqref{eq:zlow}. Thus for every choice of $A$, any successful
+bounded-defect test of this shape must eventually have
+$n>c'\beta^{1/32}$. For a nontrivial surviving center the
+earlier obstruction in \cite{sharper} extends much farther.
+Here we also count levels after all electric charges have
+been projected out.
+
+\section{A short-time upper estimate}
+
+\begin{lemma}\label{lem:short}
+For all sufficiently large $\beta$, uniformly in $L$,
+\[
+                     z(3)\le e^{CV}D_\beta .
+\]
+\end{lemma}
+\begin{proof}
+We first record the four-variable bound
+\begin{equation}\label{eq:comm}
+ J(u)=\int_{G^4}e^{-u\sum_{i<j}v(g_i g_jg_i^{-1}g_j^{-1})}\,
+          \prod_i\dd g_i
+       \le C(1+u)^{-d}(1+\log(1+u))^s .
+\end{equation}
+This is the same local flat-orbit calculation as in
+\cite[Sections 2--3]{torons}, with one vertex and four loops.
+Here are details for that geometry. At a commuting tuple,
+let $\hh$ be its common fixed algebra of dimension $h$, with
+center of dimension $z_0$. Use simultaneous conjugation,
+four components in $\hh$, and an orthogonal remainder of
+dimension $3(d-h)$ after removing the orbit. On that remainder
+the differential of the commutators is injective by simultaneous
+diagonalization of $\Ad g_i$, since on a nonfixed joint mode
+the differential is exterior multiplication by the nonzero
+vector of shift differences. The bracket of the four fixed
+components is orthogonal to this image. With the commutator
+remainder estimate in that reference the action is bounded
+below locally by a positive constant times the squared
+remainder norm plus the quartic bracket action. Thus the power
+of $u$ in an upper estimate on this patch is
+$-3(d-h)/2-(h-z_0)$, with at most one logarithm for each
+rank-one simple ideal of $\hh$. On each simple factor where
+the fixed algebra is proper, half its codimension dominates
+the dimension of its center, strictly except for a line in
+$\mathfrak{su}(2)$ \cite[Eq.~(2.4)]{torons}. Equality therefore
+adds no logarithms. Finitely many patches cover the commuting
+tuples. This proves \eqref{eq:comm}.
+
+On a periodic four-dimensional box of lengths $l_i\ge3$
+with $N$ vertices, fix a spanning tree to the identity.
+There is a Haar-preserving triangular change of coordinates
+on the remaining links to four rooted cycle holonomies and
+$3N-3$ individual plaquettes. For the construction in any
+dimension first choose the tree recursively on $x_1=0$ and
+include all nonwrapping edges in direction 1. In dimension
+one leave just the wrapping edge free. In the recursive
+step reconstruct the base layer first, then use the
+$(1,j)$ plaquettes with $x_1<l_1-1$ in order of increasing
+$x_1$ to produce all transverse edges on each new layer.
+The remaining wrapping edges in direction 1 are indexed by
+the base vertices. Leave the one at the root free. Follow
+the base tree outwards, using for each tree edge the
+corresponding wrapping plaquette to determine the child's
+wrapping edge. At every step the new variable enters once,
+by multiplication and possibly inversion. Tree fixing itself
+preserves the remaining independent Haar integrations by
+the vertex changes of variables from the root outwards.
+
+On the $(i,j)$ coordinate rectangle through the root, the
+product of conjugates of its plaquettes is the commutator of
+the two rooted cycle holonomies, up to inversion. This follows
+by joining adjacent elementary squares and cancelling their
+common edges. The triangle inequality for $\sqrt v$, invariant
+under conjugation, gives
+\[
+     v([g_i,g_j])\le l_i l_j\sum_{P\text{ in rectangle}}v(U_P).
+\]
+The six sets of faces are disjoint. Allocate $1/N$ of the
+action to these inequalities, and keep the rest only on
+the chosen triangular list. Since $l_i l_j\le N$,
+\begin{equation}\label{eq:elim}
+           Z_\beta\le I_{(1-1/N)\beta}^{3N-3} J(\beta/N^2).
+\end{equation}
+One has $I_\beta\asymp(1+\beta)^{-d/2}$ and
+$-\beta I'_\beta/I_\beta\le C$ by the quadratic minimum, or
+by using $x e^{-x}\le C e^{-x/2}$. Hence changing $\beta$
+in the first factor back to its original value costs at
+most $e^C$. Combining \eqref{eq:comm} and \eqref{eq:elim},
+\[
+           \Tr K^n=Z_\beta/I_\beta^{3N}
+                   \le C N^{2d}D_\beta\qquad(\beta\ge2).
+\]
+
+Finally $\lambda\ge e^{-CV}$. For the unprojected $B$ take
+the indicator that every spatial link is within
+$c/\sqrt\beta$ of the identity. On this product set the half
+weights are at least $e^{-CV}$ and each normalized convolution
+density between two such links is at least $c'\beta^{d/2}$.
+The Haar mass per link is at least $c''\beta^{-d/2}$.
+Apply the Rayleigh quotient and use equality of the top
+norms by positivity and gauge averaging. Taking $n=3$ proves
+the lemma.
+\end{proof}
+
+\section{A comparison at the top of the spectrum}
+
+\begin{lemma}\label{lem:top}
+For $\beta\ge C_0(nV)^8$,
+\begin{equation}\label{eq:top}
+                         \lambda^n\le C\Lambda^n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $m=nV$. The norm to power $m$ is bounded by the maximum
+row sum of $B^m$. For a starting field $x$ the row integral
+is a path integral in spatial fields $x_j$, $x_0=x$, with
+the exponent $-\beta H$ given by
+\[
+ H=\sum_{j=1}^m\sum_e v(x_{j,e}x_{j-1,e}^{-1})
+             +\sum_{j=0}^m a_j S_3(x_j),\qquad
+ a_0=a_m=1/2,\quad a_j=1\ (0<j<m).
+\]
+Here $S_3$ is the sum of the spatial $v$, and the integral
+uses Haar probability and the divisor $I_\beta^{3Vm}$.
+For a sufficiently large constant $K_*$, the part with
+$\beta H>K_*mV$ is at most $\Lambda^m e^{-mV}$.
+Indeed retain half the exponent on the steps alone and
+use $(I_{\beta/2}/I_\beta)^{3Vm}\le e^{CmV}$ and
+$\Lambda\ge e^{-CV}$.
+
+On the rest use $x_j=\exp(W_j/\sqrt\beta)x$ link by link,
+$W_0=0$. The uniform quadratic comparison between $v$ and
+squared distance, the triangle inequality along the steps
+and Cauchy--Schwarz give
+\begin{equation}\label{eq:walk}
+ \max_j\norm{W_j}\le C m\sqrt V,\qquad
+ \sum_j\norm{W_j-W_{j-1}}^2\le C m V,\qquad
+ \norm f\le C\sqrt{mV},
+\end{equation}
+where $f$ consists of the logarithms of the initial plaquettes
+times $\sqrt\beta$. All array norms here are Euclidean sums
+of squares followed by square roots. The first bound puts
+all links in the same small chart relative to $x$ for $C_0$
+large, and the second follows there by metric comparison.
+Write $R_i$ for forward translation followed by adjoint
+transport back by the $i$-link of $x$, $\nabla_i=R_i-I$,
+$G_x$ for the column of these differences, and
+$(D_xW)_{ij}=\nabla_i W_j-\nabla_j W_i$ on a spatial array.
+The indices $i,j$ in this curl label directions.
+
+Uniformly on this path set,
+\begin{equation}\label{eq:comp}
+ \left|\beta H-\tfrac12\sum_{j=1}^m\norm{W_j-W_{j-1}}^2
+       -\tfrac12\sum_{j=0}^m a_j\norm{f+D_x W_j}^2\right|
+            \le C m^3 V^{3/2}/\sqrt\beta .
+\end{equation}
+We detail the uniform errors. The step terms have relative
+error at most $C m\sqrt{V/\beta}$ by the differential of
+the exponential in the chart and the quadratic expansion of
+$v$. Write $F_j$ for the scaled plaquette logarithm array.
+At $x$ the logarithm differential differs from $D_x$ in
+operator norm by at most
+$C\delta$, $\delta=\max_P\norm{\log U_P(x)}\le C\sqrt{mV/\beta}$.
+Indeed in differentiating a product around a face, the two
+paths transporting a variation to the base differ by the
+face holonomy. The logarithm differential at that holonomy
+also differs from the identity by $O(\delta)$ in left
+coordinates. Each row and column has bounded incidence.
+Uniform second derivatives on a small face chart then give
+\[
+ \norm{F_j-f-D_x W_j}\le C\big(\delta\norm{W_j}
+                                    +\norm{W_j}^2/\sqrt\beta\big).
+\]
+The norm of this error over all times is at most
+$C m^{5/2}V/\sqrt\beta$ by \eqref{eq:walk}. The norm of the
+actual $F_j$ over all times is $O(\sqrt{mV})$ by the cutoff
+on $H$. Comparing the squares gives \eqref{eq:comp}, since
+$m^2\sqrt{V/\beta}$ is bounded and the fourth-order remainder
+of $v$ contributes $O((mV)^2/\beta)$.
+
+In the $W$ variables the Haar Jacobians and the normalizing
+divisor give the factor $(2\pi)^{-3Vdm/2}$ with logarithmic
+error at most $C(mV+\sum_j\norm{W_j}^2)/\beta$.
+This uses the even smooth density at zero in exponential
+coordinates and
+$I_\beta=(2\pi/\beta)^{d/2}\V_G^{-1}(1+O(\beta^{-1}))$,
+where $\V_G$ is the metric volume. The latter estimate
+follows by the quartic Taylor remainder on a small ball,
+integrating the error against a wider Gaussian. Extend the
+comparison Gaussian to the entire path space. Completing the
+square can only increase the integral when $f$ is replaced
+by zero. As in \cite[Lemma 4.1]{torons} the integral then equals
+\begin{equation}\label{eq:prod}
+ \prod_{j=1}^m\det(I+c_jD_x^*D_x)^{-1/2},\qquad
+ c_j=\frac{1}{2-2\cos((2j-1)\pi/(2m))}.
+\end{equation}
+In particular $\sum_j c_j=m^2/2$ by differentiation of the
+Chebyshev polynomial at zero in the squared-frequency variable.
+
+It remains to compare a possibly nonflat $x$ with the free
+operator. Write $\Delta_x=G_x^*G_x$. Direct expansion gives
+\[
+       \norm{D_x^*D_x+G_xG_x^*-\Delta_x\otimes I_3}_{\rm op}
+                                           \le C\delta .
+\]
+The diagonal identity uses normality of each $\nabla_i$.
+The other entries are commutators of a shift and an inverse
+shift, bounded by the adjoint face defect. For positive
+semidefinite $A_1,A_2$,
+$\det(I+A_1+A_2)\le\det(I+A_1)\det(I+A_2)$ by factoring
+$I+A_1$ and using $(I+A_1)^{-1}\le I$. Also
+$\Tr\log(I+cA)$ on positive matrices of order $a$ changes
+by at most $ac$ times the operator-norm perturbation, by
+the eigenvalue comparison. Hence
+\[
+ \log\det(I+cD_x^*D_x)
+      \ge 2\log\det(I+c\Delta_x)-C c V\delta .
+\]
+The closed-walk trace comparison in \cite[Lemma 4.1]{torons}
+applies without flatness, since every transport on a closed
+walk is orthogonal. Thus $\det(I+c\Delta_x)$ is at least
+the trivial-background determinant with all colors.
+The total logarithmic error in \eqref{eq:prod} is bounded
+by $C m^2 V\delta$. The trivial comparison is
+$\prod_{k}\cosh(m\omega(k))^{-d}\le 2^{dV}\Lambda^m$.
+Combining all terms yields
+\[
+       \lambda^m\le \Lambda^m
+                  \exp(CV+C m^3 V^{3/2}/\sqrt\beta).
+\]
+Raise this to $n/m=1/V$ and use $\beta\ge C_0 m^8$.
+\end{proof}
+
+\section{A lower integral in a single chart}\label{sec:lower}
+
+Let $\Delta$ be the scalar positive Laplacian on the $N$
+vertices, and write $d_0,d_1$ for the ordinary gradient and
+curl with Lie algebra coefficients. Use the orthogonal
+splitting into gradients, constant arrays $Y$ and transverse
+arrays $b\in\B$ of dimension $3(N-1)d$. Constant arrays are
+specified by four vectors $Y_\alpha\in\g$, without a factor
+$\sqrt N$ in the coordinate measure. We claim
+\begin{equation}\label{eq:lower}
+        \Tr K^n\ge cD_\beta N^{d/2}(\det'\Delta)^{-d}
+                  \qquad(\beta\ge C_0 N^8).
+\end{equation}
+
+Use the maps from rooted vertex gauges $g$ and arrays
+$X=Y+b$ to $g\cdot e^X$ with
+\[
+   \norm Y_{\rm site}\le (\beta N)^{-1/4}\beta^{1/32},
+   \qquad \norm{d_1b}^2\le C_2 N/\beta .
+\]
+Here $\norm Y_{\rm site}^2=\sum_\alpha\norm{Y_\alpha}^2$.
+Take $C_2$ large, independent of the box. By the lowest
+nonzero Fourier frequency,
+$\norm b\le C N\norm{d_1 b}$, so that
+\[
+ \delta_0=\max_e\norm{X_e}
+     \le C\big(\beta^{-7/32}N^{-1/4}+N^{3/2}/\sqrt\beta\big)
+     \le c_0 N^{-2}
+\]
+with $c_0$ as small as needed by increasing $C_0$.
+
+We give uniform details for the change of variables.
+For a rooted vertex array $v$, integration on a tree path
+gives $\norm v\le N\norm{d_0v}$. At $X=0$ the differential
+of the map in group-translated orthonormal coordinates is
+the direct sum of the rooted gradient up to sign and the
+identity on its orthogonal complement. The latter uses
+orthonormal constant-array coordinates. At general $X$
+the perturbation in operator norm is at most $C\delta_0$
+by bounded incidence and smoothness. Its size relative to
+the differential at zero is at most $CN\delta_0$.
+The singular values of the relative map are between
+$1-CN\delta_0$ and $1+CN\delta_0$, so the log Jacobian
+changes by $O(N^2\delta_0)=O(1)$.
+
+For injectivity suppose that a rooted gauge carries $e^X$
+to $e^{X'}$ in this chart. Its values at neighboring sites
+are at distance at most $C\delta_0$. They lie within
+$CN\delta_0$ of the identity, so write the gauge as $e^v$.
+With the sign convention for $d_0$ fixed by
+$(g\cdot U)_{xy}=g_x U_{xy} g_y^{-1}$,
+\[
+ \norm{X'-X+d_0v}
+ \le C\big((\norm v_\infty+\delta_0)\norm{d_0v}
+                                      +\delta_0\norm v\big).
+\]
+Indeed on an edge first set $v_y=v_x$, giving a conjugation
+of $X_{xy}$ with error at most $C\delta_0\norm{v_x}$,
+then vary $v_y$ using the differential of the logarithm.
+Orthogonal projection onto gradients now gives
+$\norm{d_0v}\le C N\delta_0\norm{d_0v}$. Thus $v=0$.
+
+The plaquette logarithms equal the linear curl of $b$ plus
+the constant field $[Y_\alpha,Y_\gamma]$ up to an array of
+norm at most
+\[
+       C\delta_0\big(\norm b+
+                       \sqrt{2N P_4(Y)}\big),\qquad
+       P_4(Y)=\tfrac12\sum_{\alpha<\gamma}
+                         \norm{[Y_\alpha,Y_\gamma]}^2 .
+\]
+Here $\norm Y_{\rm site}$ and $\norm b_\infty$ are bounded by
+a fixed multiple of $\delta_0$ because $Y$ is the average of
+$X$ in each direction. The commutator estimate and curl
+orthogonality of \cite[Section 3]{torons} therefore give the
+uniform upper bound on the action
+\[
+ S\le(1+C N\delta_0)\left(\tfrac12\norm{d_1b}^2+N P_4(Y)\right).
+\]
+The loss on the transverse exponential is bounded by a constant
+factor since $N^2\delta_0=O(1)$. We can use $2\beta N P_4$
+for the constant variables.
+
+Integrate in these coordinates. The transverse Gaussian has
+at least half its mass in the specified region by Markov's
+inequality applied to $\beta\norm{d_1 b}^2$, for sufficiently
+large $C_2$. In the constant integral set
+$W=(\beta N)^{1/4}Y$. The ball then has radius $\beta^{1/32}$.
+The proof of \cite[Lemma 2.1]{torons} gives
+$\int_{\norm W\le\beta^{1/32}}e^{-2P_4(W)}\dd W
+\ge c(\log\beta)^s$. In fact each rank-one ideal contributes
+a radial logarithm and the other ideals may be restricted to
+fixed balls. The rooted gauge volume and constant-array
+Jacobian are as in that reference. Explicitly,
+\begin{align*}
+ Z_\beta\ge {}&
+ c\,\V_G^{-(3N+1)}
+   (\det'\Delta/N)^{d/2}N^{2d}
+   (2\pi/\beta)^{3d(N-1)/2}\\
+ &{}\times(\det'\Delta)^{-3d/2}
+        (\beta N)^{-d}(\log\beta)^s .
+\end{align*}
+The logarithmic error in replacing $I_\beta^{3N}$ by the
+leading Gaussian factor is $O(N/\beta)$. This proves
+\eqref{eq:lower}.
+
+\section{From the traces to a count}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Use the exact factorization
+\[
+ (\det'\Delta)^{-d}
+    =n^{-2d}\Lambda^n\prod_{k\ne0}(1-e^{-n\omega(k)})^{-2d}
+\]
+from \cite[Section 4]{torons}. Divide \eqref{eq:lower} by
+\eqref{eq:top}. Each trace with an electric seam inserted is
+a positive Wilson integral after normalization. The identity
+term of the projection average alone gives
+$z_A(n)\ge |A|^{-3}z(n)$, and $|A|\le|Z(G)|$. This proves
+\eqref{eq:zlow}.
+
+For $n\ge6$ the contribution of energies at least $E$ to
+$z_A(n)$ is at most
+$e^{-(n-3)E}z(3)\le D_\beta e^{CV-nE/2}$
+by Lemma~\ref{lem:short}. Take
+$E=C_1(V+\log(2+n/L))/n$ with $C_1$ sufficiently large.
+This last bound is at most half of
+$cD_\beta(L/n)^{3d/2}$ uniformly in $n,L$. Each retained
+term contributes at most one, proving \eqref{eq:count}.
+\end{proof}
+
+\section{Physical units}
+
+The hypotheses above allow a simultaneous limit with
+$L\to\infty$ and a shrinking energy window. They require
+extremely weak coupling relative to the number of sites.
+For example $\beta=O(\log L)$ violates the condition even at
+$n=3$. These estimates give no lower or upper count at fixed
+physical side $aL$ and fixed physical energy cutoff along
+such a trajectory. They do not address existence of the
+continuum theory or prove a positive physical gap \cite{clay}.
+
+The script in \path{checks/growing} checks the triangular
+elimination, the nonflat curl comparison, the exponents
+and the neutral trace inequality on finite examples.
+It does not compute an effective value of $C_0$.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{torons} \emph{A weak-coupling counting law for the Wilson
+transfer spectrum on a fixed torus}, \path{notes/torons.tex}.
+\bibitem{sharper} \emph{How many low transfer energies must a weak-coupling
+test retain?}, \path{notes/sharper.tex}.
+\bibitem{split} \emph{Which center subgroups can pass a transfer-matrix
+test?}, \path{notes/split.tex}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills theory},
+Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

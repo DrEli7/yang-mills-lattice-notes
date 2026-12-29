@@ -1,0 +1,544 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A uniform Wilson integral on an open spatial box with periodic time}{Open boxes and time holonomy}
+
+\begin{abstract}
+Fix the time holonomy at one spatial vertex of a four-dimensional
+Wilson lattice with free spatial boundaries. We derive a uniform
+Gaussian formula, retaining the multiplicity of each Neumann mode
+and the complete adjoint twist. A rooted spatial gradient determinant
+cancels exactly against the integration over the other time holonomies.
+For spatial and temporal lengths at most $\beta^{1/11}$, the error
+in the log integral tends uniformly to zero. A coarser estimate costs
+only a constant times the spatial boundary area times the time length.
+We also compute the leading factor from averaging the root holonomy
+when the spatial lengths grow faster than the time length.
+\end{abstract}
+
+\section{Geometry and result}
+
+Let $G\subset U(D)$ be a fixed compact connected semisimple matrix
+group of dimension $d$. Use the norm $|M|^2=D^{-1}\Tr(M^*M)$
+on matrices and its restriction to the real Lie algebra $\g$.
+Write $\Vol G$ for the resulting Riemannian volume, $\dd g$ for
+Haar probability and
+\[
+ v(g)=1-D^{-1}\Re\Tr g=\tfrac12 |g-1|^2,\qquad
+ I_\beta=\int_G e^{-\beta v(g)}\,\dd g .
+\]
+The vertices are the product of a time cycle of length $t$
+and the spatial box $\prod_{i=1}^3\{0,\ldots,b_i-1\}$.
+All spatial edges and plaquettes stay inside the box.
+We count unoriented edges and elementary plaquettes once. Put
+\[
+ V=\prod_i b_i,\qquad M=\sum_i (b_i-1)V/b_i,\qquad
+ N=tV,\qquad E=N+tM .
+\]
+The edges in the positive directions carry group elements, with
+the inverse on reversal. For the ordered product $U_p$ around
+a plaquette set $S=\sum_p v(U_p)$.
+
+Use the spatial tree rooted at $o=(0,0,0)$ whose paths from $o$
+increase coordinates in the order $1,2,3$. Set its edges at time
+zero and every time edge from $s$ to $s+1$ for $0\le s<t-1$
+to the identity. These $N-1$ edges form a spanning tree. Set the
+time edge from $(t-1,o)$ to $(0,o)$ to $h$. Define
+\[
+ Z(h)=\int e^{-\beta S}\prod_{e\ {\rm remaining}}\dd U_e,\qquad
+ \#\{e\ {\rm remaining}\}=E-N=tM .
+\]
+The full integral is $\int Z(h)\,\dd h$. Indeed the unique gauge
+transformation trivializing the spanning tree with root value one
+depends only on tree links. Given these links the other Haar measures
+are invariant under their separate left and right translations.
+The transformed root time edge is the original root time holonomy.
+
+Let $m$ range over the integer triples $0\le m_i<b_i$ and put
+\[
+ k_i=\pi m_i/b_i,\quad
+ r_m=\#\{i:m_i>0\},\quad \mu_m=4\sum_i\sin^2(k_i/2),\quad
+ \omega_m=2\operatorname{arsinh}(\sqrt{\mu_m}/2).
+\]
+Use the $d$ eigenvalues $e^{\mathrm i\theta_a}$ of the complexified
+$A=\Ad_h$, counted with multiplicity. Write
+\begin{align}
+ D_m(\theta)&=2\cosh(t\omega_m)-2\cos\theta,\\
+ F(h)&=-\tfrac12\sum_{m\ne0}(r_m-1)
+                   \sum_{a=1}^d\log D_m(\theta_a).
+ \label{eq:F}
+\end{align}
+All constants below may depend on the fixed matrix group.
+We assume $d>0$ in the proofs. For the trivial group all
+integrals are one and the conclusions hold directly.
+
+\begin{theorem}\label{th:main}
+For $3\le t\le b\le\beta^{1/11}$ and $b/2\le b_i\le b$,
+uniformly in $h\in G$ as $\beta\to\infty$,
+\begin{equation}\label{eq:main}
+ \log\frac{Z(h)}{I_\beta^{E-N}}=F(h)+O(\eps),\qquad
+ \eps=Nb\sqrt{\frac{\log\beta}{\beta}}\,\log(2N)=o(1).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:surface}
+ \log\frac{Z(h)}{I_\beta^{E-N}}
+ \le -d\sum_{m\ne0}\log D_m(0)+Ctb^2 .
+\end{equation}
+The reverse bound with $-Ctb^2$ holds if
+$\norm{\Ad_h-1}_{\rm op}^2\le t^4/b$.
+\end{theorem}
+
+The power $1/11$ is a sufficient range for the estimates below.
+The boundary error in \eqref{eq:surface} contains no $\log\beta$.
+All statements concern a single block. Identifying free faces or
+combining blocks requires separate control of the couplings across
+their boundaries.
+
+\section{A determinant with the root holonomy fixed}
+
+Write each spatial link as $\exp X_s(e)$ and each closing time
+link as $\exp(W_x)h$, with $X_0$ zero on the spatial tree and
+$W_o=0$. The background at $X=W=0$ is flat. Let $\nabla$
+be forward spatial difference from vertex fields vanishing at $o$,
+and $C$ the spatial curl, both acting componentwise. The quadratic
+part of $S$ is
+\begin{align}
+ 2Q={}&\sum_{s=0}^{t-1}\norm{CX_s}^2+
+       \sum_{s=0}^{t-2}\norm{X_{s+1}-X_s}^2
+       +\norm{A X_0-X_{t-1}-\nabla W}^2 .
+ \label{eq:Q}
+\end{align}
+Here $\norm{\cdot}$ denotes the unweighted Euclidean sum norm
+over all indicated sites or edges. For $e=(x,y)$ the closing
+face product in the chosen orientation is
+\[
+ e^{W_x}e^{A X_0(e)}e^{-W_y}e^{-X_{t-1}(e)}.
+\]
+This gives the last term of \eqref{eq:Q}. The other faces have
+identity background. Write $Y$ for all free coordinates and
+$H_h$ for the real symmetric matrix of $2Q$ in these coordinates.
+
+\begin{lemma}\label{lem:det}
+The matrix $H_h$ is positive definite of order $dtM$, with
+$(\det H_h)^{-1/2}=\exp F(h)$ and $\norm{H_h}_{\rm op}\le C$.
+\end{lemma}
+
+\begin{proof}
+In each layer write $X_s=L_s+Z_s$ orthogonally, with
+$L_s\in\mathcal L=\operatorname{im}\nabla$ and
+$Z_s\in\mathcal L^\perp$. These spaces have dimensions
+$d(V-1)$ and $d(M-V+1)$, respectively. Both are preserved by $A$.
+Let $J$ insert the free coordinates at layer zero into the edges
+off the tree. Ordering tree edges by their child vertices shows
+$|\det[\nabla,J]|=1$, since the rooted tree incidence minor is
+triangular up to permutations with diagonal entries of modulus one.
+In an orthonormal basis adapted to the two spaces the same determinant
+has modulus
+\[
+ j_\nabla\,|\det(P_{\mathcal L^\perp}J)|,\qquad
+ j_\nabla=\sqrt{\det(\nabla^*\nabla)}.
+\]
+Thus $X_0$ is determined by $Z_0$, and the absolute Jacobian
+from its free coordinates to $Z_0$ is $j_\nabla^{-1}$. Replacing
+$W$ by $B=\nabla W$ contributes the reciprocal factor $j_\nabla$.
+At fixed transverse fields the map from $(L_1,\ldots,L_{t-1},B)$
+to
+\[
+ (L_1-L_0,\ldots,L_{t-1}-L_{t-2},A L_0-L_{t-1}-B)
+\]
+has absolute Jacobian one. These $td(V-1)$ components now appear
+as independent squares in $2Q$, since $C\nabla=0$. This proves
+the cancellation even when $A$ has a nontrivial fixed subspace.
+
+On a path the normalized vertex vectors proportional to
+$\cos(k_i(x_i+1/2))$ diagonalize the difference squared
+$\nabla_i^*\nabla_i$ with eigenvalues $s_i^2=4\sin^2(k_i/2)$,
+by substitution including the endpoints. For $m_i>0$ their
+differences divided by $s_i$ are an orthonormal edge basis.
+Tensoring, a spatial edge mode has one coefficient $z_i$ for
+each active direction $m_i>0$. The full vertex gradient and
+the rooted gradient have the same image, since constants can
+be subtracted. Thus orthogonality to gradients gives
+$\sum_i s_i z_i=0$. In the corresponding face basis the curl
+has squared norm
+\[
+ \sum_{i<j}|s_i z_j-s_j z_i|^2
+ =\mu_m\sum_i |z_i|^2-\Big|\sum_i s_i z_i\Big|^2,
+\]
+with absent components zero. Each $m\ne0$ supplies $r_m-1$
+transverse polarizations per color and the zero triple supplies
+none. Indeed $\sum_{m\ne0}(r_m-1)=M-V+1$.
+
+After complexifying the real matrix, a color of angle $\theta$
+has time frequencies $(2\pi j+\theta)/t$ from the boundary value
+$Z_t=A Z_0$. For each transverse polarization the product of
+the eigenvalues is
+\[
+ \prod_{j=0}^{t-1}\left(\mu_m+2-2\cos\frac{2\pi j+\theta}{t}\right)
+ =e^{t\omega_m}|1-e^{-t\omega_m+\mathrm i\theta}|^2
+ =D_m(\theta).
+\]
+The first equality follows by factoring over the roots of
+$z^t=e^{\mathrm i\theta}$. Complexification preserves the
+determinant and the product is positive. The asserted norm bound
+in the original coordinates follows from bounded face size and
+bounded edge incidence in \eqref{eq:Q}.
+\end{proof}
+
+\section{Localization and a uniform Gaussian comparison}
+
+\begin{lemma}\label{lem:path}
+For arbitrary configurations in the chosen tree gauge, let $U_s(e)$
+be the spatial links and $T_x$ the closing time links. Then
+\[
+ \max_{s,e}|U_s(e)-1|\le C\sqrt{bS},\qquad
+ \max_x |T_x-h|\le C\sqrt{btS}.
+\]
+For the linear variables the same inequalities hold with
+$|X_s(e)|,|W_x|,Q$ in place of $|U_s(e)-1|,|T_x-h|,S$.
+\end{lemma}
+
+\begin{proof}
+The chord distance is invariant under left and right multiplication
+by unitaries. At time zero all direction-three edges belong to
+the tree. A direction-two or direction-one edge can be moved
+down to the plane $x_3=0$ through direction-three faces, with
+each displacement bounded by the face chord $|1-U_p|$ because
+the two connecting links are identities. In this plane direction-two
+edges are tree edges, so a direction-one edge can in turn be
+moved to $x_2=0$. Moving a spatial edge in time to layer zero
+costs at most $t-1$ additional face chords. Each resulting sum
+involves at most $3b$ distinct faces.
+
+For each spatial tree edge $(x,y)$ the closing face gives
+$|T_x-T_y|\le |1-U_p|+|1-U_{t-1}(x,y)|$, since its layer-zero
+link is one. The latter distance costs the remaining $t-1$ time
+faces on that edge. The tree path from $o$ uses at most $3b$
+edges whose strips of $t$ faces are disjoint. Both bounds follow
+from Cauchy--Schwarz and $\sum_p |1-U_p|^2=2S$. Applying them
+to coordinates $\delta Y$, dividing by $\delta>0$ and letting
+$\delta\downarrow0$ proves the linear bounds.
+\end{proof}
+
+We use two nonnegative functions of the Lie coordinates.
+\begin{align*}
+ R_\infty&=\sqrt{\beta/b}\,
+ \max\left\{\max_{s,e}|X_s(e)|,\ t^{-1/2}\max_x |W_x|\right\},\\
+ R_2^2&=\frac{\beta}{Nb}
+ \left(\norm{Y}^2+t\big(\norm{\nabla W}^2+
+                \norm{X_0}^2+\norm{X_{t-1}}^2\big)\right).
+\end{align*}
+
+\begin{lemma}\label{lem:mgf}
+Under the centered Gaussian law with density proportional to
+$e^{-\beta Q}\,\dd Y$, there exist $c,C>0$ independent of the
+lengths, $\beta$ and $h$ such that
+\[
+ \mathbb E \exp\big(c(R_\infty^2+R_2^2)\big)\le C N.
+\]
+\end{lemma}
+\begin{proof}
+For a real coordinate functional $\ell$ its variance is
+$\beta^{-1}\sup_{Y\ne0}|\ell(Y)|^2/(2Q(Y))$. Lemma~\ref{lem:path}
+bounds the spatial variances by $Cb/\beta$ and the closing
+variances by $Cbt/\beta$. Each component of $\nabla W$ has
+variance at most $Cb/\beta$ by the last residual of \eqref{eq:Q}
+and the spatial bound. Thus $\mathbb E R_2^2\le C$ by counting
+$O(N)$ spatial and $O(V)$ closing coordinates and $O(V)$
+entries in each term multiplied by $t$. Diagonalizing this
+Gaussian quadratic form gives $R_2^2$ in law as
+$\sum_j a_j g_j^2$ for independent standard normals, with
+$a_j\ge0$, $\sum_j a_j\le C$. Its exponential moment at small
+fixed $2c$ is bounded by
+$\prod_j(1-4ca_j)^{-1/2}\le\exp(C'c\sum_j a_j)$.
+For $R_\infty^2$, bound the exponential of the maximum by a sum
+over $O(N)$ scalar Gaussian coordinates, absorbing $d$ into the
+constant. Their scaled variances are bounded. Cauchy--Schwarz
+now proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:taylor}
+In fixed sufficiently small exponential balls about the background,
+\begin{equation}\label{eq:taylor}
+ |\sqrt S-\sqrt Q|\le C b\sqrt N\,R_\infty R_2/\beta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take the difference of the two arrays of face deviations $U_p-1$
+and their linear terms. The reverse triangle inequality bounds the left side
+by the norm of this difference divided by $\sqrt2$. For faces away from the closing time step, Taylor's
+formula and bounded incidence bound this latter contribution by
+$C\max_{s,e}|X_s(e)|\cdot(\sum_s\norm{X_s}^2)^{1/2}$.
+
+For a closing face $(x,y)$ write $P=A X_0(e)$, $R=X_{t-1}(e)$.
+The remainder
+\[
+ e^{W_x}e^P e^{-W_y}e^{-R}-1-(W_x+P-W_y-R)
+\]
+vanishes at $(W_x,P,W_y,R)=(W_y,0,W_y,0)$. Its derivative
+vanishes at the origin. Along the line segment between the two
+tuples the derivative is bounded by $C\sqrt{bt/\beta}\,R_\infty$.
+Consequently the remainder is bounded by this quantity times
+$|W_x-W_y|+|P|+|R|$. Summing squares over the closing faces
+uses precisely the three terms carrying weight $t$ in $R_2^2$.
+Combining the two estimates gives \eqref{eq:taylor}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:main}]
+In a fixed chart the Haar probability is
+$(\Vol G)^{-1}j(Y_e)\,\dd Y_e$ with
+$\log j(Y_e)=O(|Y_e|^2)$ by inversion symmetry, including after
+translation by $h$. Set $a_\beta=(2\pi/\beta)^{d/2}/\Vol G$.
+Then $I_\beta=a_\beta(1+O(\beta^{-1}))$. Indeed the complement
+of a ball around the unique minimum is exponentially small.
+Inside, $v(e^X)=|X|^2/2+O(|X|^4)$ by inversion and
+$v(e^X)\ge c|X|^2$. The error in the integrand is bounded by
+$C(|X|^2+\beta|X|^4)e^{-c\beta|X|^2}$ after including the
+local volume factor.
+
+By Lemma~\ref{lem:det} the Gaussian integral with constant Haar
+density is
+\[
+ Z_{\rm g}=a_\beta^{tM}e^{F(h)}\ge e^{-C N\log\beta}
+\]
+for large $\beta$, using the operator norm bound. Fix a sufficiently
+large constant $K$ and put $u=KN\log\beta/\beta$.
+The part $S>u$ costs at most $e^{-\beta u}\le\beta^{-2}Z_{\rm g}$
+by Haar probability. Under the Gaussian law,
+$\Pr(Q>u)\le 2^{dtM/2}e^{-\beta u/2}\le\beta^{-2}$
+by exponential Markov. The whole set $S\le u$ lies in the
+chosen chart by Lemma~\ref{lem:path}, since $bt u=o(1)$.
+The whole ellipsoid $Q\le u$ lies in the coordinate domain
+by the same lemma.
+
+On either of these two sets,
+$R_\infty^2\le C N\log\beta$, using local comparability of chord
+and coordinate distances for the first set. Put
+$\gamma=Nb\sqrt{\log\beta/\beta}$ and $R_*=R_\infty^2+R_2^2$.
+Equation~\eqref{eq:taylor}, using whichever square root is at
+most $\sqrt u$, yields
+\begin{align*}
+ \beta|S-Q|
+ &\le C b\sqrt{Nu}\,R_\infty R_2+
+        C b^2 N\beta^{-1} R_\infty^2 R_2^2\\
+ &\le C(\gamma R_\infty R_2+\gamma^2 R_2^2)
+ \le C\gamma R_* .
+\end{align*}
+Also $\sum_e|\log j(Y_e)|\le C(Nb/\beta)R_2^2$.
+Here $\gamma\log(2N)=o(1)$ follows from $Nb\le b^5\le\beta^{5/11}$.
+
+For the upper estimate integrate over $S\le u$, and for the lower
+estimate retain only the ellipsoid $Q\le u$. Positivity gives
+\[
+ \mathbb E e^{-C\gamma R_*}-\beta^{-2}
+ \ \le\ Z(h)/Z_{\rm g}\ \le\
+ \mathbb E e^{C\gamma R_*}+\beta^{-2}.
+\]
+Lemma~\ref{lem:mgf} and concavity of $x^{C\gamma/c}$ for large
+$\beta$ give $\log\mathbb E e^{C\gamma R_*}\le C'\gamma\log(2N)$.
+The lower moment follows by Cauchy--Schwarz applied to the two
+opposite exponents. Replacing $a_\beta$ by $I_\beta$ costs
+$O(N/\beta)$ in the logarithm, absorbed in \eqref{eq:main}.
+\end{proof}
+
+\section{Dependence on the twist and on free faces}
+
+Put $q=b/t\ge1$ and $\eta(h)=\norm{\Ad_h-1}_{\rm op}^2$.
+Define
+\[
+ H=\sum_{m\ne0}\frac{r_m-1}{8\sinh^2(t\omega_m/2)} .
+\]
+This scalar is independent of $h$.
+
+\begin{lemma}\label{lem:twist}
+There are positive constants such that
+\[
+ c q^3\le H\le C q^3,\qquad
+ c q^3\eta(h)\le F(1)-F(h)\le C q^3\eta(h).
+\]
+\end{lemma}
+\begin{proof}
+For $j=\max_i m_i\ge1$, $c j/b\le\omega_m\le C j/b$ and
+there are at most $Cj^2$ modes on this shell. Thus the upper
+bound for $H$ follows from
+\[
+ \sum_{j\ge1}\frac{j^2}{\sinh^2(cj/q)}
+ =4\sum_{\ell\ge1}\ell\sum_{j\ge1}j^2e^{-2c\ell j/q}
+ \le C q^3\sum_{\ell\ge1}\ell^{-2}.
+\]
+Here $\sum_{j\ge1}j^p e^{-aj}\le C_p a^{-p-1}$ for $p=1,2$
+by the geometric series and differentiation. The twist difference is
+\begin{equation}\label{eq:twist}
+ F(1)-F(h)=\tfrac12\sum_{m\ne0}(r_m-1)
+ \sum_a\log\left(1+\frac{\sin^2(\theta_a/2)}
+                              {\sinh^2(t\omega_m/2)}\right).
+\end{equation}
+Since $\max_a 4\sin^2(\theta_a/2)=\eta(h)$, the upper estimate
+follows. For the lower bounds keep the triples with
+$1\le m_i\le\max(1,\lfloor q/4\rfloor)$ in all three directions.
+They are admissible because $t\ge3$ and $b_i\ge b/2$.
+There are at least $c q^3$ of them, with $r_m=3$ and
+$t\omega_m\le C$. Keeping a maximizing angle in \eqref{eq:twist}
+and using $\log(1+c\eta)\ge c'\eta$ for $0\le\eta\le4$
+proves both lower bounds.
+\end{proof}
+
+\begin{proof}[Proof of the boundary estimates in Theorem~\ref{th:main}]
+The difference $F(1)+d\sum_{m\ne0}\log D_m(0)$ is supported
+on triples with at least one vanishing coordinate. There are
+$O(b^2)$ of these and $O(j)$ on shell $j\ge1$. In
+\[
+ \log D_m(0)=t\omega_m+2\log(1-e^{-t\omega_m})
+\]
+the first terms cost $O(tb^2)$, and the absolute sum of the
+second terms on these triples is bounded by
+\[
+ C\sum_{\ell\ge1}\ell^{-1}\sum_{j\ge1}j e^{-c\ell j/q}
+ \le C q^2 .
+\]
+This gives the upper estimate by \eqref{eq:main} and
+Lemma~\ref{lem:twist}. For the lower estimate the extra cost is
+at most $Cq^3\eta(h)\le Ctb^2$ under the stated condition.
+\end{proof}
+
+\begin{corollary}\label{cor:bulk}
+Let $\omega(k)=2\operatorname{arsinh}\!\sqrt{\sum_i\sin^2(k_i/2)}$
+and put
+\[
+ f_t=-d\int_{[0,\pi]^3}\!
+  \big[t\omega(k)+2\log(1-e^{-t\omega(k)})\big]\frac{\dd^3 k}{\pi^3}.
+\]
+Then $F(1)=V f_t+O(tb^2)$.
+\end{corollary}
+\begin{proof}
+For the first integrand the rectangular grid error after multiplication
+by $V$ is $O(tV/b)$ by Lipschitz continuity. The function
+$g=-\log(1-e^{-t\omega})$ decreases in each coordinate, so the
+sum over lower corners of the cells except the origin cell and the
+sum over their upper corners bound the integral on these cells
+after multiplication by $V/\pi^3$. The lower corners missing
+from the upper-corner sum are confined to the coordinate planes,
+with cost $O(q^2)$ as above, plus at most the triple $(1,1,1)$
+of cost $O(\log(2q))$. The omitted cell costs $O(\log(2q))$
+by scaling its coordinates to a unit cube and integrating the
+bound $C+\log(1+Cq/|x|)$ there. The boundary estimate just
+proved completes the comparison.
+\end{proof}
+
+\section{Averaging the root time holonomy}
+
+Define the positive operator $B_{\g}$ on $\g$ by
+$\langle u,B_{\g}u\rangle=\norm{\ad_u}_{\rm HS}^2$, with the
+Hilbert--Schmidt norm on real Lie algebra endomorphisms in an
+orthonormal basis. Its positivity follows from semisimplicity.
+
+\begin{corollary}\label{cor:average}
+In the regime of Theorem~\ref{th:main},
+\[
+ \frac{\int_G Z(h)\,\dd h}{Z(1)}\asymp q^{-3d/2}.
+\]
+If additionally $q\to\infty$, then
+\begin{equation}\label{eq:average}
+ \frac{\int_G Z(h)\,\dd h}{Z(1)}
+ =\frac{|Z(G)|\pi^{d/2}}{\Vol G\,\sqrt{\det B_{\g}}}
+       H^{-d/2}(1+o(1)),
+\end{equation}
+where $Z(G)$ denotes the center.
+\end{corollary}
+\begin{proof}
+Uniformity in \eqref{eq:main} reduces the ratio to the Haar
+integral of $\exp(F(h)-F(1))$ up to a relative $1+o(1)$.
+Connectedness gives $\ker\Ad=Z(G)$, a finite set because its
+Lie algebra vanishes. Near each $z\in Z(G)$,
+$\eta(z\exp X)\asymp |X|^2$ by injectivity of $\ad$.
+Away from fixed disjoint neighborhoods of these points $\eta$
+is bounded below. Lemma~\ref{lem:twist} then gives the two-sided
+order by comparison with Gaussian integrals.
+
+For the leading constant set $h=z\exp(u/\sqrt H)$ with $u$
+fixed. For large $q$, the principal angles satisfy
+$\sum_a\theta_a^2=\norm{\ad_u}_{\rm HS}^2/H$.
+All fractions inside the logarithms in \eqref{eq:twist} are
+$O_u(q^2/H)=o(1)$, since the least nonzero $\omega_m$ is
+at least $c/b$. Expanding the logarithms and sines with a
+uniform relative error tending to zero gives
+\[
+ F(1)-F(h)=H\sum_a\theta_a^2+o(1)
+          =\langle u,B_{\g}u\rangle+o(1).
+\]
+The scaled integrand including the chart density is dominated
+by $C e^{-c|u|^2}$ on each neighborhood. The complement costs
+$O(e^{-cq^3})$ before rescaling. Dominated convergence gives
+\eqref{eq:average} after summing the local Gaussian integrals.
+\end{proof}
+
+
+\section{Large time and aspect ratio}
+
+The same mode sums give explicit leading terms for $H$ and for
+the contribution to $F(1)$ left after removing the terms linear
+in $t$.
+
+\begin{corollary}\label{cor:thermal}
+Uniformly for $3\le t\le b$ and $b/2\le b_i\le b$, with $q=b/t$,
+\begin{align}
+ H&=\frac{V}{6t^3}
+       +O\big(q^2\log(2q)+q^3/t^2\big),\label{eq:Hlarge}\\
+ F(1)+\frac{dt}{2}\sum_{m\ne0}(r_m-1)\omega_m
+    &=\frac{d\pi^2 V}{45 t^3}
+       +O\big(q^2+q^3/t^2\big).\label{eq:thermal}
+\end{align}
+Both errors are $o(V/t^3)$ if $q,t\to\infty$.
+\end{corollary}
+\begin{proof}
+For $x>0$ let
+\[
+ g_1(x)=\frac{1}{4\sinh^2(x/2)},\qquad
+ g_2(x)=-\log(1-e^{-x}).
+\]
+The two left sides are the sums of $g_1(t\omega_m)$ and
+$2d g_2(t\omega_m)$, respectively, with weights $(r_m-1)/2$
+over $m\ne0$. Replacing these weighted sums by the corresponding
+integrals against $V\,\dd^3 k/\pi^3$ on $[0,\pi]^3$ costs
+$O(q^2)$ for $g_2$ by the plane and cell estimates of
+Section~4. For $g_1$ the same monotone comparison applies.
+On coordinate planes, shells $1\le j\le q$ cost at most
+$C\sum_{j\le q} j(q/j)^2\le Cq^2\log(2q)$ and shells
+$j>q$ cost at most $C\sum_{j>q}j e^{-cj/q}\le Cq^2$.
+The origin cell costs $O(q^2)$ since the scaled integrand
+is bounded by $Cq^2/|x|^2$ on a unit cube in dimension three.
+The missing upper corner $(1,1,1)$ also costs $O(q^2)$.
+
+Set $p=tk$ and $\rho=|p|$. On the scaled cube,
+$c\rho\le t\omega(p/t)\le C\rho$ and
+$|t\omega(p/t)-\rho|\le C\rho^3/t^2$ by Taylor expansion of
+sine and inverse hyperbolic sine. For either $g_i$ and
+$x$ between these two arguments,
+$|g_i'(x)|\le C(1+\rho^{-3})e^{-c\rho}$. Thus replacing the
+argument by $\rho$ costs $O(t^{-2})$ in the scaled integral.
+Extending to the positive octant costs $O(e^{-ct})$. Finally
+\[
+ \frac{1}{\pi^3}\int_{\R_+^3} g_i(|p|)\,\dd^3p
+ =\frac{1}{2\pi^2}\int_0^\infty \rho^2 g_i(\rho)\,\dd\rho
+ =\begin{cases}
+  1/6 & (i=1),\\
+  \pi^2/90 & (i=2).
+ \end{cases}
+\]
+Indeed the two expansions in $e^{-\ell\rho}$ have coefficients
+$\ell$ and $1/\ell$ for $\ell\ge1$, giving $\zeta(2)/\pi^2$
+and $\zeta(4)/\pi^2$ by termwise integration. Multiplication
+by $V/t^3$ and the indicated color factor proves the result.
+\end{proof}
+
+\end{document}

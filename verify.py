@@ -63,6 +63,8 @@ CHECKS = {
     "products": ("check_padding.py", "check_geometry.py", "check_reflection.py"),
     "cuts": ("check_kernel.py",),
     "fraction": ("check_fraction.py",),
+    "cylinder": ("check_cylinder.py",),
+    "growing": ("check_growing.py",),
     "torons": ("check_torons.py",),
     "momentum": ("check_momentum.py",),
     "seam": ("check_seam.py",),
