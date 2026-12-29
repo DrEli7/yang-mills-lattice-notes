@@ -1,0 +1,795 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cl}[2]{[#1]_{#2}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\bs}{\boldsymbol s}
+\newcommand{\bl}{\boldsymbol l}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\mathcal G}
+\newcommand{\U}{\mathcal U}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Comparing periodic cubes at the same bare coupling}{Normalization on different cubes}
+\begin{abstract}
+A scalar normalization per site can be large even when a
+blocking step controls every nonconstant insertion. We give
+sufficient conditions for cancellation of that scalar in a
+comparison between two auxiliary cubes. Their common bare
+coupling can have been chosen on a third, much larger cube.
+The construction transfers the reference kinetic coefficient
+using an exact compensation on a long set. Under explicit
+locality and norm hypotheses the error above the stopping
+scale is exponentially small in the test period. A bound on
+one cubic defect then gives compactness of bulk-normalized
+partition functions on macroscopic rectangles. We specify
+which hypotheses require a comparison of the constructions
+in different volumes. This is a conditional reduction and
+does not establish the mass gap.
+\end{abstract}
+
+\section{The normalization problem}
+
+Let $F_N(A)$ be the log of the unnormalized Wilson partition
+function on a periodic cube of physical side $A$ at
+lattice spacing $a_N$. Use product Haar probability.
+Fix the bare coupling on a reference cube of side $R$.
+For $2S\le R$ consider
+\begin{equation}\label{eq:seed}
+                   D_N(S)=16 F_N(S)-F_N(2S).
+\end{equation}
+All three cubes use exactly this bare coupling even if
+the rule for choosing it depends on $R$ and $N$. This
+distinction applies to the shooting prescription of
+\cite[Lemma 16.2]{oa}. Subtracting any common multiple
+of the number of sites from $F_N$ does not change
+\eqref{eq:seed}.
+
+Assume a blocking description on a sequence of lattices
+with $a_0=1$, $a_{m-1}=L_m a_m$, odd integers $L_m\ge3$,
+and all periods in use integral in lattice units. Write
+\[
+          P_m(A)=A/a_m,\quad n_m(A)=P_m(A)^4,\quad
+          s_m=\log(1/a_m).
+\]
+Stop at a fixed $j<N$. All period requirements below
+concern levels $m\ge j$. Denote the extracted scalar
+per site by $v_m(A)$, with $v_N(A)=0$. At an exact
+step $m+1\to m$ put
+\[
+       v_m(A)=L_{m+1}^4v_{m+1}(A)+c_m(A).
+\]
+Let $\U_j(A)$ denote the remaining positive integral at
+level $j$, after factoring out the scalar, so
+\begin{equation}\label{eq:sum}
+        F_N(A)=\log\U_j(A)+
+                    \sum_{m=j}^{N-1} n_m(A)c_m(A).
+\end{equation}
+In particular, a one-volume assertion that this is the
+actual normalization gives no estimate by itself on
+\eqref{eq:seed}. For example a scalar added to just one
+volume leaves every normalized expectation there unchanged.
+
+\begin{theorem}\label{th:compare}
+Under the blocking hypotheses in Sections~\ref{sec:data}
+and~\ref{sec:bounds}, for $S$ sufficiently large there
+are auxiliary blocked densities such that
+\begin{equation}\label{eq:endpoint}
+ \left|D_N(S)-\left(16\log\U_j(S)-\log\U_j(2S)\right)\right|
+                                     \le C_j e^{-\gamma_j S}
+\end{equation}
+with $\gamma_j>0$. The constants are independent of $N$
+and $R\ge2S$. The kinetic coefficient at every step is
+the one from the original reference cube. In particular,
+if $|\log\U_j(A)|\le B_j n_j(A)$ for both auxiliary cubes,
+\begin{equation}\label{eq:uniform}
+        0\le D_N(S)\le32 B_j (S/a_j)^4+C_j e^{-\gamma_j S}.
+\end{equation}
+\end{theorem}
+
+Only the estimate of the difference in \eqref{eq:endpoint}
+is exponentially accurate. The remaining combination of
+two integrals can be of order $S^4$ under the hypotheses.
+For fixed $S$ this is a bound uniform in the fine cutoff.
+It does not by itself give a small test value.
+
+\section{Locality data for a step}\label{sec:data}
+
+Here are the hypotheses of the comparison. They specify
+a class of blocking rules. Section~\ref{sec:interface}
+explains how they relate to \cite{oa}. The proof uses
+no convergence of a sequence of bare couplings between
+volumes.
+
+\subsection{Local records}
+
+At each output level $m$, let $r_m\ge1$ be an integer
+cover radius. For a set $X$ of sites, let $d_r(X)$ be
+the least number of maximum-norm balls of radius $r$
+covering $X$ with union connected by nearest-neighbor
+steps. For a comparison of a smaller cube of side $A$
+with the reference cube, abbreviate
+\[
+             P=P_m(A),\quad r=r_m,\quad
+        w_P=\lfloor P/20\rfloor,\quad u_P=P/(2r+1).
+\]
+Run the two comparisons $A=S,2S$ separately. No
+divisibility of $R$ by $A$ is needed.
+
+A record includes its root, its full set of sites, paths,
+all tested data and the choices producing its coefficient.
+Call it short if its full set fits a product of intervals
+of at most $w_P$ sites on each axis, with the paths in the
+lift. This same size test is used on the reference cube.
+Compare short records in coordinates relative to their
+roots. At the input of the first step require matching
+short records with identical functions and coefficients.
+A periodic restriction of a common local list has this
+property if paths and tests are retained separately.
+
+Assume the following rules before extracting the kinetic
+coefficient.
+\begin{enumerate}[label=(\roman*)]
+\item Each site of the fine lattice belongs to the nearest
+block center in every coordinate. Every use of an inherited
+regular or flagged record retains the projection of its
+full site set in the output record, including all predicates
+integrated at this step. Supports in product and connected
+expansions contain the unions of the used sets. Retaining
+data applies also when a numerical argument cancels.
+\item All tests, windows, local integrations, incidence
+conditions, choices and symmetry averages on a retained
+patch are functions of that patch in lifted coordinates
+and the common step parameters. Short records can be
+enumerated on these patches in either volume with the
+same multiplicities. Include negative answers and
+dependencies of covariance entries. If a local rule
+consults a fixed outer collar, require it to fit inside
+the injective lift with the same answers. Include
+inherited dependencies of the collar in (i).
+\item Special terms introduced by comparing a short
+polynomial with an infinite-lattice prescription may
+be regrouped on fixed lifted hulls. Require their data
+to come from the common prescription and local patches
+of extent at most $P/40$, independent of inherited long
+records. Use the same linear choices on the two lifts.
+No period-dependent numerical estimate of such a term is
+used as its coefficient.
+\item Apart from the scalar and the kinetic coefficient
+discussed below, no sum that mixes short and long records
+may subsequently enter a short coefficient. Scalar
+extraction retains any correction on a failed good-set
+test with its complete support. All canonical changes
+following a common kinetic reset have common local rules
+as in (i)--(iii).
+\end{enumerate}
+
+The hypotheses concern a representation of the actual
+coefficients, including predicates. A bound on the
+dependence radius of the final displayed fields alone
+would be inadequate.
+
+\begin{lemma}\label{lem:lift}
+If the inherited short records agree, all short records
+before extraction agree. A record failing the short test
+has $d_r(X)>u_P/20$, provided that the sites of every
+path and the root are included.
+\end{lemma}
+\begin{proof}
+An interval of $w_P$ output sites pulls back to an
+interval of $L_{m+1} w_P\le\lfloor L_{m+1}P/20\rfloor$
+fine sites. Thus no inherited long record can enter a
+short one. An interval of length strictly below half a
+period lifts unambiguously relative to a marked member.
+On the pullback the residues in the blocks and all
+relative incidence tests agree. By the stated rules,
+replacing each used fine record by its counterpart and
+using the same local data gives the inverse maps between
+the two lists. A product of overlapping records lifts
+using the same root for the whole product. For the
+second assertion, $b$ balls forming a connected cover
+project on every axis to a connected set of at most
+$(2r+1)b$ sites. If this is at most $P/20$, the whole
+record, including its unit-step paths, fits the short
+test. This proves the contrapositive.
+\end{proof}
+
+In particular a branch testing $d_{r_f}(X)\le b$ is
+local for this purpose whenever $(2r_f+1)b$ fits
+strictly inside the common short width at the fine
+level. Any witnessing cover then has an injective lift
+relative to the root. This proves equivalence of the
+two threshold tests without requiring equal cover counts
+on arbitrary large supports.
+
+\section{Quantitative hypotheses and the kinetic reset}
+\label{sec:bounds}
+
+We formulate size conditions with room in the exponents.
+One can replace the constants by any that leave the
+strict inequalities used below. Assume translation
+covariance and covariance under signed axis permutations
+on each cube. Normalize all root sums per site, with
+one common unit of integration for Haar probability.
+
+\subsection{The scalar and Hessian sums}
+
+Suppose the scalar increment $c_m$ is the sum of a common
+constant, a rooted absolutely summable list of numbers
+$c_i$, and optionally a flat log determinant per site.
+The list retains the records of the pre-extraction
+terms. Suppose the kinetic coefficient extracted at
+each root is the sum of numbers or two-form tensors
+$B_i$ on such records. The total is a scalar multiple
+of a fixed invariant tensor at each root, denoted by
+$\epsilon_A$ or $\epsilon_R$ after identifying this
+tensor with one. Common kinetic contributions can be
+included in both numbers. The extraction predicate for
+$B_i$ must agree on short records. For instance, an
+affine Hessian test on the lift about the root of
+radius strictly below one tenth of the native period
+agrees on the above short records on both tori.
+
+Let $t_m$ be the good-field threshold and assume per root
+on each torus
+\begin{equation}\label{eq:weighted}
+      \sum_i e^{a_+ d_r(X_i)}
+                        (|c_i|+t_m^2|B_i|)\le B_m .
+\end{equation}
+Matched short terms use exactly the same local operations on
+their lifts for the value and affine Hessian. The extracted
+normalization itself only enters $v_m$, and is never fed
+back into a local coefficient. We require $t_m>0$.
+One may use separate lists by zero padding. If there
+is an additional flat determinant, require that its
+per-site contributions differ by at most
+$B_m e^{-a_+u_P/20}$. An independent sufficient condition
+for this last clause is given below. By Lemma~\ref{lem:lift},
+\begin{align}
+  |c_m(A)-c_m(R)|&\le 3B_m e^{-a_+u_P/20},\label{eq:scalar}\\
+  t_m^2|\epsilon_R-\epsilon_A|&\le 2B_m e^{-a_+u_P/20}.
+                                                 \label{eq:kin}
+\end{align}
+There is no use of the raw difference of full log
+partition functions to bound the lists.
+
+\subsection{Good sets, flagged terms and the available bounds}
+
+A regular term on support $X$ in the negative logarithm is
+$\mathbf1_{G_X}F$, where $G_X$ requires that $X$ contain
+no flagged site. Regular terms vanish at the identity.
+On a support contained with its data in a lift of radius
+strictly below one tenth of its own period about the root,
+impose a zero Hessian on pairs of affine link fields.
+The representation also contains a sum of products of
+flagged factors with pairwise disjoint supports. In every
+product their recorded flag sets partition the actual
+flagged sites. These factors are allowed to carry
+additional local predicates.
+
+We assume the following one-step bounds and closure.
+\begin{itemize}
+\item After the native Hessian extraction, the removed
+quadratic contributions have been aligned at each root
+to $\epsilon_A\mathbf1_{G_X}C$ on a fixed small clover
+support $X$, with failed-indicator corrections retained.
+Here $C$ is one half of the squared local curvature in
+this prescription. Its absolute value on $G_X$ and its
+specified normalized derivatives are at most $B_m t_m^2$.
+The reference step uses the corresponding $\epsilon_R$.
+\item Use the usual step estimates through this alignment
+on either cube. The remaining reset, including all path
+terms and clipped-base corrections, works for the common
+bounded reference shift. Require room for one additional
+regular family and a failed-indicator correction of size
+at most $\rho_m>0$ each. Measure the former in the rooted
+regular norm and the latter by summing absolute suprema
+over supports containing a specified site. Both may use
+weights up to $e^{a_- d_r}$, including those needed by
+the flagged merger. Regular derivatives concern the field
+on the good domain, with the indicators retained separately.
+\item A correction vanishing unless a flag occurs in its
+support can be expanded and merged into the flagged
+family within these bounds. Require the weighted
+estimates for this operation and closure of the resulting
+input bounds for the next step. In the merger retain the
+support union, all previous predicates and the original
+exclusions. In particular, there is no new standalone
+flagged gas when the original flag set is empty.
+\end{itemize}
+The last assumption is a norm condition. Algebraically
+the merger follows by expanding each exponential in
+repeated copies with factorial denominators. In a nonzero
+term every correction meets a flagged factor covering
+a detected flag. Group by connected components under
+intersection. Disjoint groups reassemble exactly, including
+the factorials as identical copies intersect. This also
+explains why a correction that is merely small, with no
+flag implication, would be unsuitable.
+
+\subsection{Size assumptions on the schedule}
+
+Take fixed $a_-,a_+>0$ with $a_+>20(a_-+1)$ and
+$B_m\ge1$, $0<\rho_m\le1$. Suppose
+\begin{equation}\label{eq:rates}
+ r_m\le C(1+s_m)^C,\qquad
+      \sup_{m\ge j} (2r_m+1)e^{-s_m}
+                           \log(B_m/\rho_m)<\infty .
+\end{equation}
+All constants, lists of bounds $B_m,\rho_m$, window size
+thresholds and the supremum here are uniform in the cutoff
+and the reference and auxiliary periods.
+Require also that all patch and window sizes in the
+locality rules fit with the indicated margins for large
+$S$ uniformly over these levels. These are sufficient
+schedule conditions. In particular \eqref{eq:rates}
+allows all fixed powers of $1+s_m$ inside the logarithm
+or as upper bounds on the logarithm.
+
+\subsection{An exact correction preserving the reference trajectory}
+
+\begin{lemma}\label{lem:pad}
+Under these hypotheses one can make the two kinetic resets
+identical without introducing any mismatch on short records.
+\end{lemma}
+\begin{proof}
+Keep the reference trajectory unchanged. On the auxiliary
+torus put $\Delta=\epsilon_R-\epsilon_A$. At each root
+extend $X$ by a line from the root of length
+$\lceil P/8\rceil$ in a coordinate direction, obtaining
+$Y$. Average the following identity over all eight signed
+directions, as an identity of negative logarithms:
+\begin{equation}\label{eq:pad}
+ \epsilon_A\mathbf1_{G_X}C
+ =\epsilon_R\mathbf1_{G_X}C
+       -\Delta\mathbf1_{G_Y}C
+       -\Delta(\mathbf1_{G_X}-\mathbf1_{G_Y})C .
+\end{equation}
+The middle term is a regular term that actually tests
+the flags on the whole long line. It is outside the
+affine Hessian requirement. Its identity value is zero.
+The final term is supported on the same union and is
+nonzero only if $G_X$ holds and a flag is present in
+$Y\setminus X$. The curvature is therefore evaluated on
+its own good set. This term is merged into the flagged
+family. No fictitious path is counted as a dependency
+without testing the additional sites.
+
+Both new records are long. One has
+$d_r(Y)\le C+u_P/8$ by covering the line with consecutive
+balls, and at most $C(1+P)$ root and direction choices
+hit a specified site. From \eqref{eq:kin}, a common upper
+bound for the two required norms is
+\[
+ C(1+P)B_m^2
+       \exp\{C a_- -(a_+/20-a_-/8)u_P\}.
+\]
+If one uses the exponential minus one for the attachment,
+increase $C$ when the exponent of that exponential has
+absolute value at most one. The change of support does
+not enlarge the derivative bounds for the clover at
+the same root. Equation~\eqref{eq:rates} and
+$P=Ae^{s_m}$ imply that this bound is at most $\rho_m$
+for large $S$, uniformly in $m$. Indeed the ratio of
+$\log(B_m/\rho_m)$ to $u_P$ is $O(1/A)$, and the ratio
+of $\log(1+P)$ to $u_P$ tends to zero uniformly.
+This pays for both additions.
+
+The first term of \eqref{eq:pad} now uses exactly the
+reference shift. Perform the common reset with its full
+canonical list, retaining the indicator corrections.
+The two new long terms, including their possible mergers,
+cannot affect a short record at the next step by
+Lemma~\ref{lem:lift}. The scalar increment has not
+changed. The two new terms vanish at the identity and
+do not take part in another extraction at the same step.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:compare}]
+Start each auxiliary cube from the same bare input and
+apply the two lemmas successively. This proves matching
+of short records and equality of the chosen kinetic
+trajectory down to level $j$. Each auxiliary increment
+is within \eqref{eq:scalar} of the same reference
+increment. Subtract \eqref{eq:sum} for $2S$ from sixteen
+times that equation for $S$. The absolute error from the
+scalars is at most
+\[
+  96\sum_{m\ge j}(S e^{s_m})^4 B_m
+                  \exp\left(-\frac{a_+ S e^{s_m}}
+                                        {20(2r_m+1)}\right).
+\]
+For large $S$, \eqref{eq:rates} absorbs the prefactors
+in half the exponential. Also
+$e^{s_m}/(2r_m+1)\ge c e^{s_m/2}$ and
+$s_{m+1}-s_m\ge\log3$. The sum is at most
+$C_j e^{-\gamma_j S}$. This proves \eqref{eq:endpoint}.
+Pressure monotonicity at fixed bare coupling yields
+$D_N(S)\ge0$, so the endpoint bounds give
+\eqref{eq:uniform}.
+\end{proof}
+
+\section{What the cubic bound buys in the continuum}
+\label{sec:limits}
+
+We now give results independent of the blocking rules.
+Consider \emph{any} sequence of symmetric four-direction
+positive traces as in \cite{onebox}, indexed by $n$, with
+mesh $a_n\to0$ and possibly changing bare parameters.
+Denote the log partition function in lattice units by
+$F^{(n)}(\bl)$, the corresponding bulk pressure by
+$p_*^{(n)}$ and the largest transfer eigenvalue on a
+spatial section by $\lambda_1^{(n)}$. Suppose
+\begin{equation}\label{eq:one}
+  a_n b_n\to s_*>0,\qquad
+   16 F^{(n)}(\cl{b_n}4)-F^{(n)}(\cl{2b_n}4)\le C
+\end{equation}
+for integer sides $b_n\ge3$. Set, on the physical grid,
+\begin{align}
+  Q_n(a_n\bl)&=\exp(F^{(n)}(\bl)-p_*^{(n)}\vol(\bl)),\\
+  h_n(a_n\bs)&=\frac1{a_n}\big[\log\lambda_1^{(n)}(\bs)
+                                   -p_*^{(n)}\vol(\bs)\big].
+\end{align}
+Use rounding down for arguments off the grid.
+These quantities are unchanged by a bulk normalization.
+
+\begin{proposition}\label{prop:compact}
+Every subsequence has a further subsequence on which
+$Q_n$ and $h_n$ converge locally uniformly for all physical
+lengths strictly above $s_*$ to continuous $Q$ and $h$.
+For each fixed spatial triple $\bs$ in this region,
+\begin{equation}\label{eq:spectrum}
+            Q(t,\bs)=\sum_i e^{t h_i(\bs)},\qquad
+    h_1(\bs)=h(\bs)\ge0,\qquad h_1\ge h_2\ge\cdots ,
+                       \qquad t>s_* .
+\end{equation}
+The exponents have integer multiplicities and only finitely
+many lie above any fixed lower bound. In particular
+$h(\bs)=\lim_{t\to\infty}t^{-1}\log Q(t,\bs)$.
+\end{proposition}
+\begin{proof}
+By (3.1) of \cite{screw} and pressure monotonicity,
+for all grid lengths at least $a_n b_n$,
+\begin{equation}\label{eq:bound}
+       0\le\log Q_n(\bl)\le C\frac{\vol(\bl)}{(a_n b_n)^4},
+       \qquad
+       0\le h_n(\bs)\le C\frac{\vol(\bs)}{(a_n b_n)^4}.
+\end{equation}
+Here the arguments are physical lengths. The second
+inequality follows by sending one side to infinity after
+division by that physical side. Both $\log Q_n$ and $h_n$
+are separately convex on their grids, the latter as a
+pointwise limit in the time variable of the former divided
+by time. On every compact rectangle in the interior,
+use secant slopes to the boundary of a slightly larger
+one to bound every first difference divided by the mesh.
+Multilinear interpolation gives equicontinuity, with
+vanishing error relative to the step functions. Use
+compact exhaustion.
+
+For a fixed spatial triple take the ordered numbers
+\[
+   z_{i,n}=\left(\lambda_i^{(n)}
+           e^{-p_*^{(n)}\vol(\lfloor\bs/a_n\rfloor)}
+                                                   \right)^{1/a_n},
+\]
+where the eigenvalues are on the rounded lattice section.
+At any fixed $t_0>s_*$, writing $t_{0,n}=a_n\lfloor t_0/a_n\rfloor$,
+\eqref{eq:bound} gives $\sum_i z_{i,n}^{t_{0,n}}\le C_{t_0,\bs}$
+eventually. Thus $z_{i,n}^{t_{0,n}}\le C_{t_0,\bs}/i$.
+Pass to a further subsequence on which every number converges.
+At $t>t_0$, the ratio of the two rounded times is bounded
+away from one on the upper side, so dominated convergence
+applies to the entire power sum. This holds for every
+$t>s_*$ by choosing a smaller $t_0$. Take logarithms of
+the nonzero limiting bases. Each retained index contributes
+one copy. The first base is $e^{h(\bs)}$ by construction.
+The norm limit of the power sums gives the last formula.
+No simultaneous choice of eigenvectors is needed.
+\end{proof}
+
+\subsection{A criterion on all subsequential shape limits}
+
+Write
+\[
+       p^Q(x)=x^{-3}h(\cl x3),\qquad
+       d^Q(x)=x^4[p^Q(x)-p^Q(2x)]\ge0 .
+\]
+This is the limit of the scaled vacuum pressure drops
+in \cite{screw}, including under compatible rounding
+of all lengths. In particular no unknown bulk pressure
+enters $d^Q$. We say that a sequence passes the finite
+test uniformly if eventually for every member there is
+a test of \cite[Corollary 4.1]{onebox}, in its bounded
+normalized trace form, with both the rank and the physical
+spatial length bounded by constants common to the sequence.
+Use the thresholds fixed in that result. A successful
+test gives a gap above the specified number of leading
+states together with the corresponding thermal tail bound.
+
+\begin{theorem}\label{th:limit}
+Under \eqref{eq:one}, uniform passage is equivalent to
+the following condition. For every subsequential limit $Q$
+in Proposition~\ref{prop:compact} there exists $x>s_*$
+such that
+\begin{equation}\label{eq:series}
+                        \sum_{j\ge0} d^Q(2^j x)<\infty .
+\end{equation}
+No rate or bound on the sum uniform over $Q$ is assumed.
+When the condition holds, all these drops in fact obey
+a common exponential upper bound at sufficiently large
+physical lengths.
+\end{theorem}
+\begin{proof}
+For sufficiency, fix one limit and put $x_j=2^j x$,
+$Y(t,y)=\log Q(t,\cl y3)-t h(\cl y3)$.
+Inequality (3.3) of \cite{screw} passes to the limit by
+rounding the smaller length and taking integer multiples.
+Together with monotonicity in time it gives
+\[
+    0\le Y(x_j,x_j)\le
+       Y(x,x)+8\sum_{i<j} d^Q(x_i)\le A_Q<\infty.
+\]
+Choose $b=\exp(A_Q+2)$ and a fixed even integer $K$
+large enough for the bounded trace test with bound $b$
+and rank $\lfloor b\rfloor$. By (3.5) of \cite{screw}
+and $d^Q(x_j)\to0$, at some fixed $j$ we have
+\[
+       Y(x_j,Kx_j)\le A_Q+8(K-1)^3d^Q(x_j)<\log b .
+\]
+Consequently on the converging subsequence the actual
+lattice test passes eventually at
+$v=\lfloor x_j/a_n\rfloor$, $L=Kv$. This uses a strict
+inequality and $L\to\infty$ in lattice units.
+
+If there were no uniform bound, for each integer $q$
+one could select successively later members failing every
+test with both rank and physical size at most $q$.
+Extract a converging subsequence by
+Proposition~\ref{prop:compact}. The fixed test just
+obtained contradicts the selection once $q$ exceeds both
+of its bounds.
+
+For necessity, uniform passage gives the hypotheses of
+\cite[Section 1]{volume} with bounded rank $d$, grid
+multiplier $M_d$, lattice test length $L$ satisfying
+$a_n L\le S_0$, and gap $\gamma=\log 2/(dL)$.
+In particular the estimate in the section on dilation
+and the leading eigenvalue of \cite{volume} is uniform in
+the model. On cubes of side $l\ge 2M_d L$ it gives
+\[
+         0\le a_n l\,h_n(\cl{a_n l}3)
+                           \le C_d e^{-c_d\gamma l}
+\]
+for $\gamma l$ sufficiently large. This estimate uses
+the largest eigenvalue only, so the leading band need
+not be internally degenerate. Take the maximum of the
+constants and the minimum positive rate over the finite
+set of possible ranks. Passing to the limit gives
+$0\le d^Q(y)\le y h(\cl y3)\le C e^{-c y}$ for all
+large $y$. This proves necessity.
+\end{proof}
+
+There is also a continuous one-variable version. By
+(3.4) of \cite{screw} passed to the limit,
+\[
+              d^Q(y)\le y^4p^Q(y)\le8d^Q(y).
+\]
+The function $p^Q$ is nonnegative and nonincreasing.
+Thus $\int_y^{2y}t^3p^Q(t)\,\dd t$ lies between
+$(15/64)(2y)^4p^Q(2y)$ and $(15/4)y^4p^Q(y)$.
+By summing these inequalities, \eqref{eq:series} is
+equivalent to
+\begin{equation}\label{eq:integral}
+                     \int_x^\infty h(\cl t3)\,\dd t<\infty
+                    \qquad\text{for any }x>s_* .
+\end{equation}
+In particular, with \eqref{eq:one}, integrability of this
+one function in every subsequential limit forces a common
+exponential bound on $t h(\cl t3)$ for large $t$.
+
+The spectrum in \eqref{eq:spectrum} describes a limiting
+partition function. It is not identified here with the
+Hilbert space of a reconstructed continuum phase.
+When applying the uniform rank bound to ordered limits,
+first retain an arbitrarily fine subsequence of a single
+rank at each original physical period, then retain a
+subsequence of periods with the same rank. This uses
+only finitely many ranks and leaves the assumed ordered
+limits unchanged. The separate argument of \cite{onebox,ranks} passes the
+uniform finite test to phase gaps under its separated
+moment and reconstruction assumptions. In an iterated
+limit one may apply the compactness argument to arbitrary
+diagonals with original physical periods tending to infinity
+and mesh tending to zero. To infer availability of tests on
+arbitrarily fine cutoffs at each sufficiently large original
+period, it suffices that \eqref{eq:one} hold uniformly there
+and that all such diagonal limits satisfy \eqref{eq:series}.
+Otherwise for unbounded period and test caps one could
+choose arbitrarily fine failing members as in the proof.
+
+\section{Scope of the comparison with the informal construction}
+\label{sec:interface}
+
+The preceding comparison is conditional on the locality
+and size hypotheses. Here we identify the operations one
+would have to control to apply it to the informal manuscript
+\cite{oa}. In particular that source explicitly limits
+Theorem~7.1 to retention of the normalization and makes
+no thermodynamic assertion about its per-site scalar.
+This section is not a verification of the full construction.
+
+\subsection{Flat determinants and reading the scalar at the identity}
+
+One way to verify the additional determinant clause uses
+the following elementary estimate. Suppose a positive
+matrix with $b$ internal degrees per site is the periodic
+restriction of a common translation-invariant stencil
+of range $w\ge1$, with spectrum in $[\lambda,\Lambda]$
+where $\lambda>0$ on both cubes. Put $q=1-\lambda/\Lambda$.
+Then for $P$ the smaller side, the difference of the
+two log determinants per site is at most
+\begin{equation}\label{eq:det}
+                  2 b\,q^{\lceil P/w\rceil}/(1-q).
+\end{equation}
+Indeed expand around $\Lambda I$ in powers of
+$I-H/\Lambda$ for the given matrix $H$. Each diagonal
+trace for powers below $P/w$ agrees by the walk expansion:
+a path returning modulo either period must have returned
+on the cover. Bound the remaining powers by the
+operator norm. To use \eqref{eq:det} one must check its
+rate against the required schedule. A uniform spectral
+bound alone without a suitable range or a local record
+expansion does not suffice.
+
+In the notation of \cite{oa}, (11.3) retains a common
+flat determinant. The tree-change argument there allows
+the same repeated tree in the blocks of both tori.
+One can instead use the ordered expansion (10.24) of
+Proposition~10.7 at the flat matrix. Each window
+logarithm has bounded extent, and the residual chains
+carry their intermediate positions, including repetitions.
+If the local terms agree on their lifts and the stated
+weighted bounds apply to the common list, the unpaired
+chains are bounded exactly as in \eqref{eq:scalar}.
+The single-link and site factors in (11.3) cancel
+per site by counting complete blocks. One must compare
+the flat determinant even if the endpoint density is
+normalized to be one at the identity after division by
+the scalar.
+
+For the remaining constants, one may evaluate before the
+low-degree conversion. In (7.4) of \cite{oa}, at trivial
+coarse links there are no flags, the forced family is
+empty, and all normalized nonconstant terms vanish.
+Hence the logarithm at that field, divided by the number
+of sites, gives the scalar itself. In the preceding
+representation the regular gas at that field uses
+the connected logarithm (12.14), with the common scalar
+from (11.3). The absolute hit bound (12.13) and its
+tree summation are the relevant estimates for this
+reading. This way of organizing the sum counts the
+constant terms subsequently separated in Sections~14
+and~15 just once.
+
+\subsection{Which short records must agree}
+
+The following details matter for checking the local rules.
+\begin{itemize}
+\item Section~7 of \cite{oa} places odd blocks at their
+nearest roots. Universal path coefficients must be kept
+before summing winding paths on a torus. In particular
+the loop kernel and the coefficient $\alpha$ in (7.2)
+use the period limit. The difference on a finite mesh
+used to estimate the kernel is not inserted as an extra
+local coefficient in the comparison.
+\item The regular and flagged supports in (7.4) have to
+retain inherited histories. The local window inverses
+and covariance entries of Section~10 must be used with
+their selection data. A full-torus inverse used in an
+estimate cannot replace a local window in the actual
+coefficient. Section~11.2 describes direct enumeration,
+including negative eligibility answers, and the joint
+Gaussian marginal on the used coordinates. The
+one-plaquette convention for a final flag must be
+accounted for when the field is integrated in the
+following step. Choices such as the first representative
+of an event must be made by common lifted rules.
+\item In the inherited contraction of Section~13, a
+small-support branch may use a cover test such as
+$d_{M_f}(X)\le L^{1/3}$. A sufficient period requirement
+is $(2M_f+1)\lceil L^{1/3}\rceil$ smaller than the common
+short width, as in Lemma~\ref{lem:lift}. The treatment
+of short polynomial terms in Sections~14 and~15 involves
+root changes, alignment, and summing coefficients before
+a Laurent operation. These operations cannot be justified
+by an assertion of increasing support. They require the
+separate short-hull clause (iii), with a common choice
+of the Laurent operation on the lifts. The short list
+comes from the prescribed part with the inherited regular
+interaction removed. Bounds on a Fourier mesh do not
+imply equality of the unsummed local coefficients.
+\item The weighted affine Hessian bound preceding (15.8)
+has the form of the second part of \eqref{eq:weighted}.
+In (15.9) the affine forms have been combined on the
+small clover support. This is where \eqref{eq:pad} enters,
+before redistribution to the full list of base terms
+and the reset (15.10). The ordinary correction in the
+last term of \eqref{eq:pad} uses precisely a good-indicator
+difference of the type in Section~12.2. The source does
+not introduce our extra long test. The exponent reserve,
+slack for this additional family, merger estimate and
+further use of these particular supports must be ensured
+when invoking the comparison.
+\end{itemize}
+
+The scalar bound can use the local connected expansion,
+and the kinetic comparison the pre-normalization
+derivative bound, rather than a differentiability
+estimate in the period. For a schedule like Section~16
+of \cite{oa}, $r_m$ is of order
+$(\log(\bar\beta+b s_m))^2$ for fixed positive parameters.
+Fixed-stage factors polynomial in that threshold and the
+listed auxiliary thresholds satisfy the logarithmic size
+requirement in \eqref{eq:rates}. For changing stages
+one must impose the required entrance conditions also
+on all stage-dependent constants and on $\rho_m^{-1}$.
+At a fixed stage the extra finite inequalities can be
+met by delaying its start when their logarithms grow at
+most polynomially in $1+s_m$ there. This observation does
+not supply the missing uniform choice of the local lists.
+
+\subsection{What remains}
+
+For example, if the comparison applies and the upper
+endpoint value in \eqref{eq:endpoint} including its error
+is at most $\log(51/50)$ at one fixed physical $S$,
+then the directional test of \cite{purity} passes there.
+Indeed writing $t=S/a_N$, pressure monotonicity gives
+\[
+    2\log Z(t;\cl{2t}3)-\log Z(\cl{2t}4)\le D_N(S).
+\]
+This is a strict quantitative infrared requirement on
+the remaining integrals. Equation~\eqref{eq:uniform}
+alone gives only the compactness input \eqref{eq:one}.
+For the route allowing a finite low band, one would
+still need \eqref{eq:series} for each limit, or a
+different test giving that band. The small-volume
+asymptotic of \cite{vacuum} does not control the large
+physical scales in that series.
+
+The checks in \path{checks/covers} concern the exact
+indicator decomposition, lifting, the flat determinant
+and the size and spectral comparisons in finite examples.
+Neither these checks nor the blocking hypotheses establish
+the Clay problem \cite{clay}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{oa} OpenAI,
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115/blob/6ca21d98b4022263fd7f2a3de5b5913b8495ee02/continuum-yang-mills-theory.pdf}{Continuum
+Yang--Mills theory}, informal manuscript of 15 November 2026,
+archived by the Yang--Mills group.
+\bibitem{screw} \emph{A translated time seam and two ordinary
+cubes}, companion draft, \path{papers/screw.pdf}.
+\bibitem{onebox} \emph{One spatial cube suffices for a
+finite-rank gap test}, companion draft, \path{papers/onebox.pdf}.
+\bibitem{volume} \emph{A finite low band and the volume
+dependence of periodic partition functions}, companion draft,
+\path{papers/volume.pdf}.
+\bibitem{ranks} \emph{A finite partition function test allowing
+several low levels}, companion draft, \path{papers/ranks.pdf}.
+\bibitem{purity} \emph{A four-dimensional mass-gap criterion
+from two periodic partition functions}, companion draft,
+\path{papers/purity.pdf}.
+\bibitem{vacuum} \emph{The Wilson vacuum energy and the cost of
+doubling a spatial cube}, companion draft,
+\path{papers/vacuum.pdf}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}
