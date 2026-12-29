@@ -1,0 +1,559 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\usepackage{tikz}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Om}{\Omega}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\x}{\times}
+\newcommand{\QA}{\mathcal Q}
+\newcommand{\RA}{\mathcal R}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A finite torus test with sixteen shear insertions}{A finite torus shear test}
+\begin{abstract}
+A test for a continuum mass gap can use a single shear component
+of the stress tensor. We bound its Euclidean insertion norm by
+a repeated pattern on a smaller torus with two cells along each
+of four axes. The partition functions have to be retained in the
+bound. The proof uses trace inequalities before the continuum
+limit, then a spectral argument in each phase. A decay rate
+slightly faster than the fourth power on a sequence of physical
+lengths would suffice. The input is a fixed number of insertions
+even though the norm tests arbitrary low-energy states. The
+requisite estimate for the Wilson trajectory remains open.
+\end{abstract}
+
+\section{The proposed test}
+
+Use a Wilson measure on a periodic four-dimensional lattice with
+spacing $a$, side $L$ in sites and physical side $R=aL$. We take
+$a\downarrow0$ at fixed $R$ and then $R\to\infty$, allowing
+subsequences. At each pair $(a,R)$ fix the coupling, the
+normalization of Haar measure and the insertion coefficients
+\emph{also on all auxiliary tori}. These may depend on the
+original pair. The construction of a continuum hierarchy is
+a separate hypothesis.
+
+Fix $t>0$ in physical units. In the simplest case $r=2t/a$ is
+an integer and $n=L/r$ is even. In a cell of side $r$ in sites,
+put a real local observable $A$ near the center, representing
+the Euclidean shear $T_{12}$ or a normalized smooth average
+of it, with positive margins in the cell. Let $Z_L$ be the
+ordinary partition function of the large cube. Write
+$Z^A_{2r}$ for the \emph{unnormalized} integral on the cube of
+side $2r$ with one copy of $A$ in each of its sixteen cells,
+alternately reflected in every direction. Reflections act
+on links and conjugate coefficients. In particular one must
+keep any signs from reflecting an off-diagonal tensor.
+The marked integral is nonnegative. Define
+\begin{equation}\label{eq:q0}
+  Q_{a,R}(t)=
+       (Z^A_{2r})^{1/16} Z_L^{-(r/L)^4}.
+\end{equation}
+For nonintegral subdivisions Section~\ref{sec:rep} gives a
+rounding rule and an explicit correction to \eqref{eq:q0}.
+Let $Q(t)=\limsup_{R\to\infty}\limsup_{a\downarrow0}Q_{a,R}(t)$
+including this correction when applicable.
+
+\begin{theorem}\label{th:main}
+Assume the continuum field and energy hypotheses of
+Section~\ref{sec:cont}, the slab gluing rule of
+Section~\ref{sec:rep} and the moment and phase hypotheses of
+Section~\ref{sec:limits}. Each of the following conditions
+implies a strictly positive common lower bound on the mass gaps
+of the phases.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+ \item $Q(t)=o(t^{-4})$ for all sufficiently large scales,
+ or along an unbounded increasing sequence with bounded ratios
+ of successive terms.
+ \item For some $\eta>0$, $Q(t_j)=O(t_j^{-4-\eta})$ along
+ any sequence $t_j\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+To read the cost in \eqref{eq:q0}, put $p_L=L^{-4}\log Z_L$.
+In the divisible case,
+\begin{equation}\label{eq:cost}
+ Q_{a,R}(t)=
+   \left\langle\prod_{\epsilon\in\{0,1\}^4}
+        A_\epsilon\right\rangle_{2r}^{1/16}
+   \exp\big\{r^4(p_{2r}-p_L)\big\}.
+\end{equation}
+The pressure difference is nonnegative. The product measures a
+correlation at separations of order $t$. Even if the exponent
+stays bounded, the normalized sixteen-point estimate required
+in (i) is little-oh of $t^{-64}$, not a mere boundedness
+statement. Adding any constant per lattice site to the log
+weight cancels out of the test.
+
+\begin{center}
+\begin{tikzpicture}[x=0.69cm,y=0.69cm,line width=0.55pt]
+\definecolor{pale}{RGB}{229,243,239}
+\definecolor{ochre}{RGB}{171,81,42}
+\foreach \i in {0,1,2,3,4,5} {
+ \foreach \j in {0,1,2}{
+  \draw[ymrule] (\i,\j) rectangle ++(1,1);
+ }}
+\foreach \i in {0,1,2,3,4,5}{
+ \filldraw[fill=pale,draw=ymteal] (\i,1) rectangle ++(1,1);
+ \fill[ymteal] (\i+.5,1.5) circle(2.3pt);
+}
+\draw[->,ymink] (0,-.33)--(6,-.33) node[midway,below,font=\small]{Euclidean time};
+\draw[->,ymgray,thick] (6.55,1.5)--(8.05,1.5);
+\foreach \u in {0,1}{
+ \foreach \v in {0,1}{
+  \begin{scope}[shift={({8.65+2.55*\u},{-.85+2.55*\v})}]
+  \foreach \i in {0,1}{\foreach \j in {0,1}{
+    \draw[ymteal,fill=pale] (\i,\j) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\sign}{mod(\j+\u,2)}
+    \ifnum\sign=0 \fill[ymteal] (\i+.5,\j+.5) circle(2.3pt);
+    \else \draw[ochre,line width=1.2pt] (\i+.5,\j+.5) circle(2.1pt);\fi
+  }}
+  \end{scope}
+ }}
+\end{tikzpicture}
+
+\begin{minipage}{.94\linewidth}\small\color{ymgray}
+Left, a time sequence in one spatial cell. Right, the four
+time--space slices at the four choices of the other two spatial
+cells. Filled and open circles indicate opposite signs for a
+centered shear odd under reflections of axes 1 and 2.
+\end{minipage}
+\end{center}
+
+\section{Why a shear component suffices}\label{sec:cont}
+
+Assume in each phase the Wightman, local translation, point
+energy and compatibility hypotheses of \cite[Section 1]{ward}.
+The constants in the polynomial bound are uniform in the phase.
+Use $\eta_{\mu\nu}=\operatorname{diag}(1,-1,-1,-1)$ for the
+metric, write $P_E=\mathbf1_{[0,E]}(H)$ and center $T$ by its
+one-point function. The shear has zero vacuum expectation by
+rotations. All fields below are at zero unless translated.
+Write
+\[
+ B(E)=\max_{\mu,\nu}\norm{P_E T_{\mu\nu} P_E},\qquad
+ S(E)=\norm{P_E T_{12}P_E},\qquad
+ \Theta=\eta^{\mu\nu} T_{\mu\nu},\qquad
+ U_{\mu\nu}=T_{\mu\nu}-\tfrac14\eta_{\mu\nu}\Theta .
+\]
+Suppress the phase index. Constants will be independent of it.
+
+\begin{lemma}\label{lem:shear}
+Either of the conditions in Theorem~\ref{th:main} with $Q(t)$
+replaced by $\sup_{\rm phases} S(c/t)$, for any fixed $c>0$,
+implies a common positive gap.
+\end{lemma}
+\begin{proof}
+The Lorentz transforms of $T_{12}$ span the nine traceless
+directions. To check this, let a real symmetric matrix vanish
+on every pair of orthogonal unit spacelike vectors. Spatial
+rotations force its spatial part to be a multiple of the
+identity. Boosting one member of a coordinate pair while
+holding the other fixed forces all mixed time--space entries
+to vanish. Boost a pair of rotated axes
+$(e_1+e_2)/\sqrt2,(e_1-e_2)/\sqrt2$ along $e_1$ to see that
+the time entry is the negative of the common spatial one.
+The annihilator is exactly the metric. Use a finite spanning
+set and the spectral cone to obtain constants $C,\lambda$ with
+\[
+ \max_{\mu,\nu}\norm{P_E U_{\mu\nu}P_E}\le C S(\lambda E).
+\]
+Conservation gives $\partial_\nu\Theta=-4\partial^\mu U_{\mu\nu}$.
+The translation generators have norm at most $E$ on $P_E$, so
+\begin{equation}\label{eq:g}
+ G(E):=\max_{\alpha,\mu,\nu}
+    \norm{P_E\partial_\alpha T_{\mu\nu}P_E}
+        \le C E S(\lambda E).
+\end{equation}
+
+We need two facts from the proof of the fourth-power
+criterion \cite[Sections 3--4]{ward}. For a family with a common
+polynomial energy bound, the part of a stress component at
+four-momentum transfers of size at most $\rho$, smoothly cut
+off by a fixed bump at scale $\rho$, has norm at most
+$C\rho^{3/2}$ on $P_1$ for $0<\rho\le1$. In particular
+$B(1)\le C' G(1)^{3/5}$. These two estimates remain uniform if
+the coefficient on the right of the local translation identity
+is a bounded scalar. Indeed, in the small-transfer proof the
+identity occurs only in the spatial integral of the double
+commutator. Its coefficient there multiplies an upper bound.
+No division by that coefficient occurs in the interpolation
+using first derivatives.
+
+In case (i), monotonicity and the bounded ratios imply
+$S(E)=o(E^4)$ uniformly. We claim the same for $B(E)$. Otherwise
+there are phases and $E_j\downarrow0$ with
+$B(E_j)\ge c_0 E_j^4$, $c_0>0$. Pick an integer $q>4$ larger
+than the common polynomial order. In each such phase choose
+$u_j\ge E_j$ with
+\[
+  \frac{B(u_j)}{u_j^q}\ge
+          \frac12\sup_{v\ge E_j}\frac{B(v)}{v^q}.
+\]
+The right side tends to infinity, so $u_j\to0$ by the uniform
+polynomial bound. Put $M_j=B(u_j)\ge c_0 u_j^4/2$.
+In units with Hamiltonian $H/u_j$ use the field
+$\TT(z)=M_j^{-1}T(z/u_j)$. Its point norm at energy $s$ is
+bounded by $2(1+s)^q$, equals one at $s=1$, and the coefficient
+in its translation identity is $u_j^4/M_j$. But its derivative
+norm there is bounded by
+$C S(\lambda u_j)/M_j=o(1)$ by \eqref{eq:g}.
+This contradicts the interpolation estimate.
+The one-scale conclusion of \cite[Theorem 1.1]{ward} now
+applies uniformly, since $E^{-4}B(Es)$ has a common polynomial
+bound by smallness at zero and the original bound elsewhere.
+
+In case (ii) there is a logarithmic estimate sufficient for
+arbitrary sequences. For $0<\rho\le E\le1$,
+\begin{equation}\label{eq:log}
+ B(E)\le C\rho^{3/2}
+     + C(1+\log(E/\rho)) S(\lambda E).
+\end{equation}
+Use the small-transfer estimate at scale $\rho$ in the
+original units. On the remaining dyadic annuli up to a fixed
+multiple of $E$, conservation determines the trace without
+a loss in powers. With coordinate frequency $w$, put
+$w^\mu=\eta^{\mu\alpha}w_\alpha$. Away from zero the multiplier
+relation reads
+\[
+   \Theta=-4\sum_{\mu,\nu}\frac{w_\nu w^\mu}{|w|^2}U_{\mu\nu},
+     \qquad |w|^2=\sum_\nu w_\nu^2 ,
+\]
+where the equation is understood on the Fourier transforms
+of the translated fields. The denominator is Euclidean even
+for null transfer. After multiplying by each smooth annular
+cutoff, the inverse Fourier kernels have common $L^1$ bounds
+by rescaling. There are $O(1+\log(E/\rho))$ terms, proving
+\eqref{eq:log}. Take $E=c/(\lambda t_j)$ and
+$\rho=E^{4+\eta}$ to get $B(E)=O(E^{4+\eta/2})$ for large $j$.
+The proof for sparse sequences in \cite[Section 5]{ward}
+uses only these common constants and the original polynomial
+bound. It therefore gives a common positive gap.
+\end{proof}
+
+\section{A trace bound on the original torus}\label{sec:rep}
+
+For each coordinate suppose a blank slab of width $w$ has kernel
+$K^w$ with $K\ge0$ and $Z=\Tr K^L$ for a period $L$.
+A slab with an interior insertion has an operator kernel,
+reflection and conjugation take the adjoint, and consecutive
+slabs glue by multiplication and cyclic trace. We only need
+bounded insertions at fixed cutoff, with margins away from the
+two end faces. The width and the operators are in lattice
+units here. Transverse periods may differ. The assumptions hold
+for the Wilson action with the usual split of the tangential
+plaquettes between adjacent slabs. Indeed, fixing the two
+boundary configurations and integrating interior links gives
+the kernel. For the blank step the temporal gauge kernel between
+the tangential configurations is a tensor product of
+positive definite single-link kernels, averaged over gauge
+transformations and multiplied by equal positive half weights
+at the two ends. Positivity of the single-link kernel follows
+by expanding the exponential of the real matrix inner product.
+Gauge averaging is a commuting orthogonal projection on this
+product kernel. Bounded kernels on the compact configuration
+spaces suffice for the even trace powers used below.
+See also the reflection argument in \cite[Section 23.2]{oa}
+and the chessboard estimates in \cite{fils}.
+
+\subsection{One marked cell in each time interval}
+
+Take $4\mid L$ and, for large $R$ relative to $t$, let
+\[
+ n=2\lfloor R/(4t)\rfloor,\quad r=\lfloor L/n\rfloor,\quad
+ b=nr,\quad \lambda=r/L .
+\]
+Rounding $r$ down to the next even integer is also allowed.
+Use $n\ge4$ and take $L$ sufficiently large at fixed $R$.
+Then $b\le L$ and $L-b<2n$. We have
+$\lim_R\lim_a ar=2t$, in the order specified earlier.
+For $0\le j\le4$ let $Z_j$ be the blank partition function
+on the rectangle with $j$ sides $b$ and $4-j$ sides $L$,
+shortening time first and then the spatial directions.
+Write
+\[
+ V_j=b^j L^{4-j},\qquad F_j=\log Z_j,\qquad
+ p_j=F_j/V_j .
+\]
+Thus $p_0=p_L$. To avoid confusion, the subscript $2r$ on
+$Z^A_{2r}$ or $p_{2r}$ always means a \emph{cube of side $2r$}.
+Define the correction and the general test value by
+\begin{equation}\label{eq:round}
+ \RA=\sum_{j=1}^3(1-\lambda)n^{-j}V_j(p_j-p_0),\qquad
+ Q_{a,R}(t)=(Z^A_{2r})^{1/16}\exp\{-r^4p_0+\RA\}.
+\end{equation}
+The function $\log\Tr K^u$ is convex in $u$ by H\"older, and
+$u^{-1}\log\Tr K^u$ is decreasing by monotonicity of sequence
+norms. Thus $p_j\ge p_0$, with equality if $b=L$.
+
+Let $X$ denote the kernel for one temporal interval of width
+$r$ with the marked cell. In the large torus take $2k$
+successive copies, alternating $X$ and $X^*$, together with
+two exterior slabs $Y_1,Y_2$ of length $L/4$ each, one on
+either side. Take $2kr\le L/2$ and leave the remaining region
+blank. Denote this normalized expectation by $M_{2k}$. With
+$\norm{\cdot}_p$ the Schatten norm, set
+\[
+                 D_i=\norm{Y_i}_4/Z_0^{1/4}.
+\]
+The fourth power of $D_i$ is the normalized integral of four
+alternating copies of the exterior slab in the \emph{original}
+torus. It is independent of the number of central marks when
+the exterior pattern is fixed.
+
+\begin{proposition}\label{prop:rep}
+The above expectation satisfies
+\[
+          |M_{2k}|\le D_1 D_2\, Q_{a,R}(t)^{2k}.
+\]
+\end{proposition}
+\begin{proof}
+Apply trace H\"older to the original torus, assigning each
+slab of width $w$ the exponent $L/w$. The blank slab costs
+$Z_0^{w/L}$ and may be omitted if its width is zero.
+Each central factor costs
+$\norm X_{L/r} Z_0^{-\lambda}\le\norm X_n Z_0^{-\lambda}$
+after normalization. For $1\le j\le4$ write $F_j^A$ for
+the log of the unnormalized marked integral with $n$ alternating
+copies in each of the first $j$ directions. In particular
+$\log\norm X_n=F_1^A/n$. These even replications are nonnegative
+since they are traces of powers of $X^*X$ or its analogues.
+Zero factors give the bound immediately by the same inequalities
+in multiplicative form.
+
+In the next spatial direction all marks are still in one
+slab of width $r$. Repeat the H\"older argument with its
+kernel and the blank complement to get
+\[
+  F_j^A\le n^{-1}F_{j+1}^A+(1-\lambda)F_j,\qquad 1\le j\le3.
+\]
+Coordinate reflections commute, including the conjugations.
+Once all directions have been replicated, replace the $n$
+copies in one axis by two. For that entire transverse pattern
+the marked kernel $V$ in one slab has
+$(\Tr (V^*V)^{n/2})^{1/n}\le(\Tr V^*V)^{1/2}$.
+The remaining reflection patterns still alternate in the other
+axes. Repeating in all four directions gives
+$n^{-4}F_4^A\le 16^{-1}\log Z^A_{2r}$. Thus the log cost per
+central factor is bounded by
+\[
+ \tfrac1{16}\log Z^A_{2r}
+ +\sum_{j=1}^3(1-\lambda)n^{-j} F_j-\lambda F_0
+       =\tfrac1{16}\log Z^A_{2r}-r^4p_0+\RA .
+\]
+Here $n^{-j}V_j=\lambda^j L^4$ and
+$(1-\lambda)\sum_{j=1}^3\lambda^j-\lambda=-\lambda^4$.
+This proves the proposition.
+\end{proof}
+
+\subsection{When the correction vanishes}
+
+Write $\Delta=\log Z_{L/2}^{\rm cube}-(L/2)^4p_0\ge0$.
+For any rectangle with sides $b$ or $L$, monotonicity of the
+pressure in each side bounds its excess density above $p_0$
+by $16\Delta/L^4$. For a sharper estimate put
+$D(\mathbf l)=\log Z(\mathbf l)-p_0\prod l_i$.
+It is convex in each side separately. In the cube of lengths
+$[L/2,L]^4$ its corner values are between zero and $16\Delta$,
+and it vanishes at $(L,L,L,L)$. Interpolate one coordinate
+at a time between the endpoints. The weight off this last
+corner at the rectangle with $j$ shortened sides is at most
+$2j(L-b)/L$. Consequently
+\begin{equation}\label{eq:err}
+ 0\le\RA\le32\Delta\,\frac{L-b}{L}
+                 \sum_{j=1}^3 j n^{-j}.
+\end{equation}
+For fixed $R,t$ it suffices that $\Delta=o_R(L)$ as $a\to0$.
+No regularity of the coupling in $R$ was used.
+
+There is also a test without any auxiliary blank rectangles.
+For a fixed scale, suppose $A$ has zero mean in the cube of side
+$2r$ by an exact reflection symmetry. Replace $A$ by
+$A+u(t)\mathbf 1$ for a fixed nonzero real number at that scale,
+for example $u(t)=\exp(-t)$ in fixed units. Define
+\begin{equation}\label{eq:shift}
+      Q^+_{a,R}(t)=
+       (Z^{A+u}_{2r})^{1/16}\exp\{-r^4p_0\}.
+\end{equation}
+This one marked integral controls the rounding error. Indeed,
+a single copy of $A+u$ in the small cube has expectation $u$.
+Apply trace H\"older successively in each axis with two equal
+halves. Each step replicates the current slab by reflection
+and pairs it with a blank half. This gives
+\[
+ |u|\le (Z^{A+u}_{2r}/Z^{\rm cube}_{2r})^{1/16},\qquad
+ |u|\exp\{r^4(p_{2r}-p_0)\}\le Q^+_{a,R}(t).
+\]
+Since $2r\le L/2$, monotonicity gives
+$\Delta\le (L/(2r))^4 \log(Q^+_{a,R}(t)/|u|)$.
+A finite inner limsup of $Q^+_{a,R}(t)$ therefore makes
+\eqref{eq:err} tend to zero at fixed $R,t$.
+The constant may depend on $R$ and on $t$.
+This device leaves the original Wilson measure unchanged.
+
+\section{From a finite pattern to an operator bound}\label{sec:limits}
+
+Here are the remaining hypotheses for Theorem~\ref{th:main}.
+They concern the original sequence, except for the explicit
+quantity $Q$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+ \item A dense set of vectors $\psi_{\sigma,Y}$ in each phase
+ is obtained from fixed positive-time Euclidean words $Y$ with
+ positive clearance, allowing linear combinations. The fourth
+ moments defining $D_i$ above, with $Y$ and its reflection
+ placed at the inner ends of the exterior slabs, have finite
+ ordered upper limits for each fixed $Y$. This requires only
+ four copies of a fixed exterior pattern. A uniform bound on
+ separated moments under these displacements suffices.
+ \item For each fixed $k,Y,t$ the central sequence of $2k$
+ marks with these exterior words has ordered limit
+ \begin{equation}\label{eq:limit}
+ \int M_{2k}^\sigma\,d\mu(\sigma),\qquad
+ M_{2k}^\sigma=\ip{\psi_{\sigma,Y}}
+       {J_\sigma(t)^{2k}\psi_{\sigma,Y}} .
+ \end{equation}
+ Here $\mu$ is a probability measure of full support on the
+ phase space. Each $M_{2k}^\sigma$, including
+ $M_0^\sigma=\norm{\psi_{\sigma,Y}}^2$, is continuous in
+ $\sigma$. The single-phase version just omits the integral.
+ We require convergence for the actual placements or for
+ the smooth smeared arrays used. Distributional convergence
+ alone does not license taking point values along moving anchors.
+ \item $J_\sigma(t)$ is a bounded self-adjoint shear insertion
+ with time margins $t$. At a point it is, up to a fixed sign,
+ $\exp(-tH)T_{12}\exp(-tH)$ in the phase. We also allow
+ a nonnegative normalized test $\rho_t(y)$, even in Euclidean
+ time, supported where $|y_4|,|\mathbf y|\le t/2$.
+ The corresponding insertion is the integral against $\rho_t$
+ of
+ \[
+  \exp(-(t-y_4)H) T_{12}(0,\mathbf y)\exp(-(t+y_4)H).
+ \]
+ The same overall sign can be used. This is a smearing of the
+ linear insertion. The test may be even in each spatial coordinate
+ as well to preserve the reflection sign of a shear.
+\end{enumerate}
+
+These hypotheses separate the reconstruction from the infrared
+estimate. For example, in a construction with a periodic mixture
+one would check the placement, separated estimates and phase
+identification using the analogues of \cite[Sections 23, 42,
+44--46]{oa}. We do not infer a bound at large $t$ from those
+inputs. The continuum and infinite-volume limits in
+\eqref{eq:limit} are taken at each fixed $k$. In particular,
+$2kr\le L/2$ is eventually automatic.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For fixed $t$ with $Q(t)$ finite, Proposition~\ref{prop:rep}
+gives
+\begin{equation}\label{eq:allk}
+       \int M_{2k}^\sigma\,d\mu(\sigma)
+             \le C_Y Q(t)^{2k},\qquad k\ge1 ,
+\end{equation}
+with $C_Y$ independent of $k$. The outer slabs need not
+contain an unbounded number of insertions. As the period grows,
+the unused part of each such slab is simply blank.
+
+In fact $\norm{J_\sigma(t)}\le Q(t)$ in every phase. If the
+norm is larger somewhere, density and the spectral theorem
+give a word $Y$, an integer $l\ge1$ and $q>Q(t)$ for which
+$M_{2l}^\sigma>q^{2l} M_0^\sigma$ and $M_0^\sigma>0$ at that
+phase. By continuity both inequalities, the latter with a
+fixed positive lower bound, hold on an open set of positive
+measure. For $k\ge l$, monotonicity of the moments to the
+inverse power of their degree for a probability measure gives
+$M_{2k}^\sigma\ge q^{2k}M_0^\sigma$ there. This contradicts
+\eqref{eq:allk} as $k\to\infty$.
+
+Finally compress to $P_E$ with $E=c/t$, for a sufficiently
+small numerical $c>0$. Removing the two heat factors of
+duration $t$ costs at most $\exp(2c)$. For the averaged
+insertion the resulting operator is the average of
+\[
+  V_y (P_E T_{12} P_E) V_y^{-1},\qquad
+  V_y=\exp(y_4H-i\mathbf y\cdot\mathbf P)\big|_{P_E\HH}.
+\]
+The generator in this exponential has norm at most $c$.
+By the commutator series the difference from $P_E T_{12} P_E$
+is at most $(\exp(2c)-1)S(E)$ in norm, also after averaging.
+Choose $c$ with $\exp(2c)-1\le1/2$ to conclude
+\begin{equation}\label{eq:compress}
+              S(c/t)\le 2\exp(2c)Q(t).
+\end{equation}
+Lemma~\ref{lem:shear} proves the result.
+\end{proof}
+
+\begin{corollary}\label{cor:shift}
+If the small-torus mean vanishes exactly, both implications in
+Theorem~\ref{th:main} hold with the ordered upper limit $Q^+(t)$
+of \eqref{eq:shift} alone. Require \eqref{eq:limit} also for
+the shifted marks.
+\end{corollary}
+\begin{proof}
+At each fixed $t$ with finite $Q^+(t)$ the inner limsup is
+finite for all sufficiently large periods in the sequence.
+By the last part of Section~\ref{sec:rep} the correction goes
+to zero in the inner limit. The shifted operator is
+$J_\sigma(t)+u(t)\exp(-2tH)$ and hence has norm at most $Q^+(t)$
+by the same argument. As $|u(t)|\le Q^+(t)$, the norm of
+$J_\sigma(t)$ is at most $2Q^+(t)$. The factor two does not
+affect either test.
+\end{proof}
+
+\section{What remains to be bounded}
+
+With the shift, one may take the ratio
+\[
+                 \frac{Z^{A+u}_{2r}}{Z_L^{(2r/L)^4}}
+\]
+at the original bare parameters. This is the sixteenth power of
+$Q^+_{a,R}(t)$. It is a finite positive integral ratio, although
+the integrand in its numerator can have both signs. The
+normalization by the large blank box is essential. One may
+replace $p_L$ by a rigorous lower bound in the exponent to
+obtain a sufficient upper test.
+
+A gapless phase under the stated uniform hypotheses would
+force, for each $\eta>0$,
+$\lim_{t\to\infty} t^{4+\eta}Q^+(t)=\infty$, since a bounded
+subsequence would pass test (ii). This does not supply the
+desired upper bound. In particular a scale-invariant estimate
+$Q^+(t)=O(t^{-4})$ would still leave the question open.
+The test uses one shear component, but an estimate for its
+ordinary two-point function at one separation cannot simply
+replace the reflected product of sixteen marks.
+
+The finite checks in \path{checks/shear} verify the span using
+rational Lorentz transformations, the trace identity including
+null transfer, and the volume factors and rounding terms on
+finite examples. A four-dimensional product of spin chains
+with signed local insertions tests the full inequality by exact
+integer matrix multiplication followed by a log comparison.
+These calculations do not prove the required long-distance
+bound for four-dimensional Yang--Mills theory \cite{clay}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{ward} \emph{A fourth-power criterion for a mass gap from
+the stress tensor}, companion draft, \path{papers/ward.pdf}.
+\bibitem{fils} J.~Fr\"ohlich, R.~Israel, E.~H.~Lieb and B.~Simon,
+Phase transitions and reflection positivity. I. General theory
+and long range lattice models, \emph{Commun.\ Math.\ Phys.}
+\textbf{62} (1978), 1--34.
+\bibitem{oa} OpenAI,
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115/blob/6ca21d98b4022263fd7f2a3de5b5913b8495ee02/continuum-yang-mills-theory.pdf}{Continuum
+Yang--Mills theory}, informal manuscript of 15 November 2026,
+archived by the Yang--Mills group.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

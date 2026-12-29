@@ -63,6 +63,7 @@ CHECKS = {
     "products": ("check_padding.py", "check_geometry.py", "check_reflection.py"),
     "cuts": ("check_kernel.py",),
     "fraction": ("check_fraction.py",),
+    "shear": ("check_shear.py",),
     "ward": ("check_ward.py",),
     "stress": ("check_stress.py",),
     "thermal": ("check_thermal.py", "check_counts.py"),
