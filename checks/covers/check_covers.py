@@ -131,7 +131,45 @@ def shape_limits():
         assert isclose(q-fsum(b**(t*a) for b in set(bases)), 1, rel_tol=2e-15)
 
 
+def single_cube():
+    # Independent two-state chains along all lines, times a repeated sector.
+    # In each axis this is a positive trace with integer multiplicities.
+    from math import prod, log1p
+    assert 16 * (F(3, 2)**4 - 1) == 65
+    cases = 0
+    for t, mass, copies in product((3, 5, 13, 37), (0.02, 0.25, 1.0), (1, 3)):
+        side = 2*t
+
+        def free(ls):
+            v = prod(ls)
+            return log(copies) + fsum((v // s)*log1p(exp(-mass*s)) for s in ls)
+
+        def defect(s):
+            return 16*free([s]*4) - free([2*s]*4)
+
+        thin = [t, side, side, side]
+        anchor = free(thin) / prod(thin)
+        x = 2*free(thin) - free([side]*4)
+        # Twice the log trace of the normalized square root kernel.
+        log_trace = (0.5*log(copies) + side**3 *
+                     (log1p(exp(-mass*t)) - 0.5*log1p(exp(-mass*side))))
+        assert abs(2*log_trace - x) < 2e-9
+        lengths = [side]*4
+        initial = deficit = anchor - free(lengths)/prod(lengths)
+        for i in range(4):
+            lengths[i] = 2*side
+            new = anchor - free(lengths)/prod(lengths)
+            assert deficit - 1e-14 <= new <= 1.5*deficit + 1e-14
+            deficit = new
+        assert abs(initial * side**4 - x) < 2e-9
+        assert 0 <= x <= defect(t) + 2e-9
+        assert 0 <= defect(side) <= 65*x + 2e-9
+        cases += 1
+    return cases
+
+
 if __name__ == "__main__":
+    print(f"{single_cube()} single-cube entropy and pressure comparisons checked.")
     print(f"{local_lifts()} periodic block preimages checked.")
     count, failures = indicators()
     print(f"{count} indicator tests, {failures} failures when omitting attachments.")

@@ -12,7 +12,7 @@ The main missing step is an estimate at large **physical** distances that surviv
 
 | Data available | First calculation to check | What still needs proof |
 | --- | --- | --- |
-| Leading transfer eigenvalues on spatial cubes | [Vacuum pressure drop](papers/logtest.pdf), Sections 3 and 6, followed by the [one-cube test](papers/onebox.pdf) | A [bound at one physical scale](papers/covers.pdf) and a large-distance bound on the successive drops in every shape limit |
+| Leading transfer eigenvalues on spatial cubes | [Vacuum pressure drop](papers/logtest.pdf), Sections 3 and 6, followed by the [one-cube test](papers/onebox.pdf) | A [bounded reading on one cube](#a-bounded-reading-on-a-single-cube) and a large-distance bound on the successive drops in every shape limit |
 | Joint laws on the original periodic cube | [Bounded grid approximations for local fields](papers/gridfields.pdf) | Passing a thermal estimate to each phase through reflected pairs, with a separate test using only noisy binary observations. | [TeX](notes/gridfields.tex) · [checks](checks/gridfields) |
 | [Information between cuts and a slab](papers/information.pdf), Sections 2 and 4, or the [half-period shift](papers/shift.pdf) | Bounds on information or translation cost. For unbounded fields use [bounded grid approximations](papers/gridfields.pdf) with the stated local estimates |
 | Correlators after reconstruction | [Energy density](papers/stress.pdf) and the [low-energy stress tensor](papers/ward.pdf) | The required decay or suppression at low energies, with the translation Ward identities |
@@ -182,6 +182,30 @@ $$
 Hold all bare parameters fixed when changing the lengths. The [directional purity note](papers/purity.pdf) gives two sufficient tests. The rational one requires $\exp x(t)-1\le 1/50$ at any integer $t\ge3$. The second requires $x(t)\le0.06439$ for integer $t\ge22{,}000{,}000$. The large minimum size covers discretization errors in a change of aspect ratio. The observable is the order-two Rényi entropy of a normalized transfer matrix power.
 
 For a finite central subgroup $A$, one can also use the sum over six plane twists divided by $|A|^3$. The [local-field argument](papers/infrared.pdf) explains why this normalization matters. With the stated convergence and reconstruction hypotheses, a successful test with $at$ bounded along the specified subsequences gives a positive physical gap for the local fields. The argument permits cutoff fields with divergent supremum norms. It uses moments of finitely many separated, reflected copies.
+
+## A bounded reading on a single cube
+
+For the ordinary periodic model there is a connection between the [two-volume comparison](papers/covers.pdf) and the [joint law of two cuts](papers/cuts.pdf). Write $F=\log Z$, let $p$ be $F$ divided by four-volume, abbreviate a cube by its side, and set $D_L=16F(L)-F(2L)$. For $L=2t$ and $t\ge3$, the same bare parameters on every rectangle give
+
+$$
+0\le D_{2t}\le 65x(t),\qquad 0\le x(t)\le D_t .
+$$
+
+To prove this, put $P=p(t,L,L,L)$. Then $L^4[P-p(L)]=x(t)$. Monotonicity of pressure in each length proves the second inequality by comparing $P$ with $p(t)$ on the smaller cube. Increase the four sides of the cube $L$ successively to $2L$. For any one step hold the other three lengths fixed and denote the pressure as a function of the changing side by $f$. Convexity of the log partition function in that side gives
+
+$$
+f(L)\le \tfrac13 f(t)+\tfrac23 f(2L).
+$$
+
+Indeed $L$ is the convex combination of $t,2L$ with weights $2/3,1/3$ before dividing by volume. The three other lengths are at least $L$, so $f(t)\le P$. Thus the nonnegative deficit from $P$ increases by a factor at most $3/2$ per step. Subtract the initial deficit from the final upper bound and multiply by $16L^4$. The coefficient is $16((3/2)^4-1)=65$.
+
+On the cube of side $L$, let $J$ be the joint density of two opposite complete spatial layers with respect to product Haar probability. The integral operator $S$ with kernel $\sqrt J$ equals $K^t/\sqrt{Z(L)}$ for the unnormalized, positive Wilson transfer $K$, by pointwise positivity and gluing. Hence
+
+$$
+x(t)=2\log\operatorname{Tr}S.
+$$
+
+This is the order-one-half Rényi entropy of the squared eigenvalues of $S$. The same number above was expressed as order-two entropy at half the time. Any **uniform finite bound** on this one-cube reading at one fixed positive physical side supplies the compactness input of [Section 4](papers/covers.pdf), even if the smallness test fails. Conversely a bound on $D_t$ gives such a reading one doubling later. The [large-distance test](papers/logtest.pdf) still requires control of the ground energies in every subsequential limit. The [finite checks](checks/covers/check_covers.py) include each intermediate pressure step.
 
 ## What is missing
 
