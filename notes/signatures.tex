@@ -1,0 +1,407 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Om}{\Omega}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Local matrix elements and the number of vacuum phases}{Local matrix elements and phases}
+\begin{abstract}
+Consider a periodic lattice with a physical gap above at most
+$d$ transfer levels. A local insertion need not have bounded
+operator norm as the cutoff is removed. With suitable fourth
+moments in two directions, we bound its matrix elements between
+exceptional levels using polynomials in two lattice translations.
+The resulting gap for the local limit needs no assumption
+excluding positive energy eigenvalues. With a separating family
+of phase readings and one vacuum per phase, there are at most
+$d$ phases. Their probabilities are sums of the limiting
+thermal weights of the exceptional levels. At fixed parameters
+under a finite-size test this gives rational weights. We do
+not prove the initial gap and trace estimates on a continuum
+Yang--Mills trajectory.
+\end{abstract}
+
+\section{Two transfer representations}
+
+Let the lattice be an even periodic cube of side $n$ with
+spacing $a>0$, physical side $R=an\to\infty$, and $a$
+bounded above. We allow fixed $a$, or cutoffs selected
+as in \cite[Section 5]{ranks}, taking $a\to0$ at each
+fixed $R$ before $R\to\infty$. In the latter case sequence
+arguments below use diagonal selections for countably many
+fixed readings and bounds. They require no convergence theorem
+at separations depending on $R$.
+
+In each of two coordinate directions let $T$ be the positive
+transfer operator divided by its largest eigenvalue,
+with eigenvalues
+\[
+ r_i=e^{-a E_i},\qquad 0=E_1\le E_2\le\cdots,\qquad
+ z_b=\Tr T^b .
+\]
+Allow $E_i=\infty$ for $r_i=0$. Assume the same spectra in
+both directions and a translation in the other axis that
+commutes with the transfer operator. Diagonalize the two
+operators together, using the unitary translation to specify
+the phase of each mode. The spectral hypotheses are
+\begin{equation}\label{eq:input}
+    E_{d+1}\ge g>0,\qquad z_{n/5}\le C,
+\end{equation}
+with fixed $d,g,C$. A bound at every fixed positive fraction
+of $n$ follows from the finite-rank tests in \cite{ranks,onebox}
+under their physical scale assumptions. Indeed the pressure
+estimate of \cite[Section 2]{volume} bounds the rescaled
+trace on fixed ratios, its leading rescaled eigenvalue is at
+least one, and a fractional power may be rounded down when
+bounding $z_b$. No bulk factor will be needed here.
+
+\subsection{Slabs and fourth moments}
+
+A word is a fixed local Euclidean observable, possibly a
+finite linear combination of products of separated insertions.
+Use a slab operator $X$ normalized by the top eigenvalue
+raised to the slab width $w$. Assume $aw$ is bounded for
+each fixed word, and that reflection gives $X^*$. Padding with
+blank layers means multiplication by powers of $T$. In either
+direction require the fourth-moment bound
+\begin{equation}\label{eq:four}
+        z_n^{-1}\Tr\left[(T^{n/2-2w}X X^*)^2\right]\le B_X .
+\end{equation}
+Use the bound also for the reflected words and the slab
+representatives needed in the other direction. There is
+positive clearance at slab ends so that the glued word
+copies are separated. Assume the displayed trace operations
+are justified at each cutoff, as for bounded kernels on a
+finite Wilson torus. The bound may depend on the physical word,
+including its fixed internal separations.
+
+Use the same two-point reading for $X$ and its time reflection
+displaced by $k$ time steps and $l$ spatial steps. In time it is
+\begin{equation}\label{eq:time}
+ C_X(k,l)=\frac{1}{z_n}\sum_{i,j}
+    r_i^{n-w-k}r_j^{k-w}|X_{ij}|^2\,\omega_{ij}^{\,l},
+                 \qquad |\omega_{ij}|=1 .
+\end{equation}
+The distance $k$ is measured between slab starts. In the
+other direction assume the same reading is
+\begin{equation}\label{eq:space}
+ C_X(k,l)=\frac{1}{z_n}\sum_{i,j}
+    r_i^{n-w'-l}r_j^{l-w'}Y_{ij}\overline{Z_{ij}}\,
+                              \zeta_{ij}^{\,k},
+                 \qquad |\zeta_{ij}|=1 .
+\end{equation}
+Here $Y,Z$ are the spatial slab for the first insertion and
+the adjoint of the spatial slab for the second, with common
+padded width $w'$ and bounded $aw'$. They need not coincide.
+These formulas follow by cutting along the two axes and
+translating one slab, as in \cite{purity,ranks}. A fixed
+offset of the transverse translation in \eqref{eq:space}
+can be absorbed in the coefficients. We use the formulas
+only for separated slabs.
+
+\section{A finite polynomial estimate}
+
+\begin{lemma}\label{lem:poly}
+Let $D\ge1$. Suppose that on $1\le r\le 2D+1$, $1\le s\le D$,
+\[
+  \left|\sum_{b=1}^D c_b q_b^r \omega_b^s
+                    -\sum_{j=1}^D b_{j,s}\zeta_j^r\right|\le\eps ,
+\]
+where $c_b\ge0$, $q_b>0$, $|\omega_b|=|\zeta_j|=1$ and
+$b_{j,s}$ are complex. Then
+\begin{equation}\label{eq:poly}
+         \sum_b c_b q_b |q_b-1|^{2D}\le 2^{3D}\eps .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Form $P(z)=\prod_{j=1}^D(z-\zeta_j)(z-\overline{\zeta_j})$.
+Its coefficient $\ell^1$ norm is at most $4^D$. Combine
+the readings over $r$ with the coefficients of $zP(z)$.
+The second sum disappears. Thus
+\[
+   |U_s|\le4^D\eps,\qquad
+   U_s=\sum_b c_b q_b P(q_b)\omega_b^s,\qquad 1\le s\le D .
+\]
+The coefficients of $\prod_b(z-\omega_b)$ give a linear
+relation between $U_0,\ldots,U_D$ with constant coefficient
+of modulus one and total absolute sum at most $2^D$.
+Consequently $|U_0|\le 8^D\eps$.
+For real $q>0$, $P(q)=\prod_j|q-\zeta_j|^2\ge|q-1|^{2D}$.
+Now use positivity of the first coefficients $c_b$.
+There is no dependence on the separation of the unit phases.
+\end{proof}
+
+\subsection{Applying the estimate to two axes}
+
+Put $D=d^2$ and
+\[
+        h=\left\lfloor\frac n{8(2D+1)}\right\rfloor,\qquad
+        H=\left\lfloor\frac n{8D}\right\rfloor .
+\]
+For large $R$ both increments exceed twice the relevant
+widths. For positive $r_i,r_j$ write $q_{ij}=(r_j/r_i)^h$.
+
+\begin{proposition}\label{prop:filter}
+Under \eqref{eq:input}--\eqref{eq:space} one has
+\begin{equation}\label{eq:filter}
+ \frac1{z_n}\sum_{\substack{i,j\le d\\r_i r_j>0}}
+           r_i^{n-w-h}r_j^{h-w}|X_{ij}|^2
+                   |q_{ij}-1|^{2D}\le C'_X e^{-g a h}.
+\end{equation}
+The constant is uniform along the selected cutoffs for each
+fixed $X$.
+\end{proposition}
+\begin{proof}
+Write $B=T^{n/4-w}XX^* T^{n/4-w}$. Then
+$\Tr B^2$ is bounded by \eqref{eq:four} and \eqref{eq:input}.
+Hilbert--Schmidt Cauchy--Schwarz gives
+\begin{equation}\label{eq:rows}
+ \sum_i r_i^{3n/5}\sum_j|X_{ij}|^2
+  =\Tr(T^{n/10+2w}B)
+  \le z_{n/5+4w}^{1/2}\norm B_{\HS}\le C''_X .
+\end{equation}
+Use the same bound for $Y,Z$. The fractional powers serve
+only to prove inequalities.
+
+Take $k=rh$, $l=sH$ on the grid in Lemma~\ref{lem:poly}.
+In \eqref{eq:time} the outer exponent is at least $4n/5$
+for large $R$. For $i>d$ use the spare $n/5$ steps and
+\eqref{eq:rows} to bound the sum in absolute value by
+$O_X(e^{-g a n/5})$. For $j>d$ use the inner exponent
+$k-w\ge h-w$, which costs at most
+$e^{gaw}e^{-g a h}$. The factor $e^{gaw}$ is bounded.
+In \eqref{eq:space} apply the same reasoning to $Y,Z$ by
+Cauchy--Schwarz, with $H\ge h$. Both expansions can therefore
+be restricted to $i,j\le d$ at error $O_X(e^{-gah})$.
+
+In the first restricted expansion set
+$c_{ij}=z_n^{-1}r_i^{n-w}r_j^{-w}|X_{ij}|^2$ and use the
+phases $\omega_{ij}^H$. The other expansion has phases
+$\zeta_{ij}^h$ and coefficients depending on $s$.
+Omit zero eigenvalues in either expansion and pad to $D$
+terms with zero coefficients and unit phases. Apply
+Lemma~\ref{lem:poly}. This gives \eqref{eq:filter}.
+\end{proof}
+
+\section{Which exceptional states can couple locally?}
+
+Pass to a subsequence with $E_i\to e_i\in[0,\infty]$ and
+$R E_i\to u_i\in[0,\infty]$ for $i\le d$. Put
+\[
+ I=\{i\le d:u_i<\infty\},\qquad
+ \rho=\frac{\operatorname{diag}(e^{-u_i})_{i\in I}}
+             {\sum_{i\in I}e^{-u_i}} .
+\]
+Here $1\in I$ and $e_i=0$ for $i\in I$. The trace $z_n$
+converges to the denominator since the tail is bounded by
+$z_{n/5}e^{-4gR/5}$. The restriction $\rho$ is strictly positive.
+
+\begin{corollary}\label{cor:decouple}
+For each word,
+\begin{equation}\label{eq:decouple}
+     i\in I,\quad j\le d,\quad e_j<g,\quad u_j\ne u_i
+               \quad\Longrightarrow\quad X_{ij}\to0 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+For these indices $q_{ij}$ tends either to zero, when $u_j$
+is infinite, or to $\exp((u_i-u_j)/(8(2D+1)))\ne1$.
+The outer weight in \eqref{eq:filter} is bounded below.
+Divide that inequality termwise to get
+$|X_{ij}|^2\le C_X\exp(-(g-E_j)ah)$ eventually, with
+a constant allowed to depend on the limiting pair.
+The positive margin and $ah\to\infty$ prove the assertion.
+\end{proof}
+
+In particular indices with $E_j\to0$ but $RE_j\to\infty$
+are removed from this coupling. This is important when
+the original period grows while the model changes. By
+\eqref{eq:rows}, the submatrix on $I$ stays bounded.
+Along a further subsequence write $M_X$ for its limit.
+Then $M_X\rho=\rho M_X$ by \eqref{eq:decouple}.
+Padding by layers of bounded physical width has no effect
+on this limit. Reflection gives $M_{X^*}=M_X^*$.
+
+\section{Local reconstruction}
+
+For clarity we specify the hypotheses on the limiting
+observables. Take integers $b$ with $ab\to1$ in fixed
+physical units. At fixed lattice spacing use units $a=b=1$.
+For each word $X$ and integer $s\ge0$ assume that
+\begin{equation}\label{eq:read}
+ \frac1{z_n}\Tr(T^{n-2w-sb}X T^{sb}X^*)\ \longrightarrow\
+ G_X(s)=\int \ip{\psi_{\alpha,X}}
+                {e^{-sH_\alpha}\psi_{\alpha,X}}\,d\nu(\alpha)
+\end{equation}
+in the chosen order of limits. Here $H_\alpha\ge0$ are
+self-adjoint Hamiltonians, the vectors obtained by varying
+the word span a dense space in each phase, and $\nu$ has full
+support on a compact Hausdorff phase space. The individual
+readings are continuous in $\alpha$. Assume linear
+combinations of words can be padded to common slabs, and
+the bounds in Section 1 apply in both orientations.
+Use inner products linear in the first variable. No Lorentz
+group representation is assumed in this argument.
+
+\begin{theorem}\label{th:gap}
+Under these assumptions in every phase
+\[
+             \spec H_\alpha\subseteq\{0\}\cup[g,\infty).
+\]
+If $P_{\alpha,0}$ projects onto the kernel of $H_\alpha$,
+then for any finite family of words, on a common subsequence,
+\begin{equation}\label{eq:gram}
+ \int \ip{P_{\alpha,0}\psi_{\alpha,X}}
+          {P_{\alpha,0}\psi_{\alpha,Y}}\,d\nu(\alpha)
+                         =\Tr(\rho M_X M_Y^*).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For each fixed $s$ discard the outer indices $i\notin I$
+from the trace on the left of \eqref{eq:read}. Their total
+tends to zero by \eqref{eq:rows}, since the spare exponent
+is at least $n/5$ and
+$\sup_{i\notin I} r_i^{n/5}\to0$. On $I$, $r_i^{-sb}\to1$.
+Place mass $z_n^{-1}r_i^{n-2w}|X_{ij}|^2$ at $r_j^b$ for each
+$i\in I$ and all $j$. The measures have bounded mass and
+their $s$-th moments tend to $G_X(s)$, using $0^0=1$ at $s=0$.
+
+The indices $j>d$ give only points at most $e^{-gab}$.
+For $j\le d$ with $e_j<g$, Corollary~\ref{cor:decouple}
+leaves only $u_j=u_i$, and these points tend to one.
+Hence any weak limit has support in $[0,e^{-g}]\cup\{1\}$
+with mass $\Tr(\rho M_X M_X^*)$ at one.
+Polynomial approximation on $[0,1]$ identifies this measure
+with the $\nu$-average of the spectral readings of $e^{-H_\alpha}$.
+For a nonnegative continuous function supported in
+$(e^{-g},1)$ the averaged reading is zero, so every individual
+reading is zero by full support and continuity. Continuity
+for such functions follows by uniform polynomial approximation
+and the zeroth reading. Density yields the gap.
+Polarizing the mass at one proves \eqref{eq:gram}.
+The argument needs only a countable diagonal selection for
+each finite family, including their pairwise combinations.
+\end{proof}
+
+\section{How the probabilities of the phases arise}
+
+Assume each phase has a unique normalized vacuum
+$\Om_\alpha$ up to phase. Define the functions
+$f_X(\alpha)=\ip{\psi_{\alpha,X}}{\Om_\alpha}$.
+Assume these are continuous, contain the constant one via
+the empty word, separate phases, and satisfy
+$f_{X^*}=\overline{f_X}$. Allow concatenation of words at
+any fixed blank separation $s$ with slab operator
+$X T^{sb}Y$, denoting this word by $X\circ_s Y$.
+Require the same bounds and readings for each fixed such
+word and assume
+\begin{equation}\label{eq:train}
+           f_{X\circ_s Y}\longrightarrow f_X f_Y
+                            \quad\text{in } L^2(\nu)
+                 \quad(s\to\infty).
+\end{equation}
+For example, this follows from the ordinary phase gluing
+formula with $e^{-sH_\alpha}$ between the vectors for
+$X$ and $Y^*$, by the gap and bounded zeroth readings.
+An interchange of the two words under a slab convention
+gives the same limiting product.
+
+\begin{theorem}\label{th:count}
+There are at most $|I|\le d$ phases. There is a partition
+of $I$ into nonempty sets $I_\alpha$ for which
+\begin{equation}\label{eq:masses}
+           \nu(\{\alpha\})=
+            \frac{\sum_{i\in I_\alpha}e^{-u_i}}{\sum_{i\in I}e^{-u_i}} .
+\end{equation}
+At fixed parameters under (i)--(ii) of \cite{volume},
+choose the minimal rank $r$ there and its corresponding
+gap bound. Then the masses are positive integer multiples
+of $1/r$.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:gram} any finite family of the $f_X$ has Gram
+rank at most $|I|^2$. Thus their span in $L^2(\nu)$ has finite
+dimension and is closed. By \eqref{eq:train} it is an algebra.
+The map from continuous functions to $L^2(\nu)$ is injective
+by full support, so the algebra is also finite dimensional
+in the uniform norm. Stone--Weierstrass identifies it with
+all continuous functions. The phase space is therefore finite,
+and each point indicator is the signature of a linear
+combination of words.
+
+Choose words for all the point indicators and the constant,
+their adjoints, and their products with each fixed separation
+$s$. Extract common matrix limits by a countable diagonal
+selection. The identity \eqref{eq:gram}, now a Gram identity
+for functions, identifies $M_X$ with a linear function of
+$f_X$ alone, since $\Tr(\rho A A^*)=0$ implies $A=0$.
+Call this map $M$. It is an isometry in these two inner
+products, unital and adjoint preserving.
+
+We verify multiplication. For $i,k\in I$ expand the matrix
+entry of $X T^{sb}Y$ as a sum over a middle index $j$.
+The part on $I$ converges at each fixed $s$ to
+$(M_X M_Y)_{ik}$. For $j\le d$ outside $I$ with $e_j<g$
+use \eqref{eq:decouple} for $X$ and the bounded row of
+$Y^*$ at $k$. For the other indices, the limsup of the
+absolute value of their sum is at most $C_{X,Y}e^{-gs}$
+by Cauchy--Schwarz and \eqref{eq:rows} for $X,Y^*$.
+The constant uses only the two original words.
+Therefore $M_{X\circ_s Y}\to M_X M_Y$ as $s\to\infty$.
+By \eqref{eq:train} and the isometry, $M(f_X f_Y)=M_X M_Y$.
+
+The point indicators now give nonzero pairwise orthogonal
+projections summing to the identity. Each commutes with
+$\rho$. Diagonalize them simultaneously within each block
+of equal $u_i$. The rank in each such block is an integer,
+so taking the $\rho$-weighted trace gives exactly
+\eqref{eq:masses} and the sharper dimension bound.
+At fixed parameters \cite[Theorem 1.1]{volume} gives
+$RE_i\to0$ for $i\le r$ and the other levels have a uniform
+positive gap. This gives the asserted multiples.
+\end{proof}
+
+\section{Scope}
+
+The argument strengthens the phase count in
+\cite[Section 5]{ranks} under the additional transverse
+moment and translation assumptions. The joint readings of
+two displaced words are used before any large-distance
+limit. A one-direction fourth moment alone does not furnish
+the second expansion with its required error bound.
+The finite examples in \path{checks/signatures} use complex
+rational arithmetic to check the two polynomial operations,
+including repeated and nearly coincident phases. They also
+check a fourth-moment row bound and projection weights after
+a rotation inside a repeated block.
+
+The test leaves open the existence of the required uniform
+finite band and the moment and field hypotheses on a
+continuum sequence. Even if there is only one limiting phase,
+that alone provides no estimate of $g$ for the Yang--Mills
+problem \cite{clay}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{ranks} \emph{A finite partition function test allowing
+several low levels}, companion draft, \path{papers/ranks.pdf}.
+\bibitem{volume} \emph{A finite low band and the volume
+dependence of periodic partition functions}, companion draft,
+\path{papers/volume.pdf}.
+\bibitem{purity} \emph{A four-dimensional mass-gap criterion
+from two periodic partition functions}, companion draft,
+\path{papers/purity.pdf}.
+\bibitem{onebox} \emph{One spatial cube suffices for a
+finite-rank gap test}, companion draft, \path{papers/onebox.pdf}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}
