@@ -1,0 +1,436 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\bs}{\boldsymbol s}
+\newcommand{\bl}{\boldsymbol l}
+\newcommand{\bx}{\boldsymbol x}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A finite low band and the volume dependence of periodic partition functions}{A finite low band and the volume}
+\begin{abstract}
+Suppose a four-dimensional positive transfer spectrum has
+a gap above a fixed number of levels and the corresponding
+thermal tail is exponentially small on large comparable boxes.
+At fixed parameters the partition function divided by its bulk
+factor tends exponentially to a positive integer. The same
+number of leading transfer energies have exponentially small
+splittings. For varying parameters we obtain a different result.
+Every subsequential scaling limit after bulk normalization
+depends only on volume and is a sum of at most $d$ exponentials
+with unit multiplicities, allowing repetitions. The main
+argument moves a prime factor of a length from one axis to
+another using cycle counting. Its application to continuum
+Yang--Mills theory would require an initial estimate that
+remains open.
+\end{abstract}
+
+\section{Hypotheses and results}
+
+Suppose $Z(\bl)>0$ is symmetric in four integer lengths at
+least three and has the trace representation in every axis
+\begin{equation}\label{eq:trace}
+ Z(v;\bs)=\sum_{i\ge1}\lambda_i(\bs)^v<\infty,\qquad
+ \lambda_1\ge\lambda_2\ge\cdots\ge0,\qquad\lambda_1>0 .
+\end{equation}
+Multiplicities are integers and zero padding is allowed.
+This holds for the ordinary Wilson action at fixed parameters
+\cite{purity}. Suppose the following bounds hold with parameters
+$(d,M,T,\gamma)$, where $d,M,T$ are positive integers, $T\ge3$
+and $\gamma>0$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+ \item If $\min_j s_j\ge MT$, then
+ $\lambda_{d+1}/\lambda_1\le e^{-\gamma}$.
+ \item If $u=2^jT$ with integer $j\ge0$, $Mu\le s_i\le2Mu$
+ for each spatial side and $v\ge u$, then
+ $\sum_{i>d}(\lambda_i/\lambda_1)^v\le e^{-\gamma v}$.
+\end{enumerate}
+These are the conclusions of the finite-grid and one-cube
+tests \cite{ranks,onebox}. Rank below refers to
+the number of levels retained in these bounds.
+
+Write $L=\min_i l_i$, $V(\bl)=\prod_i l_i$. A ratio bound $A$
+means $\max_i l_i\le A L$. Define
+\begin{align}
+ p_*&=\lim_{n\to\infty} n^{-4}\log Z(n,n,n,n),\qquad
+ Q(\bl)=e^{-p_* V(\bl)} Z(\bl),\label{eq:Q}\\
+ \Lambda_i(\bs)&=e^{-p_*\prod_j s_j}\lambda_i(\bs),\qquad
+ a_i(v;\bs)=\Lambda_i(\bs)^v .\nonumber
+\end{align}
+We prove finiteness of $p_*$ below.
+
+\begin{theorem}[Fixed parameters]\label{th:fixed}
+If (i)--(ii) hold, let $r\le d$ be the smallest positive
+rank at which such bounds hold, allowing different
+$M,T,\gamma$. For every fixed $A<\infty$, uniformly under
+the ratio bound as $L\to\infty$,
+\begin{align}
+ Q(\bl)&=r+O(e^{-cL}),\label{eq:integer}\\
+ \max_{1\le i\le r}|a_i(v;\bs)-1|
+       +\sum_{i>r}a_i(v;\bs)&=O(e^{-cL}).\label{eq:flat}
+\end{align}
+Here $c>0$ and the implied constants may depend on the
+model and $A$. In particular the first $r$ transfer energy
+splittings on comparable spatial tori are $O(e^{-cL}/L)$
+in lattice units.
+\end{theorem}
+
+\begin{theorem}[Varying parameters]\label{th:vary}
+Suppose $d$ is fixed and (i)--(ii) hold for each model,
+with the other parameters allowed to vary. Let $n\to\infty$
+with $n/(MT)\to\infty$ and $\gamma n\to\infty$.
+Every sequence of functions $Q(\lfloor n\bx\rfloor)$, each
+using its own bulk constant, has a locally uniformly convergent
+subsequence on $(0,\infty)^4$. Every limit has the form
+\begin{equation}\label{eq:limit}
+        F(\bx)=\sum_{i=1}^s e^{-u_i V(\bx)},\qquad
+         1\le s\le d,\quad 0=u_1\le u_2\le\cdots\le u_s<\infty .
+\end{equation}
+\end{theorem}
+
+For a test as in \cite{ranks} with $d$ fixed, $aT$ bounded and
+$\gamma=\log 2/(dT)$, the scale conditions in Theorem~\ref{th:vary}
+hold on original cubes of physical side $an\to\infty$.
+Changing the bare coupling can prevent a uniform version of
+Theorem~\ref{th:fixed}. The abstract example
+\[
+                 Z(\bl)=1+\exp(-\eta V(\bl))
+\]
+has rank two with zero tail for all $\eta>0$. At each fixed
+$\eta$ its limiting integer is one. When $\eta n^4\to b>0$
+the limit is $1+\exp(-bV(\bx))$. Positivity and all four
+trace representations hold exactly.
+
+\section{Pressure and comparable boxes}
+
+The log trace per site is nonincreasing in each side by
+monotonicity of sequence norms. Let $p_N=N^{-4}\log Z(N,N,N,N)$.
+Take $N=M2^j T$ and double the four sides in order. For each
+change one has
+\[
+ 0\le 2\log Z(N;\bs)-\log Z(2N;\bs)\le 2\log(d+1),
+\]
+by (ii) and the leading eigenvalue lower bound on $Z(2N;\bs)$.
+Hence $0\le p_N-p_{2N}\le4\log(d+1)/N^4$.
+Summation and monotonicity imply $p_*>-\infty$ and
+$\log Q(N,N,N,N)\le(64/15)\log(d+1)$ on this sequence.
+For all boxes with $L\ge MT$ and ratio at most $A$,
+compare with the preceding such cube of side $N>L/2$
+to obtain
+\begin{equation}\label{eq:uniform}
+                  1\le Q(\bl)\le C_{A,d}:=(d+1)^{70 A^4}.
+\end{equation}
+The lower bound uses comparison with arbitrarily large
+cubes. In particular $\Lambda_1(\bs)\ge1$ by taking time
+to infinity with the spatial sides fixed.
+
+If $L\ge2MT$, split the time length $v$ at
+$h=\lfloor v/2\rfloor$. Then
+\begin{equation}\label{eq:extended}
+   \sum_{i>d}a_i(v;\bs)
+      \le e^{-\gamma h}\Lambda_1(\bs)^h Q(v-h;\bs)
+      \le C_{3A,d}^2 e^{-\gamma L/3}.
+\end{equation}
+This extends the original restricted tail estimate to every
+fixed ratio. It will be used also at large, fixed integer
+multiples of the given sides.
+
+\section{Moving a prime between axes}
+
+This estimate does not involve the minimal rank. Fix a
+prime $p>d$ and use $x,y$ for two integer lengths. Hold
+the other two lengths fixed in each comparison.
+Here $O(e^{-c\gamma L})$ allows constants depending only on
+$d,p,A$, with $c>0$ possibly decreasing between uses.
+Take $L\ge2MT$ and $\gamma L$ sufficiently large.
+\begin{proposition}\label{prop:prime}
+For the eigenvalues in the $y$ direction,
+\begin{equation}\label{eq:prime}
+ \max_{i\le d}\left|a_i(y;px,\ldots)-a_i(y;x,\ldots)^p\right|
+                                  =O(e^{-c\gamma L}).
+\end{equation}
+In particular $Q(px,y,\ldots)=Q(x,py,\ldots)+O(e^{-c\gamma L})$.
+\end{proposition}
+
+\subsection{A fact about finite power sums}
+
+Suppose two lists of $N$ real numbers in $[0,C]$ have their
+first $N$ power sums within $\eps$ of one another. Their
+entries in sorted order are within $O_{N,C}(\eps^{1/N})$.
+Indeed Newton's identities give $O_{N,C}(\eps)$ differences
+in the coefficients of the two monic polynomials with those
+roots. For small positive $\eps$ take the union of disks
+about the first list with radius $h$ a sufficiently large
+constant times $\eps^{1/N}$, varying the constant slightly
+to avoid tangencies. On the boundary the first polynomial
+has modulus at least $h^N$ and dominates the difference.
+Rouch\'e's theorem preserves the number of roots within each
+connected component. The component diameters are at most
+$2Nh$. This gives a matching and hence the sorted estimate.
+The zero-error case follows directly from the polynomials.
+
+\subsection{The two expansions}
+
+Put $b_{j,i}=a_i(y;jx,\ldots)$ for $1\le j\le p$ and
+$1\le i\le d$. Let $\mathcal C$ consist of all permutations
+$\pi$ on $p$ letters, with each cycle $C$ assigned one
+of $d$ colors $i_C$. Include zeros from padded spectra.
+Associate to this colored permutation its sign and the base
+\[
+                       b(\pi,i)=\prod_{C} b_{|C|,i_C}.
+\]
+The counts of positive and negative signs coincide. Their
+difference is $\sum_\pi\operatorname{sgn}(\pi)d^{\#\text{cycles}}$
+which equals $d(d-1)\cdots(d-p+1)=0$ by the distinct-index
+identity \cite{ranks}. Denote the common count by $N$.
+
+At each $1\le k\le N$ consider
+\begin{equation}\label{eq:newton}
+  \sum_{\pi\in S_p}\operatorname{sgn}(\pi)
+                         \prod_{C} Q(|C|x,ky,\ldots).
+\end{equation}
+In the $x$ direction this is the sum over ordered distinct
+$p$-tuples of eigenstate indices, weighted by their products
+at time $x$. At least one index exceeds $d$. Thus the
+expression is $O(e^{-c\gamma L})$ by
+\eqref{eq:uniform}--\eqref{eq:extended} and a union bound.
+In the $y$ direction, replace each factor by
+$\sum_{i=1}^d b_{|C|,i}^k$ with an error of that same type.
+All ratios are bounded by constants depending only on $p,d,A$.
+The result is the signed sum of $b(\pi,i)^k$ over $\mathcal C$.
+Consequently the positive and negative lists of bases agree
+up to $O(e^{-c\gamma L})$ in sorted order, by the power-sum
+estimate. No spacing assumption is needed.
+
+\subsection{Counting inside a cluster}
+
+\begin{proof}[Proof of Proposition~\ref{prop:prime}]
+Join bases at distance no larger than the matching error
+bound above. Each connected cluster has diameter at most
+$2N$ times this bound and equal counts of each sign.
+Use the action by conjugation of a chosen $p$-cycle $\tau$,
+transporting each cycle's color along the relabeling.
+Every orbit stays in a single cluster with constant sign.
+
+All nonfixed orbits have size $p$. A permutation commuting
+with $\tau$ is determined by the image of a single letter
+and is a power of $\tau$. The identity with invariant coloring
+has one common color on its $p$ cycles. It contributes the
+bases $b_{1,i}^p$, each with positive sign. The other $p-1$
+powers are single cycles. Each has one color and contributes
+$b_{p,i}$ with sign $(-1)^{p-1}$. Since
+$(p-1)(-1)^{p-1}\equiv-1\bmod p$, within every cluster the
+numbers of entries from the two lists
+\[
+             (b_{1,i}^p)_{i=1}^d,\qquad (b_{p,i})_{i=1}^d
+\]
+are equal modulo $p$. They are equal as integers since
+$d<p$. This includes any cluster containing zero.
+Match the lists within clusters and sort. This proves
+\eqref{eq:prime}. Summing and applying \eqref{eq:extended}
+proves the assertion for $Q$.
+\end{proof}
+
+The distinction between a prime and an arbitrary length
+multiplier enters in the orbit lengths and the fixed powers.
+For four letters, conjugating by a four-cycle splits the three
+double transpositions into orbits of sizes one and two. Their
+signed total need not vanish modulo four. The finite checks
+in \path{checks/volume} include that example, repeated
+bases and the prime counts for two, three and five letters.
+
+\section{Dilation and the leading eigenvalue}
+
+Apply Proposition~\ref{prop:prime} in the three transverse
+directions and take a $p$-th power to change time as well.
+By the uniform bounds at the finitely many shapes,
+\begin{equation}\label{eq:dilation}
+           a_i(pv;p\bs)=a_i(v;\bs)^{p^4}
+                         +O(e^{-c\gamma L}),\qquad i\le d .
+\end{equation}
+For $i=1$ all these quantities lie in $[1,C_{A,d}]$.
+Take logarithms, iterate \eqref{eq:dilation} to successively
+larger boxes, and divide by the corresponding power $p^{4j}$.
+The far-end logarithm is bounded, so
+\begin{equation}\label{eq:ground}
+       0\le\log a_1(v;\bs)
+          \le C\sum_{j\ge0} p^{-4(j+1)}
+                           e^{-c\gamma p^j L}
+          =O(e^{-c\gamma L}) .
+\end{equation}
+Unlike the estimate on the entire low band at fixed parameters,
+this bound is uniform across models satisfying (i)--(ii) with
+the indicated $d,M,T,\gamma$ and length restrictions.
+
+\section{At fixed parameters the band becomes degenerate}
+
+\begin{lemma}\label{lem:minimal}
+For the minimal rank $r$ of Theorem~\ref{th:fixed} and every
+fixed $A$, one has $\liminf_{L\to\infty} a_r(v;\bs)>0$
+over boxes with ratio at most $A$.
+\end{lemma}
+\begin{proof}
+Use (i)--(ii) at rank $r$, relabeling the constants.
+The case $r=1$ follows from $a_1\ge1$. Otherwise suppose
+$a_r(v;\bs)\to0$ along such a sequence.
+Order the spatial sides $s_1\le s_2\le s_3$.
+At time $\lceil s_1/2\rceil$ the $r$-th weight still tends to
+zero, by taking a power with exponent bounded below.
+The unnormalized tail beyond $r$ tends to zero by
+\eqref{eq:extended}. Since $Q\ge1$, the normalized tail
+past $r-1$ tends to zero as well.
+
+We explain the reduction to a single even cube, allowing odd
+input sides. The normalized tail past $r-1$ is nonincreasing
+as time grows. This follows by comparing each omitted weight
+to each retained one. Vanishing of this tail is equivalent to
+vanishing of the probability of $r$ distinct samples by the
+bounds of \cite[Section 1]{onebox}.
+For $j=1,2,3$ change side $s_j$ to $2s_3$ by the transverse
+lemma \cite[Lemma 2.1]{onebox}, taking $s_j$ as its unit of
+length. Use successive input and output times
+\[
+     \left\lceil\frac{(j+3)s_j}{8}\right\rceil,\qquad
+     \left\lceil\frac{(j+4)s_j}{8}\right\rceil .
+\]
+The two time ratios lie between $1/2$ and 1, separated
+uniformly for large $L$, and $2s_3/s_j\le2A$.
+Each new input time is at least the previous output time.
+The final time can be increased to $s_3$.
+This gives a vanishing tail at half the common side on
+spatial cubes of side $2s_3$. Thus \cite[Theorem 1.1]{onebox}
+applies at rank $r-1$ on some sufficiently large member.
+It gives (i)--(ii) at that smaller rank for this same model,
+contrary to minimality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:fixed}]
+Apply \eqref{eq:dilation} at rank $r$ with a prime larger
+than $r$. Lemma~\ref{lem:minimal} and \eqref{eq:uniform}
+bound all $a_i$ for $i\le r$ between two positive constants,
+uniformly on the dilates. Thus the logarithms are bounded
+and taking logarithms costs a fixed factor in the error.
+The proof of \eqref{eq:ground} applies with absolute values
+to each of them. Add \eqref{eq:extended} at rank $r$ to
+obtain both conclusions.
+\end{proof}
+
+\section{When the parameters change}
+
+\begin{proof}[Proof of Theorem~\ref{th:vary}]
+On a compact rectangular subset of the positive orthant
+enlarge the subset slightly, still away from zero.
+The uniform bound \eqref{eq:uniform} holds there eventually.
+The values of $Q$ are separately convex since each coordinate
+has a positive power sum. Multilinear interpolation on the grid
+of mesh $1/n$ preserves separate convexity. The bounds on the
+larger rectangle therefore bound coordinate slopes on the
+smaller rectangle independently of $n$. This gives local
+equicontinuity and a locally uniformly convergent subsequence
+by compact exhaustion. The original step functions have
+the same limits because the interpolation error tends locally
+uniformly to zero.
+
+For any two coordinates and any fixed prime $p>d$, the
+limit $F$ satisfies
+\[
+                 F(px,y,\ldots)=F(x,py,\ldots).
+\]
+Use Proposition~\ref{prop:prime} on integer approximations
+and the slope control just obtained. Consequently $F$ is
+invariant under $(x,y)\mapsto(px,y/p)$ and its inverse.
+Take two distinct such primes $p,q$. The additive subgroup
+generated by $\log p,\log q$ is dense in $\R$ since their
+ratio is irrational. Continuity gives invariance under
+$(x,y)\mapsto(bx,y/b)$ for all $b>0$. Three such moves give
+$F(\bx)=F(V(\bx),1,1,1)$.
+
+Pass to a subsequence on which each $a_i(n;n,n,n)$ for
+$i\le d$ tends to a number $b_i$. By \eqref{eq:ground} and
+ordering, $1=b_1\ge\cdots\ge b_d\ge0$. Taking time
+$\lfloor nx\rfloor$ at fixed spatial side $n$ gives
+\[
+          F(x,1,1,1)=\sum_{i\le d} b_i^x,\qquad x>0,
+\]
+by \eqref{eq:extended}. Omit zeros and set $u_i=-\log b_i$.
+This proves \eqref{eq:limit}.
+\end{proof}
+
+\section{An equivalent boundedness test at fixed parameters}
+
+There is a simple characterization that does not prescribe
+the number of levels. Assume \eqref{eq:trace} and finite $p_*$.
+Then (i)--(ii) hold at some finite rank if and only if there
+are even spatial sides $N\to\infty$ and integer times $v\ge3$
+with
+\begin{equation}\label{eq:thin}
+        N/v\to\infty,\qquad
+                \sup Q(v,N,N,N)<\infty .
+\end{equation}
+Indeed $Z(v;\bs)/\lambda_1^v\le Q(v;\bs)$ by
+$\Lambda_1\ge1$. Apply \cite[Corollary 4.1]{onebox} for
+sufficiency. For necessity, take an increasing sequence of
+integer ratios $j$. At each fixed $j$,
+Theorem~\ref{th:fixed} gives $Q(v,jv,jv,jv)\to r$ as even
+$v\to\infty$. Choose one such $v$ with error at most one.
+
+In fact the best possible limiting bound in \eqref{eq:thin}
+is $r$. For any sequence there, eventually $v\le N$ and
+\[
+ Q(v,N,N,N)\ge\sum_{i=1}^r a_i(N;N,N,N)^{v/N}
+                           \ge r-o(1)
+\]
+by \eqref{eq:flat}. The construction with successively
+increasing ratios can take errors tending to zero.
+The equivalence also holds if only the leading-eigenvalue
+normalized trace is assumed bounded instead, by the same
+corollary and $\Lambda_1\ge1$.
+
+\section{A consequence for two opposite cuts}
+
+Return to fixed parameters. If the transfer has a symmetric
+pointwise nonnegative kernel, let $P_v$ be the joint law of
+two opposite cuts at an even time period $v$. For every
+bounded ratio, there exist $r$ probability densities
+$\rho_i$ on one cut, supported on disjoint measurable sets,
+such that
+\[
+      \left\|P_v-\frac1r\sum_{i=1}^r
+                       \rho_i\otimes\rho_i\right\|_{\rm TV}
+                   \le C e^{-cL}.
+\]
+Indeed by \eqref{eq:flat} the first $r$ normalized weights
+are $1/r+O(e^{-cL})$ and the remaining mass is exponentially
+small. The count at half the sum of squared weights in
+\cite[Proposition 3.1]{partitions} is $r$ eventually.
+The variance in that result is exponentially small since
+the squared-weight sum stays away from zero. Apply its
+projection estimate, decreasing $c$ if necessary.
+
+The densities may depend on the lengths. In particular
+the conclusion does not require distinct local limits for
+the $r$ labeled laws. At varying parameters the abstract
+example in Section 1 allows unequal leading weights.
+The order of these statements matters. A bound first obtained
+on boxes whose physical lengths diverge as the cutoff is
+removed cannot supply the finite physical test scale of
+\cite{onebox}. No estimate here ensures that the continuum
+Wilson trajectory satisfies the initial test, or constructs
+the quantum fields in the Yang--Mills problem \cite{clay}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{purity} \emph{A four-dimensional mass-gap criterion
+from two periodic partition functions}, companion draft,
+\path{papers/purity.pdf}.
+\bibitem{ranks} \emph{A finite partition function test allowing
+several low levels}, companion draft, \path{papers/ranks.pdf}.
+\bibitem{onebox} \emph{One spatial cube suffices for a
+finite-rank gap test}, companion draft, \path{papers/onebox.pdf}.
+\bibitem{partitions} \emph{When two spatial cuts share only
+a finite label}, companion draft, \path{papers/partitions.pdf}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}
