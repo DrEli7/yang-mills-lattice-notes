@@ -1,0 +1,476 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Bounded grid approximations and an infrared test for local fields}{Bounded grid approximations}
+\begin{abstract}
+A uniform bound on the values of a microscopic field
+is rarely available as the cutoff is removed. We give
+a version of the information test that needs only
+bounded approximations of certain reflected pairs.
+The approximation bound can diverge with its accuracy.
+No limiting field for an approximating family is needed.
+We describe how a centered-cell estimate in the informal
+continuum manuscript would supply the approximation.
+The resulting proposed criterion on the original spatial
+torus permits a normalized thermal trace as large as
+$\exp(R^{b+o(1)})$ at physical time $c\log R$, for
+$0\le b<1$. We do not establish this infrared bound
+or verify the underlying continuum construction.
+\end{abstract}
+
+\section{The assertion}
+
+Use the periodic Wilson cubes of \cite{information}.
+The mesh is $a$, the even side in steps is $M$ and the
+physical side is $R=aM$. Let $T$ be the one-step transfer
+divided by its top eigenvalue and put
+\[
+ Y(v)=\log\Tr(T^v),\qquad \Delta(v)=Y(v)-Y(M).
+\]
+The spatial side is always $M$ and all physical lengths
+are expressed in fixed units. We take the mesh limit at
+fixed $R$ before sending $R$ to infinity on a chosen
+sequence. For a family of real numbers write $\mathcal L^+$
+for this ordered upper limit on selected cutoffs.
+
+Fix a physical step $d>0$ with $h=d/a$ an even integer
+on the meshes used. Let $\tau_j$ translate by $h$ steps
+on axis $j$ and $\Theta$ be time reflection at zero with
+complex conjugation. For a positive-time reading $A$ in
+a fixed physical box, set
+\[
+     C_A(s)=\E[(\Theta A)\tau_0^s A],
+                        \qquad s=0,1,2,\ldots .
+\]
+Thus our argument $s$ counts physical steps of size $d$.
+Each fixed delay is taken only on tori large enough for it.
+
+We impose three sets of hypotheses.
+
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item For a collection of positive-time words $F$ and
+one fixed spatial axis $j$, put $A=(1-\tau_j)F$,
+using the microscopic representatives on the left
+in the following identity. In ordered limits
+\begin{equation}\label{eq:phase}
+ C_A(s)\longrightarrow
+ L_A(s):=\int \ip{v_\sigma}{e^{-sdH_\sigma}v_\sigma}
+                                  \,\dd\nu(\sigma),
+ \quad v_\sigma=(1-U_{\sigma,j}(d))[F]_\sigma .
+\end{equation}
+Here $H_\sigma$ and $U_{\sigma,j}$ are time and spatial
+translation operators, with $H_\sigma$ the nonnegative
+generator. Each phase has a strongly continuous
+Poincar\'e representation with translation spectrum in
+the closed forward cone. The probability $\nu$ has full
+support and the integrands are continuous in $\sigma$
+with finite integrals. A single phase is allowed.
+The words span a dense space in each phase as the
+collection varies.
+
+\item For each fixed $A$ there are positive-time readings
+$A_p=(1-\tau_j)F_p$, where for each fixed $p$ the $F_p$
+are uniformly bounded cylinder functions in fixed physical
+boxes on the required tails. They may depend on $a,R$.
+For every fixed $s\ge0$ assume
+\begin{equation}\label{eq:replace}
+        \lim_{p\to\infty}\mathcal L^+
+                    |C_{A_p}(s)-C_A(s)|=0 .
+\end{equation}
+There is no required rate in $s$. The bounding boxes and
+supremum bounds may depend on $p$.
+
+\item Fix common constants $c>0$ and $0\le b<1$.
+For every sufficiently large selected $R$ there are
+arbitrarily fine selected cutoffs with integers $k\ge2$
+satisfying
+\begin{equation}\label{eq:thermal}
+          2ak\le(c+o(1))\log R,\qquad Y(2k)\le R^{b+o(1)} .
+\end{equation}
+The errors tend to zero with $R$ on the selections.
+\end{enumerate}
+
+\begin{theorem}\label{th:grid}
+Under these assumptions every phase satisfies
+\[
+         \spec H_\sigma\subseteq\{0\}\cup[(3-b)/c,\infty).
+\]
+The same conclusion with lower bound $\mu$ holds
+if \eqref{eq:thermal} is replaced by the more general
+spatial and temporal estimates in
+\cite[Theorem 4.1]{information}, in the chosen physical
+units.
+\end{theorem}
+
+Only the early steps in the proof of the cited theorem
+will be used. The assumptions here make no assertion about
+density of exactly bounded fields or ordinary second moments
+of the original point fields. In particular
+\eqref{eq:replace} compares products at distinct points,
+including at delay zero.
+
+\section{Eliminating an approximation-dependent prefactor}
+
+The estimate preceding reconstruction in
+\cite[equation (4.9)]{information} gives, for each fixed $p$,
+\begin{equation}\label{eq:one}
+       \mathcal L^+ C_{A_p}(s)\le D_p e^{-sd\mu},
+                  \qquad s\ge1 ,
+\end{equation}
+where $\mu=(3-b)/c$ in \eqref{eq:thermal}.
+This is an estimate on the selected cutoffs in (iii).
+It only uses the boundedness and localization at this $p$.
+To see the factor $d$, measure lengths in units of $d$.
+Then the side is $R/d$, the time coefficient is $c/d$,
+and $\log R=\log(R/d)+O(1)$. The factor multiplying the
+grid size in the more general test changes by a bounded
+factor, which does not change the exponential rate as
+$ak\to\infty$.
+
+Here $D_p$ may grow arbitrarily fast. For integers
+$0<s<S$, transfer positivity gives
+\[
+   C_{A_p}(s)\le C_{A_p}(0)^{1-s/S} C_{A_p}(S)^{s/S}
+\]
+on all sufficiently large members. This follows from
+the positive spectral sum in \cite[Section 3]{information}.
+Take the ordered upper limit for each pair $s,S$.
+Then send $S\to\infty$ at fixed $p$ in \eqref{eq:one}
+to obtain
+\begin{equation}\label{eq:clean}
+      \mathcal L^+ C_{A_p}(s)
+             \le e^{-sd\mu}\mathcal L^+ C_{A_p}(0).
+\end{equation}
+One may replace $D_p$ by $\max(1,D_p)$ to cover zeros.
+Letting $p\to\infty$ using \eqref{eq:replace} gives
+\begin{equation}\label{eq:final}
+                        L_A(s)\le e^{-sd\mu} L_A(0).
+\end{equation}
+This order matters. Taking $p$ large in \eqref{eq:one}
+at a fixed $s$ would give no uniform estimate.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:grid}]
+The integrated spectral measure of $e^{-dH_\sigma}$ on
+$v_\sigma$ has no mass above $e^{-d\mu}$, by
+\eqref{eq:final} for all $s$. For clarity, integrate the
+spectral readings first on polynomials on $[0,1]$.
+They extend to a finite positive functional by the bound
+$L_A(0)$ and uniform polynomial approximation. Its measure
+has the stated support by the moment bounds. For any
+nonnegative continuous function supported in
+$(e^{-d\mu},1]$, the individual spectral readings are
+continuous in $\sigma$. This follows locally by uniform
+polynomial approximation and continuity of
+$\norm{v_\sigma}^2$. The integral of the readings is zero,
+so full support makes each of them zero. Thus the phase
+vectors $v_\sigma$ have energies at least $\mu$.
+
+For each phase the kernel of $1-U_{\sigma,j}(d)$ is the
+zero-energy space. Indeed its momentum set is
+$p_j\in(2\pi/d)\Z$. On the nonzero forward cone the
+coordinate $p_j\cosh u+p_0\sinh u$ is strictly increasing
+as a function of boost rapidity $u$. It meets this set
+at most countably often. Integrate the spectral projection
+of the boosted set, with the origin excluded, against
+the momentum measure of any vector and then over a
+bounded interval of $u$. By Tonelli the result is zero.
+By covariance and strong continuity of the boosts the
+projection reading is continuous in $u$, hence vanishes
+at $u=0$. At zero energy the cone condition gives zero
+momentum. Since the closed range span of $1-U_{\sigma,j}(d)$
+is the orthogonal complement of its kernel, density of
+the original words proves the claim.
+\end{proof}
+
+\section{A sufficient local estimate and the informal construction}
+
+Here we specify which parts of the proposed continuum
+construction \cite{oa} could be used in (i)--(ii).
+All uses of that manuscript are conditional on its estimates
+and reconstruction. In particular no assertion about the
+thermal trace is inferred from its local results.
+
+\subsection{A cell calculation}
+
+Take a grid of side $\ell$ dividing $d$, with $R/\ell$
+even. Place one microscopic reading $O^a$ at the center of a
+cell. In the notation of \cite[equations (23.9)--(23.10)]{oa}
+let $z_{\rm cell}(O^a)$ be the root, of order the total
+number of cells, of the expectation of the full product
+obtained by successive reflections with conjugation.
+This seminorm is unrelated to the thermal trace $z$.
+The chessboard inequality bounds the absolute expectation
+of a product in distinct cells by the product of the
+respective seminorms, on bringing each reading to the
+reference cell with its prescribed orientation.
+It follows by repeated reflection Cauchy--Schwarz, and
+expansion of replicated sums gives the triangle inequality.
+
+For each finite list of labels needed in a word, suppose
+there are approximating cylinders $B_p(O)$, uniformly
+bounded in cutoff and period at fixed $p$, supported
+inside the centered cells for all sufficiently large
+$p$. Assume
+\begin{equation}\label{eq:cells}
+    \mathcal L^+ z_{\rm cell}(O^a)\le C_\ell,\qquad
+    \mathcal L^+ z_{\rm cell}(B_p(O)-O^a)
+                                \le\eta_{\ell,p}\longrightarrow0 .
+\end{equation}
+Use the same estimates for the indicated orientations,
+including actual reflections of the cylinders. For a
+centered cell, reflecting a factor about a coordinate
+midplane of that cell just reflects the entire disseminated
+array, up to cell translations and conjugation. The root is
+unchanged. One may also impose the estimates explicitly
+for the finite list of orientations.
+
+Use grid words with distinct points in each monomial
+and strictly positive times. Form $F_p$ by substituting
+the bounded cylinders. Translate and reflect the actual
+substituted word when forming the two factors of
+$C_{A_p}(s)$. In each term of the expansion the two
+clusters have disjoint time ranges, even at $s=0$,
+and all anchors are in different grid cells, for every
+fixed $s$ at sufficiently large $R$. The two terms of
+a spatial difference occur in separate summands.
+For a product of $r$ factors substitute them one at a
+time. Each difference has ordered absolute expectation
+at most
+\[
+           \eta_{\ell,p}(C_\ell+\eta_{\ell,p})^{r-1}.
+\]
+There are only finitely many such terms, with fixed
+coefficients. This proves \eqref{eq:replace}, without
+requiring the approximations to commute exactly with
+reflection as a map on labels. Real and imaginary parts
+may be treated separately.
+
+\subsection{What would be used from the source}
+
+The following references are to the archived version of
+\cite{oa}.
+\begin{itemize}
+\item In Section 3 the starting mesh is one, the block
+ratios are odd integers and the physical periods are
+multiples of four. Hence $d=2$ makes $h$ even and is
+an integer number of cells on every fixed grid
+$\ell=a_{m_0}$. For each finite family one may use
+arbitrarily fine such fixed grids beyond the reference
+levels, before taking the mesh and period limits.
+\item The first estimate in \eqref{eq:cells} is the
+centered-cell bound from Lemma 23.2. For the second the
+relevant assertion is near the end of the \emph{proof}
+of Lemma 33.1, on page 340, immediately after the
+conditional average of the level-$p$ cylinder is pulled
+back to the initial lattice. There the signed difference
+is bounded in the microscopic replication seminorm.
+The same passage bounds the supremum for fixed $p$ and
+the dependence radius by a quantity tending to zero with
+$p$. The support condition therefore holds at fixed
+$\ell$. We use that intermediate estimate because the
+ordinary translated pair in (33.1) alone is not the
+reflected pairing in \eqref{eq:replace}.
+\item A reflected pair can have equal projections on a
+spatial coordinate. For the point limits in
+\eqref{eq:phase}, use the additional separated estimates
+in Theorem 29.2 and Corollary 29.4. The latter is
+explicitly at fixed period. To pass to the period limit
+one also needs equicontinuity on fixed separated compact
+sets. Given the period-independent first-difference
+bounds of Theorem 29.2, this follows by fitting the
+points into distinct cells of a sufficiently small
+\emph{fixed} side with a positive margin and applying
+(23.10) to the differenced slot and the other slots.
+Finitely many placement patches suffice. Interpolating
+on the mesh gives uniformly bounded first slopes there.
+Generic point convergence in the ordered extraction,
+or convergence on separated smooth tests, then identifies
+the limit also on projection ties.
+\item Section 44.1 gives the full-support average on
+characters for whole separated words, with continuous
+readings. Use the reconstructed time semigroups and
+Poincar\'e spectrum in the selected phases. Positive-time
+grid words suffice if separated words are dense and
+their pairings are continuous at separated positions.
+Indeed approximate the positions in each monomial on
+finer grids within the positive half, and use the
+reflected norm of the difference. The two sides stay
+separated. Smooth separated tests follow by finite
+quadrature in that norm.
+\end{itemize}
+Thus, conditional on these specific inputs, one may
+apply the thermal test directly to the original Wilson
+cubes. There is no additional calibration on a smaller
+volume and no comparison of scalar normalizations.
+Normalized local estimates at fixed separation still
+leave the large-distance bound \eqref{eq:thermal} open.
+
+\section{An alternative with two strings of binary readings}
+
+We give a version that uses no thermal trace or complete
+spatial cut. It has two entropy assumptions, one within
+a string and one between strings. The strings can be
+generated on the original Wilson cube. As before, the
+bounds required of that law are not known here.
+
+For this section take real readings and replace the
+spatial difference in (i)--(ii) by the time difference
+\[
+   A=(1-\tau_0)F,\qquad A_p=(1-\tau_0)F_p,\qquad
+   v_\sigma=(1-e^{-dH_\sigma})[F]_\sigma .
+\]
+Use the complex linear span of the real words.
+Condition \eqref{eq:replace} follows from the same cell
+calculation. Fix one $p$ and one word and choose
+$K_p\ge1$ with $|A_p|\le K_p$ on the relevant tails.
+At $n=R^{3+o(1)}$ spatial positions take translates
+$D_i$ of $A_p/K_p$. Place the readings an additional
+$k$ steps into positive time, with
+$2ak=(c+o(1))\log R$. Use a corresponding reflected copy
+on the negative side. The two lists have disjoint
+time supports for large $R$.
+
+Given the links, sample independent signs inside both
+lists and between the lists, with respective conditional
+means $\mathcal T_k D_i$ and $\Theta\mathcal T_k D_i$,
+where $\mathcal T_k$ translates by $k$ lattice steps.
+Call the resulting strings $S,S'$. In particular each
+sign has mean zero by translation invariance. Let
+$\mathsf H$ denote Shannon entropy in natural units.
+
+\begin{theorem}\label{th:bits}
+Under (i)--(ii) in this time-difference form, suppose
+that for common constants $c>0$ and $0\le b<3$,
+at each fixed $p$ for each word, on arbitrarily fine cutoffs
+at each sufficiently large period, the binary laws satisfy
+\begin{equation}\label{eq:bits}
+    n\log 2-\mathsf H(S)=o(n),\qquad
+    I(S;S')\le R^{b+o(1)},\qquad 0\le b<3 .
+\end{equation}
+The positions and selections may depend on $p$ and the
+word. The ordered errors in \eqref{eq:replace} must still
+tend to zero along the selections used for each $p$.
+Then in every phase the positive spectrum begins
+at or above $(3-b)/(2c)$. This assertion does not
+require the boost argument.
+\end{theorem}
+\begin{proof}
+Order the signs and write
+\[
+     P_i=(S_1,\ldots,S_{i-1}),\qquad
+     m_i=\E[S_i\mid P_i],\qquad r_i=S_i-m_i .
+\]
+Define $P'_i,m'_i,r'_i$ in the reflected list by the
+same functions. The chain rules give
+\[
+   \sum_i I(S_i;P_i)=n\log2-\mathsf H(S),\qquad
+   \sum_i I(S_i;S'\mid P_i)=I(S;S') .
+\]
+Pick an index within three times the corresponding
+averages for both nonnegative summands.
+By conditional Pinsker, as in
+\cite[equation (4.5)]{information},
+\[
+ \norm{m_i}_2^2\le 2I(S_i;P_i)=o(1),\qquad
+ \norm{\E[r_i\mid S']}_2^2\le2I(S_i;S'\mid P_i).
+\]
+The second estimate first conditions on $P_i,S'$ and
+then projects onto $S'$.
+Since $\norm{r'_i}_2\le1$, we obtain
+\begin{equation}\label{eq:bitdelay}
+       |\E[r_i r'_i]|\le
+                  \sqrt{6 I(S;S')/n}\le R^{-(3-b)/2+o(1)} .
+\end{equation}
+
+Average out the independent sampling coins given all
+links. After undoing the common shift by $k$ this
+conditional average of $r_i$ is a real reading $G$
+in a fixed time slab, possibly long in space, with
+\[
+        \norm{G}_\infty\le2,\qquad \norm{G-D_i}_2=o(1).
+\]
+The second bound follows by contraction from the estimate
+on $m_i$. Reflection invariance and conditional
+independence give
+$\E[r_i r'_i]=\E[(\Theta G)\mathcal T_{2k}G]$.
+This is a nonnegative reflected pairing.
+For any fixed integer $s\ge1$, log convexity gives
+\[
+  C_G(s)\le 4^{1-sh/(2k)}
+          \left(R^{-(3-b)/2+o(1)}\right)^{sh/(2k)} .
+\]
+At this fixed delay the error in replacing $G$ by
+$D_i$ is $o(1)$ by Cauchy--Schwarz. Multiplying by
+$K_p^2$ and removing the spatial translation gives
+\eqref{eq:one} with $\mu=(3-b)/(2c)$. Finish as in
+Section~2. The kernel of $1-e^{-dH_\sigma}$ is exactly
+the zero-energy space by the spectral theorem.
+\end{proof}
+
+The first condition in \eqref{eq:bits} concerns joint
+prediction. Each bit being fair by itself does not
+imply it. For example $n$ copies of the same fair bit
+have total entropy $\log 2$. Also, at fixed $p$, neither
+condition follows from convergence of all fixed finite
+moments without an argument controlling the growing
+lists. The proof uses a single monotone order on each
+list and does not condition on hidden gauge variables
+in the information estimates.
+
+\subsection{A single binary string with a complete cut}
+
+Retain the first bound in \eqref{eq:bits}. If instead
+of the second one has
+\begin{equation}\label{eq:bitcut}
+                I(S;B)\le R^{b+o(1)},\qquad 0\le b<3 ,
+\end{equation}
+where $B$ consists of the complete layers at times
+$0,M/2$, the resulting bound is $(3-b)/c$. In particular
+$Y(2k)\le R^{b+o(1)}$ suffices for \eqref{eq:bitcut} by
+\cite[Proposition 2.1]{information} and data processing,
+since the coins are independent of the gauge field and
+$S$ is sampled using only the intervening slab. Here
+$b$ may be at least one because the first bound in
+\eqref{eq:bits} is an extra assumption.
+
+To prove this, choose the index with small costs as
+before, now using $B$ in place of $S'$. For the same
+coin average $G$ conditional independence of the two
+halves given $B$ gives
+\[
+    \E[(\Theta G)\mathcal T_{2k}G]
+       =\norm{\E[r_i\mid B]}_2^2
+       \le 6 I(S;B)/n .
+\]
+There is no square root on the right. The interpolation
+and limiting argument are otherwise unchanged.
+
+The finite examples in \path{checks/gridfields} exercise
+the removal of the prefactor and the two chain rules
+with explicit noisy binary laws. They supply no infrared
+estimate in the problem of \cite{clay}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{information} \emph{Information between two cuts and
+a slab at logarithmic distance}, companion draft,
+\path{papers/information.pdf}.
+\bibitem{oa} OpenAI,
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115/blob/6ca21d98b4022263fd7f2a3de5b5913b8495ee02/continuum-yang-mills-theory.pdf}{Continuum
+Yang--Mills theory}, informal manuscript of 15 November 2026,
+archived by the Yang--Mills group.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}
