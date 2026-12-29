@@ -8,6 +8,8 @@ OpenAI Codex assisted extensively with the manuscripts, computations and interna
 
 ## Start here
 
+The [one spatial cube test](papers/onebox.pdf) needs concentration on a **single** spatial cube of side $L$ at time $L/2$. It allows any fixed $d$ leading weights, including unequal ones. The key step compares analytic orders of vanishing after interchanging two axes. Alternatively, any uniform bound on the inverse purity at sufficiently large aspect ratio suffices. The estimates required at a bounded physical size in Yang–Mills theory remain **open**.
+
 The [six-box test](papers/six.pdf) uses the ordinary log partition functions on five shapes with sides $t$ or $3t$ and on the cube of side $2t$. An entropy bound and a sufficiently small midpoint defect at one scale would give a gap above a bounded number of levels. The paper explains how to infer the number from the data. The test passes in a fixed-cutoff strong-coupling example. Its required inputs at a bounded physical length along the continuum trajectory are **open**.
 
 The [finite partition function test](papers/ranks.pdf) allows any **fixed number** $d$ of exceptional low levels. For a finite grid of rectangular tori, the test uses the probability of sampling $d+1$ distinct transfer eigenstate indices. This probability is a polynomial in normalized partition functions. Sufficient concentration at a bounded physical scale would give a common gap above the first $d$ levels, and a local continuum gap under the stated moment and phase hypotheses. The initial concentration is open.
@@ -40,6 +42,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [One spatial cube](papers/onebox.pdf) | The distinct-index probability on one spatial cube controls the finite grid. The proof uses positive power sums and analyticity in a transverse length. Section 3 gives a procedure to choose thresholds. | [TeX](notes/onebox.tex) · [checks](checks/onebox) |
 | [Six ordinary partition functions](papers/six.pdf) | A midpoint inequality controls the variance of the thermal weights. Their multiplicities are integers, which allows propagation from six shapes to a finite test grid. | [TeX](notes/six.tex) · [checks](checks/six) |
 | [A finite test allowing several low levels](papers/ranks.pdf) | Newton's identities and interpolation of finite exponential sums propagate a test on a finite grid to all larger rectangles. A fourth moment handles the finite set of possible exceptions in the relativistic limit. | [TeX](notes/ranks.tex) · [checks](checks/ranks) |
 | [Sixteen shear insertions](papers/shear.pdf) | Suppression beyond the fourth power for the sixteenth root of a partition function ratio would imply a gap in every phase under the stated field and limit assumptions. One shear component suffices by covariance and conservation. | [TeX](notes/shear.tex) · [checks](checks/shear) |

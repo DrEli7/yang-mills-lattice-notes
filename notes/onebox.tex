@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\bs}{\boldsymbol s}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\re}{\operatorname{Re}}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{One spatial cube suffices for a finite-rank gap test}{A test on one spatial cube}
+\begin{abstract}
+Suppose the first $d$ transfer states carry almost the entire
+thermal weight at time $L/2$ on a spatial cube of side $L$.
+For a symmetric four-dimensional partition function with positive
+transfer spectra, this gives a uniform gap above at most $d$
+levels on all sufficiently large spatial tori. The required
+accuracy depends only on $d$, and $L$ must be sufficiently
+large in lattice units. No equality of the leading weights is
+required. The proof compares orders of vanishing of analytic
+functions obtained by interchanging two axes. We also give
+a finite procedure for choosing thresholds, and a sufficient
+condition involving just a bounded inverse purity on a thinner
+box. Establishing such estimates at bounded physical scales
+in continuum Yang--Mills theory remains open.
+\end{abstract}
+
+\section{The input and the conclusion}
+
+Let $Z$ be symmetric in four integer lengths at least three.
+Assume that for each choice of three transverse sides $\bs$,
+\begin{equation}\label{eq:trace}
+ Z(v;\bs)=\sum_{i\ge1}\lambda_i(\bs)^v<\infty,\qquad
+ \lambda_1\ge\lambda_2\ge\cdots\ge0,\qquad \lambda_1>0 .
+\end{equation}
+Eigenvalues carry integer multiplicity. Pad with zeros as
+needed. For the Wilson lattice theory keep the bare parameters
+fixed while changing lengths, including in all auxiliary tests
+\cite{purity}. Fix $d\ge1$, write $m=d+1$ and let
+\[
+ p_i(v;\bs)=\lambda_i(\bs)^v/Z(v;\bs),\qquad
+ \Delta(v;\bs)=m!\,e_m(p),\qquad w(v;\bs)=\sum_{i>d}p_i ,
+\]
+where $e_m$ is the elementary symmetric function of degree $m$.
+Thus $\Delta$ is the probability of all distinct indices in
+$m$ independent samples. The inequalities $w^d\le\Delta\le m w$
+follow by exposing samples successively and by a union bound.
+The indices may have equal eigenvalues.
+
+\begin{theorem}\label{th:one}
+For each $d$ there exist $L_d<\infty$ and $\epsilon_d>0$
+with the following property. At an even $L\ge L_d$, suppose
+\begin{equation}\label{eq:one}
+          \Delta(L/2;L,L,L)\le\epsilon_d .
+\end{equation}
+Let $M=M_d$ be the grid size from \cite[Theorem 1.1]{ranks}.
+On every spatial rectangle with shortest side at least $ML$,
+\begin{equation}\label{eq:gap}
+ \lambda_{d+1}/\lambda_1\le e^{-\gamma},\qquad
+                 \gamma=\frac{\log 2}{dL}.
+\end{equation}
+For $u=2^j L$ with integer $j\ge0$, all transverse sides
+in $[Mu,2Mu]$ and $v\ge u$, one also has
+\begin{equation}\label{eq:tail}
+            \sum_{i>d}(\lambda_i/\lambda_1)^v\le e^{-\gamma v}.
+\end{equation}
+\end{theorem}
+
+One can decrease $\epsilon_d$ and increase $L_d$ to replace
+$\log 2$ by any fixed positive constant, by the same proof.
+One can also fix any ratio in $(0,1)$ in place of $1/2$,
+with integer rounding, by choosing three intermediate ratios
+as below. The lower bound on $L$ is in lattice units.
+
+The hypothesis can be read from $Z(jL/2;L,L,L)$,
+$1\le j\le m$, by Newton's identities. Alternatively, for
+a Wilson transfer kernel and $4\mid L$, a single normalized
+law of two opposite cuts at period $L/2$ determines all of
+these ratios \cite{cuts}. The conclusion concerns the positive
+spectrum above a finite list. There is no assertion that
+the list is internally degenerate. For example, a transfer
+spectrum with two nonzero unequal weights has $\Delta=0$
+for $d=2$, although its variance test in \cite{six} can be
+strictly positive.
+
+\section{An analytic argument in the transverse length}
+
+The point is to infer information about one enlarged side.
+In this section the other two spatial sides are fixed. Use
+units of $L$ for the two displayed arguments. Grid points
+are integer multiples of $1/L$. Products of the form
+$C^{xy}$ multiplying $Z(xL,yL,\ldots)$ rescale the spectra
+along each displayed axis and preserve all normalized weights.
+
+\begin{lemma}\label{lem:step}
+Fix $A\ge1$. Consider any sequence $L\to\infty$ and grid
+points $r,s$ with $1/2\le r<s\le1$ and $s-r$ bounded below
+by a positive constant. The two undisturbed sides and the
+model may vary along the sequence. If
+\[
+             \Delta(rL;L,\ldots)\longrightarrow0 ,
+\]
+then
+\begin{equation}\label{eq:extend}
+ \max_{1\le y\le A,\ yL\in\N}
+             \Delta(sL;yL,\ldots)\longrightarrow0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Pass to a subsequence with $r\to r_0<1$. Write
+$D=2d$ and let $\lambda_*$ denote the top eigenvalue
+in the first direction with the second side equal to $L$.
+Since $w\to0$, the top probability is at least $1/D$
+eventually. Define the rescaled trace
+\begin{equation}\label{eq:rescale}
+        Q(x,y)=Z(xL,yL,\ldots)\lambda_*^{-xLy}D^{-xy/r}.
+\end{equation}
+Then $Q(r,1)\le1$ and $Q(1,r)\le1$ by symmetry.
+Sequence norm monotonicity in each direction gives
+\begin{equation}\label{eq:onebound}
+ Q(x,y)\le1\quad\text{if}\quad
+ (x\ge1,\ y\ge r)\ \text{or}\ (x\ge r,\ y\ge1).
+\end{equation}
+Moreover, for $1\le y\le A$ the bases of the trace in $x$
+are at most one by $Q(r,y)\le1$. Consequently
+\begin{equation}\label{eq:lower}
+          Q(s,y)\ge Q(1,y)=Q(y,1)\ge D^{-y/r}\ge D^{-2A}.
+\end{equation}
+
+For grid $x\ge1$ extend $Q(x,z)$ in its second variable as
+a sum of powers of nonnegative bases, omitting zero bases.
+Its modulus is at most one on $\re z\ge r$, by $Q(x,r)\le1$.
+The series converges normally on the open half-plane.
+Define
+\begin{equation}\label{eq:poly}
+ E_x(z)=\sum_{\pi\in S_m}\operatorname{sgn}(\pi)
+             \prod_{j=1}^m Q(jx,z)^{c_j(\pi)},
+\end{equation}
+where $c_j(\pi)$ counts cycles of length $j$. Hence
+$|E_x(z)|\le m!$ there. On the grid write the first-direction
+trace as $Q(x,y)=\sum_i a_i(y)^x$. At such points
+\begin{equation}\label{eq:axes}
+ E_x(y)=m!\sum_{i_1<\cdots<i_m}
+           \big(a_{i_1}(y)\cdots a_{i_m}(y)\big)^x
+       = Q(x,y)^m\,\Delta(xL;yL,\ldots).
+\end{equation}
+Indeed the signed permutation sum cancels every term with
+repeated indices. All sums are absolutely convergent.
+Formula \eqref{eq:axes} also defines $E_x(y)$ at grid points
+$x\ge r$, $y\ge1$ when no analytic extension is needed.
+
+For fixed grid $y\ge1$ these are power sums in $x$,
+with the $m!$ copies included. They are log convex and
+$E_q(y)\le E_p(y)^{q/p}$ for grid $q\ge p\ge r$.
+In particular $E_2(1)\le E_r(1)\to0$.
+For any grid $2+\delta>2$ the two inequalities give
+\begin{equation}\label{eq:squeeze}
+ E_2(y)^{1+\delta}\le E_{2+\delta}(y)
+                     \le E_2(y)^{1+\delta/2}.
+\end{equation}
+For the lower bound interpolate between $1$ and $2+\delta$
+at $2$, using $E_1(y)\le1$.
+
+\subsection*{Why the analytic limit vanishes}
+
+Extract a locally uniform limit $f$ of $E_2$ on
+$\re z>r_0$ by normal families, using an exhaustion if the
+domains vary. We have $f(1)=0$. Suppose $f$ is nonzero
+with vanishing order $k\ge1$ at $1$. Choose grid increments
+$\delta\to\delta_0=1/(2k)$ and extract a further analytic
+limit $g$ of $E_{2+\delta}$. For every real $y>1$ take
+grid points tending to $y$. Local uniform convergence gives
+\[
+          f(y)^{1+\delta_0}\le g(y)
+                         \le f(y)^{1+\delta_0/2}.
+\]
+The functions are nonnegative on that ray and $f$ is strictly
+positive immediately to the right of 1. Thus $g$ is nonzero.
+Its order of vanishing must be an integer in
+\[
+              [\,k+1/4,\ k+1/2\,].
+\]
+This is impossible. Every such limit $f$ is identically zero.
+It follows that $E_2(y)\to0$ uniformly on $[1,A]$.
+
+Finally H\"older interpolation on the grid gives
+\[
+           E_s(y)\le E_r(y)^{(2-s)/(2-r)}
+                       E_2(y)^{(s-r)/(2-r)} .
+\]
+The first factor is at most one, and the exponent of the
+second stays positive uniformly. Divide by $Q(s,y)^m$
+and use \eqref{eq:lower}. This proves \eqref{eq:extend},
+including the supremum over the grid. No interchange of an
+infinite tail with a limit of varying spectra is required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:one}]
+Use the following constants from \cite[Theorem 1.1]{ranks}.
+\begin{align*}
+ M&=d-1+[z^m]\prod_{j=1}^m (1-z^j)^{-d},\quad K=2d,\\
+ U&=m\cdot m!\,K^{m-1+d},\quad
+ C=U+3^{2M}(K^m+U),\quad B_d=(4d)^m C^6 .
+\end{align*}
+By that theorem it suffices to obtain
+\begin{equation}\label{eq:grid}
+          \max_{\bs\in\{L,2L,\ldots,ML\}^3}\Delta(L;\bs)
+                              \le 1/(2B_d).
+\end{equation}
+If no uniform thresholds for this implication existed,
+there would be even $L\to\infty$ and models with
+$\Delta(L/2;L,L,L)\to0$ violating \eqref{eq:grid}.
+Apply Lemma~\ref{lem:step} three times, with $A=M$,
+using successive time ratios
+\[
+       \tfrac12,\quad \lfloor5L/8\rfloor/L,\quad
+                       \lfloor3L/4\rfloor/L,\quad 1 .
+\]
+Each time enlarge a fresh spatial side, leaving the others
+unchanged. At the next step use the original $Z$ and a fresh
+normalization. The needed symmetry involves only the time
+axis and the new side. Previously chosen lengths can vary
+along the sequence, so one may take the maximizing triple
+in \eqref{eq:grid}. The defect tends to zero, a contradiction.
+The estimates in the theorem now follow from \cite{ranks}.
+\end{proof}
+
+\section{Choosing finite thresholds}\label{sec:quant}
+
+Here is a constructive version of the analytic step. The
+numbers can be extremely small. It is useful for distinguishing
+dependence on $d$ from dependence on the action or cutoff.
+
+Take $1/2\le r\le3/4$, $s-r\ge1/16$ and $s\le1$ in
+Lemma~\ref{lem:step}. Require the input $\Delta$ to be at most
+$2^{-d}$ to ensure the normalization used there. Choose an
+integer $N\ge1$, parameters $h_k\in(0,1/6]$ and positive
+bounds $\eta_0,\ldots,\eta_N$. Put $B=m!$ and impose
+\begin{align}
+ L &\ge \max\{2N,\ \max_{1\le k\le N}4k/h_k\},\nonumber\\
+ \eta_k&\ge(k+1)(4k/h_k)^k\left\{
+       \big(k\eta_{k-1}+2B(3h_k)^k\big)^{1+1/(4N)}
+                         +2B(3h_k)^{k+1}\right\}
+                   \qquad(1\le k\le N).\label{eq:rec}
+\end{align}
+If the input is also at most $\eta_0$, then on the enlarged
+side up to $A$ we have
+\begin{equation}\label{eq:bound}
+ \Delta(sL;yL,\ldots)\le D^{2Am}
+     \left(\frac{\eta_N+B q^{N+1}}{1-q}\right)^{1/24},
+       \qquad q=\frac{A-1}{A-1+1/2},\quad 1\le y\le A .
+\end{equation}
+A right side above one is harmless.
+
+To prove this, map the half-plane to a disk by
+\[
+       u=\frac{z-1}{z+1-2r},\qquad
+       z=1+\frac{2(1-r)u}{1-u}.
+\]
+The coefficients of $E_x(z(u))$ at zero have modulus at most
+$B$ by Cauchy's estimate. Let $x_k=1+\lfloor kL/N\rfloor/L$.
+Then $x_0=1$, $x_N=2$, and $x_k/x_{k-1}\ge1+1/(4N)$.
+We claim that the coefficients of orders $0,\ldots,k$ for
+$x_k$ have modulus at most $\eta_k$. For $k=0$ use
+$E_1(1)\le E_r(1)\le\eta_0$.
+
+At step $k$ put $h=h_k$. Choose the $k+1$ nodes
+$u_i=h(1+i/k)$, $0\le i\le k$, and round the corresponding
+$z$ values up to grid points. On $z\ge1$ the derivative
+$du/dz$ is at most $1/(2(1-r))\le2$. The new $u$ values
+lie in $[h,3h]$, with pairwise distances at least $h/(2k)$.
+At these nodes the preceding Taylor estimate bounds
+$E_{x_{k-1}}$ by $k\eta_{k-1}+2B(3h)^k$. Use the power
+inequality for $E_{x_k}$, recalling that each grid value
+is at most one. Subtract its Taylor tail of order $k+1$
+and higher, whose modulus is at most $2B(3h)^{k+1}$.
+The resulting polynomial has degree at most $k$.
+Every Lagrange basis polynomial has coefficient sum in
+absolute value at most $(4k/h)^k$ by multiplying the
+linear factors and using the separation. This proves
+\eqref{eq:rec} as a sufficient bound on each coefficient.
+
+At $x_N=2$ sum the series up to $q$ and bound the tail
+geometrically. Apply the final interpolation in
+Lemma~\ref{lem:step} with $(s-r)/(2-r)\ge1/24$ and use
+\eqref{eq:lower}. This proves \eqref{eq:bound}.
+
+For any prescribed positive output error, first choose $N$
+large, then $\eta_N$ small. In descending order choose $h_k$
+small and then $\eta_{k-1}$ small. Indeed the right side of
+\eqref{eq:rec} with $\eta_{k-1}=0$ tends to zero as
+$h_k\downarrow0$. Dyadic choices suffice, and the comparison
+with a rational power can be made by integer arithmetic.
+Apply this procedure backwards three times starting from
+\eqref{eq:grid}. Take the largest lower bound on $L$,
+including $L\ge16$ for the rounded ratios. This gives
+thresholds in Theorem~\ref{th:one}.
+
+\section{Two ordinary partition functions on one spatial cube}
+
+One can trade information about the leading $d$ states for
+a choice of aspect ratio. Let $b\ge1$ be any finite number
+and set $d=\lfloor b\rfloor$. Choose an integer $k\ge1$
+so large that
+\begin{equation}\label{eq:cool}
+                 m b\left(\frac{b}{d+1}\right)^{k-1}
+                             \le\epsilon_d .
+\end{equation}
+
+\begin{corollary}\label{cor:two}
+Let $\bs=(L,L,L)$ with $L$ even, $L\ge L_d$, and
+$3\le v\le L/(2k)$. Either of the following bounds suffices
+for \eqref{eq:gap} and \eqref{eq:tail}.
+\[
+       \frac{Z(v;\bs)^2}{Z(2v;\bs)}\le b,\qquad
+       \frac{Z(v;\bs)}{\lambda_1(\bs)^v}\le b .
+\]
+\end{corollary}
+\begin{proof}
+The first implies the second since $\sum_i p_i^2\le p_1$.
+For $a_i=(\lambda_i/\lambda_1)^v$, the second implies
+$a_{d+1}\le b/(d+1)$. Therefore
+$\sum_{i>d}a_i^{L/(2v)}\le b(b/(d+1))^{k-1}$.
+Use $\Delta\le m w$ at $L/2$.
+\end{proof}
+
+Thus a uniform bound at arbitrarily large ratios $L/v$ is
+enough to select one ratio. The value of $b$ need not be
+near one. This result replaces the spatial grid needed in
+the corresponding cooling argument of \cite[Section 4]{ranks}.
+It does not claim a useful numerical value of the required
+aspect ratio.
+
+\subsection{A continuum consequence}
+
+Use the separated fourth moments, relativistic phase
+reconstruction and order of limits in \cite[Section 5]{ranks}.
+Take the lattice spacing $a\to0$ at each fixed original
+physical period $R$, then let $R\to\infty$ along the selected
+sequence. Suppose that for every sufficiently large such $R$,
+at arbitrarily fine selected cutoffs, there is a test
+\eqref{eq:one} with the same $d$ and
+\[
+                        aL\le S_*<\infty .
+\]
+Then the cited theorem and \eqref{eq:gap}--\eqref{eq:tail}
+give, in every phase covered by those hypotheses,
+\[
+              \operatorname{spec} H
+                   \subseteq\{0\}\cup[\log 2/(d S_*),\infty).
+\]
+Here the original period and the side of the auxiliary test
+cube are different variables. All test boxes use the bare
+parameters of the original ensemble. Selecting a single
+finite physical scale after establishing smallness at large
+physical scales is allowed. A test first passing at lengths
+diverging with the cutoff does not give this conclusion.
+
+The missing input is concentration of the actual four-dimensional
+Wilson transfer weights in this order of limits, or a different
+long-distance estimate. The argument supplies neither the
+continuum field construction nor a proof of the mass gap for
+Yang--Mills theory \cite{clay}. The finite examples in
+\path{checks/onebox} test the power sums, the order obstruction,
+the grid estimates and a two-step coefficient bound. They
+cannot settle the continuum input.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{ranks} \emph{A finite partition function test allowing
+several low levels}, companion draft, \path{papers/ranks.pdf}.
+\bibitem{purity} \emph{A four-dimensional mass-gap criterion
+from two periodic partition functions}, companion draft,
+\path{papers/purity.pdf}.
+\bibitem{cuts} \emph{A test on the joint law of two cuts
+of one Wilson torus}, companion draft, \path{papers/cuts.pdf}.
+\bibitem{six} \emph{Six ordinary partition functions and
+a test for a mass gap}, companion draft, \path{papers/six.pdf}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}
