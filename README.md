@@ -8,6 +8,8 @@ OpenAI Codex assisted extensively with the manuscripts, computations and interna
 
 ## Start here
 
+The [finite partition function test](papers/ranks.pdf) allows any **fixed number** $d$ of exceptional low levels. For a finite grid of rectangular tori, the test uses the probability of sampling $d+1$ distinct transfer eigenstate indices. This probability is a polynomial in normalized partition functions. Sufficient concentration at a bounded physical scale would give a common gap above the first $d$ levels, and a local continuum gap under the stated moment and phase hypotheses. The initial concentration is open.
+
 The [fourth-power criterion](papers/ward.pdf) tests the centered energy density $T_{00}$ between **all** states of energy at most $E$. In a relativistic vacuum sector with polynomial point-field bounds and a local translation identity, the proposed result is that $\|P_E T_{00}(0)P_E\|=o(E^4)$ forces a mass gap. Even $O(E^{4+\eta})$ along a sequence $E\downarrow0$ suffices for any fixed $\eta>0$. The Euclidean version uses operator norms between two long heat intervals. The required smallness in pure Yang–Mills remains open.
 
 The [finite torus shear test](papers/shear.pdf) asks for a bound on one pattern of sixteen reflected stress insertions. Use the same bare coupling and coefficients as in the original large box. The criterion compares the small marked partition function with the large blank one and includes a correction for rounding. A constant shift can absorb that correction. The required long-distance estimate has not been proved.
@@ -36,6 +38,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [A finite test allowing several low levels](papers/ranks.pdf) | Newton's identities and interpolation of finite exponential sums propagate a test on a finite grid to all larger rectangles. A fourth moment handles the finite set of possible exceptions in the relativistic limit. | [TeX](notes/ranks.tex) · [checks](checks/ranks) |
 | [Sixteen shear insertions](papers/shear.pdf) | Suppression beyond the fourth power for the sixteenth root of a partition function ratio would imply a gap in every phase under the stated field and limit assumptions. One shear component suffices by covariance and conservation. | [TeX](notes/shear.tex) · [checks](checks/shear) |
 | [A fourth-power criterion for a mass gap](papers/ward.pdf) | The proof uses a double commutator and a weighted spectral extremum to bound small transfers, followed by a quadratic iteration. With a fixed rescaled polynomial bound, sufficient smallness at one scale gives a gap at least half that scale. | [TeX](notes/ward.tex) · [checks](checks/ward) |
 | [One stress tensor correlator and the full gap](papers/stress.pdf) | A gap for the vacuum spectral measure of the energy density gives at least half that gap for the full cyclic space. The factor is sharp for a free real scalar. The argument also gives a test with compactly supported separated observables and an extension to mixtures with full support. | [TeX](notes/stress.tex) · [checks](checks/stress) |

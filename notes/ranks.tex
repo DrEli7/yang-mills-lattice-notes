@@ -1,0 +1,599 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\bs}{\boldsymbol s}
+\newcommand{\bx}{\boldsymbol x}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Om}{\Omega}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A finite partition function test allowing several low levels}{A finite rank test for a gap}
+\begin{abstract}
+For a periodic model with positive transfer spectra along
+all four axes, choose an integer $d\ge1$. We give a finite
+list of tests on ordinary partition functions at integer
+multiples of a single length. Sufficiently small probabilities
+of sampling $d+1$ distinct transfer levels imply a uniform gap
+above at most $d$ exceptional levels on all larger spatial
+rectangles. These levels can split and cross. The proof
+interpolates signed sums of exponentials in a transverse side,
+without any lower bound on the distances between their bases.
+In a relativistic continuum sector a finite list of exceptional
+energies cannot carry positive point spectrum. The initial
+estimates along a Yang--Mills trajectory are open.
+\end{abstract}
+
+\section{A finite list of tests}
+
+Let $Z(t;\bs)>0$ depend symmetrically on four integer lengths
+at least three. With three sides $\bs$ fixed, suppose
+\begin{equation}\label{eq:trace}
+ Z(t;\bs)=\sum_{i\ge1}\lambda_i(\bs)^t<\infty,\qquad
+ \lambda_1\ge\lambda_2\ge\cdots\ge0,\qquad \lambda_1>0 .
+\end{equation}
+Use zeros to pad a finite list. The Wilson action with fixed
+parameters has this property by its positive transfer operator
+\cite{luscher,purity}. Lengths in \eqref{eq:trace} are varied
+at \emph{unchanged} parameters, even if the parameters were
+selected using a particular original torus.
+
+Choose $d\ge1$ and put $m=d+1$. Define
+\begin{equation}\label{eq:delta}
+ p_i=\lambda_i^t/Z(t;\bs),\qquad
+ \Delta(t;\bs)=m!\sum_{i_1<\cdots<i_m}p_{i_1}\cdots p_{i_m}.
+\end{equation}
+This is the probability that $m$ independent samples from $p$
+have distinct indices. Equal eigenvalues are counted separately.
+Newton's identities give a polynomial expression using only
+ordinary partition functions. With $c_j(\pi)$ the number of
+$j$-cycles in a permutation, let
+\[
+ \PP_m(z_1,\ldots,z_m)
+   =\sum_{\pi\in S_m}\operatorname{sgn}(\pi)
+        \prod_{j=1}^m z_j^{c_j(\pi)} .
+\]
+Then
+\begin{equation}\label{eq:newton}
+ \Delta(t;\bs)=
+ \frac{\PP_m\big(Z(t;\bs),Z(2t;\bs),\ldots,Z(mt;\bs)\big)}
+      {Z(t;\bs)^m}.
+\end{equation}
+Indeed, expand over indices constant on each cycle. For any
+assignment with a repeated index the sum of signs over the
+permutations preserving it is zero. All expansions converge
+absolutely. For $d=2$ this reads
+$1-3 Z(2t)/Z(t)^2+2 Z(3t)/Z(t)^3$ with fixed transverse sides.
+
+Here are explicit, deliberately conservative constants. Write
+$[x^m]$ for coefficient extraction and set
+\begin{align}
+ N&=[x^m]\prod_{j=1}^m (1-x^j)^{-d},&
+ M&=d+N-1,\qquad K=2d,\nonumber\\
+ D&=m\cdot m!\, K^{m-1+d},&
+ C&=D+3^{2M}(K^m+D),\qquad
+ B=(4d)^m C^6 . \label{eq:constants}
+\end{align}
+The grid at length $t$ is $\GG_t=\{t,2t,\ldots,Mt\}$.
+For $d=1,2,3,4$ the respective grid sizes are $2,11,53,255$.
+In particular $M\ge m$.
+
+\begin{theorem}\label{th:main}
+Suppose some integer $t\ge3$ and $0<\xi<1$ satisfy
+\begin{equation}\label{eq:seed}
+           \max_{\bs\in\GG_t^3}\Delta(t;\bs)\le \xi/B.
+\end{equation}
+On every spatial rectangle with all sides at least $Mt$,
+\begin{equation}\label{eq:gap}
+  \lambda_{d+1}/\lambda_1\le\exp(-\gamma),\qquad
+       \gamma=\frac{\log(1/\xi)}{dt}.
+\end{equation}
+If $u=2^j t$ for $j\ge0$ and all three sides are in
+$[Mu,2Mu]$, there is also a trace bound, for every $v\ge u$,
+\begin{equation}\label{eq:tracegap}
+        \sum_{i>d}(\lambda_i/\lambda_1)^v
+                   \le \exp(-\gamma v).
+\end{equation}
+\end{theorem}
+
+Only the finite grid is tested, even for target sides that
+are not multiples of $t$. No matching of the first $d$ states
+between different volumes is needed. The case $d=1$ is a
+version of a purity argument. The one-level estimates of
+\cite{purity} have much better constants. For $d>1$ even an
+exact $d$-fold degeneracy can pass the test. The conclusion
+does not assert any separation within the first $d$ levels.
+
+\section{Estimates for the transfer weights}
+
+Write $e_m$ for the elementary symmetric polynomial of degree
+$m$. The following facts are valid for any summable positive
+sequence sorted in decreasing order after normalizing its sum
+to one. Zero entries are allowed.
+
+\begin{lemma}\label{lem:tail}
+Let $\delta=m! e_m(p)$ and $w=\sum_{i>d}p_i$. Then
+\[
+ w^d\le\delta\le m w.
+\]
+If $\delta\le K^{-d}$, then $p_1\ge 1/K$,
+$\sum_i p_i^2\ge 1/(4d)$ and
+\begin{equation}\label{eq:tail}
+ \sum_{i>d}p_i/p_1\le K\delta^{1/d},\qquad
+ m!\,e_m\big((p_i^2/\textstyle\sum_j p_j^2)_i\big)
+                                \le (4d)^m\delta^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Conditional on any $k\le d$ distinct previous samples, the next
+one lies outside them with probability at least $w$. Conversely
+at least one sample must lie outside the top $d$. This proves
+both bounds. Under the smallness hypothesis $w\le 1/2$, so
+the leading $d$ probabilities sum to at least $1/2$.
+Use their maximum and Cauchy--Schwarz, respectively.
+Finally $e_m((p_i^2)_i)\le e_m(p)^2$ by dropping the cross
+terms. In fact the last estimate in \eqref{eq:tail} can keep
+an extra factor $1/m!$.
+\end{proof}
+
+At any fixed spatial lengths the probability vector for time
+$2t$ is exactly the normalized square in \eqref{eq:tail}.
+Thus time doubling squares a small defect. The difficulty is
+that increasing a transverse side changes the entire spectrum.
+
+\section{Extrapolating in one transverse direction}
+
+\begin{lemma}\label{lem:inter}
+Let $f(h)=\sum_{\nu=1}^{n} c_\nu z_\nu^h$, $n\le N$,
+$z_\nu\in[0,1]$ and $0^0=1$. The coefficients may have
+either sign. For every real $N-1\le h\le 2M$,
+\begin{equation}\label{eq:extrap}
+ |f(h)|\le 3^{2M}\max_{0\le j<N,\ j\in\mathbb Z}|f(j)|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Merge identical nodes. Interpolate $z^h$ on the remaining
+nodes by a polynomial of degree less than $n$. A divided
+difference of order $k<n$ has magnitude at most
+$\binom{2M}{k}$ by the derivative formula on $[0,1]$,
+since $h\ge k$. The monomial coefficients of the corresponding
+Newton basis polynomial $\prod_{\nu=1}^k(z-z_\nu)$ have sum
+of absolute values at most $2^k$. Hence the coefficient norm
+of the interpolant is at most
+$\sum_{k=0}^{n-1}2^k\binom{2M}{k}\le3^{2M}$. Apply the linear
+functional of point evaluations with coefficients $c_\nu$.
+This proof remains uniform through collisions of bases.
+\end{proof}
+
+\begin{lemma}[Enlarging a side]\label{lem:extend}
+Fix two other sides $y,z$. If
+$\Delta(t;x,y,z)\le\epsilon\le K^{-d}$ for every $x\in\GG_t$,
+then
+\[
+      \Delta(t;x,y,z)\le C\epsilon
+             \quad\text{for every integer }Mt\le x\le2Mt .
+\]
+\end{lemma}
+\begin{proof}
+For $1\le j\le m$ let $\mu_{j1}\ge\mu_{j2}\ge\cdots\ge0$
+be the spectrum for $x$ as time with transverse sides
+$jt,y,z$. We have $\mu_{j1}\le\mu_{11}^j$, since for every
+integer $x\ge3$,
+\[
+ \sum_i\mu_{ji}^x=Z(jt;x,y,z)
+       \le Z(t;x,y,z)^j
+       =\left(\sum_i\mu_{1i}^x\right)^j.
+\]
+Take $x$th roots and let $x\to\infty$. For normalization put
+\[
+   U_j(x)=\sum_i(\mu_{ji}/\mu_{11}^j)^x,\qquad
+   V_j(x)=\sum_{i\le d}(\mu_{ji}/\mu_{11}^j)^x .
+\]
+The same grid hypothesis applied at $x=jt$ supplies the
+small defect for the $j$th list at inverse time $t$, by
+interchanging directions. Thus $1\le U_1(x)$ and, for $x\ge t$,
+$0\le V_j(x)\le U_j(x)\le K$. For $x\ge dt$ the tail satisfies
+\begin{equation}\label{eq:truncated}
+ U_j(x)-V_j(x)\le
+ \left(\sum_{i>d}(\mu_{ji}/\mu_{j1})^t\right)^{x/t}
+       \le (K\epsilon^{1/d})^{x/t}\le K^d\epsilon .
+\end{equation}
+Starting the extrapolation at $dt$ compensates for the
+$d$th root in the tail estimate.
+
+The weighted degree of $\PP_m$, assigning degree $j$ to $z_j$,
+is $m$. Consequently
+\[
+   \PP_m(U(x))=U_1(x)^m\Delta(t;x,y,z).
+\]
+Every permutation term has at most $m$ factors. Replacing
+them one at a time by their truncations gives
+\[
+  |\PP_m(U(x))-\PP_m(V(x))|\le D\epsilon\quad (x\ge dt).
+\]
+Now $\PP_m(V(x))$ is a signed sum of at most $N$ real
+exponentials with bases in $[0,1]$. Indeed for a given cycle
+pattern there are at most
+$\prod_j\binom{d+c_j-1}{c_j}$ choices of multisets of
+eigenvalues. Summing over the patterns gives \eqref{eq:constants}.
+All permutations of the same cycle pattern contribute the same
+polynomial up to their multiplicity.
+
+Apply Lemma~\ref{lem:inter} to this sum with $x=dt+ht$.
+The initial powers are absorbed in the coefficients and each
+new base is the $t$th power of an old one. For
+$h=0,\ldots,N-1$ the grid bound gives
+$|\PP_m(V(x))|\le(K^m+D)\epsilon$. At every desired integer
+$x$ we have $N-1\le h=x/t-d\le 2M$, whether or not $h$
+is an integer. Applying \eqref{eq:extrap}, replacing $V$ by
+$U$, then dividing by $U_1(x)^m\ge1$ proves the claim.
+\end{proof}
+
+\section{Propagation to all larger rectangles}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Put $u_j=2^j t$ and define sets of integer lengths
+\[
+  S_0=\GG_t,\qquad S_{j+1}=S_j\cup[Mu_j,2Mu_j]_{\mathbb Z}.
+\]
+Then $S_j$ contains $\GG_{u_j}$ by induction. Each multiple
+of $2u_j$ up to $2Mu_j$ is either an old grid point or in
+the added interval. We claim
+\begin{equation}\label{eq:ind}
+     \sup_{\bs\in S_j^3}\Delta(u_j;\bs)
+             \le \epsilon_j:=B^{-1}\xi^{2^j}.
+\end{equation}
+This holds initially. Apply Lemma~\ref{lem:extend} in the first
+spatial side with the other two in $S_j$, then in the second
+with the first in $S_{j+1}$, then in the third. The grid required
+in the side being increased is always contained in $S_j$.
+This gives $\Delta(u_j;\bs)\le C^3\epsilon_j$ throughout
+$S_{j+1}^3$. At each stage the smallness condition holds since
+$C^3/B\le K^{-d}$. Doubling time by Lemma~\ref{lem:tail} now
+costs at most $B\epsilon_j^2=\epsilon_{j+1}$.
+
+Before time doubling the same lemma yields, on $S_{j+1}^3$,
+\[
+ \sum_{i>d}(\lambda_i/\lambda_1)^{u_j}
+    \le K(C^3/B)^{1/d}\,\xi^{2^j/d}
+    \le \exp(-\gamma u_j).
+\]
+Taking the power $v/u_j\ge1$ bounds the sum of the $v$th
+powers by the asserted expression. Every fixed rectangle
+with minimum side at least $Mt$ enters some $S_{j+1}^3$
+since the added intervals cover the entire half-line.
+Taking the $u_j$th root of the individual bound proves
+\eqref{eq:gap}. This argument also allows arbitrarily large
+aspect ratios in that conclusion.
+\end{proof}
+
+The special role of the small grid is worth noting. The
+transverse induction needs the $m$ points $jt$ to control the
+tails in \eqref{eq:truncated}. It uses another set of $N$
+points to extrapolate the truncated polynomial. No assumption
+of equicontinuity as the spatial box changes enters this step.
+
+\subsection{A grid with smaller aspect ratios}
+
+For $t\ge\max(3,N-1)$ the maximum multiple $M$ can be reduced
+to $m$ at the expense of closer sampling and a different
+constant. In the statement of Theorem~\ref{th:main} take $M=m$,
+replace $3^{2M}$ in $C$ by $3^{2(m+1)(N-1)}$, update $B$
+accordingly and use
+\begin{equation}\label{eq:fine}
+   \GG_t=\{jt:1\le j\le m\}
+      \ \cup\ \{dt+i h_t:0\le i<N\},\qquad
+         h_t=\lfloor t/(N-1)\rfloor .
+\end{equation}
+In the extrapolation proof the exponent is now $(x-dt)/h_t$.
+For $mt\le x\le2mt$ it lies between $N-1$ and
+$2(m+1)(N-1)$ because $h_t\ge t/(2(N-1))$.
+The same interpolation proof applies with this upper endpoint.
+The new points $2dt+i h_{2t}$ lie in $[mt,2mt]$ since
+$2d\ge m$. The other new grid points $2jt$ are either old
+multiples or in this interval. Thus \eqref{eq:ind} still follows.
+
+\subsection{A test using just two time lengths per spatial box}
+
+Define
+\[
+ z(v;\bs)=Z(v;\bs)/\lambda_1(\bs)^v,\qquad
+ A(v;\bs)=Z(v;\bs)^2/Z(2v;\bs).
+\]
+Then $z(v;\bs)\le A(v;\bs)$ since $\sum_i p_i^2\le p_1$
+at time $v$. Choose a real $1\le b<d+1$ and an integer $k$
+large enough that
+\begin{equation}\label{eq:cool}
+       m b (b/(d+1))^{k-1}\le\xi/B .
+\end{equation}
+For $t=kv$, a sufficient input to the theorem is
+\begin{equation}\label{eq:two}
+     A(v;\bs)\le b\quad(\bs\in\GG_{kv}^3).
+\end{equation}
+In fact $z(v;\bs)\le b$ suffices. To see this let
+$r_i=(\lambda_i/\lambda_1)^v$. Then $r_{d+1}\le b/(d+1)$
+and $\sum_{i>d}r_i^k\le b(b/(d+1))^{k-1}$. Use
+Lemma~\ref{lem:tail} at time $kv$. This option allows
+any prescribed finite upper bound $b$ by choosing $d$
+appropriately. The required range of spatial sizes grows
+with $d$ and $k$.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$d$ & $M$ & $-\log_{10}(1/(2B))$ & $k$ & $kM$\\\midrule
+1 & 2 & 20.79 & 72 & 144\\
+2 & 11 & 88.01 & 296 & 3\,256\\
+3 & 53 & 347.97 & 1\,160 & 61\,480\\
+4 & 255 & 1\,526.33 & 5\,076 & 1\,294\,380\\\bottomrule
+\end{tabular}
+\end{center}
+The table uses the integer grid, $\xi=1/2$,
+$b=(d+1)/2$ and the sufficient choice
+$k=1+\lfloor\log_2(2Bm^2)\rfloor$.
+In fact \eqref{eq:cool} reduces here to $2^k\ge2Bm^2$.
+The thresholds illustrate the size of the loss in the
+interpolation argument. No practicality is claimed for these
+numbers.
+
+\subsection{A sufficient limit of shapes}
+
+Here is a qualitative form that does not require estimating $B$.
+Suppose a sequence of test grids has, uniformly on every fixed
+finite set of positive integer quadruples $\bx$,
+\begin{equation}\label{eq:plateau}
+ \log Z(t\bx)=c_t\prod_{\alpha=1}^4 x_\alpha + h + o(1)
+\end{equation}
+with fixed finite $h$, where the parameter of the partition
+function may vary along the sequence. The same $c_t$ must work
+throughout each grid. Then $\exp(h)$ is a positive integer and
+the grid test eventually succeeds with $d=\exp(h)$.
+Indeed $Z(jt;\bs)/Z(t;\bs)^j\to\exp((1-j)h)$ for
+$\bs=t\bx'$ with any fixed integer triple $\bx'$. The law
+assigning mass $p_i$ to the point $p_i$ therefore has first and
+second moments tending to $p_*=\exp(-h)$ and $p_*^2$ respectively.
+Its mass concentrates near $p_*>0$. Along a subsequence the
+number of probabilities above $p_*/2$ is constant since there
+are at most $2/p_*$ of them. Each tends to $p_*$ and their sum
+tends to one, proving integrality. The probabilities of $d+1$
+distinct draws tend to zero by the tail bound. Apply this on
+the resulting finite grid. A shape-dependent order-one term in
+place of $h$ is not covered by this reasoning.
+
+
+\section{The local spectrum in a continuum limit}\label{sec:limit}
+
+We give a direct argument for fixed $d$. It uses a fourth
+moment on the original torus. It explains why a finite number
+of exceptional levels need not be identified with vacuum states.
+For related count criteria involving powers of the period,
+see \cite[Section 6]{products}.
+
+Consider a periodic lattice of even side $L$ in all four
+directions, spacing $a$, physical period $R=aL$. Take $a\to0$
+at fixed $R$, then $R\to\infty$. Suppose that, for all large
+periods on the chosen sequence and arbitrarily fine selected
+cutoffs there, \eqref{eq:seed} holds for a common $d,\xi$ and
+some $t=t(a,R)$ with
+\begin{equation}\label{eq:T}
+                      at\le T_*<\infty .
+\end{equation}
+The parameters for every tested box in that instance are those
+of the original lattice. Write $K_0$ for its time transfer,
+$T=K_0/\lambda_1$, $z_L=\Tr T^L$, and
+$E_i=-a^{-1}\log(\lambda_i/\lambda_1)$ with $E_i=\infty$
+at zero eigenvalues. For large $R$ choose $u=2^j t$ with
+$Mu\le L\le2Mu$. Equations \eqref{eq:gap}--\eqref{eq:tracegap}
+give
+\begin{align}
+    E_i&\ge g:=\log(1/\xi)/(d T_*)\qquad (i>d),\nonumber\\
+    \sum_{i>d}\exp(-R E_i)&\le\exp(-gR),\qquad
+            1\le z_L\le d+\exp(-gR).
+       \label{eq:original}
+\end{align}
+
+Let $Y$ be a fixed positive-time Euclidean word, allowing
+finite linear combinations, with positive clearance at its
+ends. Represent it in a slab of width $w$ steps with $aw$
+bounded. Write $X$ for its slab operator divided by
+$\lambda_1^w$. Fix integers $h$ with $ah\to1$ in the inner
+limit. At delay $s=0,1,\ldots$ define $l=sh$ and
+\begin{equation}\label{eq:pair}
+ G_L(s)=z_L^{-1}\Tr(T^{L-2w-l}X T^l X^*).
+\end{equation}
+We assume gluing and reflection give the indicated correlator
+and the fourth moments below, with the same normalization.
+In particular the two copies in $G_L(0)$ still have separated
+insertions. We use the following further assumptions.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item For each fixed $s,Y$, the ordered limit is
+\begin{equation}\label{eq:read}
+  G(s)=\int \ip{\psi_{\sigma,Y}}{\exp(-sH_\sigma)\psi_{\sigma,Y}}
+                          \,d\nu(\sigma).
+\end{equation}
+Each phase has a strongly continuous Poincar\'e representation
+with translation spectrum in the closed forward cone.
+The vectors $\psi_{\sigma,Y}$ are dense as $Y$ varies. The
+individual readings are continuous in $\sigma$, $\nu$ is a
+probability of full support and $G(0)<\infty$. A single phase
+is allowed.
+\item For each fixed $s,Y$ there is a finite ordered upper
+bound on
+\begin{equation}\label{eq:four}
+ z_L^{-1}\Tr\left[
+    \big(T^{L/2-2w-l}X T^l X^*\big)^2\right].
+\end{equation}
+This is a normalized expectation with four copies of a fixed
+word in the original box. It involves large separations as
+well as fixed ones. The widths are eventually nonnegative.
+\end{enumerate}
+
+\begin{theorem}\label{th:cont}
+With the preceding hypotheses, in every phase
+\[
+            \spec H_\sigma\subset\{0\}\cup[g,\infty).
+\]
+Vacuum uniqueness is a separate question.
+\end{theorem}
+\begin{proof}
+In an eigenbasis of $T$, writing $r_i=\lambda_i/\lambda_1$,
+the positive sum in \eqref{eq:pair} is
+\[
+         z_L^{-1}\sum_{i,j} r_i^{L-2w-l}r_j^l |X_{ij}|^2 .
+\]
+We distinguish the outer index $i$ and the inner index $j$.
+For any collection $I$ of outer indices its contribution is
+at most
+\begin{equation}\label{eq:cs}
+  \left(z_L^{-1}\sum_{i\in I} r_i^L\right)^{1/2}
+  \left(z_L^{-1}\Tr\left[
+    \big(T^{L/2-2w-l}X T^l X^*\big)^2\right]\right)^{1/2}.
+\end{equation}
+Use Hilbert--Schmidt Cauchy--Schwarz with
+$\mathbf1_I T^{L/2}$ and the positive operator obtained
+by splitting $T^{L/2-2w-l}$ equally on either side of
+$XT^lX^*$. Fractional powers here only prove the inequality.
+The fourth moment itself uses integer lengths.
+
+Fix $Y$. Take a diagonal subsequence realizing all the
+countably many limits \eqref{eq:read} and bounds
+\eqref{eq:four} for that word along successful cutoffs.
+Pass further so that the first $d$ physical energies have
+limits $\ell_i\in[0,\infty]$. For the outer index keep just
+$I_0=\{i\le d:\ell_i=0\}$. All other outer terms tend to
+zero by \eqref{eq:cs}, \eqref{eq:original} and the finite
+number of exceptional levels with strictly positive limits.
+
+Put a positive measure on $[0,1]$ by placing mass
+$z_L^{-1}r_i^{L-2w}|X_{ij}|^2$ at $r_j^h$ for each
+$i\in I_0$ and all $j$. The total mass is bounded by $G_L(0)$.
+Its $s$th moment differs from the retained sum in
+\eqref{eq:pair} only by the factors $r_i^{-l}$ in that sum,
+which tend to one uniformly on $I_0$ for every fixed $s$.
+This includes $s=0$ by the convention $0^0=1$.
+Any weak limit therefore has moments $G(s)$ and is supported on
+\begin{equation}\label{eq:support}
+   [0,\exp(-g)]\ \cup\ \{\exp(-\ell_i):1\le i\le d\}.
+\end{equation}
+Here $\exp(-\infty)=0$. The support assertion follows from the
+inner-index bound in \eqref{eq:original}.
+
+Polynomials are dense in $C[0,1]$. Thus the phase average
+of the spectral readings of any continuous function of
+$\exp(-H_\sigma)$ agrees with this limiting measure tested
+on that function. For a nonnegative continuous function
+supported off \eqref{eq:support} the integral is zero. By
+continuity in the phase and full support, every individual
+reading is zero. To justify this continuity it suffices to
+approximate uniformly by polynomials and use local boundedness
+of $\norm{\psi_{\sigma,Y}}^2$ from the zeroth reading.
+
+There are no positive eigenvalues of $H_\sigma$. Indeed,
+for fixed $E>0$, boost any vector along one axis through a
+bounded rapidity interval. The squared norm of its projection
+onto $H_\sigma=E$ integrates to zero. By the joint spectral
+theorem and covariance the inner integral for each momentum
+$p$ is the measure of the solutions of
+$p_0\cosh v-p_1\sinh v=E$, at most two points. Fubini gives
+the assertion, and continuity in $v$ gives zero at $v=0$.
+Consequently the finitely many possible atoms inside the
+open interval $(0,g)$ carry no mass. The argument holds for
+each $Y$, even if the subsequence depended on $Y$. Density
+proves the spectral inclusion.
+\end{proof}
+
+\subsection{How many vacuum readings can survive?}
+
+Suppose in addition that each phase has a unique vacuum, the
+phase space is compact Hausdorff, and the continuous signatures
+$f_Y(\sigma)=\ip{\Om_\sigma}{\psi_{\sigma,Y}}$ contain the
+constant one, separate phases and are closed under complex
+conjugation. Use the ordinary word operations, including
+joint linear combinations padded to the same slab, and assume
+the readings of finite trains of time-translated words converge
+to products of their signatures in $L^2(\nu)$ as the spacings
+tend to infinity. Under these hypotheses the number of phases
+is at most $d^2$.
+
+Indeed, fix any finite family $Y_1,\ldots,Y_b$. Use a common
+subsequence in the preceding proof and polarize it for all
+pairs. At each $s$ the part with $i\in I_0$, $j\le d$ is a
+positive Gram matrix of rank at most $d^2$, since the same
+scalar weights multiply corresponding entries of the slab
+kernels for the different words. Its diagonal entries are
+bounded in the limit by the zeroth readings. For $j>d$ and
+$i\in I_0$, the factors $r_j^{sh}r_i^{-sh}$ have limsup at
+most $\exp(-gs)$ uniformly in those indices. The remaining
+outer indices disappear by \eqref{eq:cs}. Thus the limiting
+matrix of readings at delay $s$ is within
+$\exp(-gs)\sum_\alpha G_{Y_\alpha}(0)$ in operator norm of a
+matrix of rank at most $d^2$. Here $G_Y(0)$ denotes the zeroth
+reading for the word $Y$. This follows by bounding the norm
+of the positive remainder by its trace and using compactness
+in a fixed finite matrix space.
+
+Let $s\to\infty$. The phase matrix converges to the Gram
+matrix of the signatures in $L^2(\nu)$ by the spectral theorem,
+domination and uniqueness of each vacuum. The rank bound is
+closed. The signature span therefore has dimension at most
+$d^2$. It contains all signature products in its closure by
+the train assumption. Stone--Weierstrass and full support
+now bound the number of points by $d^2$, as claimed.
+For $d=1$ this leaves one phase under the additional hypotheses.
+
+\section{Scope and checks}
+
+A violation of the seed by itself has no spectral implication.
+In particular the initial defect is not a measurement of a
+mass. The constants are large, and a numerical use of the
+Newton polynomial near cancellation requires certified errors.
+The case of several nearly degenerate eigenvalues includes
+situations where a rank-one criterion cannot pass.
+
+A simple warning about the transverse step comes from
+\[
+ Z(\bx)=d\prod_{i=1}^4(1+q^{x_i})^{V/x_i},
+ \qquad V=\prod_i x_i,\qquad 0<q<1.
+\]
+This is a product of independent chains in each direction
+with an overall multiplicity $d$. For any chosen time the
+transverse factors give a common exponential and the time
+factor has positive integer multiplicities. At $q=1/64$,
+$d=3$, the ratio of the defects at time 3 for spatial sides
+$(6,8,10)$ and $(3,4,5)$ lies between $8.012739$ and
+$8.012740$. The spatial volume ratio of eight would give an
+incorrect upper bound. The exact calculation and checks of
+the interpolation, tails and counting polynomial are in
+\path{checks/ranks}.
+
+For the four-dimensional Yang--Mills problem \cite{clay},
+the missing estimate is an initial spectrum concentration
+such as \eqref{eq:seed} at a bounded physical length, with
+the required parameters on the auxiliary rectangles.
+The trace argument neither constructs the field hierarchy
+nor verifies the moment and phase hypotheses for that theory.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{luscher} M.~L\"uscher,
+Construction of a selfadjoint, strictly positive transfer
+matrix for Euclidean lattice gauge theories,
+\emph{Commun.\ Math.\ Phys.} \textbf{54} (1977), 283--292.
+\bibitem{purity} \emph{A four-dimensional mass-gap criterion
+from two periodic partition functions}, companion draft,
+\path{papers/purity.pdf}.
+\bibitem{products} \emph{A polynomial trace bound at logarithmic time would give
+a mass gap},
+companion draft, \path{papers/products.pdf}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}
