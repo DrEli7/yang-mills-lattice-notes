@@ -1,0 +1,771 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\J}{\mathcal J}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\mathcal O}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Thermal traces and energy counts in weakly coupled Wilson theory}{Wilson traces in large volumes}
+\begin{abstract}
+We propose a uniform asymptotic for the logarithm of the Wilson
+thermal trace after division by the vacuum eigenvalue. The spatial
+period has no upper bound. The error per spatial site at time $t$
+is at most a constant times $t/L+t(\log\beta/\beta)^{1/4}$, where
+$L$ is the spatial period. The estimate displays a finite-volume
+zero-mode factor even when the bare inverse coupling $\beta$ grows
+arbitrarily fast. It gives the free two-polarization coefficient in
+a joint limit and a counting law for thresholds of vanishing energy
+density. The proof uses rectangles up to a full period, a comparison
+of entropies in open boxes, and a trial measure on transverse fields.
+The time range of the asymptotic stays far below a fixed physical
+time under logarithmic running. The physical gap remains open.
+\end{abstract}
+
+\section{Statement and normalization}
+
+Fix a nontrivial compact connected semisimple matrix group $G\subset U(D)$
+of dimension $d$, and count its Lie algebra ideals of simple type
+$\mathfrak{su}(2)$ with multiplicity $s$. Use the matrix norm
+$|X|^2=D^{-1}\Tr X^*X$, its metric volume $\Vol G$, and
+Haar probability on links. Write
+\[
+ v(g)=\tfrac12|g-1|^2,\qquad q(g)=e^{-\beta v(g)},\qquad
+ I_\beta=\int_G q(g)\,\dd g,\qquad
+ D_\beta=\beta^{d/2}(\log\beta)^s .
+\]
+On the periodic $t\times L^3$ lattice put $V=L^3$ and take
+the product of $q$ on the plaquette holonomies, each face
+counted once. Let $Z$ be its integral and put
+\[
+ F(t)=\log(Z/I_\beta^{3tV})=\log\Tr K^t,\qquad
+ \lambda=\norm{K}_{\rm op},\quad T=K/\lambda .
+\]
+Here $B=M Q M$, where $M$ is multiplication by the square root
+of the spatial weight and $Q$ convolves independently by
+$q/I_\beta$ on each spatial link. The transfer is $K=B P=P B$
+with $P$ the gauge average. The kernel of $B$ is strictly positive,
+and the character expansion gives positive semidefiniteness.
+Its simple top eigenfunction is gauge invariant. All lengths are
+integers at least three. See \cite{torons} for the transfer conventions.
+
+For a subgroup $A$ of the center, let $P_A$ project onto the vectors
+fixed by the $A^3$ electric seam shifts. The trivial subgroup gives
+the unrestricted problem. Write
+\[
+ Y_A(t)=\log\Tr(P_A T^t),\qquad
+ N_A(E)=\#\{i:\epsilon_i<E\},\qquad
+ \epsilon_i=-\log\rho_i ,
+\]
+where $\rho_i>0$ are the positive eigenvalues of $T$ on this sector.
+Include the vacuum and multiplicities. Define
+\begin{align*}
+ \omega(k)&=2\operatorname{arsinh}\Big(\sum_{j=1}^3
+                      \sin^2(k_j/2)\Big)^{1/2},&
+ \bar\omega&=\int_{[0,\pi]^3}\omega(k)\frac{\dd^3 k}{\pi^3},\\
+ \J(t)&=\int_{[0,\pi]^3}-\log(1-e^{-t\omega(k)})\frac{\dd^3 k}{\pi^3},&
+ f_t&=-dt\bar\omega+2d\J(t).
+\end{align*}
+
+\newpage
+\begin{theorem}\label{th:main}
+Fix a sufficiently small constant $c_*>0$ and put
+\[
+ b=\min\{L,\lfloor c_* (\beta/\log\beta)^{1/4}\rfloor\}.
+\]
+For all sufficiently large $\beta$, uniformly for $3\le t\le b$,
+\begin{align}
+ F(t)&=\log D_\beta+V f_t+O(tV/b),\label{eq:F}\\
+ \log\lambda&=-dV\bar\omega+O(V/b),\label{eq:vac}\\
+ Y_A(t)&=\log D_\beta+2dV\J(t)+O(tV/b).\label{eq:main}
+\end{align}
+Constants depend only on the fixed matrix group and $c_*$.
+\end{theorem}
+
+\begin{corollary}\label{cor:count}
+Let $b\to\infty$ and put $a_d=\pi^2 d/45$.
+For $t\to\infty$ with $t^4=o(b)$,
+\begin{equation}\label{eq:sb}
+             Y_A(t)-\log D_\beta\sim a_d V/t^3 .
+\end{equation}
+For $E/V\to0$ and $bE/V\to\infty$,
+\begin{equation}\label{eq:mc}
+ \log N_A(E)-\log D_\beta\sim
+           \tfrac43(3a_d)^{1/4} V^{1/4} E^{3/4}.
+\end{equation}
+For all $E>0$ and all sufficiently large $b$ one has
+\begin{equation}\label{eq:upper}
+ \log N_A(E)\le\log D_\beta+C(V b^{-3/4}+E b^{1/4}).
+\end{equation}
+\end{corollary}
+In particular the entropy term in \eqref{eq:mc} is sublinear in
+the spatial volume. The condition $bE/V\to\infty$ forces $E$ to
+grow. The upper bound \eqref{eq:upper} applies at fixed $E$ but
+need not be sharp there.
+
+The free coefficient in \eqref{eq:sb} is familiar from the gluon gas.
+For perturbative lattice thermodynamics see \cite{bkl}. For rigorous
+leading free-energy asymptotics and Gaussian approximation of
+$U(N)$ lattice gauge theory see \cite{chatterjee}. Our question
+concerns the difference after subtraction of the vacuum term,
+uniformly in the spatial period. We make no priority claim.
+
+\section{Wilson rectangles and the probability of a large face}
+
+The next bounds are under the full periodic Wilson probability.
+Neither an open-box measure nor a prescribed exterior is used.
+
+\begin{lemma}\label{lem:rect}
+On a periodic box with arbitrary side lengths at least three, for
+a face $p$ and a coordinate rectangle $R$ of sides $r,u$ in
+its plane, each at most the corresponding period,
+\begin{equation}\label{eq:rec}
+ \E e^{\beta v(U_p)/2}\le C,\qquad
+ \E|U_R-1|^2\le ru\,\E|U_p-1|^2\le C ru/\beta .
+\end{equation}
+The boundary transport uses the full rectangle in the covering
+lattice, also when a pair of opposite sides coincide on the torus.
+\end{lemma}
+\begin{proof}
+Choose one direction of the face as time, of length $n$. The
+single-step operator is as above with the corresponding spatial
+geometry. Change variables on that step from two successive
+spatial fields $x,y$ to $x$ and $g=yx^{-1}$ link by link, after
+trivializing the time links on the step. Omitting the factor $q$
+of the indicated face, the marginal density of its $g_e$ is,
+up to a positive scalar,
+\[
+  f(g_e)=\int \Tr(\mathcal A L_g)\prod_{e'\ne e} q(g_{e'})\,\dd g_{e'},
+            \qquad \mathcal A=M B^{n-1}P M .
+\]
+Here $L_g$ is the unitary left regular action on spatial fields.
+Indeed $\int\mathcal A(x,gx)\,\dd x$ is that trace,
+by factoring through Hilbert--Schmidt kernels. All other time
+gauge integrations reduce to the one $P$. The displayed density
+is nonnegative by the kernels. It is positive definite as a
+function on $G$ as well. The average of $L$ on the other links
+is a positive operator by the positive-type expansion of $q$,
+and it commutes with the action on $e$. Put its square root on
+both sides of the positive trace-class operator $\mathcal A$
+and use the matrix coefficient description of positive type.
+
+Let $B_r$ here denote a metric ball about the identity, for small
+$r>0$. The central convolution
+$\psi_r=\mathbf1_{B_r}*\mathbf1_{B_r}/|B_r|$ is of positive type,
+at most one, supported on $B_{2r}$ and at least a positive constant
+on $B_{r/2}$. The last assertion follows by inserting a ball of
+radius $r/2$ in the intersection, using the bi-invariant metric.
+Since $\psi_r*f$ is positive definite by centrality, it is maximal
+at the identity. Thus
+\[
+       \int_{xB_{r/2}} f\le C\int_{B_{2r}} f
+                       \qquad(x\in G).
+\]
+Take $r=\beta^{-1/2}$. The annulus of distances between $jr$
+and $(j+1)r$ is covered by $C(1+j)^d$ such small balls by packing
+and uniform ball-volume comparison. On $G$, $v$ is comparable
+to the squared distance to the identity. Summing
+$C(1+j)^d e^{-c j^2}$ gives $\int f q^{1/2}\le C\int f q$.
+This proves the first estimate and the one-face bound.
+
+For the rectangle let $F_{ab}$ be multiplication by a matrix
+entry of the straight spatial path of length $r$. Its normalized
+expected trace is
+\begin{equation}\label{eq:strip}
+ W(r,u)=\frac{\sum_{a,b}\Tr(PB^{n-u}F_{ab}^* B^u F_{ab})}
+                       {D\Tr(P B^n)},\qquad 0\le u\le n .
+\end{equation}
+To see the formula, fix temporal gauge on $n-1$ steps and integrate
+the remaining vertex holonomies. The path on the closing copy
+of the initial slice is the original path multiplied by the
+holonomies at its endpoints, one inverted. This gives the
+transport on the two time sides, also for $u=n$, where the $P$
+must be retained. The same argument covers a spatial path
+returning to its starting point.
+
+In a simultaneous eigenbasis of $B,P$ write $\lambda_i$ for
+the eigenvalues of $B$. They are strictly positive, since all
+irreducibles occur in tensor products of the faithful matrix
+representation and its conjugate and $M$ is invertible. Indeed
+their coefficients span a dense algebra by Stone--Weierstrass,
+and the series for $q$ contains every such tensor product with
+positive weight. With $i$ in the range of $P$ and $j$ unrestricted,
+the weights
+\[
+   \frac{\lambda_i^n|\langle j,F_{ab}i\rangle|^2}{D\Tr(PB^n)}
+\]
+over $i,j,a,b$ sum to one. Equation~\eqref{eq:strip} is the
+$u$th moment of $\lambda_j/\lambda_i$. It is real and lies in
+$[0,1]$. Jensen gives $W(r,u)\ge W(r,1)^u$. Interchange the
+two directions for the unit strip to obtain
+$W(r,u)\ge W(1,1)^{ru}$. Apply $1-x^{ru}\le ru(1-x)$.
+\end{proof}
+
+\section{Upper bound with the periodic law}
+
+First consider the range
+\begin{equation}\label{eq:ordinary}
+                        \beta<C_0 L^{32}
+\end{equation}
+for a fixed sufficiently large $C_0$. In this range
+$\log\beta\le C\log b$. Cut each spatial cycle into
+$\lceil L/b\rceil$ consecutive intervals of lengths differing
+by at most one. The lengths lie in $[b/2,b]$. In fact if the
+number of intervals is $p\ge2$, then $L\ge(p-1)b+1$ and
+$\lfloor L/p\rfloor\ge\lceil b/2\rceil$. Denote by $B_0$ the
+number of spatial blocks. Each block $i$ retains the time cycle
+and has $V_i$ spatial vertices, $N_i=tV_i$ vertices in all,
+$E_i$ internal edges and $k_i=E_i-N_i$. There are $B_0\le C V/b^3$
+blocks. The remaining $m$ links cross block interfaces, including
+wraps of a single interval, with $m\le CtV/b$. We have
+\begin{equation}\label{eq:size}
+                        \sum_i k_i+m=3tV .
+\end{equation}
+
+Let $\nu$ be the periodic law, $\nu_i$ its marginal on internal
+links of block $i$, and $S_i$ the sum of $v$ on its internal faces.
+Write $\mathcal H$ for entropy relative to Haar probability
+with sign $\mathcal H(\rho)=-\int \rho\log\rho$. The claim for
+one block is
+\begin{equation}\label{eq:one}
+ \mathcal H(\nu_i)-\beta\E_\nu S_i
+                \le k_i\log I_\beta+V_i f_t+O(N_i/b).
+\end{equation}
+The marginal need not have free boundary conditions.
+
+\subsection{A chart on the high-probability event}
+
+Use the cylinder tree of \cite{cylinder}, with spatial paths
+from the origin of the block increasing the three coordinates
+in order at time zero, followed by nonwrapping time steps.
+After fixing the tree, let the root closing time link be $h$,
+the spatial links $e^{X_s(e)}$, and the closing time links
+$e^{W_x}h$ with $W_o=0$. The variables consist of $k_i$
+free Lie vectors besides $h$ and the tree gauge. Tree fixing
+preserves product Haar measure. Call the block good if
+\[
+                    |U_p-1|\le\zeta=K_0\sqrt{\log\beta/\beta}
+                  \quad\text{for every internal face}.
+\]
+By Lemma~\ref{lem:rect} its failure probability is at most
+$\beta^{-10}$ for large fixed $K_0$, since $N_i\le b^4\le\beta$.
+On the good event
+\begin{equation}\label{eq:inf}
+ \max|X_s(e)|\le C b\zeta,\qquad
+ \max|W_x|\le Cbt\zeta,\qquad
+ \max_{(x,y)}|W_x-W_y|\le C b\zeta .
+\end{equation}
+For the first bound, displace the edge back along time, then
+along spatial direction three and if needed along direction two,
+to the tree. Each move uses a strip of width one. At the base of
+each strip its connecting sides are tree edges. The deviation is
+bounded by the sum of the chords of at most three such rectangles,
+each with long side at most $b$. This argument also covers links
+already in the tree. To compare a closing link with the root
+closing link follow the spatial tree path. On each of its at most
+three straight segments the two transports differ, in chord
+distance, by the deviation of a rectangle of full time length
+$t$ with that segment as base, since the base transport is one.
+The triangle inequality for plaquettes gives the two bounds
+before taking the logarithms. Take $c_*$ small relative to
+$K_0$ so $Cbt\zeta$ is in the chart. The last bound follows
+from the actual closing face and the two spatial link bounds
+by local Lipschitz continuity of the logarithm.
+
+Use $\E_g$ for expectation conditional on this good event for
+the block only. By the same rectangles and Lemma~\ref{lem:rect},
+then the closing face for the differences,
+\begin{equation}\label{eq:second}
+ \E_g |X_s(e)|^2\le C b/\beta,\quad
+ \E_g |W_x|^2\le Cbt/\beta,\quad
+ \E_g |W_x-W_y|^2\le Cb/\beta .
+\end{equation}
+Indeed each good-event integral of a rectangle deviation squared
+is bounded by its unconditional integral, and the good probability
+is at least one half. This is where using the periodic law instead
+of arbitrary exterior data matters.
+
+Write $Q_h$ for half the sum of the squared linearized face
+deviations. For a closing face its linear term is
+\[
+       W_x+\Ad_h X_0(e)-W_y-X_{t-1}(e).
+\]
+For another face take the usual signed sum, with tree variables
+zero. We show
+\begin{equation}\label{eq:err}
+                       \beta\E_g |S_i-Q_h|\le C N_i/b .
+\end{equation}
+On one face write $R_p$ for the actual matrix deviation from one
+minus the linear term. Its effect on the action is at most
+$|U_p-1||R_p|+|R_p|^2/2$. Off the closing step Taylor's theorem
+gives $|R_p|\le C\sum_{e\in p}|X_e|^2$, where the fixed time
+links contribute zero. Hence
+\[
+   \E_g |R_p|\le C b/\beta,\qquad
+   \E_g |R_p|^2\le C b^3\zeta^2/\beta .
+\]
+On a closing face put $D_p=|X_0(e)|+|X_{t-1}(e)|+|W_x-W_y|$.
+As in \cite[Lemma 3.3]{cylinder}, the remainder vanishes
+when the two spatial variables vanish and $W_x=W_y$. Its first
+derivative also vanishes at the origin. Thus
+\[
+       |R_p|\le C (|W_y|+D_p)D_p .
+\]
+By Cauchy--Schwarz, \eqref{eq:second} and $D_p\le C b\zeta$,
+\[
+  \E_g |R_p|\le C b\sqrt t/\beta,\qquad
+  \E_g |R_p|^2\le C b^3 t\zeta^2/\beta .
+\]
+There are $O(N_i/t)$ closing faces. Summing gives a bound
+$C N_i(b\zeta+b^3\zeta^2)$ for the left side of \eqref{eq:err},
+which suffices since $b^2\zeta=O(1)$.
+
+\subsection{The entropy and the interfaces}
+
+For any probability density $\rho$ supported on a set $E$,
+\[
+         \mathcal H(\rho)-\E_\rho H
+                     \le\log\int_E e^{-H}
+\]
+by nonnegativity of relative entropy. Use this on the good part
+with $H=\beta Q_h$. The logarithm of the product Haar density
+relative to $(\Vol G)^{-k_i}$ times coordinate Lebesgue measure
+is bounded above by $C\sum|X|^2+C\sum|W|^2\le C N_i b^2 t\zeta^2$
+on that part, using \eqref{eq:inf}. This is $O(N_i/b)$.
+Extend the Gaussian integral to all coordinates. The determinant
+identity and the mode comparison of \cite[Lemma 2.1 and Corollary
+4.2]{cylinder} give
+\[
+  \log\int_{\rm good} e^{-\beta Q_h}
+       \le k_i\log I_\beta+V_i f_t+C N_i/b .
+\]
+Indeed for fixed $h$ the log determinant contribution is maximal
+at $h=1$ by the explicit eigenangle formula. The remaining $h$
+and tree-gauge measures have mass one. The replacement of
+$(2\pi/\beta)^{d/2}/\Vol G$ by $I_\beta$ costs $O(k_i/\beta)$.
+Only the exact linear algebra and the mode sum from that note
+are used here, without its restriction $b\le\beta^{1/11}$.
+
+The good part therefore satisfies \eqref{eq:one} by
+\eqref{eq:err}. For the bad conditional law use
+$\mathcal H-\beta\E S_i\le0$. Splitting the entropy into
+its two conditional parts adds at most $\log 2$, and removing
+the good probability from its main term costs at most
+$C\beta^{-10}N_i\log\beta$. This proves \eqref{eq:one}.
+
+An interface consists of links perpendicular to a cut at a
+given pair of tangential spatial intervals, indexed by a
+time cycle and a rectangular grid. There are $3B_0$ interfaces.
+Choose a spanning tree on each such index set. Keep the face
+joining the two crossing links at the ends of each tree edge.
+Its two other links are internal. These faces are distinct.
+Conditionally on the internal links, integration from the leaves
+inwards gives $I_\beta$ per retained face and one free link per
+interface. The entropy inequality applied to all crossing links
+conditioned on the internal links therefore bounds their
+conditional entropy minus the expected action times $\beta$
+on all mixed faces by $(m-3B_0)\log I_\beta$. We used
+nonnegativity of the discarded face actions. The entropy of the
+internal links is at most the sum of their block entropies.
+Combining with \eqref{eq:one} gives
+\[
+ \log Z=\mathcal H(\nu)-\beta\E_\nu S
+       \le (3tV-3B_0)\log I_\beta+V f_t+CtV/b .
+\]
+The interface cost $O(B_0\log\beta)$ is absorbed by $CtV/b$ in
+\eqref{eq:ordinary}. This proves the required upper bound.
+
+\section{A lower bound by joining transverse Gaussian fields}
+
+Continue in \eqref{eq:ordinary}. We give the lower bound in a
+different gauge. Let $d_0,d_1$ be the gradient and curl in one
+open spatial block, with time still periodic. For scalar arrays
+let $\Delta_0=d_0^*d_0$ and $\Delta_1=d_1^*d_1+d_0d_0^*$.
+Use counting norms and the product metric. Write $n=N_i$ in
+the present section. The orthogonal complement of the gradients
+in the Lie-valued edge space splits into a $d$-dimensional
+harmonic space $\mathcal Y$ of constant time links and
+$\mathcal B=\operatorname{im}d_1^*$. In orthonormal coordinates
+on $\mathcal Y$, write $Y$ for the harmonic array. Put
+$X=Y+w$ with $w\in\mathcal B$.
+
+\subsection{Uniform Green bounds}
+
+Let $\mu_m=4\sum_j\sin^2(\pi m_j/(2b_j))$ for the spatial side
+lengths $b_j$, $0\le m_j<b_j$, and $r_m=\#\{j:m_j>0\}$.
+As in \cite[Lemma 2.1]{cylinder}, use normalized cosine modes
+on each spatial interval, their differences divided by the
+frequency on its edges, and Fourier modes in time. For
+$\ell=0,\ldots,t-1$ the eigenvalue
+\[
+                  \mu_{\ell m}=4\sin^2(\pi\ell/t)+\mu_m
+\]
+has one scalar vertex mode and $1+r_m$ scalar edge modes
+per index. On these components $d_0$ is multiplication by the
+frequency vector and $d_1$ is exterior multiplication by it,
+so $\Delta_1$ acts as the same scalar. At nonzero frequency
+one edge mode is a gradient and $r_m$ are in the range of
+$d_1^*$. At frequency zero only the time component survives.
+Each vector in the displayed product bases has entries bounded
+by $C/\sqrt n$. Thus the Moore--Penrose inverses satisfy
+\begin{equation}\label{eq:green}
+ \max_x(\Delta_0^+)_{xx}+\max_e(\Delta_1^+)_{ee}
+   \le \frac Cn\sum_{(\ell,m)\ne(0,0)}\frac1{\mu_{\ell m}}\le C .
+\end{equation}
+For $m\ne0$ the shell $\max_j m_j=k$ has $O(k^2)$ indices
+and $\mu_m\ge c k^2/b^2$. The remaining time sum is $O(t^2)$
+and $t\le b$. In particular for a vertex array $u$ vanishing
+at one root $o$,
+\begin{equation}\label{eq:root}
+  \norm u_\infty\le C\norm{d_0u}_2,\qquad
+  \norm u_2\le C\sqrt n\,\norm{d_0u}_2 .
+\end{equation}
+Indeed $u_x-u_o$ is a difference of two evaluations of the
+mean-zero part and each evaluation is bounded by
+\eqref{eq:green} in the gradient norm. Also
+$\norm w_2\le Cb\norm{d_1w}_2$ on $\mathcal B$.
+
+\subsection{A change of variables}
+
+For $g_o=1$ use
+\[
+    (g,X)\longmapsto (g_x e^{X_e}g_y^{-1})_{e=(x,y)}
+              \quad\text{on }\norm X_\infty\le
+                 \delta=K_1\sqrt{\log\beta/\beta}.
+\]
+Take $K_1$ large fixed and $c_*$ small enough, so
+$\delta\sqrt n$ is small uniformly. In translated orthonormal
+coordinates the derivative at $X=0$ is the square map $A_0$
+consisting of the signed rooted gradient and the identity
+on its orthogonal complement. By \eqref{eq:root} each scalar
+row of $A_0^{-1}$ has norm at most $C$, hence
+$\norm{A_0^{-1}}_{\rm HS}\le C\sqrt n$. The differential changes
+in operator norm by $O(\delta)$ by bounded incidence. The
+relative perturbation therefore has Hilbert--Schmidt norm
+at most $C\sqrt n\,\delta<1/2$. Integrating the log determinant
+along the segment from the identity gives an absolute change
+at most $C n\delta$ by trace Cauchy--Schwarz.
+
+For injectivity, if another rooted gauge carries $e^X$ to
+$e^{X'}$ in the chart, neighboring values of that gauge differ
+by distance at most $C\delta$. Every vertex is reached in
+$O(b)$ steps, so its logarithm $u$ is defined with
+$\norm u_\infty\le C b\delta$. As in \cite[Section 4]{growing},
+\[
+ \norm{X'-X+d_0u}_2\le C\big((\norm u_\infty+\delta)\norm{d_0u}_2
+                                      +\delta\norm u_2\big).
+\]
+Project to gradients and apply \eqref{eq:root}. The right side
+is at most $\tfrac12\norm{d_0u}_2$ after choosing $c_*$.
+Thus $u=0$.
+
+\subsection{The internal and boundary costs}
+
+In each block take independent Gaussian coordinates in an
+orthonormal eigenbasis of $d_1^*d_1$ on the complement of
+gradients, with density proportional to
+\[
+          \exp\big(-\tfrac{\beta}{2}
+                      (\norm{d_1w}_2^2+\norm Y_2^2)\big).
+\]
+The harmonic penalty is a convenient restriction in the lower
+bound. By \eqref{eq:green}, each scalar edge component of $X$
+has variance $O(1/\beta)$, since on $\mathcal B$ the covariance
+is bounded by $\beta^{-1}\Delta_1^+$ per color. Thus for
+$K_1$ large the event $\norm X_\infty\le\delta$ has probability
+at least $1/2$ by a union bound. Condition on it separately in
+each block. The conditional second moments remain $O(1/\beta)$.
+On the chart, Taylor expansion and the triangle inequality give
+\[
+  (2S_i)^{1/2}\le \norm{d_1 w}_2+C\delta\norm X_2
+       \le(1+C b\delta)(\norm{d_1 w}_2^2+\norm Y_2^2)^{1/2}.
+\]
+The conditional expectation of the extra exponent is therefore
+$O(n b\delta)=O(n/b)$, since the unconditioned expected
+quadratic exponent is $O(n)$.
+
+The mass factor for one unconditioned Gaussian, including the
+Jacobian at zero and product Haar normalizations, is
+\begin{align}
+ A_i
+ &=a_\beta^{k_i+1}
+   (\det'\Delta_0/n)^{d/2}
+       \prod_{(\ell,m)\ne(0,0)}
+                    \mu_{\ell m}^{-d r_m/2} \nonumber\\
+ &=a_\beta^{k_i+1}n^{-d/2}t^d
+   \prod_{m\ne0}\big(2\cosh(t\omega_m)-2\big)^{-d(r_m-1)/2},
+ \qquad a_\beta=\frac{(2\pi/\beta)^{d/2}}{\Vol G}.
+ \label{eq:Ai}
+\end{align}
+Indeed there are $E_i-(n-1)=k_i+1$ free Lie vectors in total.
+The square of the rooted-gradient volume for one color is the
+root minor $\det'\Delta_0/n$, since the constant unit vector
+spans the nullspace. The time product at $m=0$ omitting zero
+is $t^2$ and the other time products are as in the cylinder
+formula, with $\omega_m=2\operatorname{arsinh}(\sqrt{\mu_m}/2)$.
+The product in \eqref{eq:Ai} has logarithm
+$V_i f_t+O(N_i/b)$ by \cite[Corollary 4.2]{cylinder}.
+
+On each crossing link use $g_x e^\xi g_y^{-1}$ independently,
+where $\xi$ lies in a ball of radius $\beta^{-1/2}$ with the
+normalized restriction of Haar measure in the chart. Each
+such restriction supplies mass at least $c I_\beta$.
+Conditionally on the internal links these gauges are determined,
+so the change of variables is triangular. All $g$ cancel on
+each face up to conjugation. Each mixed face has expected
+action at most $C/\beta$ by the triangle inequality and the
+second moment bounds on at most four links. There are $O(m)$
+such faces. Jensen's inequality for the exponential, under
+the product of these trial laws and independent rooted gauges,
+now gives
+\[
+       \log Z\ge\sum_i\log A_i +m\log I_\beta-CtV/b.
+\]
+This includes the logarithmic Jacobian cost, the probability
+of the restrictions and the two action errors just bounded.
+Use $I_\beta/a_\beta=1+O(\beta^{-1})$, \eqref{eq:size}
+and $B_0\log\beta=O(tV/b)$ to conclude
+$F(t)\ge V f_t-CtV/b$. The omitted $\log D_\beta$ is also
+$O(tV/b)$ in \eqref{eq:ordinary}. This proves
+\eqref{eq:F} in that range.
+
+\section{Small spatial volumes and vacuum subtraction}
+
+Suppose now that $\beta\ge C_0 L^{32}$. Then $b=L$ for
+sufficiently large $\beta$. We have to retain the coefficient
+of $\log\beta$ regardless of how large it is compared to the
+volume. Take one cylinder of spatial side $L$ with the three
+spatial wraps treated as interfaces. Fix the tree as in
+Section 3. Through the space-time origin take the six coordinate
+rectangles of full periods. The four rooted cycle holonomies
+are the root closing time link $h$ and the three spatial wraps
+$g_1,g_2,g_3$ at their respective axis ends. The spatial tree
+contains all nonwrapping links along these three axes.
+
+Allocate $1/L$ of the total action to these rectangles. As in
+\cite[Section 2]{growing}, their boundaries are commutators.
+The product of conjugated face holonomies and Cauchy--Schwarz
+bound each boundary action by $L^2$ times the sum on that
+rectangle. The six sets of faces are disjoint. Write
+$\alpha=(1-1/L)\beta$. In each interface tree keep the spatial
+wrap through the origin as the last free link. Integrating all
+other crossing links as in Section 3, and using the uniform
+upper cylinder estimate \cite[Theorem 1.1]{cylinder} at $\alpha$
+with $h$ fixed, yields
+\[
+ Z\le I_\alpha^{3tV-3}\exp(V f_t+CtV/L)
+               J_G(\beta/L^3),
+\]
+where $J_G(u)$ is the integral of
+$\exp(-u\sum_{i<j}v([g_i,g_j]))$ over four independent Haar
+elements, with $g_4=h$. Here $L\le\alpha^{1/11}$ and the
+cylinder mode sum was compared with its integral as before.
+By \cite[Eq.~(2.1)]{growing},
+\[
+   I_\beta^{-3} J_G(\beta/L^3)\le C L^{3d}D_\beta .
+\]
+Also $|\log(I_\alpha/I_\beta)|\le C/L$ by the one-link
+estimate. Thus $F(t)\le\log D_\beta+V f_t+CtV/L$.
+
+For the reverse bound use \cite[Eq.~(4.1) and Section 5]{growing}.
+With $\mathcal K$ the periodic spatial momenta this gives
+\begin{align*}
+ F(t)\ge {}&\log D_\beta+\tfrac{3d}{2}\log(L/t)
+            -dt\sum_{k\in\mathcal K}\omega(k)\\
+           &{}-2d\sum_{k\in\mathcal K\setminus\{0\}}
+                     \log(1-e^{-t\omega(k)})-C ,
+\end{align*}
+since $tV\le L^4$. The sum of frequencies is $V\bar\omega+O(V/L)$
+by Lipschitz continuity. The second sum with sign reversed
+is $V\J(t)+O(V/L)$. For clarity, scale the frequency variables
+to the unit torus. Outside distance $2\sqrt3/L$ of zero the
+gradient of the positive log term has norm at most $C/|k|$,
+using $t/(e^{t\omega}-1)\le1/\omega$. In cells with distance
+comparable to $j/L$ the oscillation is therefore $O(1/j)$
+on $O(j^2)$ cells. The bounded number of remaining cells and
+their sampled nonzero values cost $O(\log(2L))$ by integrability
+of the logarithm. This proves \eqref{eq:F} in all cases.
+
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+For $b\ge6$ and $r=\lfloor b/2\rfloor$ positivity of the transfer
+spectrum gives
+\[
+    \frac{F(b)-F(r)}{b-r}\le\log\lambda\le F(b)/b .
+\]
+The integral satisfies $\J(t)\le Ct^{-3}$ by $\omega(k)\ge c|k|$.
+The lower bound gives $\log\lambda\ge-dV\bar\omega-CV/b$ in
+both ranges because $\log D_\beta$ cancels. The upper bound
+suffices in \eqref{eq:ordinary}. In the other range apply
+\cite[Lemma 3.1]{growing} with time $b=L$ to get
+$\log\lambda\le-d\sum_{k\in\mathcal K}\omega(k)+C/b$.
+If $b<6$ at large $\beta$ then $L=b$ and the bounds
+$e^{-CV}\le\lambda\le1$ suffice. This proves \eqref{eq:vac}.
+Since $P_A$ is a projection commuting with $T$ and all inserted
+seam traces in its average have positive integral kernels,
+\[
+ |A|^{-3}\Tr T^t\le\Tr(P_A T^t)\le\Tr T^t .
+\]
+The factor costs at most $3\log |Z(G)|$ in the logarithm.
+Subtracting the vacuum term proves \eqref{eq:main}.
+\end{proof}
+
+\section{Thermal and spectral consequences}
+
+The substitution $p=tk$ and the Taylor comparison in
+\cite[Section 6]{cylinder} give
+\[
+   2d\J(t)=\frac{d}{\pi^2 t^3}
+                 \int_0^\infty -x^2\log(1-e^{-x})\,\dd x
+                    +O(t^{-5})=\frac{a_d}{t^3}+O(t^{-5}).
+\]
+Indeed $|t\omega(p/t)-|p||\le C|p|^3/t^2$ and the derivative
+of the log term is bounded along the comparison by
+$C(1+|p|^{-1})e^{-c|p|}$. Integrating the positive exponential
+series gives $2\zeta(4)$ for the radial integral.
+
+\begin{proof}[Proof of Corollary~\ref{cor:count}]
+The relative error on the thermal term in \eqref{eq:main} is
+$O(t^{-2}+t^4/b)$ after subtraction of the explicit zero-mode
+term. This gives \eqref{eq:sb}. The estimate
+$\log N_A(E)\le Y_A(t)+tE$ with $t=\lfloor b^{1/4}\rfloor$
+gives \eqref{eq:upper} for large $b$.
+
+For the sharper asymptotic let $t\to\infty$ with $t^4=o(b)$
+and give level $i$ probability
+$\exp(-t\epsilon_i-Y_A(t))$. Put $S=V/t^3$, so $S\to\infty$
+as $V\ge b^3$. We claim that $X=t^4\epsilon_i/V$ concentrates at
+$3a_d$. For a fixed $0<h<1$ take integers $j$ with $j/t\to h$.
+Then
+\[
+ \frac{1}{S}\log\E_t e^{\pm j\epsilon_i}
+    =\frac{Y_A(t\mp j)-Y_A(t)}S
+    \longrightarrow a_d\big((1\mp h)^{-3}-1\big).
+\]
+Since $j\epsilon_i=(j/t)SX$, the upper and lower tails beyond
+$3a_d\pm\eta$ for fixed $\eta>0$ are bounded by $e^{-c_\eta S}$
+for small fixed $h>0$ by exponential Markov. The cancellation
+of $\log D_\beta$ is exact even if this term is much larger than $S$.
+
+Let $t_*=(3a_d V/E)^{1/4}$. The hypotheses on $E$ imply that
+$t_*\to\infty$ and $t_*^4=o(b)$. Rounding $t_*$ to an integer
+in the upper bound gives
+\[
+ \log N_A(E)-\log D_\beta\le (4a_d+o(1))V/t_*^3 .
+\]
+For the lower bound take $t$ the nearest integer to $(1+\rho)t_*$
+with $\rho>0$ fixed. Choose $0<\eta<3a_d((1+\rho)^4-1)$.
+The concentration interval is then strictly below $E$ for
+large enough indices. Each level there has Boltzmann factor
+at most $\exp(-(3a_d-\eta)S)$. Thus
+\[
+ \log N_A(E)-\log D_\beta\ge (4a_d-\eta+o(1))V/t^3 .
+\]
+Letting $\eta$ and $\rho$ decrease to zero proves \eqref{eq:mc}.
+\end{proof}
+
+\subsection{The order of limits}
+
+At fixed $\beta$ the limit $\phi_\beta(t)=\lim_{L\to\infty}Y_A(t)/V$
+exists and agrees with the excess log partition function of
+\cite{pressure}. One may cut the torus into boxes with an error
+bounded by $C_\beta$ per deleted face, obtaining the thermodynamic
+limits at fixed time and in four dimensions. To identify the
+vacuum density, compare a time cycle of length $u$ with a
+concatenation of many such cycles by reconnecting the closing
+links. Only $O(V)$ faces per junction change. After division by
+the total four-volume and sending the number of cycles to infinity,
+the difference between $F(u)/(uV)$ and $(\log\lambda)/V$ is at
+most $C_\beta/u$ uniformly in $L$. One can now first send $L$
+and then $u$ to infinity. The factors $I_\beta$ cancel and the
+sector projection costs a bounded logarithm.
+
+Consequently, writing $b_\beta=\lfloor c_*(\beta/\log\beta)^{1/4}\rfloor$,
+\begin{equation}\label{eq:phi}
+    \phi_\beta(t)=2d\J(t)+O(t/b_\beta),
+                        \qquad 3\le t\le b_\beta .
+\end{equation}
+In particular $t^3\phi_\beta(t)\to\pi^2d/45$ if $t\to\infty$
+and $t^{16}\log\beta=o(\beta)$. This controls a growing time
+window in lattice units. At $\beta=O(\log(1/a))$ with mesh
+$a\downarrow0$, even $a b_\beta\to0$. The estimate does not
+bound the decay rate as $t\to\infty$ at fixed cutoff. Nor does
+\eqref{eq:upper} supply polynomial growth of the count at
+fixed physical energies. These are essential distinctions for
+the continuum question \cite{clay}.
+
+\subsection{The first lattice corrections}
+
+In the same normalization the expansion of the integral yields
+\begin{equation}\label{eq:higher}
+ \frac{t^3\phi_\beta(t)}{a_d}
+    =1+\frac8{21}x^2+\frac5{21}x^4+\frac{52}{189}x^6
+          +O(t^{-8}+t^4/b_\beta),\qquad x=\pi/t.
+\end{equation}
+The same formula holds for $t^3(Y_A(t)-\log D_\beta)/(a_d V)$
+with $b$ replacing $b_\beta$. To resolve the last displayed
+coefficient one needs $t^{10}=o(b)$ for the finite-volume
+statement. The larger time range in \eqref{eq:sb} resolves
+only the leading term.
+
+To compute the coefficients set $p_i=2\sin(k_i/2)$,
+$p=r u$ with $u$ on the unit sphere, and
+$y=\omega(k)=2\operatorname{arsinh}(r/2)$. Away from $y=0$
+the log integral is exponentially small in $t$ after a fixed
+neighborhood of zero is removed. Near zero all directions in the
+positive octant are present. By evenness, the angular average
+equals the uniform sphere average, denoted by brackets. Thus the
+radial density multiplying $-\log(1-e^{-ty})$ in $2d\J(t)$,
+apart from $d/\pi^2$, is
+\[
+    4\sinh^2(y/2)\cosh(y/2)
+       \left\langle\prod_{i=1}^3
+             (1-u_i^2\sinh^2(y/2))^{-1/2}\right\rangle .
+\]
+For nonnegative $j_i$ the average of $\prod u_i^{2j_i}$ is
+$\prod_i(2j_i-1)!!/(2\sum_i j_i+1)!!$, with $(-1)!!=1$,
+by taking moments of an isotropic Gaussian and separating its
+radius. The angular factor has coefficients
+$1,1/2,11/40,281/1680$ in powers zero through three of
+$\sinh^2(y/2)$. Expand the full density through $y^8$ using
+the binomial series. Each term $y^{2j+2}$ integrates against
+the log factor on the positive ray to
+$(2j+2)!\zeta(2j+4)t^{-2j-3}$. Extending these monomial
+integrals costs exponentially little. The analytic remainder
+$O(y^{10})$ contributes $O(t^{-11})$. This gives
+\eqref{eq:higher} by \eqref{eq:phi}.
+
+The tests in \path{checks/thermal} include a finite nonabelian
+model with a closing gauge integral, interface trees, rooted
+Green matrices, the expansion coefficients, direct quadrature
+of the dispersion integral and a finite example of exponential
+tilting. They do not test the full uniform asymptotic.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{bkl} B.~Beinlich, F.~Karsch and E.~Laermann,
+\href{https://arxiv.org/abs/hep-lat/9510031}{Improved actions for QCD
+thermodynamics on the lattice}.
+\bibitem{chatterjee} S.~Chatterjee,
+\href{https://arxiv.org/abs/1602.01222}{The leading term of the
+Yang--Mills free energy}.
+\bibitem{cylinder} \emph{A uniform Wilson integral on an open spatial
+box with periodic time}, \path{notes/cylinder.tex}.
+\bibitem{growing} \emph{Many neutral Wilson levels in shrinking
+lattice energy windows}, \path{notes/growing.tex}.
+\bibitem{pressure} \emph{Thermal pressure and the local transfer gap
+in Wilson lattice gauge theory}, \path{notes/pressure.tex}.
+\bibitem{torons} \emph{A weak-coupling counting law for the Wilson
+transfer spectrum on a fixed torus}, \path{notes/torons.tex}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills theory},
+Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

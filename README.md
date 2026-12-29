@@ -16,6 +16,8 @@ A [one-torus version](papers/cuts.pdf) asks about two spatial layers half a peri
 
 Another route uses the [thermal pressure in infinite space](papers/pressure.pdf). Exponential decay of the excess pressure as the time period grows would give a local transfer gap without a finite-torus purity test. This argument first takes the spatial volume to infinity. Its physical application requires a pressure estimate along the cutoff trajectory and control of that order of limits.
 
+The [weak-coupling thermal estimate](papers/thermal.pdf) allows the spatial side to grow without an upper limit. The proposed error in the log trace per site after separating an explicit zero-mode factor is $O(t/L+t(\log\beta/\beta)^{1/4})$. It recovers the free coefficient in a joint limit. The error is too large at long physical times for the gap criterion above.
+
 The [fixed-torus counting law](papers/torons.pdf) asks how many energies lie below a fixed positive threshold in lattice units as $\beta\to\infty$. For a compact connected semisimple group of dimension $d$ the proposed scale is $\beta^{d/2}(\log\beta)^s$, where $s$ counts the simple Lie algebra factors of type $\mathfrak{su}(2)$. A [momentum refinement](papers/momentum.pdf) also determines the limiting edge at fixed spatial momentum and electric character. Both calculations keep the number of lattice sites fixed.
 
 For the unconditional lattice results, start with [reflection positivity](papers/slab.pdf), [the energy and momentum spectrum](papers/shell.pdf), or [the count of low levels](papers/sharper.pdf). The [Coulomb estimate](papers/coulomb.pdf) concerns external sources. Its leading term does not fix the lowest energy of a local excitation.
@@ -58,6 +60,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [Thermal traces at weak coupling](papers/thermal.pdf) | For arbitrary spatial periods, a two-sided estimate separates the zero-mode factor from the free thermal contribution. It gives a counting asymptotic at small energy density, and $t^3\phi_\beta(t)\to\pi^2 d/45$ if $t\to\infty$ with $t^{16}\log\beta=o(\beta)$. This is a short physical time window under logarithmic running. | [TeX](notes/thermal.tex) · [checks](checks/thermal) |
 | [A shrinking energy window on growing boxes](papers/growing.pdf) | For $\beta\ge C L^{64}$ the proposed lower bound below $C'/L^2$ is $c\beta^{d/2}(\log\beta)^s L^{-6d}$. It includes the sector invariant under all electric center shifts. This range excludes logarithmic running. | [TeX](notes/growing.tex) · [checks](checks/growing) |
 | [Open spatial boxes with a time holonomy](papers/cylinder.pdf) | A uniform Gaussian formula for the integral with one time holonomy fixed, including its dependence on the adjoint action. The log error tends to zero for $3\le t\le b\le\beta^{1/11}$ and spatial sides between $b/2$ and $b$. | [TeX](notes/cylinder.tex) · [checks](checks/cylinder) |
 | [Counting energies on a fixed torus](papers/torons.pdf) | At weak coupling the count divided by $\beta^{d/2}(\log\beta)^s$ tends to an explicit sum of shifted powers. Each electric character takes an equal share. This excludes bounded lattice test lengths even after summing all center twists. | [TeX](notes/torons.tex) · [checks](checks/torons) |
