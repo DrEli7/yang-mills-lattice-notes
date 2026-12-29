@@ -1,0 +1,840 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ep}{\varepsilon}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{The Wilson vacuum energy and the cost of doubling a spatial cube}{Wilson vacuum energy}
+\begin{abstract}
+We propose upper and lower bounds on the leading
+weak-coupling vacuum energy of a periodic Wilson transfer
+operator, uniform in the spatial side $L$. The absolute error
+per site in the log eigenvalue is $O(\beta^{-1/3})$.
+The upper bound uses a reversible path with the ground
+state as stationary density after squaring, a nonlinear
+change of variables and a truncated heat integral for the
+covariant curl. The lower bound uses a Gaussian trial
+vector on a compressed coordinate chart. For
+$L^{12}=o(\beta)$, the vacuum pressure drop on
+doubling, multiplied by $L^4$, converges to an explicit
+positive constant times the group dimension. This is an
+ultraviolet obstruction to a summability test. It gives no
+physical mass bound at logarithmic running.
+\end{abstract}
+
+\section{Normalization and result}
+
+Let $G\subset U(D)$ be a nontrivial compact connected
+semisimple matrix group, $d=\dim G$. Use the real matrix
+inner product with $|X|^2=D^{-1}\Tr X^*X$, its metric
+volume $\vol G$, and Haar probability. Write
+\[
+       v(g)=\tfrac12 |g-I|^2,\qquad
+       I_\beta=\int_G e^{-\beta v(g)}\,\dd g .
+\]
+The spatial torus has side $L\ge3$, $V=L^3$ vertices and
+$3V$ positively oriented links. Let $S(x)=\sum_p v(U_p(x))$
+sum the spatial plaquettes once. On the space of spatial
+fields take the operator with kernel
+\[
+ B(x,y)=I_\beta^{-3V}
+ \exp\left[-\beta\left(\frac{S(x)+S(y)}2+
+                      \sum_e v(y_e x_e^{-1})\right)\right].
+\]
+It commutes with vertex gauge transformations. It is
+positive semidefinite by the positive character expansion of
+the step kernel and has a strictly positive continuous
+kernel. Thus the largest eigenvalue $\lambda_L$ is simple,
+with a positive gauge-invariant unit eigenfunction $\psi$.
+Indeed a maximizing vector can be replaced by its modulus,
+with strict improvement if its phase is nonconstant on its
+support. The eigenvalue equation gives continuity and
+strict positivity, and orthogonality excludes a second
+top vector. Consequently $\lambda_L$ is also the top
+eigenvalue of $BP$ for the gauge projection $P$.
+The factor $I_\beta^{-3V}$ adds a constant to the pressure
+per site and cancels in pressure differences.
+
+Let $\mathcal K_L=(2\pi/L)\{0,\ldots,L-1\}^3$ and
+\[
+  \omega(k)=2\operatorname{arsinh}
+      \sqrt{\sum_{i=1}^3\sin^2(k_i/2)},\qquad
+  p_0(L)=V^{-1}\log\lambda_L,\qquad
+  \eta_\beta=\beta^{-1/3}.
+\]
+\begin{theorem}\label{th:vac}
+For all sufficiently large $\beta$ and all $L\ge3$,
+\begin{equation}\label{eq:vac}
+ -C\beta^{-1/3}
+     \le p_0(L)+\frac{d}{V}\sum_{k\in\mathcal K_L}\omega(k)
+     \le C\eta_\beta .
+\end{equation}
+The constants depend only on the matrix group.
+\end{theorem}
+
+\begin{theorem}\label{th:cas}
+Along sequences $L,\beta\to\infty$ with $L^4\eta_\beta\to0$,
+\begin{equation}\label{eq:cas}
+ \delta_L=L^4[p_0(L)-p_0(2L)]\longrightarrow
+     \frac{15d}{16\pi^2}
+         \sum_{u\in\Z^3\setminus\{0\}}\frac1{|u|^4}
+                   =1.57038\ldots\, d .
+\end{equation}
+\end{theorem}
+
+In \cite{screw} the sum of these nonnegative drops over
+successive doublings at \emph{fixed} bare parameters tests
+for a gap and an exponentially small thermal tail above a
+finite low band. The present theorem describes many early
+terms as the parameters vary. For example for fixed
+$0<\alpha_1<\alpha_2<1/12$ every dyadic length between
+$\beta^{\alpha_1}$ and $\beta^{\alpha_2}$ contributes the
+constant in \eqref{eq:cas} up to a uniform $o(1)$. This is
+consistent with convergence at any one fixed $\beta$.
+The small-volume walk comparison of \cite{growing} and
+the bulk estimates in \cite{thermal} motivate the precision
+needed here. In particular, an error of order $1/L$ per
+site would conceal \eqref{eq:cas}.
+
+\section{A variational lower bound}\label{sec:lower}
+
+We use a chart without a boundary in the trial coordinates.
+For $X\in\g$ set
+\[
+    u(X)=X(1+c|X|^2)^{-1/2},\qquad \Phi(X)=\exp u(X)
+\]
+with $c$ large enough that the closed image of $u$ is
+inside a regular exponential chart. Write the Haar density
+in coordinates $x=\Phi(W/\sqrt\beta)$ as
+$\beta^{-d/2}(\vol G)^{-1}J(W/\sqrt\beta)\,\dd W$.
+The radial determinant is $(1+c|X|^2)^{-(d+2)/2}$.
+The exponential Jacobian is smooth, positive and even on
+the closed ball. Hence
+\[
+  |\log J(X)|\le C |X|^2,\qquad
+  I_\beta=(2\pi/\beta)^{d/2}(\vol G)^{-1}(1+O(1/\beta)).
+\]
+The latter follows by the even Taylor expansion
+$v(\exp X)=|X|^2/2+O(|X|^4)$ and a Gaussian bound outside
+a smaller ball.
+
+Let $D_0$ be the ordinary spatial curl on Lie algebra
+link arrays. For $\mu>0$ take
+$H=D_0^*D_0+\mu^2 I$. The real Gaussian kernel
+\begin{equation}\label{eq:osc}
+ (2\pi)^{-3dV/2}\exp\left[-\tfrac12\norm{W-W'}^2
+         -\tfrac14\big(\langle W,HW\rangle
+                          +\langle W',HW'\rangle\big)\right]
+\end{equation}
+has a positive product eigenvector $\varphi$ of norm one.
+In each real mode with $H$ eigenvalue $\nu$, put
+$\Omega=2\operatorname{arsinh}(\sqrt\nu/2)$. The factor
+in $\varphi$ is proportional to
+$\exp(-x^2\sinh(\Omega)/2)$, with eigenvalue
+$\exp(-\Omega/2)$ by one Gaussian integral.
+At $\mu=0$ the curl square has two eigenvalues
+$4\sum_i\sin^2(k_i/2)$ and one zero per color and momentum,
+including the zero momentum with three zeros. This follows
+from the Fourier symbol of the exterior difference.
+As adding $\mu^2$ increases each frequency by at most
+$\mu$, the product eigenvalue $\lambda_{\rm G}$ satisfies
+\[
+          \log\lambda_{\rm G}\ge
+              -d\sum_k\omega(k)-\tfrac32 dV\mu .
+\]
+
+Use $\varphi$ in the chart on every link, dividing by
+the square root of the coordinate density and extending
+by zero outside. This is a unit vector for $B$.
+Divide the integrand of its Rayleigh quotient by the
+corresponding integrand in \eqref{eq:osc} with the same
+two endpoint factors $\varphi$. The latter integrand
+divided by $\lambda_{\rm G}$ is a centered Gaussian
+probability, with both marginals $\varphi^2$. For
+$0<\mu\le1$ every individual component at either end
+has variance at most $C/\mu$.
+
+For each step or plaquette term, Taylor expansion in
+its finitely many coordinates gives the quadratic action
+at $\mu=0$, a homogeneous cubic correction times
+$\beta^{-1/2}$ and a remainder bounded by
+$C\beta^{-1}\sum |W_e|^4$ over those coordinates, including
+the other endpoint where needed. The bound is global:
+the chart has bounded derivatives through order four and
+the matrix products have fixed length. The quadratic part
+uses $\dd\Phi(0)=I$. The cubic polynomial integrates to
+zero by simultaneous sign reversal. The artificial mass
+in the denominator improves the log ratio. The two
+half-density Jacobians cost at most $CV/(\beta\mu)$
+in expectation, and the normalization costs $CV/\beta$.
+Jensen's inequality for the ratio therefore gives
+\[
+          \log\lambda_L\ge\log\lambda_{\rm G}
+                                      -CV/(\beta\mu^2).
+\]
+Choose $\mu=\beta^{-1/3}$. Gauge invariance of the trial
+vector was unnecessary since the top eigenfunction of
+$B$ already lies in the range of $P$.
+
+\section{Stationary paths instead of worst starting fields}
+
+Let $x_0,\ldots,x_m$ be the stationary reversible chain
+with marginal $\psi^2\dd x$ and transition
+\[
+       P_\psi(x,\dd y)
+        =B(x,y)\frac{\psi(y)}{\lambda_L\psi(x)}\,\dd y.
+\]
+Let $\mathcal H$ be the sum of the $m$ step actions and
+the spatial actions with time weights
+$a_0=a_m=1/2$, $a_j=1$ for $0<j<m$. For any comparison
+action $Q$ along the path, conditioning on $x_0$ gives
+\begin{equation}\label{eq:ent}
+ m\log\lambda_L\le
+  \E[Q-\beta\mathcal H]+
+  \E\log\left(I_\beta^{-3Vm}
+       \int e^{-Q}\,\dd x_1\cdots\dd x_m\right).
+\end{equation}
+Indeed in the conditional density multiply by
+$\exp(\beta\mathcal H-Q)\psi(x_0)/\psi(x_m)$ and use
+Jensen's inequality. The logs of the two eigenfunctions
+cancel by stationarity. All operations here are for fixed
+finite parameters, with $\psi$ bounded above and away
+from zero.
+
+\subsection{Moments of a temporal displacement}
+
+Uniformly for every spatial face and every step link, the
+following bound holds for $p\ge2$:
+\begin{equation}\label{eq:local}
+   \norm{|U_p(x_j)-I|}_{L^p}
+     +\norm{|x_{j,e}-x_{j-1,e}|}_{L^p}
+                       \le C\sqrt{p/\beta}.
+\end{equation}
+In the first term the subscript on $U$ stands for a face.
+To see the bound, take the time length to infinity on
+periodic Wilson tori at fixed $L,\beta$. The exponential
+one-face bound in \cite[Lemma 2.1]{thermal} is uniform
+in all lengths. For a spatial face, the periodic trace
+normalized to a probability converges to the $\psi^2$
+reading by the simple top eigenvalue. For a time face,
+fix temporal gauge on the designated step, keeping the
+closing gauge average elsewhere. In the trace replace the
+one step kernel by that kernel times the function of
+$y_e x_e^{-1}$ for the face. The complementary powers
+with the gauge projection converge after normalization to
+the projection on $\psi$ in trace norm, since $B$ is
+Hilbert--Schmidt with strictly dominant top eigenvalue.
+This gives the joint law at the two ends of one step.
+The exponential bound implies \eqref{eq:local} by elementary
+integration.
+
+For each spatial link take $W_{j,e}$ to be $\sqrt\beta$
+times a shortest Lie algebra logarithm of
+$x_{j,e}x_{0,e}^{-1}$. Use $W_0=0$. In these coordinates
+Haar probability is bounded above by
+$\beta^{-d/2}(\vol G)^{-1}\dd W$.
+Indeed a minimizing geodesic for the bi-invariant metric is
+a one-parameter subgroup, so shortest logarithms exist and
+have length bounded by the diameter. For a measurable
+choice one may discard the Haar-null set of critical
+values of the exponential, use countably many inverse
+charts on the regular part, and choose a shortest preimage
+with ties settled by chart order. The left-translated
+differential of the exponential averages orthogonal adjoint
+maps, so its Jacobian is at most one. Integrating on the
+selected chart pieces proves the assertion. The distance
+to the identity is bounded by a constant times the matrix
+chord length, by compactness and the local chart.
+
+We need the following displacement estimate
+\begin{equation}\label{eq:disp}
+            \norm{|W_{j,e}|}_{L^p}\le C p\sqrt j,\qquad p\ge2.
+\end{equation}
+Let $f(x)$ be the matrix of the link $e$, viewed in a
+real Hilbert space, and abbreviate $P_\psi$ by $P'$.
+The forward and backward martingale differences
+\[
+ D_i=f(x_i)-P'f(x_{i-1}),\qquad
+ D'_i=f(x_{i-1})-P'f(x_i)
+\]
+have $L^p$ norms at most $2C\sqrt{p/\beta}$ by conditional
+Jensen and reversibility. If $S$ is a preceding sum and
+$D$ a martingale difference, one has
+\[
+         \norm{S+D}_{L^p}^2\le
+           \norm S_{L^p}^2+(p-1)\norm D_{L^p}^2 .
+\]
+For completeness differentiate
+$(\E(|S+tD|^2+\epsilon^2)^{p/2})^{2/p}$ twice. Its first
+derivative at zero vanishes by conditioning. The term
+from differentiating the outer power twice is nonpositive,
+and the remaining second derivative is at most
+$2(p-1)\norm D_{L^p}^2$ by H\"older. Integrate and let
+$\epsilon\downarrow0$. Now $\sum_{i=1}^j(D_i-D'_i)$ is
+the endpoint difference of $(I+P')f$. The remaining
+endpoint terms for $(I-P')f$ have norms at most
+$C\sqrt{p/\beta}$. Adding and dividing by two gives
+\eqref{eq:disp} after passage to the scaled logarithm.
+
+
+In particular
+\begin{equation}\label{eq:max}
+       \E\max_{0\le j\le m}|W_{j,e}|^4\le C m^2 .
+\end{equation}
+Here are details to avoid a loss from the number of times.
+Enlarge $m$ to the next power of two, extending the
+stationary chain. At dyadic block length $\ell$ the
+$L^4$ norm of the maximum of the endpoint differences
+of $f$ on the disjoint blocks is at most
+$C(2m/\ell)^{1/4}\sqrt{\ell/\beta}$, by the preceding
+increment bound and stationarity. Every prefix is a
+union of at most one aligned block of each length.
+Sum the geometric bounds over lengths, then use the
+distance comparison for the shortest logarithm.
+This proves \eqref{eq:max}.
+
+\section{A nonlinear change of path variables}\label{sec:change}
+
+Put $m=\lfloor\beta^{1/3}\rfloor$ and $x=x_0$.
+We use a single positive integer per spatial link for
+the entire path,
+\[
+    l_e=1+\left\lfloor\max_{0\le j\le m}|W_{j,e}|/\sqrt m
+                                                        \right\rfloor .
+\]
+For a spatial plaquette $p$ define
+\[
+ \delta_p=|U_p(x)-I|,\qquad
+ H_p=1+\sqrt{\beta/m}\,\delta_p+\sum_{e\in\partial p}l_e,
+                 \qquad b_e=\sum_{p\ni e} H_p .
+\]
+By \eqref{eq:local} and \eqref{eq:max},
+$\E b_e^4\le C$ uniformly in $e,m,V$. We first work
+at fixed $x$ and fixed labels $l=(l_e)$ on the entire
+real path space. Each labeled integral will later be
+extended from its own region to that space.
+
+Let $R_i$ be the forward shift on a vertex array followed
+by adjoint transport back by the $i$-link of $x$.
+Put $\nabla_i=R_i-I$,
+$G_x u=(\nabla_i u)_{i=1}^3$ and
+$(D_x W)_{ij}=\nabla_i W_j-\nabla_j W_i$, with the
+indices here indicating spatial directions. Introduce a
+positive diagonal matrix $M$ on links with entries
+$K b_e/m$ repeated in each color, for a fixed sufficiently
+large constant $K$. Define the injective operator
+\begin{equation}\label{eq:A}
+ A W=\big((W_j-W_{j-1})_{j=1}^m,\,
+             (\sqrt{a_j}D_x W_j)_{j=1}^m,\,
+             (\sqrt{a_j}M W_j)_{j=1}^m\big).
+\end{equation}
+Its second and third parts are called the spatial rows
+and auxiliary rows, respectively. Write
+$G_A=A^*A$, $A^+=G_A^{-1}A^*$ and $\Pi=A A^+$.
+Use $A_0$ for the operator with the auxiliary rows omitted.
+
+\subsection{A bounded derivative for the nonlinear part}
+
+Let $\pi$ denote the real orthogonal projection from
+matrices to $\g$. Put
+\[
+ f_p=\sqrt\beta\,\pi(U_p(x)-I),\qquad
+ \mathcal F_p(W)=\sqrt\beta\,\pi\big(U_p(e^{W/\sqrt\beta}x)-I\big)
+\]
+at a single time, with exponentiation link by link.
+Define the local remainder
+$N_p(W)=\mathcal F_p(W)-f_p-(D_x W)_p$.
+For the four incident link
+variables $W_{\partial p}$, one has
+\begin{equation}\label{eq:localder}
+    \norm{N'_p(W)}_{\rm op}\le
+        C\left(\delta_p+|W_{\partial p}|/\sqrt\beta\right).
+\end{equation}
+At zero, differentiate the four-link product, moving
+the four variations to the base by adjoint transport.
+Replacing the transport around the plaquette by the
+identity costs at most $C\delta_p$ for each variation,
+and leaves the displayed covariant curl. Projection is
+contractive and fixes this curl. The second derivatives
+are bounded by $C/\sqrt\beta$ since the differential
+formulas for a unitary exponential integrate products
+of unitaries and variations. This proves \eqref{eq:localder}.
+
+Multiply $N_p$ by a smooth radial cutoff equal to one
+when $|W_{\partial p}|\le\sqrt m H_p$ and zero for
+$|W_{\partial p}|\ge2\sqrt m H_p$, with derivative at
+most $C/(\sqrt m H_p)$. Denote the result by
+$\widetilde N_p$. Since $N_p(0)=0$,
+\eqref{eq:localder} gives the uniform derivative bound
+$C H_p/m$. Place the corrections at time $j$, multiplied
+by $\sqrt{a_j}$, into the spatial rows of $\mathcal N(W)$,
+setting its other rows to zero. Let $b$ have spatial
+components $\sqrt{a_j} f_p$ and all other rows zero.
+This array is distinct from the positive link weights
+$b_e$. By bounded incidence, for every variation $U$,
+\begin{equation}\label{eq:lips}
+ \norm{\mathcal N'(W)U}^2
+   \le C\sum_{j,e} a_j b_e^2 |U_{j,e}|^2/m^2
+   \le \tfrac14 \norm{A U}^2
+\end{equation}
+by the choice of $K$.
+
+Let $Q_l^0=\tfrac12\norm{AW+b+\mathcal N(W)}^2$.
+On the actual stationary paths, using their own labels,
+\begin{equation}\label{eq:error}
+                  \E[Q_l^0-\beta\mathcal H]\le C V .
+\end{equation}
+Indeed in their labeled region the cutoffs are all one.
+For the spatial rows $|\mathcal F_p(W_j)|^2\le
+2\beta v(U_p(x_j))$, and the starting spatial term is
+omitted. The expected auxiliary cost is at most
+\[
+ \frac C{m^2}\sum_{j,e}
+     (\E b_e^4)^{1/2}(\E|W_{j,e}|^4)^{1/2}\le C V .
+\]
+For each step let $u=|W_{j,e}|+|W_{j-1,e}|$.
+If $u\le c_1\sqrt\beta$ for sufficiently small fixed
+$c_1$, the derivative of the exponential differs from
+its value at zero by $O(u/\sqrt\beta)$ between the
+two arguments. The matrix chord therefore gives
+\[
+ \tfrac12|W_{j,e}-W_{j-1,e}|^2
+       \le (1+C u/\sqrt\beta)\,\beta v(x_{j,e}x_{j-1,e}^{-1}).
+\]
+The expected excess is at most $C\sqrt{m/\beta}\le C/m$
+by Cauchy--Schwarz, \eqref{eq:local} and \eqref{eq:disp}.
+The exceptional step has probability at most
+$C m^3/\beta^3$ by \eqref{eq:disp} with exponent six.
+There the squared difference is bounded by $C\beta$
+by compactness. Summation proves \eqref{eq:error}.
+
+\subsection{The determinant of the change of variables}
+
+At fixed $x,l$ define
+\[
+              Y(W)=W+A^+\mathcal N(W).
+\]
+The perturbation has Lipschitz constant at most $1/2$
+in the norm $\norm{A\,\cdot}$ by \eqref{eq:lips}.
+The map has a global smooth inverse by contraction and
+the inverse function theorem. Orthogonal projection gives
+\[
+             Q_l^0\ge\tfrac12\norm{A Y(W)+\Pi b}^2.
+\]
+We claim that uniformly over the entire real path space
+\begin{equation}\label{eq:Jac}
+                |\log\det Y'(W)|\le C\sum_e b_e^2 .
+\end{equation}
+For this estimate a dimension times operator norm bound
+would incorrectly charge the number of time steps.
+
+Put $E=G_A^{-1/2}A^*\mathcal N'G_A^{-1/2}$. Then $Y'$ is
+similar to $I+E$ and $\norm E_{\rm op}\le1/2$.
+Expansion of the log determinant gives
+\[
+       |\log\det Y'|\le|\Tr E|+C\norm E_{\rm HS}^2 .
+\]
+Let $T$ be the $m$ by $m$ temporal difference with fixed
+zero initial value, $P_a=\operatorname{diag}(a_1,\ldots,a_m)$
+and $H=D_x^*D_x+M^2$. For the second term, use
+$G_A\ge T^*T\otimes I$ and the diagonal entries $j$ of
+$(T^*T)^{-1}$, since $T^{-1}$ is prefix summation.
+By \eqref{eq:lips},
+\[
+ \norm E_{\rm HS}^2\le\Tr(G_A^{-1}(\mathcal N')^*\mathcal N')
+              \le \frac C{m^2}\sum_{j,e} j a_j b_e^2
+              \le C\sum_e b_e^2 .
+\]
+
+The first term requires only diagonal time blocks of
+$L_A=G_A^{-1}(P_a^{1/2}\otimes D_x^*)$, since the spatial
+part of $\mathcal N'$ is block diagonal in time. For
+$H_t=P_a^{-1/2}T^*T P_a^{-1/2}$ one has
+\[
+ L_A=(P_a^{-1/2}\otimes I)
+          (H_t\otimes I+I\otimes H)^{-1}
+          (I\otimes D_x^*).
+\]
+The orthonormal eigenvectors and eigenvalues of $H_t$ are
+\[
+ \theta_j=\frac{(2j-1)\pi}{2m},\qquad
+ u_j(i)=\sqrt{2a_i/m}\sin(i\theta_j),\qquad
+ s_j=2-2\cos\theta_j,\quad 1\le j\le m .
+\]
+Indeed the final difference equation gives
+$\cos(m\theta_j)=0$ and the weighted squared sine sum
+is $m/2$ by summation of the geometric series. Therefore
+\[
+       (L_A)_{ii}=a_i^{-1/2}\sum_{j=1}^m
+                 |u_j(i)|^2(s_j+H)^{-1}D_x^* .
+\]
+For $h>0$ the scalar identity
+\begin{equation}\label{eq:cheb}
+        \prod_{j=1}^m(1+h/s_j)
+              =\cosh(m\operatorname{arcosh}(1+h/2))
+\end{equation}
+holds because both polynomials have roots $-s_j$ and
+value one at zero. By logarithmic differentiation,
+\[
+   \sum_{j=1}^m\frac{\sqrt h}{s_j+h}
+       =\frac{m\tanh(m\operatorname{arcosh}(1+h/2))}
+                    {\sqrt{4+h}}\le m/2 .
+\]
+Apply this to $H$ after factoring $D_x^*$ as
+$H^{1/2}(H^{-1/2}D_x^*)$. The last factor has norm at
+most one. Thus $\norm{(L_A)_{ii}}_{\rm op}\le\sqrt{a_i}$
+without any commutation of $D_x^*D_x$ and $M^2$.
+At time $i$, the spatial derivative block has trace norm
+at most $C\sum_e b_e/m$, by summing the Euclidean column
+norms in \eqref{eq:lips}. Pair these with the diagonal
+blocks of $L_A$ and use cyclicity to get
+$|\Tr E|\le C\sum_e b_e$. Since $b_e\ge1$, this proves
+\eqref{eq:Jac}.
+
+\subsection{Summing over the labels}
+
+Take $\pi_l=\prod_e 2^{-l_e}$, a probability on all
+positive integer label arrays. In \eqref{eq:ent} take
+the piecewise action
+\[
+          Q=Q_l^0+C_2\sum_e b_e^2-\log\pi_l
+\]
+with $C_2$ at least the constant in \eqref{eq:Jac}.
+The expected cost of both extra terms is $O(V)$.
+At fixed $x$, split the integral according to labels.
+Apply the Haar density bound of Section~3 and extend
+each integral with its fixed coefficients to all real
+paths. Use $Y(W)$ there. Its inverse Jacobian is bounded
+by $\exp(C_2\sum_e b_e^2)$, which is absorbed by the
+extra term in $Q$. The projected constant $\Pi b$ lies
+in the range of $A$, so a translation removes it in the
+Gaussian integral. After multiplication by $I_\beta^{-3Vm}$
+the contribution is at most
+\[
+    \pi_l e^{CmV/\beta}\det(G_A)^{-1/2}
+        \le\pi_l e^{CmV/\beta}\det(A_0^*A_0)^{-1/2}.
+\]
+This uses the one-link normalization from Section~2
+and monotonicity of the determinant. There is no
+derivative across label boundaries. The extension and
+change of variables are done separately for each label.
+Summing and applying \eqref{eq:ent} and \eqref{eq:error}
+gives
+\begin{align}
+ m\log\lambda_L&\le -\tfrac12\E\log\det(A_0^*A_0)+C V ,
+                                                   \label{eq:det}\\
+ \det(A_0^*A_0)&=\prod_{j=1}^m\det(I+s_j^{-1}D_x^*D_x).
+                                                   \nonumber
+\end{align}
+The identity follows from the temporal diagonalization
+with the auxiliary term set to zero and $\det T=1$.
+
+\section{Comparison with the free spatial determinant}
+
+Write $\Delta_x=G_x^*G_x$, and use $\Delta$ for the
+scalar positive lattice Laplacian with trivial transport.
+On spatial cubes we claim, uniformly for $0<c\le C m^2$,
+\begin{equation}\label{eq:mag}
+  \E\log\det(I+cD_x^*D_x)
+  \ge 2d\log\det(I+c\Delta)-
+                   C V\big(\beta^{-1/2}\log^3\beta+\beta^{-2}\big).
+\end{equation}
+A direct perturbation bound with a factor $c$ for every
+mode would be too costly at small temporal frequencies.
+We truncate a heat integral before perturbing.
+
+Set $H_x=D_x^*D_x+G_xG_x^*$ and
+$D=\Delta_x\otimes I_3$ in this section. There is a
+positive diagonal matrix $M_x$ with
+\begin{equation}\label{eq:comm}
+             -M_x\le H_x-D\le M_x,\qquad
+        \norm{M_x}_{\rm op}\le C,\qquad
+             \E\Tr M_x\le C V/\sqrt\beta .
+\end{equation}
+To see this, the diagonal blocks agree by normality of
+$R_i-I$. An off-diagonal block is a commutator of one
+forward and one backward transported shift. Its two
+transports differ by a conjugate of a plaquette, hence
+the norm of the block between the two affected sites
+is at most $C\delta_p$. Bound each cross term by
+$C\delta_p$ times the sum of the two squared norms.
+This gives $M_x$ with bounded incidence. Use
+\eqref{eq:local} for the expectation.
+
+Take $b_0=C_1 L^2\log\beta$ with $C_1$ sufficiently large,
+$\tau=\max(1/c,1/b_0)$ and
+\[
+          h(u)=\int_0^\infty(1-e^{-\min(t,b_0)u})
+                                            e^{-t/c}\,\frac{\dd t}{t}.
+\]
+It is increasing and concave, $h(0)=0$,
+$h(u)\le\log(1+cu)$ and
+\begin{equation}\label{eq:slope}
+             h'(u)\le C\log\beta/(u+\tau),\qquad u\ge0.
+\end{equation}
+For the part before $b_0$ use
+$\min(b_0,1/(u+1/c))$. The part after $b_0$ in $h$
+is exactly $J(1-e^{-b_0 u})$, where
+$J=\int_{b_0}^\infty e^{-t/c}\dd t/t\le C\log\beta$
+and $J b_0\le c$. Thus $J b_0 e^{-b_0u}$ satisfies
+\eqref{eq:slope} too. Retaining this last part is
+important even when only the zero eigenvalue is troublesome.
+For the scalar Laplacian,
+\begin{equation}\label{eq:cut}
+  \Tr h(\Delta)\ge\log\det(I+c\Delta)-C V\beta^{-2}.
+\end{equation}
+Indeed the zero eigenvalue contributes zero exactly.
+At every other eigenvalue $u\ge c_1/L^2$ the loss is
+at most $J e^{-b_0u}$.
+
+\subsection{The perturbation estimate}
+
+Put $C_x=H_x+\tau I+M_x$. It dominates both $D+\tau I$
+and $H_x+\tau I$. Compare ordered eigenvalues and integrate
+\eqref{eq:slope}, enlarging $D$ to $H_x+M_x$ first. This gives
+\begin{align}
+ \Tr h(D)-\Tr h(H_x)
+ &\le C\log\beta\,[\log\det C_x-\log\det(H_x+\tau I)]
+                                                        \nonumber\\
+ &\le C\log^2\beta\,\Tr((D+\tau I)^{-1}M_x).
+                                                   \label{eq:diff}
+\end{align}
+For the second line the matrix
+$C_x^{-1/2}(H_x+\tau I)C_x^{-1/2}$ lies between
+$\tau/(C+\tau)$ times the identity and the identity.
+On this interval $-\log u\le C\log\beta(1-u)$ since
+$1/\tau\le c\le C m^2$. Use
+$C_x^{-1}\le(D+\tau I)^{-1}$ in the trace.
+
+The on-site diagonal entries of $(D+\tau I)^{-1}$ are
+bounded by
+\[
+       \frac1V\sum_{k\in\mathcal K_L}
+            \frac1{\tau+4\sum_i\sin^2(k_i/2)}
+             \le C+\frac1{V\tau}\le C\log\beta .
+\]
+Indeed for the covariant heat operator expand the exponential
+of the sum of the six shifts in walks, with the scalar
+factor $e^{-6t}$. Each closed walk acts by an orthogonal
+matrix, so each diagonal entry is at most its scalar
+counterpart. Integrate against $e^{-\tau t}$. The nonzero
+scalar modes are bounded uniformly in the displayed
+average by grouping centered integer frequencies into
+unit shells, using $O(j^2)$ points and $O(L^2/j^2)$ per
+shell point. For the zero mode use $1/\tau\le b_0$.
+Together with \eqref{eq:comm}, \eqref{eq:diff} costs
+at most $C V\beta^{-1/2}\log^3\beta$ in expectation.
+
+\subsection{Recovering two polarizations}
+
+For positive matrices $E,F$, one has
+$\Tr h(E+F)\le\Tr h(E)+\Tr h(F)$. In fact with
+$U=(E^{1/2},F^{1/2})$, $U^*U$ has the nonzero eigenvalues
+of $E+F$ and diagonal blocks $E,F$. Use scalar concavity
+on its diagonal entries in an eigenbasis of the two blocks.
+Thus
+\begin{align*}
+ \Tr\log(I+cD_x^*D_x)
+    &\ge\Tr h(H_x)-\Tr h(\Delta_x)\\
+    &=2\Tr h(\Delta_x)-\big(\Tr h(D)-\Tr h(H_x)\big).
+\end{align*}
+The closed-walk inequality also gives
+$\Tr h(\Delta_x)\ge d\Tr h(\Delta)$, directly from the
+positive integral defining $h$. Equations
+\eqref{eq:cut} and \eqref{eq:diff} prove \eqref{eq:mag}.
+
+\begin{proof}[Completion of Theorem~\ref{th:vac}]
+Use \eqref{eq:mag} in \eqref{eq:det} with $c=s_j^{-1}$.
+The error per site and step is $O(\eta_\beta)$.
+For a scalar mode $u=4\sum_i\sin^2(k_i/2)$ one has
+\[
+       \prod_{j=1}^m(1+u/s_j)
+           =\cosh(m\omega(k))\ge \tfrac12 e^{m\omega(k)} .
+\]
+Both sides of the equality are degree $m$ polynomials
+in $u$ with roots $-s_j$ and value one at zero, by the
+Chebyshev identity. Consequently
+\[
+        m\log\lambda_L\le -m d\sum_k\omega(k)
+                          +d V\log 2+C mV\eta_\beta .
+\]
+Since $1/m=O(\eta_\beta)$ this yields the upper bound.
+Section~\ref{sec:lower} gives the lower one.
+\end{proof}
+
+\section{Vacuum pressure drops}
+
+Let $\bar\omega=(2\pi)^{-3}\int_{[-\pi,\pi]^3}\omega(k)\,\dd^3 k$
+and use the same normalized measure for the Fourier
+coefficients. For $u\in\Z^3\setminus\{0\}$ write $q=|u|$
+and $S_4(u)=\sum_i u_i^4$. We have
+\begin{equation}\label{eq:four}
+   \widehat\omega(u)=-\frac1{\pi^2 q^4}
+      +\frac{4-8S_4(u)/q^4}{\pi^2 q^6}+O(q^{-8}).
+\end{equation}
+Indeed near the origin, writing $r=|k|$,
+\[
+     \omega(k)=r-\tfrac1{24}
+         \left(r^3+\sum_i k_i^4/r\right)+R(k),
+   \qquad |\partial^\alpha R(k)|\le C_\alpha r^{5-|\alpha|}.
+\]
+This follows by expanding in polar coordinates, where
+the coefficient of $r^5$ is smooth in radius and direction
+up to radius zero. Localize each displayed homogeneous
+term with a smooth cutoff equal to one near zero.
+In three dimensions $\Delta(1/r)=-4\pi\delta_0$ by the
+flux through a small sphere, $\Delta r=2/r$ and
+$\Delta r^3=12r$. Hence the first three transforms for
+$1/r,r,r^3$ are $1/(2\pi^2q^2),-1/(\pi^2q^4)$ and
+$12/(\pi^2q^6)$ up to rapidly decreasing errors.
+Here one can take continuous Fourier variables, with
+rapidly decreasing errors also after differentiation,
+since derivatives hitting the cutoff give smooth functions
+supported away from the singularity. For the last
+homogeneous contribution use
+\[
+       \sum_i\partial_{u_i}^4 q^{-2}
+                        =-216q^{-6}+384 S_4(u)q^{-10}.
+\]
+The Fourier integral of $R$ on a smooth dyadic annulus
+of radius $\rho$ is at most
+$C\rho^8\min(1,(\rho q)^{-9})$ by nine integrations by
+parts parallel to $u$. The cutoffs are rescalings of
+a fixed smooth partition. Sum over the annuli and use
+smoothness elsewhere to obtain \eqref{eq:four}.
+
+\begin{proof}[Proof of Theorem~\ref{th:cas}]
+Absolute summability allows evaluation on the frequency
+grid by retaining precisely the Fourier modes in $L\Z^3$.
+Thus Theorem~\ref{th:vac} gives
+\begin{align}
+  p_0(L)&=-d\bar\omega+d\mathcal C L^{-4}
+       +d\mathcal B L^{-6}+O(L^{-8}+\eta_\beta),
+                                           \label{eq:asympt}\\
+  \mathcal C&=\frac1{\pi^2}\sum_{u\ne0}|u|^{-4},\qquad
+  \mathcal B=\frac1{\pi^2}\sum_{u\ne0}
+              \frac{8S_4(u)/|u|^4-4}{|u|^6}. \nonumber
+\end{align}
+Both sums run over $\Z^3\setminus\{0\}$. Subtract the
+expression with side $2L$ and multiply by $L^4$. This yields
+\[
+       \delta_L=\tfrac{15}{16}d\mathcal C
+            +\frac{63 d\mathcal B}{64 L^2}
+            +O(L^{-4}+L^4\eta_\beta).
+\]
+The next coefficient is positive. In $\pi^2\mathcal B$
+the six axial unit vectors contribute $24$, and the
+other twenty points in the first maximum-norm shell
+contribute at least $-20/6$ by $S_4(u)\ge |u|^4/3$.
+The remaining shells contribute at least
+$-\frac43\sum_{j\ge2}(24j^2+2)j^{-6}>-3$.
+Resolving this second coefficient requires
+$L^{18}=o(\beta)$ for the stated error to be smaller.
+\end{proof}
+
+\subsection{Rectangles of arbitrary aspect ratio}
+
+The bound \eqref{eq:vac} holds also on rectangles with
+arbitrary spatial lengths $L_i\ge3$, using their own
+momentum grid and $V=\prod_i L_i$. Here one should sum
+the perturbation estimates over the time frequencies.
+Let $S=\max_i L_i$ and use $b_0=C_1 S^2\log\beta$ for
+\eqref{eq:cut}. At $c=s_j^{-1}$ put
+$w_j=1/\tau=\min(1/s_j,b_0)$. The scalar heat kernel
+on a cycle of size $N$ at the origin is at most
+$N^{-1}+C(1+t)^{-1/2}$ at heat time $t$, by its
+Fourier sum and comparison with a Gaussian integral.
+The product of the three bounds is at most
+$V^{-1}+C(1+t)^{-1/2}$. The on-site resolvent in
+\eqref{eq:diff} is consequently at most
+$w_j/V+C\sqrt{w_j}$. These bounds satisfy
+\[
+      \frac1m\sum_j\sqrt{w_j}\le C\log(2m),\qquad
+      \frac1m\sum_j w_j\le C\sqrt{b_0}.
+\]
+Use $s_j\ge c_1(j/m)^2$ and for the second inequality
+integrate $\min(b_0,C/x^2)$ over $x>0$.
+Since $\sqrt{b_0}/V\le C\sqrt{\log\beta}$, the averaged
+resolvent bound is again $C\log\beta$. This gives
+\eqref{eq:mag} averaged over $c=s_j^{-1}$, which suffices
+in \eqref{eq:det}. All local and temporal estimates are
+unchanged. In \eqref{eq:asympt} one can therefore sum the
+two homogeneous Fourier terms at
+$(L_1 u_1,L_2 u_2,L_3 u_3)$ with error
+$O((\min_i L_i)^{-8}+\eta_\beta)$.
+
+\subsection{A thermodynamic consequence}
+
+Let $p_*$ be the bulk pressure of the normalized action,
+$p(t,\infty,\infty,\infty)$ the limit with one length
+fixed, and
+$\phi_\beta(t)=t[p(t,\infty,\infty,\infty)-p_*]$.
+These limits are infima by monotonicity. In particular
+$p(t,\infty,\infty,\infty)$ is the limit as $S\to\infty$
+of the vacuum log eigenvalue per site on the spatial
+rectangle $t,S,S$. This follows by sending one of the three
+large directions to infinity first. The normalization by
+$I_\beta$ is a common volume factor. Also
+$p_*=\lim_{L\to\infty}p_0(L)$ by monotonicity.
+Taking the two spatial limits in \eqref{eq:vac} and using
+\eqref{eq:four} on the remaining axis gives
+\begin{equation}\label{eq:thermal}
+ t^3\phi_\beta(t)=\frac{\pi^2 d}{45}
+       +\frac{8\pi^4 d}{945t^2}+O(t^{-4}+t^4\eta_\beta).
+\end{equation}
+Indeed the leading alias sum is
+$d\sum_{j\in\Z\setminus\{0\}}j^{-4}/\pi^2=\pi^2 d/45$.
+The next sum is $4d\sum_{j\ne0}j^{-6}/\pi^2=8\pi^4d/945$.
+Equivalently one may retain the entire lattice integral
+$2d\mathcal J(t)$ of \cite{thermal} in $\phi_\beta(t)$
+with error $O(t\eta_\beta)$. To see this, the average
+of $\log(4\sum_{i=1}^4\sin^2(k_i/2))$ over one continuous
+momentum is $\omega$ of the other three. Averaging instead
+over the $t$ discrete modes in that direction gives
+$\omega+2t^{-1}\log(1-e^{-t\omega})$, by factoring
+$2(\cosh\omega-\cos k)$. These identities follow from
+the product over roots of unity and its integral limit,
+with the integrable zero singularity understood by a
+positive mass limit. Exchange the two directions to
+obtain the assertion.
+
+For $t\to\infty$ the leading thermal coefficient now
+follows under $t^{12}=o(\beta)$. This concerns
+the thermodynamic quantity. It need not give a comparable
+error for an unnormalized finite time trace where zero
+modes can contribute large factors. At $\beta$ of order
+$\log(1/a)$ neither the thermal nor the vacuum estimate
+resolves time or space lengths of order $1/a$.
+
+The checks in \path{checks/vacuum} use Gaussian integrals,
+reversible finite chains, Jacobian identities with noncommuting
+matrices and independent evaluations of
+the spatial sum. They do not certify the interacting
+estimates. These bounds supply no control of the late
+terms of the doubling series at physical scales, and
+do not resolve the Yang--Mills problem \cite{clay}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{screw} \emph{A translated time seam and two ordinary
+cubes}, companion draft, \path{papers/screw.pdf}.
+\bibitem{growing} \emph{Many neutral Wilson levels in shrinking
+lattice energy windows}, companion draft,
+\path{papers/growing.pdf}.
+\bibitem{thermal} \emph{Thermal traces and energy counts in
+weakly coupled Wilson theory}, companion draft,
+\path{papers/thermal.pdf}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

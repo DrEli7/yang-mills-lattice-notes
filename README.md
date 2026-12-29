@@ -8,6 +8,8 @@ OpenAI Codex assisted extensively with the manuscripts, computations and interna
 
 ## Start here
 
+The [Wilson vacuum energy estimate](papers/vacuum.pdf) gives a proposed uniform $O(\beta^{-1/3})$ error per spatial site for the free approximation to the log of the largest transfer eigenvalue. For $L^{12}=o(\beta)$ the scaled vacuum pressure drop on doubling tends to $1.5703817\ldots$ times the group dimension as $L$ grows. The argument uses reversible paths and a change of variables with one displacement bound per spatial link. It gives a **short-distance** estimate. Logarithmic running is outside this regime.
+
 The [ground energy and translated seam tests](papers/screw.pdf) give a criterion at fixed parameters using only the **leading** transfer eigenvalues on a sequence of spatial cubes. Multiply the drop in vacuum pressure from side $s$ to $2s$ by $s^4$ and sum over successive doublings. Convergence is equivalent to a uniform gap and exponentially small thermal tail above finitely many levels. A finite version uses one starting trace bound. Alternatives use three ordinary partition functions or two cubes and one translation expectation. The needed estimates at a bounded physical scale remain **open**.
 
 The [periodic charge test](papers/charge.pdf) uses two insertions of the spatially integrated off-diagonal stress, or of the centered energy density. Exponential smallness with rate $m$ at physical period $R$ would give a gap of at least $m$. This requires separated conservation at fixed period and the translation flux rule in the final theory. A rank argument identifies sufficient inputs for the first requirement. The necessary long-distance estimate is **open**.
@@ -54,6 +56,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [The Wilson vacuum energy](papers/vacuum.pdf) | A uniform weak-coupling comparison on arbitrary spatial rectangles, the first two finite-size terms on cubes, and a thermodynamic coefficient for $t^{12}=o(\beta)$. | [TeX](notes/vacuum.tex) · [checks](checks/vacuum) |
 | [A translated time seam and two ordinary cubes](papers/screw.pdf) | Tests by shifted seams, by three ordinary partition functions, and by a series of finite-size corrections to the vacuum energy. | [TeX](notes/screw.tex) · [checks](checks/screw) |
 | [A periodic charge](papers/charge.pdf) | A two-point test on the original periodic box. A three-slab estimate transfers the charge bound to local derivatives, with the full decay rate. | [TeX](notes/charge.tex) · [checks](checks/charge) |
 | [A half-period translation](papers/shift.pdf) | One probability of odd momentum on the original torus suffices if it is exponentially small. The transverse transfer representation recovers the modes invisible to the shift. | [TeX](notes/shift.tex) · [checks](checks/shift) |
