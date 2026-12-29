@@ -8,6 +8,8 @@ OpenAI Codex assisted extensively with the manuscripts, computations and interna
 
 ## Start here
 
+The [fourth-power criterion](papers/ward.pdf) tests the centered energy density $T_{00}$ between **all** states of energy at most $E$. In a relativistic vacuum sector with polynomial point-field bounds and a local translation identity, the proposed result is that $\|P_E T_{00}(0)P_E\|=o(E^4)$ forces a mass gap. Even $O(E^{4+\eta})$ along a sequence $E\downarrow0$ suffices for any fixed $\eta>0$. The Euclidean version uses operator norms between two long heat intervals. The required smallness in pure Yang–Mills remains open.
+
 The [energy density comparison](papers/stress.pdf) gives a continuum test. Let $m$ be the positive spectral threshold in a cyclic vacuum sector. Let $\Gamma$ be the exponential rate of a second time difference of the Euclidean energy-density two-point function at fixed spatial position. Under the stated local translation and reconstruction hypotheses, the proposed bound is $\Gamma/2\le m\le\Gamma$. A positive $\Gamma$ for pure Yang–Mills is **not** proved. The proof uses a support result for commutators of compactly smeared words.
 
 One route asks whether one can prove a small enough [finite-volume defect](#a-finite-volume-target) at a **bounded physical length** as the lattice spacing goes to zero. The [purity argument](papers/purity.pdf) propagates such an estimate to larger boxes. The [local-field argument](papers/infrared.pdf) explains which spectrum it would control. The required initial estimate remains open.
@@ -32,6 +34,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [A fourth-power criterion for a mass gap](papers/ward.pdf) | The proof uses a double commutator and a weighted spectral extremum to bound small transfers, followed by a quadratic iteration. With a fixed rescaled polynomial bound, sufficient smallness at one scale gives a gap at least half that scale. | [TeX](notes/ward.tex) · [checks](checks/ward) |
 | [One stress tensor correlator and the full gap](papers/stress.pdf) | A gap for the vacuum spectral measure of the energy density gives at least half that gap for the full cyclic space. The factor is sharp for a free real scalar. The argument also gives a test with compactly supported separated observables and an extension to mixtures with full support. | [TeX](notes/stress.tex) · [checks](checks/stress) |
 | [From a periodic mixture to each phase](papers/phases.pdf) | Under explicit phase and reconstruction assumptions, a uniform decay estimate for the mixture passes to every phase, even one of measure zero. With a sublinear log trace at a fraction of the period, a gapless phase would force faster-than-polynomial low-level counts. | [TeX](notes/phases.tex) · [checks](checks/phases) |
 | [A positive fraction under clustering](papers/fraction.pdf) | With qualitative clustering of fixed patterns, positive retained weight suffices. If the first $n_1$ weights have mass at least $b>0$, $p_{n_2}$ decays with exponent at least $u$ in the physical side $R$, and $n_1 n_2=o(R^{3l})$, the bound is $u/l$ for any positive integer $l$. | [TeX](notes/fraction.tex) · [checks](checks/fraction) |

@@ -1,0 +1,690 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Om}{\Omega}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Pj}{\Pi}
+\newcommand{\ad}{\operatorname{ad}}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A fourth-power criterion for a mass gap from the stress tensor}{Low-energy stress tensor bounds}
+\begin{abstract}
+In a four-dimensional vacuum sector with a local stress tensor,
+let $B_{00}(E)$ be the norm of its centered energy density at a
+point between states of energy at most $E$. We propose that
+$B_{00}(E)=o(E^4)$ forces a gap. Our hypotheses include the local
+translation identity and a polynomial energy bound on the point
+field. The proof estimates small momentum transfers by commuting a
+spatial average twice with a positive generator and using a
+weighted spectral extremum. A quadratic Ward identity then makes
+sufficiently small matrix elements vanish on a smaller energy
+interval. Equivalently one can test the norm of a Euclidean
+insertion between two long intervals. We have no proof of the
+required decay for pure Yang--Mills theory.
+\end{abstract}
+
+\section{Statement and scope}
+
+Consider a Poincar\'e covariant Wightman theory on $\R^{1+3}$
+with translations $U(t,x)=\exp i(tH-x\cdot\mathbf P)$,
+$H\ge |\mathbf P|$ in the joint spectrum and
+$\ker H=\C\Om$. Assume the compactly smeared field words on
+$\Om$ are dense. Let $T_{\mu\nu}$ be a real symmetric, conserved,
+covariant local stress tensor, with its vacuum expectation
+subtracted throughout. We write $\Pj_E=\mathbf1_{[0,E]}(H)$,
+\[
+  m=\inf(\spec H\cap(0,\infty)),\qquad
+  B_{\mu\nu}(E)=\norm{\Pj_E T_{\mu\nu}(0)\Pj_E},\qquad
+  B(E)=\max_{\mu,\nu}B_{\mu\nu}(E).
+\]
+We set $\inf\varnothing=\infty$. A compressed field at a point is a
+bounded form on the indicated spectral subspace. We use two
+hypotheses in addition to the field axioms.
+
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item The point forms are compatible on nested intervals,
+translate by $U$, and satisfy $B(E)\le C_0(1+E)^{q_0}$.
+Their distributional matrix elements agree with the fields on
+the word domain. Section~\ref{sec:forms} spells out this last
+condition and the passage to products.
+\item The stress tensor implements translations locally.
+For real $f\in C_c^\infty(\R)$ of integral one and a real
+spatial cutoff $c\in C_c^\infty(\R^3)$ equal to one around the
+causal reach of a compact field test through $\supp f$,
+\begin{equation}\label{eq:ward}
+ i[T_{0\nu}(f\otimes c),F(z)]=\partial_\nu F(z)
+\end{equation}
+on that test between word vectors. This includes $F=T_{\alpha\beta}$.
+Here $\partial_j$ is the coordinate derivative, and $\partial_t
+T_{0\nu}=\sum_j\partial_jT_{j\nu}$. Locality makes the choice
+of a larger cutoff immaterial.
+\end{enumerate}
+
+\begin{theorem}\label{thm:gap}
+Under these hypotheses the following are equivalent.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $m>0$.
+\item $B_{00}(E)=o(E^4)$ as $E\downarrow0$.
+\item $\norm{\exp(-tH)T_{00}(0)\exp(-tH)}=o(t^{-4})$ as $t\to\infty$.
+\item For some $\eta>0$ and a sequence $E_j\downarrow0$,
+$B_{00}(E_j)=O(E_j^{4+\eta})$.
+\end{enumerate}
+There is also a test at one scale. Given $C,q$ there exists
+$\epsilon_*(C,q)>0$ such that, for any $e>0$,
+\begin{equation}\label{eq:small}
+ \left.
+ \begin{aligned}
+ e^{-4} B(es)&\le C(1+s)^q\quad(s\ge0),\\
+ e^{-4} B(e)&\le\epsilon_*(C,q)
+ \end{aligned}\right\}
+ \quad\Longrightarrow\quad m\ge e/2.
+\end{equation}
+In the scale estimates $e$ denotes a positive real variable.
+\end{theorem}
+
+In (c) the norm is over the entire Hilbert space. Acting on the
+vacuum alone gives a two-point estimate and need not control this
+norm by the same argument. The theorem replaces an exponential
+estimate by a power estimate at the price of testing more states.
+It concerns an already constructed theory.
+
+\paragraph{Relation to other work.}
+The quadratic iteration in Section~\ref{sec:iteration} adapts
+the strategy of Xu \cite[Section 7 and Appendix E]{xu}, who
+uses a derivative field in a supersymmetric setting. We work
+directly with the ordinary stress tensor. The main issue here is
+to prove uniform small-transfer bounds without a supercharge.
+We use conservation twice, locality, and a positive generator
+tilted slightly towards a momentum component.
+The local Ward hypothesis is in the form of \cite[Proposition
+46.4]{oa}. We neither verify that construction nor assume its
+infrared conclusions. The companion comparison
+\cite{stress} uses only a vacuum two-point function and requires
+an exponential decay rate. The argument here is independent.
+
+\section{Forms, rescaling and spatial averages}\label{sec:forms}
+
+Here are details on domains so that the commutators used later
+do not require any self-adjoint extension of a smeared field.
+Use $\DD_\infty=\bigcap_n\operatorname{Dom}(1+H)^n$.
+Unit energy blocks of a point form grow polynomially in the
+maximum of the two energy indices, so the double sum defines
+a continuous form on $\DD_\infty$. A spacetime derivative of
+order $k$ increases the polynomial order by at most $k$.
+Agreement in (i) means that on compactly smeared word vectors
+this form, translated and tested, has the field's matrix
+elements. Such vectors belong to $\DD_\infty$ by smooth
+translation of their tests. They are a core in its graph
+topology. Indeed, first truncate the energy of a target vector.
+Apply a smooth compact energy cutoff equal to one on that
+interval to Hilbert space approximants by words. This gives
+approximation in each graph norm. The cutoff on a word vector
+is an integral of time translates against a Schwartz kernel,
+approximable in each graph norm by finite sums of translated
+words.
+
+For \eqref{eq:small} work in units of $e$. Write
+\[
+ h=H/e,\quad p=\mathbf P/e,\quad P_s=\mathbf1_{[0,s]}(h),
+ \qquad \TT_{\mu\nu}(z)=e^{-4}T_{\mu\nu}(z/e).
+\]
+The normalization preserves \eqref{eq:ward}. The spatial integral
+carries three powers of length and the derivative has one inverse
+power. Write $b(s)=e^{-4}B(es)$. Until the final section we use
+only $b(s)\le C(1+s)^q$, with constants independent of $e$.
+
+Superscripts on $X_f^{\mu\nu}$ label the lower-index component
+$\TT_{\mu\nu}$ without raising indices. For each component set
+\[
+  X_f(x)=\int f(t)\TT(t,x)\,dt,\qquad
+  X_f(g)=\int g(x) X_f(x)\,d^3x .
+\]
+Write $F_i=\mathbf1_{[i,i+1)}(h)$ for integers $i\ge0$.
+For Schwartz $f$, uniformly in $x$,
+\begin{equation}\label{eq:blocks}
+ \norm{F_i X_f(x) F_j}
+ \le C_n(f)(1+i+j)^q(1+|i-j|)^{-n}
+ \qquad(n\ge0).
+\end{equation}
+To see this, remove the scalar oscillation at $i-j$ from
+the integrand. The remaining generators on the two bands have
+norm at most one. Integrating by parts gives the estimate with
+finitely many Schwartz seminorms. Spatial derivatives add their
+orders to $q$ by the spectral cone. The row and column sums
+after multiplication by suitable energy weights are finite.
+In particular $X_f(x)$ acts continuously on $\DD_\infty$,
+and products of a fixed number of such fields compressed to
+$P_s$ have norm polynomial in $1+s$, uniformly in the spatial
+points. This argument uses complete intermediate energy sums.
+
+For compact spacetime smearing the extended operator agrees
+on word vectors by (i) and density. Hence products agree there
+as well. For products of stress fields, locality and
+\eqref{eq:ward} extend in exterior vectors
+by graph continuity, and to spatial points of time-smeared
+fields by smooth spatial dependence. With a point form on one
+side of a commutator we use its pairing with the smooth vector
+obtained by applying the other, smeared, operator. Thus the Ward
+identity also holds at a point strictly inside its allowed test
+region by smoothness of these matrix elements.
+
+\begin{lemma}\label{lem:local}
+For two components and Schwartz time functions $f,l$, put
+$J(x,y)=[X_f(x),X_l(y)]$. For every $n$,
+\[
+  \norm{P_s J(x,y)P_s}\le C_n(1+s)^r(1+|x-y|)^{-n}
+\]
+with a fixed polynomial order $r$ independent of $n$. When the
+first component is $00$ and the second is $\alpha\beta$,
+\begin{equation}\label{eq:int}
+ i\int J(x,y)\,d^3x
+  =\left(\int f\right)\int l(t)\partial_t
+     \TT_{\alpha\beta}(t,y)\,dt
+\end{equation}
+as compressed forms.
+\end{lemma}
+\begin{proof}
+For distance $d=|x-y|\ge 4$, smoothly cut both time functions
+to $|t|\le d/3$, keeping them unchanged up to $d/4$. The
+commutator of the two cut terms vanishes. Each remainder gains
+$d^{-n}$ in the fixed seminorms needed for the product estimate
+from \eqref{eq:blocks}. The bound also gives continuity of the
+spatial integral in the Schwartz tests. For compact time tests
+apply \eqref{eq:ward} with a spatial cutoff equal to one on the
+causal region. Locality removes the cutoff inside the commutator.
+Linearity handles arbitrary time integrals, and approximation
+in Schwartz space gives \eqref{eq:int}.
+\end{proof}
+
+\section{Control at small spatial momentum transfer}
+
+Use a real Schwartz function $g$ on $\R^3$ with Fourier support in
+$|k|\le R_g$, and $g_\tau(x)=\tau^3g(\tau x)$, $0<\tau\le1$.
+Choose real Schwartz $f$ with $\widehat f=1$ near zero and
+$\supp\widehat f\subset[-\delta,\delta]$, with $\delta>0$ fixed
+small below. The Fourier convention assigns frequency $\omega$
+to $\exp(i\omega t)$. Take the $00$ component and set
+\[
+ A=A_\tau(g)=X_f^{00}(g_\tau),\quad
+ L=h+v\cdot p,\quad K=1+L,\quad |v|\le1/2.
+\]
+The spectral cone gives $(1+h)/2\le K\le 2(1+h)$.
+On $\DD_\infty$ set $C_1=i[A,K]$ and $D=i[A,C_1]$.
+The letter $C_1$ denotes an operator in this section.
+
+\begin{lemma}\label{lem:double}
+For a fixed $r$ determined by $q$,
+\begin{equation}\label{eq:double}
+       \norm{P_s D P_s}\le C_{f,g}(1+s)^r\tau^5 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Symmetry and conservation of $\TT$ give
+\[
+ C_1=\tau\sum_{j=1}^3\big\{X_f^{0j}((\partial_jg)_\tau)
+                   - v_j X_f^{00}((\partial_jg)_\tau)\big\}.
+\]
+In fact $i[A,h]$ smears $-\partial_t\TT_{00}$ and $i[A,p_j]$
+smears $\partial_j\TT_{00}$. Up to constants each term in $D$
+has the form
+\[
+ i\tau\iint g_\tau(x)l_\tau(y)
+       [X_f^{00}(x),X_f^{0\nu}(y)]\,d^3x\,d^3y,\qquad l=\partial_jg.
+\]
+Replace $g_\tau(x)$ by $g_\tau(y)$. Lemma~\ref{lem:local}
+bounds the error between $P_s$ projections by a polynomial in
+$1+s$ times
+\[
+  \tau\norm{l_\tau}_1\norm{\nabla g_\tau}_\infty
+        \int |z|(1+|z|)^{-6}\,d^3z=O(\tau^5).
+\]
+Now \eqref{eq:int} gives the time derivative of the second field.
+Conservation converts this into a spatial divergence. Integration
+by parts costs
+$\tau\norm{\nabla(g_\tau l_\tau)}_1=O(\tau^5)$ times the point
+bound from \eqref{eq:blocks}. There is no intermediate projection
+in the commutator.
+\end{proof}
+
+\subsection{An extremum with energy weights}
+
+We prove, for a sufficiently large integer $N$ depending only
+on $q$ and the polynomial orders just obtained, that
+\begin{equation}\label{eq:extremum}
+  W=K^{-N}C_1 K^{-N},\qquad
+  \norm{W}\le C_{f,g}\tau^{5/2}
+  \quad\text{if }R_g\tau\le\delta.
+\end{equation}
+We will choose $\delta$ after $N$. All smoothing orders in
+\eqref{eq:blocks} and the exponent $r$ in \eqref{eq:double}
+can be fixed independently of $\delta$. The constants need
+not be uniform as $\delta\downarrow0$.
+
+First, \eqref{eq:double} implies
+$\norm{K^{-N}D K^{-N}}\le C_{f,g}\tau^5$. To check this,
+sum the norms of the blocks $F_i D F_j$ with weights
+$O((1+i)^{-N}(1+j)^{-N})$, using $s=1+\max(i,j)$.
+Also $W$ is bounded self-adjoint. In the joint energy and
+momentum spectrum, $A$ and $C_1$ connect points with energy
+difference at most $\delta$ and spatial momentum difference at
+most $R_g\tau$. This follows by Fourier testing the translated
+point form between bounded spectral sets. For clarity, one can
+partition each set into cubes of diameter $\epsilon$, replace
+the translations on each cube by the scalar translation at a
+representative, and integrate the tests. The error on a bounded
+set tends to zero in operator norm by the first absolute moments
+of the tests. The approximating translation operator has a
+uniform norm error on the whole set, independently of the
+number of cubes. The same support rule holds after multiplication
+by functions of the generators.
+
+Thus $W$ connects $K$-intervals at distance at most $2\delta$.
+For $|a|\le N$, $\delta\le1/8$, we have the relative estimate
+\begin{equation}\label{eq:strip}
+  \norm{K^{-a}W K^a-W}\le c_N\delta\norm{W}.
+\end{equation}
+Indeed divide $[1,\infty)$ into intervals of width $\delta$.
+Only blocks at most three intervals apart contribute. On such
+a pair, divide both restrictions of $K$ by the smaller left
+endpoint. The resulting powers differ from the identity by
+$O_N(\delta)$ in norm. Sum along the seven possible diagonals.
+This is where the compact Fourier support of the \emph{time}
+test is useful.
+
+Let $c$ be a spectral endpoint with $|c|=\norm{W}>0$. For fixed
+$\tau$ there are unit vectors $\psi_n\in\DD_\infty$ uniformly
+bounded in the graph norm of $K^{2N+q+2}$ with
+\[
+      (W-c)\psi_n\longrightarrow0
+       \quad\text{in that graph norm}.
+\]
+Indeed take a unit approximate eigenvector sequence $\chi_n$
+of bounded energy support individually. By \eqref{eq:blocks}
+and the bounded band width, $W$ maps $\operatorname{Dom}K^s$
+continuously into $\operatorname{Dom}K^{s+2N-q}$ for $s\ge0$.
+Use $W^2\chi_n/\norm{W^2\chi_n}$ and $4N-2q\ge2N+q+2$.
+The denominator tends to $|c|^2$. These graph bounds may depend
+on $\tau$.
+
+Write $\psi=\psi_n$ and take the expectation of $i[A,W]$.
+The approximate eigenvector property and \eqref{eq:blocks}
+make this $o(1)$ as $n\to\infty$. On the smooth domain
+\[
+ i[A,K^{-N}]=-\sum_{j=1}^N K^{-j} C_1 K^{-N-1+j}.
+\]
+Using $C_1=K^N W K^N$ and replacing the rightmost $W\psi$ by
+$c\psi$ in the differentiated left weight (and taking the
+adjoint for the other weight), we find
+\begin{equation}\label{eq:expand}
+ 0=\ip{\psi}{K^{-N}D K^{-N}\psi}
+       -2c\,\operatorname{Re}\sum_{j=1}^N S_j+o(1),\qquad
+ S_j=\ip{K^{N-j}\psi}{W K^{N+j-1}\psi}.
+\end{equation}
+All terms involving the replaced vector tend to zero by the
+graph convergence above. With $z=K^{N-1/2}\psi$ and $a=j-1/2$,
+\[
+  S_j=\ip{z}{K^{-a}W K^a z},\qquad
+  S_N=c\norm{z}^2+o(1).
+\]
+The last equality moves $W$ onto $\psi$ by symmetry.
+By \eqref{eq:strip},
+$|S_j-S_N|\le 2c_N\delta |c|\norm z^2$.
+Choose $\delta$ with $2c_N\delta\le1/2$. Equation
+\eqref{eq:expand} and $\norm z\ge1$ now give
+$N c^2\le C_{f,g}\tau^5$ in the limit. This also covers the
+desired estimate when $W=0$.
+
+\subsection{Removing the spatial derivative}
+
+For every fixed $s_0<\infty$, subtract the estimates for $v=0$
+and $v$ equal to half the $j$th coordinate vector. Since $K$
+is bounded on $P_{s_0}$ uniformly for these choices, this gives
+\begin{equation}\label{eq:momentum}
+   \norm{P_{s_0}[p_j,A_\tau(g)]P_{s_0}}
+       \le C_{s_0,f,g}\tau^{5/2}.
+\end{equation}
+For $g_j(x)=x_jg(x)$ the Fourier support stays in the same ball.
+Since
+$\tau\partial_\tau g_\tau=\sum_j\partial_j(x_jg_\tau)$ and
+$x_jg_\tau=\tau^{-1}(g_j)_\tau$, \eqref{eq:momentum} gives
+\[
+ \norm{\tau\partial_\tau(P_{s_0} A_\tau(g)P_{s_0})}
+       \le C_{s_0,f,g}\tau^{3/2}.
+\]
+The derivative exists in norm by the $L^1$ test bound. Its
+integrability in $d\tau/\tau$ gives a norm limit at zero.
+
+This limit vanishes. We give the argument since a translation
+invariant diagonal term would invalidate the next step. For
+fixed $e$ consider matrix elements between compactly smeared
+words $B_1\Om,B_2\Om$. For compact time support use weak locality to commute the
+field past $B_2$ outside a fixed spatial ball. First smear the
+spatial point within the spacelike region and then take the
+point value in the two exterior matrix elements. This uses no
+action of $B_2$ on a point insertion. The contribution
+of the ball to the error is $O(\tau^3)$ by boundedness of the
+fixed word matrix elements. The other term pairs
+$B_2^*B_1\Om$ with a spatial average of translates of
+$X_f^{00}(0)\Om$. The spectral theorem gives a strong limit
+$\widehat g(0)\mathbf1_{\{p=0\}}X_f^{00}(0)\Om=0$.
+Indeed $\mathbf1_{\{p=0\}}$ projects onto the vacuum. For a
+vector orthogonal to $\Om$, the squared norm of its boosted projection to
+spatial momentum zero averages to zero over a rapidity interval.
+Each nonzero four-momentum can be carried to spatial momentum
+zero at most once along a fixed boost line, so this follows
+by Fubini and continuity in the boost parameter. Centering
+removes the vacuum. Schwartz approximation in time and graph
+density in the two exterior vectors are uniform in $\tau$ for
+fixed $e$ by \eqref{eq:blocks} and $\norm{g_\tau}_1=\norm g_1$.
+This proves vanishing of the limit. Integrating the uniform
+derivative estimate now gives the uniform conclusion
+\begin{equation}\label{eq:av}
+   \norm{P_{s_0} A_\tau(g)P_{s_0}}\le C_{s_0,f,g}\tau^{3/2}.
+\end{equation}
+
+\section{The self-improving estimate}\label{sec:iteration}
+
+For a smooth compactly supported multiplier $\chi$ in the four
+translation frequencies, $\chi(D)\TT(0)$ denotes the convolution
+of the translated form with the corresponding kernel evaluated
+at zero. On a compressed block its norm is at most the original
+block norm times the kernel's $L^1$ norm. Dilating the multiplier
+does not change this factor. Multipliers compose by convolution
+and a multiplier equal to one near all differences of the two
+spectral sets acts as the identity, by the support argument
+above. We use $D$ here only as Fourier multiplier notation.
+
+\begin{lemma}\label{lem:transfer}
+For fixed $\chi\in C_c^\infty(\R^4)$ and $0<\tau\le1$,
+\[
+ \max_{\mu,\nu}\norm{P_1[\chi(D/\tau)\TT_{\mu\nu}](0)P_1}
+        \le C_\chi\tau^{3/2}.
+\]
+\end{lemma}
+\begin{proof}
+For the $00$ component choose $g$ with $\widehat g$ real, even,
+smooth, compactly supported and one on a neighborhood of the
+spatial projection of $\supp\chi$. Choose $\widehat f$ even too.
+For small $\tau$, the multiplier from $A_\tau(g)$ equals one
+on a neighborhood of $\supp\chi(\cdot/\tau)$. Apply the
+$\chi$ multiplier to \eqref{eq:av}. This works on any fixed
+$P_{s_0}$. The remaining range of $\tau$ uses the point bound.
+
+Choose finitely many unit future timelike vectors $u$ such that
+$u\otimes u$ span the real symmetric matrices. Such a choice
+exists since a quadratic form vanishing on all these directions
+vanishes on an open cone. Each $u^\mu u^\nu\TT_{\mu\nu}$ is
+a Lorentz transform of the energy density with a corresponding
+linear change of the frequency variables. The transformed
+$P_1$ lies under some fixed $P_{s_0}$ by the spectral cone.
+Apply the preceding argument with the finitely many transformed
+multipliers and use linearity.
+\end{proof}
+
+Set $G(s)=\max_{\lambda,\mu,\nu}
+\norm{P_s\partial_\lambda\TT_{\mu\nu}(0)P_s}$. It is bounded on
+$[0,1]$. For $s\le1$ we claim
+\begin{equation}\label{eq:interp}
+ b(s)\le C\{\tau^{3/2}+\tau^{-1}G(s)\}
+          \quad(0<\tau\le1),\qquad b(s)\le C'G(s)^{3/5}.
+\end{equation}
+Use a smooth cutoff equal to one near zero at scale $\tau$,
+then the successive differences of that cutoff at adjacent
+dyadic scales until they telescope to one near all transfers
+of $P_1$. The first term uses Lemma~\ref{lem:transfer}.
+Each difference at scale $\rho$ is a rescaling of a smooth
+annulus function $\zeta(\xi)$. Write
+$\zeta=\sum_\lambda i\xi_\lambda
+(-i\xi_\lambda\zeta/|\xi|^2)$ in coordinate frequencies,
+with the Euclidean norm. This bounds the term by
+$C\rho^{-1}G(s)$, summable with cost $C/\tau$.
+Optimize at $\tau=G(s)^{2/5}$ for $0<G(s)\le1$.
+At zero pass to the limit, and for $G(s)>1$ use boundedness.
+
+\subsection{A charge with long time support}
+
+Take real smooth compactly supported $a,c$ with $\int a=1$,
+$\supp a\subset[-1,1]$ and $c=1$ on $|x|\le 2$. For $R\ge1$ put
+\[
+ a_R(t)=R^{-1}a(t/R),\qquad c_R(x)=c(x/R),\qquad
+ Q_{\nu,R}=\TT_{0\nu}(a_R\otimes c_R).
+\]
+These charges implement translations near the origin.
+For $1/2\le s'<s\le1$, $d=s-s'$, and $Rd\ge1$,
+\begin{equation}\label{eq:grad}
+   G(s')\le C_M R^3\{ b(s)^2+(Rd)^{-M}\}
+   \qquad(M\ge1).
+\end{equation}
+Indeed, use \eqref{eq:ward} for a stress component at zero.
+Inserting $P_s$ between the two factors of each product costs
+at most $\norm a_1\norm c_1 R^3 b(s)^2$. For the complement
+split $(s,\infty)$ into bands $I_j=(s+j,s+j+1]$, $j\ge0$.
+From $P_{s'}$ to $I_j$ the time averaging in $Q_{\nu,R}$
+gains an arbitrary inverse power of $R(d+j)$. To verify the
+operator norm statement, multiply the time multiplier
+$\widehat a(R\omega)$ by $1-\theta(\omega/(d+j))$, where
+$\theta=1$ near zero and is supported in $(-1,1)$. This
+preserves the block. In the variable $w=R\omega$ the resulting
+multiplier and its first two derivatives have $L^1$ norms
+$O_k((R(d+j))^{-k})$ for every $k$ by Schwartz decay.
+The inverse Fourier kernel has the same $L^1$ bound by two
+integrations by parts. Thus the complement is bounded by
+\[
+ C_k R^3\sum_{j\ge0}(2+j)^{2q}\{R(d+j)\}^{-k}.
+\]
+Choose $k>M+2q+2$. This proves \eqref{eq:grad}, including
+the convergence of the products with a point form.
+The same estimate with one factor omitted gives, for fixed
+$s>s'\ge0$ in $[0,1]$,
+\begin{equation}\label{eq:tail}
+  \norm{(1-P_s)Q_{\nu,R}P_{s'}}\longrightarrow0
+      \quad (R\to\infty).
+\end{equation}
+
+\subsection{Iteration and the spectral conclusion}
+
+Suppose $0<b(s)\le1$ and take $R=d^{-1}b(s)^{-1/18}$,
+$M=36$. Then \eqref{eq:grad} and \eqref{eq:interp} give
+\begin{equation}\label{eq:iterate}
+ G(s')\le C d^{-3} b(s)^{11/6},\qquad
+ b(s')\le C' d^{-9/5} b(s)^{11/10}.
+\end{equation}
+The same conclusion for $b(s)=0$ follows by monotonicity.
+Let $s_n=(1+2^{-n})/2$ so $d_n=2^{-n-2}$.
+Writing $x_n=b(s_n)$ gives $x_{n+1}\le A F^n x_n^{1+\alpha}$
+while $x_n\le1$, where $A\ge1$, $F=2^{9/5}$, $\alpha=1/10$.
+The initial condition $x_0\le A^{-1/\alpha}F^{-1/\alpha^2}$
+implies $x_n\le A^{-1/\alpha}F^{-1/\alpha^2-n/\alpha}$
+by induction. All constants depend only on $C,q$ once the
+test functions have been fixed. Hence $b(1/2)=0$ for the
+smallness threshold in \eqref{eq:small}.
+
+For $0\le s'<1/2$, $P_{1/2}Q_{0,R}P_{s'}=0$ and the rest
+vanishes in norm by \eqref{eq:tail}. For each fixed compactly
+smeared word $Y$, all sufficiently large $R$ implement time
+translations of $Y$ by \eqref{eq:ward} and the product rule.
+Consequently, for each compact word vector $\xi$,
+\[
+  \ip{\xi}{hY\Om}
+   =\ip{Q_{0,R}\xi}{Y\Om}
+     -\ip{Y^*\xi}{Q_{0,R}\Om}.
+\]
+To test the low spectral interval we integrate this identity
+over time translates of $\xi$ against a Schwartz function with
+a smooth compact Fourier cutoff. Denote the resulting vector
+by $\psi$ and choose the cutoff so that $\psi\in P_{s'}\HH$.
+We explain this operation since $\operatorname{Dom}Y^*$
+need not contain all bounded-energy vectors.
+For a fixed $Y$, the norm of the product of $Y^*$ with a
+translated word on $\Om$ grows at most polynomially in the
+translation by temperedness. Thus the last pairing can be integrated. In the first pairing
+$Q_{0,R}$ passes through the integral by graph continuity, giving
+$Q_{0,R}\psi$. Both terms tend to zero by the preceding norm
+bounds. These vectors with
+spectral support in $[0,s']$ are dense in $P_{s''}\HH$ for
+every $s''<s'$ in the sense that every vector there can be
+approximated by them. It follows that $P_{s''}hY\Om=0$.
+Since $hP_{s''}$ is bounded and the word vectors are dense,
+$hP_{s''}=0$. Taking the union over $s''<1/2$ proves
+$m\ge e/2$, as asserted in \eqref{eq:small}.
+
+
+\section{Returning to physical units}
+
+The finite boosts used in Lemma~\ref{lem:transfer} also show
+\begin{equation}\label{eq:boost}
+         B(u)\le C_* B_{00}(\lambda u)
+\end{equation}
+for fixed $\lambda\ge1$ and $C_*$. The tensor transformation
+holds on point forms since boosts act continuously on the
+smooth energy domain by the cone bound. Thus (b) gives
+$B(u)=o(u^4)$. For $es$ small this bounds $e^{-4} B(es)$ by
+$C s^4$. For $es$ above a fixed positive threshold and $e\le1$,
+use $e^{-4}\le C s^4$ and (i). The polynomial in
+\eqref{eq:small} is therefore uniform as $e\downarrow0$.
+The second inequality there eventually holds, proving (a).
+
+For (d), put $u_j=E_j/\lambda$ and choose
+$e_j=u_j^{1+\gamma}$ in fixed units with $0<\gamma<\eta/4$.
+For $e_j s\le u_j$, monotonicity and \eqref{eq:boost} bound
+$e_j^{-4}B(e_j s)$ by $O(u_j^{\eta-4\gamma})$. Above that
+range $s>u_j^{-\gamma}$, so
+$e_j^{-4}\le s^{4(1+\gamma)/\gamma}$. Hypothesis (i) again
+gives a fixed polynomial. This proves (a) even for arbitrarily
+sparse sequences in (d).
+
+Define the bounded self-adjoint insertion
+\[
+      I(t)=\exp(-tH)T_{00}(0)\exp(-tH), \qquad t>0 .
+\]
+Boundedness follows by the absolutely summable weighted unit
+blocks from (i). Taking $t=1/E$ and canceling the weights
+on $\Pj_E$ gives
+$B_{00}(E)\le\exp(2)\norm{I(1/E)}$. Thus (c) implies (b).
+If $m>0$, then $B(E)=0$ for $E<m$. Moreover the vacuum block
+of $I(t_0)$ vanishes by centering. For $t\ge t_0>0$ the
+identity $I(t)=\exp(-(t-t_0)H)I(t_0)\exp(-(t-t_0)H)$ gives
+$\norm{I(t)}\le 3\norm{I(t_0)}\exp(-(t-t_0)m)$ by splitting
+off the vacuum, with the trivial one-dimensional case separate.
+This completes the proof of Theorem~\ref{thm:gap}.
+
+\subsection{Recovering the point forms from slab bounds}
+
+We record a sufficient version of hypothesis (i). Suppose that,
+on the same Hilbert space, each elementary label $A$ of a finite
+word has slab insertions $J_A(a)$ at the midpoint of a time
+interval of length $2a$, with
+\[
+ \norm{J_A(a)}\le C a^{-k}\quad (0<a\le1),\qquad
+ J_A(a+b)=\exp(-bH)J_A(a)\exp(-bH).
+\]
+A nonzero vacuum value may be subtracted separately. Suppose
+ordered complex-time words are given by these insertions with
+the intervening heat intervals shortened by $2a$, their
+distributional boundaries are the Wightman words, and the
+reconstructed cyclic spaces are identified by the word
+isometry. These are the types of input in
+\cite[Lemma 42.1, (44.3), (45.1) and Section 46]{oa}.
+
+On the energy interval $[0,E]$ put
+\[
+  F_{A,E}=\Pj_E\exp(aH)J_A(a)\exp(aH)\Pj_E .
+\]
+Padding makes this independent of $a$. Taking $a=(1+E)^{-1}$
+gives a bound $C\exp(2)(1+E)^k$ and the nested forms define
+$F_A$ on the smooth energy domain. They satisfy
+$\exp(-aH)F_A\exp(-aH)=J_A(a)$ by testing bounded-energy
+vectors. Use a separate polynomial order for each fixed label.
+Translations of the forms smeared in real time thus act on
+the smooth domain by \eqref{eq:blocks}, in unscaled units.
+
+To check agreement, evaluate an ordered word at positive
+imaginary time gaps. Inserting the last identity recovers the
+full heat interval in each gap between translated forms. This
+can first be done with bounded intermediate spectral cutoffs
+and then by exponential summability. Smear each real spacetime
+position with its own compact smooth test. After smearing,
+the heat operators are contractions in every energy graph norm
+and tend strongly to the identity in each such norm.
+Successive application of the smeared forms therefore gives
+the vacuum moments of their products at the boundary.
+By hypothesis these are the given Wightman moments. The same
+argument with an outer heat interval gives convergence of
+smeared word vectors on the slab Hilbert space. Equality of
+all word inner products intertwines translations and the
+smeared fields by left multiplication on the cyclic subspace.
+The assumed word identification thus gives the required
+compatibility between exterior word vectors. No large-$a$
+decay rate follows from the small-$a$ estimate.
+
+\subsection{What the Euclidean test asks for}
+
+If separated Euclidean insertions reconstruct $I(t)$, the
+vacuum subtraction here means subtracting the one-point
+function times $\exp(-2tH)$. For a dense linear subspace
+$\mathcal V$ generated by positive-time words one has the
+exact formula
+\begin{equation}\label{eq:root}
+  \norm{I(t)}
+    =\sup_{\substack{\psi\in\mathcal V\\\norm\psi=1}}
+        \lim_{n\to\infty}
+        \ip{\psi}{I(t)^{2n}\psi}^{1/(2n)}.
+\end{equation}
+The spectral theorem gives the limit for each vector as the
+upper endpoint of its spectral distribution of $|I(t)|$.
+Density detects every nonzero spectral projection next to the
+norm. Consecutive insertions in the moment have separation
+$2t$ and the exterior margins are $t$. A bound on the growth
+rate uniform in the exterior words is sufficient. Prefactors
+depending on a fixed word and $t$ disappear under the root.
+A fixed moment with an uncontrolled word-dependent prefactor
+would not suffice. With a uniform estimate over unit vectors,
+even the second moment suffices.
+
+A gapless sector satisfying the hypotheses must obey, for
+each $\eta>0$,
+\[
+ \lim_{E\downarrow0}E^{-4-\eta}B_{00}(E)=\infty,\qquad
+ \lim_{t\to\infty} t^{4+\eta}\norm{I(t)}=\infty .
+\]
+Indeed a bounded subsequence would imply (d). This leaves the
+critical fourth power open. A unitary dilation symmetry taking
+$H$ to $uH$ and $T_{00}(0)$ to $u^4 T_{00}(0)$ makes
+$B_{00}(E)=E^4 B_{00}(1)$ by covariance. In a nontrivial
+sector of this kind the coefficient cannot vanish by the
+Ward identity. Thus replacing little-oh by boundedness would
+require a separate hypothesis.
+
+The calculations in \path{checks/ward} test the weighted
+commutator expansion and the iteration with finite data.
+The outstanding step for the Clay problem \cite{clay}
+includes a bound on the actual pure Yang--Mills insertion,
+or some other control at long physical distances, in addition
+to the construction and verification of the field hypotheses.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{xu} K.~Xu,
+\href{https://arxiv.org/abs/2612.20720v2}{The chiral ring and the mass gap
+in four-dimensional super Yang--Mills theory}, preprint,
+Section 7 and Appendix E.
+\bibitem{oa} OpenAI,
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115/blob/6ca21d98b4022263fd7f2a3de5b5913b8495ee02/continuum-yang-mills-theory.pdf}{Continuum
+Yang--Mills theory}, informal manuscript of 15 November 2026,
+archived by the Yang--Mills group, Section 46.7.
+\bibitem{stress} \emph{How much of the mass gap can one stress tensor
+correlator see?} Companion research draft, \path{papers/stress.pdf}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}
