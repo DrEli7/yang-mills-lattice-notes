@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A mass-gap test by translating one of two opposite cuts}{A half-period translation}
+\begin{abstract}
+On a periodic Wilson cube, shift just the second of two
+opposite spatial cuts by half a spatial period. If one minus
+the Hellinger affinity of the two joint laws decays with
+positive exponent $m$ in the physical side, the positive
+energy spectrum of each reconstructed phase starts at least
+at $m$. We assume separated local moments and reconstruction.
+The test uses no estimate of the total thermal trace, no bound
+on the number of low states and no comparison between volumes.
+The proof recovers the spatial modes invisible to the half
+shift by using a second transfer direction. We do not establish
+the input decay for continuum Yang--Mills theory.
+\end{abstract}
+
+\section{A test on the original torus}
+
+Use an even periodic Wilson cube with $n$ sites per side,
+spacing $a$ and physical side $R=an$. Let $K$ be the positive
+time transfer operator on one complete spatial layer, $U$
+translation by one site in a fixed spatial direction.
+The two commute and $U^n=1$. Set $T=K/\lambda_1$, where
+$\lambda_1$ is the top eigenvalue, and $z=\Tr T^n$.
+Our only spectral input is a small value of
+\begin{equation}\label{eq:odd}
+          \eps=\frac12\left(1-\frac{\Tr(T^n U^{n/2})}{z}\right).
+\end{equation}
+Use a joint eigenbasis with $T$ eigenvalues $r_i\in[0,1]$
+and $U$ eigenvalues $\omega_i$. Then $\eps$ is the probability
+of $\omega_i^{n/2}=-1$ in the distribution $r_i^n/z$.
+Call those indices odd. All even momentum indices pass
+undetected by this particular translation.
+
+With $P$ the joint density of the tangential links on layers
+$0,n/2$ relative to product Haar, let $P'$ translate just the
+second layer by $n/2$ spatial steps. The gluing identity
+$\sqrt P=T^{n/2}/\sqrt z$ for the kernel, using pointwise
+nonnegativity, gives
+\begin{equation}\label{eq:aff}
+         2\eps=1-\Aff(P,P')=\tfrac12\norm{\sqrt P-\sqrt{P'}}_2^2 .
+\end{equation}
+Equivalently the numerator in \eqref{eq:odd} uses a time seam
+glued with a spatial translation. Both readings are taken at
+the same parameters and lengths. The density formula for two
+cuts is discussed in \cite{cuts,parity}.
+
+\begin{theorem}\label{th:gap}
+Assume the moment, gluing and limit hypotheses below.
+If, for some $m>0$, on arbitrarily fine selected cutoffs
+for each sufficiently large selected $R$,
+\begin{equation}\label{eq:assume}
+                          \eps\le\exp(-(m-o(1))R)
+\end{equation}
+with the error tending to zero as $R\to\infty$, then in
+each phase
+\[
+                   \spec H\subseteq\{0\}\cup[m,\infty).
+\]
+The same result holds at fixed lattice spacing with units
+$a=1$ on a sequence $n\to\infty$.
+\end{theorem}
+The lower bound has the full exponent in \eqref{eq:assume}.
+The test permits arbitrary hidden weight in translation-invariant
+states. It also permits nonzero even momenta. To handle the
+latter we use the transfer representation in the direction of
+the shift, with the same $\eps$ after exchanging axes by
+isotropy. The proof does not require boosts.
+
+\section{Reading a local word in two directions}
+
+Use normalized slab operators $X$ for fixed local words, with
+width $w$ steps, $aw$ bounded, and positive physical clearance
+at both ends. Normalize the slab by $\lambda_1^w$. Reflection
+gives the adjoint, and adjoining empty layers gives powers
+of $T$. Write
+\begin{equation}\label{eq:C}
+ C_X(k,l)=\frac1z\sum_{i,j} r_i^{n-w-k}r_j^{k-w}
+                       |X_{ij}|^2(\omega_j/\omega_i)^l .
+\end{equation}
+This reads the word and its time reflection a distance $k$
+between slab starts apart, with transverse displacement $l$.
+Use $w\le k\le n-w$, $0^0=1$ and write $G_X(s)=C_X(w+s,0)$
+for the reading at blank delay $s$ in lattice steps.
+
+Assume the two separated local moments
+\begin{equation}\label{eq:local}
+       G_X(0)\le B_X,\qquad
+       z^{-1}\Tr\big(T^{n-4w}(XX^*)^2\big)\le B_X
+\end{equation}
+are uniformly bounded for the fixed word and for its
+reflections. Constants may depend on the word. Only local
+copies with fixed physical separation are required.
+In particular
+\begin{equation}\label{eq:four}
+   F_X:=z^{-1}\Tr\left[(T^{n/2-2w}XX^*)^2\right]\le B_X .
+\end{equation}
+Indeed for $A=XX^*$ the function
+$\Tr(T^{n-4w-u}A T^u A)$ is convex in the integer $u$
+and symmetric about the midpoint by its nonnegative spectral
+sum. At zero eigenvalues use the endpoint convention above,
+which preserves the convex inequalities.
+
+For $w'\le l\le n-w'$ assume we can also read \eqref{eq:C}
+using the other direction as time, in the form
+\begin{equation}\label{eq:cross}
+ C_X(k,l)=\frac1z\sum_{i,j}r_i^{n-w'-l}r_j^{l-w'}
+           Y_{ij}\overline{Z_{ij}}\eta_{ij}^{\,k},\qquad
+                           |\eta_{ij}|=1.
+\end{equation}
+The basis in this expression belongs to the second direction.
+Here $Y,Z$ are the first spatial slab and the adjoint of the
+second, padded to width $w'$ with bounded $aw'$.
+The ratios $\eta_{ij}$ come from translation in the original
+time axis. Assume \eqref{eq:local} for both these words and
+their required reflections. These gluing assumptions are those
+of ordinary translation-covariant Wilson slabs with mutually
+separated supports. A fixed transverse offset can be absorbed
+into the coefficients. We also use \eqref{eq:cross} for the
+reflected pairs of $Y,Z$ to bound their differences below,
+with bounded local second moments of the corresponding slabs.
+No uniform bound on the slab operator norm is needed.
+
+\section{The odd part of a local reading}
+
+Let $O_X(s)$ be the nonnegative part of $G_X(s)$ contributed
+by terms with exactly one odd index. Then
+\begin{equation}\label{eq:oddreading}
+       O_X(s)\le C\,\eps^{s/n},\qquad
+                            0\le s\le n/2-2w .
+\end{equation}
+Here and throughout $C$ can depend on the fixed local data.
+We give the details to track the exponent in the result.
+
+Let $P_-$ project onto odd states and let $A_i(s)$ denote the
+sum with the outer index odd, allowing any inner index.
+At $s=0$ pair $P_-T^{n/2}$ with
+$T^{n/4-w}XX^*T^{n/4-w}$ in Hilbert--Schmidt norm. Thus
+$A_i(0)\le\sqrt{\eps F_X}$.
+At $s=n/2-2w$, pair the same first operator with
+$X T^{n/2-2w} X^*$ to get
+$A_i(n/2-2w)\le\sqrt{\eps F_{X^*}}$.
+Convexity bounds the entire interval by $C\sqrt\eps$.
+
+For the sum $A_j(s)$ with the inner index odd, use the
+longer interval $0\le s\le n/2$. We have $A_j(0)\le B_X$.
+At $s=n/2$ the exponents of $r_i,r_j$ are respectively
+$n/2-2w$ and $n/2$. Pairing $P_-T^{n/2}$ with
+$X^* T^{n/2-2w} X$ gives
+$A_j(n/2)\le\sqrt{\eps F_X}$. H\"older interpolation of
+the positive sum yields
+\[
+        A_j(s)\le B_X^{1-2s/n}(\eps F_X)^{s/n}.
+\]
+This proves \eqref{eq:oddreading} by adding the two bounds.
+The endpoint used here avoids any negative heat power.
+
+\section{Recovering the modes missed by a half shift}
+
+For an integer $b$ define the spatial difference
+\[
+ D_{b,X}(k,l)=2C_X(k,l)-C_X(k,l+b)-C_X(k,l-b).
+\]
+At $l=0$ the spectral factors added to \eqref{eq:C} are
+$|1-(\omega_j/\omega_i)^b|^2\in[0,4]$. At $l=n/2$ they
+come with a minus sign exactly when the indices have opposite
+parity. Consequently for $s=k-w$,
+\begin{equation}\label{eq:compare}
+   0\le D_{b,X}(k,0)\le 8O_X(s)+|D_{b,X}(k,n/2)|.
+\end{equation}
+Set $h=\lfloor n/4\rfloor$. For $|b|\le h$ and $q>0$,
+\begin{equation}\label{eq:cosh}
+          q^b+q^{-b}-2\le (b/h)^2(q^h+q^{-h}-2)
+\end{equation}
+by the series for $\cosh$. In \eqref{eq:cross} apply this
+with $q=r_j/r_i$ to the second difference at the midpoint.
+Both exponents are positive even at the displaced points
+for large $R$, so zeros contribute nothing. In absolute
+value the result is bounded by $(b/h)^2$ times the sum of
+the two absolute spectral sums at $l=n/2\pm h$.
+Those sums are bounded by Cauchy--Schwarz applied to $Y,Z$.
+Indeed the two ordinary reflected readings are each bounded
+by their values at zero blank delay by symmetry and convexity.
+Thus, uniformly in $k$ in the range of \eqref{eq:oddreading},
+\begin{equation}\label{eq:spatial}
+  D_{b,X}(w+s,0)\le C\{\eps^{s/n}+(b/n)^2\},\qquad |b|\le h.
+\end{equation}
+In particular a shift of fixed physical size has vanishing
+rounding cost in the large-volume limit. The midpoint
+argument accounts for the undetected indices.
+
+\subsection{Converting spatial to temporal differences}
+
+Let $b\ge1$ and $s$ be integers with $s\ge b$.
+Set $k=w+s$ and $l=w'+s$. Take $s+b\le n/2-2w$,
+$s\le n/2-2w'$ and $l,b\le h$. For any $k'=k-b,k,k+b$,
+\[
+       C_X(k',0)-\re C_X(k',l)=\tfrac12 D_{l,X}(k',0).
+\]
+For the second difference in $k$ at fixed $l$, apply
+\eqref{eq:cross}. The new multiplier in absolute value is
+$|1-\eta_{ij}^{\,b}|^2$. Hence by Cauchy--Schwarz
+\begin{align*}
+ &|C_X(k-b,l)-2C_X(k,l)+C_X(k+b,l)|\\
+ &\hspace{20mm}\le
+       \sqrt{D_{b,Y}(l,0)D_{b,Z}(l,0)}
+       \le C\{\eps^{s/n}+(b/n)^2\}.
+\end{align*}
+The last step is \eqref{eq:spatial} with the two axes
+exchanged. Combining these bounds and using convexity at
+zero transverse displacement gives
+\begin{equation}\label{eq:second}
+ 0\le G_X(s-b)-2G_X(s)+G_X(s+b)
+       \le C\left\{\eps^{(s-b)/n}+
+                        \frac{(w'+s)^2+b^2}{n^2}\right\}.
+\end{equation}
+All constants here concern a finite set of fixed local
+moments. The time delays are handled by transfer identities,
+with no estimate of $z$ itself.
+
+\section{The limiting gap}
+
+Take an integer step $b$ with $ab\to1$ in fixed units,
+or $b=1$ at unit lattice spacing. Suppose that for each
+fixed integer $j\ge0$ and each word in a dense family the
+ordered limit has the representation
+\begin{equation}\label{eq:limit}
+  G_X(jb)\ \longrightarrow\ G(j)=
+    \int\ip{\psi_{\alpha,X}}{e^{-jH_\alpha}\psi_{\alpha,X}}
+                                       \,d\nu(\alpha).
+\end{equation}
+Here $H_\alpha\ge0$ is self-adjoint in each phase, the
+word vectors span a dense subspace, the individual readings
+are continuous in the phase, $\nu$ is a probability with
+full support, and $G(0)<\infty$. A single sector is allowed.
+
+\begin{proof}[Proof of Theorem~\ref{th:gap}]
+Use \eqref{eq:second} at $s=jb$ for fixed $j\ge2$. The
+error involving lengths vanishes in the ordered limits.
+The estimate \eqref{eq:assume} gives
+\[
+  0\le G(j-1)-2G(j)+G(j+1)\le C e^{-m(j-1)} .
+\]
+By \eqref{eq:limit} the difference is the phase average of
+the spectral integral with multiplier
+$e^{-(j-1)E}(1-e^{-E})^2$. This positive measure has
+no mass in $(0,m)$, since any positive mass on a compact
+subinterval would contradict the displayed rate.
+To pass to each phase, test with nonnegative continuous
+functions of $e^{-H_\alpha}$ supported in $(e^{-m},1)$.
+Their readings are continuous by polynomial approximation
+and local boundedness of the zeroth reading.
+Full support and positivity make all such readings zero
+in every phase. Density proves the claimed spectral inclusion.
+\end{proof}
+
+\subsection{A one-step alternative}
+
+If $\delta=1-\re\Tr(T^n U)/z$, the elementary inequality
+$|1-\omega^j|\le j|1-\omega|$ gives
+$2\eps\le(n/2)^2\delta$.
+Hence an upper bound $\delta/a^2\le\exp(-(m-o(1))R)$
+also suffices, since the resulting factor $R^2$ has zero
+exponential rate. A bound on the total variation between
+$P$ and $P'$ with exponent $m$ works as well by
+\eqref{eq:aff}.
+
+\section{When a finite low band gives the shift estimate}
+
+There is a partial converse using the stronger spectral
+hypothesis of \cite{ranks,volume}. It explains why the shift
+test is compatible with a band of several low states.
+
+\begin{lemma}\label{lem:character}
+Let $T$ be a self-adjoint compact positive contraction of
+norm one with pointwise nonnegative kernel. Let $U$ be
+induced by a measure-preserving transformation commuting
+with $T$. Suppose a joint unit eigenvector $f$ has eigenvalues
+$r$ for $T$ and $\omega$ for $U$. If the order of $\omega$
+exceeds $d$, then
+\begin{equation}\label{eq:character}
+                 1-r\ge (1-r_{d+1})/\lceil d/2\rceil^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $f=|f|e^{i\theta}$ and use
+$f_j=|f|e^{ij\theta}$, defined as zero on the zero set.
+The $U$ eigenvalues are $\omega^j$.
+By the pointwise inequality for the cosine difference and
+nonnegativity of the kernel, for $j\ne0$,
+\[
+ \ip{|f|}{T|f|}-\ip{f_j}{Tf_j}
+      \le j^2(\ip{|f|}{T|f|}-r).
+\]
+As $\ip{|f|}{T|f|}\le1$, the Rayleigh deficit of $f_j$
+is at most $j^2(1-r)$. At $j=0$ it is at most $1-r$.
+Choose $d+1$ consecutive integers around zero with maximum
+absolute value $\lceil d/2\rceil$. They give distinct
+characters, so the vectors and all their cross terms for
+$T$ are orthogonal. The min--max principle yields
+\eqref{eq:character}.
+\end{proof}
+
+For example let $a\le1$, $E_i=-a^{-1}\log r_i$,
+$E_{d+1}\ge g>0$ and $z_{n/2}=\Tr T^{n/2}\le C$.
+Suppose $n/2$ is a multiple of every integer up to $d$.
+All odd indices have character order greater than $d$.
+By \eqref{eq:character} and concavity of $1-e^{-ag}$ in $a$,
+\[
+           E_i\ge c_d(g)=\frac{1-e^{-g}}{\lceil d/2\rceil^2}
+                    \quad\text{on the odd indices}.
+\]
+Thus $\eps\le C\exp(-Rc_d(g)/2)$ by reserving half the
+time for the trace and using $z\ge1$. The divisibility
+condition is used only for this implication. No such
+condition beyond even $n$ appears in Theorem~\ref{th:gap}.
+
+The check in \path{checks/shift} tests the displacement law,
+the moment inequalities, and the character construction in
+finite systems. The exponential estimate \eqref{eq:assume}
+for the actual four-dimensional continuum sequence is the
+unproved infrared input. This argument does not supply the
+field construction required by the Yang--Mills problem
+\cite{clay}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{cuts} \emph{A test on the joint law of two cuts of
+one Wilson torus}, companion draft, \path{papers/cuts.pdf}.
+\bibitem{parity} \emph{Can two distant cuts detect the parity
+of a random matching?}, companion draft, \path{papers/parity.pdf}.
+\bibitem{ranks} \emph{A finite partition function test allowing
+several low levels}, companion draft, \path{papers/ranks.pdf}.
+\bibitem{volume} \emph{A finite low band and the volume
+dependence of periodic partition functions}, companion draft,
+\path{papers/volume.pdf}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}
