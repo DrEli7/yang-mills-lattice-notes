@@ -8,6 +8,8 @@ OpenAI Codex assisted extensively with the manuscripts, computations and interna
 
 ## Start here
 
+The [periodic charge test](papers/charge.pdf) uses two insertions of the spatially integrated off-diagonal stress, or of the centered energy density. Exponential smallness with rate $m$ at physical period $R$ would give a gap of at least $m$. This requires separated conservation at fixed period and the translation flux rule in the final theory. A rank argument identifies sufficient inputs for the first requirement. The necessary long-distance estimate is **open**.
+
 The [half-period shift test](papers/shift.pdf) compares the joint law of two opposite spatial cuts with the law obtained by translating just the second cut by half a spatial period. Exponential decay of one minus their Hellinger affinity with rate $m$ would give a local gap of at least $m$ under the separated-moment and reconstruction hypotheses. The test uses the original torus and does not require a thermal trace estimate. The decay is **open**.
 
 The [one spatial cube test](papers/onebox.pdf) needs concentration on a **single** spatial cube of side $L$ at time $L/2$. It allows any fixed $d$ leading weights, including unequal ones. The key step compares analytic orders of vanishing after interchanging two axes. Alternatively, any uniform bound on the inverse purity at sufficiently large aspect ratio suffices. The estimates required at a bounded physical size in Yang–Mills theory remain **open**.
@@ -50,6 +52,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [A periodic charge](papers/charge.pdf) | A two-point test on the original periodic box. A three-slab estimate transfers the charge bound to local derivatives, with the full decay rate. | [TeX](notes/charge.tex) · [checks](checks/charge) |
 | [A half-period translation](papers/shift.pdf) | One probability of odd momentum on the original torus suffices if it is exponentially small. The transverse transfer representation recovers the modes invisible to the shift. | [TeX](notes/shift.tex) · [checks](checks/shift) |
 | [Local matrix elements and the number of phases](papers/signatures.pdf) | Two finite polynomials in translations control local transitions within the exceptional band. A faithful matrix representation gives the phase count and groups the limiting probabilities. | [TeX](notes/signatures.tex) · [checks](checks/signatures) |
 | [A finite low band and the volume](papers/volume.pdf) | After a successful test the leading splittings at fixed parameters are exponentially small on comparable boxes. Changing the parameters allows a finite sum of volume exponentials. | [TeX](notes/volume.tex) · [checks](checks/volume) |
