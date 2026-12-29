@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\bs}{\boldsymbol s}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\arsinh}{arsinh}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Counting low transfer energies by changing two layers of plaquettes}{Two layers and a thermal trace}
+
+\begin{abstract}
+In a periodic Wilson box we vary the temporal couplings on two
+steps. The integrated covariance of their plaquette sums bounds
+the logarithm of the vacuum-normalized thermal trace. We identify
+the boundary contribution exactly. At strong coupling we use a
+two-component comparison of link probabilities for general
+compact matrix groups. For $\mathrm{SU}(2)$ we also give the
+consequence of the nonuniform-coupling heat-bath estimates of
+a companion note. A spatial truncation argument recovers the
+full transfer decay exponent from a bound at half the time.
+For the resulting mass lower bound $m$, the count through a
+fixed lattice energy $E$ is at most $C_E V^{E/m}$ in spatial
+volume $V$. The argument has no weak-coupling input sufficient
+for a continuum mass bound.
+\end{abstract}
+
+\section{The estimates}
+
+Let $G\subset U(d)$ be compact. Use probability Haar links on a
+periodic four-dimensional lattice and a factor $\exp(\beta_P W_P)$
+on each plaquette, where $W_P=d^{-1}\operatorname{Re}\Tr U_P$ for
+the ordered holonomy. The equivalent convention $W_P-1$ cancels
+from all the ratios below. Take all lengths even and at least four.
+Write $\bs=(s_1,s_2,s_3)$, $V=s_1s_2s_3$, and let $t$ be the time
+period. In the homogeneous model with $\beta_P=\beta>0$, let
+$K$ be the one-step transfer, $\lambda$ the largest eigenvalue,
+and $T=K/\lambda$. Set
+\[
+ z(t;\bs)=\Tr T^t,\qquad Y(t;\bs)=\log z(t;\bs),\qquad
+ N_{\bs}(E)=\#\{i:\rho_i\ge e^{-E}\},
+\]
+where $\rho_i$ are eigenvalues of $T$ counted with multiplicity,
+including the vacuum. Energies are in lattice units.
+
+Call the $3V$ temporal plaquettes between layers $i$ and $i+1$
+a seam and put $D_i=\beta\sum_{P\text{ on seam }i}W_P$.
+Choose $r,q\ge2$ integers with $r+q=t$. On seams $0,r$
+replace $\beta$ by $u\beta,v\beta$, respectively, with
+$u,v\in[0,1]$. Use $Z_{uv}$ for this single-box partition
+function and subscripts $uv$ for its expectations. Define
+\begin{equation}\label{eq:H}
+ H_{r,q}=\log\frac{Z_{11}Z_{00}}{Z_{10}Z_{01}},\qquad
+ H(t)=H_{t/2,t/2}.
+\end{equation}
+
+\begin{theorem}\label{th:seam}
+At every $\beta>0$,
+\begin{equation}\label{eq:seam}
+ 0\le Y(t;\bs)\le H_{r,q}
+   =\int_0^1\!\!\int_0^1 \Cov_{uv}(D_0,D_r)\,du\,dv.
+\end{equation}
+For opposite seams the diagonal covariance
+$\Cov_{uu}(D_0,D_{t/2})$ is nonnegative. If
+$\mathcal L=\int_0^1\sqrt{\Cov_{uu}(D_0,D_{t/2})}\,du<\pi/2$,
+then $z(t;\bs)\le\sec^2\mathcal L$.
+\end{theorem}
+
+\begin{theorem}\label{th:count}
+In either of the following regimes, the transfer energies above
+the simple vacuum are at least $m$. There is a constant $C$
+independent of $t$ and all three lengths such that
+\begin{equation}\label{eq:final}
+     Y(t;\bs)\le C V e^{-mt},\qquad
+     N_{\bs}(E)\le e^{C+4E}V^{E/m}\quad (E\ge0).
+\end{equation}
+\begin{enumerate}[label=(\roman*)]
+\item For general $G$, let $c=\tanh\beta<1/18$. Take
+\[
+      m=\arcosh\frac{1-18c+48c^2}{2c+12c^2}.
+\]
+\item For the defining representation of $\mathrm{SU}(2)$, use
+the heat-bath inequalities of \cite{hb} including their finite
+arithmetic inputs. For $0<\beta\le b$ take
+\[
+  m=\arsinh\frac{\sqrt g}{12p},\qquad p=b/4,\qquad
+  (b,g)\in\{(0.60,0.088),\ (0.625,0.016),\ (0.63,0.004)\}.
+\]
+\end{enumerate}
+\end{theorem}
+
+In particular, the logarithm of the normalized trace on a cube
+of side $L$ stays bounded at the first allowed time at least
+$(3/m)\log L$. An upper bound on individual nonvacuum eigenvalues
+alone would leave their multiplicities uncontrolled. The proof
+will also need a bound uniform over the inhomogeneous boxes.
+
+\section{The boundary term and an angle}
+
+On a spatial layer let $A$ multiply by the product of the spatial
+weights and let $P$ average over vertex gauge transformations.
+For $u\in[0,1]$ let $C_u$ be the tensor product of single-link
+convolutions with kernel $\exp(u\beta\operatorname{Re}\Tr(xy^{-1})/d)$.
+As in \cite[Section 1]{purity}, integrating temporal links gives
+\[
+     K_u=A^{1/2} C_u P A^{1/2},\qquad K=K_1,\qquad
+     K_0=\ip{w}{\,\cdot\,}w,\quad w=A^{1/2}\mathbf 1 .
+\]
+Indeed the temporal links act as a change of gauge on the
+next layer. The convolutions commute with $P$ by left and
+right invariance of the kernel. They are positive semidefinite
+by the exponential series of a real Gram kernel. The operators
+are Hilbert--Schmidt and have strictly positive continuous
+kernels. The largest eigenvalue of $K$ is simple with positive
+unit eigenvector $\Omega$. To see this, take the absolute value
+of a maximizing eigenfunction in the Rayleigh quotient.
+Strict positivity excludes a sign-changing real maximizer,
+and the kernel maps a nonzero nonnegative function to a
+continuous positive function. Two orthogonal real maximizers
+are therefore impossible.
+
+\begin{proof}[Proof of Theorem~\ref{th:seam}]
+The partition function is
+$\Tr(K_u K^{r-1} K_v K^{q-1})$.
+Write
+\[
+  a_n=\log\frac{\ip{w}{T^{n-1}w}}{|\ip{\Omega}{w}|^2}
+       \quad(n\ge2).
+\]
+By spectral expansion $a_n$ decreases to zero, allowing equality.
+The four entries in \eqref{eq:H} are
+\begin{align*}
+ Z_{11}&=\lambda^t z(t;\bs),\\
+ Z_{10}=Z_{01}&=\lambda^{t-1}\ip{w}{T^{t-1}w},\\
+ Z_{00}&=\lambda^{t-2}\ip{w}{T^{r-1}w}\ip{w}{T^{q-1}w}.
+\end{align*}
+Consequently
+\begin{equation}\label{eq:remainder}
+          H_{r,q}=Y(t;\bs)+a_r+a_q-2a_t\ge Y(t;\bs).
+\end{equation}
+Differentiation under the finite-volume integral gives
+$\partial_u\partial_v\log Z_{uv}=\Cov_{uv}(D_0,D_r)$.
+The integrands and their derivatives are bounded at fixed box
+size. Integration gives \eqref{eq:seam}.
+
+For $r=q$, put $B_u=K^{(r-1)/2}K_u K^{(r-1)/2}$.
+The Hilbert--Schmidt inner product of $B_u$ and $B_v$ is
+$Z_{uv}$. Hence the unit vectors $b_u=B_u/\norm{B_u}_{\rm HS}$
+satisfy
+\[
+ \ip{b_0}{b_1}=e^{-H(t)/2},\qquad
+ \norm{b'_u}_{\rm HS}^2=
+ \left.\partial_u\partial_v\log\ip{b_u}{b_v}\right|_{v=u}
+ =\Cov_{uu}(D_0,D_r).
+\]
+Here the vectors are in the real space of self-adjoint
+Hilbert--Schmidt operators and $\ip{b_u}{b'_u}=0$.
+The spherical distance $\arccos(e^{-H(t)/2})$ is at most
+the curve length $\mathcal L$. This follows also by
+differentiating $\arccos\ip{b_0}{b_u}$ away from its endpoints
+and using the projection of $b_0$ onto $b_u^\perp$.
+This proves the angle bound.
+\end{proof}
+
+For fixed spatial box define $H_{r,\infty}$ by taking $q\to\infty$
+with $r+q$ even. Since $Y(t;\bs)\to0$, \eqref{eq:remainder}
+gives $H_{r,\infty}=a_r$ and
+\begin{equation}\label{eq:cancel}
+ Y(t;\bs)=H_{r,q}-H_{r,\infty}-H_{q,\infty}+2H_{t,\infty}.
+\end{equation}
+For example, if $w$ has a nonzero projection on the first
+excited eigenspace at energy $m_1<\infty$, then $a_n$ has
+order $e^{-(n-1)m_1}$. The opposite-seam upper bound then has
+order $e^{-tm_1/2}$ although $Y$ has order $e^{-tm_1}$.
+These orders follow directly from the discrete spectrum and
+finite $\Tr T^4$.
+
+Another useful expression follows by integrating in $v$ first.
+For a temporal plaquette $P_j$ at a fixed point of seam zero
+in spatial direction $j$, spatial translation invariance gives
+\begin{equation}\label{eq:response}
+  H_{r,q}=\beta V\sum_{j=1}^3\int_0^1
+   \left(\E_{u1}W_{P_j}-\E_{u0}W_{P_j}\right)du .
+\end{equation}
+The comparison in the next section bounds this response directly.
+
+\section{Two kinds of links in a comparison estimate}
+
+We prove part (i) of Theorem~\ref{th:count} up to the
+improvement of the time exponent. Take $c=\tanh\beta<1/18$.
+On any box with all plaquette couplings in $[0,\beta]$, a
+single link has at most $18$ neighbors sharing a face.
+Changing just one neighbor alters the logarithm of its
+conditional density, up to an additive constant, by a function
+of oscillation at most $4\beta$. Indeed one face is involved
+and $|W_P|\le1$. Thus the conditional laws are within $c$ in
+total variation. To verify the constant, a density ratio in
+$[a,b]$ with mean one has mean positive excess above one at most
+$(b-1)(1-a)/(b-a)$ by the chord bound. For $b/a\le e^{4\beta}$
+the maximum is $\tanh\beta$, attained at $a=e^{-2\beta}$,
+$b=e^{2\beta}$ when the range is maximal. Identical laws give
+zero.
+
+Compare two Gibbs laws on the same torus. Mark a set of
+links outside which the two single-link conditional rules agree
+for the same exterior and have the preceding influence bound.
+There is a vector of disagreement bounds $\delta_i\in[0,1]$
+satisfying
+\begin{equation}\label{eq:disagree}
+ \delta_i\le \mathbf 1_{\{i\ {\rm marked}\}}
+       +c\sum_{j\sim i}\delta_j .
+\end{equation}
+For a bounded function $f$ supported on a link set $S$, the
+difference of expectations is at most
+$2\norm f_\infty\sum_{i\in S}\delta_i$ in absolute value.
+For details, start with any coupling of the two laws. Repeatedly
+choose a uniformly random link and couple the two updates
+maximally using the common part of their conditional densities.
+The marginals remain stationary. At an unmarked site the
+conditional mismatch probability is at most $c$ times the
+number of disagreeing neighbors, by changing them one at a
+time. Take a subsequential limit of the finite vector of
+Ces\`aro-averaged mismatch probabilities. The update probability
+is the same positive constant on every step, so the initial and
+final terms telescope away, giving \eqref{eq:disagree}.
+The function estimate follows by a union bound before averaging.
+
+Let $S_k$ be the largest $\delta_i$ for spatial links on layer
+$k$ and $U_k$ the corresponding quantity for time links from
+$k$ to $k+1$. Let $h_k,j_k$ indicate the presence of a marked
+link in the respective classes. Reading off the other three
+edges of each incident face gives
+\begin{align*}
+ S_k&\le h_k+c(12S_k+S_{k-1}+S_{k+1}+2U_{k-1}+2U_k),\\
+ U_k&\le j_k+c(6U_k+6S_k+6S_{k+1}).
+\end{align*}
+Indeed a spatial edge lies on four spatial faces and two
+temporal ones, while a time edge lies on six temporal faces.
+Eliminating $U$ yields
+\begin{align}
+ aS_k-\tfrac b2(S_{k-1}+S_{k+1})
+       &\le (1-6c)h_k+2c(j_{k-1}+j_k),\label{eq:scalar}\\
+ a=1-18c+48c^2,\qquad & b=2c+12c^2 .
+ \nonumber
+\end{align}
+Here $a-b=(1-18c)(1-2c)>0$. Set $m=\arcosh(a/b)$.
+The positive inverse kernel on the time circle is
+\[
+ G_t(k)=\frac{\sum_{n\in\mathbb Z}e^{-m|k+nt|}}{b\sinh m}
+ \le C_c e^{-m\,\operatorname{dist}_t(k,0)},\qquad
+ C_c=\frac{2}{b\sinh m(1-e^{-4m})}.
+\]
+Substitution verifies the inverse on the line and periodization
+gives the formula on the circle. The bound uses $t\ge4$.
+
+For \eqref{eq:response} with $r=t/2$ mark every link of seam
+$r$. Then $h$ is supported at $r,r+1$ and $j$ at $r$.
+The right side in \eqref{eq:scalar} is bounded by one on
+$r,r+1$ and vanishes elsewhere. Thus
+$S_0,S_1\le2C_c e^{-m(r-1)}$. Since $j_0=0$ and
+$12c/(1-6c)<1$, the same bound holds for $U_0$.
+Each plaquette uses four links, whence
+\begin{equation}\label{eq:half1}
+        Y(t;\bs)\le H(t)\le 48\beta C_c V e^{-m(t/2-1)}.
+\end{equation}
+
+To see the transfer bound at this same $m$, let $f$ be any
+real spatial slice function with $\norm f_\infty\le1$ in
+the homogeneous box. Tilt the law by $1+f/2$, normalized to
+integral one. Only spatial links at zero need to be marked.
+For $0<n\le t/2$ the resulting $S_n$ is bounded by
+$C_c e^{-mn}$. Testing the translate $f_n$, the change of
+expectation is $\Cov(f,f_n)/(2+\E f)$. Hence
+$|\Cov(f,f_n)|\le18VC_c e^{-mn}$.
+First send $t$ to infinity at fixed spatial box. For centered
+bounded gauge-invariant $f$ the limiting covariance equals
+$\ip{\Omega f}{T^n\Omega f}$, with centering in the law
+$\Omega^2$ times Haar probability. This follows by expanding
+the transfer trace with a long exterior interval, since
+$T^j$ tends in trace norm to the vacuum projection.
+A nonzero eigenvector of $T$ orthogonal to $\Omega$ at
+eigenvalue $\rho>0$ is continuous, gauge invariant and may be
+taken real. Dividing it by the strictly positive continuous
+$\Omega$ gives a bounded test function. Rescaling to norm at
+most one and sending $n\to\infty$ gives $\rho\le e^{-m}$.
+
+\section{The heat-bath input for the defining doublet}
+
+For part (ii) the heat-bath argument of \cite{hb} covers
+independently chosen plaquette couplings between zero and $b$
+on the allowed even boxes. We state exactly the inputs used.
+With $Q_i$ conditional expectation given all links except $i$,
+the gap bound of its Theorem~1.1 gives
+\[
+   \Var(f)\le g^{-1}\sum_i\norm{(I-Q_i)f}_2^2.
+\]
+The ordered-update and Chebyshev argument there gives for two
+observables $f,h$ on intervals of time support separated by
+$n$ steps in both directions
+\[
+  |\Cov(f,h)|\le 2 e^{-m(n-6)}
+          \sqrt{\Var(f)\Var(h)},\qquad m=\arsinh(\sqrt g/(12p)).
+\]
+Both endpoints of a time link count in the support.
+Here $p=b/4$ bounds conditional pair correlations. The same
+argument in the homogeneous infinite-time limit gives the
+finite spatial transfer gap at least $m$, by the slice test
+just used. This part relies on the companion proof and its
+certificates.
+
+The two seams are allowed inhomogeneities. A seam uses $6V$
+spatial links touching one of its plaquettes each and $V$
+temporal links touching six each. The part of $D_i$ depending on
+a single link lies, up to a conditional constant, in an interval
+of length at most $2\beta$ or $12\beta$, respectively.
+Consequently $\Var(D_i)\le(6+36)V\beta^2/g$. At separation
+$n=t/2-1$, \eqref{eq:seam} now gives
+\begin{equation}\label{eq:half2}
+      Y(t;\bs)\le H(t)\le(84\beta^2/g)V e^{-m(t/2-7)}.
+\end{equation}
+
+\section{Recovering the full exponent and counting levels}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:count}]
+Put $y=Y/V$. In either regime we have a finite constant $A$
+with $0\le y(t;\bs)\le A e^{-mt/2}$ for every allowed box,
+by \eqref{eq:half1} or \eqref{eq:half2}. We use symmetry
+among all directions of the \emph{homogeneous} box to improve
+this rate, following the pressure comparison in \cite{rates}.
+
+Let $p(t;\bs)=(tV)^{-1}\log Z_{11}$ with period $t$.
+The sequence norm inequality in the transfer expansion gives
+monotone decrease in any length to its limit. In particular
+$p(\infty;\bs)=V^{-1}\log\lambda$ and
+\[
+    y(t;\bs)=t\,[p(t;\bs)-p(\infty;\bs)] .
+\]
+Increasing a side from $a$ to any $b'\ge a$ with other lengths
+$\boldsymbol u$ fixed drops the pressure by an amount between
+zero and $y(a;\boldsymbol u)/a\le A e^{-ma/2}/a$.
+The same bound holds with another side infinite by taking
+a limit. For a change of a spatial side, the two pressure
+drops in $y$ have the same sign. The absolute difference in
+$y$ is thus at most $tA e^{-ma/2}/a$.
+Replace each spatial length exceeding $4t$ by $4t$, giving
+$\bs'$ of volume $V'\le(4t)^3$. This costs at most
+\[
+      |y(t;\bs)-y(t;\bs')|\le \tfrac34 A e^{-2mt}.
+\]
+
+On the shortened box the transfer bound gives, for $t\ge6$,
+\[
+ Y(t;\bs')\le z(t;\bs')-1
+ \le e^{-2m}\left(e^{Y(t-2;\bs')}-1\right)
+ \le e^{-2m}Y(t-2;\bs') e^{Y(t-2;\bs')}.
+\]
+Let $B_t=\sup_{\bs} e^{mt} y(t;\bs)$, finite at fixed $t$.
+Then
+\[
+ B_t\le \exp\!\left((4t)^3 A e^{-m(t-2)/2}\right) B_{t-2}
+                              +\tfrac34 A e^{-mt}.
+\]
+Both the sum of the exponents and the sum of the additive terms
+are finite, so iteration from $B_4$ bounds every $B_t$ by a
+common $C$. This establishes the first part of \eqref{eq:final}.
+Take $t$ the smallest even integer at least
+$\max(4,m^{-1}\log V)$. Then $Ve^{-mt}\le1$ and
+$t\le4+m^{-1}\log V$. Each counted eigenvalue contributes at
+least $e^{-tE}$ to $z(t;\bs)$, giving the second part.
+\end{proof}
+
+\section{Scope}
+
+All coupling intervals for the count are at fixed cutoff.
+To apply \eqref{eq:seam} to the logarithmic-time criterion of
+\cite{products}, for instance, one would need $H_{r,q}=O(\log R)$
+at physical time at most $(c_0+o(1))\log R$ in a spatial cube
+of physical side $R$, on the ordered selections of that note.
+There is no such estimate here at the couplings of a proposed
+continuum construction. Neither the fixed-spacing count nor the
+two-layer identity resolves the problem of \cite{clay}.
+
+The script in \path{checks/seam} exercises the trace identities,
+covariance integrals, link counts and scalar comparison on finite
+examples. It does not reverify the heat-bath certificates.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{hb} \emph{From a four-link heat bath to the Wilson transfer
+gap in four dimensions}, companion draft, \path{notes/heatbath.tex}.
+\bibitem{purity} \emph{A four-dimensional mass-gap criterion from
+two periodic partition functions}, companion draft, \path{notes/purity.tex}.
+\bibitem{rates} \emph{The large-box transfer gap and the exact
+thermal decay rate}, companion draft, \path{notes/rates.tex}.
+\bibitem{products} \emph{A polynomial trace bound at logarithmic
+time would give a mass gap}, companion draft, \path{notes/products.tex}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills theory},
+Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

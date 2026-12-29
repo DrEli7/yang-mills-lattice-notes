@@ -1,0 +1,553 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Passing a spectral bound from a periodic mixture to every phase}{Mixtures and selected phases}
+
+\begin{abstract}
+A large periodic box can converge to a mixture even when
+the target quantum theory uses one selected phase. We show
+how a uniform exponential rate for differences of local words
+passes to every phase, including one of measure zero.
+One proof uses long trains of separated observations and the
+other uses positivity within the phases. We give a sufficient
+ordered-tube hypothesis for identifying the resulting bound
+on the cyclic Wightman space. This transfer leaves the
+finite-volume spectral estimates open.
+\end{abstract}
+
+\section{The input from a periodic ensemble}
+
+A word is a fixed finite collection of Euclidean insertions at
+distinct points. We allow finite linear combinations, the empty
+word $1$, translations and the antilinear time reflection
+$\Theta$ (including the adjoints of the insertions).
+Products will only be used at separated positions. Write
+$\tau$ for a unit time shift, $\tau_j$ for unit spatial shifts.
+For a positive-time word $F$ with positive clearance and any
+integer $s\ge0$ put
+\[
+ g_s^\nu(F)=\nu((\Theta F)\tau^s F),\qquad
+ D_r=\prod_{j=1}^3(1-\tau_j)^r .
+\]
+We use the same symbols on the regulating lattice, where a
+unit shift has $h$ steps with $ah\to1$ for mesh $a$.
+
+Assume the ordered limits (mesh to zero at fixed physical
+period, then period to infinity) give $\omega$ on all fixed
+separated words used here. We will require, for fixed $r\ge1$
+and $\delta>0$,
+\begin{equation}\label{eq:input}
+ 0\le g_s^\omega(D_r F)\le C_F e^{-\delta s}
+                    \qquad(s=0,1,\ldots)
+\end{equation}
+for every such $F$. The finite constant may depend on the
+whole word, including its diameter. Assume also
+$g_s^\omega(F)\ge0$ and
+\begin{equation}\label{eq:cs}
+                  g_s^\omega(F)^2\le g_0^\omega(F)g_{2s}^\omega(F).
+\end{equation}
+For the positive Wilson transfer these follow before limits.
+For fixed $F,s$ and large periods, the three pairings are sums
+of $w,wq,wq^2$ over pairs of levels, with $w,q\ge0$, by
+gluing slabs with interior clearance. Apply Cauchy--Schwarz.
+The ratio $q$ need not be at most one.
+
+Two possible inputs, subject to all the finite-volume and
+moment hypotheses of the indicated arguments, are as follows.
+\begin{itemize}
+\item In \cite[Section 4]{products}, take $d=3$, a power of
+two $l$ with $3l>2B$, integer $r>3l+B+2$, and
+$0<\delta<(3l-2B)/(cl)$. The exponent called $\delta$
+in that section is $l\delta$ here. The pairing estimate there
+is obtained before reconstruction. Its hypothesis uses
+$ak\le(c+o(1))\log R$ and $z(k)\le R^B$ on arbitrarily fine
+cutoffs at every sufficiently large physical period $R$.
+\item In \cite[Section 3 and Corollary 3.1]{cuts}, use
+the two approximation ranks bounded by $R^{B_1}$ and
+$R^{B_2}$, vanishing discarded mass and first omitted
+probability at most $e^{-(u-o(1))R}$ at the respective ranks.
+Take $3l>B_1+B_2$, $l$ dyadic, $r>3l$ and $\delta=u/l$.
+Here too it is the estimate before the spectral argument
+that gives \eqref{eq:input}.
+\end{itemize}
+The constants and the difference order are chosen for each
+application. The limiting moments agree on the selected
+subsequences. Neither application in this paragraph requires
+a clustering assumption for the periodic mixture.
+
+\section{Localizing a quadratic estimate}
+
+Let $X$ be compact Hausdorff, $\mu$ a probability with full
+support and
+\[
+              \omega(B)=\int_X \omega_\chi(B)\,d\mu(\chi).
+\]
+Assume the normalized readings $\omega_\chi$ are linear,
+translation invariant, continuous in $\chi$ on each fixed
+word, and satisfy
+$\omega_\chi(\Theta B)=\overline{\omega_\chi(B)}$.
+Assume that the signatures $\chi\mapsto\omega_\chi(B)$
+separate the points of $X$. Our train hypothesis is
+\begin{equation}\label{eq:train}
+ \lim_{t\to\infty}\omega\left(\prod_{j=0}^{k}\tau^{jt}B_j\right)
+   =\int_X\prod_{j=0}^{k}\omega_\chi(B_j)\,d\mu(\chi)
+\end{equation}
+for any fixed list, with integer $t$. Reflections and unit
+entries are allowed. It suffices that a separating family and
+its adjoints be available for the auxiliary blocks, provided
+the central blocks below are also allowed.
+We assume translation invariance of the mixture as well.
+
+\begin{theorem}\label{th:filter}
+Under these assumptions every $\chi\in X$ satisfies, at every
+nonnegative integer delay,
+\begin{equation}\label{eq:sharp}
+ g_s^{\omega_\chi}(F)\ge0,\qquad
+ g_s^{\omega_\chi}(D_r F)\le e^{-\delta s}g_0^{\omega_\chi}(D_r F).
+\end{equation}
+\end{theorem}
+\begin{proof}
+First remove the word-dependent constant. For $A=D_r F$
+iteration of \eqref{eq:cs} gives
+\[
+ g_s^\omega(A)\le
+  g_0^\omega(A)^{1-2^{-n}} g_{2^n s}^\omega(A)^{2^{-n}}
+    \le g_0^\omega(A)^{1-2^{-n}} C_F^{2^{-n}} e^{-\delta s}.
+\]
+If the initial weight vanishes, \eqref{eq:cs} already gives a
+zero pairing. Otherwise take $n\to\infty$, enlarging $C_F$
+to a positive number as necessary.
+
+Let $P$ be any polynomial in signatures and their conjugates.
+By reflection and padding with $1$, write
+\[
+ P(\chi)=\sum_b c_b\prod_{j=1}^k\omega_\chi(B_{bj}),
+ \qquad
+ P_t=\sum_b c_b\prod_{j=1}^k\tau^{jt}B_{bj}.
+\]
+For large fixed $t$, $FP_t$ is a positive-time separated word
+sum. Apply the sharpened bound to $D_r(FP_t)$, with the
+difference acting on the \emph{entire} product.
+For any finite combination $D=\sum_x d_x\tau^x$ of spatial
+translations, including the identity, we have
+\begin{equation}\label{eq:localized}
+ \lim_{t\to\infty}g_s^\omega(D(FP_t))
+       =\int_X |P(\chi)|^2 g_s^{\omega_\chi}(DF)\,d\mu(\chi).
+\end{equation}
+Indeed the term with left and right translates $x,y$ and
+monomials $b,b'$ has central block
+$(\Theta\tau^x F)\tau^s\tau^y F$. Its blocks at $-jt$ and
+$jt$ are respectively the translates of
+$\Theta\tau^x B_{bj}$ and $\tau^s\tau^y B_{b'j}$.
+Thus the delay $s$ is inside each fixed right block.
+Translate the full list by $kt$ to use \eqref{eq:train}.
+Each outer reading loses its translation by invariance.
+The coefficients $\overline{d_xc_b}\,d_yc_{b'}$ then give
+\eqref{eq:localized}. The lattice limits and the removal of
+$C_{FP_t}$ were completed at each fixed $t$ before taking
+this train limit.
+
+Apply \eqref{eq:localized} to positivity and the sharpened
+bound. The polynomials form a unital conjugation-closed
+separating algebra, dense in $C(X)$ by Stone--Weierstrass.
+Approximating square roots gives the two inequalities
+integrated against any continuous nonnegative weight.
+The integrands are continuous. An imaginary part of either
+sign or a strictly negative real part of a required
+nonnegative expression could be detected on an open set of
+positive measure by a continuous weight supported there.
+This proves \eqref{eq:sharp}.
+\end{proof}
+
+\begin{remark}[Alternative using positivity in advance]\label{rem:alt}
+The train and separation assumptions can be omitted if all
+phase pairings are already nonnegative and satisfy
+\eqref{eq:cs} within each phase, as for a positive semigroup.
+If \eqref{eq:sharp} fails at $s>0$ at some phase, its initial
+weight is positive. In a neighborhood, for fixed $A=D_rF$,
+$g_0^{\omega_\chi}(A)\ge b>0$ and
+$g_s^{\omega_\chi}(A)\ge(1+\epsilon)e^{-\delta s}g_0^{\omega_\chi}(A)$.
+Iterating \eqref{eq:cs} there gives a lower bound
+$b(1+\epsilon)^{2^n}e^{-\delta 2^ns}$ at delay $2^ns$.
+Integrating contradicts \eqref{eq:input}. This proof also
+works with spatial smearings whose phase pairings are
+continuous and whose mixed pairings satisfy \eqref{eq:input}.
+\end{remark}
+
+\begin{proposition}\label{prop:collapse}
+Under \eqref{eq:train}, if the mixture clusters along time
+for every pair of fixed blocks, $X$ consists of one point.
+\end{proposition}
+\begin{proof}
+Take $B_0=\Theta B$ and $B_1=B$. Clustering would give
+$\int|\omega_\chi(B)|^2\,d\mu=|\int\omega_\chi(B)\,d\mu|^2$.
+Each signature is then constant by continuity and full
+support. Separation gives the assertion.
+\end{proof}
+Thus the mixture clustering hypothesis of \cite{fraction}
+would itself be a phase restriction here. Clustering of one
+selected phase does not imply it.
+
+
+\section{Which Hilbert space is controlled?}
+
+Fix $\chi$. Suppose the tested words give vectors $[F]$ with
+dense span in a Hilbert space, with commuting spatial unit
+translations $U_j$, and
+\begin{equation}\label{eq:os}
+ g_s^{\omega_\chi}(F)=\ip{[F]}{e^{-sH}[F]},\quad
+ [\tau_j F]=U_j[F],\qquad H\ge0.
+\end{equation}
+It suffices that \eqref{eq:os} and \eqref{eq:sharp} hold on
+a common family of word sums stable under spatial shifts.
+In particular spatial smearings may be used.
+
+\begin{corollary}\label{cor:space}
+Under \eqref{eq:sharp} and \eqref{eq:os},
+the spectral subspace below $\delta$ is contained in
+$\overline{\sum_{j=1}^3 \ker(1-U_j)}$.
+If the shift-fixed spaces are contained in $\ker H$, then
+$\spec H\subseteq\{0\}\cup[\delta,\infty)$.
+\end{corollary}
+\begin{proof}
+The spectral measure of $[D_rF]$ gives zero mass to
+$[0,\delta)$ by the sharp bound at arbitrarily large $s$.
+The closure of the range of $\prod_j(1-U_j)^r$ is the
+orthogonal complement of the indicated closed sum by joint
+spectral calculus. Take the orthogonal complement to obtain
+the claim.
+\end{proof}
+
+One sufficient fixed-space test is clustering in the phase
+along each spatial axis on the dense word family, including
+the constant vacuum. Then $U_j^n$ converges weakly to the
+vacuum projection by the mixed pairings and unitarity.
+There is also a relativistic test.
+
+\begin{lemma}\label{lem:boost}
+Suppose the joint translation spectrum lies in the forward
+cone and its spectral measure is covariant under strongly
+continuous Lorentz boosts. Then
+$\ker(1-U_j)=\ker H$ for each spatial unit shift.
+\end{lemma}
+\begin{proof}
+The fixed set in energy-momentum variables is $p_j\in2\pi\mathbb Z$.
+Its part $S$ of positive energy is null for the joint
+projection-valued measure. Indeed for a fixed momentum with
+$E>0$ the boosted component $p_j\cosh t+E\sinh t$ is strictly
+increasing in rapidity since $|p_j|\le E$. Thus the rapidities
+carrying it into $S$ form a countable set. The zero momentum
+never enters $S$. By Tonelli, the diagonal measure of the
+inverse boost image of $S$ vanishes for almost every $t$ for
+each fixed vector. By covariance this quantity is the squared
+norm of the projection on $S$ applied to the boosted vector.
+It is continuous, hence vanishes at zero as well. The cone
+forces spatial momentum zero at $E=0$.
+\end{proof}
+
+\section{A sufficient ordered-tube identification}
+
+We spell out a route to \eqref{eq:os} to distinguish a gap in
+a Euclidean completion from a claim about an independently
+specified quantum theory. The following assumptions are
+sufficient for this section in the phase under consideration.
+\begin{enumerate}[label=(\roman*)]
+\item There are translation-covariant Wightman fields with a
+common dense invariant domain containing the
+translation-invariant cyclic vacuum $\Omega$, adjoints on
+that domain and positive-energy
+translations $e^{itH}$ in real time. All vacuum words have
+tempered joint distributions on Schwartz tests. The tested
+labels generate the cyclic space. Their Euclidean adjoints
+match the Wightman adjoints.
+\item For each ordered list of labels the separated correlations
+at strictly increasing imaginary times are restrictions of a
+function holomorphic in complex times $z_j$ with
+$\Im z_1<\cdots<\Im z_n$, jointly continuous with the real
+spatial arguments. On compact sets of ordered heights and
+spatial arguments assume a uniform polynomial growth bound
+in the real times. As the heights decrease in scale to zero
+on each strictly ordered ray, assume convergence in distributions
+against all joint Schwartz tests to the stated Wightman
+distribution (weak convergence in the tempered sense suffices).
+\end{enumerate}
+The adjoint of a word reverses its order. The increasing
+imaginary-time convention corresponds to the sign $e^{itH}$.
+The proof uses no fields evaluated as operators at a point.
+
+\begin{proposition}\label{prop:tube}
+Under (i)--(ii), words at strictly increasing positive
+Euclidean times smeared in space by smooth compactly
+supported tests admit \eqref{eq:os} on the full cyclic
+space. Pointwise \eqref{eq:sharp} for finite word sums
+implies the same inequalities on these smeared words.
+\end{proposition}
+\begin{proof}
+For each list of $n$ fields write the real times as
+$t_j=u_1+\cdots+u_j$. Fix compact smooth spatial tests.
+The word acting on $\Omega$ defines a Hilbert-valued
+tempered distribution $V$ in the increments $u$.
+Indeed on finite sums of tensor tests the squared norm is
+given by the joint $2n$-point distribution applied to the
+reversed adjoint test tensored with the original test.
+This bounds the norm by a Schwartz seminorm up to a constant.
+Extend by density of finite tensor sums in Schwartz space
+(for instance by the Hermite expansion), then change variables.
+
+Use the sign convention
+\[
+     \widehat f(\lambda)=\int e^{iu\cdot\lambda}f(u)\,du,\qquad
+     V(f)=\widetilde V(\widehat f).
+\]
+The distribution $\widetilde V$ is supported in the closed
+positive orthant. To see this, translating the suffix from
+field $j$ onward by real time $v$ translates $u_j$ alone.
+On tensor tests in the original coordinates, pair the vector
+with a domain vector and move the preceding fields to the
+left by adjunction. The translated suffix gives a matrix
+element of $e^{ivH}$. Averaging in $v$ against a Schwartz
+test with transform supported in $(-\infty,0)$ gives zero.
+The averaging operation on joint tests is continuous in the
+Schwartz topology, by the polynomial translation bounds for
+each seminorm. By density this says that every smooth compact
+frequency multiplier supported in $\lambda_j<0$ in that
+coordinate annihilates $\widetilde V$. The same argument at
+$j=1$ identifies translation of the entire word with
+$e^{ivH}$.
+
+For increments $a_j>0$ define the vector
+\begin{equation}\label{eq:vec}
+        V_a=\widetilde V(L_a),\qquad
+        L_a(\lambda)=e^{-a\cdot\lambda}\prod_j \rho(\lambda_j),
+\end{equation}
+where $\rho$ is smooth, one above $-1$ and zero below $-2$.
+The cutoff makes $L_a$ Schwartz and its choice off the support
+is immaterial. Replacing $a_1$ by $a_1+s$ acts by $e^{-sH}$. For any fixed $L_a$ the vector distribution in $\lambda_1$
+after weighting by $L_a$ equals the spectral measure of $H$
+applied to $V_a$. Indeed their Fourier transforms at $v$ are
+both $e^{ivH}V_a$, by the whole-word translation identity.
+Equivalently one may integrate that identity against the inverse
+transform of $\rho(\lambda_1)e^{-s\lambda_1}$ for $s>0$.
+Spatial covariance of \eqref{eq:vec} follows by translating all
+the spatial tests.
+
+We verify the pairing of two lists with increments $a,b$
+and spatial smears, writing $V,W$ for the corresponding real
+word distributions. At real times it is the scalar kernel
+$\ip{V(u)}{W(v)}$ in independent increments, in the
+distributional sense with antilinear first argument.
+The order of the left times is reversed in the vacuum word.
+In frequency variables the kernel is supported on
+$\lambda\le0$ on the left and $\kappa\ge0$ on the right,
+coordinate by coordinate, by the preceding support argument
+and conjugation. Use the tube function with the left increments
+shifted by $-ira$, the right ones by $irb$, $r>0$.
+These are strictly ordered heights for the reversed left
+list followed by the right list.
+
+After spatial smearing denote this function by $A_r$ and
+use the same frequency convention for the scalar kernel.
+The Cauchy--Riemann equations give
+\[
+    \partial_r\widetilde A_r
+       =(a\cdot\lambda-b\cdot\kappa)\widetilde A_r .
+\]
+Differentiation on compact positive $r$ intervals is justified
+by Cauchy estimates and the polynomial bound. Write
+$h=a\cdot\lambda-b\cdot\kappa$. For any compactly supported
+smooth frequency test $\varphi$, the function
+$r\mapsto\widetilde A_r(e^{-rh}\varphi)$ has derivative zero
+on $r>0$. For $0<r\le1$ the functionals $\widetilde A_r$
+are pointwise bounded on Schwartz space by weak convergence
+at zero and continuity away from zero. Banach--Steinhaus
+on this Fr\'echet space gives equicontinuity. Since
+$e^{-rh}\varphi\to\varphi$ in Schwartz space on the fixed
+support, the constant value is $\widetilde A_0(\varphi)$.
+It follows locally in frequency that
+\[
+ \widetilde A_r=e^{r(a\cdot\lambda-b\cdot\kappa)}\widetilde A_0.
+\]
+The multiplier on the right can be cut off to
+$L_{ra}(-\lambda)L_{rb}(\kappa)$ by the support just proved.
+Thus the identity holds as tempered distributions. Its inverse
+frequency representation is smooth since the multiplier is
+Schwartz. At zero real times and $r=1$ the value is exactly
+$\ip{V_a}{W_b}$ by \eqref{eq:vec}, with the minus sign in
+the first frequency accounting for conjugation. A delay $s$
+in the right list increases $b_1$ by $s$. This proves the
+desired pairings. Empty lists correspond to $\Omega$ with
+the corresponding variables omitted.
+
+Finally if a vector is orthogonal to every $V_a$, the
+corresponding scalar distribution paired with $L_z$ vanishes
+for positive real $z_j$. It is holomorphic for $\Re z_j>0$
+by the Schwartz seminorm bounds, hence vanishes there by
+successive one-variable uniqueness. At $z=a+it$ these
+pairings give the Fourier transform, up to sign, of the
+scalar distribution multiplied by $L_a$. It follows that
+this distribution is zero, since $L_a$ is nonvanishing near
+the positive orthant containing its support. Varying spatial
+tests and labels and using tensor density and cyclicity gives
+density of the vectors. For fixed heights the spatially
+smeared pairings are limits of finite sums by continuity on
+compact sets. The reflected lists stay separated because of
+the time margins and the strict ordering within each list.
+This transfers the quadratic inequalities by Riemann sums.
+\end{proof}
+
+
+\section{Conclusions and scope}
+
+\begin{theorem}
+Assume the mixture, full support and continuity of point
+readings as above, and the ordered-tube hypotheses of
+Proposition~\ref{prop:tube} in each phase. Assume also the
+relativistic covariance and cone of Lemma~\ref{lem:boost}.
+If \eqref{eq:input} holds for all finite sums of strictly
+ordered positive-time words, then in \emph{every} phase
+\[
+               \spec H_\chi\subseteq\{0\}\cup[\delta,\infty).
+\]
+In particular the input from \cite{products} gives $3/c$ and
+the input from \cite{cuts} gives $u/l$ as lower bounds on
+positive energies under their respective hypotheses.
+\end{theorem}
+\begin{proof}
+Within each phase approximate the point words at fixed
+heights by compact smooth spatial mollifiers tending to
+point masses. Proposition~\ref{prop:tube} gives positivity and
+\eqref{eq:cs} on the smeared words by the spectral theorem.
+Continuity at strictly ordered heights gives these inequalities
+on point words, even for finite sums with different lists of
+heights. Remark~\ref{rem:alt} now applies on point words.
+This order avoids any assumption of uniform spatial smearing
+bounds in $\chi$. Transfer the sharp inequality back to
+smeared words by Proposition~\ref{prop:tube}, and use
+Corollary~\ref{cor:space} and Lemma~\ref{lem:boost}.
+For \cite{products} send $\delta$ to $(3l-2B)/(cl)$ and
+then let dyadic $l$ grow. At each step the dense-range
+argument uses its own $r$.
+\end{proof}
+
+
+\begin{corollary}[A count forced by one low phase]\label{cor:count}
+Keep the phase, tube and relativistic hypotheses of the theorem,
+and assume the ordered convergence and separated-moment
+hypotheses used for the two-cut Gram estimate of \cite{cuts}.
+No decay estimate \eqref{eq:input} is assumed.
+Write $\rho_i$ for the decreasing eigenvalues of the positive
+one-step transfer normalized by its largest eigenvalue,
+$E_i=-a^{-1}\log\rho_i$, $z(v)=\sum_i\rho_i^v$,
+$Y(v)=\log z(v)$ and $p_i=\rho_i^M/z(M)$, $aM=R$.
+Let $N(u)$ count $E_i<u$ with multiplicity, including zero.
+Set $E_i=+\infty$ if $\rho_i=0$.
+If \emph{any} phase has a spectral point in $(0,u/l)$ for some
+$u>0$ and dyadic $l\ge1$, then for every $\epsilon>0$,
+\begin{equation}\label{eq:count}
+ \liminf_{R\to\infty}\liminf_{a\to0}
+ \left(\sum_{E_i\ge\epsilon}p_i+
+              \frac{N(\epsilon)N(u)}{R^{3l}}\right)>0 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Otherwise pass to periods with inner lower limits tending
+to zero. At each such period take arbitrarily fine cutoffs
+with the sum within $1/R$ of the inner lower limit. Set
+$n_1=N(\epsilon)$ and $n_2=N(u)$ there.
+The discarded probability beyond the first $n_1$ tends to
+zero and $p_{n_2}\le e^{-Ru}$ with indices starting at zero.
+In the two-rank proof of \cite[Section 3]{cuts} take $d=3$.
+The estimate for the retained rectangle at delay zero uses
+only $n_1n_2/R^{3l}=o(1)$, and the removal of very small
+outer weights costs at most $n_1 e^{-\eta R}=o(1)$ for
+every fixed $\eta>0$ since $n_1\le R^{3l}$ eventually.
+The same interpolation and damping thus give
+\eqref{eq:input} with $\delta=u/l$ on the limiting words.
+The ordered limits are unchanged by the subsequences.
+The theorem contradicts the assumed spectrum.
+\end{proof}
+
+For $0<\theta<1$ the probability in \eqref{eq:count} is at
+most $\exp\{Y(\theta M)-(1-\theta)R\epsilon\}$.
+Consequently, if $Y(\theta M)=o(R)$ in the ordered upper
+limits and one phase has arbitrarily low positive energies,
+then for every fixed $u>0$ and every finite $B$,
+\[
+ \liminf_{R\to\infty}\liminf_{a\to0} N(u)/R^B=+\infty.
+\]
+Take $\epsilon=u$ and $3l>2B$. Independently, under the
+moment hypotheses of \cite{products}, a spectral point in $(0,3/c)$
+in even one phase forces
+$\liminf_{R\to\infty}\liminf_{a\to0}Y(\lfloor c\log R/a\rfloor)/
+\log R=+\infty$. Otherwise a subsequence would satisfy the
+first trace input of Section~1 for some fixed degree.
+Neither conclusion gives an upper count or a thermal bound
+along an actual continuum trajectory.
+
+\newpage
+\section{Relation to the public declarations}
+
+The distinction between the unselected and selected readings
+is motivated by the public declarations in \cite{hierarchy}. The \texttt{mixture} field
+represents \texttt{none} as an integral of the phase readings.
+The \texttt{root} field identifies the imaginary-time
+restriction with \texttt{some T.selected} on strictly ordered
+configurations. Full support does not state that this
+particular character is an atom.
+
+The law in \cite{trains} places the $j$th block at shift
+$jt$, allowing reflected blocks. Theorem~\ref{th:filter}
+uses this kind of train together with the stated invariance
+and adjoint conditions. For the route in Section~5 one
+instead needs the ordered continuation in every phase.
+The declarations in \cite{sources} distinguish the continued
+functions, their joint distributional boundaries and their
+tensor tests on a Wightman theory. These and the translation,
+spectral and covariance data of \cite{wightman} motivate
+the assumptions of Sections~3 and~4.
+
+ We have not
+verified the external formal development or its interpretation.
+An application must match the microscopic words and rotated
+folds to the available separated tests, the adjoints and
+the cyclic set of labels to the chosen quantum theory, and
+the cutoff and volume sequences to the same mixture.
+Changes in the thermal period for the trace test must keep
+the bare parameters of the original cube fixed.
+No thermal or two-cut bound for those sequences is proved
+here. The finite checks in \path{checks/phases} illustrate
+the algebra and the effect of phase weights. They do not
+settle the continuum problem \cite{clay}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{products} \emph{A polynomial trace bound at logarithmic
+time would give a mass gap}, companion draft, \path{notes/products.tex}.
+\bibitem{cuts} \emph{A test on the joint law of two cuts of one
+Wilson torus}, companion draft, \path{notes/cuts.tex}.
+\bibitem{fraction} \emph{A positive fraction of the two-cut
+weight suffices under clustering}, companion draft,
+\path{notes/fraction.tex}.
+\bibitem{hierarchy} \texttt{yang-mills-group/OpenAI-YM-20261104},
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills/CorrelationHierarchy.lean\#L117-L143}{CorrelationHierarchy.lean,
+Reconstructed}, commit \texttt{c1bb5a5566}.
+\bibitem{trains} Same repository and revision,
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills/Phases.lean\#L22-L48}{Phases.lean, ObservablePhases.Law}.
+\bibitem{sources} Same repository and revision,
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills/VacuumReconstruction.lean\#L88-L149}{VacuumReconstruction.lean,
+PhaseSource and Phases}.
+\bibitem{wightman} Same repository and revision,
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills/Wightman.lean\#L225-L266}{Wightman.lean, W0--W2}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills theory},
+Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

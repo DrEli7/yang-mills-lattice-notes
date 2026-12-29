@@ -1,0 +1,644 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\V}{\mathcal V}
+\newcommand{\I}{\mathcal I}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}{\mathcal B}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A weak-coupling counting law for the Wilson transfer spectrum on a fixed torus}{Counting on a fixed torus}
+
+\begin{abstract}
+On a fixed spatial lattice torus, let the inverse coupling
+$\beta$ tend to infinity in the four-dimensional Wilson model.
+For a compact connected semisimple matrix group of dimension $d$,
+we obtain a proposed asymptotic formula for the number of physical
+transfer levels below each fixed positive lattice energy. Its
+scale is $\beta^{d/2}(\log\beta)^s$, with $s$ the number of
+$\su(2)$ ideals. The coefficient is a sum of shifted powers,
+with shifts given by transverse lattice oscillator energies.
+We derive the periodic partition function asymptotics by a local
+analysis of flat orbits, then control the top eigenvalue by a
+comparison of Gaussian walks. Neither a growing volume nor a
+vanishing energy threshold is implicit in this limit.
+\end{abstract}
+
+\section{Counting with multiplicity}
+
+Let $G\subset U(D)$ be compact, connected and semisimple, of
+dimension $d>0$. Use probability Haar measure and one Wilson
+weight per plaquette, with
+\[
+ v(U)=1-D^{-1}\Re\Tr U,\qquad
+ w_\beta(U)=e^{-\beta v(U)},\qquad I_\beta=\int_G w_\beta(g)\,\dd g .
+\]
+Endow the Lie algebra with the metric
+$\langle X,Y\rangle=-D^{-1}\Re\Tr(XY)$ and write $\V_G$ for the
+Riemannian volume of $G$. Thus $v(e^X)=\norm X^2/2+O(\norm X^4)$.
+The number of simple factors locally isomorphic to $\mathrm{SU}(2)$
+is denoted by $s$.
+
+Fix spatial periods $L_1,L_2,L_3\ge3$ in lattice units, and let
+$V=L_1 L_2 L_3$. On one layer write $A$ for multiplication by
+the product of the spatial plaquette weights, $P$ for the
+projection by site gauge averaging and $C_\beta$ for convolution
+on each of the $3V$ links by $w_\beta/I_\beta$. Set
+\[
+ B_\beta=A^{1/2} C_\beta A^{1/2},\qquad
+ K_\beta=B_\beta P,\qquad
+ \lambda_\beta=\norm{K_\beta}_{\rm op}.
+\]
+The normalization is useful for stating the free energy. It
+cancels in the energies. The convolution is positive semidefinite
+by the Gram kernel expansion of the exponential. It commutes
+with $P$, as does $A$. Both transfer kernels are compact, and
+$B_\beta$ has a strictly positive kernel. Its top eigenvector
+can be chosen nonnegative by taking absolute values, and its
+gauge average is nonzero. Consequently
+$\lambda_\beta=\norm{B_\beta}_{\rm op}$. The positive eigenvalues
+of $K_\beta$, with multiplicity, give energies
+$E_j=-\log(\lambda_j/\lambda_\beta)$. The vacuum counts.
+
+For each nonzero spatial momentum $k$, with components
+$2\pi m_i/L_i$ modulo $2\pi$, put
+\begin{equation}\label{eq:omega}
+ \mu_k=4\sum_{i=1}^3\sin^2(k_i/2),\qquad
+ \omega_k=\operatorname{arcosh}(1+\mu_k/2),\qquad
+ \Lambda=\exp\Big(-d\sum_{k\ne0}\omega_k\Big).
+\end{equation}
+For arrays $\mathbf j=(j_{k,b})$ of nonnegative integers, with
+$k\ne0$ and $1\le b\le 2d$, let
+$W(\mathbf j)=\sum_{k,b}\omega_k j_{k,b}$. Write
+\[
+ D_\beta=\beta^{d/2}(\log\beta)^s,\qquad
+ \nu=3d/2,\qquad x_+=\max(x,0).
+\]
+
+\begin{theorem}\label{th:count}
+As $\beta\to\infty$ with the spatial lattice fixed,
+$\lambda_\beta\to\Lambda$. For every fixed $E>0$,
+\begin{equation}\label{eq:count}
+ \lim_{\beta\to\infty}\frac{\#\{j:E_j<E\}}{D_\beta}
+   =\frac{\C_G V^{d/2}}{\Gamma(1+\nu)}
+        \sum_{\mathbf j}\big(E-W(\mathbf j)\big)_+^\nu .
+\end{equation}
+The same formula holds with a closed right endpoint.
+The positive constant $\C_G$ in \eqref{eq:const} uses the given
+representation. For the defining representation of
+$\mathrm{SU}(2)$ it is $1/(16\sqrt{2\pi})$.
+\end{theorem}
+
+Below the first nonzero oscillator frequency only $\mathbf j=0$
+contributes. In particular the count diverges for \emph{every}
+fixed $E>0$, even for centerless groups. This is a statement
+about the integrated spectrum. It does not identify the
+eigenvectors or assert that individual energies form a free
+oscillator spectrum.
+
+\subsection{Scope and related work}
+
+The weak-coupling power laws and the logarithmic correction
+to the periodic $\mathrm{SU}(2)$ partition function were
+already identified in \cite{ga}. The distinction between the
+four-matrix integrals for
+$\mathrm{SU}(2)$ and higher rank is familiar from the work on
+bosonic Yang--Mills integrals \cite{aw,aw2} and periodic
+lattice zero modes \cite{zero}. We give the estimates needed
+here, including the logarithmic coefficient, to keep the
+normalization and the role of exceptional flat connections
+explicit. The transfer framework is the Wilson one
+\cite{luscher,purity}. Compared with \cite{sharper}, the
+threshold and all spatial periods in Theorem~\ref{th:count}
+are fixed. That earlier note has a smaller energy window
+on a growing range of spatial lattices when center charges
+survive.
+
+\section{Four Lie algebra variables}\label{sec:matrix}
+
+For a compact semisimple metric Lie algebra $\g$ put
+\[
+ P_4(Y)=\tfrac12\sum_{\alpha<\gamma}
+      \norm{[Y_\alpha,Y_\gamma]}^2,\qquad Y\in\g^4.
+\]
+Use Euclidean measure in the given metric. For each simple
+ideal $\mathfrak a$ define a factor
+\begin{equation}\label{eq:factor}
+ M_{\mathfrak a}=
+ \begin{cases}
+  8\pi^6/c^6,&\mathfrak a\simeq\su(2),\
+           [X,Y]=c\, X\times Y\ \text{in an oriented orthonormal basis},\\
+  \displaystyle\int_{\mathfrak a^4} e^{-P_4(Y)}\,\dd Y,
+                   &\text{otherwise}.
+ \end{cases}
+\end{equation}
+Let $M_\g$ be the product of the factors. Our constant is
+\begin{equation}\label{eq:const}
+              \C_G=\frac{|Z(G)|^4 M_\g}{\V_G(2\pi)^{3d/2}} .
+\end{equation}
+
+\begin{lemma}\label{lem:four}
+All factors are finite and positive. For a fixed ball $U$
+about zero in $\g^4$,
+\begin{equation}\label{eq:ball}
+ \int_U e^{-b P_4(Y)}\,\dd Y
+        \sim b^{-d}(\log b)^s M_\g \qquad (b\to\infty).
+\end{equation}
+For a compact reductive algebra of dimension $h$ with center of
+dimension $z$, an upper bound on a bounded set is
+$O(b^{-(h-z)}(1+\log b)^{s'})$, where $s'$ counts its
+$\su(2)$ ideals.
+\end{lemma}
+
+
+We record a dimension observation used twice below. Suppose
+$\g$ is simple, $\hh$ a proper subalgebra of dimension $h$,
+and $z=\dim Z(\hh)$. Then
+\begin{equation}\label{eq:dim}
+                 (d-h)/2\ge z ,
+\end{equation}
+strictly unless $\g\simeq\su(2)$ and $h=z=1$.
+Indeed the center acts faithfully by commuting skew maps on
+$\hh^\perp$, since it already acts trivially on $\hh$ and
+$\g$ has zero center. Each nonzero real weight plane supplies
+one linear functional. Equality requires exactly $z$ planes
+with independent weights, with no zero summand. In that case
+$[\hh,\hh]$ acts trivially on those planes, since its action
+commutes with the weights and each plane admits only an abelian
+skew algebra. Thus $[\hh,\hh]$ is an ideal of $\g$ and vanishes.
+Two distinct weight planes commute by independence of the
+weights. The bracket of either plane with itself is a nonzero
+line in $\hh$ by invariance of the metric. This line commutes
+with every other plane by Jacobi. Its sum with its plane is an
+ideal, giving the stated three-dimensional exception.
+
+\begin{proof}[Proof of Lemma~\ref{lem:four}]
+First consider $\su(2)$ in the coordinates of \eqref{eq:factor}.
+On the sphere $S^{11}$ the zero set of $P_4$ consists of
+rank-one matrices $u v^{\mathsf T}$ with $u\in S^2$, $v\in S^3$.
+Its induced metric is the product metric modulo simultaneous
+change of sign, with volume $4\pi^3$. Its normal space within
+the sphere is $u^\perp\otimes v^\perp$. At $u=e_1$, $v=e_1$
+the quadratic normal part of $P_4$ is $c^2\norm Z^2/2$,
+and orthogonal changes of the rows and columns give the same
+formula everywhere on the zero set. Consequently
+\[
+ \int_{S^{11}}e^{-r^4 P_4(\theta)}\,\dd\theta
+          \sim 4\pi^3(2\pi)^3 c^{-6} r^{-12}.
+\]
+To see this, in a fixed small normal tube rescale the six
+normal coordinates by $r^{-2}$ and use domination by a Gaussian.
+The complement is exponentially small by compactness.
+The radial element is $r^{11}\dd r$. Scaling a ball by $b^{1/4}$
+therefore gives the logarithmic coefficient
+$4\pi^3(2\pi)^3/(4c^6)$ claimed above.
+
+For a simple algebra other than $\su(2)$ use induction on
+dimension. On the closed annulus $1\le\norm Y\le2$ take a
+commuting tuple $Y^0$, with common centralizer $\hh$.
+This is proper. Infinitesimal simultaneous rotations have
+dimension $d-h$. On $(\hh^\perp)^4$ their orthogonal complement
+has dimension $3(d-h)$. The differential of the tuple of brackets
+is injective on this complement. Indeed the four commuting skew
+maps $\ad(Y^0_\alpha)$ diagonalize over the complex numbers.
+Each joint frequency $\xi$ on $\hh^\perp$ is nonzero, and
+the equations $\xi_\alpha Z_\gamma-\xi_\gamma Z_\alpha=0$
+describe precisely the rotations.
+
+Use local coordinates consisting of simultaneous rotations
+and $Y^0+H+Z$, with $H\in\hh^4$ and $Z$ in the indicated
+complement. The inverse function theorem gives bounded volume
+density on a small patch. In the bracket map the two leading
+terms are the differential on $Z$ and the brackets of $H$.
+They are orthogonal since they take values in $\hh^\perp$
+and $\hh$ respectively. All remaining terms are bounded by
+$C(\norm H+\norm Z)\norm Z$. On a small enough patch this yields
+\[
+                 P_4(Y)\ge c_1(\norm Z^2+P_4(H)).
+\]
+The integral on that patch is at most
+$C b^{-3(d-h)/2-(h-z)}(1+\log b)^{s'}$ by Gaussian integration
+and induction on the simple ideals of $[\hh,\hh]$. The center
+is integrated over a bounded set. By \eqref{eq:dim} the power
+of $b$ is strictly below $-d$. A finite cover and the positive
+minimum away from the zeros give a bound $O(b^{-d-\eps})$ on
+the annulus for some $\eps>0$. Scaling by $2^j$ and taking
+$b=2^{4j}$ proves summability of the tails of the full integral.
+Scaling now proves \eqref{eq:ball} for this simple algebra.
+
+Ideals are orthogonal and the potential adds over them.
+Squeezing a ball between products of fixed balls proves the
+formula for the direct sum, including several rank-one factors.
+A bounded central part costs only a constant.
+\end{proof}
+
+For the fundamental $\mathrm{SU}(2)$ metric the Pauli basis
+gives $c=2$ up to orientation, $\V_G=2\pi^2$ and $|Z(G)|=2$.
+Substitution gives the value in Theorem~\ref{th:count}.
+
+\section{Flat connections on a periodic lattice}
+
+Let the time length now be a fixed integer $n\ge3$ and put
+$N=nV$. Let $\Delta$ be the scalar positive nearest-neighbor
+Laplacian on these $N$ vertices, with $\det'\Delta$ the product
+over its nonzero modes, counted with multiplicity.
+
+\begin{proposition}\label{prop:partition}
+For the ordinary periodic partition function $Z_\beta$,
+\begin{equation}\label{eq:asym}
+ \Tr K_\beta^n=\frac{Z_\beta}{I_\beta^{3N}}
+             \sim \C_G D_\beta\, N^{d/2}(\det'\Delta)^{-d}.
+\end{equation}
+\end{proposition}
+
+The equality follows by integrating the time links, or by
+multiplying the layer kernels with one gauge average per time
+step. We derive the asymptotics working with the four-dimensional
+integral.
+
+\subsection{Coordinates near a flat orbit}
+
+Fix a zero $U^0$ of the Wilson action. Parallel transport in the
+adjoint bundle followed by a forward shift gives four commuting
+orthogonal maps on Lie algebra valued vertex functions, since
+every plaquette is flat. Subtract the identity from each to
+form a gradient $d_0$. Write $d_1$ for the corresponding curl
+on edge fields, using left variations $e^{X_e} U_e^0$.
+Indeed the first variation of the logarithm of a plaquette
+based at $x$ is the sum of the four signed edge variations
+transported to $x$. In the usual identification of edges
+with four vertex arrays this is the alternating difference
+of the two covariant forward differences.
+
+Let $\hh\subseteq\g$ be the common fixed Lie algebra of the
+four adjoint period holonomies at a root vertex. It has
+dimension $h$ and is identified by parallel transport with
+the covariantly constant sections. Simultaneous diagonalization
+as in the bracket argument gives the orthogonal splitting
+\[
+ (\g^4)^N=\operatorname{im} d_0\ \oplus\ \hh^4_{\rm par}
+                       \ \oplus\ \B,\qquad
+ \dim\B=3(Nd-h).
+\]
+On each joint mode for which the four shift eigenvalues are
+not all one, $d_0$ is multiplication by a
+nonzero four-vector of differences and $d_1$ is exterior
+multiplication by it. Thus $d_1$ is injective on $\B$.
+
+Local coordinates consist of gauge rotations transverse to
+the stabilizer and the links
+\[
+         U_{x,\alpha}=\exp(Y_\alpha(x)+b_{x,\alpha})U^0_{x,\alpha},
+            \qquad Y\in\hh^4,\quad b\in\B ,
+\]
+where $Y_\alpha(x)$ is the parallel section with value
+$Y_\alpha$ at the root. The splitting gives an invertible
+derivative. In these coordinates the action $S=\sum_p v(U_p)$
+satisfies, uniformly as $(Y,b)\to0$ at this fixed lattice,
+\begin{equation}\label{eq:action}
+       S=(1+o(1))\left(\tfrac12\norm{d_1 b}^2+N P_4(Y)\right).
+\end{equation}
+At $b=0$ the plaquette is a group commutator of two parallel
+exponentials. Its logarithm equals their bracket up to
+$O(\norm Y\,\norm{[Y_\alpha,Y_\gamma]})$. For example,
+conjugate one exponential to replace $Y_\gamma$ by
+$e^{\ad Y_\alpha}Y_\gamma$, then expand
+$\log(\exp(Y_\gamma+u)\exp(-Y_\gamma))$ at $u=0$.
+The change due to $b$ is $d_1 b$ up to
+$O((\norm Y+\norm b)\norm b)$ by smoothness. The bracket
+field is parallel, hence orthogonal to $d_1 b$. Injectivity
+on $\B$ absorbs the error. The relative expansion is important
+near the nonisolated zeros of the quartic term.
+
+\subsection{Which flat orbits contribute?}
+
+Let $z=\dim Z(\hh)$ and let $s'$ count the $\su(2)$ ideals
+of $\hh$. Lemma~\ref{lem:four} and \eqref{eq:action} bound the
+contribution of a small coordinate patch by
+\begin{equation}\label{eq:patch}
+    O\left(\beta^{-3(Nd-h)/2-(h-z)}(1+\log\beta)^{s'}\right).
+\end{equation}
+Since $G$ is connected, all adjoint holonomies preserve the
+simple ideals. Apply \eqref{eq:dim} on the ideals where the
+fixed algebra is proper. If any inequality is strict, the
+power in \eqref{eq:patch} is strictly smaller than
+$-3Nd/2+d/2$. In the case of equality with $h<d$, at least
+one $\su(2)$ ideal has been replaced by a line and all
+larger simple ideals are unchanged. Thus $s'<s$.
+This treats even flat tuples that do not lie in a common
+maximal torus.
+
+The remaining orbits have all four holonomies in $Z(G)$.
+There are $|Z(G)|^4$ such orbits. Indeed transport from the
+root on the universal cover shows that equal based holonomies
+give gauge-equivalent flat fields, since elementary squares
+generate the contractions of paths there. Central holonomies
+are unchanged by conjugating the root and can be realized by
+a central factor on each crossing of the corresponding seam.
+Multiplication by these seam factors preserves Haar measure
+and each plaquette. Small disjoint neighborhoods of the
+central orbits can therefore be chosen with equal integrals.
+The rest of the compact zero set is covered by finitely many
+of the preceding lower-order patches, and the remaining compact
+region is exponentially suppressed.
+
+
+\subsection{The coefficient at the trivial orbit}
+
+Use rooted gauge transformations, equal to the identity at
+one vertex. At the identity field their tangent space is still
+the full gradient space and the action on that orbit is free.
+The coordinates above now parametrize a whole neighborhood of
+the orbit for sufficiently small $Y,b$. Indeed the map has
+invertible derivative along the compact rooted group and is
+one-to-one on the orbit. Any failures of injectivity for
+shrinking radii would give two sequences converging, after
+subselection, to the same point of the orbit, contradicting
+local injectivity.
+
+Use Riemannian measure for the rooted group and Euclidean
+measure for $Y,b$. At the orbit the Jacobian is
+\[
+                (\det'\Delta/N)^{d/2}\,N^{2d}.
+\]
+The gradient part is the square root of a reduced Laplacian
+determinant in each color. The cofactor equals
+$\det'\Delta/N$ since the normalized constant vector has
+components $1/\sqrt N$. Each constant edge component has norm
+$\sqrt N$ times its root norm, giving the other factor.
+The rooted gauge group contributes volume $\V_G^{N-1}$,
+whereas the normalized link measures contribute
+$\V_G^{-4N}$. The Jacobian divided by its value on the orbit
+tends uniformly to one as the coordinate radius shrinks.
+
+On $\B$, $d_1^*d_1$ has the nonzero scalar Laplacian spectrum
+with multiplicity $3d$. Substitution of \eqref{eq:action} and
+Lemma~\ref{lem:four} gives
+\begin{align*}
+ Z_\beta \sim {}&
+  |Z(G)|^4 \V_G^{-(3N+1)}
+    (\det'\Delta/N)^{d/2} N^{2d}\\
+ &{}\times (2\pi/\beta)^{3d(N-1)/2}(\det'\Delta)^{-3d/2}
+    (\beta N)^{-d}(\log\beta)^s M_\g .
+\end{align*}
+More explicitly, first choose a product of small balls so the
+relative action and Jacobian errors are at most $\eps$. Bound
+the integrals using $(1\pm\eps)\beta$ in the quadratic and
+quartic parts. The omitted region contributes lower order for
+each fixed choice of radius. Take $\beta\to\infty$ and only
+then $\eps\downarrow0$. Finally
+$I_\beta\sim (2\pi/\beta)^{d/2}/\V_G$ by the unique minimum
+at the identity. Division proves Proposition~\ref{prop:partition}.
+
+\section{The upper edge of the transfer operator}\label{sec:edge}
+
+The determinant admits the factorization
+\begin{equation}\label{eq:det}
+       \det'\Delta=n^2\prod_{k\ne0} 2(\cosh(n\omega_k)-1).
+\end{equation}
+For each $k$ take the product of
+$2\cosh\omega_k-2\cos(2\pi j/n)$ over temporal modes $j$,
+using the $n$th roots of unity. At $k=0$, remove the zero
+factor before taking the limit, obtaining $n^2$.
+Thus for every \emph{fixed} integer $n\ge3$,
+\begin{equation}\label{eq:mom}
+ \lim_{\beta\to\infty}\frac{\Tr K_\beta^n}{D_\beta}
+   =\C_G V^{d/2} n^{-\nu}\Lambda^n
+                  \prod_{k\ne0}(1-e^{-n\omega_k})^{-2d}.
+\end{equation}
+Since $\lambda_\beta\ge\Tr K_\beta^{n+1}/\Tr K_\beta^n$,
+taking the two limits in this order gives
+$\liminf\lambda_\beta\ge\Lambda$.
+A level of negligible relative multiplicity could escape a
+trace argument. We bound the top by an independent comparison.
+
+\begin{lemma}\label{lem:top}
+For every positive integer $m$,
+\[
+ \limsup_{\beta\to\infty}\norm{B_\beta^m 1}_\infty
+                \le\prod_{k\ne0}\cosh(m\omega_k)^{-d}.
+\]
+\end{lemma}
+\begin{proof}
+The row sum is an expectation for a walk of $m$ independent
+steps on the link space, with increments of density
+$w_\beta/I_\beta$ per link. At each visited layer multiply by
+$e^{-\beta S_3}$, with half powers at the start and end,
+where $S_3$ is the sum of the spatial face potentials $v$.
+Choose maximizing initial configurations along a subsequence
+realizing the upper limit. Unless their $\beta S_3$ stay bounded
+along a further subsequence with positive limiting row sum,
+the desired upper bound is immediate.
+By compactness take a limit $U$ which is spatially flat,
+and extract a limit $f$ of the initial plaquette logarithms
+multiplied by $\sqrt\beta$.
+
+Write each step as left multiplication by $\exp(X/\sqrt\beta)$.
+The rescaled increments converge jointly to independent
+standard Gaussians on the edge algebra. This follows by
+restricting to a fixed identity chart and applying the quadratic
+Taylor expansion with Gaussian domination there. The probability
+outside the chart is exponentially small. On bounded increment
+sets the rescaled plaquette logarithms at step $j$ converge to
+$f+D_U W_j$, where $D_U$ is the spatial covariant curl and
+$W_j$ is the sum of the first $j$ Gaussian increments, with
+$W_0=0$. This uses the differential at the limiting flat field,
+without a rate of convergence of the initial links. The weights
+are bounded by one, so tightness allows removal of the increment
+cutoff. The limiting row sum is
+\[
+ \mathbb E\exp\left(-\tfrac12\sum_{j=0}^m
+                      a_j\norm{f+D_U W_j}^2\right),\qquad
+ a_0=a_m=\tfrac12,\quad a_j=1\ (0<j<m).
+\]
+Completing the square in the Gaussian increments bounds this
+by its value at $f=0$. The additional exponent is minus the
+minimum of a sum of nonnegative squares.
+
+Let $\Delta_U$ be the spatial scalar covariant Laplacian on
+one copy of the adjoint bundle. The nonzero eigenvalues of
+$D_U^*D_U$ are those of $\Delta_U$ repeated twice by the
+commuting shift decomposition in three dimensions. For one
+real mode with eigenvalue $\mu$ the walk expectation equals
+\[
+       \cosh\big(m\operatorname{arcosh}(1+\mu/2)\big)^{-1/2}.
+\]
+Indeed its inverse square is the determinant for the variables
+$W_1,\ldots,W_m$ with $W_0=0$. The tridiagonal matrix has
+off-diagonals $-1$, diagonal $2+\mu$ except for the last entry
+$1+\mu/2$. Expansion gives the recurrence for
+$\cosh(m\omega)$, starting at $1$ and $1+\mu/2$.
+Zero modes give one.
+
+To compare with the identity background, the polynomial
+$\cosh(m\operatorname{arcosh}(1+\mu/2))$ factors into
+$\prod_{j=1}^m(1+c_j\mu)$ with
+\[
+                c_j=\big[2-2\cos((2j-1)\pi/(2m))\big]^{-1}>0 .
+\]
+For every $c>0$ one has
+\[
+   \det(1+c\Delta_U)\ge \det(1+c\Delta_{\rm triv}),
+\]
+where the trivial operator includes all $d$ colors. In fact
+$\Delta_U=6I-J_U$ with $J_U$ the sum of the six covariant
+shifts. The trace of $J_U^a$ sums traces of orthogonal
+transports on closed walks, each at most $d$. The series for
+$\Tr\log(I-cJ_U/(1+6c))$ converges absolutely since
+$\norm{J_U}_{\rm op}\le6$, and every nonconstant coefficient
+is negative. This proves the comparison and the lemma.
+\end{proof}
+
+By symmetry and the row sum estimate,
+$\lambda_\beta^m\le\norm{B_\beta^m 1}_\infty$.
+Take $\beta\to\infty$ first and then the limit of the $m$th
+roots in Lemma~\ref{lem:top}. This gives
+$\limsup\lambda_\beta\le\Lambda$.
+
+\section{Recovering the count}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:count}]
+Consider the measures
+\[
+             \sigma_\beta=D_\beta^{-1}\sum_j\delta_{E_j}
+                         \quad\text{on }[0,\infty).
+\]
+From \eqref{eq:mom} and the edge limit, for every integer
+$n\ge3$ their Laplace transforms converge to
+\[
+       \C_G V^{d/2} n^{-\nu}
+                    \prod_{k\ne0}(1-e^{-n\omega_k})^{-2d}.
+\]
+Expanding the geometric series and integrating the gamma
+density shows that these are exactly the transforms of
+\[
+       \dd\sigma(E)=
+       \frac{\C_G V^{d/2}}{\Gamma(\nu)}
+            \sum_{\mathbf j}(E-W(\mathbf j))_+^{\nu-1}\,\dd E .
+\]
+The sum is locally finite. To justify inversion, weight each
+measure by $e^{-3E}$ and push forward by $x=e^{-E}$ to $[0,1]$.
+All polynomial moments converge, including total mass.
+Polynomial approximation gives weak convergence of these
+finite measures. The limit has no atoms. Undo the weight on
+$[e^{-E},1]$ for each fixed $E$, where its inverse is bounded.
+Integration gives \eqref{eq:count} for either endpoint convention.
+\end{proof}
+
+
+\section{Electric sectors and a fixed-size obstruction}
+
+For a finite subgroup $A_0\le Z(G)$ let $A_0^3$ act on one
+spatial layer by multiplying all links crossing each of three
+periodic seams by the specified central element. This preserves
+the spatial weights and commutes with the transfer. A character
+$\chi$ of $A_0^3$ labels an electric sector. We use the same
+ordinary vacuum energy for all sectors.
+
+\begin{corollary}\label{cor:electric}
+The count in Theorem~\ref{th:count} restricted to any such
+sector has the same asymptotic divided by $|A_0|^3$.
+Moreover, for any fixed four periods and any nonidentity list
+of six center twists as in \cite{split},
+\[
+                        Z_{\beta,\theta}/Z_\beta\to0 .
+\]
+\end{corollary}
+\begin{proof}
+A zero of the twisted action has prescribed central plaquettes.
+If there are no zeros, compactness gives exponential suppression.
+Otherwise the adjoint field at every zero is flat, so the
+splitting and \eqref{eq:action} are unchanged. The central factor
+on each face cancels its prescribed holonomy in the action.
+The period holonomies commute in the adjoint action. They cannot
+all be central in $G$, since on a coordinate period rectangle
+the commutator is the product of the transported plaquettes,
+namely the corresponding inverse twist up to orientation.
+Thus every patch is lower order by \eqref{eq:patch}. There are
+finitely many patches in a cover of the zero set. This proves
+the ratio assertion.
+For a temporal twist the trace is obtained by inserting the
+unitary seam action at the time join, by change of variables
+on that layer. Character projection averages these traces with
+coefficients $\overline{\chi(a)}/|A_0|^3$. Only the identity
+term contributes at leading order. Apply the same moment
+inversion with the original $\lambda_\beta$.
+\end{proof}
+
+For an integer $t\ge3$ define
+\[
+ \widehat Z=|A_0|^{-3}\sum_{\theta\in A_0^6} Z_{\beta,\theta},
+ \qquad
+ \mathcal R(t)=\frac{\widehat Z(t,2t,2t,2t)^2}
+                         {\widehat Z(2t,2t,2t,2t)} .
+\]
+At any fixed $t$ the ratio divided by $D_\beta$ has a positive
+finite limit, including for $A_0=Z(G)$. More explicitly, with
+$Q(n)= (nV)^{d/2}(\det'\Delta_n)^{-d}$ for spatial side $2t$,
+\[
+     \mathcal R(t)\sim |A_0|^{-3}\C_G D_\beta\, Q(t)^2/Q(2t).
+\]
+Indeed the factors $I_\beta^{3N}$ cancel. Hence a bounded test
+length cannot give a bounded inverse purity at weak coupling,
+even if all center twists are summed. No rate of escape of
+$t$ is implied by this fixed-size argument.
+
+\subsection{Limits of the result}
+
+A physical cutoff $u$ at lattice spacing $a$ corresponds to
+$E=au$. Even at fixed physical side $R$ the number of spatial
+sites is $(R/a)^3$. The local coordinate radii, the control
+of the other flat orbits, and the walk estimate above were
+taken at fixed lattice sizes. The moment argument provides no
+uniform control at $E=au$ on that growing lattice. In particular
+it does not verify or refute the counting hypothesis of
+\cite{fraction} on a continuum trajectory. It gives no solution
+of \cite{clay}.
+
+The scripts in \path{checks/torons} check determinants,
+orbit dimensions in explicit examples, the rank-one coefficient
+and the oscillator expansion. These finite checks do not
+establish the asymptotics.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{ga} A.~Gonz\'alez-Arroyo, C.~P.~Korthals Altes and J.~Jurkiewicz,
+\href{https://ntrl.ntis.gov/NTRL/dashboard/searchResults/titleDetail/DE82903177.xhtml}
+{Ground state metamorphosis for Yang--Mills fields on a finite periodic lattice},
+report indexed by NTIS (1981).
+\bibitem{aw} P.~Austing and J.~F.~Wheater,
+\href{https://arxiv.org/abs/hep-th/0101071}{The convergence of Yang--Mills integrals} (2001).
+\bibitem{aw2} P.~Austing and J.~F.~Wheater,
+\href{https://arxiv.org/abs/hep-th/0103159}{Convergent Yang--Mills matrix theories} (2001).
+\bibitem{zero} Y.~Asano and J.~Nishimura,
+\href{https://doi.org/10.1007/JHEP11(2023)204}{The dynamics of zero modes in lattice
+gauge theory --- difference between $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$ in 4D},
+JHEP 11 (2023), 204.
+\bibitem{luscher} M.~L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint,
+strictly positive transfer matrix for Euclidean lattice gauge theories},
+Commun. Math. Phys. 54 (1977), 283--292.
+\bibitem{purity} Companion note on Wilson transfer operators,
+\path{notes/purity.tex}.
+\bibitem{sharper} Companion note on surviving electric charges,
+\path{notes/sharper.tex}.
+\bibitem{split} Companion note on center twists, \path{notes/split.tex}.
+\bibitem{fraction} Companion note on a conditional count criterion,
+\path{notes/fraction.tex}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills theory},
+Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

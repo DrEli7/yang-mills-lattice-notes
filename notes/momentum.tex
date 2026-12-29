@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{The weak-coupling spectral edge at fixed lattice momentum}{Energy at fixed momentum}
+
+\begin{abstract}
+We resolve the counting formula of the fixed-torus note into
+space momentum and electric sectors. For a fixed periodic
+spatial lattice and compact connected semisimple gauge group,
+the lowest energy in each such sector converges to the free
+lattice dispersion at the prescribed momentum. Tilted periods
+give a matching upper bound. To exclude isolated levels below
+the counting threshold we rescale a maximizing eigenfunction
+near a flat field, keeping its momentum exactly through a
+compensating gauge transformation. The limit used throughout
+is weak coupling at fixed lattice size.
+\end{abstract}
+
+\section{Statement}
+
+We use the notation and results of \cite{torons}. In particular
+$G\subset U(D)$ is compact, connected and semisimple of
+dimension $d>0$. The weights are
+$\exp[-\beta(1-\Re\Tr U_p/D)]$. Write
+$S=\prod_{i=1}^3\Z/L_i\Z$, $L_i\ge3$, $V=|S|$.
+The normalized one-step transfer on gauge-invariant functions
+uses the single-link convolution probability density and has
+largest eigenvalue $\lambda_\beta$. In the notation of
+\cite{torons} it is the restriction of $B_\beta$.
+Use the energy $-\log(\lambda/\lambda_\beta)$ of each positive
+eigenvalue and count with multiplicity.
+
+Translations shift the link array by $r\in S$ and act by
+pullback on functions. For a subgroup $A\le Z(G)$ we also
+use multiplication of spatial links across three fixed seams
+by elements of $A^3$. On gauge-invariant functions this
+commutes with translation. Moving one seam by a lattice step
+changes the transformation by a central vertex gauge on a
+layer. Write $N_{\beta,p,\chi}(E)$ for the count below $E$ at
+momentum $p\in\widehat S$ and electric character
+$\chi\in\widehat{A^3}$, and $m_{\beta,p,\chi}$ for the bottom
+in that sector, with value $+\infty$ if empty.
+
+For any angle vector $q$ modulo $2\pi$ define
+\begin{equation}\label{eq:freq}
+ \omega(q)=2\operatorname{arsinh}
+        \sqrt{\sum_{i=1}^3\sin^2(q_i/2)}.
+\end{equation}
+Let $\mathbf j=(j_{k,b})$ run over arrays of nonnegative
+integers indexed by $k\in\widehat S\setminus\{0\}$ and
+$1\le b\le 2d$. Put
+\[
+ W(\mathbf j)=\sum_{k,b}j_{k,b}\omega(k),\qquad
+ P(\mathbf j)=\sum_{k,b}j_{k,b} k\pmod {2\pi}.
+\]
+As before $D_\beta=\beta^{d/2}(\log\beta)^s$, with $s$ the
+number of $\mathfrak{su}(2)$ ideals. The constant $\C_G$
+is given in \cite[Section 2]{torons}.
+
+\begin{theorem}\label{th:main}
+With fixed spatial lattice, momentum and character, for every
+fixed $E>0$,
+\begin{equation}\label{eq:count}
+ \lim_{\beta\to\infty}\frac{N_{\beta,p,\chi}(E)}{D_\beta}
+  =\frac{\C_G V^{d/2}}{|A|^3\,\Gamma(1+3d/2)}
+    \sum_{\mathbf j:\,P(\mathbf j)=p}
+                (E-W(\mathbf j))_+^{3d/2}.
+\end{equation}
+The bottom satisfies
+\begin{equation}\label{eq:edge}
+             \lim_{\beta\to\infty}m_{\beta,p,\chi}=\omega(p).
+\end{equation}
+The set of finite energy accumulation points in that sector is
+exactly $[\omega(p),\infty)$.
+\end{theorem}
+
+At $p=0$ the bottom tends to zero even in a nontrivial
+electric sector. For $p\ne0$ the limiting edge is independent
+of $\chi$. In \eqref{eq:count} an exceptional family of
+$o(D_\beta)$ states would go undetected. The lower bound on
+the bottom requires a separate argument.
+
+\section{Translation in the time join}
+
+Fix $n\ge3$. Insert the translation by $r$ into the trace of the
+$n$th power. One obtains the Wilson integral with time join
+$(n,x)\sim(0,x+r)$, with the same normalization by one-link
+integrals as before. An opposite convention for the action
+on functions changes $r$ to $-r$ throughout, which gives the
+same count by $k\mapsto-k$. The lattice is the quotient of
+$\Z^4$ by the periods $(n,-r)$ and $(0,L_i e_i)$. The proof of
+\cite[Section 3]{torons} applies to this quotient. The local
+plaquettes, number of vertices, commutation of flat covariant
+shifts and the rank of the period lattice are unchanged.
+Parallel transport on the cover again identifies the central
+flat orbits with $Z(G)^4$ and a rooted gauge action has the
+same Jacobian formula with the new graph Laplacian.
+
+An electric seam insertion at the time join again has lower
+order unless its three elements are trivial. To see this,
+lift to the cover, using the central seam factors as transition
+data at the time join. For a zero of the action the temporal
+strip between a spatial cycle and its translate has central
+flux equal to the corresponding seam element or its inverse.
+The extra spatial path closing the tilted time cycle sweeps
+only spatial plaquettes, all flat. Thus the commutator of
+the based spatial and tilted period transports is the indicated
+central factor. It is impossible for all periods to have
+central transport if that factor is nonidentity. The adjoint
+bundle remains flat, so the same lower-order estimate on
+noncentral patches applies.
+
+The eigenvalues of the scalar Laplacian now use temporal
+angles $(2\pi j+k\cdot r)/n$ at spatial momentum $k$.
+Consequently the determinant with the constant removed is
+\[
+            n^2\prod_{k\ne0}2(\cosh(n\omega(k))-\cos(k\cdot r)).
+\]
+Pair $k$ with $-k$, treating self-inverse momenta directly.
+Since $\lambda_\beta\to\Lambda$ where
+$\Lambda=\exp(-d\sum_{k\ne0}\omega(k))$, after division by
+$\lambda_\beta^n D_\beta$ and electric projection the translated
+trace tends to
+\[
+ \frac{\C_G V^{d/2}}{|A|^3 n^{3d/2}}
+       \prod_{k\ne0}(1-e^{-n\omega(k)+i k\cdot r})^{-2d}.
+\]
+Average against $e^{-ip\cdot r}$ over $r\in S$. The absolutely
+convergent expansion retains precisely $P(\mathbf j)=p$.
+The moment inversion of \cite[Section 5]{torons}, weighting
+by $e^{-3E}$ and using $x=e^{-E}$, gives \eqref{eq:count}.
+
+The chord triangle inequality in each coordinate and the
+Euclidean triangle inequality imply subadditivity of
+$\norm{\sin(q/2)}_2$ on the angle torus. The nonnegative
+increasing concave function $\operatorname{arsinh}$ vanishes
+at zero and is subadditive. Thus $W(\mathbf j)\ge\omega(p)$
+when $P(\mathbf j)=p$. Equality occurs for the empty array at
+$p=0$ and for a single quantum at $p\ne0$. The right side of
+\eqref{eq:count} is strictly increasing above $\omega(p)$.
+This proves the desired upper bound on the bottom and gives
+levels in any fixed open interval above it for all sufficiently
+large $\beta$.
+
+
+\section{Rescaling a single eigenfunction}
+
+Take any sequence $\beta\to\infty$ and a positive eigenvalue
+$\lambda(\beta)$ in the sector with $\lambda(\beta)\to\lambda>0$.
+We will show $\lambda\le\Lambda e^{-\omega(p)}$.
+Take a continuous eigenfunction $\psi_\beta$ of supremum norm
+one. It is gauge invariant, so it is also an eigenfunction of
+$B_\beta$ without a gauge projection. The convolution in that
+operator has mass one. At a maximizing configuration $x_\beta$,
+\[
+        \lambda(\beta)\le e^{-\beta S_3(x_\beta)/2},
+\]
+where $S_3$ sums the unscaled spatial plaquette potentials.
+After a subsequence $x_\beta$ converges to a flat spatial
+configuration $U$.
+
+We use the three-dimensional version of the local coordinates
+in \cite[Section 3.1]{torons}. On the real space of edge
+perturbations at $U$ let $R_i$ translate one step in direction
+$i$ with transport back to the initial vertex by the adjoint
+of $U_{x,i}$. Apply this to every edge component. Let $d_0$
+be the gradient of the three differences $R_i-1$ on vertex
+fields and $D$ their curl on edge fields. Write
+\begin{equation}\label{eq:split}
+         \g^{3V}=\operatorname{im}d_0\ \oplus\ \Hh\ \oplus\ \B
+\end{equation}
+with $\Hh$ the parallel edge arrays and $\B$ the orthogonal
+complement of the first two subspaces. The three $R_i$ commute
+and preserve this splitting. The restriction of $D$ to $\B$
+is injective. By a gauge transformation of $x_\beta$ we can
+write componentwise
+\[
+  x_\beta=e^{Y_\beta+b_\beta} U,\qquad
+  Y_\beta\in\Hh,\quad b_\beta\in\B,\quad Y_\beta,b_\beta\to0.
+\]
+Indeed the same inverse function argument applies in three
+directions. The linear term $Db_\beta$ in curvature is
+orthogonal to the parallel brackets of $Y_\beta$. The relative
+action comparison of that note gives
+\begin{equation}\label{eq:small}
+ \sqrt\beta\,\norm{b_\beta}=O(1),\qquad
+ \sqrt\beta\,\norm{[Y_{\beta,i},Y_{\beta,j}]}=O(1).
+\end{equation}
+
+Use $X_\beta=e^{Y_\beta}U$ as the center of rescaling.
+For each direction $i$, combine translation with the vertex
+gauge $x\mapsto U_{x,i}$. This fixes $U$ by flatness and
+$X_\beta$ by parallelism. It takes $e^{W/\sqrt\beta}X_\beta$
+exactly to $e^{R_i W/\sqrt\beta} X_\beta$. Consequently
+\begin{equation}\label{eq:equi}
+ f_\beta(W)=\psi_\beta(e^{W/\sqrt\beta}X_\beta),
+      \qquad f_\beta(R_i W)=e^{ip_i} f_\beta(W)
+\end{equation}
+with the indicated convention for pullback. The maximum
+still occurs at a bounded argument $W_\beta$ by
+\eqref{eq:small} and smoothness of the local logarithm.
+A constant phase can make $f_\beta(W_\beta)=1$.
+
+By a further subsequence the plaquette logarithms of $X_\beta$
+times $\sqrt\beta$ converge to a parallel two-form $h$.
+This follows from the commutator expansion and
+\eqref{eq:small}. At the rescaled point $W$ the corresponding
+limit is $h+DW$, uniformly on compact sets. Thus the half weight
+converges locally uniformly to
+\[
+       a(W)=\exp\big(-(\norm h^2+\norm{DW}^2)/4\big).
+\]
+
+\begin{lemma}\label{lem:blow}
+Along a subsequence $f_\beta$ converges locally uniformly to
+a nonzero bounded continuous function $f$ with the covariance
+\eqref{eq:equi}. It is constant on translates of
+$\operatorname{im}d_0$ and satisfies, with $m=3Vd$,
+\[
+ \lambda f(W)=a(W)\int_{\R^m}
+       (2\pi)^{-m/2}e^{-\norm{W-W'}^2/2}
+                           a(W') f(W')\,\dd W'.
+\]
+\end{lemma}
+\begin{proof}
+Take a weak-star convergent subsequence in the unit ball of
+$L^\infty(\R^m)$, possible by separability of $L^1$. In the
+integral for $B_\beta$ restrict the next configuration to
+a small fixed exponential chart about $X_\beta$. Uniformly
+over bounded $W$, the omitted convolution probability tends to
+zero by the unique maximum of the weight. In $W'$ coordinates
+the convolution density on the chart is the normalized product
+of the single-link weights at
+$\exp(W_e/\sqrt\beta)\exp(-W'_e/\sqrt\beta)$ times the Haar
+Jacobian. It tends uniformly on compact pairs to the displayed
+Gaussian density. The powers of $\beta$ and the metric volumes
+cancel by $I_\beta\sim (2\pi/\beta)^{d/2}/\mathcal V_G$ from
+\cite{torons}. On the chart it is dominated by
+$C\exp(-c\norm{W-W'}^2)$ by local metric comparison.
+This proves uniform convergence in the $L^1(\dd W')$ norm
+on compact $W$ sets, also with both half weights included.
+
+The family of limiting rows for $W$ in a compact set is compact
+in $L^1$ by continuity. A finite net therefore upgrades weak-star
+convergence of the pairings to uniform convergence on that set.
+The eigenfunction equation and $\lambda>0$ give local uniform
+convergence to a continuous representative of the weak-star
+limit and the asserted equation. A limit point of $W_\beta$
+gives a value one. Finally a vertex gauge $e^{v/\sqrt\beta}$
+takes a bounded $W$ to $W-d_0v+o(1)$ in the same coordinates,
+since $X_\beta\to U$. Gauge invariance and the established
+convergence give the assertion about gradients.
+\end{proof}
+
+\section{Frequencies of the limiting equation}
+
+After removing the gradient variables, write $W=(y,b)$ for
+the components in $\Hh\oplus\B$. The kernel in
+Lemma~\ref{lem:blow} factors into the scalar
+$e^{-\norm h^2/2}$, probability Gaussian convolution in $y$,
+and the transverse kernel
+\[
+    Q(b,b')=(2\pi)^{-\dim\B/2}
+       e^{-\norm{b-b'}^2/2-\norm{Db}^2/4-\norm{Db'}^2/4}.
+\]
+The equation bounds $|f(y,b)|\le\lambda^{-1}e^{-\norm{Db}^2/4}$,
+so the $L^2(\B)$ norms at fixed $y$ are uniformly bounded
+and their supremum is nonzero. Each slice has momentum $p$
+for the operators $R_i$ on $\B$ because these act trivially
+on $\Hh$.
+
+For clarity we describe the oscillator diagonalization.
+On a one-dimensional mode of $D^*D$ with eigenvalue $\mu>0$,
+put $\alpha=\operatorname{arcosh}(1+\mu/2)$. The factor
+kernel is
+\[
+       (2\pi)^{-1/2}
+           \exp\big(-\tfrac12\cosh\alpha\,(x^2+x'^2)+xx'\big).
+\]
+The Gaussian $e^{-(\sinh\alpha)x^2/2}$ is an eigenfunction
+with eigenvalue $e^{-\alpha/2}$. Multiplying by polynomials
+of degree at most $j$ gives an invariant space. Completing
+the square, the leading coefficient at degree $j$ is multiplied
+by $e^{-(j+1/2)\alpha}$, since the conditional mean of $x'$
+is $e^{-\alpha}x$. Self-adjointness gives the eigenvalue on
+the orthogonal difference from the preceding degree. These
+spaces span densely by Gaussian polynomial density, which
+also follows by taking the Fourier transform of a function
+orthogonal to every Gaussian times a polynomial and using
+analyticity.
+
+The same argument on a block of equal $\mu$ identifies the
+degree-$j$ difference, by its leading polynomial, with the
+$j$th symmetric power of the linear coordinates. This
+identification intertwines the orthogonal shifts. If the
+commuting covariant shifts on vertex fields have joint angles
+$q$, the corresponding squared difference length is
+$\mu(q)=4\sum_i\sin^2(q_i/2)$. Each $q\ne0$ contributes
+two transverse directions per joint eigenvector, by the
+curl decomposition. The list counts complex dimensions
+after complexification, with conjugate frequencies paired.
+The angles need not themselves be allowed periodic momenta.
+
+It follows that the transverse ground eigenvalue is
+\[
+     \Lambda(U)=\exp\left(-\sum_q\omega(q)\right),
+\]
+where the sum includes vertex-mode multiplicity.
+The comparison of determinants in \cite[Lemma 4.1]{torons}
+gives $\Lambda(U)\le\Lambda$. Indeed apply that comparison
+to the product for $\cosh(m\omega(q))$ and let $m$ tend to
+infinity after taking $m$th roots. Every excitation of
+momentum $p$ is a sum of elementary frequencies with angles
+adding to $p$ (changing all signs leaves $\omega$ unchanged).
+Subadditivity in \eqref{eq:freq} gives the operator bound
+\[
+       \norm{Q|_p}_{\rm op}\le\Lambda(U)e^{-\omega(p)}.
+\]
+Taking the supremum over $y$ of the transverse $L^2$ norms in
+the limiting equation now yields
+$\lambda\le\Lambda e^{-\omega(p)}$. Since
+$\lambda_\beta\to\Lambda$, any bounded sequence of energies
+has lower limit at least $\omega(p)$. Together with the
+translated counts this proves Theorem~\ref{th:main}.
+
+\section{What the limits say}
+
+For spatial side $L$ and momentum $(2\pi/L,0,0)$ one gets
+\[
+      \lim_{L\to\infty}L\lim_{\beta\to\infty}
+              m_{\beta,p,\chi}=2\pi .
+\]
+At fixed $L$ in the trivial electric sector there are also
+positive energies tending to zero at \emph{zero} momentum by
+\eqref{eq:count} and simplicity of the top. The two statements
+are compatible. The proof gives no uniform radius for the
+rescaling near a flat field as $L$ grows. Thus the double
+limit above cannot be exchanged for an interacting continuum
+limit in the problem of \cite{clay}. The checks in
+\path{checks/momentum} cover the tilted determinant, Fourier
+projection, the dispersion inequality and the covariance
+of the rescaling center on finite examples.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{torons} \emph{A weak-coupling counting law for the Wilson
+transfer spectrum on a fixed torus}, companion draft,
+\path{notes/torons.tex}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills theory},
+Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

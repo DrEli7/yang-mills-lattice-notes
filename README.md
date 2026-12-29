@@ -16,6 +16,8 @@ A [one-torus version](papers/cuts.pdf) asks about two spatial layers half a peri
 
 Another route uses the [thermal pressure in infinite space](papers/pressure.pdf). Exponential decay of the excess pressure as the time period grows would give a local transfer gap without a finite-torus purity test. This argument first takes the spatial volume to infinity. Its physical application requires a pressure estimate along the cutoff trajectory and control of that order of limits.
 
+The [fixed-torus counting law](papers/torons.pdf) asks how many energies lie below a fixed positive threshold in lattice units as $\beta\to\infty$. For a compact connected semisimple group of dimension $d$ the proposed scale is $\beta^{d/2}(\log\beta)^s$, where $s$ counts the simple Lie algebra factors of type $\mathfrak{su}(2)$. A [momentum refinement](papers/momentum.pdf) also determines the limiting edge at fixed spatial momentum and electric character. Both calculations keep the number of lattice sites fixed.
+
 For the unconditional lattice results, start with [reflection positivity](papers/slab.pdf), [the energy and momentum spectrum](papers/shell.pdf), or [the count of low levels](papers/sharper.pdf). The [Coulomb estimate](papers/coulomb.pdf) concerns external sources. Its leading term does not fix the lowest energy of a local excitation.
 
 ## Reading guide
@@ -26,6 +28,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [From a periodic mixture to each phase](papers/phases.pdf) | Under explicit phase and reconstruction assumptions, a uniform decay estimate for the mixture passes to every phase, even one of measure zero. With a sublinear log trace at a fraction of the period, a gapless phase would force faster-than-polynomial low-level counts. | [TeX](notes/phases.tex) · [checks](checks/phases) |
 | [A positive fraction under clustering](papers/fraction.pdf) | With qualitative clustering of fixed patterns, positive retained weight suffices. If the first $n_1$ weights have mass at least $b>0$, $p_{n_2}$ decays with exponent at least $u$ in the physical side $R$, and $n_1 n_2=o(R^{3l})$, the bound is $u/l$ for any positive integer $l$. | [TeX](notes/fraction.tex) · [checks](checks/fraction) |
 | [Two opposite cuts on a single torus](papers/cuts.pdf) | For the square root of the measured two-cut density, polynomial-rank approximations with vanishing Hilbert–Schmidt error and exponentially small operator error would give a positive gap. The proof removes the thermal assumption from the spatial Gram bound in the products note. | [TeX](notes/cuts.tex) · [checks](checks/cuts) · [Lean](checks/lean/TWOCUTS.md) |
 | [A polynomial trace criterion](papers/products.pdf) | With all fixed separated moments and the stated reconstruction, a polynomial trace bound at physical time $c\log R$ would give a gap of at least $3/c$ above the full zero-energy space. Any fixed polynomial degree is allowed. Section 6 gives a second criterion based on counts below one fixed energy. | [TeX](notes/products.tex) · [checks](checks/products) |
@@ -55,6 +58,9 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [Counting energies on a fixed torus](papers/torons.pdf) | At weak coupling the count divided by $\beta^{d/2}(\log\beta)^s$ tends to an explicit sum of shifted powers. Each electric character takes an equal share. This excludes bounded lattice test lengths even after summing all center twists. | [TeX](notes/torons.tex) · [checks](checks/torons) |
+| [The spectral edge at fixed momentum](papers/momentum.pdf) | A tilted trace resolves the count by momentum. A rescaled eigenfunction argument rules out isolated levels below the limiting edge $2\operatorname{arsinh}\|\sin(p/2)\|_2$ at fixed spatial lattice. | [TeX](notes/momentum.tex) · [checks](checks/momentum) |
+| [Counting by two layers of plaquettes](papers/seam.pdf) | Changing two layers of couplings gives an upper bound on the thermal log trace in terms of a plaquette response. In the stated strong-coupling intervals this gives a volume bound $N(E)\le C_E V^{E/m}$ with a specified gap estimate $m$. | [TeX](notes/seam.tex) · [checks](checks/seam) |
 | [Counting low transfer energies](papers/sharper.pdf) | At weak coupling, every even cube through the stated range with finite center quotient has at least $\lvert Z(G)/A\rvert^3$ low levels counting the vacuum. If the quotient is nontrivial, either test requires $t>\exp(\beta^{1/18})$. The proof allows many levels in one sector. | [TeX](notes/sharper.tex) · [checks](checks/sharper) |
 | [Low energies at weak coupling](papers/weak.pdf) | For an even spatial torus and infinite time, $m_{\rm lat}\le C_G/\min(\sqrt\beta,L)$. A smeared loop observable has an explicit joint energy and momentum limit at shorter distances. | [TeX](notes/weak.tex) · [checks](checks/weak) |
 | [Fixed plaquette correlations](papers/plaquette.pdf) | For a fixed spatial plaquette, $n^8\operatorname{Cov}(\beta W_0,\beta W_n)\to\dim(G)/(2\pi^4)$ in the stated intermediate range. | [TeX](notes/plaquette.tex) · [checks](checks/plaquette) |
