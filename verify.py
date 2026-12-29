@@ -63,6 +63,7 @@ CHECKS = {
     "products": ("check_padding.py", "check_geometry.py", "check_reflection.py"),
     "cuts": ("check_kernel.py",),
     "fraction": ("check_fraction.py",),
+    "information": ("check_information.py",),
     "logtest": ("check_logtest.py",),
     "covers": ("check_covers.py",),
     "vacuum": ("check_vacuum.py", "check_jacobian.py"),

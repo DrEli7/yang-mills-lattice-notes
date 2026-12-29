@@ -8,6 +8,21 @@ OpenAI Codex assisted extensively with the manuscripts, computations and interna
 
 ## Start here
 
+The main missing step is an estimate at large **physical** distances that survives removal of the lattice cutoff. The table separates three proposed routes to such a result. Each also needs the continuum hypotheses in the cited drafts.
+
+| Data available | First calculation to check | What still needs proof |
+| --- | --- | --- |
+| Leading transfer eigenvalues on spatial cubes | [Vacuum pressure drop](papers/logtest.pdf), Sections 3 and 6, followed by the [one-cube test](papers/onebox.pdf) | A [bound at one physical scale](papers/covers.pdf) and a large-distance bound on the successive drops in every shape limit |
+| Joint laws on the original periodic cube | [Information between cuts and a slab](papers/information.pdf), Sections 2 and 4, or the [half-period shift](papers/shift.pdf) | Bounds on the indicated information or translation cost. The information argument also needs a generating set of bounded local observations |
+| Correlators after reconstruction | [Energy density](papers/stress.pdf) and the [low-energy stress tensor](papers/ward.pdf) | The required decay or suppression at low energies, with the translation Ward identities |
+
+The [explicit Wilson calculation](papers/vacuum.pdf) reaches a short-distance regime. Its limit for the scaled pressure drop per group dimension is $1.5703817\ldots$. The proof needs $L^{12}=o(\beta)$ and does not determine the large-distance behavior. The [reading guide](#reading-guide) links each manuscript to its source and checks.
+
+<details>
+<summary>More on the hypotheses and conclusions of selected drafts</summary>
+
+The [information bound](papers/information.pdf) allows the normalized transfer trace at physical time $c\log R$ to grow as $\exp(R^{b+o(1)})$ for $0\le b<1$. With its bounded-observation hypothesis, the lower bound on positive energies is $(3-b)/c$. The argument first conditions on a distant layer, so the relevant temporal cost involves a difference of log traces. The trace estimate on an actual continuum sequence remains open.
+
 The [inverse logarithm test](papers/logtest.pdf) uses only the largest transfer eigenvalues on spatial cubes. At fixed parameters let $p_0(n)=n^{-3}\log\lambda_1(n,n,n)$. If $n^4[p_0(n)-p_0(2n)]\le 15/(64\log n)$ for every sufficiently large integer $n$, the proposed argument gives a gap above finitely many levels and an exponentially small tail. The bound itself is not summable on a doubling sequence. The extra constraint comes from integer multiplicities. Section 5 states the separate hypotheses needed to apply it after taking the mesh to zero. Section 6 allows sampling only at $n=2^j$ with the bound $1/(8j)$ and summable excesses.
 
 The [comparison of periodic cubes](papers/covers.pdf) separates two tasks. Under explicit hypotheses on local coefficients and their bounds, the same bare coupling on different volumes gives a common bound on a cubic defect. Independently, Section 4 shows that given such a bound, it suffices to prove integrability of the excess log ground eigenvalue over spatial side lengths in **each** subsequential partition function limit. This would yield uniform finite tests and exponential decay. Application of the blocking hypotheses to the informal construction, and the large-distance integrability, remain open.
@@ -52,6 +67,8 @@ The [fixed-torus counting law](papers/torons.pdf) asks how many energies lie bel
 
 For the unconditional lattice results, start with [reflection positivity](papers/slab.pdf), [the energy and momentum spectrum](papers/shell.pdf), or [the count of low levels](papers/sharper.pdf). The [Coulomb estimate](papers/coulomb.pdf) concerns external sources. Its leading term does not fix the lowest energy of a local excitation.
 
+</details>
+
 ## Reading guide
 
 In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\operatorname{Tr}U_p/d)$. Each note specifies the group, representation, boundary conditions and order of limits.
@@ -60,6 +77,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [Information between cuts and a slab](papers/information.pdf) | A finite-volume bound for conditional mutual information and a three-dimensional grid test for a local gap. | [TeX](notes/information.tex) · [checks](checks/information) |
 | [An inverse logarithm test for the vacuum energy](papers/logtest.pdf) | The trace loses weight between consecutive integers. This yields a sufficient criterion even at a nonsummable logarithmic bound. | [TeX](notes/logtest.tex) · [checks](checks/logtest) |
 | [Comparing periodic cubes at the same bare coupling](papers/covers.pdf) | A conditional normalization comparison and a separate compactness theorem turning integrability in every limit into a uniform bound on the test scale. | [TeX](notes/covers.tex) · [checks](checks/covers) |
 | [The Wilson vacuum energy](papers/vacuum.pdf) | A uniform weak-coupling comparison on arbitrary spatial rectangles, the first two finite-size terms on cubes, and a thermodynamic coefficient for $t^{12}=o(\beta)$. | [TeX](notes/vacuum.tex) · [checks](checks/vacuum) |
