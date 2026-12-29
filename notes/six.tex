@@ -1,0 +1,449 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\by}{\boldsymbol y}
+\newcommand{\bx}{\boldsymbol x}
+\newcommand{\bs}{\boldsymbol s}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Six ordinary partition functions and a test for a mass gap}{Six boxes at one scale}
+\begin{abstract}
+For a periodic four-dimensional model with positive transfer
+spectra in each direction, we propose a test using just six
+rectangular boxes. Two nonnegative numbers, invariant under a
+change in the bulk energy, measure the cost of changing size
+and the departure from separate affinity of the log partition
+function. If the first stays bounded and the second is
+sufficiently small, we obtain a uniform gap above a bounded
+number of levels. The number is inferred from the data.
+A continuum consequence uses the phase and fourth-moment
+hypotheses of the finite rank argument. We check a fixed-cutoff strong-coupling case. The required
+estimate along a continuum Yang--Mills trajectory remains open.
+\end{abstract}
+
+\section{The six inputs}
+
+Let $Z(l_1,l_2,l_3,l_4)>0$ be symmetric in integer lengths
+$l_i\ge3$. In every direction it is the trace of powers of a
+positive transfer operator independent of the length in that
+direction. Thus, with the three transverse sides $\bs$ fixed,
+\begin{equation}\label{eq:trace}
+        Z(u;\bs)=\sum_{i\ge1}\lambda_i(\bs)^u,\qquad
+        \lambda_1\ge\lambda_2\ge\cdots\ge0,\qquad\lambda_1>0 .
+\end{equation}
+Trace sums are assumed finite. Zeros may be appended.
+For the Wilson action this structure holds at fixed bare
+parameters \cite{purity}. Keep those parameters identical
+in all boxes of an evaluation.
+
+Choose an integer $t\ge3$. We use $F(\bx)=\log Z(t\bx)$ for
+scaled length vectors whose actual lengths are integers. For
+$j=0,\ldots,4$ let $F_j$ be the value with $j$ entries equal
+to 3 and $4-j$ equal to 1. Put $F_c=F(2,2,2,2)$.
+The following are the only two combinations needed.
+\begin{align}
+ D&=(81F_0-F_4)/80,\qquad b=\exp D,\label{eq:D}\\
+ J&=\tfrac1{16}(F_0+4F_1+6F_2+4F_3+F_4)-F_c .\label{eq:J}
+\end{align}
+Both vanish on an additive term proportional to the volume.
+Both are nonnegative. Indeed $F$ is separately convex by
+H\"older and $\log Z$ divided by volume is nonincreasing in
+each length by monotonicity of sequence norms. Apply the
+first assertion to successive midpoints for $J$, and the
+second to the two cubes for $D$.
+
+\begin{center}
+\begin{tabular}{@{}lllrr@{}}\toprule
+Reading & Sides in units of $t$ & Volume in units of $t^4$ &
+ Weight in $80D$ & Weight in $16J$\\\midrule
+$F_0$ & $1,1,1,1$ & 1 & 81 & 1\\
+$F_1$ & $3,1,1,1$ & 3 & 0 & 4\\
+$F_2$ & $3,3,1,1$ & 9 & 0 & 6\\
+$F_3$ & $3,3,3,1$ & 27 & 0 & 4\\
+$F_4$ & $3,3,3,3$ & 81 & $-1$ & 1\\
+$F_c$ & $2,2,2,2$ & 16 & 0 & $-16$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The quantitative result}
+
+The constants below use the integer grid in
+\cite[Theorem 1.1]{ranks}. For an integer $d\ge1$ let
+\begin{align*}
+ m&=d+1,\quad K=2d,\quad
+ N=[z^m]\prod_{j=1}^m(1-z^j)^{-d},\quad M_d=d+N-1,\\
+ A&=m\cdot m!\,K^{m-1+d},\qquad
+ C=A+3^{2M_d}(K^m+A),\qquad B_d=(4d)^m C^6 .
+\end{align*}
+
+\begin{theorem}\label{th:six}
+Compute $b$ from \eqref{eq:D}, and let $d=\lfloor b+1/2\rfloor$.
+The following finite inequalities suffice.
+\begin{align}
+ t&\ge320 b(1+D),& 16J&\le (2048 b)^{-1},\label{eq:coarse}\\
+        10^5(16M_d^2)^3 J&\le\frac{1}{64(d+1)B_d}.
+            \label{eq:small}
+\end{align}
+Then $|b-d|<0.04$. For every rectangle of spatial side lengths
+at least $M_dt$,
+\begin{equation}\label{eq:gap}
+              \frac{\lambda_{d+1}}{\lambda_1}
+                    \le\exp\left(-\frac{\log 2}{dt}\right).
+\end{equation}
+For $u=2^j t$ with integer $j\ge0$ and all three sides in
+$[M_du,2M_du]$, one also has
+\begin{equation}\label{eq:tail}
+       \sum_{i>d}(\lambda_i/\lambda_1)^v
+                       \le \exp\left(-\frac{v\log 2}{dt}\right)
+                       \qquad (v\ge u).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:qual}
+For each fixed $D_*<\infty$ there are $t_*(D_*)$ and
+$\epsilon(D_*)>0$ such that $D\le D_*$ and $J\le\epsilon(D_*)$
+at one $t\ge t_*(D_*)$ suffice. In particular if $t\to\infty$,
+$D$ stays bounded and $J\to0$, the test eventually passes and
+the distance from $\exp D$ to the positive integers tends to
+zero.
+\end{corollary}
+\begin{proof}
+Only finitely many $d$ are possible. Take the maximum lower
+bound on $t$ and minimum upper bound on $J$. The convergence
+to integers follows from \eqref{eq:quant} below.
+\end{proof}
+
+These are sufficient conditions. Their smallness constants
+are far from optimized. Section~\ref{sec:one} gives a different
+choice with much less loss for one low level.
+
+\section{Reading a rank from the shape of the trace}
+
+Fix $\by$ in the three-dimensional grid
+$\{1,1+1/t,\ldots,3\}^3$. Let $p_i$ denote the probabilities
+$\lambda_i^t/\sum_j\lambda_j^t$ at transverse lengths $t\by$.
+Use
+\[
+ r=\sum_i p_i^2,\qquad H=-\log r=2F(1,\by)-F(2,\by).
+\]
+The random variable $X$ takes the value $p_i/r$ with
+probability $p_i$. In particular $\E X=1$ and
+\begin{equation}\label{eq:variance}
+       V:=\E(X-1)^2=\exp(W)-1,\qquad
+       W=F(1,\by)+F(3,\by)-2F(2,\by).
+\end{equation}
+These formulas apply to any positive integer transverse sides,
+without the grid restriction.
+
+\begin{lemma}\label{lem:near}
+For $n=\#\{i:p_i/r\ge1/2\}$ one has
+\[
+       \sum_{i>n}p_i\le 4V,\qquad |nr-1|\le8V .
+\]
+If $8V\le1/2$ then $|\log n-H|\le16V$.
+\end{lemma}
+\begin{proof}
+Chebyshev bounds the probability of $X<1/2$. On its complement
+use $1/X=2-X+(1-X)^2/X$. The expectation of the left side
+restricted to the complement equals $nr$. The expectation
+of $2-X$ on the full space is one. Removing $X<1/2$ subtracts
+at most $8V$, and the quadratic term adds at most $2V$.
+The logarithmic estimate follows by the mean value theorem.
+\end{proof}
+
+\subsection{A common integer in all orientations}
+
+Let $P$ be the polynomial of degree at most one in each
+variable interpolating $F$ at the sixteen vertices of $[1,3]^4$.
+These vertices use just $F_0,\ldots,F_4$. The gap $P-F$ is
+nonnegative by separate convexity. On grid points,
+\begin{equation}\label{eq:max}
+             0\le P-F\le a,\qquad a=16J.
+\end{equation}
+Indeed $P-F$ is separately concave and equals $J$ at the center.
+In one coordinate, 2 lies between a specified grid value and
+one of the endpoints with weight at least $1/2$ on the
+specified value. Iterate the concavity inequality in the four
+coordinates to obtain \eqref{eq:max}.
+
+Introduce the intercept
+\[
+         h(\by)=\tfrac12\{3P(1,\by)-P(3,\by)\}.
+\]
+At a three-dimensional vertex with $j$ long sides it is
+$h_j=(3F_j-F_{j+1})/2\ge0$ by \eqref{eq:trace}.
+Telescoping gives
+\begin{equation}\label{eq:weights}
+             D=\frac{27h_0+9h_1+3h_2+h_3}{40}.
+\end{equation}
+Thus $0\le h\le40D$ everywhere in the small cube.
+Adjacent grid values differ by at most $20D/t$.
+Using affinity of $P$ in time and \eqref{eq:max} gives
+\[
+             |H-h|\le2a,\qquad 0\le W\le2a.
+\]
+When \eqref{eq:coarse} holds we have $V\le4a$ and
+Lemma~\ref{lem:near} gives
+\begin{equation}\label{eq:quant}
+       |\log n(\by)-h(\by)|\le66a .
+\end{equation}
+
+Start at a vertex with $h_j\le D$. The integer there is at
+most $b\exp(66a)\le 2b$. Along any edge step of the grid,
+the change in $\log n$ is at most
+\[
+  132a+20D/t\le (132/2048+1/16)/b<1/(3b).
+\]
+From an integer $n\le2b$ the smallest jump to the logarithm
+of another positive integer is at least $1/(n+1)\ge1/(3b)$.
+The grid is connected, so every integer $n(\by)$ is the same.
+Averaging \eqref{eq:quant} over the vertices with the weights
+of \eqref{eq:weights} yields $|\log n-D|\le66a$ and
+\[
+       |n-b|\le b\{\exp(66a)-1\}<0.04 .
+\]
+Thus the common integer is precisely the $d$ of the theorem.
+
+Put $\alpha=F_0-\log d$. The recurrence
+$F_{j+1}=3F_j-2h_j$ shows by induction that
+\[
+             |F_j-3^j\alpha-\log d|\le(3^j-1)66a .
+\]
+The right side is at most $5280a$. Interpolating and using
+\eqref{eq:max} gives a first approximation on the small grid.
+\begin{equation}\label{eq:aff}
+      |F(\bx)-\alpha\textstyle\prod_i x_i-\log d|
+                       \le 5281a\le 10^5 J .
+\end{equation}
+In particular the data at five corner shapes and one center
+control the four-dimensional array under consideration.
+The argument uses integer multiplicities of transfer levels.
+A general Laplace transform with arbitrary positive weights
+would not give \eqref{eq:quant} with an integer $n$.
+
+\section{Extending the estimate one side at a time}
+
+The next step uses the trace representation again. Small errors
+in values up to length $3t$ cannot be extrapolated by convexity
+alone.
+
+\begin{lemma}\label{lem:extend}
+Fix the other three lengths. Write $f(k)=\log Z(kt;\bs)$.
+Let $M\ge2$ be an integer. Suppose for $k=1,2,3$ that
+\[
+  |f(k)-\alpha' k-\log d|\le\eps,\qquad
+              \eps\le\frac1{16d M^2}.
+\]
+Then for all integers $1\le k\le M$ the same error is at most
+$16M^2\eps$.
+\end{lemma}
+\begin{proof}
+For the probabilities at time $t$ we have
+$|H-\log d|\le3\eps$, $r\ge1/(2d)$,
+$0\le W\le4\eps$ and $V\le8\eps$.
+Whenever $X_i=p_i/r\ge1$, the contribution
+$p_i(X_i-1)^2$ to the variance bounds
+$X_i-1\le4\sqrt{d\eps}$. Thus $0\le X\le1+1/M$.
+For $3\le k\le M$, Taylor expansion at 1 and $\E X=1$ give
+\[
+  0\le \log \E X^{k-1}
+       \le \tfrac12 M^2\exp(1)V\le4\exp(1)M^2\eps .
+\]
+The first inequality is Jensen's. The moment identity
+\[
+   f(k)=(2-k)f(1)+(k-1)f(2)+\log\E X^{k-1}
+\]
+now proves the result. At $k=1,2$ use the hypothesis directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:six}]
+Start with \eqref{eq:aff} on $\{1,2,3\}^4$. Apply
+Lemma~\ref{lem:extend} in the three spatial directions
+successively, keeping the time readings $1,2,3$. For fixed
+other variables the comparison function is affine with the
+same intercept $\log d$. Put $M=M_d$. After $j$ extensions
+the error is at most $\eps_j=10^5(16M^2)^j J$.
+Condition \eqref{eq:small} implies
+$\eps_3\le1/(64(d+1)B_d)$, so each input error is at most
+$1/(16dM^2)$.
+
+On the resulting spatial grid $\{t,2t,\ldots,Mt\}^3$ we have
+$|H-\log d|\le3\eps_3$ and $V\le8\eps_3$. Hence
+$|\log n-\log d|\le131\eps_3<1/(d+1)$, so again $n=d$.
+The total probability outside the first $d$ indices is
+at most $32\eps_3$. Therefore the probability that $d+1$
+independent samples are all distinct is at most
+$32(d+1)\eps_3\le1/(2B_d)$. Apply \cite[Theorem 1.1]{ranks}
+with $\xi=1/2$ to obtain \eqref{eq:gap} and \eqref{eq:tail}.
+\end{proof}
+
+\section{A less restrictive test for a single level}\label{sec:one}
+
+In the case of a small $D$ the reduction to a single dominant
+level can be done without high-degree interpolation.
+Let $X_2$ denote the log inverse purity at time $t$ on the
+spatial cube of side $2t$, so
+$X_2=2F(1,2,2,2)-F_c=H(2,2,2)$.
+
+\begin{proposition}\label{prop:one}
+If $t\ge3$ and
+\begin{equation}\label{eq:one}
+               5D+J\le\log(3/2),\qquad J\le1/900,
+\end{equation}
+then $\exp(X_2)-1\le1/50$. Thus the one-level criterion
+of \cite[Section 1]{purity} applies at $t$.
+\end{proposition}
+\begin{proof}
+Write $\bar h=(h_0+3h_1+3h_2+h_3)/8$. Termwise comparison
+with \eqref{eq:weights} gives $\bar h\le5D$. Since $P$ is
+the corner interpolant, $F\le P$ and $P(2,2,2,2)=F_c+J$,
+\[
+              H(2,2,2)\le\bar h+J,\qquad
+              W(2,2,2)\le 2J .
+\]
+Thus $r\ge2/3$, so $p_1\ge r$ and $p_i\le1/3$ for $i>1$.
+For these other indices $X_i\le1/2$. In particular
+$\sum_{i>1}p_i\le4V\le4(\exp(1/450)-1)\le4/449$.
+It follows that $\exp(X_2)-1\le(449/445)^2-1<1/50$.
+\end{proof}
+
+This variant still uses six boxes. When one already has access
+to the two boxes defining $X_2$, the direct purity test is
+simpler. The extra information in $J$ is principally useful
+when more than one low level can survive.
+
+\subsection{A fixed-cutoff Wilson example}
+
+Here is an explicit consistency check with a genuine gauge
+measure. For any compact matrix group with normalized face
+observable $\operatorname{Re}\Tr(U_p)/\dim U_p$ in a fixed
+unitary representation, consider $0\le\beta\le1/20$. At
+$t=48$ the two conditions \eqref{eq:one} hold. We use the
+two-layer inequality and the link comparison of
+\cite[Sections 2--3]{seam}. We detail the constants since
+the small parameters here concern unnormalized free energies.
+
+Let $Y(l;\bs)=\log(Z(l;\bs)/\lambda_1^l)$, for even $l\ge4$
+and even transverse sides at least four, with transverse
+volume $V_3$. Vary the temporal plaquettes at the opposite
+step $l/2$ between absent and present, keeping step zero at
+strength $u\beta$, $0\le u\le1$. By the two-layer inequality,
+$Y(l;\bs)$ is bounded by $3\beta V_3$ times the maximum change
+of the mean of a step-zero face over these comparisons.
+Mark the links of step $l/2$ and let $S_j,U_j$ bound the
+link disagreement probabilities for spatial links on layer
+$j$ and time links starting on that layer. More precisely,
+use the maxima of the averaged coupling bounds in
+\cite[Section 3]{seam}. At unmarked links the single-neighbor
+influence is at most $\tanh\beta\le1/20$. Consequently at
+unmarked time steps
+\[
+             U_j\le\tfrac37(S_j+S_{j+1}).
+\]
+At a spatial layer other than $l/2,l/2+1$, both adjacent
+time steps are unmarked, so
+\[
+    8 S_j\le S_{j-1}+S_{j+1}+2U_{j-1}+2U_j,\qquad
+    S_j\le\tfrac{13}{44}(S_{j-1}+S_{j+1}).
+\]
+Along the unmarked arc between the two marked layers, use
+$3^{-k}+3^{-(l-1-k)}$ at distance $k$ from the first endpoint.
+This is at least one at the ends and a supersolution since
+$(13/44)(3+1/3)<1$. The maximum principle gives
+$S_0,S_1,U_0\le2\cdot3^{1-l/2}$. The change of the mean of
+a bounded face of absolute value at most one is bounded by
+twice the sum of the four disagreement bounds. Thus
+\[
+             Y(l;\bs)\le\tfrac{12}{5}V_3\,3^{1-l/2}.
+\]
+
+For a rectangle write $p$ for the log partition function per
+site and $p_s$ for that of the cube of side $s$. Increasing
+one side from $t$ to $3t$ decreases $p$ by at most
+$Y(t;\bs)/(t V_3)$ since the leading eigenvalue is unchanged.
+With $E=(12/5)t^3 3^{1-t/2}$, four successive changes give
+\[
+   t^4(p_t-p_{3t})\le4E,\qquad
+   D\le(81/20)E,\qquad J\le64E.
+\]
+The last inequality uses the mean corner volume $16t^4$
+and $p_{2t}\ge p_{3t}$. At $t=48$ this yields
+$D<0.000012$ and $J<0.000181$, which imply \eqref{eq:one}.
+As a separate check of the several-level statement, artificially
+duplicate the entire Hilbert space, multiplying all these
+partition functions by two. This changes $D$ by $\log 2$
+and leaves $J$ unchanged. At $t=2048$, the same bounds
+with $E=(12/5)t^3 3^{1-t/2}$ verify
+\eqref{eq:coarse}--\eqref{eq:small} with $d=2$, $M_d=11$
+by exact rational inequalities in \path{checks/six}.
+The duplicate is an auxiliary model. Neither calculation
+controls the large bare couplings of the continuum problem.
+
+\section{Continuum interpretation and limits}
+
+Let the lattice spacing be $a_{\rm lat}$ and the target physical
+period $R$ with the same order of limits as
+\cite[Section 5]{ranks}. The test scale $t$ may depend on the
+cutoff and the period. Suppose \eqref{eq:coarse}--\eqref{eq:small}
+are verified at arbitrarily fine selected cutoffs for each
+sufficiently large selected period, with
+\[
+              a_{\rm lat}t\le T_*<\infty,\qquad D\le D_*<\infty .
+\]
+Then the integers $d$ are at most
+$d_*=\lfloor\exp(D_*)+1/2\rfloor$ and the grid sizes are
+bounded. Under the separated moment and relativistic phase
+hypotheses in \cite[Section 5]{ranks}, each phase has a gap
+of at least
+\[
+                         \frac{\log 2}{d_* T_*}.
+\]
+Indeed the two original-torus estimates in that proof hold
+with $d_*$ since discarding more leading levels can only reduce
+the tail. The inferred rank need not be constant on the sequence.
+
+One possible route is to obtain a bound on $D$ uniform in the
+large physical test scale and to show $J\to0$ in the ordered
+upper limit as that scale tends to infinity. One then selects
+a \emph{single finite} physical scale at which the strict
+smallness conditions hold, and only then takes the cutoff and
+period limits for the gap statement. Smallness first obtained
+at lengths diverging with the ultraviolet cutoff is inadequate.
+
+\subsection{Why an entropy bound is present}
+
+Consider the abstract model $Z(\boldsymbol l)=c^{\sum_i l_i}$
+with $c\ge2$ an integer. Along any axis its single nonzero
+eigenvalue $c$ is repeated $c^{\text{sum of transverse lengths}}$
+times. Thus $J=0$ for all $t$ but $D=(39/10)t\log c$ is
+unbounded. No fixed $d$ works in \eqref{eq:gap} on all large
+rectangles. This example concerns the trace hypotheses only.
+It does not furnish a counterexample in gauge theory.
+
+The tests in \path{checks/six} cover the shape identities,
+the variance argument, the role of multiplicity, and numerical
+scales using positive spectra. Extending the estimates to the Wilson integrals along the
+continuum trajectory or providing another long-distance input, together with
+the field construction, remains necessary to address the
+Yang--Mills problem \cite{clay}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{ranks} \emph{A finite partition function test allowing
+several low levels}, companion draft, \path{papers/ranks.pdf}.
+\bibitem{purity} \emph{A four-dimensional mass-gap criterion from
+two periodic partition functions}, companion draft,
+\path{papers/purity.pdf}.
+\bibitem{seam} \emph{Counting low transfer energies by changing
+two layers of plaquettes}, companion draft,
+\path{papers/seam.pdf}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}
