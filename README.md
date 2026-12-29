@@ -8,6 +8,8 @@ OpenAI Codex assisted extensively with the manuscripts, computations and interna
 
 ## Start here
 
+The [inverse logarithm test](papers/logtest.pdf) uses only the largest transfer eigenvalues on spatial cubes. At fixed parameters let $p_0(n)=n^{-3}\log\lambda_1(n,n,n)$. If $n^4[p_0(n)-p_0(2n)]\le 15/(64\log n)$ for every sufficiently large integer $n$, the proposed argument gives a gap above finitely many levels and an exponentially small tail. The bound itself is not summable on a doubling sequence. The extra constraint comes from integer multiplicities. Section 5 states the separate hypotheses needed to apply it after taking the mesh to zero. Section 6 allows sampling only at $n=2^j$ with the bound $1/(8j)$ and summable excesses.
+
 The [comparison of periodic cubes](papers/covers.pdf) separates two tasks. Under explicit hypotheses on local coefficients and their bounds, the same bare coupling on different volumes gives a common bound on a cubic defect. Independently, Section 4 shows that given such a bound, it suffices to prove integrability of the excess log ground eigenvalue over spatial side lengths in **each** subsequential partition function limit. This would yield uniform finite tests and exponential decay. Application of the blocking hypotheses to the informal construction, and the large-distance integrability, remain open.
 
 The [Wilson vacuum energy estimate](papers/vacuum.pdf) gives a proposed uniform $O(\beta^{-1/3})$ error per spatial site for the free approximation to the log of the largest transfer eigenvalue. For $L^{12}=o(\beta)$ the scaled vacuum pressure drop on doubling tends to $1.5703817\ldots$ times the group dimension as $L$ grows. The argument uses reversible paths and a change of variables with one displacement bound per spatial link. It gives a **short-distance** estimate. Logarithmic running is outside this regime.
@@ -58,6 +60,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [An inverse logarithm test for the vacuum energy](papers/logtest.pdf) | The trace loses weight between consecutive integers. This yields a sufficient criterion even at a nonsummable logarithmic bound. | [TeX](notes/logtest.tex) · [checks](checks/logtest) |
 | [Comparing periodic cubes at the same bare coupling](papers/covers.pdf) | A conditional normalization comparison and a separate compactness theorem turning integrability in every limit into a uniform bound on the test scale. | [TeX](notes/covers.tex) · [checks](checks/covers) |
 | [The Wilson vacuum energy](papers/vacuum.pdf) | A uniform weak-coupling comparison on arbitrary spatial rectangles, the first two finite-size terms on cubes, and a thermodynamic coefficient for $t^{12}=o(\beta)$. | [TeX](notes/vacuum.tex) · [checks](checks/vacuum) |
 | [A translated time seam and two ordinary cubes](papers/screw.pdf) | Tests by shifted seams, by three ordinary partition functions, and by a series of finite-size corrections to the vacuum energy. | [TeX](notes/screw.tex) · [checks](checks/screw) |

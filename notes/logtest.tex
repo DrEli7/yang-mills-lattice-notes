@@ -1,0 +1,529 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cl}[2]{[#1]_{#2}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ds}{\delta}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{An inverse logarithm test for the vacuum energy}{An inverse logarithm test}
+\begin{abstract}
+For a symmetric four-dimensional partition function with
+positive transfer spectra, suppose the excess vacuum
+pressure on spatial cubes of side $n$, multiplied by $n^4$,
+is eventually bounded by $1/(4\log n)$. Then there is
+a uniform gap above a finite number of levels, with an
+exponentially small thermal tail at bounded aspect ratios.
+The same conclusion holds with additional iterated
+logarithms in the bound and allows exceptional scales. The numerical envelope need not
+be summable on a doubling sequence. The proof uses the
+integer multiplicity of transfer states each time a
+rescaled cubic partition function crosses an interval
+between consecutive integers. We give a version involving
+only two ground energies at each scale and a version on
+subsequential shape limits. We do not prove the required
+infrared bound in Yang--Mills theory.
+\end{abstract}
+
+\section{The vacuum quantity}
+
+Let $Z(t;\boldsymbol s)$ be symmetric in four integer lengths
+at least three. In every direction it is a finite trace
+\[
+      Z(t;\boldsymbol s)=\sum_i\lambda_i(\boldsymbol s)^t,
+     \qquad \lambda_1\ge\lambda_2\ge\cdots\ge0,\quad
+                           \lambda_1>0 .
+\]
+There may be infinitely many terms, with integer
+multiplicities. Pad finite lists by zeros. The ordinary periodic Wilson model is
+one example. All comparisons in this section hold at
+fixed parameters. Write $\cl n j$ for $j$ copies of $n$.
+Subtract the bulk pressure $p_*$ per site, as in \cite{screw},
+and put
+\begin{align}
+ Q(\boldsymbol l)&=Z(\boldsymbol l)e^{-p_*\vol(\boldsymbol l)},
+     &Y_n&=Q(\cl n4),\label{eq:Y}\\
+ p_0(n)&=n^{-3}\log\lambda_1(\cl n3),
+     &g_n&=n^4[p_0(n)-p_*]\ge0,\label{eq:g}\\
+ \ds_n&=n^4[p_0(n)-p_0(2n)],
+     &z_n&=e^{-g_n}Y_n .\label{eq:d}
+\end{align}
+The pressure $p_*$ is the limit of the logarithm per
+site on growing cubes. It is finite by \cite[Lemma 3.1]{screw}.
+The pressure per site is nonincreasing in each length,
+by sequence norm monotonicity, including in the limit
+defining $p_0$. Thus $Y_n\ge z_n\ge1$.
+Logarithms are natural.
+
+\begin{theorem}\label{th:main}
+Suppose that for all sufficiently large integers $n$,
+\begin{equation}\label{eq:log}
+                  g_n\le\frac1{4\log n}.
+\end{equation}
+Then there exist a finite rank $r$, a length $n_0$ and
+$\gamma>0$ such that
+$\lambda_{r+1}(\boldsymbol s)/\lambda_1(\boldsymbol s)
+\le e^{-\gamma}$ whenever $\min_i s_i\ge n_0$.
+For the minimal such rank with the tail property below,
+on boxes of any fixed bounded aspect ratio one has
+\[
+ \sum_{i>r}(\lambda_i(\boldsymbol s)/\lambda_1(\boldsymbol s))^t
+                     =O(e^{-ct}),\qquad
+        Q(t;\boldsymbol s)=r+O(e^{-ct}) .
+\]
+The constants in these last bounds can depend on the ratio
+bound. Also $g_n=O(e^{-cn})$ for some $c>0$.
+It suffices in place of \eqref{eq:log} to require
+\begin{equation}\label{eq:twolog}
+                     \ds_n\le\frac{15}{64\log n}
+\end{equation}
+eventually.
+\end{theorem}
+The conclusion allows a finite band of nearly degenerate
+vacua. It does not assert that the vacuum is unique.
+
+The implication from \eqref{eq:twolog} to \eqref{eq:log}
+uses
+\begin{equation}\label{eq:tel}
+                  g_n=\sum_{j\ge0}16^{-j}\ds_{2^j n}
+\end{equation}
+by monotonicity and $p_0(n)\to p_*$. The sum of the bounds
+in \eqref{eq:twolog} \emph{without} the factors $16^{-j}$
+diverges. Thus imposing the numeric envelope does not
+give the summability test of \cite{screw} by direct
+comparison.
+
+\section{A loss from integer multiplicities}
+
+Define $D_n=(1+1/n)^4-1$ and
+$\Phi(z)=\{z\}(1-\{z\})$ using the fractional part.
+The following inequality is the reason a logarithmic
+bound suffices.
+
+\begin{lemma}\label{lem:step}
+For all $n\ge3$ one has
+\begin{equation}\label{eq:step}
+       Y_{n+1}\le e^{D_n g_n}
+          \left[Y_n-\frac{e^{g_n}}n\Phi(z_n)\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Increase the time side first. For
+$w_i=(\lambda_i(\cl n3)/\lambda_1(\cl n3))^n$ one has
+$w_i\in[0,1]$ and $\sum_i w_i=z_n$. Hence
+\begin{align*}
+ \sum_i w_i^{1+1/n}
+   &\le z_n-\frac1n\sum_i w_i(1-w_i)\\
+   &\le z_n-\frac1n\Phi(z_n).
+\end{align*}
+The first inequality uses the tangent line to $x^{1/n}$
+at one. For the second, the sum of the squares at fixed
+sum is maximized by filling entries to one, with at most
+one fractional entry. This follows by transferring mass
+between two fractional entries. Apply it first to a finite
+prefix, then pass to the limit by continuity of $\Phi$.
+Repeated eigenvalues supply separate copies here.
+
+Restoring the leading factor multiplies the left side by
+$e^{(1+1/n)g_n}$ to obtain $Q(n+1;\cl n3)$.
+Increase each remaining side once. In the logarithm of $Q$
+each increase costs at most the added volume times
+$p_0(n)-p_*$ by retention of the top eigenvalue as an
+upper bound on the successive trace ratio and monotonicity
+of the transverse vacuum pressure. All four volume
+increments together sum to $n^4 D_n$, proving
+\eqref{eq:step}.
+\end{proof}
+
+Without the subtracted term, \eqref{eq:step} and
+\eqref{eq:log} only give $Y_n=O(\log n)$. The coefficient
+four in the leading term $D_n=4/n+O(n^{-2})$ explains
+the number in \eqref{eq:log}. We make no optimality
+claim about it.
+
+\section{A cumulative test with exceptional scales}
+
+Here is a more general version. Fix an integer $q\ge0$.
+Use $\log_1 x=\log x$, $\log_{i+1}x=\log(\log_i x)$
+and put, on a sufficiently late ray,
+\begin{equation}\label{eq:iter}
+          B(x)=x\prod_{i=1}^q\log_i x,\qquad
+          A(x)=\tfrac14(\log B(x))' .
+\end{equation}
+The ratio $B(x)/x$ is nondecreasing, $B(x)=O(x^2)$,
+and $\int^\infty \mathrm dx/B(x)=\infty$ by substitution.
+The function $A$ is positive, decreasing and $O(1/x)$.
+For $q=0$ the bound $A(\log n)$ is exactly
+\eqref{eq:log}. For $q=1$ it is
+\[
+       \frac1{4\log n}+\frac1{4\log n\,\log\log n}.
+\]
+Start sums at any sufficiently large fixed $n_0$.
+
+\begin{proposition}\label{prop:bound}
+For the traces above put $f_n=g_n$ or $f_n=(16/15)\ds_n$.
+Suppose for some finite constant $C$ both
+\begin{align}
+ 4\sum_{n_0\le n\le N}\frac{f_n}{n}
+            &\le\log B(\log N)+O(1),\label{eq:cum}\\
+ \sum_{n\ge n_0}\frac1n
+       \left(f_n-\frac C{\log n}\right)_+
+            &<\infty .\label{eq:exc}
+\end{align}
+Then $g_n\to0$ and $\sup_n Y_n<\infty$.
+In particular it suffices to have
+\begin{equation}\label{eq:simple}
+          \sum_{n\ge n_0}
+            \frac{(f_n-A(\log n))_+}{n}<\infty .
+\end{equation}
+\end{proposition}
+The proof in Section~4 applies unchanged under these
+cumulative bounds. The last assertion follows since
+$4\sum_{n_0\le n\le N} A(\log n)/n=\log B(\log N)+O(1)$
+by integral comparison. The two hypotheses
+\eqref{eq:cum}--\eqref{eq:exc} also allow persistent
+oscillations about the particular envelope in
+\eqref{eq:simple}.
+
+\subsection{An estimate on consecutive ground energies}
+
+Write $H(\boldsymbol s)=\log\lambda_1(\boldsymbol s)
+-p_*\vol(\boldsymbol s)$, $P(\boldsymbol s)=H(\boldsymbol s)/
+\vol(\boldsymbol s)$. Then $H$ is separately convex as the
+limit of the separately convex functions
+$t^{-1}\log Q(t;\boldsymbol s)$ as $t\to\infty$, and $P$
+is nonnegative and nonincreasing in each argument.
+For $m=\lfloor n/2\rfloor$ and all large $n$ this gives
+\begin{equation}\label{eq:slope}
+   0\le b_n:=(1+D_n)g_n-g_{n+1}
+     =(n+1)^4[p_0(n)-p_0(n+1)]
+                     \le C_1 g_m/n .
+\end{equation}
+Indeed on the spatial box of lengths in $[m,n+1]$ one
+has $H\le(n+1)^3 g_m/m^4\le C_2 g_m/n$.
+When increasing one side from $n$ to $n+1$, convexity
+bounds the decrease of $H$ by $H$ at that side $m$ divided
+by $n-m$. Hence the decrease of $P$ is at most
+$C_3 g_m/n^5$, allowing also for the change in volume.
+Increase all three sides in turn.
+
+\begin{proof}[Proof of Proposition~\ref{prop:bound}]
+First, \eqref{eq:exc} holds for $g_n$ with a possibly
+larger $C$, since $\ds_n\le g_n\le8\ds_n$ by
+\cite[equation (3.4)]{screw}. Write
+$u_n=(g_n-C/\log n)_+$. For $m\le l\le n$ pressure
+monotonicity gives $g_n\le (n/l)^4 g_l$. Taking a
+weighted average with weights $1/l$ over these $l$ gives
+\[
+        g_n\le C_4/\log n+C_5\sum_{l=m}^n u_l/l
+                                   \longrightarrow0 .
+\]
+In particular \eqref{eq:slope} gives
+$|g_{n+1}-g_n|=O(1/n)$. Thus
+\[
+ \sum_{n_0\le n\le N}\frac{g_{2n}}{n}
+    =\sum_{n_0\le l\le 2N}\frac{g_l}{l}+O(1)
+    =\sum_{n_0\le l\le N}\frac{g_l}{l}+O(1).
+\]
+The first equality groups even and odd indices, with a
+summable $O(n^{-2})$ error per pair. The second uses
+boundedness. By $\ds_n=g_n-g_{2n}/16$, condition
+\eqref{eq:cum} therefore holds for $g_n$ as well. This
+explains the factor $16/15$ for the two-energy test.
+
+Set $J_{n_0}=1$, $J_{n+1}=J_n e^{D_n g_n}$ and
+$T_n=Y_n/J_n$. By \eqref{eq:cum} and boundedness of $g_n$,
+\begin{equation}\label{eq:scale}
+        \log J_{N+1}=4\sum_{n_0\le n\le N}\frac{g_n}n+O(1),
+          \qquad J_N\le C_6 B(\log N).
+\end{equation}
+Since $\Phi(z)\ge\dist(z,\Z)/2$, inequality
+\eqref{eq:step} gives
+\begin{equation}\label{eq:loss}
+      T_n-T_{n+1}\ge\frac{\dist(z_n,\Z)}{2nJ_n}.
+\end{equation}
+Thus $z_n\le Y_n\le C_7 B(\log n)$ and the right hand
+side of \eqref{eq:loss} is summable.
+
+On the other hand, \eqref{eq:step} gives
+$z_{n+1}\le e^{b_n}(z_n-\Phi(z_n)/n)$. By
+\eqref{eq:slope}, for suitable constants $C_8,C_9$,
+\begin{align}
+ z_{n+1}-z_n &\le P_n+E_n,\label{eq:speed}\\
+ P_n&=\left(\frac{C_8 z_n}{n\log n}
+                 -\frac{\dist(z_n,\Z)}{2n}\right)_+,
+ &E_n&=\frac{C_9 z_n}{n}u_{\lfloor n/2\rfloor} .\nonumber
+\end{align}
+In particular $P_n=o(1)$ and $\sum E_n/z_n<\infty$.
+
+Choose a sufficiently large constant $C_{10}$ as specified
+below. Define a nondecreasing function on $v\ge1$ by
+\[
+   \Psi(v)=\int_1^v \rho(w)\,\mathrm dw,\qquad
+   \rho(w)=\sum_{k\ge k_0}
+        \frac{\mathbf 1_{[k+1/3,k+2/3]}(w)}{B(C_{10}k)} .
+\]
+Then $\Psi(v)\to\infty$ by the divergent integral for $B$,
+and $\rho(w)\le C_{11}/w$.
+The increase of $\Psi$ from $z_n+P_n$ to $z_n+P_n+E_n$
+is at most $C_{11} E_n/z_n$.
+
+For large $n$, if $\Psi$ increases from $z_n$ to $z_n+P_n$,
+then $P_n>0$ and $k+1/4\le z_n\le k+3/4$ for some $k$,
+since $P_n<1/12$. In particular $\dist(z_n,\Z)\ge1/4$.
+By the definition of $P_n$ this forces
+$\log n\le C_{10}k$, where one can take
+$C_{10}=16(C_8+1)$. Thus the increase is at most
+\[
+   \frac{P_n}{B(C_{10}k)}
+     \le\frac{C_{12} k}{n\log n\, B(C_{10}k)}
+     \le\frac{C_{13}}{n B(\log n)}
+     \le C_{14}\frac{\dist(z_n,\Z)}{n J_n} .
+\]
+Here we used monotonicity of $B(x)/x$ and
+\eqref{eq:scale}. By \eqref{eq:loss} and
+\eqref{eq:speed} the positive increments of $\Psi(z_n)$
+are summable. Hence $z_n$ is bounded, and so is
+$Y_n=e^{g_n}z_n$.
+\end{proof}
+
+\section{From bounded cubes to a gap}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Proposition~\ref{prop:bound} gives $Y_n\le C_0$ for
+some finite $C_0$, and $g_n\to0$. Put
+\[
+       z(v;\boldsymbol s)=Z(v;\boldsymbol s)/
+                          \lambda_1(\boldsymbol s)^v .
+\]
+For any fixed even integer $K\ge2$ the comparison
+in \cite[proposition on ground energies in Section 3]{screw}
+gives
+\begin{equation}\label{eq:box}
+   \log z(n;\cl{Kn}3)
+           \le\log z_n+K^3 g_n
+           \le\log C_0+K^3g_n .
+\end{equation}
+Choose $b>C_0$ first. Then fix $K$ sufficiently large
+for the test of \cite[Corollary 4.1]{onebox} at bound
+$b$. For all sufficiently large $n$ the right side of
+\eqref{eq:box} is strictly less than $\log b$ and $Kn$
+exceeds the minimum spatial length for that test.
+Using any one such $n$ gives the gap and tail hypotheses
+(i)--(ii) of \cite[Section 1]{volume} at rank $\lfloor b\rfloor$.
+
+Take the smallest rank $r$ for which those hypotheses hold
+with some parameters. By \cite[Theorem 1.1]{volume},
+$Q=r+O(e^{-ct})$ and the first $r$ eigenvalues raised to
+time $t$ after bulk subtraction each equal $1+O(e^{-ct})$,
+on boxes of bounded aspect ratio. This gives the stated
+tail and, by taking the leading term on cubes, the estimate
+for $g_n$. If a smaller rank had the gap and the tail in
+the statement, its tail would include a weight tending to
+one on cubes. This is impossible.
+\end{proof}
+
+\section{A test after taking the mesh to zero}
+
+Consider lattices indexed by $j$ with spacing $a_j\to0$,
+allowing bare parameters to change with $j$. Use the same
+parameters for all auxiliary boxes at a given $j$.
+Write $F_j=\log Z_j$ in lattice units. Assume that for
+some integers $b_j\ge3$,
+\begin{equation}\label{eq:compact}
+ a_j b_j\to s_*>0,\qquad
+       16 F_j(\cl{b_j}4)-F_j(\cl{2b_j}4)\le C .
+\end{equation}
+By \cite[Proposition 4.1]{covers}, after subtracting
+the respective bulk pressures, the partition functions
+and log leading eigenvalues per physical time have
+subsequential limits $Q,h$ locally uniformly above $s_*$.
+Use the notation
+\[
+ p^Q(x)=x^{-3}h(\cl x3),\qquad
+ g^Q(x)=x^4 p^Q(x),\qquad
+ \ds^Q(x)=x^4[p^Q(x)-p^Q(2x)] .
+\]
+All lengths here are numbers in a fixed physical unit.
+
+\begin{theorem}\label{th:physical}
+Under \eqref{eq:compact} the following are equivalent.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item The bounded normalized trace test of
+\cite[Corollary 4.1]{onebox} passes eventually with
+both rank and physical spatial side bounded independently
+of $j$.
+\item For each subsequential limit $Q$ one has
+$g^Q(n)\le 1/(4\log n)$ for all sufficiently large
+integers $n$.
+\item For each such $Q$ one has
+$\ds^Q(n)\le 15/(64\log n)$ for all sufficiently large
+integers $n$.
+\end{enumerate}
+In (ii) and (iii) one may replace the right sides by
+$A(\log n)$ and $(15/16)A(\log n)$ respectively for
+a choice \eqref{eq:iter}. The starting index and even the
+number of iterated logarithms may depend on $Q$.
+More generally one may use \eqref{eq:cum}--\eqref{eq:exc}
+for $g^Q(n)$ or $(16/15)\ds^Q(n)$, separately for each limit.
+\end{theorem}
+\begin{proof}
+By the necessity argument of
+\cite[Theorem 4.2]{covers}, (i) gives a common exponential
+upper bound on $g^Q(x)$ for large $x$, so it implies (iii).
+One has $0\le\ds^Q(n)\le g^Q(n)\le 8\ds^Q(n)$ by the
+three-axis pressure inequality of \cite{screw}, passed to
+the limit as in \cite{covers}. Thus (iii) forces
+$p^Q(n)\to0$. Telescoping as in \eqref{eq:tel} gives (ii).
+
+For (ii) fix a limit. In each time direction the identity
+\[
+        Q(t,\boldsymbol s)=\sum_i e^{t h_i(\boldsymbol s)},
+        \qquad h_1(\boldsymbol s)=h(\boldsymbol s)
+\]
+holds with integer multiplicities for all lengths above
+$s_*$ by \cite[Proposition 4.1]{covers}.
+Pressure monotonicity passes to that limit. Hence
+Lemma~\ref{lem:step} applies for $n>s_*$ with
+$Y_n=Q(\cl n4)$ and $g_n=g^Q(n)$.
+Proposition~\ref{prop:bound} and \eqref{eq:box}
+give a strict bound by some $b$ on the normalized trace
+at one fixed pair $n,Kn$ of physical lengths, with $K$
+even and sufficiently large for that $b$. These constants
+may depend on the limit.
+
+On the chosen subsequence set
+$v_j=\lfloor n/a_j\rfloor$, $L_j=K v_j$.
+Convergence of both $Q$ and the leading term gives the
+strict test eventually, and $L_j\to\infty$ in lattice
+units. If (i) failed, one could pick successively later
+members failing all tests with both rank and physical
+length at most $m$, for $m\to\infty$. Extract a limit
+by \eqref{eq:compact}. The test just obtained contradicts
+this choice, which proves (i).
+For the more general version, \eqref{eq:slope} also holds
+for $H=h$ by separate convexity of $h$ and coordinatewise
+monotonicity of $h/\vol$. The
+three-axis pressure bound has already been noted above.
+Thus the same proof of Proposition~\ref{prop:bound} applies
+under \eqref{eq:cum}--\eqref{eq:exc}, and necessity follows
+from exponential decay.
+\end{proof}
+
+For ordered limits one imposes \eqref{eq:compact} on the
+relevant fine cutoffs and tests all diagonal limits with
+growing original periods as in \cite[Section 4]{covers}.
+With the separated moment and reconstruction hypotheses
+of \cite[Section 5]{ranks}, the resulting finite tests with
+rank at most $d$ and physical size at most $S$ would
+give a gap of at least $\log 2/(dS)$ in every covered
+phase. A bound only at each fixed bare coupling, with an
+uncontrolled physical starting length, does not suffice.
+
+\section{Only a geometric sequence of sizes}
+
+One need not read the ground energy at every size. Let
+$R>1$ and take $l_j=\lfloor L R^j\rfloor$ with any
+constant $L>0$, starting late enough for the sides to
+increase strictly. Use $p=p_0$ at fixed parameters or
+$p=p^Q$ in a shape limit. Set
+\[
+              d_j=l_j^4[p(l_j)-p(l_{j+1})].
+\]
+\begin{corollary}\label{cor:sparse}
+The conclusion of Theorem~\ref{th:main} holds if
+\begin{equation}\label{eq:sparse}
+              \sum_j\left(d_j-\frac1{R^3 j}\right)_+<\infty .
+\end{equation}
+Under \eqref{eq:compact}, the same condition imposed
+separately on each limit is equivalent to
+Theorem~\ref{th:physical}(i). For example it suffices
+that $\ds_{2^j}\le1/(8j)$ eventually for doubling, or
+the analogous estimate for $\ds^Q(2^j)$ in each limit.
+\end{corollary}
+
+\begin{proof}
+Write $d_j\le R^{-3}/j+v_j$ with $v_j\ge0$ summable.
+For $l_j\le n<l_{j+1}$ choose a fixed integer $a$ large
+enough that $2n\le l_{j+a}$ for every sufficiently large $j$.
+In both settings, with the corresponding $g_n$,
+\[
+  g_n\le8n^4[p(n)-p(2n)]
+       \le C_R\sum_{i=j}^{j+a-1}d_i
+       \le C'_R/j+C_R\sum_{i=j}^{j+a-1}v_i .
+\]
+In particular $g_n\to0$ and \eqref{eq:exc} holds for
+$f_n=g_n$, since the sum of $1/n$ over one block is bounded.
+
+To obtain the coefficient in \eqref{eq:cum}, take
+$m=l_j$, $M=l_{j+1}$. The three-variable pressure $P$
+from Section~3 is separately convex as a function of the
+\emph{reciprocal} lengths on its grid. In one variable
+this is the perspective $u H(1/u,\ldots)$ times a positive
+constant, using linear interpolation of $H$ if necessary.
+Interpolating in the three axes between $m$ and $M$ gives
+\[
+ p(m)-p(k)\ \ge\
+        U(k)^3[p(m)-p(M)],\qquad
+        U(x)=\frac{M(x-m)}{x(M-m)},\quad m\le k\le M .
+\]
+Indeed the all-$M$ vertex has weight $U(k)^3$ and every
+other vertex has pressure at most that of the all-$m$
+vertex. The subtracted bulk constant cancels.
+
+If the pressure drop is positive, distribute unit mass on
+the integers $k=m+1,\ldots,M$ in proportion to
+$p(k-1)-p(k)$. The cumulative mass at $k$ is at least
+$U(k)^3$. Thus the expectation of the increasing function
+$(k/m)^4$ is at most its expectation at $\lceil X\rceil$
+where $X$ has distribution function $U(x)^3$ on $[m,M]$.
+With $b_n$ from \eqref{eq:slope}, this gives
+\begin{align*}
+   \sum_{n=m}^{M-1} b_n
+     &\le d_j (1+1/m)^4
+                      \int_m^M(x/m)^4\,\mathrm d(U(x)^3)\\
+     &=d_j (1+1/m)^4(M/m)^3 .
+\end{align*}
+The integral follows by cancellation of $x^4$ with
+the denominator of the derivative. A zero pressure drop
+makes both sides zero. Hence the sum over block $j$
+is at most $(R^3+O(1/l_j))d_j$. Summing through the block
+containing $N$ and using $D_n\ge4/n$ gives
+\[
+  4\sum_{n_0\le n\le N}g_n/n
+    \le \sum_{n_0\le n\le N} b_n+g_{N+1}-g_{n_0}
+    \le \log\log N+O(1).
+\]
+This is \eqref{eq:cum} with $q=0$. Apply
+Proposition~\ref{prop:bound} and Sections~4--5.
+Conversely the common exponential bound in the proof of
+Theorem~\ref{th:physical} implies \eqref{eq:sparse} in
+each limit.
+\end{proof}
+
+The computations in \path{checks/logtest} exercise the
+loss, the pressure comparison and the borderline scaling.
+They supply neither the compactness input nor the
+large-distance estimate for four-dimensional Yang--Mills
+theory \cite{clay}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{covers} \emph{Comparing periodic cubes at the same
+bare coupling}, companion draft, \path{papers/covers.pdf}.
+\bibitem{screw} \emph{A translated time seam and two ordinary
+cubes}, companion draft, \path{papers/screw.pdf}.
+\bibitem{onebox} \emph{One spatial cube suffices for a
+finite-rank gap test}, companion draft, \path{papers/onebox.pdf}.
+\bibitem{volume} \emph{A finite low band and the volume
+dependence of periodic partition functions}, companion draft,
+\path{papers/volume.pdf}.
+\bibitem{ranks} \emph{A finite partition function test allowing
+several low levels}, companion draft, \path{papers/ranks.pdf}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}
