@@ -1,0 +1,621 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\usepackage{tikz}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Om}{\Omega}
+\newcommand{\Tf}{T^{\circ}_{00}}
+\newcommand{\Q}{\mathcal Q}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{How much of the mass gap can one stress tensor correlator see?}{The energy density and the full gap}
+\begin{abstract}
+Suppose a local energy density generates time translations by its
+commutators with fields in a cyclic relativistic vacuum sector.
+Let $m$ be the bottom of the strictly positive Hamiltonian spectrum
+and $M$ the energy threshold seen from the vacuum by the centered
+energy density. We give an argument for $m\le M\le 2m$. It applies
+without an isolated particle or a scattering assumption. The main
+step enlarges a Fourier gap of a commutator supported in a light
+cone of finite thickness. We extend a regularized transform by
+one wave coordinate and use uniqueness across tilted surfaces.
+For a family of phases the exponential rate of one Euclidean
+second difference controls the gap in every phase under a support
+and continuity hypothesis. A positive rate for four-dimensional
+pure Yang--Mills theory is still missing.
+\end{abstract}
+
+\section{The comparison}
+
+Use Minkowski space with $x=(t,\mathbf x)$ and
+$p\cdot x=p_0t-\mathbf p\cdot\mathbf x$. The following
+assumptions suffice.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item The fields are tempered Wightman fields on a common
+invariant word domain $\DD$ in $\HH$. Translations act by
+$U(x)=e^{i(Ht-\mathbf P\cdot\mathbf x)}$, with joint spectrum in
+$\overline V_+=\{p:p_0\ge|\mathbf p|\}$. Use a unit vacuum $\Om$
+with $\ker H=\C\Om$. The vectors $A\Om$ from finite products and
+linear combinations of fields smeared with compactly supported
+smooth tests are dense. We call these operators compactly
+smeared words. All translations of a word translate its
+arguments together.
+\item The same Wightman family includes a Hermitian field $T_{00}$,
+commuting with each field at spacelike separation. Write
+$\Tf=T_{00}-\ip{\Om}{T_{00}\Om}\mathbf1$ using the constant
+one-point function. For each compactly smeared word $A$ and
+real $f\in C_c^\infty(\R)$ of integral one, the local time-translation
+identity holds on the vacuum,
+\begin{equation}\label{eq:ward}
+                 [\Tf(f\otimes c), A]\Om=H A\Om .
+\end{equation}
+Here $c\in C_c^\infty(\R^3)$ is one on a sufficiently large
+ball depending on the supports. Smooth translation of the tests
+gives $A\Om\in\operatorname{Dom}H$.
+\end{enumerate}
+For instance \eqref{eq:ward} follows by applying
+$i[Q,A]=\partial_s A(s)|_{s=0}$ to the vacuum, with $A(s)$
+the time-translated word and $Q$ the spatially cut off,
+time-averaged charge. This is the local prescription of
+Kastler, Robinson and Swieca \cite{krs}. We will never need a
+limit of $Q\Om$ as the ball grows.
+
+Define, with empty infima equal to $+\infty$,
+\begin{align}
+  m&=\inf\big(\spec H\cap(0,\infty)\big),\nonumber\\
+  M&=\inf\{p_0:p\in\supp\widehat{\Tf(\,\cdot\,)\Om}\}.
+  \label{eq:edges}
+\end{align}
+For Fourier support, $e^{ip\cdot x}$ has frequency $p$.
+Equivalently $M$ is the lower endpoint of the energy supports
+of all $\Tf(h)\Om$ taken together. The vector-valued distribution
+is centered, so none of these vectors has a zero-energy component.
+
+\begin{theorem}\label{th:main}
+Under (i)--(ii),
+\begin{equation}\label{eq:compare}
+                              m\le M\le 2m .
+\end{equation}
+\end{theorem}
+
+The first inequality follows by spectral inclusion. The second
+is useful when some of the lightest excitations cannot be created
+individually by a stress tensor insertion. The argument will
+test an arbitrary word against a low-energy vector. It does not
+require the vectors created by the energy density alone to be
+dense. The same proof works in any positive spatial dimension.
+With a degenerate zero-energy space it suffices to assume explicitly
+that the centered field applied to $\Om$ is orthogonal to the
+whole space $\ker H$.
+
+\subsection{Scope and background}
+
+We use a wave equation method in the spirit of the
+Jost--Lehmann--Dyson representation \cite{dyson}. The support
+lemma below keeps a finite enlargement of the space-time cone
+caused by smearing an entire word. Only a one-sided cone
+in momentum space and a horizontal cutoff on the opposite
+side will be needed. We include a direct argument and make no
+claim of priority. In related work on supersymmetric Yang--Mills
+theory, Xu \cite[Section 7]{xu} uses local translation identities
+and low-energy bounds for a differentiated tensor. The hypotheses
+and the quantity estimated here are different. We use no
+supersymmetry or chiral ring relation.
+
+For the Yang--Mills application, the specific formulation to
+compare with (i)--(ii) is \cite[Theorem 46.1 and Proposition
+46.4]{oa}. The proposition states the local commutator on the
+word domain in a character phase. Its constant time vector has
+no spin term. With the stated Wick rotation the Minkowski
+$00$ field corresponds to the Euclidean $44$ field with positive
+sign. We take the field theory and this local action as inputs
+and do not verify their construction here.
+
+\section{Enlargement of a Fourier gap}
+
+\begin{lemma}\label{lem:wave}
+Let $C\in\SSS'(\R^{1+d})$, $d\ge1$, with
+\begin{equation}\label{eq:cone}
+       \supp C\subset\{(t,\mathbf x):|\mathbf x|\le |t|+R\}
+\end{equation}
+for some finite $R\ge0$. Write $(u,k)$ for the frequency
+variables. Suppose $e<b$ and $p\in\R^d$ satisfy
+\begin{equation}\label{eq:pair}
+       \supp\widehat C\ \subset\
+       \{u\le e-|k-p|\}\ \cup\ \{u\ge b\}.
+\end{equation}
+Then
+\begin{equation}\label{eq:expanded}
+            \widehat C=0\quad\text{on }\ 2e-b<u<b
+                       \quad\text{for all }k .
+\end{equation}
+\end{lemma}
+
+The lower endpoint is sharp. A Klein--Gordon causal commutator
+of mass $b-e$ multiplied by $e^{i(et-p\cdot\mathbf x)}$ is
+supported in the exact light cone. Its two frequency sheets are
+$u=e\pm\sqrt{|k-p|^2+(b-e)^2}$. The lower one reaches $2e-b$
+at $k=p$. See Figure~\ref{fig:wave}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,font=\small]
+\begin{scope}
+\fill[ymteal!9] (-2.25,-1) rectangle (2.25,1);
+\fill[ymgray!18] (-2.25,1) rectangle (2.25,1.72);
+\fill[ymgray!18] (-1.7,-1.7)--(0,0)--(1.7,-1.7)--cycle;
+\draw[->,ymgray] (-2.4,0)--(2.6,0) node[below] {$k-p$};
+\draw[->,ymgray] (0,-1.8)--(0,2) node[right] {$u$};
+\draw[ymgray] (-2.25,1)--(2.25,1);
+\draw[ymgray] (-1.7,-1.7)--(0,0)--(1.7,-1.7);
+\draw[dashed,ymteal] (-2.25,-1)--(2.25,-1);
+\draw[thick,ymteal,domain=-1.39:1.39,samples=55] plot (\x,{-sqrt(1+\x*\x)});
+\draw[thick,ymteal,domain=-1.39:1.39,samples=55] plot (\x,{sqrt(1+\x*\x)});
+\node[left] at (-2.25,1) {$b$};
+\node[left] at (-2.25,-1) {$2e-b$};
+\node[above left] at (0,0) {$e$};
+\node[ymteal] at (1.39,0.55) {gap};
+\end{scope}
+\begin{scope}[xshift=7.3cm]
+\fill[ymteal!14] (-2,0)--(0,2)--(2,0)--cycle;
+\fill[ymteal!7] (-2,0)--(0,-2)--(2,0)--cycle;
+\draw[->,ymgray] (-2.25,0)--(2.55,0) node[below] {$y$};
+\draw[->,ymgray] (0,-2.25)--(0,2.25) node[right] {$u$};
+\draw[thick,ymteal] (-2,0)--(0,2)--(2,0);
+\draw[dashed,ymteal] (-2,0)--(0,-2)--(2,0);
+\draw[ymteal] (-1.7,.3)--(1.7,.3);
+\node[right] at (0,1.92) {$b$};
+\node[right] at (0,-1.94) {$2e-b$};
+\node[below left] at (0,0) {$e$};
+\node[ymteal,fill=white,inner sep=1pt] at (0,.81) {uniqueness};
+\node[ymteal,fill=white,inner sep=1pt] at (0,-.84) {propagation};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, a frequency section. The initial support can lie in
+the gray regions. The curves give the sharp example. Right, the
+auxiliary wave variable $y$. The upper open triangle is zero by
+uniqueness for every $k$. Finite propagation from horizontal slices
+approaching $u=e$ gives the lower open triangle.}
+\label{fig:wave}
+\end{figure}
+
+\subsection{A smooth auxiliary wave}
+
+\begin{proof}[Proof of Lemma~\ref{lem:wave}]
+First convolve $C$ in space-time with a compactly supported smooth
+approximate identity. This preserves \eqref{eq:pair}, increases
+$R$ by a finite amount and gives a smooth function of polynomial
+growth. We will take this regularization off last.
+
+Next convolve in frequency with a nonnegative smooth kernel
+of integral one supported in a ball of radius $\eps/2$. We
+choose it so that its inverse Fourier multiplier in space-time
+decays as $C_\eps\exp(-c_\eps |x|^{2/3})$, using the Euclidean
+norm here. To see its existence, in each coordinate convolve
+uniform probability laws on $[-a j^{-3/2},a j^{-3/2}]$ for
+$j=1,2,\ldots$, with $a$ small. Their independent sum converges
+absolutely and has bounded support. Its Fourier transform is a
+product of sinc functions. For $j\le (a|\xi|/2)^{2/3}$ each
+such factor has modulus at most $1/2$. This gives the decay,
+and Fourier inversion gives a smooth density. Take the product
+over coordinates, with $a$ proportional to $\eps$.
+
+Denote the resulting space-time function by $C_\eps$. Multiplication
+has preserved the enlarged space-time support. The frequency
+inclusion now holds with $e'=e+\eps$ and $b'=b-\eps$ in
+place of $e,b$. Indeed a displacement of Euclidean size
+$\eps/2$ changes $u+|k-p|$ by at most $\eps$. Choose $\eps$
+small enough that $e'<b'$.
+
+For one real auxiliary coordinate $y$ define
+\begin{equation}\label{eq:wave}
+ W(u,k,y)=\int e^{-i(ut-k\cdot\mathbf x)} C_\eps(t,\mathbf x)
+        \cos\!\left(y\sqrt{t^2-|\mathbf x|^2}\right)
+                                  \dd t\,\dd^d\mathbf x .
+\end{equation}
+The cosine is understood by its even power series. On the enlarged
+support, $|\mathbf x|^2-t^2\le C(1+|t|)$. For bounded $y$ the
+cosine and any fixed derivative in $y$ grow at most as a
+polynomial times $\exp(C_y\sqrt{1+|t|})$. The decay just obtained
+dominates this growth. Differentiation under the integral gives a
+smooth solution on all of $\R^{d+2}$ of
+\begin{equation}\label{eq:wavepde}
+           W_{uu}-\Delta_k W-W_{yy}=0,\qquad
+           W|_{y=0}=\widehat C_\eps,\quad W_y|_{y=0}=0 ,
+\end{equation}
+where $\Delta_k=\sum_j\partial_{k_j}^2$. Only local uniqueness
+and finite propagation will be applied to this solution. No
+tempered growth in $y$ is needed.
+
+\subsection{A tilted surface}
+
+Fix any unit vector $n$ and set
+\[
+     s=u+n\cdot(k-p)-e',\qquad q=b'-u,\qquad
+     \mathcal O_n=\{s>0,\ q>0\}.
+\]
+Inside $\mathcal O_n$ the Cauchy data on $y=0$ vanish by
+\eqref{eq:pair} with the primed parameters. This plane is
+noncharacteristic. The solution vanishes in a neighborhood of
+each such point by Holmgren--John uniqueness
+\cite[Theorem 1.6]{ll}. Indeed extension of either side by zero
+locally across the plane solves the wave equation distributionally,
+since both data vanish.
+
+We claim that
+\begin{equation}\label{eq:triangle}
+             W(u,k,y)=0
+             \quad ((u,k)\in\mathcal O_n,\ |y|<b'-u).
+\end{equation}
+To prove the claim for $0<y_0<q_0$ at a prescribed
+$(u_0,k_0)\in\mathcal O_n$, let $s_0,q_0$ be its two coordinates
+defined above. Take smooth nonnegative nondecreasing functions
+$a(s),h(q)$ with the following properties.
+\begin{itemize}[leftmargin=1.6em]
+\item $0\le a\le1$, with $a=0$ for $s\le s_0/3$ and
+$a=1$ for $s\ge 2s_0/3$.
+\item $h$ vanishes for $q$ below some positive number, is bounded,
+$0\le h'\le1-\eta$ for some $\eta>0$ and $h(q_0)>y_0$.
+\end{itemize}
+The second choice is possible by taking $\eta$ small, integrating
+a smooth slope close to $1-\eta$ on most of $[0,q_0]$, and
+setting the slope to zero above $q_0+1$.
+
+Put $B_0=a(s)h(q)$ and $B=B_0\chi(k/L)$ for a smooth compactly
+supported cutoff $0\le\chi\le1$ equal to one near zero.
+The support of $B$ is compactly contained in $\mathcal O_n$.
+Indeed bounded $k$ bounds $u$ below on the support by the lower
+limit on $s$, and the lower limit on $q$ bounds $u$ above.
+The null slope of $s$ gives
+\begin{equation}\label{eq:slope}
+    (\partial_u B_0)^2-|\nabla_k B_0|^2
+       =(a h')^2-2a a' h h'\le(1-\eta)^2 .
+\end{equation}
+Both $B_0$ and its first derivatives are bounded. Thus for $L$
+large we still have $(\partial_u B)^2-|\nabla_k B|^2<1$, and
+$B(u_0,k_0)>y_0$. Every graph $y=\theta B(u,k)$,
+$0\le\theta\le1$, is noncharacteristic for \eqref{eq:wavepde}.
+In fact the principal polynomial on its conormal is
+$\theta^2((\partial_u B)^2-|\nabla_k B|^2)-1<0$.
+
+If the swept region met $\supp W$, compactness over $\supp B$
+would give a first intersection. Its parameter is positive
+since $W$ vanishes in a neighborhood of $\supp B\times\{0\}$.
+Its height is positive for the same reason. Locally below this
+graph the solution is zero, by the first-intersection property
+and continuity of $B$. Holmgren--John uniqueness excludes the
+intersection. One can equally use an analytic paraboloid tangent
+to the graph and lying locally below it. This proves the claim
+at $y_0$, and evenness gives the negative side.
+
+For $e'<u<b'$ and any $k$ choose $n$ with $n\cdot(k-p)\ge0$.
+Equation~\eqref{eq:triangle} therefore holds throughout the
+upper triangle of Figure~\ref{fig:wave}, for all $k$. On any
+slice $u=\sigma$ with $e'<\sigma<b'$ the two data $W,W_u$
+vanish for all $k$ and $|y|<b'-\sigma$. By the domain of
+dependence of the ordinary wave equation, the trace on $y=0$
+vanishes for $|u-\sigma|<b'-\sigma$. The ball needed on the
+slice has radius $|u-\sigma|$ in $(k,y)$ and lies in the stated
+strip. Let $\sigma\downarrow e'$ to get the open interval
+$(2e'-b',b')$. Every compact subset of the desired interval is
+eventually inside it. Remove the frequency convolution and then
+the space-time convolution in distributions. This proves
+\eqref{eq:expanded}.
+\end{proof}
+
+\section{From a local commutator to the whole spectrum}
+
+Let $E(\cdot)$ be the joint spectral measure of the translations.
+Choose $0<b<M$ and a vector $\psi$ with joint spectral support in
+a compact set $K$ satisfying
+\begin{equation}\label{eq:patch}
+           r_0+|\mathbf r-p|\le e<b/2\qquad (r\in K)
+\end{equation}
+for a fixed spatial momentum $p$. This vector need not be in
+the domain of a field. For a compactly smeared word $A$ consider
+\[
+       C(x)=\ip{\psi}{[\Tf(x),A]\Om}.
+\]
+This is tempered by the word distribution property. Locality
+gives \eqref{eq:cone} with $R$ depending on the compact supports.
+
+\begin{lemma}\label{lem:support}
+The frequency support of $C$ satisfies \eqref{eq:pair}.
+\end{lemma}
+\begin{proof}
+For the term with $A$ on the left of $\Tf(x)$, a test annihilating
+$\Tf(\cdot)\Om$ also gives zero after left multiplication by $A$.
+The support of this term is in $u\ge b$.
+
+For the other term translate the entire word by $z$, and use
+\[
+       F(x,z)=\ip{\psi}{\Tf(x) A(z)\Om}.
+\]
+This is a joint tempered distribution, smooth in $z$ after
+testing $x$, by translation of the fixed word tests. Denote its
+frequencies by $q,\ell$. Simultaneous translation gives
+$q+\ell\in K$ on its support. Indeed in variables $(x-z,z)$
+the common translation acts by $U(z)$ on the vector to the
+right of $\psi$. Further, $\ell\in\overline V_+$ because
+$A(z)\Om=U(z)A\Om$. To justify the latter statement in the
+presence of the unbounded field, first take a bra in $\DD$,
+test $x$ and move the adjoint of the tested field to the bra.
+Then approximate $\psi$ in norm by domain vectors. The pairings
+with fixed joint Schwartz tests converge by continuity of the
+vacuum word distribution. These arguments use no operator bound
+on a spectral subspace.
+
+The possible $q$ lie in $K-\overline V_+$, which is closed by
+compactness. After testing $x$ off that closed frequency set,
+the resulting function of $z$ is identically zero, so it also
+vanishes at $z=0$. Finally, for $q=(u,k)=r-\ell$ as above,
+\[
+              u\le r_0-|k-\mathbf r|\le e-|k-p|
+\]
+by \eqref{eq:patch}. This proves the other support inclusion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The case $M=0$ follows from $m\le M$. Otherwise take
+$b,\psi,K$ as in \eqref{eq:patch}. By Lemmas~\ref{lem:wave}
+and \ref{lem:support} the transform of $C$ is zero throughout
+an open neighborhood of the whole plane $u=0$. Its spatial
+integral can be taken as follows. With a smooth spatial cutoff
+$\chi$ equal to one on the unit ball and compactly supported,
+put
+\[
+ \zeta(t,\mathbf x)=\chi\left(\frac{\mathbf x}{D\sqrt{1+t^2}}\right),
+ \qquad I(f)=C\big(f(t)\zeta(t,\mathbf x)\big)
+\]
+for $D$ so large that $\zeta=1$ in a neighborhood of the
+support in \eqref{eq:cone}. The map $f\mapsto f\zeta$ from
+$\SSS(\R)$ to $\SSS(\R^{1+d})$ is continuous, since the
+spatial support grows at most linearly with $|t|$ and the
+derivatives have polynomial bounds.
+
+For compactly supported $f$ one may replace $\zeta$ by a
+fixed spatial cutoff equal to one on a sufficiently large ball.
+Thus \eqref{eq:ward} and linearity give
+\begin{equation}\label{eq:I}
+                I(f)=\ip{\psi}{HA\Om}\int f(t)\,\dd t .
+\end{equation}
+For zero-integral tests this follows by subtracting two tests
+of integral one with a common large spatial cutoff. By density
+\eqref{eq:I} holds for every Schwartz function. Now choose
+a Schwartz function of integral one with Fourier support in
+a small symmetric interval about zero inside $(2e-b,b)$.
+For any $L$,
+\[
+  0=C\big(f(t)\chi(\mathbf x/L)\big)
+   =C\big(f(t)\zeta(t,\mathbf x)\chi(\mathbf x/L)\big).
+\]
+The first equality uses the gap at every spatial frequency.
+The second uses support. Taking $L\to\infty$ in the Schwartz
+topology on the right gives $I(f)=0$. Thus
+$\ip{\psi}{H A\Om}=0$ for every compactly smeared word.
+
+For $0<a<b/2$, the joint cone below energy $a$ is compact.
+Partition its spatial momenta into finitely many small cells
+of diameter less than $b/2-a$. Vectors spectrally localized
+to their closures satisfy \eqref{eq:patch}, with $p$ a point
+in the cell and $e$ chosen between $a$ plus the diameter and
+$b/2$. The bounded operator $\mathbf1_{[0,a]}(H)H$ therefore
+annihilates a dense set, so $\mathbf1_{(0,a]}(H)=0$. Let
+$a\uparrow b/2$ and then let $b$ increase to $M$, with
+arbitrarily large finite $b$ allowed for $M=\infty$.
+This proves the comparison.
+\end{proof}
+
+\subsection{A sharp example}
+
+For a free real scalar of mass $\mu>0$ in its full vacuum field
+space, $m=\mu$. The normal-ordered energy density is
+$\tfrac12\mathopen{:}((\partial_t\varphi)^2+
+|\nabla\varphi|^2+\mu^2\varphi^2)\mathclose{:}$. Its spatial
+integral generates time translations, and cutting off that
+integral in local commutators is justified by spacelike
+commutativity. From the vacuum only its two-creation part
+survives. Up to nonzero normalization its kernel at momenta
+$p,q$ is
+\[
+      \mu^2-\sqrt{\mu^2+|p|^2}\sqrt{\mu^2+|q|^2}-p\cdot q .
+\]
+At $p=q\ne0$ this is $-2|p|^2$. It is nonzero on open sets
+of two-particle energies arbitrarily close to $2\mu$.
+Thus $M=2\mu$, even though the kernel vanishes for $q=-p$.
+The full field space here includes the odd field $\varphi$.
+
+\section{One positive Euclidean test}
+
+Suppose the Euclidean energy-density two-point function at
+distinct times and equal spatial positions is the continuation
+of the vacuum two-point function. Let $G(t)$ be this function
+without centering, $t>0$. Let $\nu$ be the positive spectral
+measure of the centered energy density. Then
+\begin{equation}\label{eq:lap}
+            G(t)=c^2+\int e^{-tp_0}\,\dd\nu(p),
+           \qquad c=\ip{\Om}{T_{00}\Om}.
+\end{equation}
+Indeed the distribution $\ip{\Om}{\Tf(0)\Tf(x)\Om}$ in the
+relative variable $x$ is of positive type with Fourier support
+in the forward cone. Continue the relative time to $+it$. Its positive
+tempered measure has the same support as the field applied to
+the vacuum since the squared norm after testing is an integral
+of the squared Fourier test. Positive Euclidean time ensures
+integrability by the cone bound. In particular there is no
+spatial momentum projection in \eqref{eq:lap}. An integral
+over all spatial positions could miss the signal, as in the
+preceding example.
+
+Fix any $\tau>0$ and $t_0>0$ and measure just the sequence
+\begin{equation}\label{eq:D}
+  D_n=G(t_0+n\tau)-2G(t_0+(n+1)\tau)+G(t_0+(n+2)\tau),
+                \qquad n=0,1,2,\ldots .
+\end{equation}
+This removes additive constants, including a constant coming
+from the choice of scalar offset for the energy density.
+
+\begin{corollary}\label{cor:test}
+The sequence is nonnegative and
+\begin{equation}\label{eq:rate}
+     \Gamma=\lim_{n\to\infty}\frac{-\log D_n}{n\tau}=M,\qquad
+               \Gamma/2\le m\le\Gamma ,
+\end{equation}
+with $-\log0=+\infty$. If $D_0>0$ then
+$D_{n+1}/D_n$ increases weakly to $e^{-\tau\Gamma}$.
+\end{corollary}
+\begin{proof}
+Write $x=e^{-\tau p_0}$. The $D_n$ are the moments of the
+finite measure on $[0,1]$ obtained from
+$e^{-t_0p_0}(1-e^{-\tau p_0})^2\dd\nu(p)$ by the map $p\mapsto x$.
+The energy-zero atom is absent in $\nu$. The new factor is
+positive at every positive energy, hence the upper endpoint
+of the moment support is $r=e^{-\tau M}$, including the
+case $M=0$ with energies accumulating at zero. For nonzero
+measure, $D_n\le D_0 r^n$ and every interval $(r-\delta,r]$
+has positive mass for $\delta>0$. Thus $D_n^{1/n}\to r$.
+Cauchy--Schwarz gives $D_{n+1}^2\le D_nD_{n+2}$, and the
+limit of the successive ratios equals that of the roots by
+taking geometric means. If $D_0=0$ then all moments vanish
+and $M=\infty$. Apply Theorem~\ref{th:main}.
+\end{proof}
+
+\subsection{Mixtures with full support}
+
+Suppose a compact phase space $X$ carries a probability $\pi$
+of full support and the uncentered separated functions are
+averages of phase functions. Assume (i)--(ii) and \eqref{eq:lap}
+in each phase, with the given energy density, and continuity
+of each $D_n^\sigma$ in $\sigma\in X$. Let $D_n$ be computed
+from the averaged function and let $\Gamma$ be its rate.
+
+\begin{corollary}\label{cor:phase}
+With $m_\sigma,M_\sigma$ the two thresholds in phase $\sigma$,
+\begin{equation}\label{eq:phases}
+       \Gamma=\inf_{\sigma\in X} M_\sigma,\qquad
+       \frac{\Gamma}{2}\le\inf_{\sigma\in X} m_\sigma
+                      \le\Gamma .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Let $r_*=\sup_\sigma e^{-\tau M_\sigma}$. The phase bounds give
+$D_n\le D_0 r_*^n$. Conversely, for $0<r<r_*$ some phase
+has $D_{k+1}^\sigma>rD_k^\sigma$ and $D_k^\sigma>0$ for some
+finite $k$, by Corollary~\ref{cor:test}. Both strict inequalities
+hold on a neighborhood of positive measure. On this neighborhood,
+$D_{k+j}^{\sigma'}\ge r^jD_k^{\sigma'}$ for all $j\ge0$ by the
+ratio monotonicity. Integrate and let $r\uparrow r_*$. This also
+settles the zero case by the upper bound. Theorem~\ref{th:main}
+now gives \eqref{eq:phases}.
+\end{proof}
+This argument requires continuity only at the separations tested.
+In the setting of \cite[Sections 44.1 and 45.1]{oa}, the phase
+space is the character space of a commutative algebra. The
+separating vacuum gives full support. Formula (44.1) there is
+the phase average for separated whole words, and the Gelfand
+transform gives continuity. No clustering rate for the mixture
+is used. Centering first by
+the mixture mean would leave a variance of phase means. The
+second difference removes that term as well.
+
+\subsection{What a calculation has to show}
+
+For a Wilson construction the entries in \eqref{eq:D} must be
+taken after field normalization and passage to the prescribed
+limits at each fixed separation. In an ordered construction
+one must take the mesh to zero at fixed volume and then use
+the same infinite-volume subsequence throughout.
+
+If convergence is given only for compactly supported separated
+tests, even point evaluation can be avoided. Choose a real
+$\varphi\in C_c^\infty(\R^3)$ of integral one and put
+\[
+ \varphi_j(x)=2^{3j}\varphi(2^jx),\quad
+ \widetilde\varphi_j(x)=\varphi_j(-x),\qquad
+ h=\sum_{j\ge0}2^{-j^2}\varphi_j*\widetilde\varphi_j .
+\]
+All terms have a common compact support. Derivatives of any
+fixed order grow before weighting by at most a fixed power of
+$2^j$, so the sum is smooth. Moreover
+$\widehat h(k)=\sum_j 2^{-j^2}|\widehat\varphi(2^{-j}k)|^2>0$
+for every real $k$, since the unweighted squared factors tend
+to one. Use $h$ for the spatial test and a nonzero nonnegative
+smooth test $\rho$ compactly supported in positive Euclidean
+time. Pair the resulting insertion with its reflected copy
+translated away across a positive gap. The measure
+in \eqref{eq:lap} acquires the factor
+\[
+           |\widehat h(\mathbf p)|^2
+              \left(\int \rho(s)e^{-s p_0}\,\dd s\right)^2>0 .
+\]
+The constant may also change. Thus the endpoints and conclusions
+are unchanged if the smeared limits and phase averages exist.
+
+\subsection{What finite data can exclude}
+
+The unresolved estimate is an upper bound $D_n\le C e^{-\gamma n\tau}$
+with some $\gamma>0$ uniformly at large $n$ in the limiting
+hierarchy. A finite list of effective slopes gives upper bounds
+on $\Gamma$ since the ratios increase. Even exact power-law
+upper bounds, one for every power, permit a measure with atoms
+tending to zero energy and rapidly decreasing positive weights.
+For example, masses $e^{-j^2}$ at energies $1/j$ give such
+a measure by $e^{-x}\le C_k x^{-k}$ for every fixed $k$.
+This is a warning about two-point estimates in isolation. It
+does not construct a gapless Yang--Mills theory.
+
+There is even an exact obstruction to inferring a lower bound
+on $\Gamma$ from finitely many moments alone. Fix $N+1$
+distinct points $x_j\in(0,1/2]$, including $1/2$, and give
+each unit mass. For $z\in(1/2,1)$ add mass $\eps$ at $z$
+and subtract $\eps L_j(z)$ at $x_j$, where $L_j$ are the
+cardinal Lagrange polynomials of these nodes. For small
+$\eps>0$ all masses remain positive. Interpolation makes the
+moments through degree $N$ identical, although the endpoint
+becomes $z$, arbitrarily close to one. One may also add a
+positive summable sequence of masses at points tending to one,
+using that all $L_j$ are bounded on $[0,1]$ to preserve positivity.
+Taking the masses small enough even after division by
+$(1-z)^2$ realizes such moment sequences by the second difference
+of a finite Laplace measure. This argument concerns positive
+measures only.
+
+The finite checks in \path{checks/stress} exercise the deformed
+surface, sharp thresholds, phase moments and false inferences
+from short time series. They do not prove the field-theoretic
+assumptions or a positive $\Gamma$ in four-dimensional
+Yang--Mills theory \cite{clay}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{dyson} F.~J.~Dyson,
+\href{https://doi.org/10.1103/PhysRev.110.1460}{Integral representations
+of causal commutators}, \emph{Phys.\ Rev.} \textbf{110} (1958),
+1460.
+\bibitem{krs} D.~Kastler, D.~W.~Robinson and A.~Swieca,
+Conserved currents and associated symmetries. Goldstone's theorem,
+\emph{Commun.\ Math.\ Phys.} \textbf{2} (1966), 108--120.
+\bibitem{ll} C.~Laurent and M.~L\'eautaud,
+\href{https://arxiv.org/abs/2307.02155}{Lectures on unique continuation
+for waves}, Theorem 1.6.
+\bibitem{oa} OpenAI,
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115/blob/6ca21d98b4022263fd7f2a3de5b5913b8495ee02/continuum-yang-mills-theory.pdf}{Continuum
+Yang--Mills theory}, informal manuscript of 15 November 2026,
+archived by the Yang--Mills group, Sections 44--46.
+\bibitem{xu} K.~Xu,
+\href{https://arxiv.org/abs/2612.20720v2}{The chiral ring and the mass gap
+in four-dimensional super Yang--Mills theory}, preprint.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

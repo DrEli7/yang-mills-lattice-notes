@@ -8,6 +8,8 @@ OpenAI Codex assisted extensively with the manuscripts, computations and interna
 
 ## Start here
 
+The [energy density comparison](papers/stress.pdf) gives a continuum test. Let $m$ be the positive spectral threshold in a cyclic vacuum sector. Let $\Gamma$ be the exponential rate of a second time difference of the Euclidean energy-density two-point function at fixed spatial position. Under the stated local translation and reconstruction hypotheses, the proposed bound is $\Gamma/2\le m\le\Gamma$. A positive $\Gamma$ for pure Yang–Mills is **not** proved. The proof uses a support result for commutators of compactly smeared words.
+
 One route asks whether one can prove a small enough [finite-volume defect](#a-finite-volume-target) at a **bounded physical length** as the lattice spacing goes to zero. The [purity argument](papers/purity.pdf) propagates such an estimate to larger boxes. The [local-field argument](papers/infrared.pdf) explains which spectrum it would control. The required initial estimate remains open.
 
 The [polynomial trace criterion](papers/products.pdf) uses the original spatial torus. Write $R$ for its physical side in fixed units. If the inverse purity at physical time $c\log R$ is at most $R^B$ for **any fixed finite degree** $B$, the proposed bound on positive energies is $3/c$ under the stated separated-moment and reconstruction assumptions. The proof starts with [one word](papers/window.pdf), then counts products of many translated words. This test also lacks its trace estimate on a continuum trajectory and leaves vacuum uniqueness open.
@@ -30,6 +32,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [One stress tensor correlator and the full gap](papers/stress.pdf) | A gap for the vacuum spectral measure of the energy density gives at least half that gap for the full cyclic space. The factor is sharp for a free real scalar. The argument also gives a test with compactly supported separated observables and an extension to mixtures with full support. | [TeX](notes/stress.tex) · [checks](checks/stress) |
 | [From a periodic mixture to each phase](papers/phases.pdf) | Under explicit phase and reconstruction assumptions, a uniform decay estimate for the mixture passes to every phase, even one of measure zero. With a sublinear log trace at a fraction of the period, a gapless phase would force faster-than-polynomial low-level counts. | [TeX](notes/phases.tex) · [checks](checks/phases) |
 | [A positive fraction under clustering](papers/fraction.pdf) | With qualitative clustering of fixed patterns, positive retained weight suffices. If the first $n_1$ weights have mass at least $b>0$, $p_{n_2}$ decays with exponent at least $u$ in the physical side $R$, and $n_1 n_2=o(R^{3l})$, the bound is $u/l$ for any positive integer $l$. | [TeX](notes/fraction.tex) · [checks](checks/fraction) |
 | [Two opposite cuts on a single torus](papers/cuts.pdf) | For the square root of the measured two-cut density, polynomial-rank approximations with vanishing Hilbert–Schmidt error and exponentially small operator error would give a positive gap. The proof removes the thermal assumption from the spatial Gram bound in the products note. | [TeX](notes/cuts.tex) · [checks](checks/cuts) · [Lean](checks/lean/TWOCUTS.md) |
@@ -137,7 +140,7 @@ Select groups by name, for example `python -B -X utf8 verify.py weak heatbath`. 
 
 The short suite reads the stored series. The [Hamiltonian instructions](checks/hamiltonian) and [transfer instructions](checks/transfer) describe the more expensive re-enumerations. In the order-16 transfer calculation, two orders of integration agreed on 13,690,691 calls, of which 5,116,188 returned nonempty tables. A further calculation using different spatial weights agrees through order 12. The computations share geometric and analytic assumptions. Checks of coefficients, sample identities and interval bounds cannot establish the infinite-volume or continuum arguments.
 
-To typeset the papers, install a LaTeX distribution with pdfLaTeX, Latin Modern and the packages in [ymnotes.sty](notes/ymnotes.sty). The builder uses a temporary directory, disables shell escape, checks the final log for unresolved references and layout problems, and writes to `build/` by default.
+To typeset the papers, install a LaTeX distribution with pdfLaTeX, Latin Modern, TikZ, and the packages in [ymnotes.sty](notes/ymnotes.sty). The builder uses a temporary directory, disables shell escape, checks the final log for unresolved references and layout problems, and writes to `build/` by default.
 
 ```sh
 python -B -X utf8 build.py
