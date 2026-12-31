@@ -1,0 +1,490 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\numberwithin{equation}{section}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\om}{\omega}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\begin{document}
+
+\notetitle{Electric traces from a differentiated Wilson kernel}{Electric traces}
+\begin{abstract}
+We propose a comparison of thermal traces between
+electric sectors of a periodic Wilson transfer.
+The logarithmic cost is at most a constant plus
+$C tL/\beta$, with spatial side $L$, time period $t$
+and inverse coupling $\beta$. No upper bound on
+the periods is needed. We differentiate a positive
+kernel in its ambient real coordinates. A block
+positivity argument then bounds the inverse spectral
+moment of multiplication by a polynomial, even though
+the transfer has no bounded inverse. Applying this to
+three winding characters gives the comparison. In
+particular a thermal trace asymptotic on large cubes
+extends to all electric sectors with the same volume
+condition.
+\end{abstract}
+
+\section{The comparison}
+
+Let $G\subset U(m)$ be a fixed nontrivial compact
+connected semisimple matrix group. The spatial torus
+has side $L\ge3$ and $b=3L^3$ positive links.
+Use $m^{-1}\operatorname{Re}\Tr X^*Y$ as the
+ambient real inner product on matrices and let
+$x,y$ be spatial fields in the real product space
+in orthonormal coordinates. The unprojected transfer
+on product Haar probability has kernel
+\begin{equation}\label{eq:B}
+       B(x,y)=M(x)\exp(\beta x\cdot y)M(y),
+\end{equation}
+where $M(x)$ is the half spatial Wilson weight
+times a positive constant. Indeed $|x|^2=|y|^2=b$
+and the one-link potential is
+$1-m^{-1}\operatorname{Re}\Tr g$. The kinetic
+normalization does not affect any ratios below.
+The operator is positive, trace class and injective.
+For injectivity, expand the exponential. A function
+in the null space after multiplication by $M$
+is orthogonal to all coordinate polynomials, which
+are dense by Stone--Weierstrass. Trace class follows
+from the same expansion and the bounded integral
+of the diagonal.
+
+Write $K$ for the restriction to the gauge-invariant
+space. Gauge and center seam translations commute
+with $B$. Let $P_\chi$ project within the physical
+space to a character of $Z(G)^3$, acting on one seam
+per spatial direction. Use $1$ for the trivial
+character. Set
+\[
+    Z(t)=\Tr K^t,\qquad Z_\chi(t)=\Tr P_\chi K^t,
+    \qquad \lambda=\norm K,\qquad
+    \lambda_\chi=\norm{P_\chi K}.
+\]
+In this note $Z(t)$ is a transfer trace including
+whatever normalization is used in \eqref{eq:B}.
+The unique positive top state is in sector $1$
+by strict positivity and symmetry.
+
+\begin{theorem}\label{th:main}
+Uniformly for $\beta\ge1$, all $L\ge3$, integers
+$t\ge3$ and all electric characters,
+\begin{align}
+     Z_\chi(t)&\ge c\,e^{-C tL/\beta} Z(t),     \label{eq:tr}\\
+     0\le \log(\lambda/\lambda_\chi)&\le C L/\beta .
+                                                      \label{eq:energy}
+\end{align}
+Constants depend only on the matrix group.
+\end{theorem}
+
+The second conclusion follows by taking $t$-th roots
+and letting $t\to\infty$. For the first it matters
+that the prefactor in \eqref{eq:tr} occurs only once.
+A fixed loss at each time step would affect the
+second conclusion. The bound improves the elementary
+$C\beta tL$ log cost in \cite[Section 7]{pinnedbulk}.
+It does not identify the exponentially smaller
+splittings in the small-volume regime of
+\cite{jointflux}.
+
+\section{Differentiating a Gram kernel}
+
+For a complex coordinate polynomial $f$ let $F$
+be multiplication by its restriction to the spatial
+configuration space. Use a real-coordinate multi-index
+$\alpha$ and put
+\begin{align}
+ R_f(x,y)&=B(x,y)\sum_{|\alpha|>0}
+ \frac{\partial^\alpha f(x)\,\overline{\partial^\alpha f(y)}}
+                    {\beta^{|\alpha|}\alpha!},                 \label{eq:R}\\
+ r_f(x)&=\sum_{|\alpha|>0}
+             \frac{|\partial^\alpha f(x)|^2}{\beta^{|\alpha|}\alpha!}.
+                                                               \label{eq:r}
+\end{align}
+These are finite sums. The choice of extension of $f$
+away from the group matters in the estimates.
+
+\begin{lemma}\label{lem:block}
+On the doubled unprojected space,
+\begin{equation}\label{eq:block}
+       \begin{pmatrix}
+           B & F B\\
+           B F^* & F B F^*+R_f
+       \end{pmatrix}\ \ge0 .
+\end{equation}
+In particular, for every vector $v$,
+\begin{equation}\label{eq:inverse}
+     \norm{B^{-1/2} F B v}^2
+         \le \langle v,(F B F^*+R_f)v\rangle .
+\end{equation}
+The expression on the left is defined by the
+spectral theorem, including the domain assertion.
+\end{lemma}
+
+\begin{proof}
+Use the feature vector
+$\Phi(x)=(\beta^{|\alpha|/2}x^\alpha/\sqrt{\alpha!})_\alpha$.
+Its inner product kernel is $\exp(\beta x\cdot y)$.
+It admits derivatives of every fixed order on bounded
+sets, by the factorial denominators. Use the two
+vectors $M(x)\Phi(x)$ and
+$M(x) f(\beta^{-1}\partial_x)\Phi(x)$, with the
+inner product conjugate linear in the first entry.
+The weight $M$ is outside the differentiation.
+The upper right kernel is $B(x,y)f(x)$.
+For the lower right, applying
+$f(\beta^{-1}\partial_y)$ first gives
+$f(x)\exp(\beta x\cdot y)$ before the weights.
+Leibniz's rule for the remaining operator
+$\bar f(\beta^{-1}\partial_x)$ gives precisely the
+sum in \eqref{eq:R} together with the zero term
+$B(x,y)f(x)\overline{f(y)}$. This proves
+\eqref{eq:block}, first as Gram positivity of
+point evaluations and then by integration.
+Maximize $2\operatorname{Re}\langle w,F B v\rangle
+-\langle w,Bw\rangle$ over finite spectral sums
+$w$ to obtain \eqref{eq:inverse}.
+\end{proof}
+
+The pointwise bound
+$|R_f(x,y)|\le B(x,y)\sqrt{r_f(x)r_f(y)}$
+follows by Cauchy--Schwarz. No projection has been
+applied in Lemma~\ref{lem:block}. That fact permits
+use of the simple exponential kernel in
+\eqref{eq:B}.
+
+\section{A thermal inverse moment}
+
+Assume $f$ is gauge invariant on the spatial group
+fields and carries character $\chi$ of the seams.
+Let $u_i$ be a physical eigenbasis in the trivial
+sector, with eigenvalues $a_i$, and $v_j$ one in
+sector $\chi$, with eigenvalues $b_j$. Set
+\begin{align*}
+    w_{ij}&=a_i^t|\langle v_j,F u_i\rangle|^2,\\
+    S_0&=\sum_{i,j} w_{ij}=\Tr(P_1 K^t F^* F),\\
+    D_f&=\Tr(P_1 K^t r_f).
+\end{align*}
+The last trace uses multiplication on the unprojected
+space and the extension of $P_1 K^t$ by zero.
+It is nonnegative, even if the chosen polynomial
+extension does not make $r_f$ gauge invariant.
+
+\begin{proposition}\label{prop:moment}
+For $S_0>0$ and integer $t\ge3$,
+\begin{align}
+ \sum_{i,j} w_{ij}\frac{a_i}{b_j}
+                      &\le S_0+D_f,                           \label{eq:negative}\\
+ Z_\chi(t)&\ge
+     \frac{S_0}{\norm f_\infty^2}\left(1+\frac{D_f}{S_0}\right)^{-t}.
+                                                            \label{eq:gibbs}
+\end{align}
+The supremum norm is taken only on group fields.
+\end{proposition}
+
+\begin{proof}
+Apply \eqref{eq:inverse} to each $u_i$, multiply by
+$a_i^{t-1}$ and sum. The left side is the sum in
+\eqref{eq:negative} because $F u_i$ belongs to the
+physical sector $\chi$, which reduces $B$.
+The right side is
+\[
+               \Tr A(F B F^*+R_f),\qquad A=P_1 K^{t-1},
+\]
+again using the extension by zero. The kernel of
+$A$ is real, symmetric and pointwise nonnegative.
+Indeed it is the ordinary power of $B$ averaged
+over site gauges and the center seams with all
+coefficients positive. Also $AB=P_1 K^t$.
+
+In the trace integral against $A(y,x) B(x,y)$,
+the first term has multiplier $f(x)\overline{f(y)}$.
+Its real part is at most
+$(|f(x)|^2+|f(y)|^2)/2$. The multiplier for the second
+term is bounded in absolute value by
+$(r_f(x)+r_f(y))/2$. Symmetry and integration give
+the two bounds $S_0$ and $D_f$, proving
+\eqref{eq:negative}. Finally Jensen's inequality
+for $z^{-t}$ under $w_{ij}/S_0$ yields
+\[
+ S_0(1+D_f/S_0)^{-t}
+     \le\sum_{i,j} w_{ij}(b_j/a_i)^t
+     =\sum_j b_j^t\sum_i|\langle v_j,F u_i\rangle|^2
+     \le\norm f_\infty^2 Z_\chi(t).
+\]
+All spectral sums with unbounded multipliers were
+taken with nonnegative terms.
+\end{proof}
+
+\section{Testing three electric characters}
+
+For each central character choose a finite-dimensional
+unitary representation $\rho$ with that scalar
+central action and polynomial matrix entries in
+the ambient real coordinates. One can use tensor
+products of irreducible summands of the given
+inclusion in $U(m)$ and their conjugates. Their
+central characters separate the finite center
+by faithfulness, hence generate its character
+group by finite abelian duality. There are only
+finitely many choices needed, all of bounded degree.
+Use the trivial representation for a trivial component.
+
+For a spatial configuration let $W_i$ be the
+unnormalized trace of the holonomy in $\rho_i$ around
+the straight cycle in direction $i$ through the
+origin. Choose the three characters so that
+$f=W_1 W_2 W_3$ carries $\chi$, reversing characters
+if needed for the translation convention. The
+three cycles have disjoint link sets. Extend $f$
+by using the same products of the polynomial
+matrix entries at the links. We have
+\begin{equation}\label{eq:cost}
+       \norm f_\infty\le C,\qquad
+       \sup_x r_f(x)\le C\big(e^{C L/\beta}-1\big)
+\end{equation}
+on group fields.
+Indeed an undifferentiated link factor has operator
+norm one. At each differentiated link all derivatives
+are bounded by fixed constants and vanish above a
+fixed order. For a multi-index meeting $k$ links
+the trace products have derivative bounded by
+$C C_1^k$, including at repeated derivatives of
+any one link. There are at most $C_2^k$ choices
+of nonzero local multi-indices on the specified
+links. Summing \eqref{eq:r} over nonempty subsets
+of the $3L$ links gives at most
+$C[(1+C_3/\beta)^{3L}-1]$.
+
+\subsection{A lower bound at time zero}
+
+We claim
+\begin{equation}\label{eq:S}
+        S_0\ge |Z(G)|^{-3} Z(t).
+\end{equation}
+First average the kernel of $K^t$ over seams in the
+trace with $|f|^2$. Every term is nonnegative,
+so we may retain just the identity seam term.
+It suffices to prove
+\[
+                    \E\prod_{i=1}^3 |W_i|^2\ge1
+\]
+under the ordinary periodic four-dimensional Wilson
+measure. A single factor can be dropped in turn
+without decreasing the lower bound.
+
+To see this for axis $i$, take that direction as
+transfer time. The other factors form a nonnegative
+multiplier $D$ on the layer at coordinate $i=0$.
+The factor $|W_i|^2$ is the character of the winding
+product for $\sigma=\rho_i\otimes\bar\rho_i$. This
+representation contains a trivial summand given by
+the identity matrix and has an invariant orthogonal
+complement. The contribution from that complement
+is nonnegative, as follows.
+
+Write $B_i$ for the unprojected transfer in this
+direction, $R(g)$ for the site gauge action on
+functions on a layer, and $x_0$ for the intersection
+of the line with the layer. We use
+$(R(g)\psi)(X)=\psi(g^{-1}\cdot X)$, so that
+$(B_i R(g))(X,Y)=B_i(X,g\cdot Y)$. In particular
+$R$ is a representation in the displayed order.
+For a unitary summand
+$\tau$ use the orthogonal projection
+\[
+       P_\tau=\int R(g)\otimes\tau(g_{x_0})\,\dd g
+\]
+on the layer space tensored with the representation
+space. Integration over all links parallel to axis
+$i$ gives the trace with insertion of the summand
+character as
+\[
+       \Tr\big[(D\otimes I)
+           \big((B_i\otimes I)P_\tau\big)^L\big],
+\]
+up to the common positive normalization. Indeed on
+expanding the projections, the on-site gauge factors
+are the time links and matrix multiplication traces
+their ordered product along the line. The dual
+representation can be used if the line orientation
+is reversed. Since $B_i\otimes I$ commutes with the
+projection, its projected power is positive. The
+trace against $D\otimes I\ge0$ is nonnegative.
+The trivial summand gives precisely the integral with
+the factor removed. Repeating this for the remaining
+axes proves \eqref{eq:S}. The argument does not
+require even periods.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Use \eqref{eq:cost} and \eqref{eq:S} to obtain
+\[
+     1+D_f/S_0\le 1+C(e^{CL/\beta}-1)
+                              \le e^{C'L/\beta}.
+\]
+Apply \eqref{eq:gibbs} and take the indicated
+$t$-th root limit.
+\end{proof}
+
+\newpage
+\section{Consequences for energies and counts}
+
+\subsection{A spectral moment with both signs}
+
+There is additional information in the first term
+of the block estimate. In the setting of Section 3,
+put $\delta_{ij}=\log(a_i/b_j)$. Then
+\begin{align}
+     \sum_{i,j} w_{ij}\,2\sinh\delta_{ij}
+                        &\le D_f,                       \label{eq:sinh}\\
+     \sum_{i,j} w_{ij}\delta_{ij}^2
+          +\iint A(y,x)B(x,y)|f(x)-f(y)|^2\,\dd x\,\dd y
+                        &\le D_f .                        \label{eq:sq}
+\end{align}
+Indeed choose $u_i$ real, since the trivial sector
+is real. Complex conjugation sends $v_j$ to an
+eigenbasis in the inverse character with the same
+eigenvalues. Expanding $F^*u_i$ in that basis gives
+\[
+      \Tr(A F B F^*)=\sum_{i,j} w_{ij} e^{-\delta_{ij}} .
+\]
+Thus \eqref{eq:inverse} before estimating this trace
+gives \eqref{eq:sinh}. Subtracting twice the difference
+$S_0-\Tr(A F B F^*)$ from the left side of
+\eqref{eq:sinh} leaves a sum with multiplier
+$2\cosh\delta_{ij}-2\ge\delta_{ij}^2$.
+That twice-difference is precisely the integral in
+\eqref{eq:sq}. It is nonnegative since we used the
+trivial sector on the input.
+
+Let $\Omega$ be the positive unit vacuum and let
+$E_j=\log(\lambda/b_j)$. Applying \eqref{eq:inverse}
+to $\Omega$ alone and the same conjugation calculation
+gives
+\begin{equation}\label{eq:vacmoment}
+       \sum_j |\langle v_j,F\Omega\rangle|^2\,2\sinh E_j
+                         \le \int r_f(x)|\Omega(x)|^2\,\dd x.
+\end{equation}
+For the remainder use
+$|\langle\Omega,R_f\Omega\rangle|\le
+\lambda\int r_f|\Omega|^2$ by symmetry and
+$B\Omega=\lambda\Omega$. Here every $E_j$ is
+nonnegative. The weight controls both the first
+energy moment and an exponential tail.
+For polynomials on disjoint link sets, the positive
+order derivative terms in $r_f$ for a sum have no
+cross terms. For example, for $m_0$ disjoint
+translates of a winding character of length $L$,
+the arithmetic mean has right side in
+\eqref{eq:vacmoment} at most
+$C(e^{CL/\beta}-1)/m_0$. The norm of the averaged
+state must be controlled separately before using
+this in a Rayleigh quotient.
+
+For the product of the three unaveraged winding
+characters of Section 4, \eqref{eq:sq} gives a
+comparison of energy windows. Write
+$E_i^0=\log(\lambda/a_i)$ and use $\eta>0$.
+For an interval $I$ and its $\eta$-neighborhood
+$I^\eta$,
+\[
+ \sum_{E_j\in I^\eta} b_j^t
+ \ \ge\ \frac{e^{-t\eta}}{\norm f_\infty^2}
+     \left(\sum_{E_i^0\in I} a_i^t\norm{F u_i}^2
+                  -\frac{D_f}{\eta^2}\right)_+ .
+\]
+Indeed pairs at distance at least $\eta$ cost at most
+$D_f/\eta^2$ in the weighted sum. For the remaining
+pairs use $b_j^t\ge e^{-t\eta}a_i^t$ and sum over
+the input indices by Bessel's inequality. This
+retains a lower bound when the interval captures
+a substantial part of $S_0$ and $L/\beta$ is
+sufficiently small compared with $\eta^2$. The
+input mass is weighted by $\norm{F u_i}^2$ and the
+estimate makes no assertion about each individual
+level.
+
+\subsection{Common volume conditions}
+
+For $V=L^3$, let $Y_\chi(t)=\log(Z_\chi(t)/\lambda^t)$
+and let $\mathcal N_\chi(E)$ count $E_j<E$ with
+multiplicity. Write $a_d=\pi^2\dim G/45$.
+
+\begin{corollary}
+For every electric character we have
+\begin{align}
+ \frac{t^3}V Y_\chi(t)&\longrightarrow a_d
+    &&(t\to\infty,\ t^4=o(\beta),\ t\log\beta=o(L)),       \label{eq:joint}\\
+ \frac{\log\mathcal N_\chi(eV)}{V e^{3/4}}
+       &\longrightarrow \tfrac43(3a_d)^{1/4}
+    &&(e\downarrow0,\ \beta e\to\infty,\
+                              e^{-1/4}\log\beta=o(L)).
+                                                              \label{eq:count}
+\end{align}
+\end{corollary}
+
+\begin{proof}
+The full trace obeys \eqref{eq:joint} by
+\cite[Corollary 7.1]{pinnedbulk}. For the change of
+sector \eqref{eq:tr} gives an error at most
+$C(t^3/L^3+t^4/(\beta L^2))$ in \eqref{eq:joint},
+which tends to zero. For \eqref{eq:count} the tilt
+argument of \cite[Corollary 7.2]{pinnedbulk} needs
+the trace estimate for integer periods asymptotic
+to any fixed positive multiple of $(3a_d/e)^{1/4}$.
+They all satisfy \eqref{eq:joint} under the conditions
+of \eqref{eq:count}. Thus both the upper estimate
+by the exponential moment and the lower estimate
+by concentration apply in every sector.
+\end{proof}
+
+\paragraph{Scope and tests.}
+The tests in \path{checks/kernelgram/} compare
+differentiated feature vectors with finite block
+matrices and exercise the inverse moment and Jensen
+steps. In a complex example deleting the remainder,
+conjugating the wrong factor or keeping just first
+derivatives breaks block positivity. The tests do
+not certify the interacting limit. None of the
+comparisons supplies the required lower bound on
+positive energies in the four-dimensional continuum
+theory.
+
+\begin{thebibliography}{9}
+\bibitem{pinnedbulk}
+\emph{Sparse gauge fixing and the bulk Wilson pressure},
+companion draft, \path{papers/pinnedbulk.pdf}.
+\bibitem{jointflux}
+\emph{Electric flux splitting in a joint limit on growing
+Wilson cubes}, companion draft, \path{papers/jointflux.pdf}.
+\end{thebibliography}
+\end{document}
