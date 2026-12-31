@@ -1,0 +1,529 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lgen}{\mathcal L}
+\newcommand{\ex}[1]{\langle #1\rangle}
+\newcommand{\HS}{\mathcal S_2}
+\numberwithin{equation}{section}
+\newcommand{\Zz}{\mathbb Z}
+\newcommand{\cg}{\mathcal C_G}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ob}{\bar\omega}
+\newcommand{\ph}{\Phi}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+
+\notetitle{Wilson traces on rectangular tori of arbitrary shape}{Wilson traces on rectangular tori}
+\begin{abstract}
+We extend a fixed-shape calculation of the four-dimensional
+Wilson partition function to all aspect ratios. The shortest
+period $\ell$ tends to infinity with $\ell^4=o(\beta)$.
+The error in the logarithm is $o(N/\ell^4)$ on $N$ sites.
+Two finite boxes and an upper bound on the largest
+transfer eigenvalue control the extrapolation to longer periods. The same
+argument gives limits with one, two or three finite
+periods relative to $\ell$. For a spatial volume $V$
+with all sides large compared with the time period $t$,
+we obtain the leading log trace and log count in each
+electric sector after retaining an explicit offset. The
+offset need not be small even compared with $V/t^3$.
+We also give the counting formula when some spatial
+sides stay comparable to $t$. All results depend on
+the companion estimates specified below.
+\end{abstract}
+
+\section{The error measured in units of the shortest period}
+
+Use a fixed nontrivial compact connected semisimple
+matrix group $G\subset U(m)$, $d=\dim G$, Haar
+probability and the conventions of \cite{shape}.
+Write $u$ for the number of simple ideals isomorphic
+to $\mathfrak{su}(2)$ and put
+\[
+ D_\beta=\beta^{d/2}(\log\beta)^u,\qquad
+             c_\beta=\log(\cg D_\beta).
+\]
+Here $\cg>0$ is the group constant defined in
+\cite[Section 1]{shape}. In particular the matrix
+norm is $|X|^2=\Tr(X^*X)/m$. For a periodic
+four-dimensional rectangle with integer periods
+$L_i\ge3$, set
+\begin{align*}
+ v(g)&=\tfrac12|g-I|^2,\qquad
+ I_\beta=\int_G e^{-\beta v(g)}\,\dd g,\qquad
+ Z=\int e^{-\beta\sum_f v(U_f)}\,\dd U,\\
+ N&=\prod_i L_i,\qquad \ell=\min_i L_i,\qquad
+ F=\log(Z/I_\beta^{3N}),\qquad p=F/N.
+\end{align*}
+There is one term per positive face and no twist.
+Let $\Delta$ be the scalar nearest-neighbor positive
+Laplacian on this torus. Its primed determinant
+omits the single zero mode.
+
+\begin{theorem}\label{th:main}
+Uniformly for all shapes, as $\ell\to\infty$ and
+$\ell^4/\beta\to0$,
+\begin{equation}\label{eq:main}
+ F=c_\beta+\tfrac d2\log N-d\log\det{}'\Delta
+                                    +o(N/\ell^4).
+\end{equation}
+\end{theorem}
+
+There is no condition on $N/\beta$ or on the largest
+period. At bounded aspect ratio the error goes to zero.
+At diverging aspect ratio the conclusion concerns log
+partition functions on the displayed scale. In
+particular it does not give a relative asymptotic
+for $Z$ in general.
+
+We use two inputs with bounded aspect ratios throughout.
+The first is Theorem 1.1 of \cite{shape}, which gives
+\eqref{eq:main} with error $o(1)$ in that case.
+The second is the upper estimate (7.4) of
+\cite{window}. In any direction as transfer time, let
+$K$ be the positive physical transfer with kinetic
+normalization $I_\beta$ per spatial link and write
+$\lambda=\norm K$. Thus $\Tr K^n=\exp F$ for time
+period $n$. For the other three lengths $b_i$, with
+grid $k_i=2\pi j_i/b_i$ and centered indices, define
+\[
+ \omega(k)=2\operatorname{arsinh}
+     \sqrt{\textstyle\sum_{i=1}^3\sin^2(k_i/2)},\qquad
+ \ob=\int_{[-\pi,\pi]^3}\omega(k)\frac{\dd^3k}{(2\pi)^3}.
+\]
+If $r=\min b_i\to\infty$, $r^4=o(\beta)$ and
+$\max b_i/r$ is bounded, that estimate gives
+\begin{equation}\label{eq:in}
+       \limsup r\left(\log\lambda+d\sum_k\omega(k)\right)\le0.
+\end{equation}
+The lower estimate and removal of this shape
+restriction will follow below. The two inputs are
+research claims in the cited drafts. We use neither
+a uniform covering by their charts on long tori
+nor an exchange of a large-time limit with their
+fixed-shape asymptotics.
+
+\section{Extrapolating a common additive term}
+
+Vary $1\le q\le3$ periods $X=(X_1,\ldots,X_q)$,
+keeping the others fixed. Allow infinite periods
+by limits of $p$. For $b>0$ and constants $c,w$ put
+\[
+               U(X)=b^4\left(p+w-\frac cN\right)
+\]
+with $c/N=0$ at any infinite period. Constants
+may depend on $\beta$ and the fixed periods. They must
+be the same at all the points under comparison.
+
+\begin{lemma}\label{le:box}
+For an integer $R\ge3$, write $\mathbf R=(R,\ldots,R)$ and set
+\[
+ M=\max\{U(\mathbf R),\,U(\infty,R,\ldots,R)\}.
+\]
+For all $X_i\ge R$ we have $U(X)\le M$. For all
+$X_i\ge2R$, including infinite lengths, we have
+\begin{equation}\label{eq:box}
+  0\le M-U(X)\le
+     2^q\prod_{i=1}^q(1-R/X_i)\,
+                    \big[M-U(2\mathbf R)\big].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First $p$ is nonincreasing in each period $n$
+since $(\Tr K^n)^{1/n}$ is. This proves existence
+of the infinite endpoints, including joint limits
+independent of order since the action per site is
+bounded at fixed $\beta$. For fixed other periods
+$\log\Tr K^n$ is convex by H\"older. Dividing by $n$
+makes it convex as a function of $1/n$ in the sense
+of chord inequalities at admissible lengths.
+Indeed if $1/n=\theta/n_1+(1-\theta)/n_2$ then
+$n$ is a convex combination of $n_1,n_2$ with
+weights $\theta n/n_1,(1-\theta)n/n_2$.
+Thus $U$ also has this convexity since the subtraction
+is affine in $1/n$. The inequalities persist at
+infinite endpoints by taking limits.
+
+Interpolate successively between $R$ and infinity
+in each variable. Every corner with an infinite
+period has value at most $U(\infty,R,\ldots,R)$
+by monotonicity of $p$ and permutation symmetry.
+This proves the upper bound even if $U$ itself
+fails to be monotone. In a single variable $X_i=x$
+with $x\ge2R$, interpolate the value at $2R$ between
+$R$ and $x$. Rearranging gives
+\[
+ U(x)\ge2(1-R/x)U(2R)-(1-2R/x)U(R).
+\]
+Subtract from $M$ and use $M-U(R)\ge0$ with the
+other lengths held fixed. Applying the resulting
+one-variable inequality $q$ times proves
+\eqref{eq:box}.
+\end{proof}
+
+In particular one needs estimates at two configurations
+of the finite lengths and an upper bound at one
+infinite endpoint. There are no mixed evaluations
+at both $R$ and $2R$ in the error. Subtracting
+$c_\beta$ before extrapolation will remove a
+restriction involving $\log\beta$.
+
+\section{The scalar comparison}
+
+With periods $(b_1,b_2,b_3,n)$ one has
+\begin{equation}\label{eq:det}
+ \log\det{}'\Delta=n\sum_k\omega(k)+2\log n
+                  +2\sum_{k\ne0}\log(1-e^{-n\omega(k)}).
+\end{equation}
+For each nonzero spatial momentum the product of
+$2\cosh\omega(k)-2\cos(2\pi j/n)$ is
+$e^{n\omega(k)}(1-e^{-n\omega(k)})^2$ by the
+roots of unity. At zero momentum the product with
+zero omitted is $n^2$. If all $b_i\le2n$, the last
+sum in \eqref{eq:det} is $O(1)$ by
+$n\omega(k)\ge c|j|$ off zero, for the centered
+spatial index $j$.
+
+Use the absolutely summable Fourier formula
+of \cite[Section 6]{vacuum}, as in \cite[Eq.~(6.1)]{bulk}.
+Writing $V=b_1b_2b_3$ gives
+\begin{equation}\label{eq:alias}
+ -\frac dV\sum_k\omega(k)+d\ob=
+   \frac d{\pi^2}\sum_{j\in\Zz^3\setminus\{0\}}
+          \left(\sum_i b_i^2 j_i^2\right)^{-2}
+                              +O((\min b_i)^{-6}).
+\end{equation}
+The remainder follows by summing the order-six
+Fourier error over nonzero multiples of the periods.
+
+Let $k$ of the four lengths be designated short,
+$1\le k\le3$, with $q=4-k$ remaining. Use $s_i$
+for the short lengths, $\ell=\min s_i$, and write
+\[
+   P(s)=\frac d{\pi^2}
+        \sum_{j\in\Zz^k\setminus\{0\}}
+                    \left(\sum_{i=1}^k(s_i/\ell)^2j_i^2\right)^{-2}.
+\]
+When a long direction is chosen for $n$ and the
+other long lengths are at least $A\ell$, $A\ge1$,
+the right side of \eqref{eq:alias} times $\ell^4$
+is $P(s)+O(A^{-q}+\ell^{-2})$. Indeed for a
+nonzero long index $v\in\Zz^{3-k}$ the remaining
+sum is bounded by
+\[
+     \sum_{j\in\Zz^k}(|j|^2+A^2|v|^2)^{-2}
+                      \le C(A|v|)^{k-4}
+\]
+by shells. This is summable in $v$ since $4-k>3-k$.
+If $k=3$ there is no such error.
+
+\subsection{Uniform control of the long periods}
+
+Take an integer $A\ge2$, $R=A\ell$, keep
+$\ell\le s_i\le2R$ and take the $q$ other periods
+$X_i\ge2R$, possibly infinite. Put
+\[
+  U(X)=\ell^4\left(p+d\ob-\frac{c_\beta}N\right).
+\]
+Use $o_A(1)$ for a term vanishing as $\ell\to\infty$
+and $\ell^4/\beta\to0$ for each fixed $A$,
+uniformly under the stated length restrictions.
+We claim
+\begin{equation}\label{eq:u}
+             U(X)=P(s)+O\big(A^{-q}\log(2A)\big)+o_A(1)
+\end{equation}
+with the big $O$ constant independent of $A$.
+At the two configurations $\mathbf R$ and $2\mathbf R$,
+use the first input and \eqref{eq:det} with one of
+the $q$ equal lengths as $n$. In $F-c_\beta$ the
+part left after $-dn\sum\omega$ is
+\[
+          \tfrac d2\log(N/n^4)+O(1)+o_A(1)
+                                  =O(\log(2A))+o_A(1).
+\]
+Here $N/\ell^4\ge A^q$. Applying \eqref{eq:alias}
+gives the claimed accuracy at both configurations.
+At $(\infty,R,\ldots,R)$ the pressure is
+$\log\lambda/V$. Apply \eqref{eq:in} and
+\eqref{eq:alias} for the three remaining periods,
+all in $[\ell,2R]$. This gives an upper bound
+$P(s)+O(A^{-q})+o_A(1)$. Lemma~\ref{le:box}
+now gives \eqref{eq:u}.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Designate all periods at least $2A\ell$ as long.
+If none qualify the fixed-shape input applies.
+Otherwise compare \eqref{eq:u} with the same
+normalized quantity computed from the proposed
+right side of \eqref{eq:main} without its error.
+Take the longest period as $n$ in \eqref{eq:det}.
+If $B=n/\ell\ge2A$, the log term obeys
+$|\log(N/n^4)|\le3\log B$ and $N/\ell^4\ge B$.
+The scalar formula thus gives $P(s)$ with error
+$O(\ell^{-2}+A^{-q}+\log(2A)/A)$ uniformly.
+After the upper limit at fixed $A$, the difference
+is at most $C\log(2A)/A$. Let $A\to\infty$.
+\end{proof}
+
+\section{Vacuum subtraction and charge projections}
+
+Write $p_0(b)=V^{-1}\log\lambda$ and
+$p_*=\inf p$ at fixed $\beta$. When an infinite
+period is indicated on $p$, the other three lengths
+can be arbitrary. Sending $n\to\infty$ at fixed
+$b$ and $\beta$ in the uniform bound of
+Theorem~\ref{th:main}, using \eqref{eq:det}, gives
+\begin{equation}\label{eq:vac}
+        \log\lambda=-d\sum_k\omega(k)+o(V/r^4)
+             \qquad(r=\min b_i\to\infty,\ r^4=o(\beta)).
+\end{equation}
+Indeed take $n\ge r$, divide by $n$ and use the
+common error coefficient depending only on $r,\beta$.
+This includes the lower bound complementary to
+\eqref{eq:in}. Another consequence of \eqref{eq:u}
+is that if $s_i/\ell\to\alpha_i<\infty$ on $k$
+axes including a shortest one, and the other lengths
+divided by $\ell$ go to infinity, then
+\begin{equation}\label{eq:short}
+ \ell^4\left(p+d\ob-\frac{c_\beta}N\right)
+   \ \longrightarrow\
+ \frac d{\pi^2}\sum_{j\in\Zz^k\setminus\{0\}}
+                    \left(\sum_{i=1}^k\alpha_i^2j_i^2\right)^{-2}.
+\end{equation}
+Here $1\le k\le3$ and actual infinite periods are
+allowed. Use any fixed large $A$ first, then send
+$A$ to infinity. The series converges by comparison
+with the inverse fourth powers.
+
+Now distinguish a time length $t$ and spatial
+lengths $b$, so $\ell=\min(t,r)$. On the full
+physical space set $Y(t)=\log\Tr(K/\lambda)^t$.
+For a character $\chi$ of $Z(G)^3$ acting on the
+spatial seams let $Y_\chi(t)$ be the log of this
+trace restricted to that sector. Always divide by
+the full vacuum eigenvalue.
+
+\begin{corollary}\label{co:tr}
+Under the hypotheses of Theorem~\ref{th:main},
+\begin{align}
+ Y_\chi(t)={}&c_\beta-3\log|Z(G)|+\tfrac d2\log(V/t^3)
+       \nonumber\\
+   &\quad -2d\sum_{k\ne0}\log(1-e^{-t\omega(k)})
+                               +o(tV/\ell^4).          \label{eq:tr}
+\end{align}
+For $Y$ omit $-3\log|Z(G)|$. At diverging aspect
+ratio the precision need not resolve this constant.
+\end{corollary}
+
+\begin{proof}
+We need
+\[
+ p_0(b)+\frac dV\sum_k\omega(k)=o(\ell^{-4}).
+\]
+If $r/\ell$ stays bounded use \eqref{eq:vac}. If
+$r/\ell\to\infty$, use \eqref{eq:alias} and
+$|p_0(b)+d\ob|\le C(r^{-4}+\beta^{-1})$
+from \cite[Eq.~(6.3)]{bulk}. This last argument
+uses the bulk lower bound in that paper, an additional
+input when the spatial lengths are all much longer
+than $t$. The two cases suffice by subsequences.
+Subtract $t\log\lambda$ in \eqref{eq:main} and use
+\eqref{eq:det}.
+
+At bounded aspect ratio, each nonidentity insertion
+of a center translation in the trace gives a
+nontrivial temporal twist. Its ratio to the
+untwisted trace tends to zero by
+\cite[Theorem 1.1]{shape}. The character projection
+gives the stated constant. At diverging aspect
+ratio use the bound
+\[
+             0\le Y(t)-Y_\chi(t)
+                      \le C(1+t(b_1+b_2+b_3)/\beta).
+\]
+For clarity, Theorem 1.1 of \cite{gram} states this
+for a cube. In its Section 4 use the three straight
+winding lines of lengths $b_i$. Their disjoint
+link sets have total size $\sum b_i$ in the derivative
+sum, replacing $3L$. The positive projected transfer
+used to drop the $i$-th factor in the equal-time
+lower bound is raised to power $b_i$. The other
+two lines still lie in its initial slice. All
+kernel and spectral estimates there are independent
+of these lengths. This proves the displayed bound
+for rectangles. Now $\ell^4/(tV)\to0$, and the
+second term after division by $tV/\ell^4$ is
+at most $3C\ell^4/(\beta r^2)=o(1)$.
+\end{proof}
+
+\section{Counting with one or more long spatial directions}
+
+Let $T\to\infty$ be a reference scale with
+$T^4/\beta\to0$. Suppose $b_i/T\to\alpha_i>0$
+for $1\le i\le j$ and $b_i/T\to\infty$ for the
+other spatial directions, where $0\le j\le2$.
+All lengths are finite before taking this limit.
+Set $S=V/T^3\to\infty$. Define for $\sigma>0$
+\begin{equation}\label{eq:phi}
+ \Phi(\sigma)=\frac{d\sigma}{\pi^2}
+    \sum_{n\in\Zz\setminus\{0\},\,m\in\Zz^j}
+       \left(\sigma^2 n^2+\sum_{i=1}^j\alpha_i^2 m_i^2\right)^{-2}.
+\end{equation}
+When $j=0$ the inner sum in the denominator is zero
+and the spatial index has a single value. For the
+positive eigenvalues $\lambda_i$ let
+$E_i=\log(\lambda/\lambda_i)$ and let $\NN_\chi(E)$
+count the $E_i<E$ in sector $\chi$ with multiplicity.
+
+\begin{theorem}\label{th:count}
+For integer periods $t$ with $t/T\to\sigma>0$ and every $e>0$,
+\begin{align}
+    \frac{Y_\chi(t)-c_\beta}{S}&\longrightarrow\Phi(\sigma),
+                                                     \label{eq:phiY}\\
+    \frac{\log\NN_\chi(e V/T^4)-c_\beta}{S}
+             &\longrightarrow
+       H(e)=\inf_{\sigma>0}\{\Phi(\sigma)+\sigma e\}. \label{eq:micro}
+\end{align}
+Both assertions also hold for the full space.
+The second holds with the same limit if one counts
+only $e' V/T^4<E_i<e V/T^4$ for any fixed
+$0\le e'<e$.
+\end{theorem}
+
+\begin{proof}
+Apply \eqref{eq:short} with finite ratios for time
+and the $j$ spatial directions, converting from the
+shortest length to $T$ by homogeneity. Order the
+finite lengths as needed, or pass to a subsequence
+with a common shortest axis. In $T^4(p_0+d\ob)$,
+when $j\ge1$ use \eqref{eq:short} with time
+infinite. This removes exactly the terms with
+$n=0$ from the sum over nonzero indices.
+If $j=0$, $T^4(p_0+d\ob)\to0$ by the bulk and
+rectangle estimate used in Corollary~\ref{co:tr}.
+Multiply the remaining sum by $t/T$, since
+$Y=F-tVp_0$. The cost of changing sector is $o(S)$
+by the same corollary. This proves \eqref{eq:phiY}.
+
+The series \eqref{eq:phi} is real analytic by local
+normal convergence also for complex $\sigma$ near
+any positive real value, using $j+1\le3$. The
+function is convex by \eqref{eq:phiY}, since log
+traces are convex in the time length. For example
+use the chord inequalities at the nearest integers
+to three fixed positive multiples of $T$. The
+$n$-axis gives $\Phi(\sigma)\ge a_d/\sigma^3$,
+$a_d=\pi^2 d/45$, and summing spatial shells first
+gives $\Phi(\sigma)=O(\sigma^{j-3})$ at infinity.
+Consequently it is strictly convex, since an affine
+interval would force affinity everywhere. Thus
+$-\Phi'$ decreases continuously from infinity
+to zero. For every $e>0$ the minimizer is the
+unique root of $-\Phi'(\sigma)=e$ and $H$ is
+continuous there.
+
+The exponential moment gives
+$\log\NN_\chi(eV/T^4)\le Y_\chi(t)+(t/T)e S$.
+Conversely fix $e'<z<e$, take $\sigma$ solving
+$-\Phi'(\sigma)=z$, and take $t$ nearest $\sigma T$.
+On the levels with probabilities proportional to
+$e^{-t E_i}$ write $X_i=T E_i/S$. For an integer
+$h$ nearest $vT$, $0<v<\sigma$,
+\[
+   S^{-1}\log\E_t \exp(\pm h E_i)
+      \ \longrightarrow\ \Phi(\sigma\mp v)-\Phi(\sigma).
+\]
+The possibly large offset cancels. By exponential
+Markov in both directions, for any small $\delta>0$,
+\[
+       \Pr_t(|X_i-z|\ge\delta)\le 2e^{-c_\delta S}
+\]
+for large $T$. Indeed choose $v$ small enough that
+the tangent approximation has error less than
+$v\delta/2$. With $[z-\delta,z+\delta]\subset(e',e)$
+this gives the lower limit for the centered log count
+divided by $S$ of at least $\Phi(\sigma)+\sigma(z-\delta)$.
+Let $\delta\downarrow0$ and $z\uparrow e$. This
+proves both counting assertions.
+\end{proof}
+
+\subsection{The three large spatial directions}
+
+For $j=0$ the axis sum and its minimum give
+\[
+ \Phi(\sigma)=a_d\sigma^{-3},\qquad
+ H(e)=\tfrac43(3a_d)^{1/4}e^{3/4}.
+\]
+In particular if $t\to\infty$, $t^4=o(\beta)$ and
+$t=o(\min b_i)$, then
+\[
+        Y_\chi(t)=\log D_\beta+(a_d+o(1))V/t^3.
+\]
+For energy density $\epsilon\downarrow0$ with
+$\beta\epsilon\to\infty$ and
+$\epsilon^{-1/4}=o(\min b_i)$, take $T=\epsilon^{-1/4}$
+and $e=1$ to get
+\[
+  \log\NN_\chi(\epsilon V)=\log D_\beta+
+       \big(\tfrac43(3a_d)^{1/4}+o(1)\big)V\epsilon^{3/4}.
+\]
+The unshifted ratios have the same limits exactly
+when $\log\beta=o(V/t^3)$ and
+$\log\beta=o(V\epsilon^{3/4})$, respectively,
+within the stated regimes. For instance on cubes
+with $b_i/t\sim(\log\beta)^{1/3}$ the unshifted
+thermal coefficient is $a_d+d/2$. This explains
+why one cannot simply delete the volume restriction
+in the unshifted results of \cite{bulk,gram}.
+
+\paragraph{What is verified.}
+The independent finite model in \path{checks/allshapes/}
+has a global color and chains in four directions. It
+tests the reciprocal-length inequalities including
+the infinite endpoints. For a large subtraction
+monotonicity fails. With a large addition, dropping
+the factor two in one direction fails. Scalar checks
+also compare \eqref{eq:det} along all choices of
+the time axis. These tests do not establish the
+Wilson inputs in Section 1 or the nonlinear estimates
+in the companion papers.
+
+\paragraph{Physical scale.}
+For logarithmic tuning $\beta=O(\log(1/a))$ at
+mesh $a$, the scale $T$ of Theorem~\ref{th:count}
+obeys $aT\to0$. Sending some aspect ratios to
+infinity does not make this a bound on low physical
+masses. Counts and the logarithm of a trace at this
+precision also need not detect a single exceptional
+low eigenvalue.
+
+\begin{thebibliography}{9}
+\bibitem{shape}
+\emph{Wilson partition functions and spectral counts
+at fixed aspect ratio}, companion draft,
+\path{papers/shapetrace.pdf}.
+\bibitem{window}
+\emph{Locating the Wilson vacuum with two spatial cuts},
+companion draft, \path{papers/vacuumwindow.pdf}.
+\bibitem{vacuum}
+\emph{The Wilson vacuum energy and the cost of doubling
+a spatial cube}, companion draft, \path{papers/vacuum.pdf}.
+\bibitem{bulk}
+\emph{Sparse gauge fixing and the bulk Wilson pressure},
+companion draft, \path{papers/pinnedbulk.pdf}.
+\bibitem{gram}
+\emph{Electric traces from a differentiated Wilson kernel},
+companion draft, \path{papers/kernelgram.pdf}.
+\end{thebibliography}
+\end{document}
