@@ -1,0 +1,585 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lgen}{\mathcal L}
+\newcommand{\ex}[1]{\langle #1\rangle}
+\newcommand{\HS}{\mathcal S_2}
+\numberwithin{equation}{section}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\om}{\Omega}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\dom}{\operatorname{Dom}}
+\newcommand{\lp}{\log^+}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+
+\notetitle{A logarithmic growth condition for the local translation identity}{Logarithmic growth and the stress tensor}
+\begin{abstract}
+We propose a gap test for a relativistic theory with
+a conserved stress tensor and local translation identities.
+It uses a weighted sum of logarithms of energy-truncated
+operator norms. The polynomial estimate for a rescaled
+stress tensor may have arbitrarily large constants
+outside the range of interest. A compactly supported
+convolution controls large transfers in the locality
+argument, and high powers of a shifted generator control
+large external energies. In particular, along any sequence
+of large times, a double-logarithmic improvement of the
+inverse fourth power in the norm of a Euclidean insertion
+would suffice. This is a norm over states, not a vacuum
+two-point bound. We do not prove such smallness for
+Yang--Mills theory.
+\end{abstract}
+
+\section{A criterion at one energy}
+
+Use the hypotheses and point-form conventions of
+\cite[Sections 1 and 2]{ward}. In brief, in a
+Poincar\'e covariant Wightman theory in four spacetime
+dimensions, let $H,\PP$ generate translations with
+$H\ge|\PP|$, $\ker H=\mathbb C\om$, and cyclic
+compactly smeared field words on $\om$. Let
+$T_{\mu\nu}$ be a real symmetric conserved local
+covariant stress tensor centered by its vacuum value.
+Put $P^H_u=\mathbf1_{[0,u]}(H)$ and
+\[
+ B_{\mu\nu}(u)=\norm{P^H_u T_{\mu\nu}(0)P^H_u},\qquad
+ B(u)=\max_{\mu,\nu}B_{\mu\nu}(u)\le C_0(1+u)^{q_0}.
+\]
+Take $q_0\ge0$. Assume compatible point forms agreeing with the
+fields on the word domain. Assume
+$\ii[T_{0\nu}(a\otimes c),F(z)]=\partial_\nu F(z)$
+locally on that domain, for every field including the
+stress tensor. Here $a$ is a real compact smooth time
+test of integral one and $c$ is a smooth spatial
+cutoff equal to one near the causal reach through
+its time support. We use
+$\partial_t T_{0\nu}=\sum_j\partial_j T_{j\nu}$.
+The gap is $m=\inf(\spec H\cap(0,\infty))$,
+with the empty infimum infinite.
+
+At energy $e>0$ write
+\begin{align*}
+ h&=H/e,\qquad p=\PP/e,\qquad
+ P_s=\mathbf1_{[0,s]}(h),\qquad
+ \TT_{\mu\nu}(z)=e^{-4}T_{\mu\nu}(z/e),\\
+ b(s)&=e^{-4}B(es),\qquad w(s)=\lp b(s),\qquad
+ L(w)=\sum_{j\ge0}2^{-j}w(2^j).
+\end{align*}
+Here $\lp x=\log\max(1,x)$. The rescaling preserves
+the translation identity. Nested compressions make $b$ and $w$ nondecreasing. The series converges
+at every fixed $e$ by the polynomial bound.
+
+\begin{theorem}\label{th:main}
+There are absolute constants $\eta,\epsilon>0$
+such that
+\begin{equation}\label{eq:test}
+          L(w)\le\eta,\quad b(1)\le\epsilon
+                        \quad\Longrightarrow\quad m\ge e/2 .
+\end{equation}
+In particular the constants need no uniform upper
+bound on $C_0,q_0$.
+\end{theorem}
+
+Fix units and let $I(t)=\exp(-tH)T_{00}(0)\exp(-tH)$.
+The unit energy blocks give boundedness for every
+$t>0$. Define $l_1(x)=\log(3+x)$ and
+$l_2(x)=1+\log l_1(x)$ for $x\ge0$.
+
+\begin{corollary}\label{co:gapless}
+There are numerical $c_1,c_2>0$ such that in a
+gapless sector
+\begin{align}
+  \liminf_{E\downarrow0}
+      \left(\frac{l_1(1/E)}E\right)^4 B_{00}(E)&\ge c_1,
+                                               \label{eq:compress}\\
+  \liminf_{t\to\infty}
+         (t\,l_2(t))^4\norm{I(t)}&\ge c_2 .      \label{eq:heat}
+\end{align}
+In a gapped sector both limits are zero.
+\end{corollary}
+
+The bounds improve the arbitrary power losses in
+\cite[Section 5]{ward} for sparse sequences. They do
+not reach the critical fourth power along arbitrary
+sequences. No effective numerical calibration of the
+constants is claimed.
+
+\begin{proof}[Derivation from Theorem~\ref{th:main}]
+By a fixed finite set of boosts there are numerical
+$\lambda,C_*\ge1$ such that
+\[
+ B(u)\le C_*B_{00}(\lambda u)
+          \le C_* \exp(2\lambda ut)\norm{I(t)} .
+\]
+Indeed squares of finitely many timelike unit vectors
+span the symmetric matrices, boosts enlarge the
+energy cutoff by bounded factors by the cone
+condition, and inverse heat factors are bounded on
+a cut. For $e\le1$ the initial polynomial bound gives
+\begin{equation}\label{eq:tail}
+ \sum_{2^j>R} 2^{-j}w(2^j)\le
+ \frac{C}{R}\big(1+\lp C_0+4\log(1/e)+q_0\log(2R)\big),
+                                    \qquad R\ge2.
+\end{equation}
+This follows by summing the geometric series and its
+first moment.
+
+Suppose $B_{00}(E)\le c_1(E/l_1(1/E))^4$ along
+a sequence tending to zero. Put $R=A l_1(1/E)$
+and $e=E/(\lambda R)$. Choose the numerical $A$
+so large that the upper limit of \eqref{eq:tail}
+is less than $\eta/2$. The terms involving $C_0,q_0$
+vanish for each fixed theory. For $s\le R$ we have
+$b(s)\le C_*c_1(\lambda A)^4$. Choose $c_1$ so
+small that this is below $\min(1,\epsilon)$.
+This implies a gap.
+
+For the heat norm suppose
+$\norm{I(t)}\le c_2(t l_2(t))^{-4}$ along
+$t\to\infty$. Take
+\[
+       R=l_1(t)^2,\qquad e=\frac{\delta}{t\,l_2(t)},
+                              \qquad 0<\delta\le1 .
+\]
+The right side of \eqref{eq:tail} tends to zero and
+\[
+ b(s)\le C_* c_2\delta^{-4}
+                   \exp(2\lambda\delta s/l_2(t)).
+\]
+Once the prefactor is at most one the sum in $L(w)$
+over $2^j\le R$ is at most
+$2\lambda\delta(1+\log_2 R)/l_2(t)$. Choose
+$\delta$ so this is below $\eta/2$, then $c_2$
+so that also $b(1)\le\epsilon$. Again this implies
+a gap. Conversely if $m>0$, $B_{00}(E)=0$ below
+$m$. In $I(t)$ factor out $I(1)$ for $t>1$ and
+split off the vacuum on each side. Its diagonal
+element vanishes and the other three terms have
+at least one exponentially decaying factor.
+\end{proof}
+
+\section{Compact time tests adapted to the norm bounds}
+
+We now prove Theorem~\ref{th:main}. The idea is to
+keep the identities of \cite{ward} with uniform
+constants even when no common rescaled polynomial
+bound is available. All the point-form and domain
+arguments for a \emph{single} rescaling still use
+its own polynomial bound.
+
+\begin{lemma}\label{le:filter}
+Given $a_0>0$, for $L(w)$ small enough there is
+an even probability $\nu$ supported in $[-a_0,a_0]$
+such that for $0\le r\le2$,
+\begin{equation}\label{eq:filter}
+   |\partial_\xi^r\widehat\nu(\xi)|
+           \le C_{a_0}\exp[-8w(16|\xi|)].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $\rho=0.85$. The absolute value of
+$\sin x/x$ for $|x|\ge1$ is at most $\rho$ by
+monotonicity up to $\pi$ and the reciprocal bound
+afterwards. Choose an integer $A$ with
+$A|\log\rho|\ge8$. For each $j\ge0$ take
+$n_j=\lfloor A w(2^{j+5})\rfloor$ copies of
+the uniform probability on $[-2^{-j},2^{-j}]$.
+Their convolution exists since the sum of support
+radii is bounded by
+\[
+         \sum_j n_j2^{-j}\le 32 A L(w)\le a_0 .
+\]
+For $2^k\le|\xi|<2^{k+1}$, $k\ge0$, the $k$-th
+group supplies a factor at most $\rho^{n_k}$.
+Up to two derivatives remove at most two of these
+factors. The sum of the norms of the differentiated
+products after dropping the undifferentiated
+factors is bounded by the corresponding power of
+the sum of radii. Thus the bound has factor
+$\rho^{A w(16|\xi|)-3}$. Apply this first to finite
+products containing the $k$-th group and pass to
+the limit by bounded support. For $|\xi|<1$ use
+$w(16)\le16L(w)$.
+\end{proof}
+
+Choose $a_0=1/64$. One may take $A=50$ and
+$\eta=1/(64\cdot32\cdot50)$ throughout. Use convolution with $\nu$
+on two fixed smooth compact time functions.
+Starting with a real even cutoff with values in $[0,1]$ equal
+to one on $[-1/4,1/4]$ and supported in
+$(-5/16,5/16)$, we get a cutoff $\theta$ equal
+to one on $[-1/5,1/5]$ and supported in $(-1/3,1/3)$.
+Starting with a nonnegative function of integral
+one supported in $(-1/2,1/2)$ we get $a$ of
+integral one supported in $(-1,1)$. All fixed
+smooth norms are bounded uniformly. Both
+$\widehat\theta,\widehat a$ and their first two
+derivatives are bounded for every $M$ by
+\[
+     C_M(1+|\xi|)^{-M}\exp[-8w(16|\xi|)] .
+\]
+
+\subsection{Energy transfer through these tests}
+
+Let $X_f(x)$ denote a component of $\TT$ at spatial
+point $x$ smeared with time test $f$, and $X_f(g)$
+its spatial smear. Work on the common smooth energy
+domain. As in \cite[Section 2]{ward}, the unit energy
+blocks of time smears are rapidly decreasing in
+the difference of the indices with polynomial
+growth in their sum, using the individual polynomial
+bound. Thus time smears preserve the domain. Local
+commutation and the translation identities extend
+from word vectors by graph density and smoothness
+in the spatial points.
+
+On energy blocks separated by a distance at least
+$u>0$ only transfer frequencies $|\omega|\ge u$
+are needed. Multiply the time Fourier transform by
+a smooth cutoff zero for $|\omega|\le u/2$ and
+one for $|\omega|\ge3u/4$, dilated from one fixed
+profile. By the spectral support rule this leaves
+the block unchanged. For a multiplier $m$, its
+inverse Fourier kernel has $L^1$ norm at most
+$C(\norm m_1+\norm{m''}_1)$ by two integrations
+by parts. This bounds the cost on the block relative
+to its unsmeared norm, since translations act
+unitarily on spectral intervals.
+
+We use two consequences, with constants independent
+of the chosen $\nu$. For $a_R(t)=R^{-1}a(t/R)$,
+$R\ge1$, $Ru\ge1$, the cost on such a block is at most
+\begin{equation}\label{eq:transfer}
+            C_M (Ru)^{-M}\exp[-8w(8Ru)] .
+\end{equation}
+Indeed in the multiplier variable $R\omega$ integrate
+the indicated derivative bounds outside $Ru/2$.
+The inverse kernel norm is invariant under dilation
+of the multiplier.
+
+Fix real even Schwartz $f$ with smooth Fourier
+transform supported in $[-\delta,\delta]$ and one
+near zero, where $\delta\le1/8$ will be a numerical
+constant. For $D\ge4$ put $f_D(t)=f(t)\theta(t/D)$.
+On blocks separated by $u\ge1$, the cost of $f_D$
+is at most
+\begin{equation}\label{eq:localize}
+               C_{M,f}(Du)^{-M}\exp[-8w(4Du)] .
+\end{equation}
+Indeed the Fourier transform is the convolution
+of $\widehat f$ with $D\widehat\theta(D\cdot)$
+up to a constant. For $|\omega|\ge u/2$ and
+$|v|\le\delta$ one has $|\omega-v|\ge u/4$.
+Integrate the estimates on the latter factor
+and its first two derivatives, absorbing powers
+of $D$ into the arbitrary decay in $Du$. The
+original $f$ has zero multiplier on those transfers.
+Also $\norm{f-f_D}_1\le C_{M,f} D^{-M}$ for every
+$M$ by the plateau of $\theta$.
+
+\section{Locality with a nonuniform high-energy bound}
+
+For components of the tensor at $x,y$, put
+$J(x,y)=[X_f(x),X_f(y)]$. For all $s\ge0$,
+\begin{equation}\label{eq:comm}
+ \norm{P_s J(x,y)P_s}\le
+     C_{M,f}\exp[2w(2s+2)](1+|x-y|)^{-M}.
+\end{equation}
+For $D=|x-y|\ge4$, the two $f_D$ smears commute
+by locality. Compare their product in either order
+with the original one. For intermediate energies
+at most $s+1$, the $L^1$ difference and the point
+bound give the required estimate. For intermediate
+energies in $(s+j,s+j+1]$, $j=1,2,\ldots$, use
+\eqref{eq:localize} with $u=j$. The original product
+has zero contribution here. The point factors
+cost at most $\exp[2w(s+j+1)]$. If $j\le s+1$
+this is bounded by the displayed allowance. If
+$j>s+1$ the Fourier decay absorbs it since
+$s+j+1\le2j$. The arbitrarily high inverse powers
+sum over $j$. For $D<4$ the frequency support
+of $f$ alone suffices.
+
+When the first component is $00$, the integrated
+commutator $\ii\int J(x,y)\,\dd^3x$ is the time
+derivative of the second field smeared by $f$, since
+$\int f=1$. This exact identity follows from the
+compact-test translation identity by Schwartz
+approximation as in \cite[Section 2]{ward}. In this
+passage one can use the individual polynomial
+bound. The uniform estimate \eqref{eq:comm} is
+needed only after the identity is obtained.
+
+Take a real Schwartz $g$ on space with Fourier
+support in $|k|\le R_g$ and let $g_\tau(x)=\tau^3g(\tau x)$,
+$0<\tau\le1$, $R_g\tau\le\delta$. For a large
+integer $N$ and $|v|\le1/2$ set
+\[
+ A=X_f^{00}(g_\tau),\quad K=N+h+v\cdot p,\quad
+ T=K/N,\quad C_1=\ii[A,K],\quad D_2=\ii[A,C_1].
+\]
+Here $T$ is the positive weight, distinct from the
+tensor $T_{\mu\nu}$. Conservation gives
+\[
+ C_1=\tau\sum_j\big(X_f^{0j}((\partial_j g)_\tau)
+                    -v_j X_f^{00}((\partial_j g)_\tau)\big).
+\]
+Consequently
+\begin{equation}\label{eq:double}
+    \norm{P_s D_2 P_s}
+      \le C_{f,g}\tau^5\exp[2w(2s+2)].
+\end{equation}
+In the integrated commutator replace $g_\tau(x)$
+by $g_\tau(y)$. The error uses \eqref{eq:comm}
+with $M=6$, the finite first spatial moment of
+$(1+|x|)^{-6}$, and $\tau\norm{\nabla g_\tau}_\infty
+=O(\tau^5)$. The remaining integral differentiates
+the second field in time. Conservation converts it
+to spatial derivatives, and integration by parts
+costs $\tau\norm{\nabla(g_\tau(\partial_j g)_\tau)}_1
+=O(\tau^5)$. The point bound is sufficient for
+this last term.
+
+\section{An energy weight with a movable origin}
+
+We prove that on every fixed $P_{s_0}$ one has
+\begin{equation}\label{eq:mom}
+       \norm{P_{s_0}[p_j,A]P_{s_0}}\le C_{s_0,f,g}\tau^{5/2}.
+\end{equation}
+The constants in this estimate must be uniform
+even though the integer $N$ used to prove it can
+depend on the individual theory and on $e$.
+
+First,
+\begin{equation}\label{eq:wd}
+    \norm{T^{-N}D_2 T^{-N}}\le C_{f,g}\tau^5
+\end{equation}
+for all sufficiently large $N$. To see this, sum
+the norms of the blocks of \eqref{eq:double} on
+unit $h$-intervals. Group the pairs by their larger
+index $l$ and keep just the weight there. Since
+$K\ge N+h/2$, the sum beyond $C_{f,g}\tau^5$ is
+bounded by
+\[
+  \sum_{l\ge0}(2l+1)\exp[2w(2l+4)]
+                         (1+l/(2N))^{-N}.
+\]
+For each fixed rescaling the numerator has polynomial
+growth. Thus dominated convergence from any sufficiently
+large initial $N$ gives the limiting sum with last
+factor $\exp(-l/2)$. But $w(s)\le 2\eta s$ for
+$s\ge1$ by rounding up to a dyadic value. For
+$\eta\le1/64$ the limiting sum has a numerical
+upper bound. This proves \eqref{eq:wd} by choosing
+$N$ large enough, with no uniformity required of
+that choice. In particular no limit of field
+operators is taken here.
+
+Set $W=T^{-N}C_1 T^{-N}$. We include the argument
+of \cite[Section 3]{ward} with its changed powers,
+since a factor $N$ would destroy uniformity. The
+bounded self-adjoint $W$ connects $K$-intervals
+at distance at most $2\delta$, by the frequency
+supports of $f$ and $g_\tau$ and the joint spectral
+calculus. For every $|a|\le N$,
+\begin{equation}\label{eq:strip}
+ \norm{T^{-a}WT^a-W}\le 7(e^{16\delta}-1)\norm W.
+\end{equation}
+Partition the spectrum of $K$ into intervals of
+width $\delta$ starting at $N$. On any connected
+pair divide both restrictions of $K$ by the smaller
+left endpoint. Powers of order at most $N$ have
+norm at most $e^{4\delta}$ and differ from one by
+at most $e^{4\delta}-1$. Sum the differences on
+at most seven block diagonals. We may fix
+$\delta=1/500$ so the multiplier on the right of
+\eqref{eq:strip} is less than $1/4$.
+
+Let $c$ be an endpoint of the spectrum of $W$ with
+$|c|=\norm W>0$. For fixed $N,\tau$ there are unit
+smooth vectors $\psi$ along which
+$(W-c)\psi\to0$ in the graph norm of $T^{2N+q_0+2}$,
+with $\psi$ bounded in that norm. Indeed $W$ improves
+the energy graph order by $2N-q_0$ by its bounded
+bandwidth and the individual polynomial bound.
+Start with bounded-energy approximate eigenvectors,
+apply $W^2$ and normalize, choosing $4N-2q_0\ge
+2N+q_0+2$. No bound on these graph norms uniform
+in $N$ is used.
+
+The expectation of $\ii[A,W]$ on this sequence
+tends to zero. In differentiating the left weight use
+\[
+   \ii[A,T^{-N}]=-\frac1N
+       \sum_{j=1}^N T^{-j} C_1 T^{-N-1+j}.
+\]
+Insert $C_1=T^NWT^N$ and use $W\psi=c\psi+o(1)$
+on the right. The term from the other weight is
+the adjoint. The graph norm above controls the errors.
+We obtain
+\begin{align}
+ 0&=\ip{\psi}{T^{-N}D_2 T^{-N}\psi}
+            -\frac{2c}{N}\operatorname{Re}\sum_{j=1}^N S_j
+             +o(1),                                      \label{eq:identity}\\
+ S_j&=\ip{T^{N-j}\psi}{W T^{N+j-1}\psi}
+     =\ip{z}{T^{-a}WT^a z},\quad
+       z=T^{N-1/2}\psi,\quad a=j-1/2 .\nonumber
+\end{align}
+Moving $W$ onto $\psi$ gives $S_N=c\norm z^2+o(1)$.
+By \eqref{eq:strip}, $|S_j-S_N|\le|c|\norm z^2/2$.
+Since $\norm z\ge1$, \eqref{eq:wd} gives
+$c^2\le C_{f,g}\tau^5$. This also holds if $W=0$.
+Finally $\norm{T^N P_{s_0}}\le e^{3s_0/2}$, uniformly
+in $N$. Remove the weights and subtract the cases
+$v=0$ and $v$ half a coordinate vector. This proves
+\eqref{eq:mom}.
+
+\section{Iteration of the translation identity}
+
+For completeness we specify the remaining steps,
+including where compact support is used a second
+time. With the four translation frequencies as
+variables, let $\chi(D/\tau)$ denote convolution
+with the kernel of a fixed smooth compact multiplier
+dilated to scale $\tau$. We claim
+\[
+   \max_{\mu,\nu}\norm{P_1[\chi(D/\tau)\TT_{\mu\nu}](0)P_1}
+                                         \le C_\chi\tau^{3/2}.
+\]
+For $A=X_f^{00}(g_\tau)$ the identity
+$\tau\partial_\tau g_\tau=\sum_j\partial_j(x_jg_\tau)$
+and \eqref{eq:mom} with $x_jg(x)$ in place of $g(x)$
+bound $\tau\partial_\tau(P_{s_0}AP_{s_0})$ by
+$C\tau^{3/2}$. This is integrable in $\dd\tau/\tau$.
+The norm limit at zero vanishes for each fixed
+rescaling as in \cite[Section 3]{ward}. On word
+vectors first take compact time support, commute
+past the word outside a fixed spatial ball, and
+use the spatial mean on the centered vacuum
+vector. The ball costs $O(\tau^3)$ and the spatial
+mean tends to zero since the zero-momentum projection
+is the vacuum. The latter follows by averaging
+boosts, since a nonzero momentum in the spectral
+cone has zero spatial part for at most one rapidity
+along a fixed boost line. Approximate the time
+test in Schwartz space and the exterior vectors
+in energy graph norms, at this fixed rescaling.
+Integration of the derivative now gives the uniform
+bound.
+
+Choose $\widehat g$ equal to one near the spatial
+projection of $\supp\chi$ and multiply by $\chi(D/\tau)$.
+For sufficiently small $\tau$ the time multiplier
+also equals one on the required transfers. The
+remaining compact range uses $b(s_0)\le e^{w(s_0)}$.
+Finite boosts with fixed $s_0$ give the other
+components as in \cite[Section 4]{ward}.
+Define
+\[
+ G(s)=\max_{\lambda,\mu,\nu}
+      \norm{P_s\partial_\lambda\TT_{\mu\nu}(0)P_s}.
+\]
+A smooth cutoff equal to one near zero at scale
+$\tau$ and its successive dyadic differences up to
+a scale containing all $P_s$ transfers give, for $s\le1$,
+\begin{equation}\label{eq:interp}
+ b(s)\le C(\tau^{3/2}+\tau^{-1}G(s)),
+                   \qquad b(s)\le C'G(s)^{3/5}.
+\end{equation}
+Indeed on a unit annulus write a symbol $\zeta$
+as $\sum_\lambda \ii\xi_\lambda
+(-\ii\xi_\lambda\zeta/|\xi|^2)$ in Euclidean
+frequency coordinates. Each difference costs the
+inverse of its scale times $CG(s)$. Optimize at
+$\tau=G(s)^{2/5}$ for $0<G(s)\le1$, take a limit at
+zero and use boundedness for $G(s)>1$.
+
+Take the test $a_R$ from \eqref{eq:transfer} and
+a fixed smooth spatial cutoff $c(x/R)$ of compact
+support equal to one for $|x|\le2R$. The charge
+$Q_{\nu,R}=\TT_{0\nu}(a_R\otimes c(\cdot/R))$
+implements the derivative at the origin. For
+$1/2\le s'<s\le1$, $d=s-s'$ and $Rd\ge1$, we have
+\begin{equation}\label{eq:grad}
+ G(s')\le C_M R^3\left(b(s)^2+(Rd)^{-M}\right).
+\end{equation}
+In the two products of the commutator the intermediate
+$P_s$ part costs $CR^3 b(s)^2$. In the complementary
+bands $(s+j,s+j+1]$, $j\ge0$, use \eqref{eq:transfer}
+on the charge with $u=d+j$. The two point factors
+cost at most $\exp[2w(2+j)]$, absorbed by the
+exponential since $8R(d+j)\ge 2+j$. Sum the inverse
+powers, using $d+j\ge d(1+j)$. This proves the
+claim including convergence for the point insertion.
+
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+For $0<b(s)\le1$ choose $R=d^{-1}b(s)^{-1/18}$
+and $M=36$. Equations \eqref{eq:grad} and
+\eqref{eq:interp} give
+\[
+ G(s')\le C d^{-3}b(s)^{11/6},\qquad
+ b(s')\le C'd^{-9/5}b(s)^{11/10}.
+\]
+The second estimate extends to $b(s)=0$ by
+monotonicity. Put $s_n=(1+2^{-n})/2$. Then
+$x_n=b(s_n)$ satisfies
+$x_{n+1}\le A F^n x_n^{1+\alpha}$ for $x_n\le1$
+with numerical $A\ge1$, $F=2^{9/5}$ and
+$\alpha=1/10$. If $x_0\le A^{-1/\alpha}F^{-1/\alpha^2}$
+then $x_n\le A^{-1/\alpha}F^{-1/\alpha^2-n/\alpha}$
+by induction, proving $b(1/2)=0$.
+
+To recall the spectral implication of
+\cite[Section 4]{ward}, for $s'<1/2$ we have
+$Q_{0,R}P_{s'}\to0$ in norm. The part below
+$1/2$ is zero and the complement tends to zero as
+in \eqref{eq:grad} with a single charge and fixed
+separation $1/2-s'$. For a compact word $Y$ and
+large $R$, the local identity gives
+\[
+ \ip{\xi}{hY\om}
+     =\ip{Q_{0,R}\xi}{Y\om}-\ip{Y^*\xi}{Q_{0,R}\om}
+\]
+on word vectors. Integrate in time translates of
+$\xi$ against a Schwartz test selecting energies
+below $s'$. The first term tends to zero on the
+resulting cut vector by graph continuity and the
+charge bound. In the second, temperedness gives
+polynomial growth of the norm of the adjoint word
+on the translated vector, so its integral pairs
+with $Q_{0,R}\om\to0$. This avoids applying an
+unbounded word directly to arbitrary vectors in
+$P_{s'}$. Such cut vectors are dense below every
+strictly smaller cutoff, by cyclicity and smooth
+spectral cutoffs. Hence $h$ vanishes below $1/2$,
+as required.
+\end{proof}
+
+\paragraph{Scope of the test.}
+The finite calculations in \path{checks/logward/}
+test the convolution factors, the displacement of
+the dyadic index, and the $1/N$ in
+\eqref{eq:identity}. They do not verify the local
+field hypotheses or the smallness in \eqref{eq:test}.
+The heat norm in \eqref{eq:heat} involves all input
+and output states. In particular an upper bound
+only on $\norm{I(t)\om}$ cannot be substituted in
+the first proof.
+
+\begin{thebibliography}{9}
+\bibitem{ward}
+\emph{A fourth-power criterion for a mass gap from the
+stress tensor}, companion draft, \path{papers/ward.pdf}.
+\end{thebibliography}
+\end{document}
