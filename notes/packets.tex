@@ -1,0 +1,664 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\B}{\mathcal B}
+\newcommand{\K}{\mathcal K}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\E}{\mathbb E}
+\newcommand{\hs}{\mathrm{HS}}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A variational count of Wilson levels\\at zero momentum}{Wilson wave packets}
+
+\begin{abstract}
+We construct disjoint gauge-invariant trial functions for the Wilson transfer
+on a spatial torus of volume $V=L^3$. Together with the vacuum upper
+bound of a companion draft, they give at least
+$cL^{6d}(\log L)^s$ levels of lattice energy below $C V\beta^{-1/3}$
+in every electric character at zero momentum for $\beta\ge C_0 L^9$.
+Here $d$ is the group dimension and $s$ counts simple ideals of type
+$\mathfrak{su}(2)$. The construction also gives a power law with a
+logarithmic factor for larger small windows. Positivity of the transfer
+kernel controls the whole trial space before the electric projection.
+These bounds concern extremely weak coupling on finite lattices.
+\end{abstract}
+
+\section{Operator and count}
+
+Fix a nontrivial compact connected semisimple matrix group $G\subset U(D)$.
+Write $\g$ for its Lie algebra and take $d=\dim G$. Use the real matrix
+inner product with $|X|^2=D^{-1}\Tr X^*X$, metric volume $W$ of $G$
+and Haar probability $\dd g$. The array norm $\norm{\cdot}$ sums the
+squared component norms before taking the square root. Set
+\[
+ v(g)=\tfrac12|g-I|^2,\qquad I_\beta=\int_G e^{-\beta v(g)}\,\dd g .
+\]
+On $S=(\Z/L\Z)^3$, $L\ge3$, write $V=L^3$ and use one positive
+orientation for each of the $3V$ links. For a link field $x$, let
+$S_{\rm pl}(x)=\sum_p v(U_p(x))$ sum once over spatial plaquettes
+with ordered holonomy $U_p$. On $L^2(G^{3V})$ with product Haar
+probability use
+\begin{equation}\label{eq:kernel}
+ B(x,y)=I_\beta^{-3V}
+ \exp\left[-\frac{\beta}{2}\big(S_{\rm pl}(x)+S_{\rm pl}(y)
+                         +\norm{x-y}^2\big)\right].
+\end{equation}
+Vertex gauges act by $x_{ij}\mapsto a_i x_{ij}a_j^{-1}$. With $P$
+their averaging projection, put
+\[
+ K=BP,\qquad \lambda=\norm K_{\rm op}=\norm B_{\rm op},\qquad T=K/\lambda.
+\]
+Indeed the ambient Gaussian kernel gives positive semidefiniteness,
+and $B$ commutes with $P$. Its strictly positive continuous kernel on
+a compact space gives a simple top eigenvalue with positive invariant
+eigenfunction. One can take the modulus of a maximizer, with strict
+improvement for a nonconstant phase, and apply the eigenfunction
+equation to get strict positivity. These operators are trace class
+by continuity and positivity on a compact space.
+
+Fix any subgroup $A\le Z(G)$ of the finite center. For $z\in A^3$
+multiply links crossing the three coordinate seams by the respective
+central elements. Write $U_z$ for the unitary action by pullback
+under the inverse shift, and $\tau_i$ for translation by $i\in S$.
+Both actions commute with $B$ and $P$. They commute with each other
+on invariant functions since moving a seam amounts to a central vertex
+gauge. The projections onto the character $\chi$ of $A^3$ and onto
+momentum zero are
+\[
+ P_\chi=|A|^{-3}\sum_{z\in A^3}\overline{\chi(z)}U_z,\qquad
+ Q_0=V^{-1}\sum_{i\in S}\tau_i .
+\]
+Let $N^0_\chi(E)$ count positive eigenvalues $\rho$ of $T$ in their
+joint sector with $-\log\rho<E$, including multiplicity and the vacuum
+when present. All energies are in lattice units.
+
+For $k\in\K=(2\pi/L)\{0,\dots,L-1\}^3$ put
+\[
+ \mu_k=4\sum_{i=1}^3\sin^2(k_i/2),\qquad
+ \cosh\omega_k=1+\mu_k/2,\quad \omega_k\ge0,\qquad
+ \Lambda=\exp\Big(-d\sum_{k\in\K}\omega_k\Big).
+\]
+Our sole spectral input from a companion draft is the upper half of
+\cite[Theorem 1.1]{vacuum}, for sufficiently large $\beta$,
+\begin{equation}\label{eq:vac}
+               \lambda\le\Lambda\exp(C_{\rm v}V\beta^{-1/3}).
+\end{equation}
+We isolate its use in Section~\ref{sec:minmax}. Constants below may
+depend on the fixed matrix group and the constant in \eqref{eq:vac}.
+
+\begin{theorem}\label{th:count}
+Assume \eqref{eq:vac}. There are $c,C,\eta_0>0$ such that, uniformly
+for $V\beta^{-1/3}\le\eta\le\eta_0$ and every $\chi$,
+\begin{equation}\label{eq:count}
+ N^0_\chi(C\eta)\ \ge\
+         c\,(\beta V\eta^3)^{d/2}\big[\log(\beta V\eta^3)\big]^s .
+\end{equation}
+In particular, for $\beta\ge C_0 L^9$ with $C_0$ sufficiently large,
+\begin{equation}\label{eq:end}
+ N^0_\chi(C V\beta^{-1/3})\ \ge\ c\,L^{6d}(\log L)^s .
+\end{equation}
+\end{theorem}
+
+The length scales for the proof are
+\begin{equation}\label{eq:scales}
+ r=\left(\frac{\eta}{\beta V}\right)^{1/4},\qquad
+ h=(\beta V\eta)^{-1/2},\qquad M=\frac rh=(\beta V\eta^3)^{1/4}\ge V .
+\end{equation}
+A constant field of size $r$ pays order $\eta$ in quartic action.
+Localizing it on scale $h$ costs the same order in a single transfer
+step. Some packets will reach size $O(\sqrt M r)$ along nearly commuting
+directions. The useful bounds are
+\begin{equation}\label{eq:budget}
+ \beta V r^4=\frac1{\beta V h^2}=\eta,\qquad
+ VM r^2=\eta^{5/4}(V\beta^{-1/3})^{3/4}\le\eta^2,\qquad
+ V/\beta\le\eta^3 .
+\end{equation}
+
+\section{Coordinates on a spatial layer}\label{sec:chart}
+
+For a Lie algebra field $u$ set $(d_0u)_{ij}=u_j-u_i$ and take
+$d_1$ to be the oriented plaquette sum. Decompose link arrays
+orthogonally into gradients, constants $Y\in\g^3$ repeated at each
+site, and the remaining subspace $\B$. Write
+\[
+ X=Y+b,\quad b\in\B,\qquad \norm X^2=V|Y|^2+\norm b^2 .
+\]
+On each nonzero Fourier mode the gradient has symbol
+$(e^{ik_i}-1)_{i=1}^3$ and the curl is exterior multiplication by this
+vector. Thus $d_1^*d_1$ on $\B$ has eigenvalues $\mu_k$ with $2d$
+modes per $k\ne0$, counting real dimensions by pairing conjugates.
+Use $\Delta=d_0^*d_0$ on scalar fields, with $\det'\Delta$ the
+product of its nonzero eigenvalues. Fix a vertex $o$. Removing its
+row and column gives determinant $\det'\Delta/V$ since the normalized
+null vector is constant $V^{-1/2}$.
+
+The three-dimensional bound
+\begin{equation}\label{eq:green}
+ \frac1V\sum_{k\ne0}\mu_k^{-1}\le C,\qquad
+       \norm u_\infty\le C\norm{d_0u}\quad (u_o=0)
+\end{equation}
+follows by grouping centered frequency indices into shells of radius
+$m$ with $O(m^2)$ points and $\mu_k\ge c m^2/L^2$, then applying
+Cauchy--Schwarz to the Fourier expansion of $u_i-u_o$. It holds also
+for matrix entries. In particular the inverse rooted Laplacian has
+uniformly bounded diagonal by the norm of point evaluation in the
+gradient norm.
+
+\begin{lemma}\label{lem:chart}
+For a seam tuple $z\in Z(G)^3$, write $z_e$ for its link multipliers.
+The maps
+\begin{equation}\label{eq:coord}
+ x_{ij}=a_i z_{ij}e^{X_{ij}}a_j^{-1},\qquad a_o=I,\qquad
+              \norm X<\delta_*
+\end{equation}
+are injective with pairwise disjoint images for some fixed
+$\delta_*>0$. Their densities are
+\begin{equation}\label{eq:jac}
+ \dd x = c_L e^{O(\norm X^2)}\dd a\,\dd Y\,\dd b,\qquad
+ c_L=W^{-(2V+1)}
+       \left(\frac{\det'\Delta}{V}\right)^{d/2} V^{3d/2},
+\end{equation}
+where $\dd a$ is product Haar probability off the root and $\dd Y,\dd b$
+are Euclidean volumes in the indicated spaces.
+\end{lemma}
+
+\begin{proof}
+Here we give the spatial argument underlying the more general coordinates
+in \cite[Section 2]{chart}. If two images agree, the relative rooted
+gauge $g$ satisfies
+$e^{X'_e}=c_e g_i e^{X_e}g_j^{-1}$ with $c_e=z_e(z'_e)^{-1}$.
+Consequently
+\[
+ \sum_{e=(i,j)}|g_j-c_e g_i|^2\le 2(\norm X^2+\norm{X'}^2).
+\]
+For a nontrivial component $c$ of the ratio tuple, telescope around
+each of the $L^2$ disjoint parallel cycles. Unitary multiplication
+and Cauchy--Schwarz give a lower bound $L^2|I-c|^2/L$ on the left.
+The finite center and a small $\delta_*$ exclude this. For equal
+seams, \eqref{eq:green} makes $g$ uniformly close to $I$. Write
+$g=e^u$ in a fixed local logarithm so $u_o=0$.
+The edge logarithm of $e^{u_i}e^{X_e}e^{-u_j}$ gives
+\[
+ \norm{X'-X+d_0u}
+ \le C(\norm u_\infty+\norm X_\infty)\norm{d_0u}
+           +C\norm u_\infty\norm X .
+\]
+Indeed at $u_j=u_i$ it gives $\Ad(e^{u_i})X_e$ and the derivative
+in $u_j-u_i$ differs from $-I$ by $O(|u_i|+|u_j|+|X_e|)$ on
+the segment. Projecting on gradients and using \eqref{eq:green}
+forces $d_0u=0$ after reducing $\delta_*$. Thus $g=I$ and $X'=X$.
+
+Remove the outer gauge and seam by isometries. With vertex variations
+$a_i e^{t u_i}$ and slice variation $w\perp\operatorname{im}d_0$,
+the right-trivialized differential is
+\[
+ (D_X(u,w))_e=u_i-\Ad(e^{X_e})u_j+
+                      \int_0^1\Ad(e^{tX_e})w_e\,\dd t.
+\]
+At zero the two blocks are orthogonal. The absolute Jacobian is
+$(\det'\Delta/V)^{d/2}V^{3d/2}$ including the scaling of the constant
+coordinates. For $D_0^{-1}$ the maps to each $u_j$ and $w_e$ have
+bounded norm by orthogonality and \eqref{eq:green}. Each block row of
+$R=(D_X-D_0)D_0^{-1}$ thus has norm $O(|X_e|)$. Its linear term is
+$\ad(X_e)(-u_j+w_e/2)$ with $(u,w)$ given by $D_0^{-1}$.
+The diagonal block of this term is traceless since $D_0^{-1}$ acts
+identically on color coordinates and $\ad(X_e)$ is skew-adjoint.
+The remaining row has norm $O(|X_e|^2)$. Hence
+\[
+ \norm R_{\hs}^2+|\Tr R|\le C\norm X^2 .
+\]
+For small $\delta_*$ the operator norm is below $1/2$, so the
+log determinant series gives $|\log\det(I+R)|\le C\norm X^2$.
+This also proves local invertibility. Passing from volume to Haar
+probability on $3V$ links and $V-1$ vertex factors gives
+\eqref{eq:jac}.
+\end{proof}
+
+\section{Disjoint functions on constant fields}\label{sec:bumps}
+
+\begin{lemma}\label{lem:bump}
+There are at least $c M^{2d}(\log M)^s$ nonnegative real smooth
+functions $\phi$ on $\g^3$ with pairwise disjoint compact supports.
+Each is invariant under simultaneous adjoint action, even under
+$Y\mapsto-Y$, and satisfies
+\begin{align}
+ \norm\phi_2&=1,\qquad \norm{\nabla\phi}_2^2\le C h^{-2},
+                                                      \label{eq:grad}\\
+ |Y|&\le C\sqrt M r,\qquad |[Y_i,Y_j]|\le C r^2
+                 \quad\text{on its support}.          \label{eq:supp}
+\end{align}
+The norms in \eqref{eq:grad} use $\dd Y$.
+\end{lemma}
+
+\begin{proof}
+Work in $y=Y/r$ with bumps of width $\epsilon/M$ for a small fixed
+$\epsilon$. The simple ideals are orthogonal by invariance of the
+metric and the fact that each is spanned by brackets. The connected
+adjoint group is the product of their adjoint groups, as is seen by
+exponentiating each ideal. We can therefore take products of the
+following constructions.
+
+\subsection*{A bounded patch for a simple ideal}
+Let the ideal have dimension $d'$ and adjoint group $H$. We use
+this patch for each ideal other than $\mathfrak{su}(2)$. There are
+$D_1,D_2$ with zero common Lie algebra centralizer. To see this,
+simultaneously diagonalize over $\mathbb C$ the commuting skew-adjoint
+maps $\ad(D)$ for $D$ in a maximal abelian subalgebra $\mathfrak t$.
+The common zero space is $\mathfrak t_{\mathbb C}$ by maximality.
+Choose $D_1\in\mathfrak t$ off all nonzero weight kernels, and $D_2$
+real with nonzero projection onto every nonzero weight space. An
+element centralizing both lies in $\mathfrak t$ and kills every
+weight, hence is central and zero.
+
+At $p=(D_1,D_2,[D_1,D_2])$ the compact stabilizer $F\subset H$ is
+finite. The invariant $\langle[y_1,y_2],y_3\rangle$ is positive
+there. Take a small ball $D$ about zero in the $2d'$-dimensional
+normal space to $Hp$ at $p$. The map
+\[
+     (a,w)\longmapsto a(p+w),\qquad (a,w)\in H\times D
+\]
+has invertible differential at $(1,0)$, thus throughout for small
+$D$ by equivariance. Its only identifications are
+$(a,w)\sim(af^{-1},fw)$ for $f\in F$. Indeed otherwise a sequence
+of identifications with both normal coordinates tending to zero
+would have relative group elements converging along a subsequence
+to $f\in F$. After removing $f$ this contradicts local injectivity
+near $(1,0)$. Here $F$ preserves the normal ball by orthogonality.
+
+Choose a smaller closed box in $D$ disjoint from its translates by
+all elements acting nontrivially on the normal space. This is possible
+away from finitely many proper fixed subspaces. On this box the
+pullback metric is uniformly comparable to the product metric and
+integration counts each image point a fixed finite number of times.
+Choose disjoint scaled copies of a fixed nonnegative smooth bump,
+supported inside cells of side $\epsilon/M$ in the box. Extend
+constantly in the group variable, then by zero outside the images
+and add the reflection through zero. The invariant above stays
+positive on the original images for small $D$, so their reflections
+are separate. There are at least $c M^{2d'}$ functions. For each,
+the squared gradient integral divided by the squared norm is
+$O(M^2)$ by scaling and metric comparability. All triples and brackets
+remain bounded.
+
+\subsection*{The logarithm from a three-dimensional ideal}
+For $\mathfrak{su}(2)$ the bracket in oriented orthonormal coordinates
+is a fixed multiple of the cross product and the adjoint group is
+$\mathrm{SO}(3)$. Use the frame with $e_1$ along $y_1$, $e_2$ along
+the component of $y_2$ perpendicular to $e_1$, and $e_3=e_1\times e_2$.
+Write
+\[
+ y_1=a e_1,\qquad y_2=b e_1+u e_2,\qquad
+ y_3=c e_1+p e_2+q e_3 .
+\]
+For $m=4^j$, $j\ge0$ integral, $m\le\sqrt M$, take boxes
+\begin{equation}\label{eq:shell}
+ a\in[m,2m],\quad b,c\in[m/4,m/2],\quad
+                   u,p,|q|\in[1/m,2/m].
+\end{equation}
+These shells are disjoint. The triples have size $O(m)$ and each
+cross product is bounded. Negating the triple changes just the sign
+of $q$ in these six coordinates. Successive polar coordinates in
+$y_1$ and the transverse part of $y_2$ give volume proportional to
+\[
+       a^2u\,\dd a\,\dd b\,\dd c\,\dd u\,\dd p\,\dd q
+\]
+times frame Haar probability. The density is comparable to $m$
+throughout each shell.
+
+The six coordinate differentials are uniformly bounded as functions
+of the original triple. Indeed $\norm{\dd e_1}=O(1/m)$ gives bounded
+differentials for $a,b,c$ and the two residuals
+$y_2-b e_1,y_3-c e_1$. This bounds $\dd u$ and gives
+$\norm{\dd e_2}+\norm{\dd e_3}=O(m)$. In $p,q$ those frame derivatives
+are paired with the residual $y_3-c e_1$ of size $O(1/m)$.
+Use disjoint cells of side $\epsilon/M$ in the positive-$q$ box
+and reflect each bump into the negative-$q$ box. Each interval
+has length at least a fixed multiple of $1/M$ and their product
+is bounded below independently of $m$. Taking $\epsilon$ small,
+we get at least $c M^6$ bumps per shell. The density comparison
+and differential bounds give the same $O(M^2)$ gradient ratio
+as on the bounded patch. There are at least $c\log M$ shells.
+
+\smallskip
+Taking products, rescaling back by $r$, and normalizing in $L^2$
+gives the claim since $M/r=1/h$.
+\end{proof}
+
+\section{A lower bound for one packet}\label{sec:one}
+
+Use real orthonormal modes $b_j$ of $d_1^*d_1$ on $\B$ and
+write $\omega_j$ for their frequencies. Let
+\[
+ \psi(b)=\prod_j
+ \left(\frac{\beta\sinh\omega_j}{\pi}\right)^{1/4}
+               e^{-\beta\sinh(\omega_j)b_j^2/2}.
+\]
+For each $\phi$ of Lemma~\ref{lem:bump} put
+\begin{equation}\label{eq:packet}
+ F_\phi(x)=\phi(Y)\psi(b)\,\mathbf 1_{\{\norm b\le\delta\}}
+\end{equation}
+in the identity seam chart of Lemma~\ref{lem:chart}, and zero
+elsewhere. Here $\delta>0$ is a small fixed constant. By
+\eqref{eq:budget} and \eqref{eq:supp}, $\sqrt V|Y|\le C\eta$.
+Taking $\delta$ and then $\eta_0$ small ensures all these supports
+fit strictly inside the chart.
+
+A vertex gauge followed by restoring $a_o=I$ acts on $X$ by
+simultaneous conjugation. A spatial translation acts by translation
+of $b$ and a similar conjugation from restoring the root. Both
+preserve the orthogonal splitting and the transverse quadratic form
+in $\psi$, a spectral function of $d_1^*d_1$ on $\B$. Thus $F_\phi$
+is gauge invariant with zero momentum. These properties also hold
+for $U_z F_\phi$. All the functions indexed by $(\phi,z)$ are
+nonnegative and mutually orthogonal by disjoint supports.
+
+\begin{proposition}\label{prop:one}
+Uniformly in these packets,
+\begin{equation}\label{eq:diagonal}
+  0<\norm{F_\phi}_2^2\le c_L(1+C\eta^2),\qquad
+  \langle F_\phi,B F_\phi\rangle\ge c_L\Lambda(1-C\eta).
+\end{equation}
+This estimate uses only the definitions and local bounds above.
+\end{proposition}
+
+\begin{proof}
+Under $\psi^2\,\dd b$ the mode variances are
+$(2\beta\sinh\omega_j)^{-1}$. The variance of each real component
+on each link is at most
+\[
+     \frac C{\beta V}\sum_{k\ne0}\frac1{\sinh\omega_k}
+                         \le C/\beta
+\]
+by the Fourier projection of norm one and
+$\sinh\omega_k=\sqrt{\mu_k+\mu_k^2/4}$ with \eqref{eq:green}.
+In particular $\E\norm b^2\le CV/\beta$. The bound on the norm
+now follows from \eqref{eq:jac} since the density relative to $c_L$
+is at most $1+C(V|Y|^2+\norm b^2)$ on the support. Positivity
+follows from the open sets on which both factors are positive.
+
+\subsection*{The reference integral}
+In the matrix element integrate in the two charts and remove the
+common rooted gauge. Write $X'=Y'+b'$ for the second slice and
+restrict the relative rooted gauge to $e^\xi$ with $\xi_o=0$ and
+$\norm\xi\le\delta$. This restriction gives a lower bound because
+the integrand is nonnegative. In these coordinates the relative
+Haar density is $W^{-(V-1)}e^{O(\norm\xi^2)}\dd\xi$, by smoothness
+and inversion symmetry of the local exponential density. Define
+\begin{align*}
+ {\cal S}&=\tfrac12\big(S_{\rm pl}(e^X)+S_{\rm pl}(e^{X'})\big)
+  +\tfrac12\sum_{e=(i,j)}
+       |e^{X_e}-e^{\xi_i}e^{X'_e}e^{-\xi_j}|^2 ,\\
+ {\cal Q}&=\tfrac12\big(V|Y-Y'|^2+\norm{b-b'}^2+\norm{d_0\xi}^2\big)
+       +\tfrac14\big(\norm{d_1b}^2+\norm{d_1b'}^2\big).
+\end{align*}
+We compare with the unrestricted integral of $e^{-\beta{\cal Q}}$
+times $\phi(Y)\phi(Y')\psi(b)\psi(b')$ in Euclidean coordinates.
+The Gaussian integral for $\xi$ is
+\[
+   Z_\xi=(2\pi/\beta)^{d(V-1)/2}
+                  \left(\frac{\det'\Delta}V\right)^{-d/2}.
+\]
+The single-link factor is
+$I_\beta=W^{-1}(2\pi/\beta)^{d/2}(1+O(1/\beta))$.
+Indeed near zero the potential in exponential coordinates is
+$|u|^2/2+O(|u|^4)$ and bounded below by $c|u|^2$. Integrating the
+exponential difference against this Gaussian bound gives relative
+error $O(1/\beta)$, as does the volume density. Away from the
+chart the potential has a strictly positive minimum. Dividing the
+matrix element by $c_L$ leaves the factor
+\begin{equation}\label{eq:prefactor}
+ I_\beta^{-3V} c_L W^{-(V-1)} Z_\xi
+ =\left(\frac{\beta V}{2\pi}\right)^{3d/2}
+  \left(\frac{\beta}{2\pi}\right)^{d(V-1)} e^{O(V/\beta)} .
+\end{equation}
+The first power normalizes the Gaussian of $Y-Y'$. The second
+supplies one factor $\sqrt{\beta/(2\pi)}$ per transverse mode.
+
+For a mode with eigenvalue $\mu$ and frequency $\omega$, completing
+the square in the second variable of the kernel
+\[
+   \sqrt{\frac{\beta}{2\pi}}\,
+   \exp\left[-\beta\left(\frac{(t-t')^2}{2}
+                            +\frac{\mu(t^2+t'^2)}4\right)\right]
+\]
+against the corresponding factor of $\psi(t')$ gives that factor
+at $t$ times $e^{-\omega/2}$. Here the coefficient
+$1+\mu/2+\sinh\omega=e^\omega$ multiplies $\beta t'^2/2$.
+The product of the eigenvalues is $\Lambda$.
+
+Let $\dd\nu$ be the product of the following three measures.
+\begin{itemize}
+\item The rooted Gaussian with density
+$Z_\xi^{-1}\exp(-\beta\norm{d_0\xi}^2/2)$.
+\item The probability on $(b,b')$ given by the product of the
+displayed mode kernels times $\psi(b)\psi(b')/\Lambda$.
+Each marginal has density $\psi^2$.
+\item The measure on $(Y,Y')$ of density
+$\phi(Y)\phi(Y')\,g_{\beta V}(Y-Y')$, where $g_a$ is the
+centered Gaussian density on $\g^3$ of covariance $a^{-1}I$.
+\end{itemize}
+The last measure has mass in $[1-C\eta,1]$. Indeed for a displacement
+$t$ its overlap satisfies
+\[
+ 0\le 1-\int\phi(Y)\phi(Y-t)\,\dd Y
+ =\tfrac12\norm{\phi-\phi(\cdot-t)}_2^2
+ \le\tfrac12|t|^2\norm{\nabla\phi}_2^2 .
+\]
+Use \eqref{eq:grad} and \eqref{eq:budget}. This also bounds the
+displacement measure above by $g_{\beta V}(t)\,\dd t$.
+
+Let $\mathcal D$ be the event
+$\max(\norm b,\norm{b'},\norm\xi)\le\delta$. The rooted covariance
+bound from \eqref{eq:green} gives $\E|\xi_i|^2\le C/\beta$. Thus
+$\nu(\mathcal D^c)\le CV/\beta$ by the marginal bounds and Markov's
+inequality. Equations \eqref{eq:jac} and \eqref{eq:prefactor} give
+\begin{equation}\label{eq:restricted}
+ \frac{\langle F_\phi,B F_\phi\rangle}{c_L\Lambda}
+ \ge\int_{\mathcal D}e^{-\beta(\mathcal S-\mathcal Q)-J}\,\dd\nu ,
+ \qquad
+ J=C\big(V/\beta+\norm X^2+\norm{X'}^2+\norm\xi^2\big).
+\end{equation}
+We have $\int_{\mathcal D}J\,\dd\nu\le C(\eta^2+V/\beta)$.
+
+\subsection*{Controlling the action difference}
+The restricted reference measure is invariant under each of
+\[
+    (b,b')\mapsto(-b,-b'),\qquad
+    (Y,Y')\mapsto(-Y,-Y'),\qquad \xi\mapsto-\xi .
+\]
+We use these symmetries on the integrated difference of actions.
+For the spatial part average over the first two signs independently
+and denote this average by a bar. We claim
+\begin{equation}\label{eq:spatial}
+ \overline{S_{\rm pl}(e^{Y+b})}
+ \le \frac V2\sum_{i<j}|[Y_i,Y_j]|^2+\frac12\norm{d_1b}^2
+       +C\left(|Y|^2\norm b^2+\sum_e |b_e|^4\right).
+\end{equation}
+At $b=0$ use
+$|e^A e^B-e^B e^A|\le |[A,B]|$ for skew-Hermitian $A,B$,
+obtained by integrating the commutator first through $e^A$ and
+then through $e^B$ with unitary factors. For each plaquette expand
+in its four $b$ variables through degree three. Odd terms disappear
+upon averaging in $b$. The averaged quadratic coefficient differs
+from its value at $Y=0$ by $O(|Y|^2)$ by the other sign symmetry
+and smoothness. At zero the quadratic term is half the squared
+linear curl. Uniform fourth derivative bounds on the fixed local
+neighborhood and bounded plaquette incidence give the last sum.
+The same computation holds for the primed variables.
+
+For the kinetic term average over simultaneous reversal of all
+variables and denote this by a tilde. For an edge $e=(i,j)$ in
+direction $\ell$ write $A=Y'_\ell$ and
+\[
+  z=(Y_\ell-Y'_\ell,b_e,b'_e,\xi_i,\xi_j),\qquad
+  f(A,z)=\tfrac12|e^{X_e}-e^{\xi_i}e^{X'_e}e^{-\xi_j}|^2 .
+\]
+We have $f(A,0)=0$ and $\partial_z f(A,0)=0$ for every $A$.
+Use the integral second-order Taylor formula in $z$. The mean of
+the Hessians at $(A,tz)$ and $(-A,-tz)$ differs from that at the
+origin by $O(|A|^2+|z|^2)$ uniformly on $0\le t\le1$. Therefore
+\begin{equation}\label{eq:kinetic}
+ \left|\widetilde f(A,z)-\tfrac12
+            |X_e-X'_e+(d_0\xi)_e|^2\right|
+              \le C(|A|^2+|z|^2)|z|^2 .
+\end{equation}
+Keeping a factor $|z|^2$ is important when the common constant field
+is larger than the typical fluctuations. Summing the leading squares
+uses orthogonality of gradients, constants and $\B$, giving the
+kinetic part of $\mathcal Q$ exactly.
+
+For $p=2,4$ we have
+$\int_{\mathcal D}|z|^p\,\dd\nu\le C\beta^{-p/2}$ on each edge, from
+the Gaussian marginals and the displacement bound. Also
+$|Y|^2+|Y'|^2\le CMr^2$ and the brackets are bounded by $Cr^2$.
+Using \eqref{eq:spatial} with weight $1/2$ for each slice and
+\eqref{eq:kinetic} gives
+\begin{equation}\label{eq:cost}
+ \int_{\mathcal D}\beta(\mathcal S-\mathcal Q)\,\dd\nu
+ \le C\big(\beta V r^4+VMr^2+V/\beta\big)\le C\eta .
+\end{equation}
+Finally $e^{-u}\ge1-u$ in \eqref{eq:restricted} gives a lower bound
+$\nu(\mathcal D)-C\eta\ge1-C'\eta$. This order of the estimates allows
+the action difference to have either sign and avoids weighting the
+sign averages by a chart Jacobian.
+\end{proof}
+
+\section{From a diagonal estimate to all characters}\label{sec:minmax}
+
+\begin{proof}[Proof of Theorem~\ref{th:count}]
+Normalize all the functions $U_zF_\phi$ to unit norm, and compress
+$T$ to their span in this orthonormal basis. Denote the resulting
+matrix by $D+R$ with $D$ diagonal and $R$ zero on the diagonal.
+By gauge invariance the entries are matrix elements of $B/\lambda$.
+In particular every entry is nonnegative. Proposition~\ref{prop:one}
+and \eqref{eq:vac} give
+\[
+ D\ge (1-C\eta)e^{-C_{\rm v}V\beta^{-1/3}}I
+     \ge (1-C'\eta)I .
+\]
+Since $D+R\le I$, we have $R\le C'\eta I$ in quadratic form order.
+For any complex coefficient vector $u$, write $|u|$ for the vector
+of componentwise absolute values. Entrywise positivity off the
+diagonal now gives
+\[
+       |\langle u,Ru\rangle|
+       \le \langle |u|,R|u|\rangle\le C'\eta\norm u^2 .
+\]
+Consequently \emph{every} unit vector in the span has Rayleigh
+quotient at least $1-2C'\eta$, independently of its dimension.
+
+For each $\phi$ the seam translates form a copy of the regular
+representation of $A^3$. In particular
+\[
+    |A|^{-3/2}\sum_{z\in A^3}\overline{\chi(z)}
+                   \frac{U_zF_\phi}{\norm{F_\phi}_2}
+\]
+is a unit vector of character $\chi$ and momentum zero, orthogonal
+to those for the other $\phi$. After reducing $\eta_0$, take $C$
+large enough that $1-2C'\eta>e^{-C\eta}$ throughout the interval.
+Min--max on the joint invariant sector gives the count of
+Lemma~\ref{lem:bump}. Substituting \eqref{eq:scales} yields
+\eqref{eq:count}. At $\eta=V\beta^{-1/3}$ we have $M=V$, proving
+\eqref{eq:end}.
+\end{proof}
+
+\section{Consequences and limits}
+
+For any integer $n\ge1$, positivity of the spectrum gives
+\[
+ \Tr(Q_0 P_\chi T^n)
+   \ge c\,e^{-C n\eta}(\beta V\eta^3)^{d/2}
+                              [\log(\beta V\eta^3)]^s .
+\]
+For $1/\eta_0\le n\le\beta^{1/3}/V$, the choice $\eta=1/n$
+therefore gives both a trace lower bound and a count below $C/n$
+of at least
+\[
+          c\,\beta^{d/2}(L/n)^{3d/2}[\log(\beta V/n^3)]^s .
+\]
+The proof uses only the transverse ground state. It supplies neither
+the oscillator factor nor the leading coefficient of the trace
+estimate in \cite[Theorem 1.1]{chart}. At fixed $L$ and fixed small
+energy it gives the power of $\beta$ and the logarithmic power in
+the fixed-volume asymptotics of \cite{torons,momentum}, with an
+unspecified lower constant.
+
+\subsection*{Ordered energies}
+Write $E_{\chi,m}^0$ for the $m$th energy in the same sector, in
+nondecreasing order starting with $m=1$. Put it equal to infinity
+if fewer than $m$ positive eigenvalues occur.
+
+\begin{corollary}\label{cor:ordered}
+Under \eqref{eq:vac} let
+\[
+    D_m=\left(\frac{m}{[\log(2+m)]^s}\right)^{1/(2d)},\qquad
+    a_m=\frac{\max(V,D_m)^{4/3}}{(\beta V)^{1/3}} .
+\]
+There are constants $c_*,C_*>0$ such that
+$E_{\chi,m}^0<C_*a_m$ whenever $a_m\le c_*$. In particular at
+fixed $m$ the upper bound is $O_m(V\beta^{-1/3})$ as
+$V\beta^{-1/3}\to0$, uniformly in the spatial side and character.
+\end{corollary}
+
+\begin{proof}
+Take $\eta=k^{4/3}a_m$ with a fixed $k\ge1$, so that
+$M=k\max(V,D_m)$ and $\eta\ge V\beta^{-1/3}$. We have
+$\log\max(V,D_m)\ge c'\log(2+m)$ since $V\ge27$ and
+$\log D_m/\log(2+m)\to1/(2d)$ as $m\to\infty$.
+The right side of \eqref{eq:count} is therefore at least
+$c'' k^{2d}m$. Choose $k$ large enough and then
+$c_*=\eta_0 k^{-4/3}$ so that \eqref{eq:count} applies.
+\end{proof}
+
+\subsection*{Comparison of regimes}
+The endpoint count \eqref{eq:end} removes the logarithmic enlargement
+of the energy window in the endpoint statement of
+\cite[Theorem 1.2]{chart} and lowers its sufficient coupling threshold
+from $C L^{12}$ to $C_0 L^9$. With $\beta=L^{9+\alpha}$ for fixed
+$\alpha>0$, the window has width $O(L^{-\alpha/3})$. To make this
+bound $o(1/L)$ requires $\beta/L^{12}\to\infty$. When $\beta$ is
+only a fixed sufficiently large multiple of $L^9$, the endpoint
+bound has constant width.
+
+In a growing box the same count, less one in the trivial character,
+bounds the number of excited levels from below. They are counted
+with multiplicity. The argument gives no separation of successive
+levels, upper counting law, or information on their coupling to a
+given local observable. The condition $V\beta^{-1/3}\le\eta_0$
+excludes logarithmic running in $L$. These estimates do not decide
+existence of the continuum theory or its mass gap.
+
+\subsection*{Finite checks}
+The script \path{checks/packets/check_packets.py} compares the
+rooted determinant, transverse multiplicities and Gaussian factors
+on sides three and four. It tests the frame Jacobian and inverse
+coordinate bounds on several $\mathfrak{su}(2)$ shells and verifies
+the orbit rank on a sample $\mathfrak{su}(3)$ patch. With unit
+quaternions it checks the orders left by the sign averages in
+\eqref{eq:spatial} and \eqref{eq:kinetic}, including displacements
+smaller than the common field. A finite matrix test resolves all
+characters of $(\Z/3\Z)^3$ and exhibits the failure of the diagonal
+argument without entrywise nonnegativity. These examples test selected
+identities and do not certify the uniform bounds.
+
+\begin{thebibliography}{9}
+\bibitem{vacuum}
+\emph{The Wilson vacuum energy and the cost of doubling a spatial cube}.
+Companion draft, \mbox{\path{notes/vacuum.tex}}.
+\bibitem{chart}
+\emph{Many Wilson levels at zero momentum on growing tori}.
+Companion draft, \mbox{\path{notes/chart.tex}}.
+\bibitem{torons}
+\emph{A weak-coupling counting law for the Wilson transfer spectrum
+on a fixed torus}. Companion draft, \mbox{\path{notes/torons.tex}}.
+\bibitem{momentum}
+\emph{The weak-coupling spectral edge at fixed lattice momentum}.
+Companion draft, \mbox{\path{notes/momentum.tex}}.
+\end{thebibliography}
+\end{document}

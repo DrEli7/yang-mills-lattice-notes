@@ -1,0 +1,550 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\cl}[2]{[#1]_{#2}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lsup}{\mathcal L^+}
+\newcommand{\PA}{\mathcal P}
+\newcommand{\cor}{\mathcal E}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{From a linear cylinder bound to a local spectral gap}{A linear cylinder bound}
+\begin{abstract}
+We show how to pay a bounded amount of information per unit length
+of a periodic cylinder. The spectral test in \cite{cells} used a
+vanishing amount. The improvement uses a joint observation of
+finitely many translates, with independent binary noise. A
+second moment of their conditional probabilities is a sum of
+separated Schwinger functions. We estimate it before taking the
+supremum bound of a local approximation into account. In a
+fixed-shape formulation the ground-energy hypothesis becomes
+$\liminf_{x\to\infty}h(x)<\infty$. Exponential suppression of
+the thermal pressure is still required. All implications for
+continuum fields are conditional.
+\end{abstract}
+
+\section{The criterion}
+
+Use the isotropic periodic Wilson lattice of \cite{cells}, with
+even period $M$, mesh $a$, physical side $R=aM$, and the same
+bare coupling on every auxiliary torus at a given $(a,R)$. First
+take $a\downarrow0$ at each selected $R$, then $R\to\infty$.
+A selection may pass to arbitrarily fine meshes at each of an
+unbounded subsequence of periods. Write $\lsup$ for the ordered
+upper limit on the selection used. For integer side lengths
+$\boldsymbol l$, let
+\[
+ C(\boldsymbol l)=\log Z(\boldsymbol l)
+           -\frac{\prod_i l_i}{M^4}\log Z(M,M,M,M),\qquad
+ \Delta_M(u)=\log\frac{\Tr T_M^u}{\Tr T_M^M}.
+\]
+Here $T_M$ is the positive transfer on the spatial $M$-cube
+divided by its top eigenvalue. The face density relative to Haar
+probabilities is $\exp\{\beta(\operatorname{Re}\Tr U_p/D-1)\}$
+for a compact matrix group in $U(D)$, $\beta\ge0$.
+
+\begin{theorem}\label{th:main}
+Assume the field inputs of Section~\ref{sec:fields}. Suppose that
+on a selection there are positive integers $k,r_0,r_1,r_2$
+and a constant $\mu>0$ such that
+\begin{align}
+ ak&\to\infty,\quad k=o(M),\quad ar_i\to\infty,\quad
+ r_0\le M/8,\quad r_1,r_2\le M/2, \label{eq:sides}\\
+ U&=C(2r_0,2r_1,2r_2,M)\le A R,\qquad A<\infty,
+                                                  \label{eq:cyl}\\
+ \frac{(ar_1)(ar_2)}{R^3}\,\Delta_M(2k)
+       &\le\exp[-(\mu-o(1))\,2ak].                \label{eq:thermal}
+\end{align}
+Then the phase Hamiltonians satisfy
+\[
+                  \spec H_\sigma\subset\{0\}\cup[\mu,\infty).
+\]
+\end{theorem}
+
+For example take $2ak\sim c\log R$,
+$(ar_1)(ar_2)\le R^{\alpha+o(1)}$ and
+$\Delta_M(2k)\le R^{b+o(1)}$ with $\alpha+b<3$. The conclusion
+holds with $\mu=(3-\alpha-b)/c$. Taking all $2r_i=v$ one may
+use the sufficient condition
+\[
+      16\log Z(v,v,v,v)-\log Z(2v,2v,2v,2v)=O(av)
+\]
+by the pressure comparison in \cite[Section 4]{cells}.
+The gain at the endpoint $U=O(R)$ costs additional field inputs,
+specified next. In particular, a one-word approximation in an
+ordinary Hilbert space alone will not be used to control joint laws.
+
+\section{Field inputs}\label{sec:fields}
+
+Use the reconstruction, hierarchy geometry and signed cell estimates
+of \cite[Sections 1 and 3]{smear}, without its infrared assumption.
+Fix a physical step $d$ for which $h=d/a$ is even and $d$ is an
+integer multiple of each sufficiently fine fixed hierarchy side.
+For the hierarchy in \cite{oa} one can use $d=2$. Write $\tau_i$
+for translation by $d$ in direction $i$ and $\Theta_i$ for reflection
+through zero in that coordinate, with conjugation and the actual
+action on labels. The positive-time word space is generated over
+$\mathbb C$ by real, smooth, separated monomials and constants.
+For each monomial let
+\[
+ F=a^{4m_0}\sum_{\boldsymbol x}\varphi(\boldsymbol x)
+                         \prod_{\alpha=1}^{m_0}O_\alpha^a(x_\alpha)
+\]
+with the normalization and translations of \cite{smear}. On the
+support of the compact test the anchors are distinct and strictly
+positive in time. Translate along direction three by a fixed number
+of steps to make them strictly positive in that direction as well.
+This does not change time-reflected pairings. Include the axis
+changes and label transformations used below.
+
+The extra input beyond one-word reconstruction is the following
+property of separated moments. Set
+\[
+ f=(1-\tau_3)F,\qquad
+ A_L=(\Theta_3\tau_3^L f)(\tau_3^L f),\quad L=1,2,\ldots .
+\]
+Write $S$ for the ordered limit of the expectation of each
+separated product, with a sum of products interpreted by linearity.
+Assume that, for distinct integers $j_1,\ldots,j_r$,
+\begin{equation}\label{eq:cluster}
+ \lim_{t\to\infty} S\left(\prod_{\alpha=1}^r
+                    \tau_1^{j_\alpha t}A_L\right)
+        =\int a_\sigma(L)^r\,\dd\nu(\sigma),\qquad
+          0\le a_\sigma(L)\le C_F L^{-2}.
+\end{equation}
+Here $t$ ranges over integers and $r,L$ are fixed before this limit.
+We do not need a convergence rate, uniformity in $r$, or uniqueness
+of the phase. Use the same assumptions with the axes interchanged.
+
+\paragraph{How this input arises.}
+We give the dependence on the informal construction \cite{oa}
+so that \eqref{eq:cluster} can also be taken as a separate input.
+Use the smooth limits (3.5)--(3.6) on pp.~18--19 and the label
+action of Lemma~22.2, pp.~247--248. For fixed $r,L$ and sufficiently
+large fixed $t$, each expanded term is a separated test. Turn
+direction one into time by an oriented signed permutation, rotating
+the labels too. Apply (42.8) and (42.9) on pp.~379--380. The
+vacuum compression of the rotated product of two words is the
+operator $M_{A_L}$ for the unrotated product. The limit is the
+vacuum reading of $M_{A_L}^r$. For smooth tests use the fixed finite
+product bounds of Lemma~42.1, p.~378, on the separated supports
+before integration. By (44.1) on p.~381, character evaluation
+gives the right side of \eqref{eq:cluster} with
+$a_\sigma(L)=\sigma(M_{A_L})$.
+
+To estimate this number rotate direction three into time by another
+oriented signed permutation $g$. The reflection spaces of
+Section~44.1, pp.~381--382, give
+\[
+ a_\sigma(L)=
+   \norm{e^{-LdH_\sigma}(1-e^{-dH_\sigma})[gF]_\sigma}^{\,2}
+   \le \frac{\sup_{\sigma'}\norm{[gF]_{\sigma'}}^2}{e^2L^2}.
+\]
+The numerator is finite by continuity and compactness. The bound
+uses $1-e^{-z}\le z$ for $z\ge0$. These uses of the construction
+are conditional. We have not established its field theory.
+
+\section{A repeated template}
+
+It suffices to work with tests on small neighborhoods of one
+separated template at a time. Fix a sufficiently small hierarchy
+side $s$ below the minimum pair separation in maximum norm and
+below both positive margins. With $\delta=1/(128m_0)$ restrict
+each anchor to a neighborhood of radius less than $\delta s$
+about its template point. A finite smooth partition of unity
+gives this reduction for any one compact test. We will use
+linearity of a spectral projection at the end, rather than
+an estimate for powers of an arbitrary sum.
+
+Let $F_p$ be obtained by substituting the real bounded
+gauge-invariant stencils of \cite[Section 3]{smear} at every
+microscopic site. Choose their fixed cell side $s'$ sufficiently
+small compared to $\delta s$, before choosing $p$. Write
+$f_p=(1-\tau_3)F_p$ and define $A_{p,L}$ as for $A_L$.
+At fixed large $p$ we have $\norm{f_p}_\infty\le K_p$ on the
+required tails, for a constant that may diverge with $p$. All
+supports stay within a common fixed physical box for large $p$.
+
+\begin{lemma}\label{lem:replace}
+There are $C\ge1$ independent of $p,L,r,t$ and $\eta_p\to0$ such
+that for each finite, nonempty $J\subset\mathbb Z$, $r=|J|$,
+and sufficiently separated translates,
+\begin{equation}\label{eq:replace}
+ \lsup\left|\E\prod_{j\in J}\tau_1^{jt}A_{p,L}
+                  -\E\prod_{j\in J}\tau_1^{jt}A_L\right|
+       \le r C^r\eta_p .
+\end{equation}
+We also have, for the time-reflected seminorm at any fixed delay
+$u$ in physical steps,
+\[
+ \lsup \norm{f_p-f}_{0,u}\le C\eta_p,\qquad
+ \norm{D}_{0,u}^2=\E[(\Theta_0D)\tau_0^uD].
+\]
+\end{lemma}
+\begin{proof}
+In each product expand the differences, choosing only one translate
+of $F$ or $F_p$ at each occurrence. In each half of one pair the
+anchors are separated. Opposite halves have the third-coordinate
+margin and distinct pairs the first-coordinate separation. All
+these separations exceed $s$ for $t$ sufficiently large, on the
+large-period tails at fixed $J,L,t$.
+
+For an $s$-tiling, the template coordinates modulo $s$ in each
+direction have at most $2m_0$ values, accounting for reflection.
+This count is independent of $r$ because all shifts are multiples
+of $d$. Choose the seams modulo $s$ at distance greater than
+$3\delta s$ from these values. Their excluded intervals have total
+length at most $12m_0\delta s<s$. On fine meshes one can use the
+allowed half-link seam positions. Each actual anchor has margin
+at least $\delta s$, and distinct anchors occupy distinct cells.
+This is the repeated-template geometry of \cite[pp.~378--379]{oa}.
+Choose $s'<\delta s/4$ and $p$ sufficiently large for the radii
+to fit the inner cells. Apply the nested-cell lemma of
+\cite{smear} and the chessboard inequality. A signed stencil error
+has cost at most $\eta_p$, and the remaining stencils have cost at
+most a common constant depending on the fixed template and grid.
+Telescoping costs $2rm_0$ terms. The $4^r$ choices of translates
+and the absolute Riemann sums of the tests cost at most a constant
+to power $r$. This proves \eqref{eq:replace}. For the time pairing
+use the same argument with a signed error in each half, using the
+time margin instead. Take square roots. The constant monomial
+has zero difference and may be omitted.
+\end{proof}
+
+\section{Noisy observations on one line}
+
+Choose an integer $q\ge1$ and $0<\theta\le1$ with
+$\theta K_p\le1/2$. In one group place $q$ translates of $f_p$
+at first-coordinate offsets $jtd$, $1\le j\le q$, with the same
+remaining coordinates. Write $f_{p,j}$ for these readings. Use a
+fresh independent coin at each position to produce a sign $S_j$
+with probabilities
+\[
+        \mathbb P(S_j=z\mid\text{links})
+                    =\tfrac12(1+z\theta f_{p,j}),\qquad z=\pm1 .
+\]
+Set $N=q\theta^2$. The letters $N$ and $q$ serve different purposes.
+$N$ measures the total signal strength. The size $q$ is chosen after
+the stencil bound is known.
+
+Place the group a further $Ld$ in direction three from the location
+defining $f_{p,j}$, so the nearest cut is at the third-coordinate
+origin. Put another cut half a period away and denote the two
+complete layers by $D$. Let $P$ consist of any earlier observations
+strictly in the opposite half, made with separate coins. Write
+$S_{\rm g}$ for the group and $H$ for Shannon entropy in nats.
+
+\begin{lemma}\label{lem:group}
+For each integer $L\ge1$ and prescribed real $N\ge1$, one can
+choose $p$ arbitrarily large, then $q,\theta$ with $q\theta^2=N$,
+and finally $t$, all fixed before the ordered limits, so that
+\begin{equation}\label{eq:loss}
+ \lsup\{q\log 2-H(S_{\rm g}\mid P)\}
+             \le C_F N/L^2+1 .
+\end{equation}
+The bound is uniform in $P$ as above.
+\end{lemma}
+\begin{proof}
+The two halves are conditionally independent given $D$, with
+reflected conditional laws. Independent coins preserve both facts.
+The conditional entropy given $P$ is at least that given $D$.
+Writing $\pi_D$ for the conditional probability of the group,
+Jensen's inequality for the logarithm gives
+\begin{align}
+ q\log 2-H(S_{\rm g}\mid P)
+ &\le \log\left(2^q \E\sum_{z\in\{\pm1\}^q}\pi_D(z)^2\right)
+                                                         \nonumber\\
+ &=\log\E\prod_{j=1}^q(1+\theta^2\tau_1^{jt} A_{p,L}).
+                                                    \label{eq:collision}
+\end{align}
+For the equality take independent conditional halves, and on
+each matched pair of sites sum over the two possible equal signs.
+No independence among the underlying readings on one side is used.
+
+By Lemma~\ref{lem:replace} replacing all the moments in the expanded
+expectation by their true counterparts costs at most
+\[
+ \eta_p\sum_{r=1}^q \binom qr r (C\theta^2)^r
+ =\eta_p C N (1+C\theta^2)^{q-1}
+ \le\eta_p C N e^{CN}
+\]
+in ordered upper limit. First take $p$ so large that this last
+number is at most $1/2$. Then choose an integer
+$q\ge N\max(1,4K_p^2)$ and set $\theta=\sqrt{N/q}$. With this
+finite $q$ use \eqref{eq:cluster} for all nonempty subsets.
+For sufficiently large fixed $t$ the true limiting sum, including
+the empty subset, is at most
+\[
+             \tfrac12+\int (1+\theta^2 a_\sigma(L))^q
+                     \,\dd\nu(\sigma)
+                   \le \tfrac12+\exp(C_F N/L^2).
+\]
+Combining the two estimates and taking the logarithm proves
+\eqref{eq:loss}. None of the bounds depends on the cardinality
+of the earlier list.
+\end{proof}
+
+The order of choice is essential here. Estimating the sum of
+errors by $2^q\eta_p$ would require a rate relating the approximation
+error and the supremum bound. No such rate is assumed.
+
+\section{Information and spectral interpolation}
+
+Use the tubes in \cite[Section 3]{cells}, with
+$N_i=\lfloor M/(2r_i)\rfloor$ retained slabs in direction $i=1,2$,
+separated by gaps at least $r_i$. There is one time slab $[k,k+r_0]$.
+The tubes are intersections of the three retained slabs and go
+around direction three. In each tube use $m$ groups as in
+Lemma~\ref{lem:group}, at the same transverse locations relative
+to the tube. All the groups have their time origins shifted by $k$
+lattice steps, and lie within $[k,k+w]$ with $aw$ bounded. The
+transverse offsets are fixed at given $L,N,p,q,t$ and eventually
+fit by \eqref{eq:sides}.
+
+Use consecutive third-coordinate positions in a segment of length
+at most $M/8$, separated by the common physical box width plus
+$2Ld$ and a fixed margin, rounding up to lattice sites. The chosen
+origins have the cut of Lemma~\ref{lem:group} between each group
+and all earlier groups on that line. In particular the number $m$
+and the total number of signs $n$ can be taken to satisfy
+\begin{equation}\label{eq:size}
+  m\ge c_F R/(1+L),\qquad n=m N_1N_2 q,\qquad
+  n\theta^2\ge\frac{c_F N R^3}{16(1+L)(ar_1)(ar_2)}
+\end{equation}
+on sufficiently large tails. The lower bound for $m$ does not
+deteriorate as $q,t$ grow, since these affect the transverse width
+only. Order the tubes, then the groups along each tube, then the
+signs within a group. Write $S$ for the full sign list,
+$\PA_i$ for the signs before index $i$, $B$ for the time layers
+at $0,M/2$, and $W$ for the single layer at $M/2-k$.
+
+\subsection{Two different prediction costs}
+
+For $S_\ell$ the list on tube $\ell$, define
+\[
+ \mathcal I=\sum_\ell H(S_\ell)-H(S),\quad
+ D_i=\log 2-H(S_i\mid\PA_i,W),\quad
+ J_i=I(S_i;B\mid\PA_i,W).
+\]
+The finite periodic estimates of \cite[Sections 3--4]{cells}
+apply after independent local randomization by data processing.
+They give
+\begin{equation}\label{eq:finite}
+       \mathcal I+I(S;W)\le C_1 N_1N_2 U,\qquad
+         I(S;B\mid W)\le 3\Delta_M(2k),
+\end{equation}
+for an absolute constant $C_1$. For the first estimate, one uses
+the comparison with separate cylinders for $\mathcal I$, and the
+two-slab comparison at width $r_0$ for $I(S;W)$. Their time supports
+are in $[k,k+w]$ and at $M/2-k$, respectively, so the intervening
+gaps exceed $r_0$. Enclose each support in a slab of width
+$\lfloor M/4\rfloor$ while keeping both gaps at least $r_0$,
+which is possible because $k+w=o(M)$ and $r_0\le M/8$.
+For the second estimate one uses the entire
+slab $[k,M/2-k]$. The sharper bound with factor one from
+\cite{predict} is also sufficient.
+
+The chain rule gives two identities
+\begin{align*}
+ \sum_i D_i&=\sum_\ell\{\#S_\ell\log 2-H(S_\ell)\}
+                        +\mathcal I+I(S;W),\\
+ \sum_i J_i&= I(S;B\mid W).
+\end{align*}
+Compute each entropy on the first line group by group with only
+the preceding groups on that tube as predictors. The bound in
+Lemma~\ref{lem:group} holds for all such groups with the same
+finite-volume right side of \eqref{eq:collision}, by translations.
+Thus
+\begin{equation}\label{eq:error}
+ \lsup\frac{\sum_i D_i}{n\theta^2}
+    \le \frac{C_F}{L^2}+\frac{1}{N}
+                   +\frac{C_2 A(1+L)}{N}
+       =:\gamma_{L,N}.
+\end{equation}
+Here $C_2$ depends only on the fixed word and physical step. The
+last term follows from $U\le AR$ and \eqref{eq:size}. For each
+$L$ we can take, for example, $N=(1+L)^3$.
+
+\subsection{Removing the coins before reflection}
+
+Pick an index $i$ with $D_i,J_i$ each at most three times its
+respective average, which exists by counting. Put
+\[
+ m_i=\E[S_i\mid\PA_i,W],\quad r_i'=S_i-m_i,\quad
+ G=\mathcal T_{-k}\left(\theta^{-1}\E[r_i'\mid\text{links}]\right),
+\]
+where $\mathcal T_v$ shifts by $v$ lattice steps in time. Let $f_p'$
+be the corresponding spatial translate of $f_p$ after undoing $k$.
+The conditional expectation given all links just integrates the
+independent coins. In particular $G$ depends only on links in
+$[0,M/2-2k]$, since the predictors used only readings in the
+translated slab and the far layer. With the ordinary probability
+$L^2$ norm one has
+\begin{equation}\label{eq:approxG}
+ \norm{G-f_p'}_2^2\le 2D_i/\theta^2,\qquad
+ \norm{\E[\mathcal T_kG\mid B]}_2^2\le2J_i/\theta^2 .
+\end{equation}
+Indeed, binary Pinsker gives $\E m_i^2\le2D_i$. Applied to the
+change of mean upon adding $B$ to $(\PA_i,W)$, it gives
+$\norm{\E[r_i'\mid\PA_i,W,B]}_2^2\le2J_i$. Use projection onto
+the links in the first case and onto $B$ in the second.
+
+For a link reading $D$ use the time pairing in lattice steps
+$C_D(v)=\E[(\Theta_0D)\mathcal T_vD]$. By reflection on $B$
+and \eqref{eq:finite},
+\[
+ C_G(2k)=\norm{\E[\mathcal T_kG\mid B]}_2^2
+               \le \frac{18\Delta_M(2k)}{n\theta^2}.
+\]
+The positive transfer expansion gives log convexity on $[0,2k]$.
+For a fixed integer $u>0$ and sufficiently large tori this yields
+\begin{equation}\label{eq:interp}
+  \sqrt{C_G(uh)}\le
+    \bigl(\sqrt{C_G(0)}\bigr)^{1-uh/(2k)}
+    \left(\frac{18\Delta_M(2k)}{n\theta^2}\right)^{uh/(4k)} .
+\end{equation}
+Here $h=d/a$. For $v=0,uh$ the square root of the pairing is a
+seminorm dominated by the ordinary $L^2$ norm. Lemma~\ref{lem:replace}
+and \eqref{eq:approxG} therefore give, with $L_f(u)$ the time
+pairing of $f$ in the ordered limit,
+\[
+ \lsup\left|\sqrt{C_G(uh)}-\sqrt{L_f(u)}\right|
+        \le \sqrt{6\gamma_{L,N}}+C\eta_p=:\epsilon_{L,N,p}
+                         \qquad(u\ge0).
+\]
+Spatial translations of the original pairing have the same value
+even when the index changes with the cutoff. Using the seminorm
+at both delays avoids multiplying the error by $K_p$.
+
+By \eqref{eq:size} and \eqref{eq:thermal} the last factor in
+\eqref{eq:interp} has ordered upper limit at most $e^{-\mu ud/2}$
+at fixed $L,N,p,q,t$. This proves
+\[
+ \sqrt{L_f(u)}\le\epsilon_{L,N,p}
+          +e^{-\mu ud/2}\left(\sqrt{L_f(0)}+\epsilon_{L,N,p}\right).
+\]
+Let $L\to\infty$ with $N=(1+L)^3$ and $p$ sufficiently large at
+each $L$ that $\eta_p\le1/L$ as well as satisfying the group
+estimate. All subsequent parameters were fixed before each
+ordered limit. It follows that $L_f(u)\le e^{-\mu ud}L_f(0)$.
+
+\subsection{Recovering every positive energy}
+
+For clarity, $L_f(u)$ is the integral of
+$\langle[f]_\sigma,e^{-udH_\sigma}[f]_\sigma\rangle$ against
+the full-support phase measure. By the spectral theorem, the last
+bound for all $u$ annihilates the spectral projection on $[0,\mu)$
+applied to $[f]_\sigma$, first on average and then in every phase
+by continuity of continuous spectral tests. Use linearity and
+density as in \cite[Section 2]{smear}. The subspace with energy
+below $\mu$ is fixed by the spatial step in direction three.
+
+Here is the second direction argument for the present templates.
+Put $D=(1-\tau_0)F$ and take a fixed integer $b$ large enough to
+make $\tau_3^b D$ and $\Theta_3\tau_3^{-b}\Theta_0D$ positive in
+direction three. For $v\ge2b$ the ordered limit of
+$\E[(\Theta_0D)\tau_3^vD]$ is an inner product in that reflection
+space at delay $v-2b$ between these two words, with the latter
+word on the left. After axis exchange the right word is a spatial
+difference of a translated monomial. Apply the proved exponential
+estimate to it, splitting the template further if needed. The left
+word has finite reflected norm. Cauchy--Schwarz gives convergence
+to zero as $v\to\infty$. The same conclusion for finite sums
+follows by linearity and the same bound on cross terms.
+
+The mean ergodic theorem in direction three now gives zero
+phase-averaged squared projection of $[D]_\sigma$ onto the fixed
+subspace. Every nonnegative continuous energy test supported in
+$(0,\mu)$ vanishes on this vector, first on average and then in
+every phase. Since $[D]_\sigma=(1-e^{-dH_\sigma})[F]_\sigma$,
+density proves Theorem~\ref{th:main}. No Lorentz boost or
+assumption on the dimension at energy zero entered this step.
+
+\section{Physical boxes}
+
+Write $p_*=\lim_{l\to\infty}l^{-4}\log Z(l,l,l,l)$, with the
+cutoff and coupling held fixed, and put
+$C_*(\boldsymbol l)=\log Z(\boldsymbol l)-p_*\prod_i l_i$.
+Let $p_0(l)$ be the logarithm of the unnormalized top transfer
+eigenvalue on the spatial $l$-cube divided by $l^3$. Assume a
+bounded one-scale defect
+\[
+ 16\log Z(w,w,w,w)-\log Z(2w,2w,2w,2w)=O(1),\qquad aw\to s_*>0.
+\]
+For $x,t>s_*$ use $l_x=2\lfloor x/(2a)\rfloor$ and assume the
+following ordered limits exist on a common selection:
+\[
+  h(x)=\lim\frac{l_x^3}{a}[p_0(l_x)-p_*],\qquad
+  G(t,x)=\lim C_*(l_t,l_x,l_x,l_x),\qquad
+  \Phi(t)=\lim_{x\to\infty}\frac{G(t,x)}{x^3}.
+\]
+The first two limits take the mesh to zero and then the period to
+infinity. The third exists by pressure monotonicity. These
+definitions agree with \cite[Sections 5--6]{cells}. Here $h(x)$
+is a function of physical size, distinct from the integer step $h$.
+
+\begin{corollary}\label{cor:physical}
+Under the field inputs of Theorem~\ref{th:main} and the one-scale
+and shape hypotheses above, it suffices that
+\[
+ \liminf_{x\to\infty}h(x)<\infty,\qquad
+ \limsup_{t\to\infty}\frac{-\log\Phi(t)}{t}\ge\mu>0
+\]
+for the same spectral conclusion, with $-\log0=+\infty$.
+\end{corollary}
+\begin{proof}
+Choose $x_j\to\infty$ with $h(x_j)\le B<\infty$, then $t_j\to\infty$
+with $\log x_j=o(t_j)$ and
+$\Phi(t_j)\le\exp[-(\mu-1/j)t_j]$. For fixed $x,t$ and $R$ large,
+\[
+ \frac{\Delta_M(l_t)}{R^3}\le
+ \frac{C_*(l_t,M,M,M)}{R^3}\le\frac{C_*(l_t,l_x,l_x,l_x)}{(al_x)^3}.
+\]
+The first bound uses $p_0(M)\ge p_*$. In the second use pressure
+monotonicity. The ordered upper limit is at most $\Phi(t)$ by
+allowing the comparison size $x$ to tend to infinity at fixed $t$.
+
+At each $j$ take $R_j\ge j(t_j+x_j^5)$ sufficiently large and
+then meshes sufficiently fine for
+$\Delta_M(l_{t_j})/R_j^3\le2\exp[-(\mu-1/j)t_j]$ and
+$l_{x_j}^3[p_0(l_{x_j})-p_*]/a\le B+1$. Set $2r_i=l_{x_j}=v$
+and $2k=l_{t_j}$. Then
+\[
+ \frac{U}{R_j}
+ \le \frac{C_*(v,v,v,v)}{R_j}+\frac{v^3}{a}[p_0(v)-p_*]
+ \le O(x_j^4/R_j)+B+1.
+\]
+Here the normalized trace decreases with the long side and
+$C_*(v,v,v,v)$ is bounded by $(v/w)^4$ times the one-scale defect
+as in \cite[Section 5]{cells}. The logarithm of the transverse
+area is $o(t_j)$. Theorem~\ref{th:main} applies.
+\end{proof}
+
+The same comparison permits
+$v^4[p_0(v)-p_0(2v)]=O(av)$ at a growing scale $av=R^{o(1)}$
+in the logarithmic-time test with $\alpha=0$, using the factor
+eight comparison in \cite[Section 5]{cells}. No large-distance
+bound for $h$ or $\Phi$ on a Wilson continuum trajectory is proved
+here. The finite checks in \path{checks/batches} concern the
+probability identities, geometry, and order of the parameters.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{cells} \emph{A bound on spatial information from a long
+periodic cylinder}, companion draft, \path{papers/cells.pdf}.
+\bibitem{smear} \emph{From bounded observations to smeared fields
+by reflection}, companion draft, \path{papers/smear.pdf}.
+\bibitem{predict} \emph{Predicting signs and testing the energy spectrum},
+companion draft, \path{papers/predict.pdf}.
+\bibitem{oa} OpenAI,
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115/blob/6ca21d98b4022263fd7f2a3de5b5913b8495ee02/continuum-yang-mills-theory.pdf}{Continuum
+Yang--Mills theory}, informal manuscript of 15 November 2026,
+archived by the Yang--Mills group. Page references use the
+printed numbering of this version.
+\end{thebibliography}
+\end{document}
