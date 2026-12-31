@@ -1,0 +1,911 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\numberwithin{equation}{section}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\om}{\omega}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\pstar}{p_*}
+\begin{document}
+
+\notetitle{Sparse gauge fixing and the bulk Wilson pressure}{Sparse gauge fixing}
+\begin{abstract}
+We propose an $O(1/\beta)$ bound on the difference
+between the normalized Wilson bulk pressure and
+its Gaussian value in four dimensions. The argument
+for the lower bound also works with one period
+fixed, uniformly in that period. A gauge subgroup
+leaves one site fixed in each large spatial block.
+For the remaining degrees of freedom we use a
+Gaussian trial measure on a linear slice. To obtain
+an injective chart, we write most of the trial field
+as an adjoint curl and use a cancellation on each
+face. The upper bound uses monotonicity and an
+estimate for the vacuum on smaller spatial tori.
+A consequence is the free thermal coefficient
+when the time period tends to infinity with its
+fourth power small compared with $\beta$.
+\end{abstract}
+
+\section{Statement and pressure conventions}
+
+Fix a nontrivial compact connected semisimple matrix
+group $G\subset U(m)$, $d=\dim G$. Use Haar probability,
+the real matrix inner product induced by
+$|X|^2=m^{-1}\Tr(X^*X)$ and the corresponding group
+volume $\V_G$. In an untwisted four-dimensional
+periodic box of $N$ sites with all finite periods integers at least
+three put
+\begin{align*}
+ S&=\sum_f v(U_f),\qquad v(g)=\tfrac12 |g-I|^2,\qquad
+ I_\beta=\int_G e^{-\beta v(g)}\,\dd g,\\
+ Z_\beta&=\int e^{-\beta S}\,\dd U,\qquad
+ p=\frac1N\log\frac{Z_\beta}{I_\beta^{3N}} .
+\end{align*}
+Products and sums use each positively oriented
+link or face once. The pressure is nonincreasing
+in each period. Indeed in any chosen direction
+$Z_\beta/I_\beta^{3N}=\Tr K^n$ with $K$ the positive
+semidefinite physical transfer and $n$ that period,
+as in \cite{vacuumwindow}. Its Schatten $n$-norm is
+nonincreasing in $n$. The limits below exist by
+monotonicity and the trivial bound $S\le 12N$.
+
+Write $\pstar$ for the limit in all four periods
+and $p_t$ for the limit in three periods with the
+fourth held at $t$. Use the normalized integral
+$\int_k$ on $[-\pi,\pi]^3$ and set
+\[
+ \omega(k)=2\operatorname{arsinh}
+     \sqrt{\textstyle\sum_{i=1}^3\sin^2(k_i/2)},\qquad
+ \bar\omega=\int_k\omega(k),\qquad
+ \J(t)=-\int_k\log(1-e^{-t\omega(k)}).
+\]
+
+\begin{theorem}\label{th:main}
+With constants depending only on the fixed matrix
+group, for all sufficiently large $\beta$,
+\begin{align}
+       |\pstar+d\bar\omega|&\le C/\beta,                        \label{eq:bulk}\\
+       p_t&\ge -d\bar\omega+2d\,\J(t)/t-C/\beta
+                              \qquad(t\ge3).                  \label{eq:cyl}
+\end{align}
+In particular, with $a_d=\pi^2d/45$,
+\begin{equation}\label{eq:joint}
+  t\to\infty,\qquad t^4/\beta\to0
+     \quad\Longrightarrow\quad t^4(p_t-\pstar)\longrightarrow a_d .
+\end{equation}
+\end{theorem}
+
+The lower bounds will follow from a single chart
+on each of a sequence of periodic lattices. They
+do not require coverage by such charts. The upper
+bound in \eqref{eq:bulk} uses the estimate at a
+small fixed volume ratio in \cite[Section 7.2]{vacuumwindow}.
+For the upper limit in \eqref{eq:joint} we use the
+other estimate of that section, with a second limit
+in the spatial aspect ratio. We do not claim a
+uniform $C/\beta$ upper error in \eqref{eq:cyl}.
+After vacuum subtraction the thermal trace has
+logarithm per spatial site $t(p_t-\pstar)$
+in the thermodynamic limit. For clarity, this means
+the limit of $L^{-3}\log\Tr(K/\lambda)^t$ with
+spatial cube side $L$ and largest eigenvalue $\lambda$.
+
+\section{A linear slice with sparse fixed sites}
+
+Use periods $L,L,L,t$ with $3\le t\le L$ and $L$
+a multiple of
+\[
+   b=\lceil(\beta\log\beta)^{1/3}\rceil,\qquad
+                         h=\beta^{-1/2}.
+\]
+Partition each spatial layer into cubes of $b^3$
+sites, called blocks. Choose the same relative
+corner in every block to form the set of pins $P$.
+Put $s=|P|=N/b^3$. A link belongs to the block of
+its head, including for time links.
+
+Let $d_0 f(e)=f_y-f_x$ on $e=(x,y)$ and let $d_1$
+be oriented summation on each elementary face. Use
+counting norms throughout. Write $D$ for $d_0$ on
+site fields zero at $P$, and
+\[
+  \Delta=d_0^*d_0,\qquad \Delta_P=D^*D,\qquad
+  \HH=\ker D^*\quad\text{on Lie algebra links}.
+\]
+Determinants of the two scalar Laplacians below
+are for one real color. Both the scalar operators
+and the differentials act componentwise on arrays.
+
+\subsection{Two bounds for the pinned gradient}
+
+For a site array $f$ zero at the pins, and any block $B$,
+\begin{equation}\label{eq:point}
+    \max_{x\in B}|f_x|^2\le C\sum_{e\text{ internal to } B}
+                                  |d_0 f(e)|^2 .
+\end{equation}
+Indeed the graph Laplacian with just the internal
+edges of the spatial cube (omitting wraparound edges
+even when $b=L$) has normalized cosine
+eigenvectors of sup norm at most $C b^{-3/2}$.
+Its eigenvalues are $4\sum_i\sin^2(\pi j_i/(2b))$
+for $0\le j_i<b$. The diagonal of the inverse off
+constants is bounded by $C b^{-1}\sum_{0<|j|\le2b}
+|j|^{-2}\le C$. Expand the difference of the values
+at $x$ and its pin, and use Cauchy--Schwarz. In
+particular the diagonal of $\Delta_P^{-1}$ is
+bounded by a fixed constant.
+
+We also have
+\begin{equation}\label{eq:det}
+     \det\Delta_P\ \ge\ (\det{}'\Delta)/(N\,8^{s-1}).
+\end{equation}
+Delete first a single pin from $\Delta$. The cofactor
+equals $\det{}'\Delta/N$, since the normalized null
+vector is constant. Take the Schur complement on the
+remaining $s-1$ pins after eliminating all free sites.
+It is positive with diagonal entries at most eight,
+by comparison with the principal block of the original
+Laplacian. Hadamard's inequality gives
+\eqref{eq:det}.
+
+\subsection{An estimate using a face potential}
+
+Suppose a Lie algebra link array $X$ can be written
+\begin{equation}\label{eq:admit}
+ X=d_1^*F+R,\qquad
+   \max_f |F_f|\le\eps,\qquad
+   \max_B \Big(\sum_{e\in B}|R_e|^2\Big)^{1/2}\le\eps .
+\end{equation}
+In particular $\max_e|X_e|\le C\eps$. For any
+matrix site field $u$ vanishing at the pins we have
+\begin{equation}\label{eq:cancel}
+ \left|\sum_{e=(x,y)}\langle d_0u(e),X_e u_y\rangle\right|
+  +\left|\sum_{e=(x,y)}\langle d_0u(e),u_y X_e\rangle\right|
+                 \le C\eps\norm{d_0u}_2^2 .
+\end{equation}
+For the remainder $R$ use Cauchy--Schwarz and
+\eqref{eq:point}, since $\sum_e |R_e|^2|u_y|^2$
+is bounded by $C\eps^2\norm{d_0u}_2^2$.
+For $d_1^*F$ expand each sum face by face. Within
+one face replace the four $u_y$ in the undifferentiated
+factor by their differences from the same corner.
+This is exact since $\sum_{e\in\partial f}
+\operatorname{sgn}(f,e)d_0u(e)=0$ in the positive
+link convention. The resulting face contribution is
+bounded by $C|F_f|\sum_{e\in\partial f}|d_0u(e)|^2$.
+Bounded overlap proves \eqref{eq:cancel} for both
+orders of multiplication. The use of a face potential
+allows large blocks without a loss from a nearly
+constant $u$ away from the pins.
+
+The cancellation occurs before taking absolute
+values. For example on an even four-dimensional
+cube with one pin at zero let $u$ be the real
+two-vector $(1,N^{-1/2}(-1)^{x_1})$ off the pin
+and zero on it. Take a face field only in directions
+$1,2$, equal to $(-1)^{x_2}$ times the quarter-turn
+matrix. With ordinary Euclidean vector norms, taking
+absolute values link by link in the first sum of
+\eqref{eq:cancel} gives $4(N-2)/\sqrt N$, while the
+signed sum vanishes and $\norm{d_0u}_2^2=12$.
+Indeed away from the pin the only nonzero difference
+is the alternating change of the second component
+in direction one. The two removed contributions
+have opposite signs, and the eight incident links
+contribute zero to the pairing by skew symmetry.
+This example concerns a proposed absolute-value
+inequality for general site fields.
+
+\section{A chart for the lower bound}
+
+Take $\eps>0$ sufficiently small. On arrays
+$X\in\HH$ satisfying \eqref{eq:admit} and group
+site fields $g$ with $g_x=I$ on $P$ use the map
+\begin{equation}\label{eq:chart}
+                  U_e=g_x e^{X_e}g_y^{-1}.
+\end{equation}
+The set of allowed arrays is compact, convex and
+centrally symmetric. We give the two properties
+needed for change of variables.
+
+\subsection{Injectivity}
+
+Suppose $e^{X_e}g_y=g_x e^{Y_e}$ for two allowed
+arrays and a group field equal to the identity at
+the pins. The linear map on matrices
+\[
+   M\ \mapsto\ \int_0^1 e^{vX_e}M e^{(1-v)Y_e}\,\dd v
+\]
+is within $C\eps$ of the identity and takes
+$X_e g_y-g_yY_e$ to $(g_x-g_y)e^{Y_e}$, by direct
+differentiation. Hence for $u=g-I$ we have
+\[
+       -d_0u(e)=X_e-Y_e +X_e u_y-u_yY_e
+                            +O(\eps |d_0u(e)|).
+\]
+The link term $X-Y$ is orthogonal to $d_0u$, also
+for ambient matrix fields because $D^*(X-Y)=0$
+is a componentwise identity. Pair with $d_0u$
+and apply \eqref{eq:cancel} twice. This gives
+$\norm{d_0u}_2^2\le C\eps\norm{d_0u}_2^2$.
+Consequently $g=I$ and $X=Y$ by local injectivity
+of the link exponential. Taking the relative group
+field proves injectivity of \eqref{eq:chart}.
+
+\subsection{A lower Jacobian bound}
+
+In right trivialization let
+$T_X=\int_0^1\Ad_{\exp(vX)}\,\dd v$ linkwise.
+At the identity site field the differential of
+\eqref{eq:chart} sends $(u,W)$ to
+\[
+          u_x-\Ad_{e^{X_e}}u_y+T_{X_e} W_e .
+\]
+Its absolute Jacobian is independent of the site
+field by isometry. Factor out $T_X$ on all links.
+The resulting site columns are exactly
+\[
+        A_X u(e)=-T_{X_e}^{-1}d_0 u(e)-[X_e,u_y]
+\]
+since $\Ad_{\exp X_e}-I=T_{X_e}\ad_{X_e}$, and
+the other columns are the identity inclusion of
+$\HH$. On the site space put $J=D\Delta_P^{-1/2}$
+and $M_X=-J^* A_X\Delta_P^{-1/2}$. The map $J$ is
+an isometry onto $\HH^\perp$, so the absolute
+Jacobian with site Riemannian and slice Euclidean
+volumes is
+\begin{equation}\label{eq:jac}
+       (\det\Delta_P)^{d/2}\,|\det T_X|\,|\det M_X|.
+\end{equation}
+Here $M_0=I$. By \eqref{eq:cancel} and
+$\norm{T_{X_e}^{-1}-I}\le C\eps$, the symmetric part
+of $M_X$ is bounded below by $(1-C\eps)I$.
+This holds along the entire segment from $0$ to $X$,
+so all inverses there have bounded operator norm.
+
+For $0\le z\le1$, writing primes for $z$ derivatives,
+\[
+       \norm{M_{zX}'}_{\hs}\le C\norm X_2,\qquad
+       \norm{M_{zX}''}_{\rm tr}\le C\norm X_2^2 .
+\]
+Indeed each row block of $\Delta_P^{-1/2}$ has
+bounded Hilbert--Schmidt norm by \eqref{eq:point},
+as does each row block of $J$. Before the projection
+by $J^*$ the differentiated link blocks have norms
+at most $C|X_e|$ and $C|X_e|^2$. Sum the squares
+for the first derivative and the trace norms of
+the bounded-rank blocks for the second. The trace
+of $M_{zX}'$ at $z=0$ vanishes. Each term is a
+scalar site matrix tensored with $\ad_{X_e}$,
+whose trace is zero. Thus the second derivative
+formula for $\log\det M_{zX}$ gives
+\[
+           \log|\det M_X|\ge -C\norm X_2^2 .
+\]
+The same lower bound holds for $\log|\det T_X|$
+by the smooth linkwise expansion and the same
+zero trace. In particular the differential is
+invertible and the lower bound in \eqref{eq:jac}
+beyond the scalar determinant has logarithmic cost
+at most quadratic in the links.
+
+\section{A Gaussian trial law on the slice}
+
+The link space $\HH$ has dimension $(3N+s)d$.
+Use the orthogonal splitting
+\[
+       \HH=\ran d_1^*\ \oplus\ \mathcal H_0,\qquad
+       \mathcal H_0=\HH\cap\ker d_1 .
+\]
+For each nonzero Fourier frequency the curl square
+has three eigenvalues equal to the scalar symbol
+$\mu=4\sum_{i=1}^4\sin^2(k_i/2)$ and one zero,
+per color. This follows by taking the exterior
+product with the gradient symbol. All four vanish
+at zero. Hence $\dim\mathcal H_0=(s+3)d$.
+Take $W$ centered Gaussian on $\HH$ with precision
+$d_1^*d_1$ on the first summand and identity on the
+second. Its unnormalized integral is
+\begin{equation}\label{eq:gaussian}
+       (2\pi)^{(3N+s)d/2}\,(\det{}'\Delta)^{-3d/2}.
+\end{equation}
+
+We need an event on which $hW$ is allowed and
+conditioning retains bounded fourth moments on every
+link. All bounds below are uniform for $3\le t\le L$.
+For $0<\eta\le1$,
+\begin{equation}\label{eq:sum}
+    \frac1N\sum_{\mu>0}\frac1\mu\le C,\qquad
+    \frac1N\sum_{0<\mu<\eta}\frac1\mu
+             \le C(\sqrt\eta+t/L^3) .
+\end{equation}
+For nonzero spatial frequency, bound the summand
+by $C L^2/|j|^2$ in centered spatial indices
+and sum three-dimensional shells, restricted to
+$|j|\le C L\sqrt\eta$ in the second estimate.
+For zero spatial frequency use the reciprocal
+square series on the remaining time modes.
+It follows that each link has bounded covariance,
+including the orthogonal projector on $\mathcal H_0$.
+
+Set $\eta=\beta^{-1/2}$. Let $W_>$ denote the
+component on the first summand with $\mu\ge\eta$,
+and write
+\[
+       W=d_1^*H+Y,\qquad H=d_1(d_1^*d_1)^{-1}W_>,
+                  \qquad Y=W-W_>.
+\]
+The inverse here acts on $\ran d_1^*$.
+The covariance of $H$ at each face is bounded by
+$C N^{-1}\sum_{\mu\ge\eta}\mu^{-2}\le C/\eta$,
+by the Fourier decomposition and \eqref{eq:sum}.
+For each block,
+\begin{equation}\label{eq:block}
+ \E\sum_{e\in B}|Y_e|^2
+       \le C b^3(\sqrt\eta+t/L^3)+C = o(\beta).
+\end{equation}
+Indeed the low coexact part obeys \eqref{eq:sum}.
+For $\mathcal H_0$ all blocks have equal trace
+of the coordinate restriction of its projector,
+by translations through multiples of $b$ in space
+and one step in time. Their sum is $(s+3)d$,
+so each contributes at most $4d$. Also $L\ge b$,
+so $b^3 t/L^3\le b$.
+
+Let $\mathcal E$ require $|hH_f|\le\eps$ for
+every face and $h^2\sum_{e\in B}|Y_e|^2\le\eps^2$
+for every block. The probability of each face
+condition is at least $1-Ce^{-c\sqrt\beta}$ by
+the fixed-dimensional Gaussian tail, and of each
+block condition at least $1/2$ by \eqref{eq:block}.
+All these conditions are centrally symmetric
+convex sets in the same Gaussian space. The
+Gaussian correlation inequality \cite{gci},
+applied successively, gives
+\begin{equation}\label{eq:prob}
+       \log\PP(\mathcal E)\ge -C N e^{-c\sqrt\beta}-Cs .
+\end{equation}
+It also bounds conditional moments without a factor
+$\PP(\mathcal E)^{-1}$. Apply it to $\mathcal E$
+and $\{|W_e|\le u\}$ for each $u$. The conditional
+tail of $|W_e|$ is at most its original tail, so
+$\E[|W_e|^2+|W_e|^4\mid\mathcal E]\le C$.
+By construction $X=hW$ on this event satisfies
+\eqref{eq:admit}.
+
+\section{Integration and the thermodynamic limit}
+
+Use \eqref{eq:chart} only over the event just
+constructed. Gauge invariance cancels the site
+variables from the action. We use
+\[
+ \frac{S(e^{hW})}{h^2}
+   =\frac12\norm{d_1W}_2^2+h\,C_3(W)
+            +O\left(h^2\sum_e |W_e|^4\right).
+\]
+The cubic $C_3$ is odd. This is the linkwise Taylor
+expansion on each face with bounded fourth derivatives
+and bounded overlap. Under the conditional law
+on $\mathcal E$ the cubic has mean zero by symmetry.
+Compared with the trial precision the unused term
+$\norm{\operatorname{proj}_{\mathcal H_0} W}_2^2/2$
+in the log density ratio is nonnegative. Thus the
+conditional expectation of the log ratio of the
+action weight to the unnormalized Gaussian weight
+is at least $-Ch^2N$. The determinant factors
+$|\det T_X|\,|\det M_X|$ have the same lower bound
+in mean logarithm. Applying Jensen's inequality to
+the product and inserting \eqref{eq:jac},
+\eqref{eq:gaussian} and \eqref{eq:prob} gives
+\begin{align}
+ Z_\beta\ \ge{}&
+  \left(\frac{(2\pi h^2)^{d/2}}{\V_G}\right)^{3N+s}
+  (\det\Delta_P)^{d/2}(\det{}'\Delta)^{-3d/2}
+                 \exp[-C(h^2N+s)].                    \label{eq:Z}
+\end{align}
+Indeed the $N-s$ free site volumes cancel that many
+of the $4N$ Haar denominators and the dimension
+of the rescaled slice is $(3N+s)d$.
+The one-link normalization is
+$I_\beta=(2\pi h^2)^{d/2}\V_G^{-1}(1+O(h^2))$
+by the even Taylor expansion at the unique minimum.
+Using \eqref{eq:det} and $s\log\beta\le N/\beta$,
+we arrive at
+\begin{equation}\label{eq:finite}
+               p\ge -\frac dN\log\det{}'\Delta
+                  -C/\beta-\frac{d\log N}{2N}.
+\end{equation}
+The block size was chosen so even the normalization
+cost proportional to $s\log\beta$ fits the error.
+
+Now fix $\beta,t$ and take $L\to\infty$ through
+multiples of $b$. For a nonzero spatial momentum
+$k$, the temporal product of the scalar symbols is
+$e^{t\omega(k)}(1-e^{-t\omega(k)})^2$, by the
+roots of unity. For zero spatial momentum omitting
+the constant slot gives $t^2$. It follows that
+\[
+     N^{-1}\log\det{}'\Delta
+                \longrightarrow \bar\omega-2\J(t)/t.
+\]
+The logarithmic singularity at zero is integrable
+and the contribution from a ball of small radius
+$\rho$ to the limiting Riemann sums is
+$O_t(\rho^3(1+|\log\rho|))$ by shells. This proves
+\eqref{eq:cyl}. Sending $t\to\infty$ also proves the
+lower bound in \eqref{eq:bulk}.
+
+\subsection{Keeping a finite-volume term}
+
+For every $3\le t\le L$, with no divisibility condition,
+we can retain a logarithmic contribution. For $N=tL^3$,
+\begin{align}
+  Np\ &\ge -d\log\det{}'\Delta
+         +\tfrac d2\log(\beta N)-C(1+N/\beta),          \label{eq:onepin}\\
+  Np\ &\ge -d N\bar\omega+2d L^3\J(t)
+         +\tfrac d2\log(\beta t/L)-C(1+N/\beta).        \label{eq:onedensity}
+\end{align}
+We give the details since normalizing one direction
+at a time can conceal the logarithm.
+
+First suppose $N\le\beta\log\beta$. Take the entire
+torus as a single block with one pin. The Fourier
+estimate \eqref{eq:sum} gives \eqref{eq:point}
+by subtracting the value at the pin. All chart
+arguments still apply. The space $\mathcal H_0$
+now consists exactly of the four constant link
+directions per color, by its dimension and the
+inclusion of constants. Give it covariance
+$\sigma^2 I$ in the Euclidean link norm, with
+\[
+              \sigma^2=c_0\min(\beta,\sqrt{\beta N}).
+\]
+In \eqref{eq:block} the expected squared norm
+from the low coexact part on the entire torus is
+at most $C(N\beta^{-1/4}+t^2)=o(\beta)$ since
+$t^4\le N$. The constants contribute $4d\sigma^2$.
+Thus for $c_0>0$ small the block event still has
+probability at least $1/2$. The sum of the conditional
+second and fourth moments at any link is now bounded
+by $C(1+\sigma^4/N^2)$ since normalized constants
+have size $N^{-1/2}$. This costs $C(1+N/\beta)$
+in the Jensen argument, using $\sigma^4\le C\beta N$.
+The trial Gaussian normalization gains $\sigma^{4d}$,
+and its unused flat precision term is still favorable.
+The cofactor in \eqref{eq:det} is exact. Combining
+the extra Haar factor, the cofactor and this gain,
+the nonconstant terms beyond the scalar determinant
+in the log bound are
+\[
+     -\tfrac d2\log\beta-\tfrac d2\log N+4d\log\sigma
+      =\tfrac d2\log(\beta N)+2d\log c_0
+                     -d\log_+(N/\beta).
+\]
+Here $\log_+ x=\max(0,\log x)$. This proves
+\eqref{eq:onepin} in this range.
+
+For the comparison with the cylinder we use
+\begin{equation}\label{eq:aliasheat}
+   \log\det{}'\Delta=N(\bar\omega-2\J(t)/t)
+                               +2\log L+O(1)
+                          \qquad(3\le t\le L).
+\end{equation}
+Let $k_s(x)$ be the infinite-line heat kernel
+of the nearest-neighbor positive Laplacian
+at positive heat time $s$, and $H_j(s)$ the trace
+of this heat kernel on the cycle of length $j$.
+Define
+\[
+ A(s)=H_t(s)\big[H_L(s)^3-L^3 k_s(0)^3\big].
+\]
+By the integral formula for $\log\mu$ the difference
+between the two determinant terms on the two sides
+of \eqref{eq:aliasheat}, before the $2\log L$,
+is
+\[
+                  \int_0^\infty (1-e^{-s}-A(s))\frac{\dd s}{s}.
+\]
+Indeed the cylinder uses spatial integration and
+temporal summation, and the finite torus drops one
+zero. The formula follows also by truncation of the
+integral, using integrability of the logarithm for
+the cylinder. We show that on $s\le L^2$ the integral
+of $|A(s)|/s$ is bounded and on $s>L^2$ the same
+holds with $|1-A(s)|/s$.
+
+By Fourier sums $k_s(0)\le C(1+s)^{-1/2}$ and
+$H_j(s)\le 1+Cj(1+s)^{-1/2}$. By periodization,
+for $s\le L^2$,
+\[
+ 0\le H_L(s)/L-k_s(0)
+   =\sum_{n\ne0}k_s(nL)
+   \le \frac{C}{\sqrt{1+s}}\frac{s+s^3}{L^6}.
+\]
+To see the last inequality split the heat kernel
+into two equal times. One displacement is at least
+$|n|L/2$ in absolute value. Use the supremum bound
+on the other transition and the sixth moment
+$O(s+s^3)$ on the first, then sum $|n|^{-6}$.
+The moment follows by differentiating
+$\exp(s(\cosh u-1))$ at zero for the half-time walk.
+For $1\le s\le L^2$, these estimates give
+$A(s)\le C s/L^2$ using $t\le L$.
+For $s<1$ the bound is $Cs/L^2$ as well. For
+$s\ge L^2$ use $H_j(s)-1\le C e^{-cs/L^2}$
+for $j=t,L$ and the bound on $k_s(0)$ to obtain
+$|1-A(s)|\le C(e^{-cs/L^2}+L^3 s^{-3/2})$.
+Integrating proves \eqref{eq:aliasheat}.
+
+Thus \eqref{eq:onepin} and \eqref{eq:onedensity}
+are equivalent after a change of constant.
+If $N>\beta\log\beta$, then $\log(\beta N)\le C N/\beta$.
+In this case \eqref{eq:onedensity} follows already
+from $p\ge p_t$ and \eqref{eq:cyl}. This completes
+both estimates for all the stated periods.
+
+\section{Upper bounds from spatial vacuum energies}
+
+Write $p_0(L_1,L_2,L_3)$ for the log of the largest
+transfer eigenvalue divided by $L_1L_2L_3$.
+By the Schatten norm limit this equals the pressure
+with the remaining period sent to infinity. The
+monotonicity used in Section 1 permits the infinite
+limits in any order. We use the Fourier estimate of
+\cite[Section 6]{vacuum}. The average of $-d\omega$
+over the spatial momentum grid is
+\begin{equation}\label{eq:alias}
+  -d\bar\omega+\frac d{\pi^2}
+      \sum_{j\in\Z^3\setminus\{0\}}
+          |(L_1 j_1,L_2 j_2,L_3 j_3)|^{-4}
+                           +O((\min L_i)^{-6}).
+\end{equation}
+This follows by absolute summation from the Fourier
+coefficients $-1/(\pi^2 |u|^4)+O(|u|^{-6})$ of
+$\omega$ at nonzero $u$.
+
+Choose $\ell=\lfloor a\beta^{1/4}\rfloor$ with $a>0$
+small enough for \cite[Eq.~(7.5)]{vacuumwindow}
+on the cube. Then
+\[
+     \pstar\le p_0(\ell,\ell,\ell)
+         \le -d\bar\omega+C\ell^{-4}
+         \le -d\bar\omega+C'/\beta .
+\]
+This completes \eqref{eq:bulk}. For \eqref{eq:joint}
+the lower limit follows from \eqref{eq:bulk},
+\eqref{eq:cyl} and $2d t^3\J(t)\to a_d$.
+For the last limit rescale the momentum by $t$,
+use $\omega(k)\ge c|k|$ on the cube, and integrate
+the positive series for $-\log(1-e^{-|x|})$ in
+polar coordinates, using $\zeta(4)=\pi^4/90$.
+
+Fix an integer $A\ge1$. By monotonicity and
+\cite[Eq.~(7.4)]{vacuumwindow} on a spatial rectangle,
+along the sequences of \eqref{eq:joint} we have
+\begin{align}
+ \limsup\, t^4(p_t+d\bar\omega)
+  &\le\limsup\, t^4(p_0(t,At,At)+d\bar\omega) \nonumber\\
+  &\le\frac d{\pi^2}\sum_{j\ne0}
+            (j_1^2+A^2 j_2^2+A^2 j_3^2)^{-2}.        \label{eq:rect}
+\end{align}
+First taking the indicated upper limit keeps the
+aspect ratio fixed. Sending $A\to\infty$ leaves only
+the first axis by dominated convergence, giving
+$a_d$. Since $t^4/\beta\to0$, this proves
+Theorem~\ref{th:main}.
+
+One also obtains a bound without an aspect-ratio
+condition for the vacuum on a spatial rectangle.
+For $r=\min_i L_i$,
+\begin{equation}\label{eq:all}
+     -C/\beta\le p_0(L_1,L_2,L_3)+d\bar\omega
+                              \le C(r^{-4}+\beta^{-1}).
+\end{equation}
+The lower bound uses $\pstar$. For the upper bound
+compare with a cube of side $\min(r,\ell)$, applying
+the same fixed-ratio upper bound and \eqref{eq:alias}.
+Bounded side lengths can be included by $K$ being a
+contraction. Combining \eqref{eq:all} and \eqref{eq:onedensity}
+on the cube also gives, for $3\le t\le L$,
+\[
+   \log\Tr(K/\lambda)^t\ge 2dL^3\J(t)
+        +\tfrac d2\log(\beta t/L)-C(1+tL^3/\beta).
+\]
+In particular $0\le p_t-\pstar\le
+C(t^{-4}+\beta^{-1})$. This estimate by itself gives
+no decay at fixed $\beta$ beyond the error scale.
+
+\section{Thermal traces in finite boxes and electric sectors}
+
+For a spatial cube of side $L$ put $V=L^3$,
+$\lambda=\norm K$ and
+\[
+    Y(t)=\log\Tr(K/\lambda)^t,\qquad
+    Y_\chi(t)=\log\Tr P_\chi(K/\lambda)^t ,
+\]
+where $P_\chi$ is projection to a character of the
+three spatial center seams $Z(G)^3$. All traces
+are on gauge-invariant states. Let $Y_1$ denote
+the trivial character trace in logarithmic units.
+We first prove a finite-volume estimate for all
+characters, even those without the vacuum.
+
+\subsection{A comparison by three winding loops}
+
+There is a constant $C$ such that for all sufficiently
+large $\beta$, all $L\ge3$, $t\ge3$ and all $\chi$,
+\begin{equation}\label{eq:sector}
+       Y(t)-C\beta t L\le Y_\chi(t)\le Y(t),
+            \qquad Y_1(t)\ge Y(t)-3\log |Z(G)|.
+\end{equation}
+The last bound uses the positive integrals for
+all seam insertions in the trivial projector,
+as in \cite{thermal}. For the first choose three
+straight spatial cycles, one in each direction,
+and remove every spatial face using any of their
+$3L$ links. The cycles have disjoint link sets and
+may meet at vertices. Write $S_{\rm r}$ for the
+remaining spatial action, $S_{\rm sp}$ for the original
+one. Then $0\le S_{\rm sp}-S_{\rm r}\le C L$.
+
+On the physical space let $Q$ be the product of
+the normalized one-link convolutions. For a spatial
+action $S'$ the transfer
+$e^{-\beta S'/2}Q e^{-\beta S'/2}$ has the same
+nonzero eigenvalues in every sector as
+$Q^{1/2} e^{-\beta S'}Q^{1/2}$ by the two orders of
+a product and its adjoint. Gauge and seam symmetries
+are preserved. The latter operators for the full
+and reduced actions are ordered between factors
+$e^{-C\beta L}$ and one. Thus min--max gives the
+same bounds, raised to the $t$-th power, on their
+unnormalized sector traces.
+
+Denote by $K_{\rm r}$ the physical transfer on the
+remaining links alone with action $S_{\rm r}$,
+and by $\widetilde K$ the physical transfer for
+$S_{\rm r}$ with the cycle links included. We have
+\begin{equation}\label{eq:rest}
+           \Tr\widetilde K^t
+          \le (\Tr Q_{\rm link}^t)^{3L}\Tr K_{\rm r}^t .
+\end{equation}
+Indeed compute the physical trace with a single
+site group average on the closing step of the
+unprojected power. At a fixed site transformation
+the integrand is a product of the remaining trace
+integrand and $3L$ one-link twisted traces. All
+are nonnegative by their integral kernels. Each
+one-link trace is at most $\Tr Q_{\rm link}^t$
+by unitarity of the endpoint action. Integration
+gives \eqref{eq:rest}, even at shared vertices.
+Also $\Tr Q_{\rm link}^t\le I_\beta^{-1}$ by
+positivity, contraction and the diagonal trace at
+time one.
+
+For the reverse comparison in a prescribed sector,
+choose an irreducible representation for each
+cycle with the required central character, reversing
+the character if the seam convention requires it.
+Such representations exist by decomposing the
+nonzero central-character subspace of $L^2(G)$
+in the Peter--Weyl theorem. That subspace is nonzero
+by translating a function supported in a small
+neighborhood disjoint from its nonidentity central
+translates. Only a fixed finite list is needed.
+The character of the cycle product is a nonzero
+gauge-invariant function and an eigenvector of the
+cycle convolution with eigenvalue $q_\rho^L$.
+Here $q_\rho$ is the scalar convolution eigenvalue
+of the central one-link law in the chosen representation.
+It tends to one for each fixed representation by
+concentration at the identity, so is at least $1/2$
+for large $\beta$.
+
+Tensor these three cycle functions, normalized,
+with the trivial-seam physical space on the remaining
+links. This gives an isometric subspace in sector
+$\chi$, invariant under $\widetilde K$. Its trace
+contribution is at least
+\[
+      2^{-3Lt}|Z(G)|^{-3}\Tr K_{\rm r}^t,
+\]
+using the trivial-projector estimate also on the
+remaining graph. Combining this with \eqref{eq:rest},
+$\log I_\beta^{-1}=O(\log\beta)$ and the min--max
+comparison proves \eqref{eq:sector}. The same
+vacuum is used on both sides after normalization.
+
+\subsection{Growing periods}
+
+\begin{corollary}\label{cor:thermal}
+At fixed sufficiently large $\beta$ and fixed
+$t\ge3$, every electric character satisfies
+\begin{equation}\label{eq:infinite}
+       \lim_{L\to\infty} V^{-1}Y_\chi(t)
+         =\lim_{L\to\infty} V^{-1}Y(t)=t(p_t-\pstar).
+\end{equation}
+For the joint limit $t\to\infty$, $t^4/\beta\to0$,
+we have
+\begin{align}
+   \frac{t^3}{V}Y(t),\quad \frac{t^3}{V}Y_1(t)
+          &\longrightarrow a_d &&\text{if }t\log\beta=o(L),
+                                                    \label{eq:finiteT}\\
+   \frac{t^3}{V}Y_\chi(t)
+          &\longrightarrow a_d &&\text{if }\beta t^4=o(L^2)
+                  \quad\text{for any }\chi .           \label{eq:charged}
+\end{align}
+\end{corollary}
+
+\begin{proof}
+We have $Y(t)/V=t[p(t,L,L,L)-p_0(L,L,L)]$ exactly.
+For \eqref{eq:infinite} use monotonicity and
+\eqref{eq:sector}. For \eqref{eq:finiteT} the lower
+bound follows from $p(t,L,L,L)\ge p_t$,
+\eqref{eq:all} and \eqref{eq:cyl}. For the upper
+bound fix an integer $A\ge1$, let $R=At$ and use
+\[
+           p(t,L,L,L)\le p(t,R,R,L).
+\]
+Take the transfer on spatial lengths $t,R,R$ and
+write $\lambda'$ for its largest eigenvalue.
+The trace at period $L$ is at most $(\lambda')^{L-t}$
+times the trace at period $t$. We claim
+\[
+ \log\Tr K_{t,R,R}^{\,t}=
+      t\log\Lambda_{t,R,R}+\log D_\beta+O_A(1),
+ \quad D_\beta=\beta^{d/2}(\log\beta)^u ,
+\]
+where $u$ is the number of $\su(2)$ ideals and
+$\Lambda_{t,R,R}$ denotes the free product eigenvalue
+from \cite{vacuumwindow}. Indeed apply
+\cite[Theorem 1.1]{shapetrace} on these comparable
+periods. In the determinant, the omitted zero gives
+$t^2$ and the logarithm of the product of thermal
+factors off zero is bounded by the exponential
+series over nonzero centered spatial indices with
+rate $c/A$. The numerator $(t^2 R^2)^{d/2}$
+cancels the power $t^{2d}$ up to a shape constant.
+In particular
+\begin{align*}
+   p(t,R,R,L)
+      &\le (1-t/L) p_0(t,R,R)
+        +(t/L)\frac{\log\Lambda_{t,R,R}}{t R^2}
+                    +O_A\left(\frac{\log\beta}{t R^2 L}\right).
+\end{align*}
+The last term is $o(t^{-4})$ under
+\eqref{eq:finiteT}. Apply the same rectangle estimate
+and Fourier sum as in \eqref{eq:rect}, and use
+$p_0(L,L,L)\ge\pstar$. Let $A\to\infty$ to get
+the upper limit $a_d$. Finally apply \eqref{eq:sector}
+for the trivial character and for \eqref{eq:charged},
+whose hypothesis implies that of \eqref{eq:finiteT}.
+\end{proof}
+
+\subsection{Counts at small energy density}
+
+Let $\mathcal N_\chi(E)$ count the energies
+$\epsilon_i=\log(\lambda/\lambda_{\chi,i})<E$
+with multiplicity, for positive eigenvalues in sector
+$\chi$. Use $\mathcal N(E)$ for the full count.
+
+\begin{corollary}\label{cor:counts}
+Let $e\downarrow0$ with $\beta e\to\infty$.
+For the full count and the trivial sector, if
+$e^{-1/4}\log\beta=o(L)$, then
+\begin{equation}\label{eq:counts}
+   \log\mathcal N(eV)
+       \sim \log\mathcal N_1(eV)
+       \sim \tfrac43(3a_d)^{1/4} V e^{3/4}.
+\end{equation}
+The same leading term holds in each electric sector
+if $\beta/e=o(L^2)$. In particular for the iterated
+limits, both the upper and lower limits as $L\to\infty$
+of $V^{-1}\log\mathcal N_\chi(eV)$ are asymptotic
+to $\tfrac43(3a_d)^{1/4}e^{3/4}$ as $e\downarrow0$,
+$\beta e\to\infty$.
+\end{corollary}
+
+\begin{proof}
+Use the exponential tilt of \cite[Section 6]{thermal}.
+Here are the details for the present volume conditions.
+Let $\tau=(3a_d/e)^{1/4}$. In each case the corresponding
+log trace $Y'$ at every integer $t$ with $t/\tau$
+tending to a fixed positive constant is asymptotic
+to $a_d V/t^3$ by Corollary~\ref{cor:thermal}. Put
+$S_t=V/t^3\to\infty$. With probabilities proportional
+to $\exp(-t\epsilon_i)$, for $j/t\to u\in(0,1)$,
+\[
+ S_t^{-1}\log\E_t e^{\pm j\epsilon_i}
+       =\frac{Y'(t\mp j)-Y'(t)}{S_t}
+       \longrightarrow a_d((1\mp u)^{-3}-1).
+\]
+Consequently $t\epsilon_i/S_t$ lies in
+$[3a_d-\delta,3a_d+\delta]$ with probability at
+least $1-2e^{-c_\delta S_t}$ by choosing $u>0$
+small and applying exponential Markov to both signs.
+At $t$ nearest $\tau$, the log count is at most
+$Y'(t)+teV=(4a_d+o(1))V/\tau^3$. At $t$ nearest
+$(1+\rho)\tau$ with $\rho>0$ and
+$0<\delta<3a_d((1+\rho)^4-1)$ the concentration
+interval lies strictly below the energy threshold.
+The probability there gives a log count at least
+$(4a_d-\delta+o(1))V/t^3$. Let $\delta,\rho$
+tend to zero to obtain the result. For either
+iterated bound choose $L$ arbitrarily large at each
+pair $(\beta,e)$ to approximate that bound within
+$o(e^{3/4})$ and satisfy the joint growth condition.
+The log counts per site are bounded above at
+fixed parameters by the thermal trace argument.
+Dividing \eqref{eq:sector} by $t$ and sending integer
+$t$ to infinity shows that the lowest energy in each
+sector is at most $C\beta L$. In particular the
+count is positive once $L^2>C\beta/e$.
+\end{proof}
+
+\paragraph{Limits of the argument.}
+The checks in \path{checks/pinnedbulk/} concern
+scalar minors, heat integrals, constant modes, curl
+spectra and the order of summation
+in \eqref{eq:cancel}. They do not verify the nonlinear
+integral estimate or the passage to thermodynamic
+limits. The estimate for the bulk pressure includes
+all volumes in the limit but does not separate the
+much smaller pressure excess at large physical times.
+For logarithmic tuning $\beta=O(\log(1/a))$, the
+times in \eqref{eq:joint} have physical length
+$at\to0$ as the mesh $a$ tends to zero. The entropy
+at vanishing energy density does not isolate the
+first positive energy in infinite physical volume.
+
+\begin{thebibliography}{9}
+\bibitem{vacuumwindow}
+\emph{Locating the Wilson vacuum with two spatial cuts},
+companion draft, \path{papers/vacuumwindow.pdf}.
+\bibitem{vacuum}
+\emph{The Wilson vacuum energy and the cost of doubling
+a spatial cube}, companion draft, \path{papers/vacuum.pdf}.
+\bibitem{shapetrace}
+\emph{Wilson partition functions and spectral counts
+at fixed aspect ratio}, companion draft,
+\path{papers/shapetrace.pdf}.
+\bibitem{thermal}
+\emph{Thermal traces and energy counts in weakly coupled
+Wilson theory}, companion draft, \path{papers/thermal.pdf}.
+\bibitem{gci}
+R.~Lata{\l}a and D.~Matlak,
+\emph{Royen's proof of the Gaussian correlation inequality},
+\href{https://arxiv.org/abs/1512.08776}{arXiv:1512.08776}.
+\end{thebibliography}
+\end{document}
