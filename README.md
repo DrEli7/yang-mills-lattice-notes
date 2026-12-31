@@ -12,6 +12,8 @@ The main missing step is an estimate at large **physical** distances that surviv
 
 | Data available | First calculation to check | What still needs proof |
 | --- | --- | --- |
+| Two correlations in the original periodic box | [Clover readings](papers/clover.pdf), Theorem 1.1 | Decay of a ratio of momentum-density correlations, with the specified choice of representatives and reconstruction inputs |
+| A log ratio of ordinary partition functions | [An inverse-cube test](papers/pressuregap.pdf) and [finite boxes](papers/boxentropy.pdf) | An upper bound on the pressure or on the finite-box entropy, with the thermal, point-field and local translation inputs |
 | Leading transfer eigenvalues on spatial cubes | [Vacuum pressure drop](papers/logtest.pdf), Sections 3 and 6, followed by the [one-cube test](papers/onebox.pdf) | A [bounded reading on one cube](#a-bounded-reading-on-a-single-cube) and a large-distance bound on the successive drops in every shape limit |
 | Joint laws on the original periodic cube | [Information between cuts and a slab](papers/information.pdf), or the [half-period shift](papers/shift.pdf) | Bounds on information or translation cost. The [smeared-field argument](papers/smear.pdf) specifies the needed reconstruction and approximation. |
 | Two ordinary partition functions and point-field bounds | [Thermal pressure](papers/ordered.pdf), Theorems 1.1, 1.2 and 2.1 | An exponential upper bound on the pressure along some sequence of times, with the field assumptions in Section 3 |
@@ -23,6 +25,8 @@ The main missing step is an estimate at large **physical** distances that surviv
 
 The [vacuum power test](papers/stressrate.pdf) uses the energy density at a single spatial point. Let $G(t)$ be its Euclidean two-point function at time separation $t>0$ and put $D(t)=G(t)-2G(2t)+G(3t)$. Vacuum constants cancel. Under the stated Wightman, point-field and local Ward assumptions, **$D(t)=o(t^{-8})$ would imply a mass gap** in a vacuum sector. Even $D(t_j)=O(t_j^{-8-\eta})$ with $\eta>0$ on an arbitrary diverging sequence suffices. For a mixture the conclusion holds almost everywhere. A [local vacuum estimate](papers/rigidity.pdf) connects this reading with the norm on low-energy states. The weighted test in Section 3 also bounds the mass from one scale, though the threshold has no practical numerical evaluation here.
 
+A [clover correlation ratio](papers/clover.pdf) uses the same local gauge-invariant product of plaquettes at two time separations in one Wilson cube. The ratio cancels a common calibration exactly for the specified representatives. Its decay faster than the inverse eighth power would also suffice under the stated continuum hypotheses. For the finite lattice interpretation, the separation must be even and nonzero modulo the period.
+
 The [pressure test](papers/ordered.pdf) uses a ratio of two ordinary partition functions. In the same spatial box of physical side $R=aM$, let $j$ be the largest even integer at most $t/a$. Take
 
 $$
@@ -31,6 +35,8 @@ $$
 $$
 
 Use the same bare coupling in both boxes and stay on the selection giving the reconstructed fields. Under the specified hypotheses, a positive energy $E$ in any one phase requires $\Pi(t)\ge c_\epsilon e^{-(E+\epsilon)t}$ for every $\epsilon>0$ and all $t>0$. An exponential upper bound along a sequence of times would give a lower bound on the positive spectrum in every phase. **The required upper bound for the four-dimensional Wilson theory is open.**
+
+For a power test set $h(t)=t^3\Pi(t)$. Under the additional reconstruction and stress tensor hypotheses in [the inverse-cube test](papers/pressuregap.pdf), **$h(t)\to0$ would imply a gap in almost every vacuum phase**. Even $h(t_j)=O(t_j^{-\eta})$ along a diverging sequence suffices for any $\eta>0$. This need not give a single lower bound common to all phases. The [finite-box comparison](papers/boxentropy.pdf) bounds $h$ by the order-two Rényi entropy divided by $(m-1)^3$ at any fixed integer spatial aspect ratio $m\ge2$, in the same ordered limits. All these large-distance upper bounds remain open.
 
 The proof uses [point insertions](papers/pointlimit.pdf), [finite propagation](papers/pointcone.pdf), [detection of a positive interval](papers/visible.pdf) and [bounded local operators](papers/affiliation.pdf). A trial evolution raises energy at a fixed spatial density of sites. Its entropy gain gives a lower bound on the log trace difference, including at times proportional to the period. At $t=c\log R$, a log trace difference of at most $R^{b+o(1)}$ with $b<3$ would imply the lower spectral bound $(3-b)/c$, given the field hypotheses and a short trace bound at each fixed period. The [earlier information argument](papers/coding.pdf) uses a quantitative growth bound in the period.
 
@@ -105,6 +111,9 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [A mass gap test with two uncalibrated clover readings](papers/clover.pdf) | A common calibration cancels. An exact reflection identity expresses each negative correlation at nonzero even separation as a squared prediction norm. | [TeX](notes/clover.tex) · [checks](checks/clover) |
+| [A mass gap test at the inverse cube of the thermal period](papers/pressuregap.pdf) | One common bounded measurement detects low energies in many scales and phases. A power saving on an arbitrary diverging sequence suffices for an almost sure gap. | [TeX](notes/pressuregap.tex) · [checks](checks/pressuregap) |
+| [Thermal pressure from two finite boxes](papers/boxentropy.pdf) | A comparison using the order-two Rényi entropy allows any integer aspect ratio. With a bounded cubic defect it also gives tests on equal-volume tori. | [TeX](notes/boxentropy.tex) · [checks](checks/boxentropy) |
 | [A power test from one vacuum correlator](papers/stressrate.pdf) | A weighted integral of a vacuum second difference gives a one-scale threshold. The power tests give a gap almost everywhere in a mixture. | [TeX](notes/stressrate.tex) · [checks](checks/stressrate) |
 | [Low-energy matrix elements from vacuum measurements](papers/rigidity.pdf) | A linear local distance bound and positive-energy analytic continuation give a uniform signal for normalized point fields in a common finite band. | [TeX](notes/rigidity.tex) · [checks](checks/rigidity) |
 | [A trace bound linear in the local spectral weight](papers/intensity.pdf) | Frequency-resolved trial states give a log trace lower bound with the Boltzmann factor applied to each transition. | [TeX](notes/intensity.tex) · [checks](checks/intensity) |

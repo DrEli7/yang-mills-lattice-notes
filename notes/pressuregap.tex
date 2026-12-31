@@ -1,0 +1,511 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lgen}{\mathcal L}
+\newcommand{\ex}[1]{\langle #1\rangle}
+\newcommand{\HS}{\mathcal S_2}
+\numberwithin{equation}{section}
+\begin{document}
+
+\notetitle{A mass gap test at the inverse cube of the thermal period}{A pressure power test}
+\begin{abstract}
+We give a conditional implication from a large-distance bound
+on two periodic Wilson partition functions. Write $\Pi(t)$
+for their normalized log ratio per spatial volume in the
+ordered limits below. If $t^3\Pi(t)\to0$, the proposed result
+gives a mass gap in almost every vacuum phase. A power saving
+along any diverging sequence suffices. The proof converts
+the local action of the energy density into a bounded
+measurement on many length scales, with one time profile
+common to all phases. A thermal trace inequality bounds its
+signal. Only a single spatial position is needed in the
+limiting field moments. The argument does not establish the
+pressure upper bound or the continuum field construction.
+\end{abstract}
+
+\section{Statement}\label{sec:main}
+
+Use an isotropic Wilson torus of spatial side $R$, mesh $a$ and
+$M=R/a\in4\mathbb N$. At the same bare coupling and link
+normalization use $l_t=2\lfloor t/(2a)\rfloor$ time steps
+in the short box and $M$ in the long box. Put
+\begin{align}
+ P_{a,R}(t)&=R^{-3}
+ \left(\log Z(l_t,M^3)-(l_t/M)\log Z(M,M^3)\right),\nonumber\\
+ \Pi(t)&=\liminf_{R\to\infty}\liminf_{a\downarrow0}P_{a,R}(t),
+ \qquad h(t)=t^3\Pi(t).\label{eq:pressure}
+\end{align}
+Each lower limit uses the selection giving the field data.
+The admissible mesh and period sequences are fixed independently
+of $t$. Subsequences realizing a lower limit can depend on $t$.
+Lengths are in fixed physical units. The quantity $\Pi(t)$
+is a log ratio per spatial volume, with no division by $t$.
+The pressure in the convention dividing by $t$ would be
+tested at the inverse fourth power.
+
+Let $m_\sigma$ denote the lower endpoint of the strictly
+positive energy spectrum in a vacuum phase $\sigma$, using
+$+\infty$ for the empty spectrum. The probability measure
+of phases is $\nu$. A single sector is allowed.
+
+\begin{theorem}\label{th:power}
+Under the hypotheses of Section~\ref{sec:data}, each of the
+following conditions suffices for $m_\sigma>0$ for $\nu$-almost
+every $\sigma$.
+\begin{enumerate}[label=(\alph*)]
+\item $h(t)\to0$ as $t\to\infty$, even if only along a measurable
+set of positive upper logarithmic density.
+\item $h(t_j)=O(t_j^{-\eta})$ for some $\eta>0$ and $t_j\to\infty$.
+\item $\liminf_{t\to\infty} h(t)=0$ and the mean dimensionless
+stress reading $\overline J_q(t)$ of \cite[Section 3]{stressrate}
+is bounded at large times for some admissible $q$.
+\end{enumerate}
+For any $\beta<\eta$ with $\beta>0$, the all-time estimate
+$h(t)=O(t^{-\eta})$ at large $t$ implies
+$\int m_\sigma^{-\beta}\,\dd\nu(\sigma)<\infty$.
+\end{theorem}
+
+The theorem concerns the full spectrum in the indicated
+phases, allowing a continuous spectrum. A conclusion for every
+phase including sets of zero measure requires additional
+information. The exponential test of \cite{ordered} has a
+stronger conclusion under its visibility hypotheses.
+
+\section{Data needed for the implication}\label{sec:data}
+
+We specify the assumptions to separate the infrared estimate
+from the reconstruction. For the power test it suffices to use
+one Hermitian point label $A$ and its spatial translates.
+An adjoint label can be included separately.
+\begin{enumerate}
+\item At each fixed period on mesh selections with bounded
+normalized quarter trace, suppose the point transfer data of
+\cite{pointlimit} and the open commutation cone of
+\cite{pointcone} hold, with the sandwich bounds and hierarchy
+in \cite[Section 1]{thermallift}. Here the quarter trace is
+$\Tr T_a^{M/4}$ with $T_a$ the positive transfer divided by
+its largest eigenvalue. Use spatial translates of the same
+lattice insertion, with translation invariant transfer.
+We need only finitely many translates at each fixed period.
+\item Assume the periodic Euclidean moments of all ordered
+lists of $A$ and its adjoint at one spatial point converge
+at strictly positive time gaps, first on the fixed-period
+transfer selections and then as $R\to\infty$. Take the same
+limiting moments on every further selection used in
+\eqref{eq:pressure}. Assume their cyclic real-time limits of
+\cite[Theorem 1.1]{thermallift} agree on all time-smeared
+words with the vacuum moments averaged over the phases below.
+No convergence rate is imposed. One sufficient identification
+is equality on separated Euclidean words with the corresponding
+phase representation, with the uniform analytic and boundary
+bounds in \cite[Section 2]{thermallift} on both sides.
+\item Use a measurable family of vacuum theories satisfying
+\cite[Section 1]{stressrate}, including the local
+translation action, the point bounds and the Wightman and
+covariance assumptions. Use a common finite polynomial
+bound $C_0(1+s)^{q_0}$ on the tensor blocks.
+In the phase representation the uncentered mark is
+\[
+              A_\sigma=a_\sigma T_{00,\sigma}+b_\sigma 1,
+   \qquad a_\sigma>0,\quad b_\sigma\in\R ,
+\]
+where the tensor on the right is centered. Assume a common
+polynomial point bound on the mark as well. Use measurable
+spectral projections and compressed point matrices, in
+separable spaces, with measurable masses. The direct integral
+may contain a proper cyclic subspace for the one mark.
+\end{enumerate}
+Exact common normalization is sufficient. The allowance for
+different $a_\sigma,b_\sigma$ explains why we differentiate
+a time test and take a polar partial isometry. The field bound
+controls the graph domains. We will never divide a mixed
+operator by a phase-dependent number.
+
+\section{A local spectral bound from the pressure}\label{sec:band}
+
+We first use a more general version of the first two assumptions.
+Allow any fixed local labels and spatial positions needed for a
+measurement, with the corresponding mixed word convergence
+and lift as in \cite{thermallift}. For the single-mark version
+the algebras below may be generated just at the spatial origin.
+Write $\HH,\Omega,H$ for the cyclic limiting space, vector
+and nonnegative time generator. Write $\mathcal A(O)$ for
+the algebra generated by the closed time smears with supports
+in $O$ at their designated spatial points. Use the cones
+$O_r=\{(u,x): |u|+|x|<r\}$.
+
+\begin{proposition}\label{prop:band}
+Fix $\gamma>0$ and $0<d<b$. For any contraction
+$F\in\mathcal A(O_{\gamma L})$ and $L,t>0$,
+\begin{equation}\label{eq:band}
+ \int_{[d/L,b/L]}e^{-tE}\,
+       \dd\langle F\Omega,P_E F\Omega\rangle
+       \le C_{\gamma,d,b}\,L^3\Pi(t),
+ \qquad P_E=\mathbf1_{[0,E]}(H).
+\end{equation}
+In particular the constant is independent of $F,t,L$.
+\end{proposition}
+
+\begin{proof}
+Fix $L,t,F$ before making any selections. We may assume
+$\Pi(t)<\infty$. On periods tending to infinity with $R>4t$
+and meshes approaching the two lower limits, write
+$Y_a(j)=\log\Tr T_a^j$. Then
+\begin{align}
+ R^3 P_{a,R}(t)&=Y_a(l_t)-(l_t/M)Y_a(M)\nonumber\\
+ &\ge \max\{Y_a(l_t)-Y_a(M),\,3Y_a(l_t)/4\} .
+ \label{eq:ratio}
+\end{align}
+Hence $Y_a(M/4)\le Y_a(l_t)$ is bounded on each such fixed
+period selection. Extract the finite-energy transfer limit
+$H_R$ of \cite{pointlimit}. With $Y_R(t)=\log\Tr e^{-tH_R}$,
+Fatou for the ordered energies at $t$ and convergence at $R$
+give
+\[
+ Y_R(t)-Y_R(R)\le R^3\liminf_a P_{a,R}(t)
+\]
+on the chosen meshes realizing the inner limit. The convergence
+at $R$ follows from the fourth-power summable bound on ordered
+weights supplied by the quarter trace.
+
+For clarity we explain how to retain spatial translates in
+this selection. At finite mesh choose the eigenbasis on each
+nonzero transfer eigenspace to diagonalize the commuting
+spatial translations. Each such eigenspace is finite
+dimensional. For any fixed finite grid of desired displacements,
+choose lattice displacements approaching them and take a
+subsequence on which the translation phases converge on all
+retained basis indices. This is possible simultaneously with
+the countable extractions of the transfer construction. The
+resulting diagonal unitaries commute with $H_R$. The lattice
+slab matrices at translated sites are conjugates by these
+translations. This passes entry by entry after canceling the
+heat padding, hence on the smooth domain after time smearing.
+Closures and their polar algebras transform by the same
+conjugation. The phase limits need not specify a continuous
+translation group on the whole torus. We need only this finite
+set of translates at the given $R$.
+
+Take a grid with at least $c(R/L)^3$ sites and spacing at
+least $L$ in largest circular coordinate distance, for large
+$R/L$. For example take $\lfloor R/(2L)\rfloor$ equally
+spaced points per coordinate. The lift of
+\cite[Theorem 1.1]{thermallift} with time margin $L$ provides
+contractions $F_R$ in the enlarged region. For each compact
+smooth frequency test $\zeta$ it gives
+\begin{equation}\label{eq:lift}
+ \lim_{R\to\infty}
+ \norm{\zeta(\ad H_R)(F_R\rho_R^{1/2})}_2
+ =\norm{\zeta(H)F\Omega},\qquad
+ \rho_R=e^{-RH_R-Y_R(R)} .
+\end{equation}
+Here $\norm\cdot_2$ is Hilbert--Schmidt norm. For the version
+with multiple positions we can first approximate to a fixed
+accuracy by a polynomial in finitely many bounded generators,
+as in Section 4 of that draft. Use only those positions and
+their grid translates on the selection. Finally send the
+accuracy to zero. On smaller cyclic spaces, restrictions of
+closed smears agree by the graph reduction in Section 4.
+The support radius bound and all constants below are uniform
+in this approximation.
+
+Translate $F_R$ to the grid by the preceding unitaries.
+The point cone and the time-interval criterion of
+\cite[Theorem 1.1]{affiliation} give
+\[
+ [F_{R,i}(u)^*,F_{R,j}(v)]=0
+ \quad\text{for}\quad |u-v|<c_0 r_{ij}-c_1 L
+\]
+where $r_{ij}$ is the grid distance. Indeed the spatial
+centers of generators lose at most $2(\gamma+1)L$ in that
+distance, and their time supports lose at most the same
+amount in relative time. Take $c_0$ no larger than the
+point-cone speed constant and enlarge $c_1$ accordingly.
+The inequality is strict so the time-interval criterion
+applies to each pair and their adjoints. Commutation then
+passes to their von Neumann algebras.
+
+Choose a fixed $\chi\in C_c^\infty((0,\infty))$ equal to one
+on $[d,b]$. Theorem 1.1 and the grid estimate of
+\cite{intensity}, with generator $L H_R$, period $R/L$, time
+$t/L$ and transfers $\chi(L\ad H_R)F_{R,i}$, give for $R>t+L$
+\[
+ Y_R(t)-Y_R(R)\ge c'(R/L)^3
+       \norm{\zeta(\ad H_R)(F_R\rho_R^{1/2})}_2^2,
+ \qquad \zeta(w)=e^{-tw/2}\chi(Lw).
+\]
+The site norms are exactly equal by conjugation. The row bound
+in the scaled time variable depends only on the cone geometry
+and $\chi$. It uses the unweighted transfers before applying
+the displayed Boltzmann multiplier. Thus $c'$ does not depend
+on $t/L$. Pass to the outer limit with \eqref{eq:lift} and
+restrict the limiting integral to $[d/L,b/L]$. This proves
+\eqref{eq:band} without a continuity assumption on spectral
+endpoints.
+\end{proof}
+
+\section{The same bounded measurement in all phases}\label{sec:graph}
+
+Let $g$ be a real smooth function with compact support in
+$(-1,1)$. Use the time derivative to define
+\begin{equation}\label{eq:polar}
+ Y_L=\overline{\int g'(u)A(Lu,0)\,\dd u},\qquad
+ Y_L=V_L|Y_L|.
+\end{equation}
+The closure is from the smooth energy domain and $V_L$ is zero
+on the kernel. It is a contraction in $\mathcal A(O_L)$.
+Use $V_{L,\sigma}$ for the same construction in a phase.
+The following identity for bounded Borel $\zeta$ is useful,
+\begin{equation}\label{eq:direct}
+ \norm{\zeta(H)V_L\Omega}^2
+   =\int\norm{\zeta(H_\sigma)V_{L,\sigma}\Omega_\sigma}^2
+       \,\dd\nu(\sigma).
+\end{equation}
+
+\begin{proof}
+Use the direct integral of the given vacuum representations
+with generator $H^\oplus$ and vacuum section $\Omega^\oplus$.
+By the mixed word assumption the cyclic space identifies with
+the closed subspace $\mathcal K$ generated there by one-mark
+word vectors, including the vacuum. It reduces the time group.
+Let $F$ denote the time smear before closure on the smooth
+domain of $H^\oplus$. The common energy bounds and the unit
+block estimate of \cite[Section 4]{rigidity} give continuity
+in every required graph topology for $F$ and its formal adjoint,
+meaning an output seminorm is bounded by a possibly higher
+input seminorm. Word vectors generate a graph-dense subspace
+of the smooth vectors in $\mathcal K$, by smooth spectral cutoff
+and integration of time translates. Both $F$ and its formal
+adjoint therefore preserve that smooth subspace. Pairing with
+it gives invariance also for the smooth vectors in its orthogonal
+complement.
+
+To check the closure explicitly write
+$P_N=\mathbf1_{[0,N]}(H^\oplus)$ and use the bounded decomposable
+column $G_N=(P_N,F P_N)^{\mathsf T}$. It is bounded below on
+$P_N$ and zero on the complement. Its range projection is
+\[
+       G_N(G_N^*G_N+1-P_N)^{-1}G_N^*.
+\]
+These projections increase to the projection onto the closed
+graph of $F$, since spectral truncation converges in all smooth
+seminorms. The same is true in each fiber, so the full graph
+is the direct integral of the fiber graphs. Projection onto
+$\mathcal K$ on both entries reduces each column range and
+the limiting graph. On $\mathcal K$ the graph is exactly the
+closure used in \eqref{eq:polar}, by the same energy truncation
+or word-core argument. Uniqueness and spectral calculus for
+the polar decomposition now give \eqref{eq:direct}.
+\end{proof}
+
+The identity remains valid if the right side is computed on the
+stress word subspace of each phase used in
+\cite[Section 2]{stressrate}. Its smooth part is preserved by
+the smear of $T_{00}$ and its formal adjoint by the spatial
+approximation there. The same graph argument applies.
+For any positive $B$ we may replace $A_\sigma(Lu,0)$ inside
+\eqref{eq:polar} by $T_{00,\sigma}(Lu,0)/B$ without changing the
+fiber partial isometry. The constant term integrates to zero
+and the remaining scalar multiple is positive.
+
+\section{Records and pressure}\label{sec:records}
+
+Work on the stress word subspaces in the phases, so the
+compression norms
+$B_\sigma(e)=\norm{P_e T_{00,\sigma}(0)P_e}$ are those used in
+\cite{stressrate}. These are measurable. For instance take
+a countable dense family of compact stress word tests, apply
+$P_e$ to the word vectors and take a supremum of absolute
+Rayleigh quotients on their rational complex span, ignoring
+zero denominators. Energy truncation makes the forms bounded.
+
+Fix $q>\max(q_0,4)$ and put $e_n=2^{-n}$ for $n\in\mathbb Z$.
+Let $S_n$ consist of the phases with $B_\sigma(e_n)>0$ and
+\[
+        2^{qn} B_\sigma(e_n)=\sup_{k\le n}2^{qk}B_\sigma(e_k).
+\]
+For $\sigma\in S_n$ the compression of
+$T_{00,\sigma}(z/e_n)/B_\sigma(e_n)$ in energy units $e_n$ has
+norm one at energy one and is bounded by $2^q(1+s)^q$ up to
+energy $s$. The measurement of \cite[Theorem 1.2]{rigidity}
+therefore supplies one fixed $g$ for all these scales and
+phases, and $0<d<b$, $c>0$ depending only on $q$, such that
+\[
+ \norm{P_{[d e_n,b e_n]} V_{2^n,\sigma}\Omega_\sigma}\ge c
+                       \qquad(\sigma\in S_n).
+\]
+Here $P_J$ uses the physical Hamiltonian of the phase.
+Combine \eqref{eq:direct} and Proposition~\ref{prop:band} for
+$L=2^n$. We obtain
+\begin{equation}\label{eq:many}
+ h(t)\ge c_q(t2^{-n})^3\,\nu(S_n)\qquad(0<t\le 2^{n+1})
+\end{equation}
+since the exponential is at least $e^{-2b}$ on the band.
+The kernel in the thermal estimate acts on the vector created
+by the partial isometry. No phase-dependent spectral projection
+is needed on the periodic lattice.
+
+\begin{proof}[The positive-density test in Theorem~\ref{th:power}]
+Write $p=\nu\{m_\sigma=0\}$. In every such phase the lower
+density of records among positive integers is at least $1-4/q$
+by \cite[Section 4]{stressrate}. Put
+$p_n=\nu(S_n\cap\{m_\sigma=0\})$. Fatou gives
+\[
+  \limsup_{N\to\infty}\frac1N\sum_{n=1}^N(p-p_n)\le 4p/q .
+\]
+On $2^n\le t<2^{n+1}$ we have $h(t)\ge c_q p_n$. Therefore
+along a set where $h(t)\to0$, the step function
+$p-p_{\lfloor\log_2 t\rfloor}$ tends to $p$. Its upper average
+with respect to $\dd t/t$ divided by $\log T$ on $[2,T]$ is
+at most $4p/q$. If $p>0$, such a set has upper logarithmic
+density at most $4/q$. Let $q$ increase. This proves (a).
+\end{proof}
+
+\section{Finite windows and small masses}\label{sec:quantile}
+
+A count in a finite range gives the sparse version and the
+moment bound. In the following estimates constants may also
+depend on the common polynomial data.
+Fix $0<\theta<1$. For all sufficiently large integers
+$N$,
+\begin{align}
+ \nu\{m_\sigma<2^{-N}/(4\lambda)\}
+ &\le \frac{C_{\theta}}{N}
+              \sum_{n=\lceil\theta N\rceil}^{N} h(2^n),
+       \label{eq:sum}\\
+ \nu\{m_\sigma<2^{-N}/(4\lambda)\}
+ &\le C_{\theta}(2^N/t)^3 h(t)
+                 \qquad(0<t\le 2^{\theta N}).\label{eq:sparse}
+\end{align}
+Here $\lambda$ is the fixed boost constant in \cite{stressrate}.
+
+\begin{proof}
+Take $q>\max(q_0,4/(1-\theta))$. Put $x=2^{-N}$ and
+$M_k=\sup_{j\le k}2^{qj}B_\sigma(e_j)$. Rounding $s\ge1$
+up to a dyadic power gives
+\[
+ B_\sigma(xs)\le 2^q 2^{-qN} M_N\max(1,s)^q\qquad(s\ge0),
+\]
+using monotonicity for $s\le1$. If $M_N\le c2^{(q-4)N}$,
+then sufficiently small fixed $c>0$ supplies both smallness
+and the normalized polynomial bound at scale $x$ in
+\cite[Section 2]{stressrate}. This would imply
+$m_\sigma\ge x/(4\lambda)$. Thus each counted phase has
+$\log_2 M_N>(q-4)N+\log_2 c$. The quantity $M_0$ is bounded
+above uniformly by the common polynomial estimate and is
+positive for these phases by monotonicity. The logarithm
+can increase by at most $q$ per record and cannot increase
+otherwise. Hence at least
+\[
+       (1-\theta-4/q)N-O(1)
+\]
+indices between $\lceil\theta N\rceil$ and $N$ are records
+in each counted phase. Integrate the count and use
+\eqref{eq:many} at $t=2^n$, or at one fixed $t\le2^{\theta N}$
+for the full range. This gives \eqref{eq:sum} and
+\eqref{eq:sparse}.
+\end{proof}
+
+\begin{proof}[The sparse and moment conclusions]
+In \eqref{eq:sparse} use $N=\lceil(\log_2 t)/\theta\rceil$.
+Under (b) the right side tends to zero along the sequence
+when $3(1/\theta-1)<\eta$, proving $p=0$.
+For the all-time hypothesis \eqref{eq:sum} bounds the left
+side by $C 2^{-\eta\theta N}$. Thus
+$\nu\{m_\sigma<x\}=O(x^{\eta\theta})$ by monotonicity
+between successive thresholds. Given $0<\beta<\eta$ we can
+choose $\theta$ so that $\eta\theta>\beta$.
+Integration of the tail proves the moment assertion.
+\end{proof}
+
+\begin{proof}[The joint test with the stress reading]
+Write $J_{q,\sigma}$ for the dimensionless integral in
+\cite[Section 3]{stressrate}. For each $U>0$ the proof of the
+one-scale alternative there gives a fixed bound on
+$B_\sigma(s/t)/B_\sigma(1/t)$ of the form $A(q,U)(1+s)^q$
+whenever $m_\sigma<1/(4\lambda t)$ and $J_{q,\sigma}(t)\le U$.
+The denominator is then strictly positive. Repeat the single
+measurement argument with $L=t$ over just those phases. The
+common test may now depend on $q,U$. With Markov's inequality
+on the remainder,
+\[
+ \nu\{m_\sigma<1/(4\lambda t)\}
+ \le C(q,U) h(t)+ U^{-1}\overline J_q(t).
+\]
+In fact the last term can be replaced by
+$\nu\{J_{q,\sigma}(t)>U\}$. It suffices that the readings
+are uniformly tight along a sequence with $h(t)\to0$. Take
+the lower limit there and then send $U$ to infinity. This
+proves (c) and finishes Theorem~\ref{th:power}.
+
+For the common mark it even suffices that
+$\int a_\sigma^2 J_{q,\sigma}(t)\,\dd\nu$ stays bounded along
+that sequence. Indeed discard $\{a_\sigma<\delta\}$ and
+apply Markov with threshold $\delta^2 U$. Let $U$ increase
+and then $\delta\downarrow0$. This weighted reading is
+obtained by the second difference of the mark correlator,
+without identifying the normalizations in individual phases.
+In particular it is bounded at large times if the mixed second
+difference for $A$ is $O(t^{-8})$ and $q$ also exceeds the
+common point order of $A$. This follows by integrating as in
+\cite[Section 4]{stressrate} and using the mark bound at short
+times.
+\end{proof}
+
+\section{Interpretation}
+
+If the set of gapless phases has probability at least $p>0$,
+take $q$ so large that $4/q<1/4$. The count in Section 5
+gives a positive lower density of full dyadic intervals on
+which $h(t)\ge c_q p/2$. In particular
+\[
+       \liminf_{T\to\infty}\frac{1}{\log T}
+          \int_1^T t^3\Pi(t)\,\frac{\dd t}{t}>0 .
+\]
+One may read this with infinite values. The function $\Pi$
+is nonincreasing by positivity and monotonicity of the
+normalized transfer trace at each cutoff. Thus a vanishing
+lower limit of this average suffices for an almost sure gap.
+Already a sufficiently small lower limit with a fixed universal
+record threshold would bound the weight of gapless sectors.
+
+The calculations in \path{checks/pressuregap} test graph
+restriction with a proper cyclic subspace, equality of thermal
+signals under translated copies, the scale count and the
+geometric weighting. The large-volume upper bound in
+\eqref{eq:pressure} remains open. The results use the analytic
+inputs of the cited drafts and have not received external
+review. Even with a verified pressure bound, applying the result
+to the Clay problem would require a construction satisfying
+the stated hypotheses and the other requirements of that
+problem for every compact simple group.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{ordered} \emph{Thermal pressure forced by a visible
+energy interval}, companion draft, \path{papers/ordered.pdf}.
+\bibitem{pointlimit} \emph{Point insertions in a periodic transfer
+limit}, companion draft, \path{papers/pointlimit.pdf}.
+\bibitem{pointcone} \emph{Finite propagation for point insertions
+in a periodic transfer limit}, companion draft, \path{papers/pointcone.pdf}.
+\bibitem{thermallift} \emph{From thermal moments to bounded
+local measurements}, companion draft, \path{papers/thermallift.pdf}.
+\bibitem{affiliation} \emph{Local bounded operators from
+time-smeared fields}, companion draft, \path{papers/affiliation.pdf}.
+\bibitem{intensity} \emph{A trace bound linear in the local
+spectral weight}, companion draft, \path{papers/intensity.pdf}.
+\bibitem{stressrate} \emph{A power test for the mass gap from
+one vacuum correlator}, companion draft, \path{papers/stressrate.pdf}.
+\bibitem{rigidity} \emph{Low-energy matrix elements from
+vacuum measurements}, companion draft, \path{papers/rigidity.pdf}.
+\end{thebibliography}
+\end{document}

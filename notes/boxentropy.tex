@@ -1,0 +1,436 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\cl}[2]{[#1]_{#2}}
+\newcommand{\bs}{\boldsymbol s}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Lim}{\mathcal I}
+\numberwithin{equation}{section}
+\begin{document}
+
+\notetitle{Thermal pressure from two finite boxes}{Two finite boxes and entropy}
+\begin{abstract}
+We bound a normalized Wilson pressure by the order-two
+R\'enyi entropy at a freely chosen spatial aspect ratio $m$,
+divided by $(m-1)^3$. A second test uses a long cylinder
+and a cube. Both comparisons are finite and use the same
+bare action throughout. Combined with a conditional spectral
+criterion, they allow subextensive entropy and bounds averaged
+over scales. With one additional bound on a cubic defect we
+obtain a quantitative approximation by the thermodynamic
+pressure, and tests using two tori of exactly equal volume.
+We do not establish the requisite large-distance estimates
+in continuum Yang--Mills theory.
+\end{abstract}
+
+\section{A finite comparison}\label{sec:finite}
+
+Use the isotropic Wilson model with periodic boundary conditions,
+nonnegative inverse coupling, a compact matrix group and Haar
+probability on links. All comparisons at one mesh use the same
+bare parameters and normalization, even when the coupling
+was chosen using a different box. Write $\cl{s}{j}$ for $j$
+copies of $s$ and put
+\[
+ F=\log Z,\qquad p=F/\vol,\qquad F_s=F(\cl s4).
+\]
+Lengths are numbers of lattice steps, at least three.
+In any direction with transverse sides $\bs$ the transfer
+formula is
+\[
+ Z(u,\bs)=\Tr K_{\bs}^u
+        =\sum_i\lambda_i(\bs)^u,\qquad
+ \lambda_1\ge\lambda_2\ge\cdots\ge0,\quad\lambda_1>0.
+\]
+The positive transfer and symmetry under permutations of the
+axes suffice until we discuss translated seams. See
+\cite[Sections 1--3]{screw} for these inputs and a related
+secant estimate for cubic defects. We make no priority claim
+for the comparisons below.
+
+Fix integers $n\ge3$, $m\ge2$, $L=mn$ and $M\ge L$. Define
+\begin{align}
+ Q(n,M)&=n^4[p(n,\cl M3)-p(\cl M4)],\nonumber\\
+ A_{n,m}&=F(n,\cl L3)-m^{-1} F_L,\qquad
+ H_{n,m}=F(L,\cl n3)-m^{-3} F_L.\label{eq:readings}
+\end{align}
+The two terms in either difference have equal coefficients
+of any common additive bulk term in $F$.
+On the spatial cube of side $L$ put
+\[
+ \rho_{n,L}=\frac{K_{\cl L3}^n}{\Tr K_{\cl L3}^n},
+ \qquad S_j(n,L)=\frac{\log\Tr\rho_{n,L}^{\,j}}{1-j}
+ \quad(j\ge2).
+\]
+
+\begin{theorem}\label{th:boxes}
+All readings in \eqref{eq:readings} are nonnegative.
+For $r=m(1-n/M)/(m-1)$,
+\begin{align}
+ Q(n,M)&\le r^4\frac{A_{n,m}}{m^3}
+            \le r^4\frac{H_{n,m}}m,\label{eq:two}\\
+ r^4\frac{A_{n,m}}{m^3}
+    &=\frac{(1-n/M)^4}{(m-1)^3}S_m(n,L)
+      \le \frac{(1-n/M)^4}{(m-1)^3}S_2(n,L).\label{eq:entropy}
+\end{align}
+In particular the entropy on the right uses only
+$2F(n,\cl L3)-F(2n,\cl L3)$.
+\end{theorem}
+
+\begin{proof}
+In each coordinate $F$ is convex by H\"older, and $p$ is
+nonincreasing by the monotonicity of sequence norms. Dividing
+the secant inequality for $F$ by volume gives
+\begin{equation}\label{eq:secant}
+ p(M,\bs)\ge r\,p(L,\bs)-(r-1)p(n,\bs).
+\end{equation}
+Equivalently $p$ is convex on the grid in the inverse length
+of each side. Set $P=p(n,\cl L3)$. When each transverse
+length is at least $L$, $p(n,\bs)\le P$. Therefore replacing
+one side $L$ by $M$ increases the nonnegative deficit from $P$
+by a factor of at most $r$. Starting at $\cl L4$ and making
+four replacements gives
+\[
+ p(n,\cl M3)-p(\cl M4)\le P-p(\cl M4)
+                 \le r^4 [P-p(\cl L4)].
+\]
+The final bracket multiplied by $n^4$ is $A_{n,m}/m^3$.
+Shorten two long sides in $P$ to $n$ and permute to obtain
+$p(L,\cl n3)\ge P$, proving the other bound.
+The transfer formula gives
+$A_{n,m}=(1-1/m)S_m(n,L)$. Convexity of
+$j\mapsto\log\Tr\rho_{n,L}^{\,j}$ and its zero at $j=1$
+give $S_m\le S_2$. This proves \eqref{eq:entropy}.
+\end{proof}
+
+The factor $r^4$ is attained if we use only the shape
+assumptions for lengths at least $n$. For example take
+\[
+ F(l_1,\ldots,l_4)=-(\log 2)\prod_{i=1}^4(l_i-n)
+                      \qquad(l_i\ge n).
+\]
+With transverse product $D=\prod_{i=1}^3(s_i-n)$ this is
+the trace law of $2^{nD}$ equal eigenvalues $2^{-D}$.
+All the secants in the proof are equalities, as are
+\eqref{eq:two} and \eqref{eq:entropy}. Choosing $n=3$ gives
+an example on the entire grid of lengths at least three.
+This is an abstract transfer example, with no claim that
+Wilson measures attain equality.
+
+\subsection{Partial weight and the law of two cuts}
+
+Let $P$ be a rank-$k$ projection with
+$w=\Tr(\rho_{n,L}P)>0$. H\"older for trace ideals gives
+\begin{equation}\label{eq:rank}
+ S_m(n,L)\le\log k+\frac{m}{m-1}\log(1/w).
+\end{equation}
+Thus one may keep a very small weight if its logarithmic
+cost and the log rank are both subcubic in $m$.
+
+There is a one-box reading for the Wilson measure when $n$
+is even. Let $J$ be the joint density of the tangential links
+on the two entire layers at times $0,n/2$, relative to product
+Haar measure. By gluing and pointwise nonnegativity, the
+integral operator with kernel $\sqrt J$ is
+$K_{\cl L3}^{n/2}/\sqrt{\Tr K_{\cl L3}^n}$ as in \cite{cuts}.
+Its square is $\rho_{n,L}$. The affinity
+$\Aff(J,f\otimes g)=\int\sqrt{J(x,y)f(x)g(y)}\,\dd x\,\dd y$
+with any pair of probability densities is bounded by
+$\|\rho_{n,L}\|^{1/2}$. Equality is attainable since
+nonnegative unit vectors suffice to maximize the bilinear
+form of this compact nonnegative kernel. Taking the rank-one projection onto a top
+eigenvector in \eqref{eq:rank} yields
+\begin{equation}\label{eq:product}
+ S_m(n,L)\le \frac{2m}{m-1}
+       \log\frac1{\Aff(J,f\otimes g)} .
+\end{equation}
+A zero affinity gives an infinite upper bound. For the
+product of the actual marginals, Jensen's inequality gives
+$-2\log\Aff\le I$, the classical mutual information of the
+two cuts. All these measurements use the single period $n$.
+
+\section{Ordered physical limits}\label{sec:limits}
+
+Let $a$ be the mesh, $R=aM$ the side of the original torus,
+$M\in4\mathbb N$, and $n=2\lfloor t/(2a)\rfloor$.
+Write
+\[
+ \Lim X=\liminf_{R\to\infty}\liminf_{a\downarrow0}X_{a,R},
+ \qquad P_{a,R}(t)=R^{-3}\big[F(n,\cl M3)-(n/M)F_M\big],
+\]
+\[
+ \Pi(t)=\Lim P_{a,R}(t),\qquad h(t)=t^3\Pi(t).
+\]
+Use the same admissible selections as for the field data
+in \cite{ordered,pressuregap}, fixed independently of $t$.
+The bare parameters may depend on both $a$ and $R$. For
+any fixed $t>0$ and integer $m\ge2$ we have $M\ge mn$ on
+the required tails. Since $Q(n,M)=(an)^3P_{a,R}(t)$,
+Theorem~\ref{th:boxes} gives
+\begin{equation}\label{eq:limit}
+ h(t)\le \frac{\Lim S_m(n,L)}{(m-1)^3}
+ \le \min\left\{\frac{\Lim S_2(n,L)}{(m-1)^3},
+          \left(\frac m{m-1}\right)^4\frac{\Lim H_{n,m}}m\right\}.
+\end{equation}
+Here $m=m(t)$ is allowed, fixed before taking either limit.
+For example a bound $\Lim S_2(n,L)\le C m^2$ at
+$m=\lceil t^\alpha\rceil$ along any sequence $t\to\infty$,
+$\alpha>0$, gives $h(t)=O(t^{-\alpha})$ there. Under the
+field hypotheses of \cite[Theorem 1.1]{pressuregap} this
+implies a positive spectral gap in almost every vacuum phase.
+The same conclusion follows from $\Lim H_{n,m}=O(m^{1-\delta})$
+for any $\delta>0$ on that sequence. No uniform gap across
+phases is asserted here.
+
+\begin{corollary}\label{cor:mean}
+Fix $t_j=t_0 2^j$, $t_0>0$, and integers $m_j\ge2$ tending
+to infinity. Let $X_j$ be $H_{n,m_j}$, $A_{n,m_j}$ or
+$S_2(n,m_jn)$, where $n$ uses $t_j$. If
+\begin{equation}\label{eq:mean}
+ \liminf_{N\to\infty}\Lim\left(\frac1N\sum_{j=1}^N X_j\right)
+      <\infty ,
+\end{equation}
+then $h(t)\to0$ on a set of upper logarithmic density one.
+Thus the same almost sure gap conclusion applies under the
+field assumptions just cited.
+\end{corollary}
+\begin{proof}
+For every finite $N$ the two lower limits of the sum are
+at least the sum of the corresponding lower limits. Hence
+$\Lim X_j$ is finite for each $j$. For $j\ge J$ the bounds
+above give $h(t_j)\le 16(\Lim X_j)/\inf_{i\ge J}m_i$.
+Along a subsequence realizing \eqref{eq:mean}, the fixed
+head contributes zero in the limit to the mean of $h(t_j)$.
+Let $J\to\infty$. The lower limit of this mean is zero.
+
+Choose $N_k\ge kN_{k-1}$ tending to infinity with the mean
+up to $N_k$ at most $k^{-2}$. Of the indices
+$N_{k-1}<j\le N_k$ omit those with $h(t_j)>1/k$.
+At most $N_k/k$ are omitted in that block. Take the union
+of $[t_j,2t_j)$ for the retained indices.
+Measured using $\dd t/t$, its relative length up to
+$2t_{N_k}$ tends to one. Monotonicity of $\Pi$ follows
+at each mesh by dividing the transfer by its top eigenvalue,
+then using monotonicity of the normalized log trace and
+nonnegativity of its value at $M$. On each retained interval
+$h(t)\le8h(t_j)\le8/k$.
+\end{proof}
+
+The proof also works if the lower limit of the mean of
+$\Lim X_j$ is finite, allowing a different realizing
+subsequence at each $j$. More generally it suffices that
+the mean of the upper bounds on $h(t_j)$ in
+\eqref{eq:limit} have lower limit zero, even with bounded
+$m_j$. These arguments take lower limits only over finite
+lists before sending $N$ to infinity.
+
+\section{Control from one bounded cubic defect}\label{sec:seed}
+
+For this section and the next, assume an integer $b\ge3$ with
+\begin{equation}\label{eq:seed}
+ 16F_b-F_{2b}\le C .
+\end{equation}
+For physical statements assume this uniformly on the chosen
+tails, with $ab\to s_*>0$ at each sufficiently large $R$.
+We use $t>s_*$ so that $n\ge b$ eventually. This is the type
+of compactness input considered in \cite{covers}. The finite
+bounds of Section~\ref{sec:finite} and the entropy criterion
+\eqref{eq:limit} did not require it.
+
+At each fixed bare parameter let $p_*$ be the decreasing limit
+of $p(\cl u4)$ as $u\to\infty$. By the four secants in
+\eqref{eq:secant}, now taking $P=p(\cl b4)$, $n=b$, $L=2b$
+and sending $M$ to infinity,
+\begin{equation}\label{eq:bulk}
+ 0\le p(\cl b4)-p_*\le C/b^4 .
+\end{equation}
+Indeed the factor is at most $16$ and the initial deficit
+is $(16F_b-F_{2b})/(16 b^4)$. This also proves finiteness
+of $p_*$. Write $\infty$ in a coordinate for its increasing
+length limit. Such limits commute by monotonicity.
+For any transverse lengths at least $b$, convex interpolation
+in reciprocal length between $1/b$ and zero gives
+\begin{equation}\label{eq:one}
+ 0\le p(u,\bs)-p(\infty,\bs)
+ \le \frac b u [p(b,\bs)-p(\infty,\bs)]
+ \le \frac C{u b^3}\qquad (u\ge b).
+\end{equation}
+For two finite endpoints $b\le u\le v$ with $v>b$ the same
+argument bounds $p(u,\bs)-p(v,\bs)$ by
+$C b^{-4}(1/u-1/v)/(1/b-1/v)$.
+
+\begin{proposition}\label{prop:equality}
+Put $G(n)=n^4[p(n,\cl\infty3)-p_*]$ at the current
+bare parameters. For $n\ge b$ and $M\ge n$,
+\begin{equation}\label{eq:error}
+ |Q(n,M)-G(n)|\le\frac{4C n^4}{M b^3}.
+\end{equation}
+In particular $h(t)=\Lim G(n)$ in the ordered limits.
+Moreover,
+\begin{align}
+ h(t)
+ &=\lim_{m\to\infty}\frac{\Lim A_{n,m}}{m^3}
+   =\inf_{m\ge2}\frac{\Lim S_m(n,mn)}{(m-1)^3},\label{eq:inf}\\
+ h(t)&\le\frac{\Lim S_2(n,mn)}{(m-1)^3}
+ \le 2\left(\frac m{m-1}\right)^4
+        \left[h(t)+\frac{4C}{m}(t/s_*)^3\right].\label{eq:approx}
+\end{align}
+\end{proposition}
+\begin{proof}
+The two differences $p(n,\cl M3)-p(n,\cl\infty3)$ and
+$p(\cl M4)-p_*$ lie in $[0,3C/(Mb^3)]$ and
+$[0,4C/(Mb^3)]$ respectively by \eqref{eq:one}.
+Subtract to get \eqref{eq:error}. Its right side vanishes
+in the ordered limits. Here the infinite lengths in $G$
+are taken at the very same $(a,R)$, without changing the
+coupling prescription.
+
+Apply \eqref{eq:error} with $L=mn$ in place of $M$, using
+$Q(n,L)=A_{n,m}/m^3$. This yields
+\[
+ \left|m^{-3}\Lim A_{n,m}-h(t)\right|
+               \le 4C(t/s_*)^3/m.
+\]
+All terms are finite by \eqref{eq:bulk}.
+Equation~\eqref{eq:entropy} with $M=L$ and the upper bound
+on $h$ for each $m$ give \eqref{eq:inf}. For \eqref{eq:approx}
+use $S_2\le2S_m$ since
+$-\log\|\rho_{n,L}\|\le S_m$ and
+$\Tr\rho_{n,L}^2\ge\|\rho_{n,L}\|^2$.
+\end{proof}
+
+There is also a direct vacuum reading. Let
+$p_0(\bs)=\log\lambda_1(\bs)/\vol(\bs)=p(\infty,\bs)$ and
+$d_n=n^4[p_0(\cl n3)-p_0(\cl{2n}3)]$.
+By permutation of axes and monotonicity,
+\[
+ 0\le G(n)\le n^4[p_0(\cl n3)-p_*]\le 8 d_n .
+\]
+For the last inequality use \eqref{eq:secant} on the three
+remaining axes of $p_0$ starting at $\cl{2n}3$ with reference
+$p_0(\cl n3)$, then send the final common length to infinity.
+In particular $h(t)\le8\Lim d_n$. A zero lower limit of the
+dyadic mean of $\Lim d_n$ suffices by the argument of
+Corollary~\ref{cor:mean}. The comparison with $G$ depends on
+the common selection in \eqref{eq:seed}.
+
+\section{Matching the numbers of sites}\label{sec:equal}
+
+\subsection{Changing two sides}
+
+For an even $V\ge2n$, compare the two equal-volume readings
+\[
+ U(n,V)=F(n,\cl V3)-F(2n,V/2,V,V),\qquad
+ B(n,V)=F(n,\cl V3)-\tfrac12 F(2n,\cl V3).
+\]
+The coefficient $1/2$ in $B$ matches the bulk terms. At $n\ge b$,
+\begin{align}
+ \tfrac12 Q(n,V)
+ &\le (n/V)^3 B(n,V)\le Q(n,V),\label{eq:half}\\
+ 0\le(n/V)^3[B(n,V)-U(n,V)]
+ &\le \frac{C n^4}{b^3(V-b)} .\label{eq:equal}
+\end{align}
+To prove \eqref{eq:half}, write $Y(u)=\log\Tr(K/\lambda_1)^u$
+on the spatial cube of side $V$. Then
+$B=Y(n)-Y(2n)/2\ge Y(n)/2$, while
+$(V/n)^3 Q(n,V)=Y(n)-(n/V)Y(V)$ lies between $B$ and $Y(n)$.
+For \eqref{eq:equal}, the left side is
+$n^4[p(2n,V/2,V,V)-p(2n,V,V,V)]$. Use the finite-endpoint
+version of \eqref{eq:one} on the second side.
+
+Taking $V=M$ gives an exact scale comparison in the ordered
+limits,
+\begin{equation}\label{eq:equalmain}
+ \tfrac12\Pi(t)\le\Lim\big[U(n,M)/R^3\big]\le\Pi(t)-\tfrac12\Pi(2t).
+\end{equation}
+Indeed $U\le B$ and $2n\le2\lfloor t/a\rfloor$ give
+$U/R^3+P_{a,R}(2t)/2\le P_{a,R}(t)$ by monotonicity of
+the normalized log trace. Take lower limits with the two
+terms on the left together, using their separate lower
+limits as a lower bound. The seed makes all readings finite.
+Alternatively choose an even $m\ge2$ and take $V=L=mn$.
+From Theorem~\ref{th:boxes} and $S_2(n,L)=2B(n,L)$,
+\begin{equation}\label{eq:equalaux}
+ h(t)\le 2\left(\frac m{m-1}\right)^3
+       \left[\frac{\Lim U(n,L)}{m^3}
+              +\frac{C(t/s_*)^3}{m-1}\right].
+\end{equation}
+We do not need a sign for $U$. Both limit bounds follow
+from inequalities before taking lower limits, with errors
+bounded by deterministic quantities converging as indicated.
+
+\paragraph{A translated seam.}
+For even $n$ translate one of the two opposite layers by
+$V/2$ sites in the first spatial direction. Denote the
+affinity of the resulting joint law with the original law
+by $c$. Gluing as in \cite{shift} gives the translated
+partition function $c Z(n,\cl V3)$. In the plane of time
+and this first axis the periods $(n,V/2),(0,V)$ can equally
+be generated by $(2n,0),(n,V/2)$. Reading the first spatial
+axis as time now gives a trace with period $V/2$ and a
+unitary shift on a transverse box of sides $2n,V,V$.
+Its absolute value is bounded by the ordinary trace by
+positivity of the transfer. Therefore
+\[
+                  U(n,V)\le-\log c .
+\]
+This supplies a sufficient upper bound from one box in
+\eqref{eq:equalmain} and \eqref{eq:equalaux}. For even $m$
+of order $t^4$, a bound $\Lim(-\log c)=O(m^2)$ along a
+sequence would give $h(t)=O(t^{-1})$ there.
+
+\subsection{An exactly volume-matched cube}
+
+Let $r\ge2$ be an integer, $L=r^4 n$, $D=r^3 n$. Then
+$nL^3=D^4$. Put $U_r=F(n,\cl L3)-F_D$.
+By \eqref{eq:one} and \eqref{eq:bulk},
+\[
+ 0\le A_{n,r^4}-U_r
+   =D^4[p(\cl D4)-p(\cl L4)]\le4C(D/b)^3.
+\]
+Consequently
+\begin{equation}\label{eq:cube}
+ h(t)\le(1-r^{-4})^{-4}
+       \left[r^{-12}\Lim U_r+4C(t/s_*)^3 r^{-3}\right].
+\end{equation}
+The error here vanishes for $r/t\to\infty$.
+The two-side comparison \eqref{eq:equalaux} instead requires
+only $m/t^3\to\infty$ to make its displayed error vanish.
+
+\paragraph{Why a common bound matters.}
+A general symmetric trace may have the same integer multiplicity
+$k_R=\lceil e^{R^3}\rceil$ of unit transfer eigenvalues
+on every box at fixed $(a,R)$, with no other nonzero levels.
+Then $F=\log k_R$ is constant across lengths. Both equal-volume
+differences vanish, $G(n)=d_n=0$, yet $\Pi(t)=1$ and
+$16F_b-F_{2b}=15\log k_R$ is unbounded. This example concerns
+trace assumptions alone. It precludes inferring the extra
+comparisons from symmetry and positivity alone when the
+family varies with the reference volume.
+
+\paragraph{Scope.}
+The checks in \path{checks/boxentropy} test the constants,
+positive transfer examples, entropy and affinity identities,
+and counterexamples. None of the arguments here supplies
+subextensive entropy or a large-distance estimate for actual
+Wilson measures. Applying the conditional spectral conclusion
+also requires the field assumptions of \cite{pressuregap}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{screw} \emph{A translated time seam and two ordinary
+cubes}, companion draft, \path{papers/screw.pdf}.
+\bibitem{ordered} \emph{Thermal pressure forced by a visible
+energy interval}, companion draft, \path{papers/ordered.pdf}.
+\bibitem{pressuregap} \emph{A mass gap test at the inverse cube
+of the thermal period}, companion draft, \path{papers/pressuregap.pdf}.
+\bibitem{covers} \emph{Comparing periodic cubes at the same
+bare coupling}, companion draft, \path{papers/covers.pdf}.
+\bibitem{cuts} \emph{A test on the joint law of two cuts of one
+Wilson torus}, companion draft, \path{papers/cuts.pdf}.
+\bibitem{shift} \emph{A mass-gap test by translating one of two
+opposite cuts}, companion draft, \path{papers/shift.pdf}.
+\end{thebibliography}
+\end{document}
