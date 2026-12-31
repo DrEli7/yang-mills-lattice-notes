@@ -1,0 +1,1152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\numberwithin{equation}{section}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\om}{\omega}
+\begin{document}
+
+\notetitle{The quartic spectrum below the momentum scale on growing Wilson cubes}{Quartic levels on growing cubes}
+
+\begin{abstract}
+We give a proposed reduction of the entire low spectrum
+in a joint weak-coupling limit. The spatial period $L$
+tends to infinity with $L^{12}/\beta\to0$. In each
+electric sector the levels below $o(1/L)$ are governed
+by a single invariant matrix oscillator after scaling
+energies by $L\beta^{1/3}$. We keep the metric induced
+by eliminating the gauge directions in the fast Gaussian.
+On a commuting background this identifies the large
+second variation of the fast ground energy with a
+quadrature error. The resulting control also gives a
+counting law and a long-period trace formula. These are
+lattice results in a restricted regime. They give no
+continuum construction or infinite-volume mass gap.
+\end{abstract}
+
+\section{Two energy scales in the same limit}
+
+Use the normalization of \cite{jointflux}. The group
+$G\subset U(m)$ is compact, connected and nontrivial with
+semisimple Lie algebra $\g$, dimension $d$, center $Z$
+and Riemannian volume $\V_G$ for
+$|X|^2=-m^{-1}\operatorname{Re}\Tr X^2$. Put
+$v(g)=1-m^{-1}\operatorname{Re}\Tr g$.
+On the spatial three-torus of period $L$ and volume
+$V=L^3$ use product Haar probability on $G^{3V}$ and set
+\[
+ h=\beta^{-1/2},\qquad s=h^{2/3},\qquad \delta=s/L,\qquad
+ B=e^{-S/(2h^2)}C_h e^{-S/(2h^2)} .
+\]
+Here $S$ sums $v$ over spatial plaquettes and $C_h$ is
+independent convolution on all links with normalized
+$e^{-v/h^2}$. With $P$ site gauge averaging, $\lambda=\norm{B}$
+is the simple top eigenvalue of $BP$. Let $\Gamma=Z^3$.
+Its action $T_\sigma$ multiplies the positive links crossing
+the seam in direction $i$ by $\sigma_i$. List the positive
+eigenvalues $\lambda_{\chi,j}$ on gauge invariant functions
+with $f(T_\sigma x)=\chi(\sigma) f(x)$, in decreasing order
+with multiplicities. Define
+\begin{align*}
+ \mu_k&=2\sum_i(1-\cos k_i),\qquad
+ \om_k=2\operatorname{arsinh}(\sqrt{\mu_k}/2),\qquad
+ \Lambda=\exp(-d\sum_k\om_k),\\
+ a_{\chi,j}&=1-\lambda_{\chi,j}/\Lambda,\qquad
+ E_{\chi,j}=\log(\lambda/\lambda_{\chi,j}).
+\end{align*}
+The momenta are $k_i=2\pi n_i/L$ modulo $2\pi$.
+All energies are in lattice units. We assume throughout
+\begin{equation}\label{eq:limit}
+                     L\to\infty,\qquad hL^6\to0 .
+\end{equation}
+
+On $L^2(\g^3)$ invariant under simultaneous adjoint
+rotations take the Friedrichs operator
+\[
+  \HH=-\tfrac12\Delta+W_4(u),\qquad
+  W_4(u)=\tfrac12\sum_{i<j}|[u_i,u_j]|^2 .
+\]
+Write $0<e_1<e_2\le\cdots$ for its eigenvalues counted
+with multiplicity. These are the $e_j(1)$ of
+\cite{semisimple}. Indeed $\HH\ge-\Delta/4+c|u|$ by
+using a fraction of the kinetic energy for one-dimensional
+oscillators transverse to each $u_i$. For fixed $u_i$,
+$\ad u_i$ has largest singular value at least $c|u_i|$
+by the zero Lie algebra center. Use that direction in
+one other variable and average the three bounds.
+Thus the resolvent is compact, and the strictly positive
+simple ground state on the full space is invariant.
+
+\begin{theorem}\label{th:spectrum}
+For any sequence of characters and indices such that
+$\min(a_{\chi,j},\delta e_j)\le o(1/L)$,
+\begin{equation}\label{eq:spectrum}
+   a_{\chi,j}=(1+o(1))\delta e_j,\qquad
+   E_{\chi,j}=\delta(e_j-e_1)+o(\delta e_j).
+\end{equation}
+There are constants $c,c_0>0$ such that
+\[
+ \min(E_{\chi,j},E_{\chi',j})\le c_0/L
+ \quad\Longrightarrow\quad
+ |E_{\chi,j}-E_{\chi',j}|\le e^{-c/h}.
+\]
+\end{theorem}
+
+In particular, in the full physical spectrum the first
+$|\Gamma|$ levels consist of one per sector, with the
+exponents in \cite{jointflux}. The next energy is
+$\delta(e_2-e_1+o(1))$. For $\mathrm{SU}(2)$ this is
+the ninth level counting the vacuum. It agrees to
+exponential accuracy with the first excitation in the
+trivial electric sector. If $Z$ is trivial it is the
+first excitation. None of this identifies the overlap of
+a prescribed local field with that excitation.
+
+\begin{corollary}\label{cor:count}
+Let $p$ count the $\su(2)$ ideals of $\g$,
+$\nu=3d/2$, and $C_{G,1}$ be the coefficient of
+\cite[Theorem 1.2]{semisimple} at unit volume.
+For $LE\to0$ and $x=E/\delta\to\infty$,
+\[
+ \#\{j:E_{\chi,j}\le E\}
+ \sim \frac{C_{G,1}}{\Gamma(1+\nu)}
+                    x^\nu(\log x)^p.
+\]
+With $H(t)=\sum_j\exp[-t(e_j-e_1)]$, for real $n$ with
+$n/(LV|\log h|)\to\infty$,
+\[
+    \sum_j e^{-nE_{\chi,j}}
+       =(1+o(1))e^{-nE_{\chi,1}}H(n\delta).
+\]
+In particular this holds when $n\delta$ stays bounded
+away from zero.
+\end{corollary}
+
+The fixed-volume errors in \cite{semisimple} cannot be
+used directly. The fast gap decreases like $1/L$ and
+$\Lambda$ is exponentially small in $V$. Three points
+will be needed below. The comparison of a single step
+must keep the Gaussian normalization. The fast operator
+must use the metric on the quotient by the nonconstant
+gauge directions. Finally the fast ground vectors must
+be allowed to move with the slow coordinate.
+
+\section{Localization and coordinates}\label{sec:chart}
+
+We write $|\cdot|$ for product Euclidean norm or the
+fixed norm on one fiber and $\norm{\cdot}_q$ for
+unnormalized spatial $\ell^q$ norms. Constants can depend
+on the fixed group and its embedding. Set
+\[
+ D=\max(V,|\log h|),\qquad R=D^{1/3}.
+\]
+Then $hR^6\to0$. In particular
+\begin{equation}\label{eq:book}
+ hR^5=o(1/L),\qquad h^2 R^7=o(\delta),\qquad
+             sV|\log h|=o(1).
+\end{equation}
+The last relation uses $V=o(h^{-1/2})$.
+An error bounded by $e^{-M D}$ for a freely chosen
+large constant $M$ will be called a tail. Cutoff constants
+can be increased, in the order specified, to allow for
+$\Lambda^{-1}\le e^{C V}$.
+
+\subsection{A chart with small average link}
+
+Let $d_0$ be the site difference $(d_0\xi)_e=\xi_x-\xi_y$
+for $e=(x,y)$ and $d_1$ the plaquette curl. At the identity
+orbit use
+\begin{equation}\label{eq:chart}
+ (g,X)\mapsto g\cdot\exp X,\quad g_0=1,\quad
+ X_{x,i}=A_i+b_{x,i},\quad A=U/\sqrt V,\quad
+ \theta=L|A|=|U|/\sqrt L .
+\end{equation}
+Here $X\in\ker d_0^*$ and $b$ is in its mean-zero part
+$\B$. We take $\theta,|b|<r_0$ for a sufficiently small
+fixed $r_0$. Site action on a link is left multiplication
+by $g_x$ and right multiplication by $g_y^{-1}$.
+Use also all central seam translates of this chart.
+
+For mean-zero site fields $\xi$ we will use
+\begin{equation}\label{eq:sob}
+ \norm{\xi}_6+\norm{\xi}_\infty+L^{-1}|\xi|
+                      \le C|d_0\xi| .
+\end{equation}
+The same estimate holds on $\B$ with $d_1$ since its
+squared norm there equals the sum of squared first
+differences by Fourier transformation. For the sixth
+power bound interpolate multilinearly on unit cubes.
+Each cell's $L^6$ norm controls its vertex values by
+finite-dimensional norm equivalence, and the integrated
+squared gradient is bounded by the edge energy. Apply
+the mean-zero periodic Sobolev inequality scaled from
+the unit torus. The interpolant has zero integral.
+The other bounds follow by comparison of norms.
+We also use $\sum_{k\ne0}\mu_k^{-1}\le CV$, obtained
+by summing over momentum shells.
+
+\subsection{Uniform control of the gauge directions}
+
+For $X,Y$ in the chart and an arbitrary site field $g$
+write
+\[
+ r_e=e^{X_e}g_y-g_xe^{Y_e},\qquad
+ T(X,Y,g)=\frac{1}{2m}\sum_e\norm{r_e}_{\hs}^2 .
+\]
+Then
+\begin{equation}\label{eq:gauge}
+ |d_0 g|\le C\sqrt T .
+\end{equation}
+To see this, let $\bar g$ be the matrix average and
+$B_e'=X_e\bar g-\bar g Y_e$. This array is co-closed, so
+$B'\perp d_0g$ in the matrix inner product. The map
+$H\mapsto\int_0^1 e^{tX_e}H e^{(1-t)Y_e}\dd t$
+takes $X_e g_y-g_yY_e$ to $r_e+(g_x-g_y)e^{Y_e}$ and
+is within $Cr_0$ of the identity. Replacing $g_y$ on the
+left by $\bar g$ costs at most
+$C(\norm X_3+\norm Y_3)\norm{g-\bar g}_6
+\le Cr_0|d_0g|$ in product norm by \eqref{eq:sob}.
+Thus $|B'-d_0g|\le C\sqrt T+Cr_0|d_0g|$ and
+\eqref{eq:gauge} follows. In particular equality of the
+fields forces $g$ constant, giving injectivity after rooting.
+
+If $T$ is small, all $g_x$ lie in one small ball. We
+may uniquely write $g_x=e^{\xi_x}c$ with $\sum_x\xi_x=0$
+in that ball, by solving the average logarithm equation
+in $c$ whose derivative in local coordinates is uniformly
+close to $-I$. More explicitly, starting at one $g_x$,
+adding the mean logarithm in those coordinates is a
+contraction on a ball of radius twice a bound on the
+initial mean, for sufficiently small chart size.
+The local Lipschitz bound on the logarithm and
+\eqref{eq:sob} give $|d_0\xi|+\norm{\xi}_6\le C\sqrt T$.
+Using $\norm{g-c}_6\le C\sqrt T$ to replace $\bar g$
+by $c$ in $B'$ costs at most $C\sqrt T$, since
+$|\bar g-c|\le V^{-1/6}\norm{g-c}_6$ and
+$|X|+|Y|\le V^{1/6}(\norm X_3+\norm Y_3)$. This gives
+\begin{equation}\label{eq:lower}
+       |X-\Ad_c Y|+|d_0\xi|\le C\sqrt T .
+\end{equation}
+
+Let $S_0$ denote the mean-zero site space and
+$H_0=(d_0^*d_0|_{S_0})^{1/2}$. In right trivialization
+let $T_X$ denote the derivative of the exponential on
+$\ker d_0^*$, and let
+$(R_X\xi)_e=\xi_x-\Ad_{\exp X_e}\xi_y$ for $\xi\in S_0$.
+Define
+\begin{equation}\label{eq:metric}
+ Q_X=[R_XH_0^{-1},T_X],\qquad
+ \Pi_X=I-R_X(R_X^*R_X)^{-1}R_X^*,\qquad
+ M_X=T_X^*\Pi_X T_X .
+\end{equation}
+The map $Q_0$ is orthogonal. By \eqref{eq:sob},
+$\norm{Q_X-Q_0}\le C\norm X_3\le Cr_0$, including the
+term $|X_e||\xi_y|$ from the gauge columns. In particular
+$Q_X$ and its inverse are uniformly bounded, and $M_X$
+is uniformly comparable to $I$.
+
+A constant gauge direction $c'$ contributes the column
+$T_X[c',X]$ with $[c',X]\in\ker d_0^*$. Thus changing
+from mean-zero site columns to rooted ones only adds a
+triangular change and a fixed determinant. Indeed the
+map $\xi\mapsto\xi-\xi_0$ from $S_0$ to the rooted space
+has absolute determinant $V^{d/2}$ by its Gram matrix.
+The rooted chart is a local diffeomorphism. With rooted
+Haar probability and Euclidean $\dd X$, its density is
+\begin{equation}\label{eq:J}
+ J(X)=\V_G^{-(2V+1)}V^{-d/2}
+             \sqrt{\det(R_X^*R_X)}\sqrt{\det M_X}.
+\end{equation}
+The determinant product is $|\det Q_X|\det H_0$.
+For a transverse increment $t$ one has
+\[
+ \norm{Q_X'[t]}_{\hs}\le C|t|,\qquad
+ \norm{Q_X''[t,t]}_{\rm tr}\le C|t|^2,\qquad
+       |(\log J)''[t,t]|\le C|t|^2 .
+\]
+Indeed each evaluation of $H_0^{-1}$ has bounded norm
+by \eqref{eq:sob}, each row block has bounded rank, and
+the corresponding derivative bounds are $C|t_e|$ and
+$C|t_e|^2$. Sum squares for the first and trace norms
+for the second, then differentiate the log determinant.
+Physical vectors are independent of rooted $g$ and
+adjoint invariant in $X$. Multiplication by $\sqrt J$
+takes them to Euclidean coordinates.
+
+\subsection{A partition with a gap on its complement}
+
+The seam translates are disjoint and separated by at least
+$c\sqrt L$. In each direction average the distances of
+straight loop holonomies to the specified central element
+over the $L^2$ parallel loops. This is at most
+$\theta+|b|/\sqrt L$ in the chart and the average changes
+by at most the product distance divided by $\sqrt L$.
+
+Fix a small $w>0$. In each chart take an invariant
+Lipschitz cutoff equal to one on
+$\theta,|b|\le w/2$ and supported on $\theta,|b|\le w$.
+Take identical translates, and a final cutoff on the
+complement so that the squares sum to one, using sine
+and cosine of a cutoff angle. The Lipschitz constants
+are at most $C/w$. Indeed the norms of $U,b$ are
+unchanged by the constant gauge columns, and the
+mean-zero inverse differential is bounded by
+\eqref{eq:metric}. The cutoffs extend by constants near
+the chart boundaries. On the support $F$ of the final
+cutoff we have
+\begin{equation}\label{eq:far}
+           \norm{\mathbf1_F B/\Lambda}\le e^{-c(w)/L},
+                           \qquad c(w)>0 .
+\end{equation}
+To prove this, use \cite[Lemma 2.1 and Proposition 3.1]{jointflux}
+with zero tilt. For $S\le K_0 Vh^2$ a flat field is within
+$C\sqrt h$ per link, hence within $C\sqrt{Vh}=o(1)$ in
+product distance. If its commuting holonomies are
+sufficiently close to a central triple, their small logs
+after removing that triple commute. The field can be
+gauged to the corresponding constant links with that
+seam, in $\theta<w/4,b=0$. The whole product ball of
+radius $o(1)$ around it then lies in the inner chart.
+Indeed along an exiting geodesic the inverse differential
+estimate on the two invariant norms forces travel at
+least $cw$ before a boundary can be reached. At fixed $L$
+the closed smaller chart and gauge domain are compact.
+Thus on $F$ the flat triple stays away from every central
+triple. The limiting weight in \cite{jointflux} has a
+strict positive minimum there. This argument allows
+commuting triples outside all common maximal tori.
+
+For $\cD=I-B/\Lambda$ the change of its quadratic form
+under the partition, summed over the pieces, is bounded
+in absolute value on a unit vector by
+\begin{equation}\label{eq:ims}
+                   C h^2 D/w^2+e^{-M D}.
+\end{equation}
+Indeed the kernel difference inserts half the sum of
+squared cutoff differences into $B/\Lambda$. Pairs at
+distance above $K h\sqrt D$ have a tail by the one-link
+Gaussian bound and Schur's test, choosing $K$ large.
+On the other pairs use positivity of the kernel and
+$\lambda/\Lambda=\exp(o(1/L))$ from \cite{jointflux}.
+Use the unprojected kernel here, since all cutoffs are
+gauge invariant. For a vector in one sector the near
+pieces have equal forms and norms. They can be represented
+by the identity piece multiplied by $\sqrt{|\Gamma|}$.
+Conversely, copying a trial vector with the character
+phases is isometric after division by that factor, with
+only a tail from cross kernels.
+
+In what follows one may take $w\downarrow0$ arbitrarily
+slowly along the sequence. Whenever we use a conclusion
+for fixed $w$, choose a diagonal sequence, successively
+imposing finitely many bounds at each fixed $w$. In
+particular \eqref{eq:ims} is $o(\delta)$ and $w/s\to\infty$.
+The other bounds below use constants uniform for
+$w$ sufficiently small.
+
+\section{The fast oscillators}\label{sec:fast}
+
+\subsection{Hessian and spatial cutoff}
+
+Write $W(U)=S(\exp A)$ for constant links, and denote
+by $H_A^{\rm f}$ the Hessian in $b$ at zero on $\B$.
+Below the subscript $A$ on a link operator means the
+constant array. For clarity write $M_A^{\rm f}$ for
+the fast restriction of $M_A$. Translation invariance
+makes the slow and fast blocks orthogonal for this
+metric and eliminates the linear term in $b$. Put
+$\sigma_k=\sqrt{\mu_k}$. On each fast momentum $k\ne0$,
+\begin{align}
+ c\sigma_k^2 I\le H_A^{\rm f}(k)&\le C\sigma_k^2 I,\qquad
+ \norm{\partial_A^j H_A^{\rm f}(k)}\le C\sigma_k^{2-j},
+                                                     \nonumber\\
+ cI\le M_A^{\rm f}(k)&\le CI,\qquad
+ \norm{\partial_A^j M_A^{\rm f}(k)}\le C\sigma_k^{-j},
+                    \qquad j=1,2.                    \label{eq:blocks}
+\end{align}
+Indeed the plaquette minus identity at the background
+is $O(|A|^2)$, and its linearization is the ordinary curl
+plus $O(|A|)$ in each block by locality. Differentiating
+the squared chord gives the stated derivative estimates,
+since $|A|\le w/L$ and $\sigma_k\ge c/L$.
+At $A=0$ the Hessian is $\mu_k I$. The projection in
+\eqref{eq:metric} uses $R_A(k)/\sigma_k$ whose singular
+values stay bounded above and below and whose derivatives
+of positive order up to two are $O(1/\sigma_k)$.
+This gives the metric estimates.
+
+The exact slow potential satisfies, for $U=s\sqrt L\,u$,
+\begin{equation}\label{eq:slowW}
+ (1-C|A|^2)\delta W_4(u)\le W(U)/h^2\le\delta W_4(u).
+\end{equation}
+Indeed $e^{A_i}e^{A_j}-e^{A_j}e^{A_i}$ is the average
+over $[0,1]^2$ of
+$e^{t A_i} e^{v A_j}[A_i,A_j] e^{(1-v)A_j} e^{(1-t)A_i}$
+by two differentiations. Each integrand has the same
+norm and pairwise differences have norm bounded by
+$C|A||[A_i,A_j]|$. Use the variance identity and multiply
+the squared norm by $V/2$ in normalized matrix units.
+
+For $|b|$ small,
+\begin{equation}\label{eq:boundb}
+       S(\exp(A+b))\ge W(U)+c|d_1b|^2 .
+\end{equation}
+Here and below the array exponential is linkwise.
+For detail, the cubic term is bounded by
+$C(|d_1 b|+|A||b|)\norm b_4^2$.
+This follows by pairing the first variation of the
+plaquette with the second, and its background value
+with the third. The first is bounded in product norm
+by $C(|d_1b|+|A||b|)$ and the background contribution
+is bounded by $C|A|^2|b|\norm b_4^2$. All higher terms
+together cost $C\norm b_4^4$ by bounded local fourth
+derivatives. Use $\norm b_4^2\le |b|\norm b_\infty$
+and \eqref{eq:sob} to absorb both errors in the
+quadratic term. We can consequently compress each near
+piece of $B/\Lambda$ to
+\begin{equation}\label{eq:cut}
+        b=h z,\qquad |d_1z|\le K\sqrt D
+\end{equation}
+with a tail in operator norm, since $C_h$ is a contraction.
+In the form of $\cD$ retain the squared norm on the discarded
+part. The product of this cutoff and $\theta\le w$ lies
+inside the chart if $w$ goes to zero sufficiently slowly.
+
+\subsection{Keeping the horizontal metric}
+
+Define
+\[
+ J_A^{\rm f}=(M_A^{\rm f})^{-1/2}H_A^{\rm f}(M_A^{\rm f})^{-1/2},
+ \quad
+ \cE(A)=\tfrac12\Tr\big[2\operatorname{arsinh}
+                           ((J_A^{\rm f})^{1/2}/2)\big],
+ \qquad \Lambda_A=e^{-\cE(A)} .
+\]
+Thus $\Lambda_0=\Lambda$. Gaussian convolution with
+covariance $\Sigma$ will be denoted by $G[\Sigma]$.
+On $L^2(\B,\dd z)$ let
+\begin{equation}\label{eq:half}
+ T_A^{\rm f}=\Lambda_A^{-1/2}G[(M_A^{\rm f})^{-1}/2]\,
+                   e^{-\langle z,H_A^{\rm f}z\rangle/4}.
+\end{equation}
+After the unitary change to $(M_A^{\rm f})^{1/2}z$,
+$(T_A^{\rm f})^*T_A^{\rm f}$ is a product of normalized
+Mehler operators. For an eigenvalue $\mu$ of $J_A^{\rm f}$
+put $\omega=2\operatorname{arsinh}(\sqrt\mu/2)$.
+The unnormalized one-dimensional operator has Gaussian
+ground state proportional to $e^{-(\sinh\omega)z^2/2}$
+with eigenvalue $e^{-\omega/2}$ and successive
+eigenvalue ratio $e^{-\omega}$, by Gaussian integration
+on the polynomial multiples of the ground state.
+Consequently $T_A^{\rm f}$ has norm one with positive
+normalized input and output vectors $\Phi_A,\Psi_A$,
+and
+\begin{equation}\label{eq:gap}
+  \norm{T_A^{\rm f}r}^2\le(1-c/L)\norm r^2
+                                  \quad (r\perp\Phi_A).
+\end{equation}
+The vectors are covariant under simultaneous adjoint
+rotations. They satisfy
+\begin{equation}\label{eq:deriv}
+     \norm{\partial_U\Phi_A}+\norm{\partial_U\Psi_A}\le C .
+\end{equation}
+Indeed the input precision in the exponent is
+$(M_A^{\rm f})^{1/2}\sqrt{J_A^{\rm f}+(J_A^{\rm f})^2/4}
+(M_A^{\rm f})^{1/2}$.
+Each block is comparable to $\sigma_k I$ and its
+$A$-derivative is bounded. For the output, add $H_A^{\rm f}/2$
+to that precision, invert, add $(M_A^{\rm f})^{-1}/2$
+and invert again. The bounds persist. These assertions
+follow from \eqref{eq:blocks} by scaling the blocks to a
+fixed compact set of positive matrices. For the normalized
+Gaussian $\Phi_Q$ with exponent $-z^t Qz/2$, second
+and fourth moments give
+\[
+       \norm{\partial\Phi_Q}_2^2=
+       \tfrac18\Tr[(Q^{-1/2}(\partial Q)Q^{-1/2})^2].
+\] Sum $C/\mu_k$ over momenta
+and use $\partial_U=V^{-1/2}\partial_A$.
+
+\begin{lemma}\label{lem:energy}
+For $x=W(U)/h^2$ and $0<\eta<1$,
+\begin{equation}\label{eq:energy}
+    |\cE(A)-\cE(0)|\le C\theta^2/L+\eta x+C Vh^2/\eta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The second derivatives of $\cE$ are bounded by
+$C\sum_{k\ne0}\sigma_k^{-1}\le CV$. Indeed in each
+block scale $J_A^{\rm f}$ by $\sigma_k^{-2}$ and the
+energy by $\sigma_k^{-1}$. The scaled matrix ranges
+in a fixed compact set, the scalar matrix function
+has uniformly bounded first two derivatives there,
+and \eqref{eq:blocks} gives derivative costs
+$C\sigma_k^{-j}$ for $j=1,2$.
+
+Suppose first that the $A_i$ commute. In each nonzero
+momentum the map $\Pi_A T_A$ from the ordinary transverse
+space onto the orthogonal complement of the covariant
+gradients is an isomorphism with Gram matrix $M_A^{\rm f}$.
+The plaquette linearization at the flat background kills
+the gauge directions. In right coordinates it is the
+covariant curl, up to unitary face factors.
+Indeed differentiating the link product around a face
+gives the alternating sum of the four variations transported
+to its base. Diagonalizing the commuting adjoint actions
+reduces the directional differences to the multipliers
+$1-e^{\mathrm i(k_i+q_i)}$, where $q$ runs over the
+$d$ joint angles of $\Ad_{\exp A_i}$. Each resulting
+nonzero momentum has two transverse copies per color.
+It follows that
+\begin{equation}\label{eq:shift}
+ \cE(A)-\cE(0)=
+     \sum_q\sum_{k\ne0}[\omega(k+q)-\omega(k)] .
+\end{equation}
+Here $|q|\le C|A|$ and $\omega$ is the periodic
+dispersion defined above. The exclusion is by ordinary
+momentum. Using a Euclidean metric on the coordinate
+slice in place of $M_A^{\rm f}$ would lose this identity.
+
+For completeness the signed sum of Hessians on the
+shifted grid obeys
+\begin{equation}\label{eq:quad}
+          \left\|\sum_{k\ne0}\nabla^2\omega(k+q)\right\|
+                              \le CL,\qquad |q|\le c/L.
+\end{equation}
+Put $a_0=2\pi/L$. For each direction $v$ equal to a
+coordinate vector or the sum of two such vectors use
+the fourth-order difference for $\partial_v^2$ with
+weights $(-1,16,-30,16,-1)/(12a_0^2)$ at offsets
+$j a_0 v$, $-2\le j\le2$. Its sum on the full grid
+is zero. The bounded number of points within $6a_0$
+of zero cost $O(1/a_0)$ each by Lipschitz continuity
+and $|\partial^2\omega(p)|\le C/|p|$ away from zero,
+omitting the actual derivative at the excluded index.
+Outside, the error is at most $Ca_0^4|k|^{-5}$ by
+the sixth derivative bound, summable to $O(1/a_0)$.
+Distances are periodic. The bounds follow from
+$|\partial^j\omega(p)|\le C_j |p|^{1-j}$ near zero
+by scaling on annuli. Polarization proves \eqref{eq:quad}.
+The unshifted gradient sum vanishes by inversion,
+so \eqref{eq:shift} is bounded in absolute value by
+$CL|A|^2=C\theta^2/L$.
+
+For general $A$ put $B_0=\max_{i,j}|[A_i,A_j]|$.
+By the finite-dimensional Cartan estimate in
+\cite[Section 2.1]{jointflux} write $A=Y+Z'$ by
+orthogonal projection onto a common Cartan algebra,
+with $|Z'|^2\le C B_0$. Torus averaging fixes $Y$ and
+kills $Z'$. Adjoint invariance makes the linear
+variation of $\cE$ vanish in this direction at $Y$.
+The remaining cost is at most $CV B_0$. Since
+$W(U)\ge c V B_0^2$ by \eqref{eq:slowW}, Young's
+inequality gives \eqref{eq:energy}.
+\end{proof}
+
+\subsection{The cubic term and the fast gap}
+
+On \eqref{eq:cut} write
+\begin{equation}\label{eq:rho}
+ \frac{S(\exp(A+hz))-W(U)}{2h^2}
+   =\frac{\langle z,H_A^{\rm f}z\rangle}{4}
+                       +h P_A(z)+h^2 R_A'(z),
+ \qquad 1+\rho_A=e^{-hP_A-h^2R_A'} .
+\end{equation}
+Set $\rho_A=0$ off the cutoff. Here $P_A$ is a sum
+of translates of local homogeneous cubics with bounded
+coefficients and $|R_A'|\le C\sum_e |z_e|^4$.
+By the estimates for \eqref{eq:boundb} and
+$\norm z_4^2\le\norm z_2^{1/2}\norm z_6^{3/2}
+\le C\sqrt L |d_1z|^2$,
+\[
+ \sup|\rho_A|\le C_K(h\sqrt L D^{3/2}+h^2 L D^2)=o(1/L).
+\]
+This suffices on the excited fast space. On the ground
+state we need
+\begin{equation}\label{eq:rho2}
+ \norm{\rho_A\Phi_A}\le Ch\sqrt V,\qquad
+ |\langle\Phi_A,\rho_A\Phi_A\rangle|\le Ch^2 V .
+\end{equation}
+In the law $\Phi_A^2\dd z$ the covariance is translation
+invariant with symbol $O(1/\sigma_k)$. Its entries are
+bounded and the sum of squared block norms over relative
+positions is bounded by $CV^{-1}\sum_{k\ne0}\mu_k^{-1}$
+by Parseval. Wick order the cubic sum. Its linear part
+is a translation invariant linear functional on mean-zero
+fields, hence vanishes. In the variance of the remaining
+part each term has three cross contractions between
+bounded neighborhoods. The absolute sum over relative
+positions is bounded by the two squared-sum bounds
+and a supremum bound. Thus $\mathbb E P_A^2\le CV$.
+Also $\mathbb E\sum_e|z_e|^4\le CV$. Use the uniform
+smallness of the exponent on the cutoff and the vanishing
+integral of $P_A$ there by oddness to get \eqref{eq:rho2}.
+In particular the second moment of $h^2 R_A'$ on
+the cutoff is bounded by its vanishing absolute
+supremum there times $Ch^2V$.
+The discarded ground probability is a tail, by the
+Gaussian exponential moment of $|d_1z|^2$ at a small
+constant, bounded by $e^{CV}$ by the covariance symbol.
+
+Put $D_A^{\rm f}=T_A^{\rm f}(1+\rho_A)$, and decompose
+a fast vector as $f_0\Phi_A+r$, $r\perp\Phi_A$.
+Then
+\begin{equation}\label{eq:comp}
+ \norm{D_A^{\rm f}f}^2\le (1+Ch^2VL)\norm f^2
+                                  -\frac cL\norm r^2 .
+\end{equation}
+Use \eqref{eq:gap} and the supremum estimate on the
+orthogonal block. The diagonal ground error is $O(h^2 V)$
+by \eqref{eq:rho2}, since $(T_A^{\rm f})^*T_A^{\rm f}\Phi_A
+=\Phi_A$. The mixed term is bounded by
+$Ch\sqrt V|f_0|\norm r$ by the same identity. Absorb
+it into half the gap. We will also use
+\begin{equation}\label{eq:proj}
+  |\langle\Psi_A,D_A^{\rm f}f\rangle-f_0|
+                   \le Ch\sqrt V\norm f .
+\end{equation}
+
+\section{A normalized one-step comparison}\label{sec:kin}
+
+Use Lebesgue coordinates $U,z$ with the unitary scaling
+in $b=h z$. For a physical vector $f$ supported in the
+retained product domain write
+\begin{equation}\label{eq:F}
+ x=W(U)/h^2,\qquad
+ d_A=e^{-x/2}\sqrt{\Lambda_A/\Lambda},\qquad
+ F(U)=d_A D_A^{\rm f} f(U,\cdot) .
+\end{equation}
+Extend by zero in $U$ outside the domain. We have
+$\norm{d_A D_A^{\rm f}}\le C$ by \eqref{eq:energy}
+with $\eta=1/L$ and \eqref{eq:comp}.
+Write $G_h=G[h^2 I_{3d}]$ in $U$.
+We claim, uniformly as $w\downarrow0$ sufficiently slowly,
+\begin{equation}\label{eq:kin}
+ \left|\langle f,(B/\Lambda) f\rangle-
+             \langle F,G_h F\rangle\right|
+ \le o(1)\int\frac{\theta}{L}\norm{f(U,\cdot)}^2\,\dd U
+                       +o(\delta)\norm f^2 .
+\end{equation}
+
+\subsection{Integration over the site group}
+
+After the two square roots of $J$, the kinetic kernel
+in $X,Y$ involves the relative rooted gauge with phase
+$T(X,Y,g)/h^2$. In a physical form we can integrate all
+site gauges instead. Indeed adding a constant factor on
+the right only conjugates $Y$, preserving the measure,
+domain, spatial weights and test function. In the small
+phase region write $g_x=e^{\xi_x}c$ as above, and absorb
+$c$ by the same conjugation. The full Haar probability
+element is
+\[
+  \V_G^{-(V-1)}V^{d/2}\rho(\xi)\,\dd\xi\,\dd c_{\rm prob},
+ \qquad |\log\rho(\xi)|\le C|\xi|^2 .
+\]
+To check this, trivialize the site derivatives so that
+the constant variation is the same at every site.
+It supplies $V^{d/2}$, and the remaining determinant
+is that of the mean-zero compression of the diagonal
+left-trivialized exponential derivatives. These are
+$I$ plus skew linear terms and quadratic remainders.
+The compressed linear trace is zero, its squared
+Hilbert--Schmidt norm and the remainder trace norm
+are $O(|\xi|^2)$. This proves the estimate.
+
+Let $t=X-Y$, $Z_0=(X+Y)/2$ after the conjugation.
+It suffices to work on
+\begin{equation}\label{eq:rectangle}
+             |t|\le K_1 h\sqrt D,\qquad
+             |d_0\xi|\le K_2 h\sqrt D .
+\end{equation}
+Indeed by \eqref{eq:lower} all excluded actual pairs
+have product jump at least $c\min(K_1,K_2)h\sqrt D$
+or a fixed positive jump. In the original gauge integral
+the excluded absolute form is bounded by the corresponding
+large-jump kernel on the whole link space, applied to
+absolute values of the physical vectors. This follows
+by integrating the redundant gauge at one end and using
+invariance, or by Schur's test before compression. Its
+norm divided by $\Lambda$ is a tail. The whole rectangle
+is within the coordinates for large indices. Indeed
+\eqref{eq:sob} also gives $T\le C(|t|^2+|d_0\xi|^2)$
+there by the link triangle inequality and the term
+$C\norm Y_3\norm\xi_6$ for conjugation. On it the log Haar correction is at
+most $CL^2h^2 D$, and the endpoint square roots of $J$
+can be replaced by $J(Z_0)$ with log cost $C h^2 D$.
+
+The phase there satisfies
+\begin{equation}\label{eq:T}
+ T(X,Y,e^\xi)=\tfrac12|T_{Z_0}t-R_{Z_0}\xi|^2
+                                      +O(h^4 D^2).
+\end{equation}
+At fixed midpoint the phase is unchanged under
+$(t,\xi)\mapsto(-t,-\xi)$, by invariance of the chord
+distance. For an explicit remainder put
+$m_e=|\xi_x|+|\xi_y|$, $v_e=\xi_x-\xi_y$,
+$\alpha_e=|t_e|+m_e$, and
+$\gamma_e=|t_e|+|v_e|+|(Z_0)_e|m_e$.
+The first three derivatives of the link difference
+$e^{Z_0+t/2}e^{\xi_y}-e^{\xi_x}e^{Z_0-t/2}$ along
+scaling $(t,\xi)$ by a scalar in $[0,1]$ are bounded
+by $C\gamma_e\alpha_e^{j-1}$ for orders $j=1,2,3$.
+Indeed subtract the terms with $t_e=0$ first, then
+those with $\xi_x=\xi_y$. What remains is a commutator
+with $e^{(Z_0)_e}$ and gains a factor $|(Z_0)_e|$.
+Taylor expansion through second order in the difference,
+and evenness of the squared norm, give the remainder
+$C\sum_e\gamma_e^2\alpha_e^2$.
+Use $\max\alpha_e\le Ch\sqrt D$ and
+$\sum\gamma_e^2\le Ch^2 D$ by \eqref{eq:sob} and
+$\norm{Z_0}_3\le C r_0$ to prove \eqref{eq:T}.
+
+Integrating the quadratic over all $\xi\in S_0$ gives
+the factor $(2\pi h^2)^{d(V-1)/2}/\sqrt{\det(R_{Z_0}^*R_{Z_0})}$
+and the minimized exponent
+$-\langle t,M_{Z_0}t\rangle/(2h^2)$.
+This extension costs a relative tail by taking $K_2$
+large after $K_1$. In the $H_0\xi$ variable the center
+has norm at most $C|t|$ and the covariance is bounded by
+$Ch^2 I$ by \eqref{eq:metric}. The link convolution
+normalization is
+$\V_G^{3V}(2\pi h^2)^{-3Vd/2}e^{O(Vh^2)}$
+by the ordinary one-link Gaussian expansion. Combining
+this with \eqref{eq:J} and full Haar, the remaining
+kernel is
+\begin{equation}\label{eq:density}
+ \frac{\sqrt{\det M_{Z_0}}}{(2\pi h^2)^{\ell/2}}
+       \exp[-\langle t,M_{Z_0}t\rangle/(2h^2)],
+          \qquad \ell=(2V+1)d,
+\end{equation}
+up to a relative $O(h^2D^2)$ and a relative tail.
+In particular no constant to the power $V$ is lost.
+
+\subsection{Replacing the metric}
+
+Write $Y=A'+b'$, $\bar A=(A+A')/2$,
+$\theta'=L|A'|$, and $u_0=\sqrt L h\sqrt D$.
+On the retained spatial cutoff
+$\norm b_3+\norm{b'}_3\le C u_0$
+by interpolation between $\ell^2$ and $\ell^6$.
+Consequently
+\begin{equation}\label{eq:Mdif}
+ \norm{M_{Z_0}-M_{\bar A}}\le
+                     C(\theta+\theta'+u_0)u_0 .
+\end{equation}
+Indeed the linkwise Gram matrix of the exponential
+derivative has zero linear part at zero by skewness.
+For the projection term write the metric as
+$T_X^*T_X-C_X^*(N_X^*N_X)^{-1}C_X$ with
+$N_X=R_XH_0^{-1}$ and $C_X=N_X^*T_X$.
+The cross block vanishes at zero, all variations are
+Lipschitz in the $\ell^3$ norm by \eqref{eq:sob}, and
+the inverse stays bounded. These facts give \eqref{eq:Mdif}.
+They also give a uniform second derivative of $M_X^{-1}$
+in $\ell^3$ directions by differentiating the same products.
+Thus
+\[
+ \left\|M_{\bar A}^{-1}
+             -\tfrac12(M_A^{-1}+M_{A'}^{-1})\right\|
+ \le C L^2 |A-A'|^2 \le C h^2D/L .
+\]
+The log determinant and the exponent in \eqref{eq:density}
+cost at most $CD$ times these perturbations on
+\eqref{eq:rectangle}. Their total, including the preceding
+relative error, is
+\begin{equation}\label{eq:errmetric}
+       C\big[h^2 R^7+hR^5(\theta+\theta')\big]
+              =o(\delta)+o(1)(\theta+\theta')/L .
+\end{equation}
+
+The resulting covariance is the average of two endpoint
+inverse metrics times $h^2$. The fast covariance after
+scaling by $h$ therefore splits exactly into the two
+convolutions of \eqref{eq:half}. With the two actual
+spatial factors and division by $\Lambda$, this fast
+kernel at fixed $U,U'$ is the product
+\[
+         (d_A D_A^{\rm f})^*(d_{A'} D_{A'}^{\rm f})
+\]
+restricted to the fast cutoffs, of norm at most $C$.
+Its kernel is pointwise nonnegative. This norm bound
+also controls absolute forms against pointwise relative
+errors by applying it to absolute values.
+
+The slow block of $M_A$ is just the exponential Gram
+matrix since constant vectors are orthogonal to the
+nonzero momenta. It differs from $I$ by $O(|A|^2)$.
+The slow density thus differs from $G_h$ in absolute
+value by at most
+\[
+       C(\theta^2+(\theta')^2)L^{-2}G_{2h}(U-U')
+\]
+by differentiating a fixed-dimensional Gaussian. The
+modeled kernel can now be extended past the $t$ cutoff
+at a tail cost, using a constant-width enlargement in
+all variables just for the tail, at cost $e^{CV}$, and
+bounding the spatial weights by one there on the retained
+domain. Choose $K_1$ large enough first. Integrate the
+slow errors and \eqref{eq:errmetric} using the fast norm
+bound, $2ab\le a^2+b^2$, and
+$|\theta-\theta'|\le|U-U'|/\sqrt L$.
+In particular the first moment shift in the term
+$ChR^5\theta'$ costs $Ch^2 R^5/\sqrt L$, and the slow
+metric term costs $C(\theta^2/L^2+h^2/L^3)$.
+This proves \eqref{eq:kin} by \eqref{eq:book}.
+
+\section{Projection and slow dynamics}
+
+We next compare the form in \eqref{eq:kin} with the
+scalar oscillator. Throughout, write
+$\mathcal K_h(q)=\langle q,(I-G_h)q\rangle$
+for scalar or vector-valued functions of $U$. Use the
+same symbols for functions after unitary scaling to
+$u=U/(s\sqrt L)$, where $\theta=s|u|$ and $G_h$ becomes
+$G[\delta I]$. Take
+\[
+  \eta=\tau=L^{-1},\qquad a_-=e^{-(1-\eta)x/2},\qquad
+  L_-=I-a_-G_h a_- .
+\]
+For $g$ supported on $\theta\le w$ we use
+\begin{equation}\label{eq:confine}
+           \langle g,L_- g\rangle\ge
+                         c\int(\theta/L)|g|^2 .
+\end{equation}
+Keep only the Gaussian in $U_j$ by Fourier comparison.
+For fixed $U_i$, $i\ne j$, the potential $W(U)$ is bounded
+below by $c|U_i|^2 y^2/V$ on the support by
+\eqref{eq:slowW}, where $y$ is a coordinate of $U_j$
+corresponding to a largest singular value of $\ad U_i$.
+Compare the kernel on absolute values to that for this
+quadratic potential on the full line. Its norm is at most
+$1-c'|U_i|/\sqrt V$ by the one-dimensional Gaussian formula.
+Average over $i$ to obtain \eqref{eq:confine}.
+
+\subsection{A linear map for the lower bound}
+
+For each $U$ in the support set
+\[
+         g(U)=\langle\Psi_A,F(U)\rangle/a_-(U),\qquad
+         f(U,\cdot)=f_0(U)\Phi_A+r(U),\quad r(U)\perp\Phi_A .
+\]
+Extend $g$ by zero. The map is linear, taking the
+inner product linear in the second slot, and it
+preserves adjoint invariance. By \eqref{eq:energy}
+\[
+ e^{-2\eta x-C(\theta^2/L+h^2L^4)}
+  \le d_A^2/a_-^2
+  \le e^{C(\theta^2/L+h^2L^4)} .
+\]
+Write $w_A=C(\theta^2/L+h^2L^4)$ with a sufficiently
+large constant throughout. At each $U$ this gives
+\begin{align}
+  |g|^2&\le(1+w_A)\norm f^2,\nonumber\\
+  \norm f^2-\norm F^2&\ge
+   (1-a_-^2)\norm f^2+(c/L)a_-^2\norm r^2-w_A\norm f^2 .
+                                                     \label{eq:def}
+\end{align}
+These follow from \eqref{eq:comp}. For $x\le1$ we
+also have $|g-f_0|\le o(1)\norm f$ by \eqref{eq:proj},
+uniformly. Here the norms inside pointwise estimates
+are fast norms.
+
+Using the difference integral for $\mathcal K_h$,
+\eqref{eq:deriv} and the Gaussian second moment, we have
+\begin{equation}\label{eq:dir}
+   \mathcal K_h(F)\ge (1-\tau)\mathcal K_h(a_-g)
+                       -C h^2\tau^{-1}\norm F^2 .
+\end{equation}
+Indeed compare the two projections in the difference
+by holding one output vector fixed and moving the
+other. The extra squared difference is bounded by
+$C|U-U'|^2\norm{F(U')}^2$. When one value is outside
+the support use simple contraction at the other.
+Now
+\[
+ \norm f^2-\langle F,G_hF\rangle
+     =\norm f^2-\norm F^2+\mathcal K_h(F).
+\]
+Combining \eqref{eq:def}, \eqref{eq:dir} and \eqref{eq:kin}
+and absorbing errors gives
+\begin{align}
+ \langle f,\cD f\rangle &\ge
+      (1-o(1))\langle g,L_-g\rangle
+          +(c'/L)\norm r^2-o(\delta)\norm f^2,       \label{eq:red}\\
+ \langle f,\cD f\rangle &\ge
+       c'\int(1-a_-^2)\norm{f(U,\cdot)}^2\,\dd U
+        +(c'/L)\norm r^2-o(\delta)\norm f^2 .          \label{eq:red2}
+\end{align}
+Here are details of absorption. The integrated errors
+apart from $o(\delta)\norm f^2$ are at most
+$\epsilon_h\int(\theta/L)\norm f^2$ with $\epsilon_h\to0$.
+For $x\le1$ use $\norm f^2\le C(|g|^2+\norm r^2)$,
+\eqref{eq:confine} and $a_-^2\ge e^{-1}$.
+For $x>1$ use $1-a_-^2\ge c$.
+More explicitly, put $S_1=\int (1-a_-^2)\norm f^2$,
+$S_2=L^{-1}\int a_-^2\norm r^2$ and
+$S_3=\mathcal K_h(a_-g)$. Then
+\begin{align*}
+ \int(\theta/L)\norm f^2 &\le C(S_1+S_2+S_3),\\
+ \langle g,L_-g\rangle&\le(1+\sup w_A)S_1+S_3,\qquad
+ L^{-1}\norm r^2\le S_2+S_1/L .
+\end{align*}
+Thus a vanishing fraction of the positive terms
+absorbs the errors. To retain $c'/L$ on $r$ for $x>1$
+reserve an additional $O(1/L)$ fraction of the potential.
+In particular, on unit vectors with
+$\langle f,\cD f\rangle\le o(1/L)$,
+\begin{equation}\label{eq:isom}
+                    \norm{f-g\Phi_A}=o(1)
+\end{equation}
+by \eqref{eq:red2} and the bound on $g-f_0$ for $x\le1$.
+
+Smooth $g$ by $q=G[\delta I/2](a_-g)$ in $u$. Then
+\begin{align}
+ \norm q^2&=\norm g^2-\langle g,L_-g\rangle,\nonumber\\
+ \delta\langle q,\HH q\rangle&\le
+     (1+o(1))\langle g,L_-g\rangle+o(\delta)\norm g^2 .
+                                                     \label{eq:smooth}
+\end{align}
+For the kinetic part use $y e^{-y}\le1-e^{-y}$ at
+$y=\delta|p'|^2/2$ in momentum $p'$. For the potential
+use Jensen's inequality and the quartic identity
+\[
+ \delta G[\delta I/2]W_4(u)
+        \le\delta W_4(u)+C\delta^2|u|^2+C\delta^3 .
+\]
+By \eqref{eq:slowW},
+$\delta W_4 a_-^2\le(1+o(1))(1-a_-^2)$.
+The error $\delta^2|u|^2=(\theta/L)^2$ is absorbed by
+\eqref{eq:confine}. This proves \eqref{eq:smooth}.
+
+\subsection{Trial vectors}
+
+For invariant $g$ supported on $\theta\le w/2$ use
+$f(U,z)=g(U)\Phi_A(z)$ with the fast cutoff
+\eqref{eq:cut}. Its squared norm differs from $\norm g^2$
+by at most a tail times $\norm g^2$. We claim
+\begin{equation}\label{eq:trial}
+ \langle f,\cD f\rangle\le
+     (1+o(1))\delta\langle g,\HH g\rangle
+                                      +o(\delta)\norm g^2 .
+\end{equation}
+By \eqref{eq:rho2} and the cutoff tail we may replace
+$F$ in \eqref{eq:kin} by $d_A g\Psi_A$ as follows.
+Use the deficit decomposition
+preceding \eqref{eq:red}. Pointwise \eqref{eq:rho2}
+gives
+$\big|\norm F^2-d_A^2|g|^2\big|\le Ch^2V|g|^2$
+up to a tail, and the difference of the vectors is
+$O(h\sqrt V)|g|$ in fast norm. Thus the Dirichlet
+form is bounded above by $(1+\tau)$ times that on
+$d_A g\Psi_A$ plus $Ch^2 V/\tau$ times $\norm g^2$
+and a tail. This uses $0\le I-G_h\le I$.
+By \eqref{eq:deriv} the form on $d_A g\Psi_A$ differs
+from $\mathcal K_h(d_A g)$ by at most $Ch^2\norm g^2$,
+since $1-\langle\Psi_A,\Psi_{A'}\rangle
+=\norm{\Psi_A-\Psi_{A'}}^2/2$.
+
+Put $a=e^{-x/2}$. We have
+\[
+  1-d_A^2\le (1+\eta)x+w_A,\qquad
+       |d_A-a|\le C\eta\min(x,1)+Cw_A .
+\]
+The second estimate follows by the two exponential
+bounds and $x e^{-x/4}\le C\min(x,1)$.
+By \eqref{eq:slowW} and $\HH\ge c|u|$,
+$\int w_A|g|^2\le o(1)\delta\langle g,\HH g\rangle+
+o(\delta)\norm g^2$. Hence the squared norm of
+$(d_A-a)g$ is $o(1)$ times
+$\delta\langle g,(\HH+1)g\rangle$.
+The triangle inequality for $\sqrt{\mathcal K_h}$
+therefore allows replacement by $ag$ at that order,
+since
+\[
+ \mathcal K_h(ag)\le\frac{\delta}{2}\int|\nabla_u(ag)|^2
+      \le \frac{\delta}{2}\int|\nabla_u g|^2
+                         +C\int\delta^2|u|^2|g|^2 .
+\]
+For the last inequality integrate by parts and use
+$-\delta a\Delta_u a\le C\delta^2|u|^2$.
+Indeed the constant-link plaquette action has a fourth
+order zero so its second derivatives are $O(|A|^2)$
+before summation and scaling. Absorb the last term by
+$\theta\le w$ and linear confinement. The errors in
+\eqref{eq:kin} are absorbed the same way, giving
+\eqref{eq:trial}.
+
+\section{Min--max, pairing and traces}
+
+\begin{proof}[Proof of Theorem~\ref{th:spectrum}]
+First suppose $\delta e_j=o(1/L)$. Multiply the first
+$j$ oscillator states by a smooth invariant cutoff
+supported on $\theta\le w/2$ and equal to one up to
+$w/4$. Choose $w\to0$ so slowly that $s e_j=o(w)$.
+On their entire span the squared norm loss on unit
+vectors is $O(s e_j/w)$ by linear confinement, and
+the oscillator form is at most $e_j+C(s/w)^2$ by
+integration by parts against the squared cutoff.
+Use \eqref{eq:trial} and copy with sector phases.
+Min--max gives $a_{\chi,j}\le(1+o(1))\delta e_j$.
+
+For the reverse direction let $a_{\chi,j}\le o(1/L)$.
+Take $w\downarrow0$ so slowly that the positive part of
+$L a_{\chi,j}$ and $s$ are $o(c(w))$ in \eqref{eq:far}.
+Partition each unit vector of the first $j$ states
+as in Section~\ref{sec:chart}, and take the retained
+identity piece times $\sqrt{|\Gamma|}$. By
+\eqref{eq:far}, \eqref{eq:ims}, \eqref{eq:boundb} and
+\eqref{eq:red}, the discarded squared norm is $o(1)$.
+In detail, the far piece costs at least $c'(w)/L$
+times its squared norm, with $c'(w)$ comparable to
+$c(w)$ after decreasing $c(w)$ to at most one. The
+discarded fast piece costs its squared norm up to
+a tail. The retained form is bounded below by $-o(\delta)$.
+Consequently the retained $f$ has squared norm $1-o(1)$
+and form at most $a_{\chi,j}+o(\delta)$.
+Use \eqref{eq:red}--\eqref{eq:smooth} to map this
+space linearly into the invariant oscillator domain,
+with squared norms $1-o(1)$ and scaled form at most
+$(1+o(1))\max(a_{\chi,j},0)+o(\delta)$.
+The map is injective there. Min--max implies
+$\delta e_j\le (1+o(1))\max(a_{\chi,j},0)+o(\delta)$.
+Since $e_1>0$ this forces positivity at the indicated
+scale. The two estimates now imply each other in the
+range of the theorem. Applying the result also to the
+vacuum and taking logs gives \eqref{eq:spectrum}.
+
+For pairing, take disjoint fixed small neighborhoods
+of the central triples in $G^3$. Choose a smooth
+nonnegative invariant function $p$ vanishing on smaller
+neighborhoods and positive outside them, constant and
+strictly positive off the original ones, and scale it
+by a small positive constant. Use the invariant weight
+$\phi$ equal to the average of $p$ on the triples of
+straight loops over all base sites. On rows with at
+least one such triple outside the smaller neighborhoods
+the one-step comparison of \cite[Proposition 3.1]{jointflux}
+gives
+\[
+ \left\|\mathbf1_{\rm rows} e^{\phi/h}(B/\Lambda)
+                           e^{-\phi/h}\right\|\le e^{-c_1/L}.
+\]
+Indeed all low-action rows there have flat triples
+bounded away from the central set by the uniform
+$CL\sqrt h$ comparison of their loops. The limiting
+weight is then bounded below, and $\norm{\nabla p}_\infty$
+can be taken sufficiently small. On the other rows
+$\phi=0$. Thus a unit physical eigenvector $f$ with
+$E\le c_1/(3L)$ satisfies $\norm{e^{\phi/h} f}\le C\sqrt L$
+by squaring the row estimates and using
+$\log(\lambda/\Lambda)=o(1/L)$.
+
+To pass to separated supports, use the sets where a
+strict majority, say more than $3/4$, of the based
+triples lie in the original neighborhood of a single
+central triple. These sets are permuted by the seams,
+choosing the neighborhoods equivariantly. They are
+separated by $c\sqrt L$ by the loop average estimate.
+To get an exponential bound off their union,
+note that if $S\le c_2 L^{-4}$ every based triple
+is within a small fixed distance of a conjugate of
+any other. Indeed transport between two sites along a
+coordinate path of length at most $3L$ and interchange
+with a winding loop, at most $3L^2$ moves per component
+each costing $C\sqrt S$. Taking $c_2$ small, if one
+triple lies close to a central triple all lie in the
+corresponding original neighborhood. Otherwise $\phi$
+is bounded below, using smaller separated neighborhoods
+for the zero set of $p$. The part with $S>c_2 L^{-4}$
+has norm at most $e^{-c_2/(2h^2 L^4)+CV}$ by the
+initial spatial weight and eigenvalue equation.
+This proves an $e^{-c/h}$ bound outside the majority
+sets. It holds on the entire spectral subspace with
+a smaller $c$, because
+\[
+          \Tr (BP/\lambda)^2\le e^{C V|\log h|}
+                                     =e^{o(1/h)}
+\]
+by the one-link supremum and the bound on $\lambda$.
+Multiply a vector on each majority set by the character
+ratio at its label, and discard its complement. This
+changes sectors with norm and form errors at most
+$Ce^{-c/h}$ since the cross kernels are tails of order
+$e^{-cL/h^2+CV}$ by separation. Apply min--max both
+ways, first halving the spectral threshold to allow
+for the forward error. This proves pairing.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:count}]
+By \cite[Theorem 1.2]{semisimple} the oscillator heat
+trace is asymptotic to
+$C_{G,1} t^{-\nu}(\log(1/t))^p$ at zero. Its counting
+law follows by the Laplace Tauberian theorem as there.
+Sandwich the sector count between oscillator counts at
+$(1\pm o(1))x$ using \eqref{eq:spectrum}, or first
+use fixed factors $1\pm\epsilon$ and then send
+$\epsilon$ to zero.
+
+For the trace choose $\alpha\downarrow0$ so slowly
+that $n\alpha/L\gg V|\log h|$ and $\alpha\gg s$,
+where $\gg$ here denotes a diverging ratio. The
+shifted sector trace above $E_{\chi,j}-E_{\chi,1}
+=\alpha/L$ is at most
+$e^{2E_{\chi,1}-(n-2)\alpha/L}\Tr (BP/\lambda)^2=o(1)$
+by the two-step trace bound in the preceding proof. On the low range
+$E_{\chi,j}-E_{\chi,1}$ agrees with $\delta(e_j-e_1)$
+up to uniform relative $o(1)$ for $j\ge2$ by
+\eqref{eq:spectrum} and $e_2>e_1$. The same holds
+starting from the oscillator cutoff. The oscillator
+tail above that cutoff in energy units is at most
+$e^{-n\alpha/(2L)} H(n\delta/2)$, negligible relative
+to $H(n\delta)$ by regular variation at zero,
+continuity and convergence to one at infinity.
+The same three facts show that multiplying $n\delta$
+by $1+o(1)$ changes $H$ by a relative $o(1)$.
+Sandwiching the shifted trace proves the assertion.
+Finally $s V|\log h|\to0$ gives the last statement.
+\end{proof}
+
+\paragraph{Scope of the checks.}
+The script in \path{checks/jointlevels/} tests finite
+projection and normalization identities, a local
+temporal expansion in $\mathrm{SU}(2)$, shifted dispersion
+sums and the scale inequalities. The analytic estimates
+in growing dimension require independent review.
+The condition \eqref{eq:limit} excludes logarithmic
+running, and the small neutral energy is measured in
+lattice units on a spatial torus. In particular the
+result supplies no lower bound for masses of local
+excitations in a continuum theory on $\R^4$.
+
+\begin{thebibliography}{9}
+\bibitem{jointflux}
+\emph{Electric flux splitting in a joint limit on growing Wilson cubes},
+companion draft, \path{papers/jointflux.pdf}.
+\bibitem{semisimple}
+\emph{Wilson levels and a uniform thermal approximation for
+semisimple groups on a fixed lattice},
+companion draft, \path{papers/semisimple.pdf}.
+\end{thebibliography}
+\end{document}
