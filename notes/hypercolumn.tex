@@ -1,0 +1,969 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\numberwithin{equation}{section}
+\begin{document}
+
+\notetitle{From one transfer bridge to\\hypercontractivity and thermal traces}{Bridges and thermal traces}
+\begin{abstract}
+A single finite-box inequality for a pinned middle layer
+controls the spectrum of a positive transfer. The test combines
+a Poincar\'e constant and the variance of each directional
+boundary score. We prove a correlation bound on periodic time
+chains without a trace estimate. With logarithmic Sobolev and
+exponential moment bounds we also obtain hypercontractivity
+and a contraction of the log thermal trace by interpolating
+columns of the transfer kernel. The threshold and the spectral
+rate agree with the scalar Gaussian chain. We give applications
+to the Wilson measure, including a volume-independent
+logarithmic Sobolev estimate in a fixed strong-coupling range
+under the companion face bound. The bridge estimates needed
+on a continuum trajectory remain open.
+\end{abstract}
+
+\section{A finite test on a middle layer}\label{sec:test}
+
+Let $\mathcal X$ be a connected compact Riemannian manifold
+without boundary and let $\dd x$ denote a probability with
+smooth strictly positive density. Assume this reference
+measure satisfies a logarithmic Sobolev inequality with
+some finite constant. Let $T$ be a positive semidefinite
+self-adjoint integral operator on $L^2(\dd x)$ with smooth
+strictly positive kernel. Normalize its top eigenvalue to one.
+Its normalized positive eigenfunction $\psi$ is smooth and
+the top eigenvalue is simple. Indeed taking absolute values
+in the Rayleigh quotient rules out a sign change of a top
+eigenfunction by strict positivity, and the eigenfunction
+equation then gives strict positivity throughout. Set
+\[
+ \dd\nu=\psi^2\,\dd x,\qquad P_j f=\psi^{-1}T^j(\psi f),
+ \qquad Y(j)=\log\Tr T^j\quad(j\ge2).
+\]
+The $P_j$ are reversible Markov operators for $j\ge1$ with
+stationary law $\nu$. The traces are finite by the
+Hilbert--Schmidt property. Fix a positive integer $N$, write
+$K=T^N$ and use $K(x,y)$ for its kernel. Put $P=P_N$.
+
+For $a,b\in\mathcal X$ use the probability
+\begin{equation}\label{eq:bridge}
+       \mu^{a,b}(\dd x)=
+        \frac{K(a,x)K(x,b)}{K^2(a,b)}\,\dd x .
+\end{equation}
+For each unit tangent vector $v$ at $a$, define the centered
+endpoint score
+\[
+ S_{a,v}(x)=\partial_v\log K(a,x)
+                  -\E_{\mu^{a,b}}\partial_v\log K(a,X).
+\]
+The other endpoint has the same requirements by symmetry.
+Use $\Ent_\mu F=\E_\mu(F\log F)-(\E_\mu F)\log(\E_\mu F)$
+for nonnegative $F$. We give two versions of the test with
+constants $C,\kappa>0$ independent of the endpoints and directions.
+\begin{enumerate}[label=(\roman*)]
+\item For the variance test require
+\begin{equation}\label{eq:pi}
+       \Var_\mu f\le C\,\E_\mu|\nabla f|^2,\qquad
+       \E_\mu S_{a,v}^2\le \kappa.
+\end{equation}
+\item For the entropy test require
+\begin{equation}\label{eq:lsi}
+ \Ent_\mu f^2\le 2C\,\E_\mu|\nabla f|^2,\qquad
+ \log \E_\mu e^{tS_{a,v}}\le \kappa\,t^2/2
+                        \quad(t\in\R).
+\end{equation}
+\end{enumerate}
+Here $\mu=\mu^{a,b}$ and $f$ ranges over smooth real tests.
+Linearizing at constants
+and expanding at $t=0$ shows that (ii) implies (i).
+A sufficient choice in either case is
+\begin{equation}\label{eq:hess}
+ M=\sup_{x,y}\norm{\nabla_x\nabla_y\log K(x,y)}_{\op},
+                     \qquad \kappa=C M^2 .
+\end{equation}
+Indeed the score has gradient in the middle variable bounded
+by $M$. For (ii) use the exponential estimate proved in
+Section~\ref{sec:propagate}. A zero score bound can be replaced
+by any positive one.
+
+\begin{theorem}\label{th:test}
+Suppose (i) holds and
+\begin{equation}\label{eq:threshold}
+ \alpha=\sqrt{C \kappa}<\tfrac12,\qquad
+ \xi=\arcosh(1/(2\alpha)),\qquad
+ \rho=\exp(-\xi)=\frac{2\alpha}{1+\sqrt{1-4\alpha^2}} .
+\end{equation}
+Then $\norm{P|_{1^\perp}}_{2\to2}\le\rho$ on $L^2(\nu)$,
+so the spectral gap in inverse lattice steps is at least
+$\xi/N$. Moreover on a periodic time chain of an even number
+$m\ge4$ of $K$ steps, observables $F,G$ of two sets of layers
+at circular distance $d\ge1$ satisfy
+\begin{equation}\label{eq:periodic}
+ |\Cov(F,G)|\le 2\rho^{2\lfloor(d-1)/2\rfloor}
+                       \sqrt{\Var(F)\Var(G)} .
+\end{equation}
+Under (ii) with \eqref{eq:threshold} one also has
+\begin{align}
+ \norm{Pf}_{1+(s-1)/\rho^2}&\le\norm f_s
+                  &&(1<s<\infty),\label{eq:hyper}\\
+ Y(2h+2kN)&\le\frac{2\rho^{2k}}{1+\rho^{2k}}Y(2h)
+                  &&(h\ge1,\ k\ge0\ \text{integers}).\label{eq:trace}
+\end{align}
+The norms in \eqref{eq:hyper} use $\nu$.
+\end{theorem}
+
+These tests involve only $K$ up to an overall constant.
+For a periodic box of time length $2N$, the joint density
+$J(x,y)$ of the two opposite layers with respect to the
+two reference measures is $K(x,y)^2/\Tr K^2$. Thus the
+bridge uses a density proportional to
+$\sqrt{J(a,x)J(x,b)}$, and $M$ in \eqref{eq:hess} is
+half the mixed Hessian bound for $\log J$. Neither $\psi$
+nor the top eigenvalue needs to be evaluated for these
+tests. If $M=0$, connectedness gives
+$K(x,y)=u(x)v(y)$ and the normalized transfer has rank one.
+
+For Wilson lattices take $\mathcal X$ to be the spatial link
+space with product Haar measure for a compact connected
+matrix group. The transfer with split spatial weights has
+the required positivity properties \cite[Section 1]{purity}.
+Only \emph{gauge-invariant} scalar tests $f$ are needed
+in the bridge inequalities. More generally one can restrict
+these tests to invariance under a compact group of isometries
+preserving the reference measure, provided $K(x,y)$ is
+invariant under separate actions on $x$ and $y$. The
+directional scores are invariant in the middle variable.
+We indicate below why this restriction is preserved.
+
+The use of single-site inequalities and mixed Hessians is
+closely related to the criterion of Otto and Reznikoff
+\cite{or}. Hypercontractivity via entropy differentiation
+goes back to Gross \cite{gross}. We provide the estimates
+for this transfer problem explicitly.
+
+\section{Alternating conditional expectations}\label{sec:parity}
+
+The probability on the periodic chain of $m$ layers is
+proportional to
+\[
+                   \prod_{j=0}^{m-1}K(x_j,x_{j+1})\,
+                         \prod_{j=0}^{m-1}\dd x_j ,
+                        \qquad x_m=x_0 .
+\]
+Let $Q_o,Q_e$ resample respectively all odd and all even
+variables conditionally on the other parity. They are
+orthogonal projections onto the functions of the retained
+variables. Each resampling is a product of the bridge laws
+\eqref{eq:bridge}. Put
+\[
+          D=Q_e Q_o Q_e,\qquad
+          G_i(f)=\big(\E|\nabla_i f|^2\big)^{1/2}.
+\]
+
+\begin{lemma}\label{lem:parity}
+On the centered subspace, $D$ has spectrum in $[0,4\alpha^2]$.
+\end{lemma}
+\begin{proof}
+For a smooth function $f$ of the odd variables, differentiation
+in any even variable $x_i$ gives the sum of the covariances
+of $f$ with the two adjacent endpoint scores in the conditional
+product. For each neighbor $j$ first hold the other odd
+variables fixed. By \eqref{eq:pi} and Cauchy--Schwarz the
+covariance in the $j$ variable in any unit direction is
+bounded by $\alpha(\E_j|\nabla_j f|^2)^{1/2}$.
+Taking the supremum in the direction before integrating and
+using Jensen gives
+\[
+              G_i(Q_o f)\le\alpha(G_{i-1}(f)+G_{i+1}(f)).
+\]
+Thus the Euclidean norm of the gradient list contracts by
+$2\alpha$. The same holds with parities reversed.
+
+For a smooth centered odd-layer function,
+$\norm{G(D^k f)}_2\le(4\alpha^2)^k\norm{G(f)}_2$.
+On each fixed box the joint law has a finite Poincar\'e
+constant by product tensorization and comparison of densities.
+In fact the product variance is bounded by the sum of the
+expected single-site conditional variances by the martingale
+decomposition, and bounded density ratios preserve this
+inequality with a finite factor. No uniform bound is needed
+here. It follows that
+$\limsup_k\norm{D^k f}_2^{1/k}\le4\alpha^2$.
+The spectral theorem and density give the claim on the
+centered range of $Q_e$, and $D$ vanishes on its orthogonal
+complement. With the symmetry restriction apply this argument
+on separately invariant functions. The range of $D$ is
+already separately invariant since $Q_o Q_e$ integrates
+every variable and its dependence on the retained variables
+comes entirely through invariant kernels.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:periodic}]
+Take centered square-integrable $F,G$. For $j\ge1$ the
+product $D^j$ has $2j+1$ alternating resamplings. Each
+can be restricted to the sites of its parity in the current
+support. This extends that support by at most one step.
+While the updated sites avoid the support of $G$, moving
+their conditional expectations across the inner product
+fixes $G$. Hence
+\[
+       \langle G,D^j F\rangle=\langle G,F\rangle
+                         \quad(2j+1\le d).
+\]
+The equality also holds for $j=0$. Put $l=\lfloor(d-1)/2\rfloor$
+and use the polynomial
+\[
+           \frac{T_l(D/(2\alpha^2)-1)}
+                {T_l(1/(2\alpha^2)-1)}
+\]
+where $T_l$ is the Chebyshev polynomial of the first kind.
+It has value one at $D=1$ and its norm on the centered
+subspace is at most $1/\cosh(2l\xi)$ by the lemma, since
+$1/(2\alpha^2)-1=\cosh(2\xi)$. This proves \eqref{eq:periodic}.
+\end{proof}
+
+For the spectral statement let $m\to\infty$ through even
+integers at fixed $d$. The law on two layers at distance
+$d$ converges to $\nu(\dd x)P^d(x,\dd y)$. Indeed
+$K^{m-d}(y,x)\to\psi(y)\psi(x)$ uniformly by peeling a
+continuous kernel at each end and using convergence in
+operator norm on $L^2$. This last convergence uses only
+simplicity of the top eigenvalue and compactness at fixed
+volume. Take the same centered test at both sites. The
+spectral theorem or an eigenfunction test as $d\to\infty$
+gives $\norm{P|_{1^\perp}}\le\rho$. Since $P$ is unitarily
+equivalent to $T^N$, the lattice gap is at least $\xi/N$.
+
+The proof of \eqref{eq:periodic} works unchanged for
+different positive lengths on the edges of an even cycle.
+Use $T^{N_j}$ on edge $j$ and impose \eqref{eq:pi} for
+each middle layer with the two actual adjacent lengths.
+Both endpoint score variances must satisfy the bound.
+This permits adjacent lengths to differ by one if these
+mixed bridges have also been checked.
+
+\section{Propagation of the entropy bound}\label{sec:propagate}
+
+Throughout this section suppose \eqref{eq:lsi} holds.
+For a probability $\mu$ with logarithmic Sobolev constant
+$C$ in our convention, a centered smooth function $S$ with
+$|\nabla S|\le M$ satisfies
+\begin{equation}\label{eq:herbst}
+                      \log\E_\mu e^{tS}\le C M^2 t^2/2.
+\end{equation}
+Indeed for $H(t)=\log\E_\mu e^{tS}$ the inequality applied
+to $e^{tS/2}$ gives $tH'(t)-H(t)\le C M^2t^2/2$.
+Integrate the derivative of $H(t)/t$ on the positive
+half-line and replace $S$ by $-S$ for negative $t$.
+
+Every fixed finite law below has a finite logarithmic
+Sobolev constant. For a density ratio bounded between $u$
+and $v$ the constant grows by at most $v/u$. This follows
+from the nonnegative variational formula
+\begin{equation}\label{eq:entropy}
+ \Ent_\mu F=\inf_{c>0}\E_\mu[F\log(F/c)-F+c].
+\end{equation}
+Product tensorization follows from the entropy chain rule,
+applying the inequality on the second factor to
+$(\E_1 f^2)^{1/2}$ and using Cauchy--Schwarz to control
+its squared gradient by $\E_1|\nabla_2 f|^2$. One can add
+a positive constant inside the square root and take a limit.
+
+\subsection{Scores and marginal laws}
+
+For a smooth strictly positive joint law of $X,Y$, write
+$r_y(\dd x)$ for the conditional law of $X$ at $Y=y$.
+Suppose the directional scores of $r_y$ in $y$ have
+centered exponential moment bound $\kappa$ as in \eqref{eq:lsi}.
+For positive $f$ set
+\[
+   F(y)=\E_{r_y} f,\qquad
+   D_f(y)=\E_{r_y}(f\log f)/F(y)-\log F(y).
+\]
+Then
+\begin{equation}\label{eq:grad}
+              |\nabla\log F(y)|^2\le 2 \kappa\,D_f(y).
+\end{equation}
+In fact the score has mean zero and each directional
+derivative of $\log F$ is its mean in the tilted law
+$f r_y/F(y)$. The relative entropy of this law with
+respect to $r_y$ is $D_f(y)$. Comparing it to the normalized
+exponential tilt of the score gives an upper bound
+$D_f(y)/t+\kappa t/2$ for that mean, for every $t>0$. Optimize
+and vary the direction to obtain \eqref{eq:grad}.
+
+Suppose also that all $r_y$ have logarithmic Sobolev constant
+at most $C$ and the marginal of $Y$ has constant $B$.
+Then the marginal of $X$ has constant bounded by
+\begin{equation}\label{eq:marginal}
+                         A\le C(1+B \kappa).
+\end{equation}
+Indeed in \eqref{eq:grad} replace $f$ by $f^2$ and apply
+the inequality for $Y$ to $\sqrt F$. This gives
+$\Ent_Y F\le B \kappa\,\E_Y\Ent_{r_y} f^2$.
+Add the mean conditional entropy and use its bound.
+Approximation with $f^2+\epsilon$ gives the assertion for
+all smooth $f$. If working only with invariant functions,
+we use this calculation when the resulting $F$ is invariant
+as well, which holds for all the kernels below.
+
+\subsection{Longer bridges}
+
+For integers $r\ge1$ consider
+\[
+       \mu_r^{a,b}(\dd x)
+          =\frac{K(a,x)K^r(x,b)}{K^{r+1}(a,b)}\,\dd x .
+\]
+Use $C_r$ for a common logarithmic Sobolev constant and
+$\kappa_r$ for a common exponential moment bound for the scores
+at the \emph{near} endpoint $a$. We claim that one can take
+\begin{equation}\label{eq:recursion}
+  C_r\le D_r,\qquad \kappa_r\le (\kappa/C)D_r,\qquad
+           D_1=C,\qquad D_{r+1}=\frac{C}{1-\kappa D_r}.
+\end{equation}
+The increasing recursion stays below the smaller fixed
+point
+\[
+       C_*=\rho\sqrt{C/\kappa},\qquad
+       \kappa_*=(\kappa/C)C_*=\rho\sqrt{\kappa/C},
+       \qquad C_* \kappa_*=\rho^2 .
+\]
+Indeed $\rho=\alpha/(1-\alpha\rho)$ and $\kappa C_*=\alpha\rho<1$.
+
+For the induction use the joint density proportional to
+\[
+                     K(a,x)K(x,y)K^r(y,b).
+\]
+The conditional laws of $X$ given $Y$ and $Y$ given $X$
+are $\mu_1^{a,y}$ and $\mu_r^{x,b}$. With $A,B$ the optimal
+constants of the two marginals, \eqref{eq:marginal} gives
+\[
+             A\le C(1+B \kappa),\qquad
+             B\le D_r(1+A \kappa D_r/C).
+\]
+Substitution yields
+$A(1-\kappa^2 D_r^2)\le C(1+\kappa D_r)$, hence
+$A\le D_{r+1}$ and $B\le D_r/(1-\kappa D_r)$.
+
+For the new score, let $Z(x)=\partial_v\log K(a,x)$
+for a fixed unit $v$ and $m(y)=\E[Z(X)\mid Y=y]$.
+Under the conditional law its centered exponential moment
+bound is $\kappa$. Each directional derivative of $m$ is a
+covariance of the two endpoint scores of the same short
+bridge, bounded by $\kappa$ by Cauchy--Schwarz. Therefore
+$|\nabla m|\le \kappa$. Apply \eqref{eq:herbst} to
+$m(Y)-\E m(Y)$ with constant $B$, and first condition on $Y$
+in the exponential moment of $Z-\E Z$. The resulting bound is
+\[
+                      \kappa+B \kappa^2\le \kappa/(1-\kappa D_r).
+\]
+This proves \eqref{eq:recursion}. In the restricted test
+case $m$ is invariant in the variable $y$.
+
+Letting $r\to\infty$ at fixed $b$ and using the uniform
+kernel limit from Section~\ref{sec:parity} gives the law
+\[
+                   P(a,\dd x)=K(a,x)\psi(x)\,\dd x/\psi(a).
+\]
+The bounds $C_*,\kappa_*$ pass to this law by testing fixed
+smooth functions and fixed directions. Apply
+\eqref{eq:marginal} once more to the symmetric joint law
+$\nu(\dd a)P(a,\dd x)$. The optimal logarithmic Sobolev
+constant $C_\nu$ of the common marginal $\nu$ satisfies
+\begin{equation}\label{eq:nu}
+ C_\nu\le C_*(1+C_\nu \kappa_*),\qquad
+             C_\nu \kappa_*\le \frac{\rho^2}{1-\rho^2}.
+\end{equation}
+
+\section{From hypercontractivity to a log trace}\label{sec:trace}
+
+For smooth strictly positive $f$ set
+\[
+ F=P f^p,\qquad \Phi(p,q)=\log\norm{F^{1/p}}_q,\qquad
+ D=\frac{pP(f^p\log f)}F-\log F .
+\]
+Use $p,q\ge1$ and let $\E_*$ denote expectation against
+$F^{q/p}\dd\nu/\E_\nu F^{q/p}$. Direct differentiation gives
+\[
+ \partial_p\Phi=p^{-2}\E_* D,\qquad
+ \partial_q\Phi=\frac{\Ent_\nu F^{q/p}}{q^2\E_\nu F^{q/p}} .
+\]
+Apply the logarithmic Sobolev inequality for $\nu$ to
+$F^{q/(2p)}$ and use \eqref{eq:grad} for the conditional
+kernel $P$. It follows that
+\[
+              0\le\partial_q\Phi\le C_\nu \kappa_*\partial_p\Phi
+                     \le \frac{\rho^2}{1-\rho^2}\partial_p\Phi.
+\]
+Along the segment from $(s,s)$ to
+$(1,1+(s-1)/\rho^2)$ the function is nonincreasing.
+At the first endpoint it is $\log\norm f_s$ by stationarity.
+This proves \eqref{eq:hyper} by density and positivity of $P$.
+The argument uses the logarithmic Sobolev inequality only
+for functions of $F$, which are invariant in the restricted
+test case.
+
+Now write $k_h(x,y)$ for the kernel of $P_h$ with respect
+to $\nu$. For fixed $y$ its column is nonnegative with
+$L^1(\nu)$ norm one. Iterating \eqref{eq:hyper} and using
+interpolation gives
+\begin{align*}
+ \norm{k_{h+kN}(\cdot,y)}_2
+ &=\norm{P^k k_h(\cdot,y)}_2
+    \le\norm{k_h(\cdot,y)}_{1+\rho^{2k}}
+    \le\norm{k_h(\cdot,y)}_2^{\,\theta},\\
+ \theta&=\frac{2\rho^{2k}}{1+\rho^{2k}}.
+\end{align*}
+Square and integrate in $y$ against $\nu$. The left side
+after these operations is $\Tr T^{2h+2kN}$ by the
+Hilbert--Schmidt identity. Concavity of $x^\theta$ bounds
+the right side by $(\Tr T^{2h})^\theta$.
+Taking logarithms proves \eqref{eq:trace} and finishes
+Theorem~\ref{th:test}. All of this uses a single spatial
+box. A bound on $Y(2h)$ may depend on its volume.
+
+\subsection{The Gaussian rate}
+
+For a comparison outside the compact setting, take standard
+normal measure $\nu$ as reference and let
+$P(x,\dd y)$ be normal of mean $r x$ and variance $1-r^2$,
+where $0<r<1$. Use $K=\dd P/\dd\nu$ at $N=1$.
+The bridge is Gaussian of variance $(1-r^2)/(1+r^2)$ and
+the mixed derivative of $\log K$ is $r/(1-r^2)$.
+The Gaussian logarithmic Sobolev inequality in our convention
+has optimal constant equal to the variance. For a derivation
+of the upper bound see \cite{linkgap}, and the linear
+Poincar\'e test gives equality. Since the score is affine
+in the middle point,
+\[
+  C=\frac{1-r^2}{1+r^2},\qquad \kappa=C M^2,\qquad
+               \alpha=\frac{r}{1+r^2},\qquad \rho=r .
+\]
+The constants $C_*,\kappa_*$ are exact for the open transition
+and \eqref{eq:nu} is an equality. Also
+\[
+          \norm{P\exp(t\,\cdot)}_q
+          =\exp\big((1+(q-1)r^2)t^2/2\big),
+\]
+so the exponent in \eqref{eq:hyper} cannot be improved in
+the Gaussian example. The linear function is an eigenfunction
+of eigenvalue $r$. In particular $\alpha\uparrow1/2$ as
+the gap closes. Direct Gaussian integration on the diagonal
+of the transition with correlation $r^{2h}$ gives
+$Y(2h)=-\log(1-r^{2h})$. Equivalently one can integrate the
+square of the $h$-step kernel on the product measure.
+This verifies the exponential rate $\rho^{2k}$ in
+\eqref{eq:trace} for fixed $h$ and large $k$. We do not
+claim sharpness of the interpolation prefactor.
+
+\subsection{Approaching the threshold on compact spaces}
+
+Here is a compact family realizing the same limiting spectral
+rate with the invariant tests of Section~\ref{sec:test}.
+Fix $0<\tau<1/2$. For an integer $D\ge4$ take the sphere of
+dimension $D$ and radius $\sqrt D$. Use its first Euclidean
+coordinate $x$, and tilt the uniform probability by
+\[
+                       \exp\left(-\frac{(1+x^2)^{3/2}}{6\sqrt D}\right).
+\]
+Take the kernel $\exp(\tau xy)$ up to top normalization at
+$N=1$. It is positive semidefinite by the power series with
+positive coefficients and is separately invariant under
+rotations of the other coordinates. Its mixed Hessian bound
+is $M=\tau$ since $|\nabla x|\le1$ with equality on the equator.
+
+Write $x=\sqrt D\sin(w/\sqrt D)$ in the meridian arclength
+coordinate $w\in(-\pi\sqrt D/2,\pi\sqrt D/2)$. Set
+$z=x/\sqrt D$, $s=|z|$, $\epsilon=1/D$. Up to an additive
+constant the negative log density of a bridge in $w$ is
+\[
+ V(w)=-(D-1)\log\cos(w/\sqrt D)+
+                D(z^2+\epsilon)^{3/2}/6-\tau(a+b)x
+\]
+for endpoint coordinates $|a|,|b|\le\sqrt D$. The second
+derivative of its middle term is
+\[
+ \frac12\left[
+   \frac{(2z^2+\epsilon)(1-z^2)}{\sqrt{z^2+\epsilon}}
+                          -z^2\sqrt{z^2+\epsilon}\right]
+                \ge s-\tfrac32s^3-\epsilon s/4.
+\]
+Indeed $(2s^2+\epsilon)/\sqrt{s^2+\epsilon}\ge2s$ and
+$s^2\sqrt{s^2+\epsilon}\le s^3+\epsilon s/2$.
+The linear tilt in $x$ contributes at least $-s$.
+Since $\tfrac32s(1-s^2)\le1/\sqrt3\le1-\epsilon$,
+\[
+            V''(w)\ge\frac{1-\epsilon}{1-s^2}
+                             -\tfrac32s^3-\epsilon s/4
+                       \ge 1-\frac5{4D}.
+\]
+
+For completeness, transport the standard normal law
+monotonically to the density proportional to $e^{-V}$,
+writing the transport as $u\mapsto L(u)$. Its derivative tends
+to zero at both tails. Indeed at a target endpoint the density
+is comparable, for fixed $D,a,b$, to distance to the power
+$D-1$, so the distance is comparable to the normal tail
+probability to the power $1/D$. The ratio of the normal density
+to its tail is $O(1+|u|)$ by integrating on an interval of
+length $(1+|u|)^{-1}$. Thus $L'$ attains its maximum in the
+interior. Differentiating $\log L'=-u^2/2+V(L)+\mathrm{const}$
+twice there gives $V''(L)(L')^2\le1$.
+By the Gaussian inequality one can take
+$C=(1-5/(4D))^{-1}$ in the invariant entropy test.
+Here the gradient length of an invariant function is its
+absolute derivative in $w$. The reference measure itself
+also satisfies this invariant estimate by taking the tilt
+parameter $\tau(a+b)$ equal to zero. This suffices for the
+proof with the symmetry restriction.
+
+Consequently $\alpha=C\tau\to\tau$. To see the limiting
+spectrum directly, the coordinate density $p_D$ with
+respect to Lebesgue measure is proportional to
+\[
+ {\bf1}_{|x|<\sqrt D}
+ (1-x^2/D)^{(D-2)/2}
+                   \exp(-(1+x^2)^{3/2}/(6\sqrt D)).
+\]
+It tends to the standard normal density $\phi$. The kernels
+$e^{\tau xy}\sqrt{p_D(x)p_D(y)}$ on the real line converge
+in Hilbert--Schmidt norm to the corresponding Gaussian
+kernel. Indeed for any $2\tau<c<1$ the densities for all
+sufficiently large $D$ are bounded by $C_c e^{-c x^2/2}$
+by $\log(1-u)\le-u$ and convergence of the normalizations.
+These kernels give the nonzero spectrum before top
+normalization by the change of reference measure.
+
+On the Gaussian reference space set
+$\gamma=(1-\sqrt{1-4\tau^2})/2$.
+Integration against $e^{\tau xy}\phi(y)\dd y$ sends
+$\psi(x)=e^{\gamma x^2/2}$ to $(1-\gamma)^{-1/2}\psi(x)$,
+and $x\psi(x)$ to the same factor times
+$\tau x\psi(x)/(1-\gamma)$. Both are square integrable.
+The positive eigenfunction belongs to the simple top
+eigenvalue by positivity. Thus the limiting normalized
+second eigenvalue is at least $\tau/(1-\gamma)$.
+By operator norm convergence and Theorem~\ref{th:test} on
+the spheres, it is at most the very same number.
+In particular the threshold $1/2$ cannot be included in a
+bound giving a positive gap uniformly over all compact
+models with $\alpha\le1/2$. Let $\tau\uparrow1/2$ and
+take $D$ sufficiently large at each $\tau$. These examples
+have no Wilson locality requirement.
+
+\section{Two ways to take physical limits}\label{sec:limits}
+
+Consider isotropic Wilson tori with side $R$, lattice spacing
+$a$, $M_R=R/a$ a multiple of four, and $T$ the normalized
+one-step transfer in the chosen time direction. Use selected
+mesh limits at fixed $R$ followed by $R\to\infty$. The bare
+parameters may depend on $a,R$ but do not change when a
+time length is varied at fixed $a,R$.
+
+\subsection{Bounded observations and a variance test}
+
+Suppose $M_R$ is a multiple of $2N$, with $aN\le s_0$,
+and use the bridge variance test with
+\begin{equation}\label{eq:scale}
+                2\sqrt{C \kappa}\le \frac1{\cosh(\mu aN)}
+                    \qquad(\mu>0)
+\end{equation}
+on the selected boxes. Here $s_0$ is finite and $\mu$ is
+fixed. The constants and $N$ can depend on the box.
+A layer every $N$ steps gives the cycle of
+Section~\ref{sec:parity}. Given these layers the intervening
+open slabs are independent by factorization of the Wilson
+weights, including the time links. For two observables in
+separated time intervals, take their conditional means on
+these layers. When the slabs they use are disjoint their
+covariance is unchanged and their variances can only decrease.
+The conditional means use at most the layers in the original
+intervals and one additional layer beyond each end, since
+each slab depends only on its two boundaries.
+
+Thus for a circular separation $u>4s_0$ between the two
+supports in physical units one obtains
+\begin{equation}\label{eq:slabs}
+       |\Cov(F,G)|\le2 e^{-\mu(u-4s_0)}
+                                \sqrt{\Var(F)\Var(G)} .
+\end{equation}
+Indeed $d\ge u/(aN)-2$ and
+$2\lfloor(d-1)/2\rfloor\ge d-2$.
+The same bound holds on an even cycle of unequal lengths
+$N_j$ if $aN_j\le s_0$ and the adjacent bridges satisfy
+the variance test with $2\alpha\le1/\cosh(\mu\max_j aN_j)$.
+
+Suppose a reconstruction has $H\ge0$, vacuum $\Omega$,
+and a dense family of vectors $[F]$ represented by slab
+observations of uniformly bounded second moment, supported
+in fixed positive-time boxes. Assume their vacuum means
+converge and the reflected connected two-point functions
+converge at each sufficiently large physical time shift $u$ to
+\[
+     \langle [F],e^{-uH}[F]\rangle-
+                                 |\langle\Omega,[F]\rangle|^2 .
+\]
+Then \eqref{eq:slabs}, with a fixed support correction
+absorbed into the constant, bounds this expression by
+$C_F e^{-\mu u}$. By the spectral theorem applied to the
+part perpendicular to $\Omega$, no spectral weight there
+can lie in $[0,\mu)$. Density gives a simple vacuum and
+a gap of at least $\mu$ in this reconstruction.
+This route needs no thermal trace estimate. A uniform
+second moment of a bare point field is a distinct input
+and need not hold.
+
+\subsection{An initial pressure and the entropy test}
+
+For this route impose the entropy test with \eqref{eq:scale}
+and $aN\le s_0$. No divisibility of $M_R$ by $N$ is required.
+Write $h_t=\lfloor t/(2a)\rfloor$ and
+\[
+   P_{a,R}(t)=R^{-3}\left[Y(2h_t)-\frac{2h_t}{M_R}Y(M_R)\right],
+   \qquad
+   \Pi(t)=\liminf_{R\to\infty}\liminf_{a\downarrow0}P_{a,R}(t).
+\]
+This equals the expression in ordinary partition functions
+in \cite{ordered}, since the transfer normalization cancels.
+For fixed $t\ge t_0>0$ and $R>t$ put
+$k=\lfloor(h_t-h_{t_0})/N\rfloor$. By monotonicity and
+\eqref{eq:trace},
+\[
+ P_{a,R}(t)\le
+ 2\exp[-\mu(t-t_0-2a-2s_0)]\,\frac{P_{a,R}(t_0)}{1-2h_{t_0}/M_R}.
+\]
+Indeed $2k aN\ge t-t_0-2a-2s_0$, and the bracket defining
+$R^3P_{a,R}(t_0)$ dominates
+$(1-2h_{t_0}/M_R)Y(2h_{t_0})$. Thus if $\Pi(t_0)<\infty$,
+\begin{equation}\label{eq:pressure}
+                   \Pi(t)\le2 e^{-\mu(t-t_0-2s_0)}\Pi(t_0).
+\end{equation}
+The lower limits use common selections. It suffices to impose
+the test along a refinement realizing the lower limits for
+$t_0$, using it for upper bounds at every larger $t$.
+
+Under the point-field and reconstruction hypotheses of
+\cite[Theorem 1.1]{ordered}, \eqref{eq:pressure} implies
+$\operatorname{spec}H_\sigma\subset\{0\}\cup[\mu,\infty)$
+in every phase covered by that theorem. Under the different
+hypotheses of \cite[Theorem 1.1]{pressuregap}, it implies a
+gap in almost every phase. The entropy route allows a log
+trace proportional to the spatial volume at $t_0$. It does
+not establish that initial bound. When $aN\to0$,
+\eqref{eq:scale} requires a deficit of order at least
+$(aN)^2$ below the threshold for $2\sqrt{C \kappa}$, with the
+coefficient determined by $\mu$.
+
+\subsection{A finite symmetry projection in the pressure test}
+
+Let a finite group $S$ act on the layer by smooth
+measure-preserving symmetries commuting with $T$. For
+the pullbacks $U_s$ put
+$P_0=|S|^{-1}\sum_{s\in S} U_s$ and $T_0=T P_0$.
+The top eigenfunction is invariant by uniqueness and
+positivity. Thus the projected transfer is again normalized,
+positive semidefinite and has strictly positive smooth kernel.
+For every $j\ge2$,
+\[
+   |S|^{-1}\Tr T^j\le
+      \Tr T_0^j=|S|^{-1}\sum_{s\in S}\Tr(T^j U_s)
+                      \le\Tr T^j .
+\]
+The lower bound keeps the identity term since each twisted
+trace integrates a nonnegative kernel on the shifted
+diagonal. The upper bound follows from the orthogonal
+projection. In particular $0\le Y(j)-\log\Tr T_0^j\le\log|S|$.
+When $R^{-3}\log|S|\to0$ in the ordered limits, uniformly
+on the selected mesh tails at each large $R$, the projected
+pressure has the same $\Pi$. It therefore suffices to check
+the entropy criterion with
+\[
+              K_0(x,y)=|S|^{-1}\sum_{s\in S} K(x,s y)
+\]
+in place of $K$. The bridge uses products of two averaged
+kernels.
+
+For example a finite central subgroup $A$ gives $S=A^3$
+by multiplying the spatial links crossing each coordinate
+seam by a constant central element. Extending this operation
+through all time layers preserves every plaquette weight,
+so the one-step transfer commutes with the action.
+This projects to trivial electric character. Another
+example is the subgroup of translations on a spatial
+$q\times q\times q$ grid when $q$ divides $M_R$ and
+$q$ grows at most polynomially in $R$, independently of
+the mesh. This argument gives a pressure comparison only.
+A finite-volume spectral bound on the projected space
+alone need not give the same gap or the same correlation
+bound on the unprojected chain.
+
+\section{A volume-independent estimate at strong coupling}\label{sec:strong}
+
+In this section use the defining $\mathrm{SU}(2)$ Wilson
+model with round unit three-spheres as the link spaces.
+We assume the conditional face bound of \cite{hb} for
+$0\le\beta_P\le b=0.63$. More explicitly, for a plaquette
+with all four links dynamic, condition on all other links.
+The gap of the sum of the four single-link heat-bath
+generators, in the positive sign convention, is assumed
+at least $0.834$. This includes the external fields of
+length at most $5b$ at each link. The companion argument
+includes a finite arithmetic verification. We do not
+recheck those certificates here.
+
+\begin{proposition}\label{prop:uniform}
+Under this face bound there is $C_0<\infty$ such that
+\[
+                \Ent_\lambda f^2\le
+                    2 C_0 \sum_i\E_\lambda|\nabla_i f|^2
+\]
+on Wilson vertex boxes, uniformly in volume and fixed
+exterior links. Each direction can be a finite interval or
+a periodic direction of even length at least four. The
+dynamic links are precisely those with both endpoints in
+the box. Include all incident plaquettes, permitting zero
+couplings. In particular the constant applies to
+\eqref{eq:bridge} on even periodic spatial boxes at
+homogeneous $\beta\le b$ and $N\ge4$.
+\end{proposition}
+
+The argument below is a form of entropy factorization by
+spatial mixing. See \cite{cp} for related block inequalities.
+We record the details to specify the shapes and boundary
+conditions used by the recursion. Constants $c_1,c_2,\ldots$
+are positive and independent of the box.
+
+\subsection{Uniform decay within a box}
+
+Let $Q_i$ be conditional expectation given every link except
+$i$, $H_i=I-Q_i$ and $H=\sum_i H_i$. Two distinct dynamic
+links are adjacent when they share a plaquette. Degrees
+are at most 18 and each adjacent pair shares a single
+plaquette. Nonadjacent projections commute by conditional
+independence. Every face has zero, one or four dynamic
+links since inclusion of three vertices of a square in a
+product box implies inclusion of the fourth. Consequently
+\[
+ H^2\ge\sum_P\Big(\sum_{i\in P\ {\rm dynamic}}H_i\Big)^2-5H
+             \ge (6\cdot0.834-5)H=gH,\qquad g=0.004 .
+\]
+The first inequality counts each diagonal projection six
+times in the face sum and drops only positive commuting
+products. The second uses the conditional face bound and
+$H_i^2=H_i$. The kernel consists only of constants by strict
+positivity and product comparison. Thus
+\begin{equation}\label{eq:hb}
+          g\Var_\lambda f\le \sum_i\norm{H_i f}_2^2.
+\end{equation}
+
+Color the link graph greedily with at most 19 colors and
+let $Q$ resample one color at a time through a full sweep.
+Within a color the projections commute. Write $f_j$ for
+the function just before updating link $j$. Immediately
+after its update the residual at $i$ vanishes when $j=i$.
+A later nonneighbor cannot increase that residual, and a
+neighbor increases it by at most $\norm{H_j f_j}_2$ by
+the triangle inequality. Hence
+\[
+ \sum_i\norm{H_i Q f}_2^2
+    \le18^2\sum_j\norm{H_j f_j}_2^2
+    =18^2(\norm f_2^2-\norm{Q f}_2^2).
+\]
+By \eqref{eq:hb} the sweep contracts centered functions by
+at most $(1+g/18^2)^{-1/2}$. In one sweep a support grows
+by at most 19 graph steps. As in the proof of
+\eqref{eq:periodic}, until an update touches the other
+support its insertion leaves the covariance unchanged.
+For supports at graph distance $r$ this gives
+\begin{equation}\label{eq:decay}
+     |\Cov_\lambda(f,h)|
+          \le c_1 e^{-c_2 r}\sqrt{\Var_\lambda f\Var_\lambda h}.
+\end{equation}
+The small numerical rate from this proof is sufficient for
+the entropy recursion.
+
+\subsection{Splitting a box with overlap}
+
+Take a longest side of length $\ell$ in vertices, $\ell$
+larger than a fixed numerical threshold, and put
+$w=\lfloor\sqrt\ell\rfloor$. For an interval choose $j$
+uniformly among integers in $[\ell/3,\ell/2]$ and take the
+two subintervals $[1,j+w]$ and $[j+1,\ell]$. For a cycle
+use two intervals each of length $\ell/2+w$ with starting
+positions separated by $\ell/2$, translated by a uniform
+cyclic shift. In either case the two induced edge sets
+$E_1,E_2$ of the subboxes cover the whole dynamic set $E$.
+Each link has probability at most $c_3/\sqrt\ell$ to
+belong to both. Set
+\[
+             A=E\setminus E_1,\qquad
+             B=E_1\cap E_2,\qquad
+             C'=E\setminus E_2 .
+\]
+Given $A,C'$, the dynamic links in $B$ occupy one or two
+vertex boxes of width $w$ with fixed exterior. In the
+two-box case they are conditionally independent.
+
+Let $f_{A,C'}$ be the marginal density with respect to
+product Haar measure. For an individual link in $A$ and
+one in $C'$, a mixed derivative of $\log f_{A,C'}$ in
+unit directions is a covariance under the conditional
+law on $B$ of the two derivatives of the Wilson log
+weight. No face meets both exterior sets. Each derivative
+has absolute value at most $6b$. Its nonconstant part
+uses only links on faces touching its own side of the
+overlap. Within a common strip the supports are at graph
+distance at least $w-4$, since a single adjacency changes
+the longitudinal location by at most one layer. Terms on
+distinct strips have zero covariance. By \eqref{eq:decay}
+the mixed derivative is at most $c_4 e^{-c_2 w}$ in
+absolute value, uniformly in the fixed links.
+
+There are at most $4\ell^4$ links. Integrating the mixed
+derivatives one link at a time along geodesics of length
+at most $\pi$ bounds every mixed log difference at
+$(a,c),(a',c'),(a,c'),(a',c)$ by
+$\epsilon_\ell=c_5\ell^8 e^{-c_2 w}$. Exponentiate the
+four-point inequality and integrate in $a',c'$ to obtain
+\begin{equation}\label{eq:ind}
+      e^{-\epsilon_\ell}\le
+       \frac{f_{A,C'}(a,c)}{f_A(a)f_{C'}(c)}
+                   \le e^{\epsilon_\ell}.
+\end{equation}
+
+Replace the joint law of $A,C'$ by its product of
+marginals, retaining the conditional law of $B$. Under
+the new law $\lambda_*$ the sets $A,C'$ are independent.
+Thus for $F\ge0$,
+\[
+ \Ent_{\lambda_*} F\le
+       \E_{\lambda_*}\Ent_{\lambda_*}(F\mid A)
+            +\E_{\lambda_*}\Ent_{\lambda_*}(F\mid C').
+\]
+Here $\Ent(F\mid A)$ means the entropy in the conditional
+law given $A$. Indeed for $\E_{\lambda_*}F=1$, the entropy
+of the tilt by $F$ dominates the sum of the relative
+entropies of its two marginals by projection onto $A,C'$
+and nonnegativity of the tilted mutual information.
+Apply the chain rule to obtain the display.
+Formula~\eqref{eq:entropy} holds for the mean conditional
+entropy as well if the minimizing value can depend on
+the conditioning variables. By \eqref{eq:ind} the same
+display for $\lambda$ holds with an extra factor
+$e^{2\epsilon_\ell}$ on the right.
+
+Apply the conditional inequalities on the two subboxes
+to $F=f^2$, and average over the cut. The entropy constant
+on the original box is bounded by the largest subbox
+constant, including all fixed boundary choices, times
+\[
+                     e^{2\epsilon_\ell}(1+c_3/\sqrt\ell).
+\]
+The factor $1+c_3/\sqrt\ell$ counts the extra contribution
+from overlapping gradients. Each subdivision reduces the
+chosen length by a factor at most $3/4$ for sufficiently
+large $\ell$. After at most four successive subdivisions
+along any branch the longest length decreases by this
+factor. The products of the displayed losses are uniformly
+bounded since the sums of $\epsilon_\ell$ and $\ell^{-1/2}$
+along every branch are uniformly finite by geometric
+grouping. On the bounded terminal sizes Haar tensorization
+and bounded density comparison give a common constant,
+using for example \cite{linkgap} on the unit sphere.
+This proves the box assertion of Proposition~\ref{prop:uniform}.
+
+\subsection{Pinned slabs and the transfer estimate}
+
+For fixed endpoint spatial layers at times $0,2N$ the
+bridge is the middle-layer marginal of the intervening
+Wilson slab. At each end gauge transformations on the
+adjacent interior layer can set the incident time links
+to one. For fixed choices of these time links the change
+preserves product Haar on all others and does not change
+the middle layer when $N\ge4$. Their integration is thus
+redundant. The remaining links are exactly those of the
+vertex box at times $1,\ldots,2N-1$ with the spatial
+periods unchanged and fixed exterior. Faces crossing an
+end now have just one dynamic link. Testing the box
+inequality on the middle layer proves the final assertion
+of Proposition~\ref{prop:uniform}.
+
+Apply the same reduction on a slab of length $N$ with
+both ends pinned. A mixed derivative of $\log K(x,y)$ is
+the covariance of the boundary derivatives conditional on
+those ends. In a unit direction $\zeta$ at one wall the
+nonconstant terms are linear fields of coefficient lengths
+at most $\beta|\zeta_i|$ on the adjacent interior layer,
+one per spatial link $i$. Their sum has variance at most
+$\beta^2/g$ by \eqref{eq:hb}. The two such sums are
+separated by at least $N-2$ graph steps. This proves
+\[
+           M\le c_6 e^{-c_2 N}
+\]
+using \eqref{eq:decay}. Thus for all sufficiently large
+$N$, uniformly over the spatial boxes, $C_0 M<1/2$ and
+Theorem~\ref{th:test} applies. The constants in this
+existence argument need not be useful for numerical
+thresholds.
+
+If also using the ordered sweep and pair estimates in
+the proof of the wider interval bound of \cite{linkgap},
+one has the sharper estimate
+\[
+   M\le\frac{\beta^2}{2g}\exp[-m_0(N-5)],
+       \qquad m_0=\operatorname{arsinh}\big(\sqrt g/(3b)\big).
+\]
+The factor $1/2$ converts the mixed derivative of the
+log joint density at period $2N$ to the one for $K$.
+Inserting this estimate gives $\xi/N\ge m_0-O(1/N)$
+and a hypercontractive estimate at that rate for long
+blocks. This application is confined to a fixed range of
+strong coupling. The required near-critical estimates of
+the bridge constant and scores for weak bare coupling
+do not follow from this proof.
+
+The tests in \path{checks/hypercolumn} check the recursions,
+trace inequalities, parity and symmetry projections, Gaussian
+rate and overlap geometry. They do not establish any bound
+on a Yang--Mills continuum trajectory.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{or}
+F.~Otto and M.~G.~Reznikoff,
+\href{https://doi.org/10.1016/j.jfa.2006.10.002}{A new criterion
+for the logarithmic Sobolev inequality and two applications},
+J. Funct. Anal. 243 (2007), 121--157.
+\bibitem{gross}
+L.~Gross,
+\href{https://doi.org/10.2307/2373688}{Logarithmic Sobolev
+inequalities}, Amer. J. Math. 97 (1975), 1061--1083.
+\bibitem{cp}
+P.~Caputo and D.~Parisi,
+\href{https://doi.org/10.1007/s00220-021-04237-1}{Block
+factorization of the relative entropy via spatial mixing}.
+\bibitem{purity}
+\emph{A four-dimensional mass-gap criterion from two periodic
+partition functions}, companion draft, \path{papers/purity.pdf}.
+\bibitem{hb}
+\emph{From a four-link heat bath to the Wilson transfer gap in
+four dimensions}, companion draft, \path{papers/heatbath.pdf}.
+\bibitem{linkgap}
+\emph{Single-link spectral gaps and information between Wilson
+cuts}, companion draft, \path{papers/linkgap.pdf}.
+\bibitem{ordered}
+\emph{Thermal pressure forced by a visible energy interval},
+companion draft, \path{papers/ordered.pdf}.
+\bibitem{pressuregap}
+\emph{A mass gap test at the inverse cube of the thermal period},
+companion draft, \path{papers/pressuregap.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,955 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\F}{\mathcal F}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\J}{\mathcal J}
+\newcommand{\X}{\mathcal X}
+\newcommand{\G}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Sparse paths and missing links on a Wilson cut}{Paths and missing links}
+
+\begin{abstract}
+We bound how much information a cut of a Wilson torus can
+retain about the opposite cut. Long ordered paths with many
+fresh links give a small upper bound, even for overlapping
+paths. In the other direction we give lower bounds when a
+random set of links is missing. One bound controls a thermal
+log trace without any prior estimate on the trace. A second
+uses its change over two time steps and permits more erasures.
+We also estimate the loss for a fixed mask inside a Gaussian
+bridge. All the estimates concern ordinary finite Wilson
+boxes. The two regimes of small and large observed sets
+remain far apart.
+\end{abstract}
+
+\section{Setting and estimates}
+
+Use a nontrivial compact matrix group $G\subset U(D)$ of real
+dimension $d$, with probability Haar measure. For matrices
+write $|u|^2=D^{-1}\Tr(u^*u)$ and use the associated real inner
+product. Put
+\[
+ v(g)=\tfrac12|1-g|^2,\qquad B=1+\beta,\qquad
+ \dd\mathbb P=Z_n^{-1}\exp\left(-\beta\sum_P v(U_P)\right)
+                    \prod_e\dd U_e .
+\]
+This is the periodic Wilson law at $\beta>0$ with the
+elementary plaquettes $P$ counted once. The temporal length
+is $n=2m\ge6$ and the three spatial lengths are $L\ge4$.
+Write $V=L^3$. Let $X,Y$ be the positive spatial links on
+the layers at times $0,m$. Each cut has $3V$ links. Reverse
+traversal uses the inverse. Denote the one-step transfer by
+$K$, its top eigenvalue by $\lambda$, and set
+\begin{equation}\label{eq:thermal}
+  \T(j)=\log\Tr (K/\lambda)^j,\qquad
+  \Delta=\T(n-2)-\T(n)\ge0,\qquad I_0=I(X;Y).
+\end{equation}
+These equal the log trace and its drop in \cite{bridge}.
+All logarithms are natural. Constants $C,c,\eta>0$ may
+change between occurrences and depend on the fixed group and
+representation. No uniformity in the group is asserted.
+
+If $S$ is a mask of erased links, the observation consists
+of $S$ and $X_{S^c}$. The mask is independent of the field
+and known to the observer. Write $I_{\rm obs}$ for the
+mutual information of this observation with $Y$. Thus it
+is the average of the mutual informations for fixed masks.
+We use either independent erasures with probability $p$ per
+link or exactly $k$ uniformly chosen distinct links. Put
+$\rho=p$ in the first case and $\rho=k/(3V)$ in the second.
+
+\begin{theorem}\label{th:raw}
+In either model of random erasures, for $0\le\rho\le1/4$,
+\begin{align}
+ I_{\rm obs}&\ge (1-CV\rho^2)\T(n)-CV\rho^2,
+                                           \label{eq:trace}\\
+ 0\le I_0-I_{\rm obs}
+ &\le C(1+\T(m))\min\left\{
+     \sqrt V\,\rho,\quad
+     \left[V\rho^3+e^{CV\rho^2}\Delta^\eta\right]^{1/2}
+                       \right\}.             \label{eq:rates}
+\end{align}
+For independent masks on both sides, the information losses
+in \eqref{eq:rates} can be added. Bound \eqref{eq:trace}
+also holds with $V\rho^2$ replaced by the sum of these
+quantities over both sides.
+\end{theorem}
+
+For example, with $\T(m)=O(1)$ any $k=o(\sqrt V)$ gives
+loss $o(1)$. With $\Delta=O(n^{-1})$ as well and $V$
+comparable to $n^3$, one may take
+$k\le c\sqrt{V\log n}$ for a sufficiently small fixed
+$c>0$. These examples concern an asymptotic regime in
+which the stated thermal inputs hold. The finite inequalities
+do not require this regime. The power $\eta$ can be very
+small. We make no optimality claim.
+
+Here is the complementary statement for a small family of
+observations. It uses connectedness.
+
+\begin{proposition}\label{prop:sparse}
+Let $G$ be connected. On $X$ take an ordered list of paths
+with products $H_1,\ldots,H_b$ in traversal order.
+Suppose path $i$ has $l_i\ge1$ undirected links which
+occur exactly once in that path and nowhere earlier.
+Then
+\begin{equation}\label{eq:paths}
+ I((H_i)_{i\le b};Y)\le
+  \sum_{i=1}^b \log\left(1+C (B/l_i)^{d/2}e^{-cl_i/B}\right).
+\end{equation}
+The same holds for any functions of these products.
+\end{proposition}
+\begin{proof}
+Among the $l_i$ links select at least $l_i/13$ with no
+common plaquette in pairs. Each link has at most twelve
+other links in its cut sharing a face with it, so greedy
+selection suffices. Given all links except this selection,
+the selected links are independent. The conditioning fixes
+the previous products and $Y$. Each selected link has a
+log density with Hessian at least $-CB$ in a fixed
+bi-invariant metric, since it meets six faces. The product
+$H_i$ uses these links once each, possibly inverted and
+translated by fixed factors. These operations preserve the
+Hessian bounds. The convolution lemma of
+\cite[Section 3]{force} gives a bound
+$C(B/l_i)^{d/2}e^{-cl_i/B}$ on the squared $L^2$ distance
+of the conditional density from one. Jensen bounds its
+relative entropy against Haar by the summand of
+\eqref{eq:paths}. Conditioning on only $Y$ and the previous
+products decreases this mean relative entropy, which then
+bounds the corresponding information increment. Sum the
+increments.
+\end{proof}
+
+If $r$ divides $L$ and $r\ge4$, take all $3(L/r)^3$
+straight products of length $r$ between neighboring sites
+of the sublattice of spacing $r$. Here one can condition
+simultaneously on the complement of the interior $r-2$
+links on each segment. No two remaining links share a
+plaquette. Even the information with that full complement
+is bounded by
+\[
+  3(L/r)^3\log\left(1+C(B/r)^{d/2}e^{-cr/B}\right).
+\]
+It tends to zero if $r/(B\log L)\to\infty$ as $L\to\infty$.
+In particular this bounds every family of loop traces on
+that sublattice formed from these straight products. It says
+nothing about observables built from other links or about
+large families of smoothed parallel paths.
+
+\section{Two ways to preserve information}\label{sec:stability}
+
+Write $\mu$ for the law of either cut. The joint law $J$ of
+$X,Y$ has density $F(x,y)^2$ against product Haar with
+\[
+       F=\frac{K^m}{\sqrt{Z_n}},\qquad
+       \norm{F}_{\rm op}=e^{-\T(n)/2},\qquad
+       \Tr F=e^{\T(m)-\T(n)/2}.
+\]
+This follows by gluing, with $F$ a positive operator and
+nonnegative kernel \cite{cuts}. Put $r=\dd J/\dd(\mu\otimes\mu)$.
+The affinity of $J$ with any product of two probability
+densities is at most $\norm F_{\rm op}$. Also
+\begin{equation}\label{eq:moment}
+          \E_J\sqrt r\le\Tr F,\qquad \E_J(1/r)=1.
+\end{equation}
+Indeed $F(x,y)\le\sqrt{F(x,x)F(y,y)}$ by positivity.
+Divide by the square roots of the marginal densities and
+apply Cauchy--Schwarz under $J$. In particular
+$\T(n)\le I_0\le 2\T(m)-\T(n)$ by applying Jensen to the
+affinity and to \eqref{eq:moment}.
+
+\begin{lemma}\label{lem:joint}
+For any reconstructed joint law $Q$ with
+$u=\KL(Q\Vert J)<\infty$,
+\begin{align}
+ \T(n)&\le I(Q)+u,\label{eq:recover}\\
+ I_0-I(Q)&\le C (1+\T(m))(\sqrt u+u).\label{eq:recover2}
+\end{align}
+Here $I(Q)$ is the mutual information between its two
+coordinates.
+\end{lemma}
+\begin{proof}
+Write $Q_0$ for the product of the marginals of $Q$. Comparing
+$Q$ with the normalized geometric mean of $J,Q_0$ gives
+$\KL(Q\Vert J)+\KL(Q\Vert Q_0)\ge-2\log\Aff(J,Q_0)$.
+This proves \eqref{eq:recover}. For \eqref{eq:recover2},
+decomposition of relative entropy and marginal contraction
+give $I(Q)\ge\E_Q\log r-u$. Put $A=1+\T(m)$. From
+\eqref{eq:moment},
+$\E_J e^{|\log r|/(2A)}\le C$ by concavity of fractional
+powers. For $Z=(\log r-I_0)/A$ we thus have
+$\log\E_J e^{-sZ}\le C s^2$ for $0\le s\le1/4$ by the
+exponential Taylor remainder. The entropy inequality gives
+$-s\E_Q Z\le u+C s^2$. Choose $s=\min(1/4,\sqrt u)$
+and take a limit if $u=0$.
+\end{proof}
+
+The second method only requires a good estimate of the law
+of $Y$ given $X$. Use densities $g_x=\dd\mathbb P(Y\mid
+X=x)/\dd\mu$ and the squared Hellinger distance
+$h^2(f,g)=\int(\sqrt f-\sqrt g)^2\,\dd\mu$.
+For any observation $T$, let $g_T$ denote its conditional
+density of $Y$ relative to $\mu$.
+
+\begin{lemma}\label{lem:prediction}
+For any random probability density $a_T$ estimated from $T$
+with optional independent randomness,
+\begin{equation}\label{eq:predict}
+ I_0-I(T;Y)\le
+ C(1+\T(m))\big(\E h^2(g_X,a_T)\big)^{1/2}
+             + I(Y;T\mid X)^{1/2} C(1+\T(m)).
+\end{equation}
+Here the estimate can be used when $T$ is a channel from
+$X$ alone or from a pair of adjacent cuts.
+\end{lemma}
+\begin{proof}
+Use the auxiliary joint law which keeps $(X,T)$ and draws
+a new $Y$ from $g_X$. Its conditional density given $T$
+is $\bar g_T=\E[g_X\mid T]$. By convexity of squared
+Hellinger distance and the triangle inequality applied to
+two independent conditional draws of $X$ given $T$,
+\[
+ \E h^2(g_X,\bar g_T)\le4\E h^2(g_X,a_T).
+\]
+The true joint law of $(X,T,Y)$ has relative entropy
+$I(Y;T\mid X)$ from the auxiliary law. Projection and
+$h^2\le\KL$ give $\E h^2(g_T,\bar g_T)\le I(Y;T\mid X)$.
+
+To compare entropies, the scalar function $z^2\log z^2$ on
+$z\ge0$ has derivative bounded on any interval $[0,b]$ by
+$C(1+b+b\log_+ b)$ with $\log_+ b=\max(0,\log b)$ for
+$b>0$. The second moment of this bound at $b=\sqrt{g_X}$
+under $\mathbb P_X\otimes\mu$ is at most $C A^2$,
+$A=1+\T(m)$, by \eqref{eq:moment}. This also holds for
+$\bar g_T$ by Jensen using the convex function
+$z\mapsto z(\log_+z)^2$. Cauchy--Schwarz gives the required
+bound for the difference between $I_0$ and the auxiliary
+information. For the true information it suffices to
+upper bound $\bar g_T\log\bar g_T-g_T\log g_T$.
+The derivative on the segment between their square roots
+when the difference is positive is bounded in magnitude
+in the needed direction by $C(1+\sqrt{\bar g_T}
++\sqrt{\bar g_T}\log_+\sqrt{\bar g_T})$. Indeed the
+derivative is bounded below on the positive half-line,
+and is increasing once positive. The second Hellinger
+estimate and Cauchy--Schwarz prove \eqref{eq:predict}.
+\end{proof}
+
+\subsection{An adjacent cut as a predictor}
+
+Write $X'$ for the layer at time $1$. Use the notation
+$g'_{x'}$ for the conditional density given $X'=x'$.
+With the time links on the first step gauged to identity,
+the joint density of $(X,X',Y)$ is
+\begin{equation}\label{eq:triple}
+     K_0(x,x')K^{m-1}(x',y)K^m(x,y)/Z_n ,
+\end{equation}
+where $K_0$ is the transfer before the vertex projection.
+The endpoint cost identity of \cite[Section 3]{bridge},
+with the normalized square root of the marginal density
+as its weight, gives
+\[
+ I(Y;X'\mid X)+I(Y;X\mid X')\le \Delta .
+\]
+Each conditional information is bounded by the corresponding
+cost by the chain rule. In particular, by using the
+conditional law given both cuts as intermediary,
+\begin{equation}\label{eq:adjacent}
+             \E h^2(g_X,g'_{X'})\le2\Delta .
+\end{equation}
+This estimate also holds in the ordinary Wilson box with
+no gauge fixing. The two conditional densities depend only
+on the individual gauge orbits of their inputs. Integrating
+the first-step time links is equivalent to randomizing the
+gauge of $X'$ in \eqref{eq:triple}, which does not change
+the integrand. We use the ordinary box for the raw links.
+
+\section{An exponential moment for any set of faces}
+\label{sec:moment}
+
+\begin{lemma}\label{lem:moment}
+For any set $\A$ of distinct faces, without restriction on
+their orientations, and $0\le\theta<1$,
+\begin{equation}\label{eq:many}
+        \E\exp\left(\theta\beta\sum_{P\in\A}v(U_P)\right)
+                                \le e^{C_\theta|\A|}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The expectation is the ratio of partition functions with
+the couplings on $\A$ reduced to $(1-\theta)\beta$.
+We extend the single-face trace comparison of \cite{force}.
+Along an axis of length $b$ write the modified trace as
+the cyclic product of
+\[
+             M_j^{1/2} K'_j M_{j+1}^{1/2},\quad j\bmod b .
+\]
+Here $M_j$ multiplies by the extra weight from reduced
+within-layer couplings on layer $j$. The transfer $K'_j$
+has the original within-layer factors and the modified
+crossing couplings on step $j$. It is positive, since
+the single-link crossing convolutions at nonnegative
+couplings have nonnegative character coefficients and
+commute with the vertex projection. The usual transfer
+$K$ in this proof is taken along the selected axis.
+
+Use trace H\"older, and for each factor split $K'_j$ into
+two square roots. In Schatten norms this gives
+\[
+ \norm{M_j^{1/2}K'_jM_{j+1}^{1/2}}_b
+ \le \prod_{l=j,j+1}
+       \left[\Tr (M_l^{1/2}K'_jM_l^{1/2})^b\right]^{1/(2b)} .
+\]
+After division by $\Tr K^b$ the log ratio is bounded by
+the average log ratio obtained by choosing a uniform step
+and one of its endpoint layers with equal probabilities,
+then copying both choices throughout this axis. The
+expected number of modified plaquettes is unchanged, for
+crossing and within-layer faces separately.
+
+Repeat on all four axes. Constancy in an earlier direction
+is preserved, so every orientation modified at the end
+has all $N=nV$ faces modified. The probability of any such
+orientation is at most $|\A|/N$. On that event we can
+reduce every coupling to $(1-\theta)\beta$ for an upper
+bound. By iterating $Z(\beta/2)/Z(\beta)\le e^{CN}$
+from \cite[Section 3]{reveal}, the log ratio is then at
+most $C_\theta N$. This proves the claim.
+\end{proof}
+
+\section{Filling one missing link}\label{sec:star}
+
+Fix a spatial link $e$ of the first cut. There are six
+three-link paths around its incident faces from its start
+to its end. Let $a_1,\ldots,a_4$ be the transports on the
+four paths within the cut, and $a_5,a_6$ the other two.
+The energy depending on the link value $u$ is
+\[
+ E(u)=S(u)+T(u),\quad
+ S(u)=\sum_{j=1}^4 v(u a_j^{-1}),\quad
+ T(u)=\sum_{j=5}^6 v(u a_j^{-1}).
+\]
+Let $a$ minimize $S$ and $x$ minimize $E$ on $G$. Use
+measurable minimizers, for instance by nested finite closed
+covers of $G$ of decreasing diameters, retaining at each
+step the first subpiece on which the current minimum is
+attained. Minima over the fixed compact pieces are continuous
+in the input paths. Only $a$ is needed by the observer.
+
+For each of the eight pairs $i\le4$, $j>4$, the two faces
+at $e$ belong to one elementary three-dimensional cube.
+Let $\A_e$ consist of the six incident faces and the other
+four faces of each of those eight cubes. These $38$ faces
+are distinct. Each exterior face either lies at one end
+of $e$ in the two transverse directions, or is parallel
+to $e$ and displaced by the other signed transverse step.
+This description recovers the cube and the face within it.
+The lengths assumed here avoid periodic identifications.
+
+\begin{lemma}\label{lem:star}
+For every field configuration,
+\begin{equation}\label{eq:star}
+ E(a)-E(x)\le \frac{17}{18}\sum_{P\in\A_e}v(U_P).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $b$ be the mean of the first four transports and $c$
+the mean of the last two, as vectors in the normalized
+matrix norm. Set
+\[
+ b_0=\langle a,b\rangle,\qquad t=\langle x,b\rangle,\qquad
+ s=(1+\langle x,a\rangle)/2 .
+\]
+Then $b_0\ge t$ and $b_0\ge |b|^2$ by comparison with
+the four individual spatial choices. Since
+$b_0+t\le2\sqrt{s b_0}\le s+b_0$, we have $s\ge t$.
+In particular $|a-x|^2=4(1-s)\le4(1-t)=S(x)$.
+
+The four exterior faces of a cube fill the loop of the
+two corresponding three-link paths. Successive replacements
+across the squares, invariance of chord distance under
+unitary factors and Cauchy--Schwarz give
+$v(a_i a_j^{-1})\le4\sum v(U_P)$ over those four faces.
+Thus all exterior faces in $\A_e$ contribute at least
+\[
+       O=\tfrac14\sum_{i\le4,\ j>4} v(a_i a_j^{-1})
+                            =2(1-\langle b,c\rangle).
+\]
+Put $A=E(x)+O$ and $\Gamma=E(a)-E(x)$. Expanding,
+\begin{align*}
+ A-\Gamma
+ &= 8-8t+4b_0-2\langle 2x-a+b,c\rangle,\\
+ |2x-a+b|^2
+ &=9-8s+4t-2b_0+|b|^2\le 9-5t.
+\end{align*}
+Since $|c|\le1$ and $\sqrt{9-5t}\le2+5(1-t)/4$,
+\[
+ A-\Gamma\ge 2(4-2t-\sqrt{9-5t})\ge 3S(x)/8 .
+\]
+On the other hand $\sqrt{T(a)}\le\sqrt{T(x)}+|a-x|$
+by the triangle inequality in the pair of time paths.
+As $S(a)\le S(x)$, we get
+\[
+ \Gamma\le S(x)+2\sqrt{S(x)T(x)}
+         \le 3S(x)+T(x)/2\le8(A-\Gamma)+A/2 .
+\]
+Hence $\Gamma\le17A/18$. The original six faces cost at
+least $E(x)$, proving \eqref{eq:star}.
+\end{proof}
+
+Given the other links, the density of $U_e$ is
+$p_e(u)=e^{-\beta E(u)}/Z_e$. Our replacement density
+$q_e$ is uniform Haar on $|u-a|\le B^{-1/2}$. This uses
+only other spatial links in the cut. We claim that for
+some fixed $\theta<1$,
+\begin{equation}\label{eq:chisq}
+     \int q_e(u)^2/p_e(u)\,\dd u
+       \le C\exp\left(\theta\beta\sum_{P\in\A_e}v(U_P)\right).
+\end{equation}
+Indeed for fixed small $\epsilon>0$,
+$Z_e\le C_\epsilon B^{-d/2}e^{-(1-\epsilon)\beta E(x)}$
+by reserving $\epsilon$ times a single face for integration.
+This uses $\int e^{-\epsilon\beta v(u)}\dd u\le
+C_\epsilon B^{-d/2}$ by local coordinates and compactness.
+The same coordinates give $\norm{q_e}_\infty\le C B^{d/2}$
+also when $d=0$. On the support of $q_e$,
+$E(u)\le(1+\epsilon)E(a)+C_\epsilon/B$ by the squared
+triangle bound. Thus the coefficient of the sum in
+\eqref{eq:chisq} can be taken as
+$(1+\epsilon)17/18+2\epsilon<1$. All comparisons hold
+at every original value of the link.
+
+\section{Random erasures in the original field}\label{sec:random}
+
+\subsection{Changing several colors}
+
+Color the spatial links with a bounded number of colors so
+that the sets $\A_e$ for any two links of one color are
+disjoint. This is possible by greedy coloring since the
+sets have bounded radii and the lattice has bounded degree.
+In particular no two links of a color share a face.
+For the two-cut version use separate color lists.
+
+In a class of $b$ links mark each with probability $\rho$
+independently. Resample every marked link from $q_e$, using
+independent draws. The marks are not part of the output
+of this kernel. Call the kernel $C_j$ on the full field.
+Given the other colors and the rest of the field, the
+original links of this color are independent, so the
+density ratio after the operation is
+$\prod_e(1-\rho+\rho q_e/p_e)$. Conditional integration of
+its square gives
+\[
+      \prod_e\left(1+\rho^2\left[\int q_e^2/p_e-1\right]\right).
+\]
+Each coefficient for a set of $l$ links has expectation
+at most $C^l$ by \eqref{eq:chisq}, disjointness and
+Lemma~\ref{lem:moment}. Therefore
+\begin{equation}\label{eq:color}
+     \KL_2(\mathbb P C_j\Vert\mathbb P)\le C b\rho^2,
+ \qquad \KL_{1+a}(Q\Vert P)
+        =a^{-1}\log\int(\dd Q/\dd P)^{1+a}\dd P .
+\end{equation}
+With exactly $l$ uniformly chosen distinct links in the
+class the upper bound becomes $C l^2/b$. In the second
+moment take two independent sets of marks. Links marked
+just once integrate to one. For an intersection of size $h$
+the bound is $C^h$ as above, with $C\ge1$. Its average is
+at most $(1+(C-1)l/b)^l$, by expanding
+$C^h$ over subsets of the first set and bounding the chance
+of $j'$ prescribed links in the second by $(l/b)^{j'}$.
+
+For any Markov kernel $C_*$ and $a,b'>0$, put
+$\delta=ab'/(1+a+b')$. Then
+\begin{equation}\label{eq:compose}
+ \KL_{1+\delta}(Q C_*\Vert P)
+ \le \frac{1+b'}{b'}\KL_{1+a}(Q\Vert P)
+                            +\KL_{1+b'}(P C_*\Vert P).
+\end{equation}
+Indeed use H\"older on the integral under $P C_*$ of
+$(\dd Q C_*/\dd P C_*)^{1+\delta}
+(\dd P C_*/\dd P)^\delta$ with exponents
+$(1+a)/(1+\delta)$ and $b'/\delta$. The first factor uses
+data processing by conditional Jensen. Taking logs gives
+\eqref{eq:compose}.
+
+Apply the kernels in a fixed color order. Each replacement
+reads the current input to that step. For independent marks
+this gives a kernel $C_\rho$ satisfying, for some fixed
+$a>0$,
+\begin{equation}\label{eq:whole}
+        \KL_{1+a}(\mathbb P C_\rho\Vert\mathbb P)\le C V\rho^2
+\end{equation}
+by \eqref{eq:color} and \eqref{eq:compose}. With exactly
+$k$ marks, condition first on counts $l_j$ in the classes
+of sizes $b_j>0$. Choices then are independent across
+classes. The right side becomes $C\sum_j l_j^2/b_j$,
+whose expectation is $O(V\rho^2)$ when $k\ge1$. Indeed
+$\E l_j^2\le b_j\rho+b_j^2\rho^2$ and the number of classes
+is bounded. Zero erasures cost nothing. The two-cut
+construction has the same bounds with costs added.
+
+\subsection{A bound independent of the trace drop}
+
+Call the mask good if it contains no two links sharing a
+spatial face in the same cut. The failure probability is
+$O(V\rho^2)$ by a union bound for either mask model.
+On the good event the preceding kernel can be implemented
+from the retained data, since no marked value is needed to
+form a prediction. Conditioning on this event is important.
+The full kernel could use original values at later marks.
+
+For prescribed counts, or for the unconditioned Bernoulli
+model, write $u$ for the right side of \eqref{eq:whole}
+with its indicated modification, and $1-\epsilon$ for
+the probability of a good mask in this experiment. When
+$\epsilon\le1/2$, conditioning the output on good masks
+adds at most $(1+a)a^{-1}\log(1/(1-\epsilon))$ to the
+bound in \eqref{eq:whole}, by domination of densities.
+Project to the two cuts and use monotonicity of relative
+entropy in the order, or Jensen, to obtain for the recovered
+joint law $Q$
+\[
+                   \KL(Q\Vert J)\le u+C\epsilon .
+\]
+The information in the retained data, conditional on good
+masks, is at least $I(Q)$. For one cut this is data
+processing. For two cuts the counts and goodness conditions
+separate by cut and the observation channels are independent,
+so data processing again applies. By Lemma~\ref{lem:joint}
+the information averaged over all masks for these counts is
+at least $(1-\epsilon)\T(n)-u-C\epsilon$ when
+$\epsilon\le1/2$. For $\epsilon>1/2$ use zero instead,
+losing at most $2\epsilon\T(n)$ from the trace lower bound.
+Averaging also over counts proves \eqref{eq:trace}.
+For the information loss use \eqref{eq:recover2} on good
+masks and $I_0\le2\T(m)$ on failures. The cases with
+$\epsilon>1/2$ are charged at most $2\epsilon I_0$.
+Jensen and the trivial bound for $V\rho^2\ge1$ give the
+first term of \eqref{eq:rates}.
+
+\subsection{A larger number of erasures using the trace drop}
+
+Use first the Bernoulli model on one cut. We describe a
+reconstruction $\widetilde X$ depending only on the
+observations. Define adjacency by sharing a spatial
+plaquette. A connected marked component of size at least
+three occurs with probability at most $C V\rho^3$ by
+counting adjacent triples. On that event use any fixed
+output. Otherwise we have singletons $A$ and a set $H$
+of endpoints of isolated adjacent pairs. Use $q_e$ for
+singletons. For each pair member choose any one of the
+incident spatial faces avoiding its partner, using only
+the positions to make the choice. Replace it by a uniform
+draw in the ball of chord radius $B^{-1/2}$ about the
+three-link prediction on this face. The other three links
+are retained, since no other component touches the face.
+
+We need the following estimate for any measurable
+$0\le f\le1$ on the full field. Write $\mathbb P f=\E f$.
+For fixed $H$ as above, the kernel $D_H$ doing only these
+pair replacements satisfies
+\begin{equation}\label{eq:pairs}
+             \mathbb P D_H f\le e^{C |H|}(\mathbb P f)^\eta .
+\end{equation}
+Indeed condition on the exterior of $H$. Write $E_H$ for
+the sum of costs of faces meeting $H$. In the conditional
+partition function retain just the chosen spatial faces.
+Each contains exactly one free link and these faces are
+distinct. The integral is therefore at most
+$C^{|H|} B^{-d|H|/2}$. The replacement density is bounded
+by $C^{|H|} B^{d|H|/2}$. On its support, given any
+original values $x_H$, we have
+\[
+             E_H(u_H)\le C E_H(x_H)+C |H|/B .
+\]
+In fact each change of a link has norm at most
+$B^{-1/2}$ plus the original discrepancy on its chosen
+face. Sum the squared triangle bounds over faces, noting
+that each link occurs only six times. Hence for small
+fixed $\alpha>0$ the $(1+\alpha)$-moment under $\mathbb P$
+of the density ratio after replacement is bounded by
+\[
+       e^{C |H|}\E \exp(\alpha C\beta E_H)\le e^{C' |H|}
+\]
+by Lemma~\ref{lem:moment}. H\"older gives \eqref{eq:pairs}.
+
+Let $\widetilde C$ be the reconstruction kernel, keeping
+all links off the first cut unchanged. For fixed $H$, sum
+over admissible singleton sets $A$. The mask probability of
+$A\cup H$ is $(\rho/(1-\rho))^{|H|}$ times that of $A$
+alone. On admissible $A$, the replacements are exactly
+$D_H$ followed by the color steps with marks $A$. Extend
+this latter sum to \emph{all} marks by nonnegativity.
+Then \eqref{eq:pairs}, \eqref{eq:whole} and H\"older bound
+the contribution for fixed $H$ by
+\[
+ \left(\frac{\rho}{1-\rho}\right)^{|H|}
+             e^{C |H|+CV\rho^2}(\mathbb P f)^\eta .
+\]
+Here and subsequently $\eta$ can be decreased. Summing
+over $H$ costs at most another $e^{C V\rho^2}$, by
+allowing arbitrary subsets of the $O(V)$ possible pairs
+with a factor $C\rho^2$ per pair. We have proved
+\begin{equation}\label{eq:predictcost}
+ \mathbb P\widetilde C f
+    \le C V\rho^3+e^{C V\rho^2}(\mathbb P f)^\eta .
+\end{equation}
+
+Take $f=h^2(g_X,g'_{X'})/2$. By \eqref{eq:adjacent}
+its mean is at most $\Delta$. Use the triangle inequality
+via $g'_{X'}$ and Lemma~\ref{lem:prediction} with estimator
+$g_{\widetilde X}$ to prove the second bound in
+\eqref{eq:rates} for Bernoulli masks. For $\Delta>1$
+one may just use $I_0\le 2\T(m)$. For exactly $k$ marks
+use Bernoulli masks of mean $2k$, taking $\rho$ doubled
+in this proof. The argument allows probabilities through
+$1/2$ after adjustment of constants. For $k\ge1$ the
+chance of at least $k$ marks is bounded below by a positive
+constant, for example by the second moment inequality.
+The average information loss conditional on the number
+of marks is nondecreasing in this number by nested uniform
+sampling. This proves the asserted bound. Finally for
+independent channels $T_X,T_Y$ on the two cuts, the
+loss from applying both is at most the sum of the separate
+losses. Indeed $I(T_X;Y\mid T_Y)\le I(X;Y\mid T_Y)$.
+This completes the proof of Theorem~\ref{th:raw}.
+
+A fixed mask also admits a weaker estimate. If each of
+its $k$ links has a face with the other three links retained,
+use those faces in the proof of \eqref{eq:pairs}, with all
+$k$ links in place of $H$. No pair structure is then
+required. The same argument gives a loss at most
+$C(1+\T(m))e^{C k}\Delta^\eta$ for this deterministic mask.
+
+\section{Inside one time step}\label{sec:gauss}
+
+Use the gauged step \eqref{eq:triple}. In this section,
+$\norm{\cdot}$ on the ambient Euclidean matrix space is
+the \emph{unnormalized} Hilbert--Schmidt norm on each link.
+Insert
+\begin{equation}\label{eq:bridge}
+ Z_s=(1-s)X+sX'+\sigma_s N,\qquad
+ \sigma_s^2=\tau s(1-s),\quad \tau=D/\beta .
+\end{equation}
+The entries of $N$ in all real and imaginary coordinates are
+independent standard normals. Write $I_s=I(Z_s;Y)$ and
+$g_{Z_s}$ for the conditional density of $Y$ relative to
+$\mu$. We use the endpoint and interior comparisons of
+\cite[Section 3]{bridge},
+\begin{align}
+ |I_s-I_0|&\le\Delta,\qquad
+ I(Y;X\mid Z_s)\le\Delta,\quad I(Y;Z_s\mid X)\le\Delta,
+                                                   \label{eq:bridgeinfo}\\
+ \int_0^1 \tau\E\norm{\nabla_z\log g_{Z_s}(Y)}^2\,\dd s
+                                      &\le4\Delta .\label{eq:fisher}
+\end{align}
+The second conditional information in \eqref{eq:bridgeinfo}
+is bounded by $I(Y;X'\mid X)$, as the bridge is generated
+from $X,X'$. For the first, the reference backwards
+transition in the endpoint comparison, followed by the
+same bridge, has $X$ conditionally independent of $X',Y$
+given $Z_s$. Its relative entropy cost bounds
+$I(X;X',Y\mid Z_s)$.
+
+A mask on $Z_s$ hides complete matrix blocks, each with
+$2D^2$ real coordinates. Denote by $I_{s,\rm obs}$ the
+information of the retained data and mask with $Y$.
+Let $\mathcal S=[1/3,2/3]$.
+
+\begin{theorem}\label{th:gauss}
+For a fixed mask of $k\ge1$ links, suppose each hidden link
+has a spatial plaquette with all other links retained. Then
+\begin{equation}\label{eq:fixed}
+  \int_{\mathcal S}(I_s-I_{s,\rm obs})\,\dd s
+                      \le C e^{Ck}(k\Delta/V)^\eta .
+\end{equation}
+For Bernoulli or uniform masks as in Theorem~\ref{th:raw},
+for any fixed $0<\alpha<8/11$ and every $s\in\mathcal S$,
+\begin{equation}\label{eq:random}
+ 0\le I_s-I_{s,\rm obs}\le
+ \Delta+C(1+\T(m))
+ \left[V\rho^2+e^{C V\rho^{1+\alpha}}\Delta^\eta\right]^{1/2}.
+\end{equation}
+The constants here can depend on $\alpha$. At $s=1/2$
+any fixed $0<\alpha<4/5$ is allowed.
+\end{theorem}
+
+In the example $V\asymp n^3$, $\T(m)=O(1)$ and
+$\Delta=O(n^{-1})$, \eqref{eq:fixed} permits
+$k\le c\log n$ prescribed erasures in the stated geometry.
+Equation \eqref{eq:random} permits
+$k\le c V^{\alpha/(1+\alpha)}(\log n)^{1/(1+\alpha)}$
+random erasures with a
+pointwise bound on the loss in the interior times.
+The power of $V$ can approach $8/19$, or $4/9$ at the midpoint.
+The random bound for the original group-valued cut allows
+more. We next prove the two estimates separately.
+
+\subsection{A predictor for the Gaussian mean}
+
+Write $m_e=(1-s)X_e+sX'_e$, $u=s(1-s)$. For each hidden
+link use $j$ of its incident spatial plaquettes, $1\le j\le4$,
+with all other links on these faces available. On the
+three-link paths, project each observed matrix onto the
+closed operator norm unit ball in the ambient Euclidean
+space. Write $b_e$ for the arithmetic mean of the $j$
+ordered path products of these projections, with adjoints
+for reverse steps. Denote by $\mathcal L_e$ the $3j$
+other links, all distinct. Let $\A_e'$ consist of the
+$j$ spatial faces on each of the two endpoint layers and
+the $3j$ temporal faces in the step corresponding to
+$\mathcal L_e$. Then
+\begin{equation}\label{eq:bridgecost}
+ \frac{\norm{m_e-b_e}^2}{\sigma_s^2}
+ \le\frac{2/u+2}{j}
+    \left(\beta\sum_{P\in\A_e'}v(U_P)
+            +\tfrac12\sum_{f\in\mathcal L_e}\norm{N_f}^2\right).
+\end{equation}
+Indeed compare the prediction with each endpoint using the
+same paths, and weight the bounds by $1-s,s$. Comparing
+an endpoint link with its three-link path costs
+$\sqrt{2D v(U_P)}$ for that face. After averaging and
+dividing by $\sigma_s$, the sum of squared coefficients
+on the $2j$ numbers $\sqrt{\beta v(U_P)}$ is
+$2((1-s)^2+s^2)/(ju)=2(1-2u)/(ju)$.
+
+For the other links, the errors add by telescoping products
+of contractions. Write $P_f$ for the projection of $(Z_s)_f$.
+It satisfies $\norm{P_f-m_f}\le\sigma_s\norm{N_f}$ by
+nonexpansiveness, as $m_f$ lies in the convex ball. Thus
+\begin{align*}
+ \big((1-s)\norm{P_f-X_f}+s\norm{P_f-X'_f}\big)^2
+ &\le\norm{P_f-m_f}^2+u\norm{X_f-X'_f}^2\\
+ &\le \sigma_s^2\big(\norm{N_f}^2+2\beta v(U_{P_f^t})\big)
+\end{align*}
+using the temporal face $P_f^t$ on the gauged step.
+These terms after averaging add $2(3j)/j^2=6/j$ to the
+sum of squared coefficients for Cauchy--Schwarz, with
+the noise normalization in \eqref{eq:bridgecost}.
+Adding the two contributions proves that estimate.
+The coefficient is at most $11/j$ on $\mathcal S$ and
+equals $10/j$ at $s=1/2$.
+
+\subsection{Controlling a fixed missing set by Fisher information}
+
+We first record a general estimate. Suppose
+$U=M+N_0\in\R^h$, where $N_0$ is standard Gaussian and
+independent of $(M,R,Y)$, $h\le C_0 k$ and
+$\E e^{c_0\norm M^2}\le e^{C_0 k}$. Then for constants
+depending only on $C_0,c_0$,
+\begin{equation}\label{eq:mixture}
+ I(U;Y\mid R)\le C e^{C k}
+       \left(\E\norm{\nabla_u\log p(Y\mid R,U)}^2\right)^\eta .
+\end{equation}
+Here the score means the derivative of the log density
+relative to the conditional law given $R$.
+
+\begin{proof}
+Let $p,q$ be the densities of $U$ given $R$ and given $(R,Y)$,
+respectively. Both are Gaussian mixtures. Let $w=q/p$,
+$F=\E\int q\norm{\nabla\log w}^2$ and
+$A_R=\E[\norm M^2\mid R]$. The likelihood ratio $w$ gives
+the score in \eqref{eq:mixture}. Jensen gives
+\[
+ (2\pi)^{-h/2}e^{-\norm u^2-A_R}\le p(u),\qquad
+ p(u),q(u)\le(2\pi)^{-h/2},\qquad
+ \log w\le\norm u^2+A_R .
+\]
+For $T^2\ge C_1 k$, omit the region
+$A_R>T^2/8$ or $\norm u>T$. Its contribution to
+$\E\int p(w\log w-w+1)$ is bounded by $C e^{Ck-cT^2}$.
+Indeed the integrand is at most $p+q(\norm u^2+A_R)$
+there, and $A_R,\norm U^2$ have exponential moments bounded
+by $e^{Ck}$ at small fixed exponents, by Jensen and the
+Gaussian moment. This estimate also bounds the expected
+mass of that region under both densities.
+
+For $A_R\le T^2/8$ the ball of radius $T$ has $p$-mass
+at least $1/2$, by the second moment for $C_1$ large.
+In the ball,
+$w\log w-w+1\le C(1+T^2)(\sqrt w-1)^2$ by the scalar
+inequality on $0\le w\le e^{2T^2}$. The total $p$-integral
+of the last square is at most $2\operatorname{Var}_p\sqrt w$,
+since $\int p w=1$. Bound this variance by the squared
+deviation about the $p$-mean on the ball, which is at most
+$\sqrt2$ in absolute value. The part of that squared deviation
+outside the ball is bounded by the tails of $p,q$ just
+estimated. Inside, the density ratio between any two points
+is at most $e^{2T^2}$. Poincar\'e on the ball thus bounds
+the integral by $C T^2 e^{2T^2+C h}\int p\norm{\nabla\sqrt w}^2$.
+For this crude constant, take the uniform double integral
+of squared differences along chords, bound by the integral
+of squared gradients times $4T^2$ and change variables
+using the endpoint of weight at least $1/2$. This costs
+at most $2^h$.
+
+Since $4p\norm{\nabla\sqrt w}^2=q\norm{\nabla\log w}^2$,
+we obtain $I(U;Y\mid R)\le C e^{C T^2}F+C e^{Ck-cT^2}$,
+absorbing polynomial factors. For $0<F<1$ take
+$T^2=C_1 k+c'\log(1/F)$ with small $c'>0$. For $F=0$
+send $T$ to infinity. For $F\ge1$ comparison of the
+conditional shifted normals with the standard normal gives
+$I(U;Y\mid R)\le\E\norm M^2/2\le C k$.
+\end{proof}
+
+The exponential dependence on $k$ cannot in general be
+discarded from a power bound in $F$. Let $M=Y(1,\ldots,1)$
+in dimension $k$ for a uniform sign $Y$, with $R$ constant.
+Then the sign of $\sum_i U_i$ predicts $Y$ with error tending
+to zero, so the information tends to $\log 2$. Yet
+$F=k\E\operatorname{sech}^2(\sum_i U_i)\le k e^{-k/2}$.
+Indeed the output density relative to the standard Gaussian
+is $e^{-k/2}\cosh(\sum_i u_i)$, and the score is the vector
+of ones times $Y-\tanh(\sum_i u_i)$. This example concerns
+the Gaussian mixture inequality alone.
+
+Apply \eqref{eq:mixture} with the retained matrices as $R$ and
+the hidden matrices, after subtraction of $b_e$ and division
+by $\sigma_s$, as $U$. Here $M$ is the concatenation of
+$(m_e-b_e)/\sigma_s$ over the missing set. Each term in
+\eqref{eq:bridgecost} has bounded overlap as $e$ varies. By
+Lemma~\ref{lem:moment} and independence of the retained
+Gaussian noises, $\E e^{c\norm M^2}\le e^{Ck}$ for small $c$.
+The noise on the missing links is independent of all
+variables defining $M,R,Y$. The score in \eqref{eq:mixture}
+is $\sigma_s$ times the restriction of
+$\nabla_z\log g_{Z_s}(Y)$ to the missing links. By spatial
+symmetry its mean square is $k\sigma_s^2/(3V)$ times the
+full mean square. Integrate over $\mathcal S$, using
+\eqref{eq:fisher} and Jensen with $0<\eta\le1$. This gives
+\eqref{eq:fixed}, since at fixed $R$ the transformation
+of the missing links is invertible.
+
+\subsection{Random masks on the bridge}
+
+Given all original field variables, the blocks of $Z_s$ are
+independent Gaussians. Use the four-face prediction above
+and color the links so that within each color the sets
+$\A_e'$ and the link neighborhoods $\{e\}\cup\mathcal L_e$
+are disjoint for distinct $e$. This again needs a bounded
+number of colors. For one color, condition on the original
+field and all other bridge blocks. Replace a marked block
+by a uniform draw in the Euclidean ball of radius $\sigma_s$
+about $b_e$. Its density ratio $L_e$ from the original
+normal has conditional moment
+\begin{equation}\label{eq:gaussmoment}
+ \E_{\rm cond} L_e^{1+\alpha}
+ \le C_{\alpha,\epsilon}\exp\left(\frac{(1+\epsilon)\alpha}2
+                  \frac{\norm{m_e-b_e}^2}{\sigma_s^2}\right)
+\end{equation}
+for each $\epsilon>0$, by bounding the inverse Gaussian
+density on the ball and canceling the powers of $\sigma_s$.
+For $\alpha<8/11$, choose $\epsilon$ small enough that
+$11(1+\epsilon)\alpha/8<1$. For a product of these
+conditional moments on $l$ links of the color,
+\eqref{eq:bridgecost}, Lemma~\ref{lem:moment} and Gaussian
+integration give an unconditional bound $C_\alpha^l$.
+At $s=1/2$ the same holds for every $\alpha<4/5$.
+
+For Bernoulli marks without their locations in the output,
+the density ratio in a color is
+$\prod_e(1+\rho(L_e-1))$. For $x\ge-1$ we have
+$(1+x)^{1+\alpha}\le1+(1+\alpha)x+C|x|^{1+\alpha}$.
+Thus the conditional $(1+\alpha)$-moment on one link is
+at most $1+C\rho^{1+\alpha}(1+\E_{\rm cond}L_e^{1+\alpha})$.
+Multiply these bounds and expand as in \eqref{eq:color}.
+The corresponding order-$(1+\alpha)$ relative entropy is
+at most $C V\rho^{1+\alpha}$. Use \eqref{eq:compose} with
+$b'=\alpha$ to obtain an order strictly larger than one
+with this bound for the full sequence of colors. Here the
+underlying probability law includes the original field and
+the bridge.
+
+If two marked links share a face use a fixed output,
+at probability cost $C V\rho^2$. Otherwise the output
+$\widetilde Z_s$ can be generated from the retained
+observations and mask, as all predictions use retained
+blocks. Put $f=h^2(g_X,g_{Z_s})/2$. By using the conditional
+density given $(X,Z_s)$ as intermediary and
+\eqref{eq:bridgeinfo} we have $\E f\le2\Delta$.
+As $0\le f\le1$, H\"older applied after the sequence of
+colors gives
+\[
+       \E h^2(g_X,g_{\widetilde Z_s})
+       \le C V\rho^2+C e^{C V\rho^{1+\alpha}}\Delta^\eta .
+\]
+Use Lemma~\ref{lem:prediction} with the retained data
+and estimator $g_{\widetilde Z_s}$. The extra conditional
+information there is at most $\Delta$ by
+\eqref{eq:bridgeinfo} and data processing. Since
+$I_s-I_0\le\Delta$, after reducing $\eta$ this proves
+\eqref{eq:random} for $\Delta\le1$. For $\Delta>1$ use
+$I_s\le I_0+\Delta$. For exactly $k$ erasures the same
+comparison as in Section~\ref{sec:random} can be applied
+to the loss $I_s-I_{s,\rm obs}$ under doubled probability.
+It may multiply the separate $\Delta$ term by a constant.
+For $\Delta\le1$ absorb the excess in the square-root
+term, and for $\Delta>1$ again use the trivial bound.
+This completes the proof of Theorem~\ref{th:gauss}.
+
+\section{Scope of the comparisons}
+
+Here is one source of the thermal input in the examples.
+Suppose $L$ and $n$ are comparable and $\T(\lfloor n/2\rfloor)$
+is bounded along a family with $n\to\infty$. By convexity
+of the log trace,
+\[
+ 0\le\Delta\le
+ \frac{2(\T(m)-\T(n))}{n-m}=O(1/n).
+\]
+Such a bound on $\T(m)$ requires justification for the chosen
+family. For the mass test of \cite{pressure}, in the notation
+of \cite{boxes} one has
+\[
+ P_n=\log Z_n-\tfrac{n}{L}\log Z_L
+     =\T(n)-\tfrac{n}{L}\T(L)\le\T(n).
+\]
+For $n\le L$ and $CV\rho^2<1$, \eqref{eq:trace} therefore
+bounds $P_n$ above by $(I_{\rm obs}+CV\rho^2)/(1-CV\rho^2)$.
+Estimate \eqref{eq:paths} gives small information for
+particular sets of path products. Erasing only a small
+number of links still permits many short loops. No result
+above bounds the retained information by that of the
+straight paths. A bound of the requisite size for the
+retained information, and the continuum hypotheses of the
+mass test, remain separate issues.
+
+\paragraph{Checks.}
+The script in \path{checks/sparsecut} tests the link
+geometry, local energy bounds, likelihood ratios, information
+comparisons and mask averaging on finite examples. These
+checks supply no continuum estimate.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{force} \emph{Wilson entropy and forces on two links},
+companion draft, \path{papers/forceprobe.pdf}.
+\bibitem{reveal} \emph{Information from randomly revealed
+Wilson links}, companion draft, \path{papers/reveal.pdf}.
+\bibitem{bridge} \emph{A one-step Gaussian bridge for Wilson
+energy sums and thermal traces}, companion draft,
+\path{papers/gaussstep.pdf}.
+\bibitem{cuts} \emph{A test on the joint law of two cuts of
+one Wilson torus}, companion draft, \path{papers/cuts.pdf}.
+\bibitem{boxes} \emph{Thermal pressure from two finite boxes},
+companion draft, \path{papers/boxentropy.pdf}.
+\bibitem{pressure} \emph{A mass gap test at the inverse cube
+of the thermal period}, companion draft, \path{papers/pressuregap.pdf}.
+\end{thebibliography}
+\end{document}

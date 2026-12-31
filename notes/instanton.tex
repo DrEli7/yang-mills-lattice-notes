@@ -1,0 +1,958 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lgen}{\mathcal L}
+\newcommand{\ex}[1]{\langle #1\rangle}
+\newcommand{\HS}{\mathcal S_2}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Ad}{Ad}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\g}{\mathfrak g}
+\begin{document}
+
+\notetitle{An electric flux tunnelling exponent on a fixed Wilson lattice}{Electric flux tunnelling}
+\begin{abstract}
+For a compact connected semisimple gauge group we give
+a proposed logarithmic asymptotic for the lowest electric
+energies of the Wilson transfer on a fixed spatial torus.
+The cost is the shortest weighted length in the group to
+a central element detected by the character, minimized over
+the three directions. The weight comes from transverse
+Gaussian fluctuations about flat connections. We prove
+the two bounds using fixed numbers of transfer steps, taken
+large only after the weak-coupling limit. For the defining
+representation of $\mathrm{SU}(N)$ the distance reduces to
+a scalar integral. Its subsequent large-cube limit recovers
+the familiar small-volume exponent for $\mathrm{SU}(2)$.
+The estimates are not uniform in the lattice size.
+\end{abstract}
+
+\section{The logarithmic rate}\label{sec:main}
+
+Fix spatial periods $L_i\ge3$, $1\le i\le3$, $V=L_1L_2L_3$.
+Let $G\subset U(D)$ be a nontrivial compact connected
+semisimple matrix group of dimension $d$ and center $Z$.
+Use the metric and plaquette function
+\[
+ \langle X,Y\rangle=-D^{-1}\operatorname{Re}\Tr(XY),\qquad
+ v(g)=1-D^{-1}\operatorname{Re}\Tr g.
+\]
+Use product Haar probability on $\cX=G^{3V}$ and its product
+Riemannian metric. Write $N_0=3Vd$. Put $h=\beta^{-1/2}$.
+With $S(x)$ the sum of $v$ over spatial plaquettes, define
+\[
+ B_h=e^{-S/(2h^2)}C_h e^{-S/(2h^2)},\qquad K_h=B_hP ,
+\]
+where $C_h$ is product convolution by the one-link density
+proportional to $e^{-v/h^2}$ and $P$ projects by site gauge
+averaging. We write $B,K$ when $h$ is understood. These are
+the normalization and transfer of \cite{torons}. The positive
+convolution commutes with $P$. The unprojected $B$ has a
+strictly positive continuous kernel. Its normalized positive
+top eigenfunction $\psi$ is unique and invariant under site
+gauges and under all center seam shifts. In particular
+$\lambda=\norm B=\norm K$.
+
+A seam shift $T_\sigma$ for $\sigma\in Z^3$ multiplies each
+positive link crossing the $i$th coordinate seam by $\sigma_i$.
+In the gauge invariant space use the sector
+$f(T_\sigma x)=\chi(\sigma)f(x)$ for a character
+$\chi(\sigma)=\prod_i\chi_i(\sigma_i)$. The energies
+$E_{\chi,j}$ are minus the logs of the positive eigenvalues
+of $K/\lambda$ in this sector, in increasing order with
+multiplicity. Thus $E_{1,1}=0$. All energies are in lattice
+units.
+
+For $k_i=2\pi m_i/L_i$ on the spatial momentum grid and
+$\alpha$ a triple of angles modulo $2\pi$, set
+\begin{align}
+ \omega(p)&=\operatorname{arcosh}\left(1+\sum_i(1-\cos p_i)\right),
+       \nonumber\\
+ D_L(\alpha)&=\sum_k[\omega(k+\alpha/L)-\omega(k)],
+                  \qquad (\alpha/L)_i=\alpha_i/L_i .
+ \label{eq:disp}
+\end{align}
+The sum includes zero momentum. Let $e^{\ii\theta_a(g)}$
+be the $d$ eigenvalues of $\Ad(g)$ on the complexified Lie
+algebra with multiplicity. For each direction define
+\begin{equation}\label{eq:length}
+ W_i(g)=\sum_{a=1}^d D_L(\theta_a(g)e_i),\qquad
+ d_i(g,g')=\inf_\eta\frac{\sqrt V}{L_i}
+            \int_0^1\sqrt{2W_i(\eta(t))}\,|\dot\eta(t)|\,\dd t ,
+\end{equation}
+where $e_i$ is a coordinate unit vector and the paths in $G$
+are piecewise smooth from $g$ to $g'$. We will prove that
+$W_i$ is nonnegative with zero set $Z$.
+
+\begin{theorem}\label{th:rate}
+For every nontrivial character,
+\begin{equation}\label{eq:rate}
+ \lim_{h\downarrow0} -h\log E_{\chi,1}
+    ={\cal S}_\chi
+    :=\min_{\substack{1\le i\le3,\ z\in Z\\\chi_i(z)\ne1}}
+                                      d_i(1,z)>0 .
+\end{equation}
+For each character, trivial or otherwise, and every fixed
+$j\ge2$,
+\begin{equation}\label{eq:second}
+                 \lim_{h\downarrow0}-h\log E_{\chi,j}=0 .
+\end{equation}
+Consequently, when the center is nontrivial the lowest
+$|Z|^3$ levels including the vacuum have one state in each
+sector for small enough $h$. Only the $|Z|^3-1$ nonvacuum
+members of this band have positive logarithmic rates.
+\end{theorem}
+
+The small-volume physics of zero modes and tunnelling between
+center-related configurations has a long history
+\cite{luscher,vanbaal,koller,review}. Our object here is the
+exact Wilson operator at a fixed number of spatial sites.
+The argument below gives a log rate, with no prefactor or
+expansion of the subleading terms in the exponent. It uses
+neither a continuum effective Hamiltonian nor a hypothesis
+about the shape of the ground state in a well. A separate
+treatment of the finer power scale for the cubic
+$\mathrm{SU}(2)$ model is given in \cite{tunnel}.
+
+\section{The transverse energy of a flat connection}
+
+Write $\cF=\{S=0\}$. A flat point $x$ has three commuting
+coordinate holonomies $H_i$ at a common origin. Parallel loops
+in one direction have conjugate holonomies. Flat configurations
+are classified up to site gauge by simultaneous conjugacy of
+their triples. Indeed gauge a spanning tree to the identity.
+Every remaining link is then a based loop. Its homotopy
+class in the lattice with plaquettes attached is given by
+its three winding numbers, as can be seen by commuting
+successive coordinate steps and cancelling inverse pairs.
+Conversely one can put the commuting triple on the three
+seams. For $H=\sigma\in Z^3$ write $\cO_\sigma$ for this
+one gauge orbit and put $\cO=\bigcup_\sigma\cO_\sigma$.
+
+Use the simultaneous eigenangles $\alpha_a=(\alpha_{a,i})$
+of the three commuting adjoint matrices and put
+\[
+ W(x)=\sum_{a=1}^d D_L(\alpha_a),\qquad
+ \Lambda=\exp\left(-d\sum_k\omega(k)\right)\quad(x\in\cF).
+\]
+This definition works even if the holonomies themselves are
+not contained in a common torus of $G$.
+
+\begin{lemma}\label{lem:flat}
+Let $A_x$ be the Hessian of $S$ at a flat point and
+$\Omega(A)=\tfrac12\Tr\operatorname{arcosh}(I+A/2)$.
+Then
+\begin{equation}\label{eq:flat}
+ \Omega(A_x)=-\log\Lambda+W(x),\qquad
+ W(x)\ge W_i(H_i)\ge0 .
+\end{equation}
+The zero set of $W_i$ is $Z$ and that of $W$ is $\cO$.
+\end{lemma}
+
+\begin{proof}
+Use right or left trivializations transported to a flat
+frame on the cover. Since $v(e^X)=|X|^2/2+O(|X|^4)$, the
+quadratic form of $A_x$ is the squared norm of the
+linearized plaquette map. In the frame it is the ordinary
+lattice curl with adjoint boundary conditions. In a joint
+eigenmode the forward differences have symbols
+$u_i=e^{\ii(k_i+\alpha_{a,i}/L_i)}-1$ up to the simultaneous
+angle sign convention. The sum
+$\sum_{i<j}|u_i b_j-u_j b_i|^2$ has two eigenvalues $|u|^2$
+and one zero, also giving the correct spectrum when $u=0$.
+Complexification preserves the real multiplicities counted
+by this trace. This proves the first formula and continuity
+on $\cF$.
+
+For the comparison define
+\[
+ H_\ell(t,\theta)=\sum_{m=0}^{\ell-1}
+    \exp\big[-2t(1-\cos((2\pi m+\theta)/\ell))\big].
+\]
+It is positive and maximized strictly at $\theta=0$ modulo
+$2\pi$ for $t>0$. Indeed the Fourier expansion of
+$e^{2t\cos p}$ has all coefficients positive by the two
+exponential series, and summing over $m$ keeps precisely
+multiples of $\ell$. With
+$I_0(u)=(2\pi)^{-1}\int_{-\pi}^\pi e^{u\cos p}\,\dd p$,
+\[
+ D_L(\alpha)=\int_0^\infty
+ \left[\prod_i H_{L_i}(t,0)-\prod_i H_{L_i}(t,\alpha_i)\right]
+                  e^{-2t}I_0(2t)\,\frac{\dd t}t .
+\]
+To verify, differentiate $\operatorname{arcosh}(1+s/2)$
+for $s>0$. Its derivative $1/\sqrt{s(s+4)}$ is the integral
+of $e^{-(s+2)t}I_0(2t)$ over positive $t$, by the elementary
+integral of $(s+2-2\cos p)^{-1}$ on the circle. Integrate
+from zero to $s$. The product formula follows, and each
+integrand can only decrease if all but one angle are set to
+zero. Since $\ker\Ad=Z$ for connected $G$, the assertions
+about equality follow.
+\end{proof}
+
+In particular $d_i$ is a conjugation invariant distance, also
+invariant under simultaneous multiplication by any central
+element. It is bounded by a constant times Riemannian distance.
+Positivity between distinct points follows by crossing an
+annulus away from the finite zero set. Continuity of the
+weight follows from the continuous eigenvalue sum.
+
+
+\section{Fixed blocks of transfer steps}\label{sec:block}
+
+The following bounds retain the energy of the transverse
+oscillators even on a moving path. Constants in the rest of
+the proof may depend on all fixed spatial data. Write $N=N_0$
+in this section.
+
+\subsection{A Gaussian calculation}
+
+On $\R^N$ let $M_A$ have kernel
+\[
+ (2\pi)^{-N/2}\exp\big(-|u-v|^2/2
+                   -\langle u,Au\rangle/4-\langle v,Av\rangle/4\big),
+ \qquad A\ge0 .
+\]
+It factors in orthogonal coordinates diagonalizing $A$.
+For an eigenvalue $a$ set $\omega=\operatorname{arcosh}(1+a/2)$.
+In one coordinate the $m$-step kernel is
+\begin{equation}\label{eq:mehler}
+ \left(\frac{\sinh\omega}{2\pi\sinh(m\omega)}\right)^{1/2}
+ \exp\left[-\frac{\sinh\omega}{2\sinh(m\omega)}
+       ((u^2+v^2)\cosh(m\omega)-2uv)\right].
+\end{equation}
+This follows from the $m=1$ formula by Gaussian integration,
+with the free kernel of variance $m$ at $\omega=0$. The row
+integral at zero is $(\cosh(m\omega))^{-1/2}$ and all other
+rows have smaller or equal integrals. The norm for one step
+is $e^{-\omega/2}$, by the row bound on powers and the
+eigenfunction $e^{-\sinh(\omega)u^2/2}$ for $\omega>0$.
+Use approximate constants for $\omega=0$. Thus
+$\norm{M_A}=e^{-\Omega(A)}$.
+
+A second consequence, uniformly for bounded $A$, $|u|,|v|\le2$
+and $|b|\le C$ with $Ab=0$, is
+\begin{equation}\label{eq:tube}
+ M_A^m(u,v+mb)\ge c_C m^{-N/2}
+                  \exp[-m(\Omega(A)+|b|^2/2)] .
+\end{equation}
+Indeed $\sinh(m\omega)\le m e^{(m-1)\omega}\sinh\omega$.
+The coefficients in the quadratic at bounded endpoints
+are uniformly bounded since
+$\sinh\omega\coth(m\omega)\le\cosh\omega$.
+The drift affects only free coordinates and the cross term
+with their bounded endpoints costs a bounded factor.
+
+\subsection{Upper row bounds in the original space}
+
+For smooth real $\phi$ on $\cX$ consider the positive kernel
+$B_\phi^m(x,y)=e^{(\phi(x)-\phi(y))/h} B^m(x,y)$.
+Here the powers are taken with respect to product Haar.
+For a closed set $D_0\subset\cX$ and fixed integer $m\ge1$,
+\begin{equation}\label{eq:row}
+ \limsup_{h\downarrow0}\ \sup_{x\in D_0}\int B_\phi^m(x,y)\,\dd y
+ \ \le\
+ 2^{N/2}\max_{x\in D_0\cap\cF}
+      \exp\left[-m\Omega(A_x)+\frac m2|\nabla\phi(x)|^2\right],
+\end{equation}
+with zero for the empty maximum. This bound also holds
+with $-\phi$.
+
+\begin{proof}
+Take a maximizing sequence of starting points $x_h\to x$
+after passing to a subsequence. Integrate over independent
+group increments of size $h$ in the product convolution.
+The densities in rescaled normal coordinates converge to
+standard Gaussians. Indeed $v(e^X)=|X|^2/2+O(|X|^4)$ and
+$v$ is bounded below by a positive multiple of squared
+distance to the identity on the compact group. The normalized
+one-link integral is asymptotic to
+$(2\pi)^{d/2}h^d/\operatorname{vol}(G)$.
+The tilt is bounded by the exponential of a constant times
+the sum of the rescaled increment lengths. Consequently
+large rescaled increments have uniformly negligible tails,
+and it suffices to compute on bounded sets. If $x$ is not
+flat the initial spatial factor tends to zero. The same
+is true if $x$ is flat but the vector of plaquette logarithms
+at $x_h$, divided by $h$, goes to infinity in norm.
+
+Otherwise take this vector to converge to $w$.
+In the limit, at step $j$ the scaled plaquette logarithms
+are $w+D_x u_j$ where $D_x$ is their differential at $x$
+and $u_j$ is the sum of the first $j$ Gaussian increments,
+$u_0=0$. We have $D_x^*D_x=A_x$. The spatial factor is
+\[
+ \exp\left(-\tfrac12\sum_{j=0}^m
+                  c_j|w+D_x u_j|^2\right),
+ \qquad c_0=c_m=1/2,\quad c_j=1\ (0<j<m).
+\]
+The tilt tends to $\exp(-\nabla\phi(x)\cdot u_m)$.
+Completing the square shifts every increment by
+$-\nabla\phi(x)$ at total cost $e^{m|\nabla\phi(x)|^2/2}$.
+For any centered finite Gaussian $U$, including a singular
+one, $\mathbb E e^{-|U+a|^2/2}\le\mathbb E e^{-|U|^2/2}$
+by diagonalization. Hence all deterministic shifts inside
+the spatial factor, including $w$, can now be dropped for
+an upper bound. The remaining integral is the zero row of
+$M_{A_x}^m$. Its product bound proves \eqref{eq:row}.
+\end{proof}
+
+In particular $\lambda\to\Lambda$. For the upper bound take
+$\phi=0$, $D_0=\cX$ and use the row estimate followed by
+$m\to\infty$. For the lower bound use a trial state for $B$
+in an $h$-scaled chart at the all-identity configuration.
+For each fixed continuous compactly supported profile the
+Rayleigh quotient converges to that of $M_{A_x}$, by the
+same expansion including the Haar volume of the chart.
+Use density and the norm computation above. This reproduces
+the fixed-volume normalization in \cite{torons}.
+
+\subsection{Weighted concentration}
+
+Suppose $\phi$ is smooth, nonnegative, zero near $\cO$, and
+\begin{equation}\label{eq:grad}
+       |\nabla\phi(x)|^2/2\le (1-\eta)W(x)\quad(x\in\cF)
+\end{equation}
+for some $\eta>0$. If $B f_h=\lambda'_h f_h$,
+$\norm{f_h}_2=1$ and $\lambda'_h\to\Lambda$, then
+\begin{equation}\label{eq:conc}
+                    \norm{e^{\phi/h} f_h}_2\le C_\phi .
+\end{equation}
+Indeed let $D_0$ be the complement of an open neighbourhood
+of $\cO$ where $\phi=0$. On $D_0\cap\cF$, $W$ is bounded
+below by a positive constant if this intersection is
+nonempty. By \eqref{eq:row} with both signs of $\phi$,
+for sufficiently large fixed $m$ and then sufficiently small
+$h$, the compression of $(\lambda'_h)^{-m}B_\phi^m$ to
+$D_0$ has norm at most $1/2$ by the Schur test. Its full norm
+is bounded for this $m$ by the same estimate without the
+restriction. Apply the tilted eigenfunction equation and
+absorb the term on $D_0$. This gives \eqref{eq:conc}.
+It applies in particular to physical eigenfunctions, which
+are eigenfunctions of $B$.
+
+For any closed set away from $\cO$ a small positive multiple
+of a smooth cutoff equal to one on the set and zero near
+$\cO$ satisfies \eqref{eq:grad}. Thus the mass outside any
+fixed neighbourhood of the central orbits tends to zero
+exponentially. In addition, for $H>0$,
+\begin{equation}\label{eq:spatial}
+ \norm{\mathbf1_{\{S>Hh^2\}} f_h}_2\le e^{-H/2}/\lambda'_h
+\end{equation}
+by the initial multiplication in $B$ and contraction of
+$C_h$. This estimate will keep endpoints within a bounded
+number of Gaussian widths in the curved directions.
+
+\subsection{Transport along a flat path}
+
+Let $\xi:[0,T]\to\cF$ be a fixed piecewise smooth path with
+$T>0$ and bounded speed. Write
+\[
+ {\cal A}(\xi)=\int_0^T [W(\xi(t))+|\dot\xi(t)|^2/2]\,\dd t .
+\]
+For every $\eps>0$ there are integers $q_h=O(1/h)$ such that,
+uniformly for $x,y$ in the respective radius-$h$ balls about
+$\xi(0),\xi(T)$,
+\begin{equation}\label{eq:transport}
+          (B/\lambda)^{q_h}(x,y)\ge
+                  \exp[-({\cal A}(\xi)+\eps)/h]
+\end{equation}
+for all sufficiently small $h$.
+\begin{proof}
+Use a fixed block length $m$. Uniformly at flat $p$ and
+on fixed compact subsets of $u,v$,
+\[
+ h^N B^m(\exp_p(hu),\exp_p(hv))
+      \longrightarrow \operatorname{vol}(\cX)M_{A_p}^m(u,v)
+\]
+in the sense of a difference tending to zero, in orthonormal
+coordinates. Here $\operatorname{vol}$ is Riemannian, not
+Haar probability. Use the same finite Gaussian expansion as
+for the row estimate, with the last increment density kept
+at the given endpoint. After multiplication by $h^N$ the
+last density is uniformly bounded and the remaining tails
+are controlled by the other increments. Compactness makes
+the convergence uniform.
+
+Divide each nonconstant smooth piece of duration $T_j$ into
+$\lceil T_j/(mh)\rceil$ equal subintervals, and use $m$
+steps on each. The same division works on constant pieces
+of positive duration. At a left endpoint $p=\xi(t)$ the
+next center has scaled coordinate $m\dot\xi(t)+o(1)$ for
+fixed $m$, using one-sided derivatives on each piece.
+The velocity belongs to $\ker A_p$ since the plaquettes
+stay flat. Integrate the intermediate block endpoints on
+radius-$h$ balls around their centers. Each has Haar mass
+at least $c h^N$. By \eqref{eq:tube} each block, including
+one such volume factor, contributes at least
+\[
+ c_1 m^{-N/2}
+ \exp[-m(W(p)+|\dot\xi(t)|^2/2+o(1))]
+\]
+after division by $\lambda^m$. The constant $c_1>0$ may
+depend on the speed bound but is independent of $m$. For
+each fixed $m$ we may first take $h$ small enough for a
+uniform relative lower bound on the compact set of block
+endpoints, since the limiting kernel is strictly positive.
+The last block needs no volume factor. Multiplying, taking
+$-h$ times the log and letting $h\downarrow0$ gives the
+action plus at most $C T(1+\log m)/m$ by Riemann summation.
+Choose $m$ sufficiently large first. This proves
+\eqref{eq:transport}.
+\end{proof}
+
+
+\section{Trial states separated by a holonomy barrier}\label{sec:trial}
+
+For a nontrivial $\chi$ call direction $i$ active if
+$\chi_i\ne1$. Write $s_i$ for the minimum in
+\eqref{eq:rate} with this $i$ fixed, and put
+$r_i(g)=d_i(g,Z)$. Both are defined only as needed.
+For any small $\eps>0$ we can find a smooth nonnegative
+class function $a_i$ on $G$, invariant under multiplication
+by $Z$, such that
+\begin{equation}\label{eq:ag}
+ |a_i-r_i|\le\eps,\quad a_i=0\ \text{near }Z,\quad
+ \frac{L_i^2}{2V}|\nabla a_i|^2\le(1-\eta)W_i
+\end{equation}
+for some $\eta>0$. Indeed the distance function is
+Lipschitz and has gradient norm at most
+$\sqrt{2V W_i}/L_i$ almost everywhere, by integration on
+short geodesics. First take $(r_i-b)_+$ for $b>0$ small.
+Multiply by a factor slightly below one and convolve with
+a smooth nonnegative central approximate identity. This
+preserves the symmetries. The convolution averages isometric
+translates of the gradients. On a smaller neighbourhood of
+$Z$ the gradients vanish identically, and off it the original
+weight has a positive lower bound. Uniform continuity then
+gives the strict inequality factor in \eqref{eq:ag} for
+sufficiently small support. All three errors can be made
+arbitrarily small.
+
+Use the $V/L_i$ disjoint straight coordinate loops $\ell$ in
+direction $i$, based on one coordinate hyperplane, with
+products $H_\ell(x)$. Set
+\[
+           \phi_i(x)=\frac{L_i}{V}\sum_{\ell}a_i(H_\ell(x)).
+\]
+At flat $x$, $\phi_i=a_i(H_i)$ and
+\[
+ \tfrac12|\nabla\phi_i|^2
+     =\frac{L_i^2}{2V}|\nabla a_i(H_i)|^2\le(1-\eta)W(x).
+\]
+To see the factor, each loop has $L_i$ independent
+positions where a derivative acts by an isometry, and the
+loops have disjoint edge sets. The weight is zero near
+$\cO$. Consequently \eqref{eq:conc} applies to each
+$\phi_i$.
+
+\begin{proposition}\label{prop:upper}
+For nontrivial $\chi$,
+$\liminf_{h\downarrow0} -h\log E_{\chi,1}\ge {\cal S}_\chi$.
+\end{proposition}
+\begin{proof}
+For active $i$, balls in $d_i$ of radius less than $s_i/2$
+about centers of different $\chi_i$ values are disjoint.
+Choose a continuous cutoff equal to one up to
+$s_i/2-2\eps$ and zero from $s_i/2-\eps$ onwards, with
+values in $[0,1]$. On the union of these open balls of
+radius $s_i/2-\eps$ assign the value $\chi_i(z)$ of any
+covering center times this cutoff at $r_i(g)$. Set the
+function to zero elsewhere. This defines a continuous class
+function $b_i$ satisfying $b_i(zg)=\chi_i(z)b_i(g)$.
+Take $F(x)=\prod_i b_i(H_{\ell_i}(x))$ with one specified
+loop per active direction, omitting the inactive factors.
+Then $\psi F$ belongs to the sector and its squared norm
+tends to one by concentration near $\cO$.
+
+The quadratic form of $I-B/\lambda$ on $\psi F$ is
+\begin{equation}\label{eq:energy}
+ \frac{1}{2\lambda}\iint B(x,y)\psi(x)\psi(y)
+                          |F(x)-F(y)|^2\,\dd x\,\dd y .
+\end{equation}
+For any fixed $\delta>0$, pairs at distance at least
+$\delta$, or with an endpoint at distance at least $\delta$
+from $\cF$, cost $O_\delta(e^{-c_\delta/h^2})$ in the
+integral. This follows from the one-step kernel and its two
+spatial factors, absorbing normalization powers of $h$.
+For the remaining pairs with $F(x)\ne F(y)$, when $\delta$
+is sufficiently small there is an active $i$ with
+\[
+      \phi_i(x),\ \phi_i(y)\ \ge\ s_i/2-4\eps .
+\]
+Indeed along a contrary sequence $\delta\downarrow0$ take
+a common flat limit. Some loop function differs on the
+two endpoints along a subsequence, so its limiting $r_i$
+is at least $s_i/2-2\eps$, since it is locally constant
+strictly inside that radius. Use \eqref{eq:ag} at the flat
+limit. Thus by \eqref{eq:conc} the restricted integral
+in \eqref{eq:energy} is $O_\eps(e^{-({\cal S}_\chi-8\eps)/h})$,
+using $\norm B=\lambda$ separately for each $i$.
+The Rayleigh principle bounds $1-e^{-E_{\chi,1}}$ by this
+quantity divided by $\norm{\psi F}_2^2$. Taking $\eps$ small,
+this tends to zero, so the same rate applies to $E_{\chi,1}$.
+Let $\eps\downarrow0$.
+\end{proof}
+
+\section{Matching the cost by actual transitions}\label{sec:lower}
+
+\subsection{A path attaining the one-direction cost}
+
+Fix $i$ and $z\in Z$, $z\ne1$, and let $\zeta\in Z^3$ have
+$z$ in this position and identity elsewhere. There is a flat
+path from $\cO_1$ to $\cO_\zeta$ with action at most
+$d_i(1,z)+\eps$ for any $\eps>0$.
+Indeed choose a path $g$ in the group with weighted length
+within $\eps/2$ of the infimum. Piecewise geodesics suffice
+by uniform continuity of the weight and length approximation.
+Lift it to $L_i$ successive group elements $u_j(t)$ starting
+at the identity with product $g(t)$. For
+$p_j=u_1\cdots u_{j-1}$ use the equations
+\begin{equation}\label{eq:lift}
+ \dot u_j u_j^{-1}=\frac1{L_i}\Ad(p_j)^{-1}(\dot g g^{-1}).
+\end{equation}
+Solve successively. The right logarithmic derivative of the
+product is the sum of these terms transported by $\Ad(p_j)$,
+hence the product is $g$. Place the same list on every
+parallel row and use identity in the other directions. The
+connection is flat and has squared speed
+$V|\dot g|^2/L_i^2$. The potential on it is exactly $W_i(g)$.
+This construction does not require a smooth choice of roots
+of $g$ or a simultaneous torus for arbitrary commuting triples.
+
+For arclength in the lifted metric take the speed
+$\sqrt{2(W_i+b)}$ with small $b>0$. The integrand of the
+action per unit arclength is
+$\sqrt{2(W_i+b)}/2+W_i/\sqrt{2(W_i+b)}$.
+It converges uniformly to $\sqrt{2W_i}$.
+One can approximate the speed uniformly by smooth positive
+speeds on each segment while keeping the action within the
+given error. This proves the path assertion.
+
+\subsection{Moving the endpoints}
+
+Let $H$ be a fixed large constant. For small $\delta>0$
+use the sets
+\[
+ U_\sigma=\{S\le Hh^2,\quad
+    \operatorname{dist}_G(H_j(x),\sigma_j)\le\delta
+                                    \ (1\le j\le3)\},
+\]
+where the three loops are based at the origin.
+The sets are mutually disjoint, gauge invariant, and
+permuted transitively by the center shifts.
+
+\begin{lemma}\label{lem:move}
+For fixed $H$ and any $\eps>0$, choose $\delta$ sufficiently
+small. For any one-direction shift $\zeta$ as above there
+are integers $q_h=O_\eps(1/h)$, independent of the endpoints,
+such that for all sufficiently small $h$,
+\begin{equation}\label{eq:minor}
+  (K/\lambda)^{q_h}(x,y)\ge
+  \exp[-(d_i(1,z)+\eps)/h]
+                 \qquad(x\in U_1,\ y\in U_\zeta).
+\end{equation}
+For $x,y\in U_1$ the same holds with distance zero.
+\end{lemma}
+
+\begin{proof}
+We explain the short extra paths at the ends of the flat
+path. Fix a spanning tree containing no wraparound links.
+After tree gauge fixing, every link in a configuration with
+$S\le Hh^2$ is within $C_Hh$ of the corresponding link in the
+seam representative with values $H_j(x)$. Indeed each
+plaquette is within $C_Hh$ of one, and the loop identities
+used for flat configurations differ by products of finitely
+many conjugated plaquettes and their inverses. A fixed
+rectangle also gives $\operatorname{dist}_G([H_i,H_j],1)
+\le C_Hh$ for the group commutator. The constants may depend
+on the fixed lattice.
+
+Move to the seam representative along short link geodesics.
+This costs length $O_H(h)$ and keeps each plaquette within
+$O_H(h)$ of one. Then write $H_i=\sigma_i e^{X_i}$ with
+$|X_i|\le\delta$ and replace $X_i$ simultaneously by $tX_i$
+down to zero. For small logarithms,
+\[
+ \operatorname{dist}_G(e^X e^Y e^{-X}e^{-Y},1)
+                          \asymp |[X,Y]|.
+\]
+For instance $e^X e^Y-e^Y e^X$ is a double integral of
+$[X,Y]$ between factors within $O(|X|+|Y|)$ of identity,
+by applying the exponential commutator formula twice.
+Its difference from $[X,Y]$ has norm at most
+$C(|X|+|Y|)|[X,Y]|$. The bracket scales quadratically
+under the simultaneous contraction. Thus this path of
+length at most $C\delta$ has $S\le C_H h^2$ throughout.
+Apply a fixed gauge transformation at each end as necessary
+so that the central configuration reached is the required
+endpoint of the chosen flat path.
+
+Divide each extra path into $\lceil C_H(\delta+h)/h\rceil$
+steps of length at most $h$, allowing waiting. On radius-$h$
+balls along the path each step has kernel at least
+$c_H h^{-N_0}$ by the normalization of $C_h$ and the spatial
+bound. We integrate one ball per added step, including
+the two junction balls with the original path exactly once
+each. Each ball has measure at least $c h^{N_0}$ and
+$\lambda\le1$ by the convolution normalization. Thus both additions together cost at most
+$C'_H(\delta+h)$ in $-h$ times the logarithm. Here the
+constants are uniform for sufficiently small $\delta$.
+For the original endpoints the needed gauges may be chosen
+independently since $K^q=PB^qP$. Restrict the two gauge
+integrals to balls of radius $c h$ around these choices,
+moving the endpoints at most $h$. Their Haar probabilities
+cost $O(h|\log h|)$ on the same scale. Combining the extra
+paths with \eqref{eq:transport}, with a constant central path
+in the zero-distance case, proves \eqref{eq:minor} after
+first choosing the flat action error small and then $\delta$
+small.
+\end{proof}
+
+
+\subsection{From a transition to an energy lower bound}
+
+\begin{proof}[Proof of Theorem~\ref{th:rate}]
+Let $\nu=\psi^2\,\dd x$. The Markov operator obtained by
+conjugating $K/\lambda$ with $\psi$ is reversible in
+$L^2(\nu)$. Its $q$-step density with respect to $\nu$ is
+\[
+         p_q(x,y)=\frac{(K/\lambda)^q(x,y)}{\psi(x)\psi(y)} .
+\]
+Since $\lambda\to\Lambda>0$, the eigenfunction equation and
+the bound $\sup B(x,y)\le C h^{-N_0}$ give
+$\norm\psi_\infty\le C h^{-N_0}$. Thus every estimate in
+Lemma~\ref{lem:move} holds for $p_{q_h}$ with an arbitrarily
+small increase of $\eps$.
+
+Along any sequence where one or two orthonormal eigenstates
+in a fixed sector have energies tending to zero, let $f$ be
+any normalized combination of them and put $u=f/\psi$.
+Choosing $H$ sufficiently large and then any sufficiently small
+fixed $\delta$, we have, for small $h$,
+\begin{equation}\label{eq:mass}
+ \nu(U_1)\ge\frac1{2|Z|^3},\qquad
+ \int_{U_1}|u|^2\,\dd\nu\ge\frac1{2|Z|^3}.
+\end{equation}
+Indeed \eqref{eq:spatial} bounds the mass lost at high
+spatial action, uniformly for the two-dimensional span by
+Cauchy--Schwarz. The remainder outside the holonomy windows
+has exponentially small mass by \eqref{eq:conc}. Each window
+has the same mass by symmetry of the absolute squares.
+
+If the largest energy used is $E$, spectral calculus gives
+\begin{equation}\label{eq:dir}
+ q E\ge \tfrac12\iint |u(x)-u(y)|^2
+                      p_q(x,y)\,\dd\nu(x)\,\dd\nu(y).
+\end{equation}
+For the lowest energy of a nontrivial sector, which tends
+to zero by Proposition~\ref{prop:upper}, take $\zeta$
+attaining $\mathcal S_\chi$. Restrict the two variables to
+$U_1\times U_\zeta$ and use Lemma~\ref{lem:move}.
+With $m_0=\nu(U_1)$, $m_2=\int_{U_1}|u|^2\,\dd\nu$ the
+integral of the squared difference without density there is
+\[
+ 2m_0m_2-2\operatorname{Re}\chi(\zeta)
+                \left|\int_{U_1}u\,\dd\nu\right|^2
+ \ \ge\ 2m_0m_2\min(1,1-\operatorname{Re}\chi(\zeta))>0 .
+\]
+This gives a positive lower bound independent of $h$ on
+that factor. Since $q_h=O(1/h)$, \eqref{eq:dir} gives
+$\limsup -h\log E_{\chi,1}\le\mathcal S_\chi+\eps$ for
+arbitrary $\eps>0$.
+
+If the second level in a sector has positive upper
+logarithmic rate, pass to a sequence along which its energy
+is exponentially small. Use the first two states to arrange
+$\int_{U_1}u\,\dd\nu=0$ by a linear combination in this
+sector. On $U_1\times U_1$ the integral of the squared
+difference is $2m_0m_2$. Now \eqref{eq:dir} and the
+zero-distance bound contradict any fixed positive upper rate.
+Higher levels have no larger rate.
+
+For completeness, $E_{\chi,j}\le C_j(1+|\log h|)$ for fixed
+$j$, which gives the other direction in \eqref{eq:second}.
+Take $j$ distinct flat gauge orbits near the identity, with
+all their seam translates distinct. This is possible by
+varying a single holonomy through small positive distances
+from the identity, the other two remaining trivial.
+Take fixed disjoint small metric neighbourhoods of these
+compact orbits, equivariant under the shifts. On the
+neighbourhoods of each family of translates assign the
+constant values $\chi(\sigma)$ and set the trial function
+to zero elsewhere. These $j$ functions are invariant under
+site gauges. In each diagonal quadratic form the two variables
+in a single radius-$h$ ball about a flat point contribute at
+least $c h^{N_0}$, and the other terms in the same neighbourhood
+are nonnegative. All terms between distinct neighbourhoods
+are $O(e^{-c/h^2})$ by separation, including off-diagonal
+matrix entries. The min--max principle gives the claimed
+crude bound. This also shows all fixed levels used in the
+statement exist for sufficiently small $h$.
+\end{proof}
+
+
+\section{Evaluation for the special unitary groups}
+
+Now take the defining representation of $\mathrm{SU}(N)$,
+$N\ge2$, with the normalized trace metric of Section 1.
+Set
+\begin{equation}\label{eq:si}
+ S^{(2)}_i(L)=\frac{\sqrt V}{L_i}\int_0^\pi
+                       \sqrt{4D_L(2\theta e_i)}\,\dd\theta .
+\end{equation}
+This quantity is positive. It uses the scalar dispersion and
+the spatial lattice only.
+
+\begin{theorem}\label{th:sun}
+For $z_p=e^{2\pi\ii p/N}I$, $0\le p<N$,
+\begin{align}
+ d_i(1,z_p)&=\frac{2p(N-p)}N S^{(2)}_i(L),\nonumber\\
+ \mathcal S_\chi&=\frac{2(N-1)}N
+                 \min_{i:\chi_i\ne1} S^{(2)}_i(L)
+                 \quad(\chi\ne 1).
+ \label{eq:sun}
+\end{align}
+\end{theorem}
+\begin{proof}
+For a path from $1$ to $z_p$ lift its eigenangles
+$\theta_1,\ldots,\theta_N$ continuously from zero. They
+may be chosen absolutely continuous with
+\[
+ \sum_a\theta_a=0,\qquad
+ |\dot g|^2\ge\frac1N\sum_a\dot\theta_a^2
+       =\frac1{N^2}\sum_{a<b}(\dot\theta_a-\dot\theta_b)^2 .
+\]
+Indeed partition the path into intervals with a common
+spectral cut. Order the eigenvalues of the smooth local
+Hermitian logarithm in angle units, permuting and adding
+multiples of $2\pi$ at joins. Min--max gives local Lipschitz
+dependence on smooth pieces. For two unitaries the sum of
+squared distances between matched eigenvalues is at most
+the squared Hilbert--Schmidt distance for a best matching.
+Expand the latter using the doubly stochastic matrix of
+squared basis overlaps and its decomposition into permutation
+matrices. For nearby times the minimizing matching stays
+within each cluster originating at a common eigenvalue,
+so division by the squared time increment proves the speed
+bound at differentiability points.
+
+The adjoint phases are the differences of angles and zeros.
+Hence $W_i(g)=2\sum_{a<b}D_L((\theta_a-\theta_b)e_i)$.
+By Cauchy--Schwarz the weighted length dominates
+\[
+ \frac{2\sqrt V}{N L_i}\sum_{a<b}\int
+    \sqrt{D_L((\theta_a-\theta_b)e_i)}
+          |\dot\theta_a-\dot\theta_b|\,\dd t .
+\]
+At the endpoint $\theta_a=2\pi(p/N+m_a)$ with integers
+$m_a$ summing to $-p$. Each pair traverses at least
+$|m_a-m_b|$ full periods in the integral, counted with
+the nonnegative weight. A full period contributes
+$\int_0^{2\pi}\sqrt{D_L(u e_i)}\,\dd u=L_i S_i^{(2)}/\sqrt V$.
+The sum of integer pair distances is at least $p(N-p)$.
+Moving the largest and smallest integers one step towards
+each other when their difference is at least two cannot
+increase the sum. At the end exactly $p$ entries are $-1$
+and the others are zero. For that choice straight diagonal
+angle interpolation attains equality, since all moving
+differences have the same absolute speed and weight.
+Finally a nontrivial character of the cyclic center detects
+$z_1$, which minimizes the nonzero distances.
+\end{proof}
+
+
+\section{A second limit of the coefficient}\label{sec:limit}
+
+For cubic lattices write $S^{(2)}(L)$ for any of the three
+values in \eqref{eq:si}. The following is a limit of numbers
+already obtained by first taking $h\downarrow0$.
+
+\begin{theorem}\label{th:large}
+For $0\le\theta\le\pi$ put
+\begin{align}
+ U(\theta)&=2\sum_{m\in\Z^2}\int_{\R}
+  \log\left(1+\frac{\sin^2\theta}
+   {\sinh^2\big(\sqrt{u^2+4\pi^2|m|^2}/2\big)}\right)
+                         \frac{\dd u}{2\pi},\nonumber\\
+ S_\infty&=\int_0^\pi\sqrt{2U(\theta)}\,\dd\theta .
+ \label{eq:large}
+\end{align}
+Then $\lim_{L\to\infty}S^{(2)}(L)=S_\infty$.
+\end{theorem}
+
+\begin{proof}
+For $a\ge0$ one has
+\[
+ \operatorname{arcosh}(1+a/2)
+ =\int_{-\pi}^\pi\log(a+2-2\cos p)\,\frac{\dd p}{2\pi}.
+\]
+Factor the expression in the log as
+$e^\omega|1-e^{-\omega+\ii p}|^2$ with
+$\omega=\operatorname{arcosh}(1+a/2)$, and integrate its
+Fourier series, using the integrable limit for $a=0$.
+In \eqref{eq:disp} with twist $2\theta e_1$ sum the logs
+over the first spatial momentum before doing this last
+integral. The product over that momentum is
+$2(\cosh(L\gamma)-\cos(2\theta))$, by the same factorization
+and the roots of unity. Here $\gamma=\omega(p,k_2,k_3)$
+with $\omega$ as in \eqref{eq:disp}.
+Taking the ratio to the untwisted product gives
+\[
+ 2L D_L(2\theta e_1)=2\sum_{m\in I_L^2}
+ \int_{-\pi L}^{\pi L}
+  \log\left(1+\frac{\sin^2\theta}
+   {\sinh^2(L\omega(u/L,2\pi m/L)/2)}\right)\frac{\dd u}{2\pi},
+\]
+where $I_L=\Z\cap[-L/2,L/2)$. The possible singularity is
+interpreted in the integral. In this range $L\omega$ is
+bounded below by $c\sqrt{u^2+4\pi^2|m|^2}$ and tends to the
+same square root without $c$. Replacing $\sin^2\theta$ by
+one gives a summable integral majorant with exponential
+decay and at worst a logarithm at the origin. Dominated
+convergence gives \eqref{eq:large} from \eqref{eq:si}.
+\end{proof}
+
+For comparison with the $\mathrm{SU}(2)$ convention
+$\beta=4/g^2$, the coefficient multiplying $1/g$ is
+$2S^{(2)}(L)$. Its limiting value is approximately
+$12.46372455$, in agreement with the $12.4637\ldots$
+reported in \cite[Fig.~2]{review}. This agreement does not
+identify a bare coupling with a running coupling. In
+particular, we do not interchange the two limits.
+
+\subsection{A numerical enclosure}\label{sec:interval}
+
+Expanding the log in \eqref{eq:large} gives
+\begin{align}
+ U(\theta)&=\frac4\pi\theta(\pi-\theta)
+       +\sum_{q\ge1} c_q(1-\cos(2q\theta)),\nonumber\\
+ c_q&=\frac4\pi\sum_{m\in\Z^2\setminus\{0\}}
+       \frac{a_m}q K_1(q a_m),\qquad a_m=2\pi|m|,\nonumber\\
+ K_1(x)&=\int_0^\infty \cosh t\,e^{-x\cosh t}\,\dd t .
+ \label{eq:series}
+\end{align}
+Indeed the log at radial argument $r$ is
+$2\sum_{q\ge1}(1-\cos(2q\theta))e^{-qr}/q$.
+For $m=0$ integrate first in $u$ and use the Fourier series
+of the periodic quadratic. For $m\ne0$ substitute
+$u=a_m\sinh t$. Nonnegativity justifies the exchanges.
+
+
+Here are details of an enclosure reproducible with
+\path{checks/instanton/check_instanton.py}. They concern
+only the integral in \eqref{eq:large}. Set
+$\theta=\pi(1-\cos t)/2$. Then
+\[
+ 2S_\infty=\pi\sqrt{2\pi}\int_0^\pi
+         \sin^2 t\,\sqrt{1+R(t)}\,\dd t,\qquad
+ R(t)=\sum_{q\ge1} c_q\frac{1-\cos(2q\theta)}{\pi\sin^2 t}.
+\]
+The singularities in these terms at multiples of $\pi$ are
+removable. On $|\operatorname{Im}t|\le1/5$,
+\[
+ \left|\frac{1-\cos(2q\theta)}{\pi\sin^2 t}\right|
+      \le\frac{\pi q^2}{2}\exp(\pi q\sinh(1/5)).
+\]
+Indeed use $2|\sin(q\theta)\sin(q(\pi-\theta))|$ for
+the numerator modulus, $|\sin z|\le |z|e^{|\operatorname{Im}z|}$
+and $\theta(\pi-\theta)=\pi^2\sin^2(t)/4$.
+For $x\ge3$, $K_1(x)\le e^{-x}$ by
+$1+t^2/2\le\cosh t\le e^{t^2/2}$.
+Group the $8j$ vectors with $|m|_\infty=j$ and use
+$2\pi j\le a_m\le 2\pi\sqrt2 j$. Grouping again by
+$l=jq$ gives
+\[
+ |R(t)|\le 144\sum_{l\ge1} l^3 250^{-l}<0.61 .
+\]
+Here $2\pi-\pi\sinh(1/5)>\log 250$ and
+$\sum_{jq=l} j^2q\le l^3$. On the real line the tail
+$l>6$ costs at most $144\sum_{l>6}l^3 500^{-l}<7\,10^{-15}$.
+
+The full integrand after removing the prefactor is analytic,
+$2\pi$-periodic and bounded by 2 in this strip. Thus 256
+equally spaced midpoints over the full period approximate
+its mean with error at most $4/(e^{256/5}-1)$ by shifting
+the Fourier coefficient integrals to the strip edges and
+summing over nonzero multiples of 256. Its integral on
+$[0,\pi]$ is $\pi$ times this mean by reflection.
+
+For the retained Bessel terms use half the full-line
+trapezoidal sum at spacing $1/16$ on $[-4,4]$, that is,
+$\frac1{32}\sum_{j=-64}^{64} f(j/16)$ for
+$f(t)=\cosh t\,e^{-x\cosh t}$ with full endpoint weights.
+Its error
+per $K_1(x)$ is below $10^{-20}$ for $x\ge2\pi$.
+Indeed the integral of the absolute value of
+$\cosh t\,e^{-x\cosh t}$ on either line
+$\operatorname{Im}t=\pm1/2$ is at most
+$2K_1(x\cos(1/2))<1$. Periodizing at the stated spacing
+and shifting these Fourier integrals bounds the half-line
+discretization error by $1/(e^{16\pi}-1)$. The omitted
+positive tail is bounded by the integral from 4, at most
+$e^{-x\sinh4}/x$, using monotonicity. Thus the Bessel
+errors in $R$ are at most
+$144\cdot10^{-20}\sum_{l\le6}l^3$. Together these
+analytic errors in $2S_\infty$ are below $10^{-11}$,
+since both the exact and truncated real $R$ are nonnegative.
+The script uses integer interval operations for the finite
+sum, with range reduction and Taylor remainders for the
+elementary functions. Including the analytic errors gives
+\[
+             12.4637245548 < 2S_\infty < 12.4637245549 .
+\]
+
+\paragraph{Limits of the result.}
+All path and concentration estimates above allow constants
+depending on the spatial lattice. Even the factor
+$2^{N_0/2}$ in \eqref{eq:row} matters if the lattice grows.
+The ordered large-cube limit of one coefficient gives no
+uniform approximation to $E_{\chi,1}$ along a continuum
+trajectory. Also, a low electric level on a torus need not
+be visible to local observables in infinite volume.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{luscher} M. L\"uscher,
+\href{https://doi.org/10.1016/0550-3213(83)90436-4}
+{Some analytic results concerning the mass spectrum of
+Yang--Mills gauge theories on a torus},
+Nucl. Phys. B \textbf{219} (1983), 233--261.
+\bibitem{vanbaal} P. van Baal,
+\href{https://doi.org/10.1016/0550-3213(86)90497-9}
+{On the ratio of the string tension and the glueball mass
+squared in the continuum}, Nucl. Phys. B \textbf{264}
+(1986), 548--556.
+\bibitem{koller} J. Koller and P. van Baal,
+\emph{A rigorous non-perturbative result for the glueball
+mass and electric flux energy in a finite volume},
+Nucl. Phys. B \textbf{273} (1986), 387--412.
+P. van Baal and J. Koller,
+\href{https://doi.org/10.1016/0003-4916(87)90032-7}
+{QCD on a torus, and electric flux energies from tunneling},
+Ann. Phys. \textbf{174} (1987), 299--371.
+\bibitem{review} P. van Baal,
+\href{https://www.actaphys.uj.edu.pl/fulltext?page=295&series=Reg&vol=20}
+{Gauge theory in a finite volume}, Acta Phys. Pol. B
+\textbf{20} (1989), 295--312.
+\bibitem{torons} \emph{A weak-coupling counting law for the
+Wilson transfer spectrum on a fixed torus}, companion draft,
+\path{papers/torons.pdf}.
+\bibitem{tunnel} \emph{Tunnelling and the first Wilson energy
+levels on a fixed spatial lattice}, companion draft,
+\path{papers/tunnel.pdf}.
+\end{thebibliography}
+\end{document}

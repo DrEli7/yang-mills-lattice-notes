@@ -1,0 +1,906 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\numberwithin{equation}{section}
+\begin{document}
+
+\notetitle{Wilson levels and a uniform thermal approximation for semisimple groups on a fixed lattice}{Semisimple groups on a fixed lattice}
+
+\begin{abstract}
+For a compact connected semisimple matrix group, the
+weak-coupling transfer spectrum on a fixed spatial lattice
+has an invariant quartic oscillator in each electric sector.
+We bound individual level errors by the square of the
+predicted energy scale. We compute the leading count in
+shrinking windows, including a logarithm for each simple
+ideal isomorphic to $\mathfrak{su}(2)$. After the exact
+sector ground factors are removed, a product of two explicit
+spectral terms approximates the thermal trace with relative
+error tending to zero uniformly over real transfer powers at
+least three. All spatial periods and the group are fixed.
+The analysis gives no bound uniform in the spatial cutoff.
+\end{abstract}
+
+\section{Statement}\label{sec:main}
+
+Take a nontrivial compact connected semisimple matrix group
+$G\subset U(D)$ with Lie algebra $\g$, dimension $d$, center
+$Z$ and Riemannian volume $\V_G$ for the metric
+\[
+ \langle X,Y\rangle=-D^{-1}\operatorname{Re}\Tr(XY),\qquad
+ v(g)=1-D^{-1}\operatorname{Re}\Tr g
+     =\frac1{2D}\norm{g-I}_{\rm HS}^2 .
+\]
+Fix periodic spatial lengths $L_i\ge3$, $V=L_1 L_2 L_3$ and
+write $h=\beta^{-1/2}$, $\eps=h^{2/3}$. Use the Wilson transfer
+of \cite{torons,instanton}. Thus on $G^{3V}$ with product Haar
+probability,
+\[
+ B=e^{-S/(2h^2)}C_h e^{-S/(2h^2)},\qquad
+ K=BP=PB,\qquad \lambda=\norm B=\norm K .
+\]
+Here $S$ is the sum of $v$ over spatial plaquettes,
+$C_h$ is independent convolution on the links by the normalized
+density proportional to $e^{-v/h^2}$ and $P$ averages site
+gauge transformations. The top eigenfunction is positive,
+simple and invariant under site gauges and central seam
+translations $T_\sigma$, $\sigma\in Z^3$. Such a translation
+multiplies all positive links wrapping in direction $i$ by
+$\sigma_i$. For each character $\chi$ of $Z^3$, in the space
+of gauge invariant functions with
+$f(T_\sigma x)=\chi(\sigma)f(x)$, list the positive eigenvalues
+$\lambda_{\chi,j}$ in decreasing order counting multiplicity.
+Let
+\[
+ E_{\chi,j}=\log(\lambda/\lambda_{\chi,j}),\qquad
+ N_\chi(E)=\#\{j:E_{\chi,j}\le E\}.
+\]
+Use the physical eigenvalues only. All energies here are in
+lattice units. At momenta $k_i=2\pi m_i/L_i$ on the spatial grid
+define
+\begin{align}
+ \omega_k&=\operatorname{arcosh}
+       \left(1+\sum_i(1-\cos k_i)\right),&
+ \Lambda&=\exp\left(-d\sum_k\omega_k\right),\nonumber\\
+ R_L(n)&=\prod_{k\ne0}(1-e^{-n\omega_k})^{-2d}. \label{eq:spatial}
+\end{align}
+
+On $L^2(\g^3)$ invariant under simultaneous adjoint rotations
+take the Friedrichs operator
+\begin{equation}\label{eq:model}
+ \HH=-\tfrac12\Delta+W_4(u),\qquad
+ W_4(u)=\frac{1}{2V}\sum_{i<j}|[u_i,u_j]|^2 .
+\end{equation}
+Write $e_1<e_2\le\cdots$ for the eigenvalues and
+$H(t)=\Tr\exp[-t(\HH-e_1)]$ on that invariant space.
+They depend on $V$, with $e_j(V)=V^{-1/3} e_j(1)$.
+
+\begin{theorem}\label{th:levels}
+There are constants $C,\delta>0$ such that, for small $h$,
+putting $a_{\chi,j}=1-\lambda_{\chi,j}/\Lambda$ and
+$b_j=\eps e_j$, we have whenever
+$\min(a_{\chi,j},b_j)\le\delta$,
+\begin{equation}\label{eq:levels}
+ |a_{\chi,j}-b_j|\le C b_j^2,\qquad
+ E_{\chi,j}=\eps(e_j-e_1)+O(b_j^2).
+\end{equation}
+The estimate is uniform over characters and indices in this
+range. After decreasing $\delta$ if necessary, for any two
+sectors we also have
+\[
+ \min(E_{\chi,j},E_{\chi',j})\le\delta
+ \quad\Longrightarrow\quad
+ |E_{\chi,j}-E_{\chi',j}|\le C e^{-c/h}.
+\]
+\end{theorem}
+
+In particular the first excitation in the neutral sector is
+$\beta^{-1/3}(e_2-e_1)+O(\beta^{-2/3})$. This is the first
+excitation of the entire physical space if $Z$ is trivial.
+For nontrivial $Z$ there are $|Z|^3$ states on the exponentially
+small scale, including the ground state, and the next energy has
+the displayed neutral asymptotic. The finer logarithmic
+splitting of the sector minima is studied in \cite{instanton}.
+
+To state the coefficient let $s$ count simple ideals isomorphic
+to $\su(2)$. Use the Euclidean volume factors of
+\cite[Section 2]{torons}. For each $\su(2)$ ideal choose
+oriented orthonormal coordinates with $[X,Y]=cX\times Y$,
+$c>0$. For a simple ideal $\mathfrak a$ let
+\[
+ M_{\mathfrak a}=
+ \begin{cases}
+  8\pi^6/c^6,&\mathfrak a\simeq\su(2),\\
+  \displaystyle\int_{\mathfrak a^4}
+     \exp\left(-\tfrac12\sum_{i<j}|[Y_i,Y_j]|^2\right)\dd Y,
+              &\text{otherwise}.
+ \end{cases}
+\]
+Put $M_\g=\prod_{\mathfrak a}M_{\mathfrak a}$ and
+\[
+               \nu=\frac{3d}{2},\qquad
+ C_{G,V}=\frac{3^s |Z|\,V^{d/2} M_\g}{(2\pi)^{3d/2}\V_G}.
+\]
+
+\begin{theorem}\label{th:thermal}
+With the preceding conventions,
+\begin{align}
+ H(t)&\sim C_{G,V}\,t^{-\nu}(\log(1/t))^s
+                                       &&(t\downarrow0),\label{eq:modeltrace}\\
+ N_\chi(E)&\sim\frac{C_{G,V}}{\Gamma(1+\nu)}
+       x^\nu(\log x)^s &&(E\to0,\ x=E/\eps\to\infty).\label{eq:count}
+\end{align}
+For every sufficiently large $\beta$ and all real $n\ge3$,
+\begin{equation}\label{eq:rate}
+ \left|\frac{\sum_j e^{-n(E_{\chi,j}-E_{\chi,1})}}
+                 {H(n\eps)}-1\right|\le\frac{C}{n}.
+\end{equation}
+Including the nonzero momentum factor gives
+\begin{equation}\label{eq:uniform}
+ \lim_{\beta\to\infty}\sup_{\chi,\,n\ge3}
+ \left|\frac{\sum_j e^{-n E_{\chi,j}}}
+ {e^{-n E_{\chi,1}} R_L(n)\,H(n\eps)}-1\right|=0 ,
+\end{equation}
+where $n$ is real. Integer powers correspond to temporal
+periods of the Wilson lattice.
+\end{theorem}
+
+Keeping the sector ground factors is important at periods
+comparable to the inverse electric splittings. The total
+trace is obtained by summing the same formula over the
+$|Z|^3$ characters. The uniformity in \eqref{eq:uniform}
+concerns the time direction only.
+
+\section{Control near the central flat connections}\label{sec:local}
+
+We extend the comparison of \cite{tunnel,windowlaw} to
+general semisimple Lie algebras and rectangular spatial
+lattices. We include the needed changes in the local estimates,
+the concentration argument and the uniform spectral comparison.
+
+\subsection{Localization at fixed positive distance}
+
+For $\sigma\in Z^3$ let $\mathcal O_\sigma$ be the gauge orbit
+of the identity with central seams $\sigma$ inserted. On a fixed
+closed set disjoint from their union the $L^2$ norm of any
+normalized physical vector of spectral support $E\le E_*$
+is $O(e^{-c/h})$ for some sufficiently small fixed $E_*>0$.
+Here and below all constants may depend on the group, its
+embedding and the fixed spatial periods.
+
+Here are details of the strict estimate. By
+\cite[Theorem 1.1]{torons} we have $\lambda\to\Lambda$.
+Enlarge the closed set slightly, keeping positive distance
+from the central orbits. For fixed $m$, a sequence of starting
+configurations in this enlargement with $B^m1$ bounded away from zero
+has a subsequence tending to a flat field $x$ since the
+initial half weight bounds $B^m1$. The walk estimate in
+\cite[Section 4]{torons} bounds the limiting row sum by
+\[
+       \prod_{j=1}^m\det(I+c_j\Delta_x)^{-1},\qquad
+ c_j=(2-2\cos((2j-1)\pi/(2m)))^{-1}.
+\]
+Here $\Delta_x$ is the adjoint covariant Laplacian on vertices.
+The two transverse copies of each nonzero mode follow by
+simultaneous diagonalization of the three commuting adjoint
+shifts at $x$. The estimate does not require the period
+holonomies to lie in a common maximal torus.
+
+Relative to trivial transport every closed walk has nonnegative
+adjoint trace deficit. A flat field with central holonomies
+belongs to one of the indicated orbits by transport on the
+universal cover. Thus by compactness some straight based
+period loop has trace deficit bounded below by a fixed positive
+constant throughout this flat set, with the choice of direction
+allowed to vary. This uses $\ker\Ad=Z$. In the series for
+$\log\det(I+c_j\Delta_x)$ the improvement from that walk
+of length $L_i$ is its deficit times
+$(c_j/(1+6c_j))^{L_i}/L_i$, uniformly positive since $c_j\ge1/4$.
+Therefore the upper limit of the row sums of $B^m/\Lambda^m$
+on the enlargement is at most $2^{d(V-1)}e^{-c m}$,
+using the free determinant of \cite{torons}. If there are
+no flat fields in the set the upper limit is zero.
+
+Take $m$ large so the row bound is below $1/2$.
+As in \cite[Lemma 2.1]{tunnel}, conjugate by the exponential
+of $\alpha/h$ times distance to the complement of the
+enlargement. The absolute row and column sums of the change
+are $O_m(\alpha)$ for $0<\alpha\le1$ by uniform exponential
+moments of the scaled step lengths. This holds here because
+$v$ has a unique quadratic minimum and dominates a fixed
+multiple of squared group distance by compactness.
+The norm of the conjugated operator compressed to the
+enlargement is at most $3/4$ for small fixed $\alpha$.
+For small $E_*$ the eigenvalues of $B^m/\Lambda^m$ being
+tested exceed $7/8$. Their eigenvalue equations give bounded
+weighted norm on the enlargement and hence exponential
+decay on the original closed set. The dimension of this
+spectral subspace is at most polynomial in $1/h$ by
+$\Tr B^2\le C h^{-3Vd}$ from the row bound and the kernel
+supremum. Cauchy--Schwarz gives the claim on the whole subspace.
+
+To compare two sectors, take disjoint invariant tubes about
+the central orbits related by $T_\sigma$. Multiply by the
+constant phase $\chi'(\sigma)\overline{\chi(\sigma)}$ in
+tube $\sigma$ and set the function to zero outside the tubes.
+This maps sector $\chi$ into $\chi'$, with squared norm loss
+$O(e^{-c/h})$ on the low spectral subspace. The difference
+of the two Rayleigh quotients has that order too, since the
+cross kernels between tubes have norm $O(e^{-c'/h^2})$
+by separation. Min--max forward and back, shrinking the
+energy threshold first, proves the uniform exponential
+comparison. Indeed the one-sided comparison below $E_*/2$
+puts the other sector's level below $E_*$ for small $h$,
+where the reverse comparison applies.
+
+
+\subsection{A chart and two Gaussian reductions}
+
+Use the forward gradient $d_0$, the curl $d_1$ and the
+rooted gradient $D_*$ on arrays with values in $\g$. Rooting
+sets the gauge variable at one vertex equal to the identity
+and its infinitesimal version equal to zero there. As in
+\cite[Section 3]{tunnel}, the chart at $\mathcal O_1$ is
+\[
+        (g,X)\mapsto g\cdot\exp X,\qquad
+        X\in\ker d_0^*,\quad |X|\text{ small},
+        \qquad X_{x,i}=U_i/\sqrt V+b_{x,i}.
+\]
+Here $g$ is rooted and $b$ belongs to the mean-zero part
+$\B$ of $\ker d_0^*$. The differential at identity is the
+orthogonal sum of $D_*$ up to sign and the inclusion of
+$\ker d_0^*$. The action on the identity is free after
+rooting, so compactness and local invertibility give a
+one-to-one chart in a fixed tube. In these coordinates
+physical functions are independent of $g$ and invariant under
+simultaneous adjoint action on $X$. Put $p=2d(V-1)=\dim\B$,
+$q=d(V-1)$ and $\ell=p+3d$. The measure is $J(X)\dd X\dd g$
+for rooted Haar probability $\dd g$, with
+\[
+ J(X)=\V_G^{-(2V+1)}\sqrt{\det(D_*^*D_*)}\,(1+O(|X|^2)).
+\]
+Indeed the differential gives the constant, and invariance
+eliminates the linear term since $\g=[\g,\g]$. We use this
+argument for smooth invariant scalars several times below.
+
+Multiplication by $\sqrt J$ gives Lebesgue coordinates.
+Write $G_r^{(m)}$ for the Gaussian kernel with covariance
+$r^2 I_m$ and also for convolution by it. After the measure
+change the compressed kinetic kernel on physical functions is
+\begin{equation}\label{eq:kinetic}
+ G_h^{(\ell)}(X-Y)+O\big((h^2+|X|^2+|Y|^2)
+                                  G_{Ch}^{(\ell)}(X-Y)\big).
+\end{equation}
+To verify the order, integrate one relative rooted gauge with
+phase
+\[
+ T(X,Y,g)=\frac1{2D}\sum_e
+     \norm{(\exp X)_e-(g\cdot\exp Y)_e}_{\rm HS}^2 .
+\]
+At zero its unique minimizing gauge is the identity and the
+gauge Hessian is $D_*^*D_*$. The minimum stays unique and
+smooth by compactness and the implicit function theorem.
+For $w=|X|+|Y|$, the gauge derivative at identity vanishes
+on $X=Y$ and has linear term $\pm D_*^*(X-Y)=0$. Thus it
+is $O(w|X-Y|)$ and so is the displacement of the minimizer.
+Consequently
+\[
+     \min_g T(X,Y,g)=\tfrac12|X-Y|^2+O(w^2|X-Y|^2).
+\]
+For the value at identity, expand the embedding exponential
+through its quadratic term. The first difference is skew
+Hermitian and the quadratic difference is Hermitian, hence
+orthogonal. The remaining difference is $O(w^2|X-Y|)$.
+
+After removing the exponential of the minimum, the gauge
+integral equals
+\[
+ \frac{(2\pi h^2)^{q/2}}{\V_G^{V-1}\sqrt{\det(D_*^*D_*)}}
+                    (1+O(w^2+h^2)).
+\]
+Indeed the determinant of the Hessian in orthonormal coordinates
+has zero first variation in $X,Y$ by invariance. For the
+Laplace error use normal coordinates $h t$ at the minimizer.
+The phase increment divided by $h^2$ has form
+$Q(t)+hP_3(t)+O(h^2|t|^4)$ with a uniformly positive quadratic
+$Q$ and an odd cubic $P_3$. In a small ball in $ht$ the
+exponential differs from $e^{-Q}(1-hP_3)$ by at most
+$Ch^2(|t|^4+|t|^6)e^{-c|t|^2}$ by Taylor's formula. The
+density has no linear term, the cubic integrates to zero
+and the complement is exponentially small. The same estimate
+gives the one-link integral
+$(2\pi h^2)^{d/2}\V_G^{-1}(1+O(h^2))$. Its inverse power
+$3V$ and the two square roots of $J$ cancel the gauge
+constants. Widening the Gaussian absorbs the minimum error,
+proving \eqref{eq:kinetic}.
+
+For the spatial weights write
+\begin{equation}\label{eq:potential}
+ S(\exp X)=W(U)+\tfrac12\langle b,A_U b\rangle+O(|b|^3),
+ \qquad A_0=d_1^*d_1|_{\B},\quad A_U\ge c I .
+\end{equation}
+Translation invariance rules out a linear term in $b$. At
+zero, Fourier transformation gives the positive eigenvalues
+$2\sum_i(1-\cos k_i)$ for $k\ne0$, each momentum contributing
+$2d$ entries. In particular the lower bound is uniform in
+a sufficiently small chart. We need a relative bound even
+near the commuting triples,
+\begin{equation}\label{eq:relative}
+      (1-C|U|^2)W_4(U)\le W(U)\le W_4(U).
+\end{equation}
+For skew Hermitian $X,Y$ the matrix difference
+$e^X e^Y-e^Y e^X$ is the integral on the unit square of
+\[
+            e^{sX}e^{tY}[X,Y]e^{(1-t)Y}e^{(1-s)X}.
+\]
+This follows by differentiating the exponentials twice.
+All integrands have Hilbert--Schmidt norm $\norm{[X,Y]}_{\rm HS}$
+and differ from each other by at most $C(|X|+|Y|)$ times
+that norm. The square of the norm of their mean equals
+their mean square norm minus half the mean squared pairwise
+distance. Apply this to $X=U_i/\sqrt V$, $Y=U_j/\sqrt V$.
+Right multiplying by $e^{-X}e^{-Y}$ gives the plaquette
+minus the identity. Summing over $V$ copies proves
+\eqref{eq:relative}. Smoothness and the quartic vanishing
+also give $|\Delta_U W|\le C|U|^2$.
+
+Rescale $U=\eps u$, $b=h z$ unitarily and extend by zero
+off the chart. Define
+\begin{align*}
+ a(u)&=e^{-W(U)/(2h^2)},&
+ m_U(z)&=e^{-\langle z,A_U z\rangle/4},\\
+ Q_U&=m_U G_1^{(p)}m_U,&
+ D_h&=I-B/\Lambda,\qquad L_h=I-a G_{\sqrt\eps}^{(3d)}a .
+\end{align*}
+By diagonalizing $A_U$,
+\[
+ \norm{Q_U}=\exp\big[-\tfrac12\Tr\operatorname{arcosh}(I+A_U/2)\big]
+                         =\Lambda(1+O(|U|^2)).
+\]
+For curvature $\mu>0$, writing $\cosh\omega=1+\mu/2$,
+the positive Gaussian $e^{-(\sinh\omega)z^2/2}$ has eigenvalue
+$e^{-\omega/2}$ by integration. Strict positivity of the
+kernel makes this the simple top and the expansion follows
+by smoothness and invariance. Let $\Phi$ be the positive
+normalized ground Gaussian of $Q_0$. It is adjoint invariant.
+
+\subsection{Confinement and projection onto the fast ground state}
+
+\begin{lemma}\label{lem:local}
+For a physical vector $f$ in a sufficiently small fixed
+chart write $f(u,z)=g(u)\Phi(z)+r(u,z)$ with $r$ orthogonal
+to $\Phi$ in each fast fiber. Then for some $c,\kappa>0$,
+\begin{align}
+ \langle f,D_h f\rangle&\ge c\int |U||f|^2-Ch\norm f^2 ,
+                                                 \label{eq:first}\\
+ \langle f,D_h f\rangle&\ge\langle g,L_hg\rangle
+                  +\kappa\norm r^2-C\mathcal R(f),\qquad
+ \mathcal R(f)=\int(h^2+|U|^2)|f|^2 .             \label{eq:fast}
+\end{align}
+For invariant $g$ supported in a smaller slow chart,
+cut $g\Phi$ off smoothly in $b$ at a small fixed radius.
+The resulting trial function has squared norm loss
+$O(e^{-c/h^2})\norm g^2$ and its $D_h$ form differs from
+$\langle g,L_hg\rangle$ by at most $C\mathcal R(g\Phi)$.
+\end{lemma}
+
+\begin{proof}
+First use \eqref{eq:kinetic} and \eqref{eq:potential} to
+replace each spatial factor by $a(u)m_U(z)$ and the kinetic
+kernel by the product Gaussian in slow and fast coordinates.
+The error in the transfer form is bounded by
+$C\int(h+|U|^2)|f|^2$. Indeed the spatial error at one end
+is bounded by $Ch |z|^3e^{-c|z|^2}$ since
+$S\ge W+c|b|^2$. In the kinetic error integrate a wider
+Gaussian in the slow variables and a Gaussian in each fast
+variable. Its row integral is $O(h^2+|U|^2)$ since
+$\eps^3=h^2$, and symmetry gives the form estimate.
+The off-diagonal fast factor $m_U G_1^{(p)}m_{U'}$ has norm
+at most $\sqrt{\norm{Q_U}\norm{Q_{U'}}}$ by positivity of
+the convolution. Thus for $g_0(u)=\norm{f(u,\cdot)}_2$,
+\[
+ \langle f,D_h f\rangle\ge
+       \langle g_0,L_hg_0\rangle-C\int(h+|U|^2)|f|^2.
+\]
+
+For any fixed $i$ choose $j\ne i$. In the original $U$
+coordinates, the slow Gaussian is bounded in form by the
+Gaussian convolution in $U_j$ alone, by Fourier
+transformation. For fixed $U_i$ the largest singular value
+of $\ad_{U_i}$ is at least $c|U_i|$ by compactness on the
+unit sphere and the zero Lie algebra center. In a corresponding
+unit direction of $U_j$ with coordinate $y$, the potential
+satisfies $W(U)\ge c|U_i|^2 y^2$ by \eqref{eq:relative}.
+For fixed $U_i$ we may dominate the weighted kernel in
+$U_j$ pointwise by the one with this quadratic potential,
+extending by zero off the chart. The other coordinates have
+contraction norm, and the one-dimensional oscillator formula
+after scaling $y$ by $h$ gives norm at most $1-c'|U_i|$
+for small $|U_i|$. Averaging in $i$ and absorbing the quadratic
+error proves \eqref{eq:first}.
+
+To refine the first replacement, retain the next spatial
+terms. With $P_0$ a homogeneous cubic,
+\[
+ e^{-S/(2h^2)}
+ =a(u)\left[m_0(z)\left(1-\tfrac14\langle z,A'_0[U]z\rangle
+             +h P_0(z)\right)
+             +O\big((h^2+|U|^2)e^{-c|z|^2}\big)\right].
+\]
+Expand first in $hz$, using the uniform quadratic lower bound
+as in the Laplace estimate, and then in $U$. The dependence
+of the cubic on $U$ costs $O(h|U|)$ times a Gaussian.
+Thus $B/\Lambda$ has principal part
+$aG_{\sqrt\eps}^{(3d)}a\otimes (Q_0/\Lambda)$ with corrections
+from inserting the two nonconstant terms in parentheses on
+one end at a time. Remaining terms cost $C\mathcal R(f)$
+in form by the same row estimate. The principal part and
+corrections act on the full fast space with the input extended
+by zero, keeping both slow arguments in the chart.
+
+The corrections vanish between ground factors since the cubic
+is odd and the Gaussian average of the other term is invariant
+and linear in $U$. Applied to $g\Phi$ they have norm bounded
+by $C\mathcal R(g\Phi)^{1/2}$ by Gaussian second moments.
+Their operator norm on $|U|\le r_0$ is $O(h+r_0)$.
+The principal part on the fast complement has norm bounded
+strictly below one by the fixed gap of $Q_0/\Lambda$.
+For small $r_0$, absorb the perpendicular term and use
+Cauchy's inequality for the mixed term, leaving an error
+$C\mathcal R(g\Phi)\le C\mathcal R(f)$. This proves
+\eqref{eq:fast}. The trial estimate follows from the same
+expansion and Gaussian tails.
+\end{proof}
+
+
+\section{Comparison of the low levels}\label{sec:compare}
+
+The same one-coordinate argument proves
+$\HH\ge-\tfrac14\Delta+c|u|$ in form. Retain half the
+kinetic term and for each fixed $u_i$ use the transverse
+oscillator in one coordinate of $u_j$ with frequency a
+constant times $|u_i|$, then average over $i$.
+This gives compact form embedding by local compactness
+and control of the tails. The full Schr\"odinger heat kernel
+is strictly positive by the Brownian bridge formula.
+Thus the full ground state is simple and positive and hence
+adjoint invariant. Its energy is positive by the form bound.
+The invariant space contains infinitely many independent
+radial functions. The change $u=V^{1/6}u'$ gives the volume
+scaling stated after \eqref{eq:model}.
+
+For the physical comparison, $B$ is strictly positive in
+quadratic form. Indeed, the convolution kernel is a positive
+constant times the exponential of a positive multiple of
+the real Euclidean inner product of the matrix entries.
+Its power series tests all tensor moments, and real coordinate
+polynomials are dense on the compact group by separation.
+The same argument applies on the product, and the spatial
+weights are positive. Disjoint central charts give infinitely
+many physical functions in each sector by translating
+radial functions in a chart with the appropriate phases.
+This justifies indexing the positive eigenvalues for every
+$j$.
+
+\subsection{Second moments on spectral subspaces}
+
+The localization of Section~\ref{sec:local} and
+\eqref{eq:first} applied separately in the disjoint charts
+to the top eigenfunction give $D_h\ge-Ch$ globally.
+Indeed fixed invariant cutoffs equal to one in smaller
+tubes lose exponentially little norm and the cross kernels
+are exponentially small. Let $F$ be a unit physical vector
+in a spectral subspace $D_h\le l$ for $l$ below a small
+fixed threshold. Such a threshold ensures $E\le E_*$
+by $\lambda\to\Lambda$. Put $\rho=\max(\eps,l)$, so
+$\norm{D_h F}\le C\rho$. For a smooth fixed invariant chart
+cutoff $0\le\xi\le1$ supported in its interior we claim
+\begin{equation}\label{eq:second}
+             M^2=\int \xi^2 |U|^2 |F|^2 \le C\rho^2 .
+\end{equation}
+Use the physical multiplier
+$\zeta=\xi(\rho^2+|U|^2)^{1/4}$ extended by zero.
+Its Lipschitz constant on the edge space is bounded by
+$C/\sqrt\rho$. Therefore
+\[
+ \big|\langle\zeta F,D_h\zeta F\rangle-
+       \operatorname{Re}\langle\zeta^2F,D_h F\rangle\big|
+                          \le Ch^2/\rho.
+\]
+The kernel identity for the difference inserts
+$(\zeta(x)-\zeta(y))^2/(2\Lambda)$ into the form of $B$,
+whose row second moment is $O(h^2)$ after dropping the
+spatial factors. This uses the unprojected kernel since the
+multiplier preserves gauge invariance. As
+$\norm{\zeta^2 F}\le M+\rho$, \eqref{eq:first} gives
+\[
+            cM^2\le C(\rho+h)(M+\rho)+Ch^2/\rho.
+\]
+Since $h^2=\eps^3\le\rho^3$, this gives \eqref{eq:second}.
+
+For unit $g$ in the spectral space $\eps\HH\le l$,
+\begin{equation}\label{eq:modelsecond}
+                   \int |\eps u|^2|g|^2\le C l^2.
+\end{equation}
+Now $l\ge\eps e_1$ and $\eps\HH\ge c|U|$ with $U=\eps u$.
+Apply this to $\sqrt{w_R}\,g$ for
+$w_R=\min(R,\sqrt{l^2+|U|^2})$, $R>l$. Integration by parts
+gives a localization cost at most $C\eps^3/l$ from the
+gradient of the multiplier. Since $|U|w_R\ge w_R^2-lw_R$,
+the same quadratic inequality bounds $\norm{w_R g}\le Cl$.
+Pass to the limit $R\to\infty$.
+
+\subsection{Smoothing the slow component}
+
+For invariant $g$ supported in the small slow chart put
+$Q g=G_{\sqrt{\eps/2}}^{(3d)}(ag)$. Then
+\begin{align}
+ \norm{Qg}^2&=\norm g^2-\langle g,L_hg\rangle,\nonumber\\
+ \eps\langle Qg,\HH Qg\rangle
+   &\le \langle g,L_hg\rangle+C\int (h^2+|U|^2)|g|^2 .
+                                                     \label{eq:smooth}
+\end{align}
+Write the $L_h$ form as the sum of $\int (1-a^2)|g|^2$
+and the form of $I-G_{\sqrt\eps}^{(3d)}$ on $ag$. The second
+term bounds the scaled kinetic energy of $Qg$ by
+$x e^{-x}\le1-e^{-x}$ for $x=\eps|p'|^2/2$ in Fourier
+variable $p'$. Jensen's inequality bounds the scaled potential
+energy by the integral against $|ag|^2$ of
+\[
+      \eps G_{\sqrt{\eps/2}}^{(3d)}W_4(u)
+             \le\eps W_4(u)+C(|U|^2+h^2).
+\]
+This is the Gaussian expansion of a quartic polynomial.
+With $x=W(U)/h^2$ use \eqref{eq:relative} and the same
+exponential inequality to get
+$\eps W_4(u)a^2\le1-a^2+C|U|^2$. This proves \eqref{eq:smooth}.
+
+For a form-domain vector $g$ supported inside the chart
+we also have
+\begin{equation}\label{eq:trial}
+ \langle g,L_hg\rangle\le
+            \eps\langle g,\HH g\rangle+C\int |U|^2 |g|^2 .
+\end{equation}
+Indeed $1-a^2\le\eps W_4(u)$ and
+$I-G_{\sqrt\eps}^{(3d)}\le-\eps\Delta/2$.
+Use
+$\int|\nabla(ag)|^2=\int a^2|\nabla g|^2-\int a(\Delta a)|g|^2$
+and $-\eps a\Delta_u a\le C|U|^2$, which follows by
+differentiation and the bound on $\Delta_U W$.
+
+\begin{proof}[Proof of Theorem~\ref{th:levels}]
+First suppose $l=a_{\chi,j}$ is below the small threshold.
+Take any unit vector $F$ among linear combinations of the
+first $j$ eigenvectors in that sector. Cut off the identity
+component in a fixed chart by $\xi$ equal to one in an
+inner tube, and multiply by $\sqrt{|Z|^3}$. The resulting
+scaled vector $f$ satisfies
+\[
+   \norm f^2=1+O(e^{-c/h}),\qquad
+   \langle f,D_h f\rangle\le l+O(e^{-c/h}),\qquad
+   \mathcal R(f)\le C\rho^2 .
+\]
+The first two follow by exponential localization, equal
+contributions in the translates and exponentially small
+cross terms. The third follows from \eqref{eq:second}.
+Project as in Lemma~\ref{lem:local} and apply \eqref{eq:smooth}.
+The linear map $F\mapsto Qg$ has invariant image with
+\[
+         \norm{Qg}^2\ge1-C\rho,\qquad
+         \eps\langle Qg,\HH Qg\rangle\le l+C\rho^2.
+\]
+It is injective, hence $b_j\le l+C'\rho^2$ by min--max.
+If $l<\eps$, then $l\ge\eps e_1-C'\eps^2$.
+Thus $\rho\le C l$ in either case and
+$b_j\le a_{\chi,j}+C a_{\chi,j}^2$.
+
+Conversely, suppose $l=b_j$ is sufficiently small and take
+a unit combination $g$ of the first $j$ invariant oscillator
+levels. Cut off by a smooth radial $\eta(U)$ supported in
+the smaller slow chart, equal to one near zero, with
+$0\le\eta\le1$. The squared norm loss is $O(l^2)$ by
+\eqref{eq:modelsecond}, and
+\[
+ \eps\langle\eta g,\HH\eta g\rangle
+   =\eps\operatorname{Re}\langle\eta^2g,\HH g\rangle
+      +\tfrac\eps2\int|\nabla_u\eta|^2|g|^2
+   \le l+C\eps^3 .
+\]
+Apply \eqref{eq:trial} and the fast trial bound of
+Lemma~\ref{lem:local}. Combine the disjoint translates
+with coefficients $\chi(\sigma)/\sqrt{|Z|^3}$ to obtain a
+trial space in sector $\chi$. Its squared norms for such
+inputs are at least $1-Cl^2$ and the $D_h$ forms at most
+$l+Cl^2$ by \eqref{eq:modelsecond} and separation.
+Min--max gives $a_{\chi,j}\le b_j+C b_j^2$.
+If either number is small enough both comparisons apply,
+proving the first estimate in \eqref{eq:levels}. Apply it
+also to the true vacuum and take logarithms to obtain the
+second. The phase comparison in Section~\ref{sec:local}
+gives the stated pairing, in particular at every fixed index.
+\end{proof}
+
+
+\section{Heat trace of the invariant oscillator}\label{sec:heat}
+
+The orthogonal simple ideals split \eqref{eq:model} into a
+sum of operators on separate triples. The adjoint group is
+the direct product of their connected adjoint groups. Indeed
+it is generated by exponentials, and the exponential of an
+element of one ideal acts trivially on the others. The
+invariant projection and heat trace therefore factor, as
+does $|Z|/\V_G=1/\vol(G/Z)$ for the induced metrics.
+It suffices to compute the heat coefficient for one simple
+algebra. The argument below first treats a simple algebra
+different from $\su(2)$.
+
+\subsection{Angular integrals}
+
+For $Y\in\g^3$ put
+\[
+ M(Y)=\sum_{i=1}^3\ad_{Y_i}^*\ad_{Y_i},\qquad
+ A_\delta(Y)=\int_G
+       \exp\left(-\frac{|(\Ad_g-I)Y|^2}{2\delta^2}\right)\dd g .
+\]
+The stabilizer of almost every $Y$ equals $Z$. To see this,
+choose $Y_1$ with centralizer algebra $\mathfrak t$ of
+minimal dimension, a full-measure condition by the minors
+of $\ad_{Y_1}$. This algebra is abelian. For $T\in\mathfrak t$,
+$\ad_T$ preserves $\mathfrak t$ and its orthogonal complement.
+The restriction of $\ad_{Y_1+rT}$ to the complement stays
+invertible for small $r$, so minimality forces
+$\ad_T|_{\mathfrak t}=0$. The commuting skew maps of
+$\mathfrak t$ split the real space into weight planes and
+a fixed subspace. Their nonzero weights separate points of
+$\mathfrak t$ by the zero Lie algebra center. A generic
+$Y_2$ has nonzero projection on every such plane, leaving
+zero common centralizer algebra. The two group stabilizers
+then intersect in a finite group by compactness. For each
+noncentral element of this group the fixed space is proper.
+Almost every $Y_3$ excludes all these elements, proving the
+claim by Fubini. In particular $M(Y)$ is positive definite
+almost everywhere.
+
+For these triples one has
+\begin{align}
+ \delta^{-d} A_\delta(Y)
+    &\longrightarrow
+     \frac{|Z|(2\pi)^{d/2}}{\V_G\sqrt{\det M(Y)}} ,\nonumber\\
+ \delta^{-d} A_\delta(Y)
+    &\le \frac{C}{\sqrt{\det M(Y)}} .                \label{eq:angular}
+\end{align}
+The first relation follows by normal coordinates at each
+central element, where the displacement has squared norm
+with quadratic part $\langle T,M(Y)T\rangle$. For the
+second, cover the group by finitely many compact patches
+of small diameter. On each choose a minimizer $g_0$ of the
+displacement there. With $g_0^{-1}g=\exp T$ one has
+\[
+ 2|(\Ad_g-I)Y|\ge|(\Ad_{g_0^{-1}g}-I)Y|
+            \ge c|\ad_T Y|.
+\]
+The last inequality follows from the power series in the
+small skew operator $\ad_T$, uniformly in $Y$.
+Integrate the resulting Gaussian in $T$ to obtain the bound.
+It is integrable after inserting the potential weight since
+\begin{equation}\label{eq:four}
+       \int_{\g^3}\frac{e^{-W_4(Y)}}{\sqrt{\det M(Y)}}\,\dd Y
+                 =\frac{V^{d/2}M_\g}{(2\pi)^{d/2}}<\infty.
+\end{equation}
+To verify this, put $Y_i=V^{1/4}Y'_i$ and integrate out
+the fourth Lie algebra variable in $M_\g$ by a Gaussian.
+Finiteness here uses \cite[Lemma 2.1]{torons} for the indicated
+simple algebras.
+
+\subsection{The rotated heat kernel}
+
+Let $k_t$ be the full kernel of $e^{-t\HH}$ before projection
+and $p_t=G_{\sqrt t}^{(3d)}$. The invariant heat trace is
+\[
+             \int_{\g^3}\int_G k_t(X,\Ad_g X)\,\dd g\,\dd X .
+\]
+This holds even as an extended nonnegative integral by
+computing the squared Hilbert--Schmidt norm of the averaged
+half-time kernel, using invariance and the semigroup identity.
+
+Use the Brownian bridge formula for the continuous
+nonnegative potential $W_4$. Equivalently it follows first
+for bounded truncations and then by monotone form convergence.
+Jensen's inequality along the bridge bounds the trace above
+by the same integral with $k_t(X,\Ad_g X)$ replaced by
+$p_t(X-\Ad_g X)e^{-tW_4(X)}$. In detail, after Jensen at
+a fractional time $r\in(0,1)$ the density at $Y$ carries
+the two free factors
+$p_{rt}(X-Y)p_{(1-r)t}(Y-\Ad_g X)$.
+Integration in $X$ gives $p_t(Y-\Ad_g Y)$ by orthogonality.
+The result is independent of $r$.
+
+Set $\delta=t^{3/4}$. Upon scaling $X=t^{-1/4}Y$ the
+upper bound becomes
+\[
+       (2\pi)^{-3d/2}t^{-9d/4}
+       \int_{\g^3}e^{-W_4(Y)} A_\delta(Y)\,\dd Y.
+\]
+Equations \eqref{eq:angular} and \eqref{eq:four} give the
+desired upper limit after multiplication by $t^{3d/2}$.
+For the lower limit use the exact bridge expression on
+disjoint fixed neighborhoods of $z_0\in Z$ and put
+$g=z_0\exp(\delta T)$. The scaled bridge at fractional time
+$r$ is
+\[
+          (1-r)Y+r\,\Ad_{\exp(\delta T)}Y+\delta b_r ,
+\]
+where $b_r$ is a standard unit Brownian bridge. At fixed
+$Y,T$ this converges uniformly in $r$ almost surely to $Y$.
+By homogeneity the exponent of the potential is minus the
+time average of $W_4$ on this scaled bridge. The expectation
+of its exponential tends to $e^{-W_4(Y)}$ by bounded
+convergence. The free exponential tends to
+$e^{-\langle T,M(Y)T\rangle/2}$ and the Haar density divided
+by $\delta^d$ tends to $1/\V_G$. Fatou's lemma now gives
+the matching lower bound after integration in $T$.
+We have proved the coefficient
+$|Z|V^{d/2}M_\g/(\V_G(2\pi)^{3d/2})$.
+
+\subsection{Rank one and products}
+
+For $\su(2)$ use the invariant heat asymptotic of
+\cite[Theorem 1.2]{windowlaw}. Its oscillator employs
+$c=2$. Changing the bracket constant to $c>0$ scales the
+levels by $(c/2)^{2/3}$ by dilation. Thus the coefficient of
+$t^{-9/2}\log(1/t)$ is
+\[
+      (2/c)^3\,\frac{3 V^{3/2}}{128\sqrt{2\pi}}
+                =\frac{3 |Z| V^{3/2}M_\g}{\V_G(2\pi)^{9/2}} .
+\]
+The equality uses the simply connected cover with Riemannian
+volume $2\pi^2(2/c)^3$ and center of order two. The subsequent
+quotient does not change the volume of the adjoint group.
+The rank-one oscillator formula holds for arbitrary $V>0$
+by dilation from any fixed cube. Multiplying the factors
+and restoring the shift by $e_1$ proves \eqref{eq:modeltrace}.
+
+\subsection{Counting with a moving endpoint}
+
+For completeness, as $x\to\infty$ the measures
+\[
+         \frac{\sum_j\delta_{e_j/x}}{x^\nu(\log x)^s}
+\]
+converge on bounded intervals to the measure with density
+$C_{G,V}y^{\nu-1}/\Gamma(\nu)$ on $y>0$. Indeed, weight
+by $e^{-y}$ and push forward by $y\mapsto e^{-y}$ to
+$[0,1]$. The nonnegative integer moments converge by
+\eqref{eq:modeltrace}, including the mass, to the moments
+given by this density with the same weight and pushforward.
+Polynomial approximation gives weak convergence, and the
+weight can be undone on bounded intervals since the limit
+has no atoms. At the endpoint $1$ this yields the leading
+model count $C_{G,V}x^\nu(\log x)^s/\Gamma(1+\nu)$.
+
+For $E\to0$ with $\eps=o(E)$, any level with $E_{\chi,j}\le E$
+has $a_{\chi,j}=O(E+\eps)$ by the vacuum estimate and the
+definition of the energy. Thus $b_j=O(E)$ there. For each
+fixed $0<\eta<1$ the set of indices with $b_j\le(1-\eta)E$
+lies within the Wilson count and the latter lies in the set
+with $b_j\le(1+\eta)E$ eventually by \eqref{eq:levels}.
+Use the model count and let $\eta$ decrease to zero to
+obtain \eqref{eq:count}.
+
+
+\section{Uniformity in the transfer power}\label{sec:periods}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:thermal}]
+Set $y_j=\eps(e_j-e_1)$ and
+$\widetilde E_j=E_{\chi,j}-E_{\chi,1}$. The two first
+terms are zero. For $j\ge2$ we have $y_j\ge c b_j$ by
+$e_2>e_1$. Whenever $\min(y_j,\widetilde E_j)$ is at most
+a sufficiently small fixed threshold $\delta_0>0$,
+\eqref{eq:levels} gives
+\[
+      |\widetilde E_j-y_j|\le C y_j^2,\qquad
+                       \widetilde E_j\ge y_j/2 .
+\]
+Indeed $b_j=y_j+\eps e_1$ and
+$a_{\chi,j}=1-(1-a_{\chi,1})e^{-\widetilde E_j}$, so either
+small quantity suffices to enter the comparison range.
+By the mean value theorem,
+\[
+          |e^{-n\widetilde E_j}-e^{-ny_j}|
+                   \le C n y_j^2 e^{-ny_j/2}
+                   \le (C'/n)e^{-ny_j/4}.
+\]
+The sum of these errors is at most $C H(n\eps)/n$, since
+$H(t/4)/H(t)$ is bounded on the whole positive ray by
+\eqref{eq:modeltrace}, continuity and $H(t)\to1$ at infinity.
+
+For the other indices both energies exceed $\delta_0$.
+We use the sector moment at fixed integer $n\ge3$ from
+\cite[Sections 5 and 6]{torons},
+\begin{equation}\label{eq:moment}
+       \sum_j e^{-nE_{\chi,j}}
+         \sim\frac{|Z|M_\g V^{d/2}}{\V_G(2\pi)^{3d/2}}\,
+                  \beta^{d/2}(\log\beta)^s n^{-\nu}R_L(n).
+\end{equation}
+The factor $|Z|$ remains after dividing the full leading
+coefficient by $|Z|^3$ through character projection.
+Applying \eqref{eq:moment} at $n=3$, using $E_{\chi,1}\to0$
+and using \eqref{eq:modeltrace} for the model gives
+\[
+ \sum_{\min(y_j,\widetilde E_j)>\delta_0}
+      \left(e^{-n\widetilde E_j}+e^{-ny_j}\right)
+      \le C e^{-(n-3)\delta_0}\eps^{-\nu}(1+\log(1/\eps))^s .
+\]
+Since $H(t)\ge c\,t^{-\nu}(1+\log_+(1/t))^s$ for all $t>0$,
+division by $H(n\eps)$ bounds this tail by
+$C e^{-(n-3)\delta_0}n^\nu(1+\log n)^s\le C'/n$.
+This proves \eqref{eq:rate}.
+
+For real $n\ge3$ the same moment limit holds. Indeed
+\cite[Sections 5 and 6]{torons} proves weak convergence of
+the scaled energy measures weighted by $e^{-3E}$ and pushed
+forward by $q=e^{-E}$ to $[0,1]$. The test function
+$q^{n-3}$ is continuous, interpreted as the constant one
+at $n=3$. Integrating the limiting density, a sum of
+translated gamma powers before weighting, gives the same
+right hand side of \eqref{eq:moment} by the geometric
+series for $R_L(n)$. The convergence of the traces divided
+by $\beta^{d/2}(\log\beta)^s$ is uniform on each compact
+interval in $[3,\infty)$ by monotonicity in $n$ and
+continuity of the limit, using a finite mesh.
+
+Finally $\eps^{-\nu}=\beta^{d/2}$ and
+$3\log(1/\eps)=\log\beta$. Thus \eqref{eq:modeltrace}
+and \eqref{eq:moment} prove convergence of the quotient
+in \eqref{eq:uniform} to one locally uniformly in $n$.
+Since $R_L(n)=1+O(e^{-cn})$ as $n\to\infty$ on this fixed
+lattice, \eqref{eq:rate} treats all larger $n$ uniformly.
+There are only finitely many characters.
+\end{proof}
+
+\subsection{Interpretation and checks}
+
+For $n\eps\to t\in(0,\infty)$ the sector trace tends to
+$H(t)$, using the exponential pairing for the sector
+ground. For $n\eps\to\infty$ the trace divided by its
+sector ground term tends to one, even when the ground
+term itself tends to zero. At fixed $n$, the factor $R_L(n)$
+records the transverse nonzero momenta. The approximation
+uses the exact sector minima at arbitrarily long times.
+A logarithmic asymptotic for a nonzero splitting alone
+would leave its prefactor undetermined.
+
+The script in \path{checks/semisimple/} checks finite matrix
+identities and normalization factors used in the argument.
+It does not test the limiting spectral assertions. All
+chart sizes, confinement constants and errors can depend
+on the periods, the group and its matrix realization.
+A continuum construction and a positive continuum mass
+gap remain open here.
+
+\begin{thebibliography}{9}
+\bibitem{instanton}
+\emph{An electric flux tunnelling exponent on a fixed Wilson lattice},
+companion draft, \path{papers/instanton.pdf}.
+\bibitem{torons}
+\emph{A weak-coupling counting law for the Wilson transfer spectrum
+on a fixed torus}, companion draft, \path{papers/torons.pdf}.
+\bibitem{tunnel}
+\emph{Tunnelling and the first Wilson energy levels on a fixed
+spatial lattice}, companion draft, \path{papers/tunnel.pdf}.
+\bibitem{windowlaw}
+\emph{Individual energy errors and an exact counting law in a
+shrinking Wilson window}, companion draft, \path{papers/windowlaw.pdf}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,703 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lgen}{\mathcal L}
+\newcommand{\ex}[1]{\langle #1\rangle}
+\newcommand{\HS}{\mathcal S_2}
+\numberwithin{equation}{section}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Cen}{\Gamma}
+\begin{document}
+
+
+\notetitle{Electric flux energies and a random walk on the center}{A walk on the center}
+
+\begin{abstract}
+For a fixed Wilson lattice and a compact connected group with
+simple Lie algebra, we propose that the entire lowest band
+at sufficiently weak coupling is exactly the spectrum of a
+symmetric continuous-time random walk on three copies of
+the center, with strictly positive rates for every nonidentity
+displacement. The logarithm of each rate has a limit given
+by a path problem on three copies of a maximal torus.
+Strict subadditivity follows by overlapping two paths and
+averaging over the Weyl group. For the defining representation
+of $\mathrm{SU}(N)$ on a cube, a nearest-neighbor walk gives
+every ratio in the band up to exponentially small errors.
+All estimates allow dependence on the spatial lattice.
+\end{abstract}
+
+\section{Statement}\label{sec:result}
+
+Use the Wilson transfer, normalizations and notation of
+\cite{instanton}. In particular $G\subset U(D)$ is compact,
+connected and semisimple, with center $Z$, and $h=\beta^{-1/2}$.
+Take $\Cen=Z^3$ with $b=|\Cen|>1$, and denote a seam shift by
+$T_\sigma$, $\sigma\in\Cen$. Spatial periods $L_i\ge3$ are
+fixed and $V=L_1L_2L_3$. On product Haar space let $K$ be the
+site-gauge projected transfer and put $A=K/\norm K$.
+In sector $f(T_\sigma x)=\chi(\sigma) f(x)$ let
+$E_\chi=E_{\chi,1}$ be minus the log of the largest
+eigenvalue of $A$. Thus $E_1=0$. Define real numbers by
+\begin{equation}\label{eq:rates}
+ r_\sigma=-\frac1b\sum_{\chi\in\widehat\Cen}
+            \overline{\chi(\sigma)} E_\chi,\qquad \sigma\ne1 .
+\end{equation}
+Reality and $r_{\sigma^{-1}}=r_\sigma$ follow by complex
+conjugation. Whether all of these numbers are positive
+is a separate question. Exponential estimates for individual
+energies can lose the answer through cancellation in
+\eqref{eq:rates}.
+
+Let $T$ be a maximal torus and $\W$ its Weyl group. On $T^3$
+give velocities $u$ squared norm
+\[
+ |u|_*^2=V\sum_i |u_i|^2/L_i^2,\qquad
+ |X|^2=-\operatorname{Re}\Tr(X^2)/D .
+\]
+Let $W$ be the excess oscillator energy of \cite{instanton}.
+On a triple $a\in T^3$ this is
+\[
+ W(a)=\sum_{\alpha\text{ a root}}D_L
+         \big(\arg\alpha(a_1),\arg\alpha(a_2),\arg\alpha(a_3)\big),
+\]
+using roots as circle-valued characters. Here
+$D_L(q)=\sum_k[\omega(k+q/L)-\omega(k)]$ with $k$ on the
+spatial momentum grid, componentwise division, and
+$\omega(k)=\operatorname{arcosh}(1+\sum_i(1-\cos k_i))$.
+The zeros of $W$ are precisely $\Cen$.
+Define
+\begin{equation}\label{eq:distance}
+ d(\sigma)=\inf_{a:1\to\sigma}
+           \int\sqrt{2W(a(t))}\,|\dot a(t)|_*\,\dd t ,
+\end{equation}
+over piecewise smooth paths in $T^3$. Central translations
+preserve this metric. In particular $d(1)=0$,
+$d(\sigma)>0$ for $\sigma\ne1$, and
+$d(\sigma\tau)\le d(\sigma)+d(\tau)$.
+
+\begin{theorem}\label{th:walk}
+If the Lie algebra of $G$ is simple, then for all sufficiently
+small $h$ and every $\sigma\ne1$,
+\begin{equation}\label{eq:main}
+       r_\sigma>0,\qquad
+       \lim_{h\downarrow0}-h\log r_\sigma=d(\sigma).
+\end{equation}
+The same assertion for any semisimple $G$ holds at every
+$\sigma\ne1$ with $d(\sigma)<d(u)+d(v)$ whenever
+$uv=\sigma$ and $u,v\ne1$.
+\end{theorem}
+
+Fourier inversion, with the constant fixed by $E_1=0$, gives
+\begin{equation}\label{eq:lap}
+ E_\chi=\sum_{\sigma\ne1} r_\sigma(1-\operatorname{Re}\chi(\sigma)).
+\end{equation}
+Thus in the simple case the positive operator
+$Lf(x)=\sum_{\sigma\ne1} r_\sigma[f(x)-f(x\sigma)]$
+on the finite set $\Cen$ has precisely these eigenvalues.
+By \cite[Theorem 1.1]{instanton} these are the lowest $b$
+levels including the vacuum. This identification concerns
+the energy spectrum. It does not assert that observing
+center labels in the full field process gives a Markov chain.
+
+\begin{corollary}\label{cor:cube}
+In the defining representation of $\mathrm{SU}(N)$ on a
+cube, identify $\chi$ with $k\in(\Z/N\Z)^3$ by
+$\chi(z_{p_1},z_{p_2},z_{p_3})=e^{2\pi\ii k\cdot p/N}$
+where $z_p=e^{2\pi\ii p/N}I$. Write $E_*=E_{(1,0,0)}$.
+For some $c>0$,
+\begin{equation}\label{eq:ratio}
+ \frac{E_k}{E_*}
+    =\frac{\sum_i\sin^2(\pi k_i/N)}{\sin^2(\pi/N)}
+                           +O(e^{-c/h}).
+\end{equation}
+In particular for $N=2$ the three nonzero groups are in
+ratios $1:2:3$ in the limit, with multiplicities $3,3,1$.
+\end{corollary}
+
+\section{The geometry of flat paths}\label{sec:geometry}
+
+The infimum in \eqref{eq:distance} also equals the infimum
+over finite durations of the action
+\begin{equation}\label{eq:action}
+                  \int [W(a)+|\dot a|_*^2/2]\,\dd t .
+\end{equation}
+One inequality is arithmetic--geometric mean. For the other
+approximate a path by piecewise geodesics, traverse them
+at speed $\sqrt{2(W+\delta)}$ and let $\delta\downarrow0$.
+The cost per unit length is bounded by
+$\sqrt{2(W+\delta)}$. One can also approximate this speed
+by positive piecewise constant speeds. Polygonal
+approximation works for rectifiable paths as well, by
+uniform continuity of the weight and using chords of short arcs.
+
+\subsection{A distance in link space}
+
+Write $\cX=G^{3V}$ for link space, $\cF$ for the zero set
+of the spatial plaquette action, and $\cO_\sigma$ for the
+gauge orbit with flat central holonomies $\sigma$.
+Use the product link metric. We claim that
+\begin{equation}\label{eq:ambient}
+ d(\sigma)=\inf_{\xi:\cO_1\to\cO_\sigma,\ \xi\subset\cF}
+       \int \sqrt{2W(\xi)}\,|\dot\xi|\,\dd t
+\end{equation}
+for absolutely continuous paths, equivalently for rectifiable
+curves evaluated in arclength parametrization. Here $W$ on $\cF$ is the continuous
+function in \cite[Section 2]{instanton}, defined by joint
+adjoint eigenangles even on nontoral triples.
+
+For the easy direction lift the three torus paths starting
+at identity to their Lie algebra, writing $a_i=\exp X_i$.
+Use the constant links $\exp(X_i/L_i)$ in direction $i$.
+These configurations are flat with the correct holonomies
+and speed $|\dot a|_*$. This also realizes
+\eqref{eq:action} in link space.
+
+For the converse use arclength parametrization. The three
+based holonomies stay in the identity component of the space
+of commuting triples. They therefore lie at each parameter
+in some common maximal torus by \cite[Lemma 4.2]{baird}.
+Two such triples in $T^3$ are conjugate exactly when
+related by one simultaneous Weyl transformation. Indeed
+the two maximal tori containing the target triple are
+conjugate inside the identity component of its centralizer.
+The classification of flat fields by based holonomies now
+identifies this part of the gauge quotient with
+$T^3/\W$. The identification is a homeomorphism by
+compactness, using seam representatives for continuity.
+
+Here is the local metric detail at a possibly singular orbit.
+Give $T^3/\W$ the quotient of $|\cdot|_*$ and denote the
+projection of $\xi$ by $a^\circ$. Fix a parameter $s$.
+Choose a representative $a$ of $a^\circ(s)$ and one for
+$a^\circ(t)$ nearest to $a$ when $t$ is close to $s$.
+The latter can be written $a\exp Y$ with $Y$ small. Choose
+logarithms $X_i$ for $a_i$ and use the constant links from
+$X_i$ and $X_i+Y_i$. The intervening straight path is a
+link geodesic normal to the gauge orbit at its start.
+Indeed the constant velocities $Y_i/L_i$ commute with
+the corresponding links, so pairing with a site gauge
+derivative gives a telescoping sum. The orbit is a compact
+embedded submanifold. Its normal tube shows that the
+distance of the second configuration to this orbit is
+exactly $|Y|_*$ for $Y$ sufficiently small at the fixed
+base point. Consequently
+\[
+ \operatorname{dist}_*(a^\circ(t),a^\circ(s))
+   \le \operatorname{dist}_{\cX}(\xi(t),\xi(s))
+       \quad\text{for $t$ sufficiently close to $s$}.
+\]
+No uniform tube radius over different base orbits is needed.
+For a unit-speed bound on $\xi$ this implies a global
+unit Lipschitz bound on the quotient curve. For example,
+apply the upper right derivative bound to distance from
+any fixed earlier point of the curve. Partition the
+parameter interval into short pieces and join consecutive
+orbits in $T^3$ by shortest segments, choosing successive
+lifts by Weyl transformations. Central endpoints are fixed
+by $\W$. The length bound on each piece and uniform
+continuity of $\sqrt{2W}$ bound the limiting upper weighted
+length by that of $\xi$. This proves \eqref{eq:ambient}.
+
+One useful comparison, using the single-axis distances of
+\cite[Eq.~(1.2)]{instanton}, is
+\begin{equation}\label{eq:axes}
+              d(\sigma)\ge
+       \left(\sum_i d_i(1,\sigma_i)^2\right)^{1/2}.
+\end{equation}
+Indeed $W\ge W_i$ on each projection, and the integral of
+a Euclidean norm dominates the norm of the integrals.
+For just one nonidentity coordinate there is equality by
+the one-direction flat lift in \cite[Section 5]{instanton}
+and \eqref{eq:ambient}.
+
+\subsection{Strict subadditivity}\label{sec:strict}
+
+Assume the Lie algebra simple. On $T^3$ one has an absolutely
+convergent expansion
+\begin{equation}\label{eq:fourierW}
+ W(a)=\sum_{m\in\Z^3\setminus\{0\}} c_m
+       \sum_\alpha [1-\operatorname{Re}\alpha(a^m)],
+ \qquad c_m>0,\quad a^m=\prod_i a_i^{m_i}.
+\end{equation}
+Indeed the subordinate heat integral of
+\cite[Section 2]{instanton} expresses the scalar $D_L$
+as an integral of differences between the untwisted and
+twisted products of three circle heat sums. At positive heat time the
+product as a function of the twist has positive Fourier
+coefficients at every integer triple by the exponential
+series. Subtract its value at the twist from its value at zero. Pair opposite indices and
+integrate nonnegative terms. Averaging $D_L$ itself over
+the three angles gives $\sum_m c_m<\infty$.
+
+Take the uniform average over $w\in\W$. The kinetic cross
+term in \eqref{eq:action} for $a(wb')$ averages to zero,
+where $a,b'$ denote torus paths. This uses the absence
+of invariant vectors in the reflection representation.
+For the potential one obtains
+\begin{align}
+ J(a,b')&:=W(a)+W(b')-\mathbb E_w W(a(wb'))\nonumber\\
+ &=\sum_{m,\alpha} c_m(1-\operatorname{Re}\alpha(a^m))
+    \mathbb E_w [1-\operatorname{Re}\alpha(w((b')^m))]
+       \ \ge0 . \label{eq:overlap}
+\end{align}
+The imaginary part of the averaged character vanishes by
+reflection in $\alpha$. This identity is pointwise and $J$
+is continuous.
+
+There is strict positivity whenever both triples have small
+nonzero distance to identity. Write $a=\exp X$, $b'=\exp Y$.
+One can choose $m$ among the three coordinate vectors and
+their pairwise sums so that both $\sum m_i X_i$ and
+$\sum m_i Y_i$ are nonzero. Indeed if no single coordinate
+works, choose one from each of the disjoint supports.
+Pick a root nonzero on the first sum. Its Weyl orbit spans
+the dual Cartan space by irreducibility, so some transform
+is nonzero on the second. For small logarithms these
+nonzero values cannot wrap around a period. This gives a
+strictly positive term of \eqref{eq:overlap}.
+
+Fix nonidentity endpoints $u,v$. Choose paths with actions
+within $\delta\le1$ of $d(u),d(v)$, respectively, extending
+them by constant endpoints at zero extra cost. Align the
+times at which they first have a small fixed distance
+$\rho$ from identity, smaller than half the distance to
+any other center. The bounded kinetic integrals give a
+common $1/2$-H\"older bound. On an interval of length
+bounded below independently of $\delta$ both paths
+therefore stay between $\rho/2$ and $2\rho$. There $J$
+has a positive lower bound by compactness for $\rho$
+small. A Weyl transformation thus gives a product path
+to $uv$ with cost at most $d(u)+d(v)+2\delta-c(u,v)$,
+where $c(u,v)>0$ is independent of $\delta$. Letting
+$\delta$ go to zero proves
+\begin{equation}\label{eq:strict}
+                 d(uv)<d(u)+d(v)\quad(u,v\ne1).
+\end{equation}
+
+
+\section{Weighted estimates for excursions}\label{sec:excursions}
+
+The operator estimate we need is a consequence of the
+fixed-block bound in \cite[Section 3]{instanton}. First
+we explain how to use the full distance in that bound.
+
+\begin{lemma}\label{lem:smooth}
+For every $\eps>0$ there is a smooth gauge invariant real
+function $\phi$ on link space, constant with value $a_\sigma$
+near each $\cO_\sigma$, such that
+\begin{align}
+ |a_\sigma-d(\sigma)|&<\eps,\nonumber\\
+ |\nabla\phi|^2/2&\le(1-\eta)W\quad\text{on }\cF
+                 \quad\text{for some }\eta>0.
+ \label{eq:gradient}
+\end{align}
+\end{lemma}
+\begin{proof}
+Extend $w=\sqrt{2W}$ from $\cF$ continuously and
+nonnegatively to $\cX$ by the extension theorem for closed
+subsets of a compact metric space. Average the extension
+over the compact gauge group to obtain $\tilde w$. For
+$M\ge1$ let
+\[
+    w_M=\tilde w+M\operatorname{dist}(\,\cdot\,,\cF)
+\]
+and use the weighted length distance $\phi_M$ from $\cO_1$
+in $\cX$. This function is gauge invariant, Lipschitz and
+has $|\nabla\phi_M|\le w_M$ almost everywhere, by using
+short geodesics. Its values on $\cO_\sigma$ increase to
+$d(\sigma)$.
+
+Here are details of the last assertion. The upper bound
+follows from \eqref{eq:ambient}. Fix a small radius
+$\rho$ and use disjoint closed $\rho$-neighborhoods of
+all central orbits. Outside their interiors $w_1$ has a
+positive minimum. Take paths for $M$ tending to infinity
+with weighted costs within $1/M$ of the infima.
+Retain each passage from last exit from one neighborhood
+to first entrance into a different one, stopping upon
+reaching the target neighborhood. Erase loops in the
+resulting finite list of labels, retaining the original
+connecting arcs for the remaining successive pairs.
+Finiteness before erasure follows from positive separation
+and the lower bound for $w_1$. At most $b-1$ arcs remain.
+Their ordinary lengths are bounded for this $\rho$.
+Pass to a subsequence with fixed labels and uniformly
+converging constant-speed arcs. The limits lie in $\cF$.
+Indeed the integral of distance to $\cF$ against ordinary
+length is $O(1/M)$ and each arc has length bounded below.
+Lower semicontinuity of the $\tilde w$-weighted lengths
+follows by lower sums with chord distances. The limiting
+arcs give paths between flat endpoints in the respective
+closed neighborhoods.
+
+To connect these arcs in $\cF$, a flat field sufficiently
+close to $\cO_\tau$ has based holonomies close to $\tau$.
+After factoring out $\tau$ they have commuting small
+logarithms. This follows from equivariance and local
+injectivity of the exponential, first commuting each
+logarithm with the other elements, then with their
+logarithms. Contract these simultaneously in seam form.
+A fixed gauge transformation can be applied to the whole
+arc to match its starting field. Thus each endpoint can be
+joined to its central orbit with cost $o_{\rho\downarrow0}(1)$
+uniformly. Each orbit is connected and costs zero to traverse.
+There are boundedly many joins. Equation \eqref{eq:ambient}
+and then $\rho\downarrow0$ give the claimed convergence.
+
+Choose $M$ large. Compose $\phi_M$ with a smooth function
+of slope in $[0,1]$ flat near the finitely many central
+values and uniformly close to the identity on its range.
+For example integrate a cutoff of the complement of short
+intervals. Multiply by a factor slightly below one.
+Smooth on the product group by convolution with a smooth
+approximate identity supported in a sufficiently small
+ball and average over gauges. Smaller neighborhoods of
+the central orbits retain exact constancy. Elsewhere on
+$\cF$ the weight is bounded away from zero, so uniform
+continuity of $w_M$ and the averaging of gradients by
+isometries give \eqref{eq:gradient}. All errors at the
+central values can be taken smaller than the prescribed
+tolerance.
+\end{proof}
+
+Choose small disjoint open gauge invariant neighborhoods of
+$\cO_\sigma$ which are translates of one another and on
+which all the finitely many seam translates of the function
+from Lemma~\ref{lem:smooth} are constant.
+Write $P_\sigma$ for multiplication by
+their indicators and $Q=I-\sum P_\sigma$. For ease of
+trace norm estimates use two original steps at once,
+$B=A^2$. An excursion kernel from $u$ to $v$ in $\ell$
+such steps without an intermediate visit to any of these
+neighborhoods is
+\[
+ C_{uv}(1)=P_u B P_v,\qquad
+ C_{uv}(\ell)=P_u B Q(Q B Q)^{\ell-2} Q B P_v\quad(\ell\ge2).
+\]
+For constants depending on $\eps$ we have for all small $h$
+\begin{equation}\label{eq:exc}
+ \norm{C_{uv}(\ell)}_1
+ \le C h^{-C}\exp[-(d(u^{-1}v)-2\eps)/h]\quad(u\ne v).
+\end{equation}
+The subscript denotes trace norm. Also
+$\norm{(QBQ)^j}\le C e^{-c j}$ for all $j\ge1$.
+
+Indeed, set $\Phi(x)=\phi(T_{u^{-1}}x)$ and conjugate $A,B$
+to give $A_\Phi=e^{-\Phi/h}Ae^{\Phi/h}$ and
+$B_\Phi=A_\Phi^2$. The kernel is positive pointwise.
+The one-step Gaussian bound and Lipschitz property give
+$\norm{A_\Phi}_{\HS}\le C h^{-C}$ in Hilbert--Schmidt norm.
+One may first apply the bound to the unprojected kernel
+since the gauge projection commutes with the weight and
+has norm one. In particular $\norm{B_\Phi}_1\le C h^{-C}$.
+The fixed-block row estimate of \cite[Section 3]{instanton}
+for both signs gives $\norm{B_\Phi^j}\le C_j$ for each
+fixed $j$ by the Schur test. It also gives
+\[
+       \norm{Q B_\Phi^m Q}\le 1/2
+\]
+for a sufficiently large fixed $m$ and then all sufficiently
+small $h$. In fact $W$ is bounded below by a positive
+constant on the flat part of the closed complement,
+and the factor $2^{\dim(\cX)/2}$ in the row bound is
+independent of $m$. The gauge projection can be dropped
+for these bounds as it commutes with all weights and cuts.
+Pointwise kernel domination bounds the norm of
+$(Q B_\Phi Q)^m$ by the same number. Dividing into blocks
+gives exponential decay in $j$ for these killed powers,
+also with $\Phi=0$. The conjugated excursions now have
+trace norm at most $C h^{-C}$ independently of $\ell$.
+The conjugated excursion is
+$e^{(a_{u^{-1}v}-a_1)/h}C_{uv}(\ell)$ by the constant
+endpoint values, proving \eqref{eq:exc}.
+
+
+\section{The trace with a center twist}\label{sec:trace}
+
+Choose the integer
+\[
+ n=\left\lceil h^{-2}\left(1+1/\min_\chi E_{\chi,2}\right)
+                \right\rceil .
+\]
+By \cite[Theorem 1.1]{instanton}, $h\log n\to0$.
+Equivalently one may use any $n\ge h^{-2}$ with
+$h\log n\to0$ and $n\min_\chi E_{\chi,2}\ge h^{-2}$.
+For example the power scale of \cite{semi} allows
+$n=\lceil h^{-3}\rceil$. Define
+\[
+ H_\sigma=\int B^n(x,T_\sigma x)\,\dd x
+   =\sum_\chi\overline{\chi(\sigma)} e^{-2n E_\chi}
+                            + O(e^{-c/h^2}) .
+\]
+This follows by taking the trace against $f\mapsto
+f\circ T_{\sigma^{-1}}$. The kernel pairing of the two
+Hilbert--Schmidt factors $A^n$ gives the diagonal integral
+by Fubini. The contribution from all but
+one level per sector is at most
+$\Tr(B)\exp[-2(n-1)\min_\chi E_{\chi,2}]$, with $\Tr(B)$
+polynomially bounded as above. We show, for semisimple $G$,
+\begin{equation}\label{eq:twist}
+       \lim_{h\downarrow0}-h\log H_\sigma=d(\sigma).
+\end{equation}
+
+\paragraph{Lower bound on the integral.}
+Take a finite-duration flat path with
+action at most $d(\sigma)+\eps$ as in
+Section~\ref{sec:geometry}. The fixed-block transport and
+endpoint argument in \cite[Sections 3 and 5]{instanton}
+give, for some $q=O(1/h)$,
+\[
+     A^q(x,y)\ge e^{-(d(\sigma)+3\eps)/h}
+       \quad\text{on } U_1\times T_\sigma U_1 .
+\]
+Here $U_1$ is the small central holonomy window with
+spatial action at most $Hh^2$ of that argument. Choose $H$
+large, then the fixed window small. Although the single-axis
+path suffices there, the bound uses only the given flat
+path, the small-logarithm contractions at its endpoints
+and independent gauge averages. In particular the
+construction applies also to several simultaneous twists.
+
+Split $A^{2n}=A^q A^{2n-q}$ and restrict the first factor to
+this endpoint pair. The remaining integral is
+\[
+ \langle {\bf1}_{T_\sigma U_1},A^{2n-q}{\bf1}_{T_\sigma U_1}\rangle
+ \ \ge\ \left(\int_{T_\sigma U_1}\psi\,\dd x\right)^2
+ \ \ge\ c h^C
+\]
+where $\psi$ is the normalized positive vacuum. Indeed $A$
+is positive semidefinite, the window carries vacuum mass
+bounded below, and $\norm{\psi}_\infty\le C h^{-C}$ by
+\cite[Section 5]{instanton}. This gives the required
+upper bound on the logarithmic cost.
+
+\paragraph{Upper bound on the integral.}
+For $\sigma=1$ the spectral expansion already gives
+$H_1\to b$. Suppose $\sigma\ne1$.
+Use the nonnegative path integral with $n$ steps of $B$,
+from $x$ to $T_\sigma x$. Paths never visiting any of the
+chosen neighborhoods contribute at most
+$\norm{QBQ}_1\norm{(QBQ)^{n-1}}=O(h^{-C}e^{-c n})$.
+For paths with a visit we can require the starting point
+in a neighborhood and pay a factor $n$. Indeed rotate the
+path at the visit, translating the wrapped part by
+$T_\sigma$. This preserves all kernel factors and Haar
+volumes.
+
+Read off the successive neighborhood labels, ignoring
+steps in the complement. There are $k\ge1$ changes.
+For each change, from the last visit to the former label
+until the first visit to the next, use one kernel
+$C_{uv}(\ell)$. Between changes, and on the initial and
+final pieces, drop all intermediate restrictions, which
+increases the integral. These other blocks are powers of
+$B$ cut at their endpoints, with operator norm at most one,
+including zero-length blocks. For specified labels and
+change intervals, the integral is bounded by the product
+of the trace norms in \eqref{eq:exc}. This follows by
+taking the trace with the unitary twist, using one trace
+norm and bounding the remaining operator norms by trace
+norms. There are at most $b^{k+1}(n+1)^{2k}$ choices.
+
+Set $d_0=\min_{\tau\ne1}d(\tau)>0$. The changes multiply to
+$\sigma$, so their summed costs are at least
+$\max(d(\sigma),kd_0)$. Absorbing the counting and polynomial
+factors using $h\log n\to0$, the contribution with visits is
+bounded, for small $h$, by
+\[
+ \sum_{k\ge1}\exp\{-[\max(d(\sigma),kd_0)-3k\eps]/h\}.
+\]
+For $\eps<d_0/6$ the terms beyond a large fixed index
+form a geometric tail with arbitrarily large lower
+logarithmic cost as the index increases. For each fixed
+$k$ let $\eps\downarrow0$ after $h\downarrow0$.
+This proves \eqref{eq:twist}.
+
+\section{Recovering the rates}
+
+\begin{proof}[Proof of Theorem~\ref{th:walk}]
+Let $p_\sigma=b^{-1}\sum_\chi\overline{\chi(\sigma)}
+e^{-2n E_\chi}$. The superexponentially small trace error
+and \eqref{eq:twist} give $p_1\to1$, $p_\sigma>0$ and
+$-h\log p_\sigma\to d(\sigma)$ for all $\sigma$.
+They sum to one. Let $u_1=0$ and $u_\tau=p_\tau/p_1$
+for $\tau\ne1$. Taking the logarithm after factoring out
+$p_1$ gives for $\sigma\ne1$
+\begin{equation}\label{eq:log}
+        2n r_\sigma=\sum_{j\ge1}
+                \frac{(-1)^{j+1}}j(u^{*j})_\sigma,
+\end{equation}
+where $*$ is ordinary discrete convolution on $\Cen$.
+This converges absolutely since $\norm u_{\ell^1}\to0$.
+
+
+If the strict inequality in the theorem holds at $\sigma$,
+every product of $j\ge2$ nonidentity labels equal to
+$\sigma$ has cost strictly above $d(\sigma)$. Indeed split
+off the first label and use the triangle inequality on
+the rest. If the rest multiply to identity, they still
+have positive cost. For bounded $j$ this is a finite
+comparison. The remaining terms are bounded by the geometric
+tail with ratio $\norm u_{\ell^1}\le e^{-d_0/(2h)}$.
+Consequently for some $c_\sigma>0$,
+\[
+       2n r_\sigma=u_\sigma(1+O(e^{-c_\sigma/h})).
+\]
+This proves the theorem using \eqref{eq:strict} in the
+simple case. It is the strict inequality that prevents
+higher convolution powers from canceling the first term.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cube}]
+By \eqref{eq:axes} and the single-coordinate formula of
+\cite[Section 6]{instanton}, the minimal nonzero $d$
+occurs precisely for $z_1$ or $z_{N-1}$ in one position.
+The other positions are identity. For one position the
+cost for $z_p$ is proportional to $p(N-p)$.
+The rates of all these minimizing shifts coincide by
+permutations of axes and inversion. All remaining rates
+are exponentially smaller. Equation \eqref{eq:lap} now
+gives the ratio with the stated error. For $N=2$ the
+two signs coincide and are counted only once.
+\end{proof}
+
+For instance, at any fixed $t>0$ the actual normalized
+trace $\Tr A^{t/E_*}$ tends to
+\[
+       \left(\sum_{j=0}^{N-1}
+           e^{-t\sin^2(\pi j/N)/\sin^2(\pi/N)}\right)^3 .
+\]
+Indeed the part beyond the first state in each sector is
+bounded by $\Tr(A^2)\exp[-(t/E_*-2)\min_\chi E_{\chi,2}]$.
+The time here is measured in units of the inverse
+one-flux energy on the fixed lattice.
+
+
+\section{Simultaneous shifts on a cube}\label{sec:diagonal}
+
+Let $G=\mathrm{SU}(N)$ in its defining representation and
+$L_i=L$. For $1\le k\le3$ denote by $\nu_k$ the vector
+with the first $k$ entries one and the others zero. Set
+\begin{equation}\label{eq:diagonal}
+  J_k=\sqrt{kL}\int_0^{2\pi}\sqrt{D_L(s\nu_k)}\,\dd s .
+\end{equation}
+Let $\sigma_{k,p}$ have $z_p$ in $k$ positions and identity
+elsewhere, allowing individual inversions of these $k$
+entries. Then
+\begin{equation}\label{eq:jk}
+              d(\sigma_{k,p})=\frac{2p(N-p)}{N}J_k
+                   \qquad(1\le p<N).
+\end{equation}
+
+\begin{proof}
+Write $I$ for the active positions. A scalar inequality for
+all angle triples $q$ is
+\begin{equation}\label{eq:amgm}
+       D_L(q)\ge\frac1k\sum_{i\in I}D_L(q_i\nu_k).
+\end{equation}
+Indeed in the heat integral of \cite[Section 2]{instanton}
+divide each factor by the untwisted one, giving ratios
+$0<f_i\le1$ for each heat time. Discard inactive coordinates
+and use $\prod_{i\in I}f_i\le k^{-1}\sum_{i\in I} f_i^k$.
+This is where equality of the spatial periods is used.
+
+Lift a path in $T^3$ to traceless diagonal angles
+$\theta_{ai}$, and write $q_{ab,i}=\theta_{ai}-\theta_{bi}$.
+Then
+\[
+ W=2\sum_{a<b} D_L(q_{ab}),\qquad
+   |\dot a_{\rm path}|_*^2=\frac L{N^2}
+           \sum_{i,a<b}|\dot q_{ab,i}|^2 .
+\]
+Thus by \eqref{eq:amgm} and Cauchy--Schwarz the length is
+at least
+\[
+ \frac{2\sqrt{L}}{N\sqrt k}
+    \sum_{i\in I,\ a<b}\int
+       \sqrt{D_L(q_{ab,i}\nu_k)}\,|\dot q_{ab,i}|\,\dd t .
+\]
+In each active position the sum over pairs of absolute
+winding numbers is at least $p(N-p)$, by balancing the
+integer endpoint lifts as in \cite[Section 6]{instanton}.
+Every winding costs a full period integral. This proves
+the lower bound in \eqref{eq:jk}. To attain it use the
+same straight traceless diagonal path in all active
+positions, with signs as prescribed. Its endpoint angles
+are $2\pi(p/N-1)$ on $p$ entries and $2\pi p/N$ on the
+others, before the choice of sign. Every moving difference
+has equal absolute speed, and all moving differences have
+the same scalar weight.
+\end{proof}
+
+The projections onto disjoint coordinate subgroups in
+\eqref{eq:axes} can be used in groups of coordinates.
+Indeed deleting any angles only decreases $D_L$, by its
+heat integral. In particular for $k+\ell\le3$,
+\[
+       \sqrt{J_k^2+J_\ell^2}<J_{k+\ell}<J_k+J_\ell .
+\]
+For strictness on the left evaluate the diagonal path for
+$\mathrm{SU}(2)$. The projected paths realize the smaller
+distances and the potential strictly decreases under
+either deletion at interior angles. On the right use
+\eqref{eq:strict}.
+
+
+\paragraph{A way to isolate the smaller terms.}
+For $\mathrm{SU}(2)$ let $F_j$ be the energy $E_\chi$ at
+Hamming weight $j$, and write $a_j$ for the rate at a
+displacement of weight $j$. Directly from \eqref{eq:lap},
+\[
+ F_1=2a_1+4a_2+2a_3,\qquad F_2=4a_1+4a_2,\qquad
+ F_3=6a_1+2a_3 .
+\]
+In particular
+\begin{align*}
+  2F_1-F_2&=4(a_2+a_3)>0,\\
+  3F_1-3F_2+F_3&=8a_3>0.
+\end{align*}
+Taking minus $h$ times the log gives limits $J_2$ and $J_3$,
+respectively. The first correction to the energy ratios
+therefore has its own exponential scale. These differences
+are statements about the exact transfer eigenvalues at
+sufficiently small $h$, conditional only on the fixed-lattice
+arguments of the companion draft.
+
+\paragraph{Scope and checks.}
+The checks in \path{checks/walk} include finite character
+transforms, the convolution sign issue, scalar dispersion
+inequalities, and sample Weyl averages. They cannot test
+uniformity of the small-$h$ limit. The trace argument
+uses a fixed finite-dimensional link manifold throughout.
+Neither $\Tr A^{t/E_*}$ nor the splitting of global electric
+fluxes gives an infinite-volume local spectral gap.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{instanton} \emph{An electric flux tunnelling exponent
+on a fixed Wilson lattice}, companion draft,
+\path{papers/instanton.pdf}.
+\bibitem{semi} \emph{Wilson levels and a uniform thermal
+approximation for semisimple groups on a fixed lattice},
+companion draft, \path{papers/semisimple.pdf}.
+\bibitem{baird} T. J. Baird,
+\href{https://doi.org/10.2140/agt.2007.7.737}
+{Cohomology of the space of commuting $n$-tuples in a compact
+Lie group}, Algebr. Geom. Topol. \textbf{7} (2007), 737--754.
+\end{thebibliography}
+\end{document}

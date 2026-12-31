@@ -12,6 +12,7 @@ The main missing step is an estimate at large **physical** distances that surviv
 
 | Data available | First calculation to check | What still needs proof |
 | --- | --- | --- |
+| Three periods on one spatial box | [Gibbs relative entropy](papers/coldratio.pdf) | An upper bound for the centered log partition difference, plus quarter-period compactness and the field inputs |
 | One periodic box with a Gaussian interpolation inside a single step | [Energy sums and thermal traces](papers/gaussstep.pdf), Sections 3 and 4 | A lower bound on the ratio of conditional Fisher information to mutual information and one finite initial pressure |
 | Two whole cuts or partial measurements | [Noisy cuts](papers/heatinfo.pdf), [random masks](papers/reveal.pdf) and [conditional forces](papers/forceprobe.pdf) | A long-distance bound in the retained range of the integral, or a bound for the sum of squared conditional force responses |
 | Two correlations in the original periodic box | [Clover readings](papers/clover.pdf), Theorem 1.1 | Decay of a ratio of momentum-density correlations, with the specified choice of representatives and reconstruction inputs |
@@ -103,6 +104,22 @@ The [longest-side recursion](papers/recursion.pdf) sharpens the weak-coupling er
 
 The [weak-coupling thermal estimate](papers/thermal.pdf) allows the spatial side to grow without an upper limit. The proposed error in the log trace per site after separating an explicit zero-mode factor is $O(t/L+t(\log\beta/\beta)^{1/4})$. It recovers the free coefficient in a joint limit. The error is too large at long physical times for the gap criterion above.
 
+### Resolving the lowest energies at fixed spatial size
+
+For a fixed spatial torus with center $Z$, the [tunnelling argument](papers/instanton.pdf) separates the lowest $|Z|^3$ states including the vacuum from the next scale. At $h=\beta^{-1/2}$ an electric sector with nontrivial character $\chi$ has $-h\log E_{\chi,1}\to S_\chi>0$. The [quartic oscillator comparison](papers/semisimple.pdf) gives the next levels at order $\beta^{-1/3}$ for every sector. The [center walk](papers/walk.pdf) also addresses cancellations between the first levels.
+
+For the defining representation of $\mathrm{SU}(2)$ on a fixed cube the proposed spectrum starts as follows.
+
+| States in increasing groups | Energy in lattice units | What determines it |
+| --- | --- | --- |
+| Vacuum | $0$ | Normalization |
+| Three, three, then one electric states | Limiting ratios $1:2:3$ | The single-axis action sets the scale. Two higher actions control differences of these energies. |
+| Ninth state | $\beta^{-1/3}(e_2(1)-e_1(1))/L+O_L(\beta^{-2/3})$ | The first spacing of a nine-dimensional quartic oscillator on invariant functions |
+
+The limit of **twice** the single-axis action as the cube grows in a second limit lies between $12.4637245548$ and $12.4637245549$ in the proposed calculation. See [Section 7](papers/instanton.pdf) for normalization, earlier small-volume work and the explicit error budget. This number describes tunnelling between global flux sectors. It gives no continuum mass in physical units.
+
+### Counting states and controlling thermal traces
+
 The [fixed-torus counting law](papers/torons.pdf) asks how many energies lie below a fixed positive threshold in lattice units as $\beta\to\infty$. For a compact connected semisimple group of dimension $d$ the proposed scale is $\beta^{d/2}(\log\beta)^s$, where $s$ counts the simple Lie algebra factors of type $\mathfrak{su}(2)$. A [momentum refinement](papers/momentum.pdf) also determines the limiting edge at fixed spatial momentum and electric character. Both calculations keep the number of lattice sites fixed.
 
 For the unconditional lattice results, start with [reflection positivity](papers/slab.pdf), [the energy and momentum spectrum](papers/shell.pdf), or [the count of low levels](papers/sharper.pdf). The [Coulomb estimate](papers/coulomb.pdf) concerns external sources. Its leading term does not fix the lowest energy of a local excitation.
@@ -117,6 +134,16 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [An electric flux tunnelling exponent on a fixed Wilson lattice](papers/instanton.pdf) | A path integral on the group gives the log rate of each lowest nontrivial electric energy. For defining $\mathrm{SU}(N)$ the distance reduces to a scalar integral. The subsequent large-cube coefficient has an integer interval check. | [TeX](notes/instanton.tex) · [checks](checks/instanton) |
+| [Electric flux energies and a random walk on the center](papers/walk.pdf) | The lowest band for a simple Lie algebra has positive jump rates at weak coupling. A twisted trace gives their exponents, including the terms that cancel in leading energy ratios. | [TeX](notes/walk.tex) · [checks](checks/walk) |
+| [Wilson levels and a uniform thermal approximation for semisimple groups on a fixed lattice](papers/semisimple.pdf) | Comparison to an invariant quartic oscillator with a quadratic error, pairing of corresponding levels across sectors, shrinking thresholds and a thermal estimate uniform in the time exponent. | [TeX](notes/semisimple.tex) · [checks](checks/semisimple) |
+| [Tunnelling and the first Wilson energy levels on a fixed spatial lattice](papers/tunnel.pdf) | A detailed derivation of the first power scale on a fixed $\mathrm{SU}(2)$ cube. The ninth energy is of order $\beta^{-1/3}/L$ after the vacuum and seven electric levels. | [TeX](notes/tunnel.tex) · [checks](checks/tunnel) |
+| [Individual energy errors and an exact counting law in a shrinking Wilson window](papers/windowlaw.pdf) | For $\mathrm{SU}(2)$ the quartic comparison extends to increasing indices. The invariant oscillator has a logarithmic factor in its Weyl law. | [TeX](notes/windowlaw.tex) · [checks](checks/windowlaw) |
+| [A mass gap test from the relative entropy of two Gibbs states](papers/coldratio.pdf) | A variational comparison allows common multiplicities and the affine part of the log partition function to cancel. The pressure test still needs a separate compactness bound and the field hypotheses. | [TeX](notes/coldratio.tex) · [checks](checks/coldratio) |
+| [Two Gaussian bridges and the curvature of Wilson cut information](papers/pairbridge.pdf) | A mixed log Hessian integrates to a four-cut conditional mutual information. The pressure recursion includes a borderline logarithmic improvement. | [TeX](notes/pairbridge.tex) · [checks](checks/pairbridge) |
+| [From one transfer bridge to hypercontractivity and thermal traces](papers/hypercolumn.pdf) | Combining the variance of a boundary derivative with a Poincaré estimate on a pinned middle layer would give a spectral bound. Stronger hypotheses control traces. | [TeX](notes/hypercolumn.tex) · [checks](checks/hypercolumn) |
+| [Two pinned trees and a massless Green function on Wilson links](papers/pinnedgreen.pdf) | For the indicated trees the squared boundary response per site has leading term $3\pi^2/(1000n^5)$ in the large-aspect limit. Transferring this comparison to the weak-coupling Wilson Hessian remains open. | [TeX](notes/pinnedgreen.tex) · [checks](checks/pinnedgreen) |
+| [Sparse paths and missing links on a Wilson cut](papers/sparsecut.pdf) | Information bounds for long ordered paths, randomly missing links and predictions inside a Gaussian bridge. These estimates leave open how to bound the retained information at long distance. | [TeX](notes/sparsecut.tex) · [checks](checks/sparsecut) |
 | [A one-step Gaussian bridge for Wilson energy sums and thermal traces](papers/gaussstep.pdf) | Interpolating a single step bounds partial sums of energies and the entire log trace. A second comparison uses the actual finite conditional law, with a precise entropy dissipation rate needed for the pressure test. | [TeX](notes/gaussstep.tex) · [checks](checks/gaussstep) |
 | [Thermal entropy from noisy Wilson cuts](papers/heatinfo.pdf) | One fixed separation gives the order-two entropy by a positive integral. A second formula uses two heat times and a geometric mean of densities. Both tails have relative bounds, uniform in the bare coupling. | [TeX](notes/heatinfo.tex) · [checks](checks/heatinfo) |
 | [Testing the gap at nonzero spatial momentum](papers/nulltest.pdf) | Boosts convert the eighth-power test into a first-power estimate at the edge of the spectral cone. An integrated resolvent test needs a saving over a logarithm. | [TeX](notes/nulltest.tex) · [checks](checks/nulltest) |

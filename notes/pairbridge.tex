@@ -1,0 +1,758 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\F}{\mathrm F}
+\newcommand{\Hg}{\mathcal G}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\Ii}{\mathcal I}
+\newcommand{\KL}{D_{\rm KL}}
+\DeclareMathOperator{\Cov}{Cov}
+\numberwithin{equation}{section}
+\begin{document}
+
+\notetitle{Two Gaussian bridges and the curvature of Wilson cut information}{Two Gaussian bridges}
+
+\begin{abstract}
+Insert independent Gaussian bridges on two disjoint time
+steps of a periodic Wilson lattice. The integrated square
+of a mixed log Hessian on either arc equals twice a
+conditional mutual information of the four endpoint cuts.
+This is also a second difference of an averaged log transfer
+kernel. We bound the mutual information inside the two bridges
+between explicit endpoint quantities, without a loss in
+lattice spacing. A pressure bound at one physical time gives
+an inverse fifth power bound on the mean energy per spatial
+site at comparable separations. In the other direction,
+lower bounds on the energy relative to information give a
+thermal trace recursion. We solve the scalar comparison
+sharply and specify the required scaling. The lower bounds
+needed along a continuum trajectory are open.
+\end{abstract}
+
+\section{The periodic experiment}\label{sec:finite}
+
+Let $G\subset U(d)$ be a compact matrix group. Use a spatial
+torus of side $L\ge3$, with $V=L^3$ sites and slice
+$\mathcal X=G^{3V}$ with probability Haar measure $\dd x$.
+Use temporal period $n=2m\ge6$ and positive inverse coupling
+$\beta$. Each plaquette has weight
+$\exp\{\beta(d^{-1}\operatorname{Re}\Tr U_P-1)\}$.
+We use the Gaussian factorization of \cite{step}. In the real
+and imaginary matrix coordinates $\mathcal X\subset\R^D$,
+$D=6d^2V$, set $\tau=d/\beta$, $c=(2\pi\tau)^{D/2}$ and
+\[
+ g_s(u)=(2\pi\tau s)^{-D/2}e^{-|u|^2/(2\tau s)},\qquad
+ B_s(u,x)=\sqrt{c\,v(x)}\,g_s(u-x)
+\]
+for $s>0$, with $v$ the product of the spatial plaquette
+weights on one slice. The product of kernels denotes operator
+composition unless a pointwise product is indicated. Thus
+\[
+ K_0=B_s^* B_{1-s},\qquad
+ K_0(x,x')=c\sqrt{v(x)v(x')}\,g_1(x-x'),\qquad
+ K=K_0P=P K_0 ,
+\]
+where $P$ averages over vertex gauge transformations on the
+slice. This uses the chord identity
+$\norm{U-W}_{\rm HS}^2=2(d-\operatorname{Re}\Tr UW^*)$.
+$K_0$ fixes the temporal links of one step to the identity,
+and $K$ is the Wilson transfer after integrating them.
+Both are positive trace class, by the factorization at
+$s=1/2$, with continuous strictly positive kernels. The
+top unit eigenfunction $\psi>0$ of $K_0$ is unique with
+that sign and is invariant by symmetry. Hence its eigenvalue
+$\lambda$ is also the top eigenvalue of $K$.
+Write
+\[
+  T=K/\lambda,\qquad Z_j=\Tr K^j,\qquad
+  Y(j)=\log\Tr T^j,\qquad \rho(x)=K^n(x,x)/Z_n .
+\]
+Here $\rho$ is the marginal density of any slice in period
+$n$. Expectations below keep this period fixed unless another
+one is specified. Length comparisons use the same lattice
+action and spatial box.
+
+\subsection{A one-arc observable}
+
+Write $X_j$ for the slice at time $j$ and use $X_n=X_0$.
+For $1\le j\le n$ define
+\begin{equation}\label{eq:arc}
+ A_j=\E\log\frac{T^j(X_0,X_j)}
+                         {\sqrt{\rho(X_0)\rho(X_j)}} .
+\end{equation}
+For $j<n$ let $I_j=I(X_0;X_j)$ in natural logarithms. The
+joint density is $K^j(x,y)K^{n-j}(x,y)/Z_n$. Consequently
+\begin{equation}\label{eq:arcbasic}
+   A_n=Y(n),\qquad I_j=A_j+A_{n-j}-Y(n),\qquad
+   Y(n)\le A_j\le Y(j).
+\end{equation}
+For the upper bound use
+$T^j(x,y)\le\sqrt{T^j(x,x)T^j(y,y)}$ by positivity and
+then Jensen. The lower bound follows from monotonicity.
+Indeed $e_j=A_j-A_{j+1}\ge0$ for $1\le j<n$. This is the
+expected relative entropy of the law of $X_1$ given
+$X_0,X_{j+1}$ against
+$T(X_0,\cdot)\psi(\cdot)/\psi(X_0)$. The ratio of the two
+densities is
+\[
+   \frac{T^j(X_1,X_{j+1})\,\psi(X_0)}
+        {T^{j+1}(X_0,X_{j+1})\,\psi(X_1)} .
+\]
+The same conditional calculation works at $j=n-1$ where
+$X_{j+1}=X_0$. Averaging its logarithm proves monotonicity.
+
+\subsection{Two disjoint steps}
+
+Fix $2\le r\le n-2$. Label four slices by
+\[
+  X=X_0,\quad X'=X_1,\quad Y'=X_r,\quad Y=X_{r+1}.
+\]
+A symbol $Y$ without a period argument denotes the last
+random slice. Gauge the temporal links on the steps
+$X\to X'$ and $Y\to Y'$ to identity, with the second
+step taken in reverse time. The joint density of the four
+slices in this experiment is
+\begin{equation}\label{eq:four}
+ \frac{K_0(x,x')K^{r-1}(x',y')K_0(y,y')K^{n-r-1}(x,y)}
+      {Z_n}.
+\end{equation}
+Both intervening powers are at least one. In integrating
+out any endpoint of a fixed step, the neighboring invariant
+kernel absorbs the gauge average, giving the ordinary
+transfer. In particular every cross pair with one member
+of each step still has the ordinary two-cut law.
+The law of two endpoints on the same step uses $K_0$.
+
+Conditionally on the endpoints, choose independent Gaussian
+bridges. Let $U_s$ interpolate from $X$ to $X'$, and $V_t$
+from $Y$ to $Y'$. For $0<s,t<1$ they have conditional
+means $(1-s)X+sX'$ and $(1-t)Y+tY'$ and covariance matrices
+$\tau s(1-s)I$ and $\tau t(1-t)I$. The two arcs give kernels
+\begin{equation}\label{eq:kernels}
+ \Hg=B_{1-s}K^{r-1} B_{1-t}^*,\qquad
+ \Hh=B_s K^{n-r-1} B_t^*,\qquad
+ p_{s,t}(u,v)=\frac{\Hg(u,v)\Hh(u,v)}{Z_n}.
+\end{equation}
+The last expression is the joint Lebesgue density of the
+observations. This follows by multiplying the conditional
+Gaussian densities in \eqref{eq:four}, using the factorization
+of each $K_0$. At either endpoint of a bridge the observation
+is defined to be the actual endpoint.
+
+\section{An exact energy identity}\label{sec:identity}
+
+Use the Hessian in the two real Euclidean variables. Let
+$\Ii_r(s,t)=I(U_s;V_t)$ and
+$\overline I_r=\int_0^1\int_0^1\Ii_r(s,t)\dd s\dd t$.
+For $J=\Hg,\Hh,p_{s,t}$ define
+\[
+  \EE_r(J)=\tau^2\int_0^1\int_0^1
+    \E\norm{\nabla_u\nabla_v\log J(U_s,V_t)}_{\F}^2
+                                      \dd s\dd t .
+\]
+The two arc integrals use the \emph{same} observation law
+$p_{s,t}$. Write $\Delta^2 A_r=A_{r-1}-2A_r+A_{r+1}$ and
+use the same convention for other sequences.
+
+\begin{theorem}\label{th:energy}
+For every box and coupling above, the following equalities
+and bounds hold.
+\begin{align}
+  \tfrac12\EE_r(\Hg)&=I(X';Y'\mid X,Y)=\Delta^2 A_r ,
+       \label{eq:g}\\
+  \tfrac12\EE_r(\Hh)&=I(X;Y\mid X',Y')=\Delta^2 A_{n-r},
+       \label{eq:h}\\
+  \EE_r(\Hg)+\EE_r(\Hh)&=2\Delta^2 I_r,\qquad
+     \EE_r(p_{s,t})\le4\Delta^2 I_r,\label{eq:p}\\
+  A_{r+1}+A_{n-r+1}-Y(n)&\le\Ii_r(s,t)
+             \le A_{r-1}+A_{n-r-1}-Y(n). \label{eq:between}
+\end{align}
+The information bounds include the boundary of the square.
+In particular $\Ii_r(s,t)\ge Y(n)$.
+Both arc Hessians can be measured by conditional covariances,
+\begin{align}
+ \nabla_u\nabla_v\log\Hg
+     &=\frac{\Cov(X',Y'\mid U_s,V_t)}{\tau^2(1-s)(1-t)},
+       \nonumber\\
+ \nabla_u\nabla_v\log\Hh
+     &=\frac{\Cov(X,Y\mid U_s,V_t)}{\tau^2st}.
+       \label{eq:visible}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Given the two observations, the two pairs $(X',Y')$ and
+$(X,Y)$ are independent, with the respective normalized
+integrands of \eqref{eq:kernels}. Differentiating the
+Gaussian integrals gives \eqref{eq:visible}. In
+\eqref{eq:four} the ratio for the conditional information
+of $X',Y'$ given $X,Y$ is
+\[
+   \frac{K^{r-1}(X',Y')K^{r+1}(X,Y)}
+        {K^r(X',Y)K^r(X,Y')}.
+\]
+Thus the expected log ratio is $\Delta^2 A_r$. Exchanging
+the two pairs proves the other conditional information
+formula. We next identify the integrals, including their
+improper limits.
+
+\subsection*{Normalization and derivatives}
+
+Set $h_s=B_s\psi$ and let $\nu_s$ be the probability measure
+with Lebesgue density $h_s h_{1-s}/\lambda$. Define
+\[
+  g=\frac{\Hg}{\lambda^{r-1}h_{1-s}(u)h_{1-t}(v)},\qquad
+  f=\frac{\Hh}{\lambda^{n-r-1}h_s(u)h_t(v)} .
+\]
+Each of $g,f$ integrates to one in either variable against
+$\nu_s$ or $\nu_t$ with the other variable fixed. This uses
+$B_s^*h_{1-s}=K_0\psi=\lambda\psi$ and $K\psi=\lambda\psi$.
+The joint density relative to $\nu_s\otimes\nu_t$ is
+$e^{-Y(n)}gf$. Write $D_s=\KL(\operatorname{Law}(U_s)\Vert\nu_s)$
+and define $D_t$ analogously on the other step. The same
+function of the time parameter occurs on both steps, by
+time reversal. Put
+\[
+  a(s,t)=\E\log g-\tfrac12(D_s+D_t),\qquad
+  b(s,t)=\E\log f-\tfrac12(D_s+D_t).
+\]
+Thus $\Ii_r=a+b-Y(n)$.
+
+Use $P=p_{s,t}$ for this computation. In $s$, $\Hg$ runs
+backward and $\Hh$ forward under the heat operator
+$\tau\Delta_u/2$. In $t$ the same directions hold under
+$\tau\Delta_v/2$. Write $\alpha=\nabla_u\log g$ and
+$\zeta=\nabla_u\log f$. Integration by parts gives
+\begin{equation}\label{eq:rate}
+  \partial_s\E\log g=\frac{\tau}{2}\E|\alpha|^2,\qquad
+  \partial_s\E\log f=-\frac{\tau}{2}\E|\zeta|^2 .
+\end{equation}
+For example $\Hg$ and $\lambda^{r-1}h_{1-s}h_{1-t}$ both
+solve the backward equation, so applying
+$\partial_s+\tau\Delta_u/2$ to $\Hg\log g$ gives
+$(\tau/2)\Hg|\alpha|^2$. The Laplacian cancels on integration
+against the forward solution $\Hh$. Furthermore
+\[
+  \partial_s P=\tfrac{\tau}{2}\operatorname{div}_u
+       \big[P(\nabla_u\log\Hh-\nabla_u\log\Hg)\big].
+\]
+For the reference density the corresponding vector field
+is $\nabla\log h_s-\nabla\log h_{1-s}$. For the marginal
+density it is the conditional mean of the displayed vector
+field given $U_s$. The gradient of the marginal log ratio
+is $\E[\alpha+\zeta\mid U_s]$. Differentiating its entropy
+and integrating by parts therefore gives
+\[
+    D_s'=\frac{\tau}{2}
+        \E\big[|\E[\alpha\mid U_s]|^2-
+                         |\E[\zeta\mid U_s]|^2\big].
+\]
+In particular $\partial_s a\ge0$ and $\partial_s b\le0$,
+and the same inequalities hold in $t$.
+
+For the mixed derivatives, both $\Hg$ and $\Hg\alpha$
+satisfy the backward equation in $t$, since the $u$ term
+subtracted in $\alpha$ is independent of $t$. Applying
+$\partial_t+\tau\Delta_v/2$ to
+$|\Hg\alpha|^2/\Hg$ gives
+$\tau\Hg\norm{\nabla_v\alpha}_{\F}^2$.
+Both marginal corrections have zero mixed derivative.
+By \eqref{eq:rate} and the reverse calculation for $\Hh$,
+\begin{equation}\label{eq:mixed}
+   \partial_s\partial_t a=\frac{\tau^2}{2}
+       \E\norm{\nabla_u\nabla_v\log\Hg}_{\F}^2,\qquad
+   \partial_s\partial_t b=\frac{\tau^2}{2}
+       \E\norm{\nabla_u\nabla_v\log\Hh}_{\F}^2 .
+\end{equation}
+All calculations so far are on compact subsquares of the
+interior. The endpoint inputs are compactly supported.
+The Gaussian densities have rapidly decaying tails and
+the log derivatives on such subsquares grow at most
+polynomially, by differentiation of normalized conditional
+averages. These bounds justify differentiation and removal
+of cutoffs in the integrations by parts.
+
+\subsection*{The four corners}
+
+For $s>0$ define a probability kernel
+\[
+    Q_s(u,\dd x)=B_s(u,x)\psi(x)\dd x/h_s(u),\qquad
+    R_j(x,y)=\frac{T^j(x,y)}{\psi(x)\psi(y)}.
+\]
+The normalized $g$ is the average of $R_{r-1}$ under
+$Q_{1-s}(u,\cdot)\otimes Q_{1-t}(v,\cdot)$ and $f$ is
+the average of $R_{n-r-1}$ under $Q_s\otimes Q_t$.
+Likewise the marginal density relative to $\nu_s$ is
+$e^{-Y(n)}$ times the average of $R_{n-1}$ under
+$Q_s(u,\cdot)\otimes Q_{1-s}(u,\cdot)$, by integrating
+the other step. Each such average is bounded above and
+below by positive constants throughout the square at
+fixed box and coupling.
+
+As $s\downarrow0$ and $u\to x\in\mathcal X$ the measure
+$Q_s(u,\cdot)$ tends to the point mass at $x$. Indeed
+the Gaussian outside any fixed ball is exponentially
+smaller than on a sufficiently small ball about $x$, of
+positive Haar measure. At time one
+\[
+    Q_1(x,\dd x')=\frac{K_0(x,x')\psi(x')}{\lambda\psi(x)}\dd x'.
+\]
+Integrating an argument of $R_j$ against this law increases
+the power by one since $K_0 K^j=K^{j+1}$ for $j\ge1$.
+Realize the bridges with continuous paths. At either endpoint
+the marginal ratio consequently converges to
+$\rho/\psi^2$ evaluated at that endpoint. Bounded convergence
+for the logarithms gives the corner values
+\[
+ \begin{array}{c|ccc}
+      &(0,0)&(0,1)\text{ or }(1,0)&(1,1)\\ \hline
+  a&A_{r+1}&A_r&A_{r-1}\\
+  b&A_{n-r-1}&A_{n-r}&A_{n-r+1}.
+ \end{array}
+\]
+The same argument with one time fixed in the interior
+gives continuity up to the sides. There the ratios describe
+the actual endpoint law by the same one-step integration.
+Equivalently, the reference bridge law with endpoints
+$\psi(x)K_0(x,x')\psi(x')/\lambda$ has marginal $\nu_s$,
+including $\nu_0=\nu_1=\psi^2\dd x$ at the two ends.
+The actual experiment is a bounded tilt of two such
+independent bridges by
+$e^{-Y(n)}R_{r-1}(X',Y')R_{n-r-1}(X,Y)$.
+This gives the stated density ratios also on the boundary.
+
+The monotonicities of $a,b$ and the corner values prove
+\eqref{eq:between}. Integrating \eqref{eq:mixed} on
+increasing interior squares and using monotone convergence
+proves the energy identities, without a separate endpoint
+integrability assumption. The sum identity in \eqref{eq:p}
+follows from \eqref{eq:arcbasic}. The last inequality uses
+the squared norm of the sum of the two arc Hessians and
+Cauchy--Schwarz.
+\end{proof}
+
+\subsection{Two refinements}
+
+The sequence $A_j$ is convex also at $j=n-1$.
+Indeed set $X=Y=X_0$ and consider the two neighboring
+slices $X_1,X_{n-1}$ in the ordinary periodic box.
+Conditioning on $X_0$ gives
+\[
+     I(X_1;X_{n-1}\mid X_0)
+         = A_{n-2}-2A_{n-1}+A_n\ge0
+\]
+by the conditional density calculation with powers
+$n-2,n-1,n$. We use only this endpoint identity, without
+introducing a bridge at coincident cuts. In particular
+$e_j$ is nonnegative and nonincreasing. The sequence
+$I_j$ is convex and symmetric about $m$.
+
+For $2\le r<m$ the following pointwise bound will be useful,
+\begin{equation}\label{eq:theta}
+ \Ii_r(s,t)\ge
+   \theta_r I_{r+1}+(1-\theta_r)Y(n),\qquad
+       \theta_r=\frac{m-r}{m-r+1}.
+\end{equation}
+Indeed let $B=A_{r+1}+A_{n-r+1}-Y(n)$ be the lower bound
+in \eqref{eq:between}. Then
+$I_{r+1}-B=e_{n-r-1}+e_{n-r}$.
+The sum of $e_j$ from $r+1$ through $n-r$ has $2(m-r)$
+terms, with this last pair smallest. That sum is at most
+$A_{r+1}-Y(n)\le B-Y(n)$, proving \eqref{eq:theta}.
+At $r=m$ the bound $\Ii_m\ge Y(n)$ remains valid.
+
+\section{A finite mean bound with five powers}\label{sec:mean}
+
+For comparison with a longer box take $n\le L$ and put
+\[
+       F(j)=Y(j)-(j/L)Y(L)=\log Z_j-(j/L)\log Z_L
+                        \qquad (1\le j\le L).
+\]
+This quantity is nonnegative and nonincreasing by the
+positive transfer spectrum. The finite arc readings
+\[
+    C_j=A_j-(j/L)Y(L)
+       =\E\log\frac{K^j(X_0,X_j)}
+                    {\sqrt{\rho(X_0)\rho(X_j)}}-(j/L)\log Z_L
+\]
+require no knowledge of the top eigenvalue. They are
+nonincreasing, with
+\begin{equation}\label{eq:finite}
+    F(n)=C_n\le C_j\le F(j),\quad
+    I_j=C_j+C_{n-j}-F(n),\quad
+    \Delta^2 C_r=\tfrac12\EE_r(\Hg)
+\end{equation}
+where the respective indices lie in their domains.
+
+\begin{proposition}\label{prop:mean}
+For $1\le j\le m-2$,
+\begin{align}
+ \sum_{r=j+1}^{m-1}(r-j)
+       \big[\EE_r(\Hg)+\EE_r(\Hh)\big]
+       &\le 2\big[A_j-Y(n)\big]\le2 F(j),
+                                      \label{eq:mean}\\
+ \sum_{r=j+1}^{m-1}(r-j)\EE_r(p_{s,t})
+       &\le 4 F(j).\nonumber
+\end{align}
+\end{proposition}
+\begin{proof}
+By \eqref{eq:g}--\eqref{eq:h} the left side of the first
+line is a sum over second differences of $A$ at $r$ and
+$n-r$. Since $r-j\le n-r-j$, it is at most
+\[
+   2\sum_{l=j+1}^{n-1}(l-j)\Delta^2 A_l
+      =2\big[A_j-Y(n)-(n-j)e_{n-1}\big].
+\]
+Use $e_{n-1}\ge0$, $A_j\le Y(j)$ and $Y(n)\ge(j/L)Y(L)$.
+The second line follows by \eqref{eq:p}.
+\end{proof}
+
+For fixed $0<\alpha<\gamma<1/2$ and $j\le\alpha n/2$,
+the unweighted mean of either energy per site for
+$\alpha n\le r\le\gamma n$ is thus
+$O_{\alpha,\gamma}(F(j)/(Vn^2))$ as $n\to\infty$.
+If $F(j)/V\le C_0 j^{-3}$ and $j\asymp n$, this is
+$O(n^{-5})$. The constant depends on the ratio $n/j$.
+For example with mesh $a$, $j\simeq t_0/a$ and
+$n\simeq t/a$, the bound on $n^5$ times the mean per site
+can grow like $(t/t_0)^3$. This distinction matters for
+a large physical time test.
+
+The power is the same as for the pinned scalar Green
+function in \cite{pinned}, with different quantities and
+different directions of comparison. There a force upper
+bound controls the pressure. Here a pressure bound at one
+time gives an averaged upper bound on real Wilson bridge
+energies. To improve the decay of pressure we next require
+a \emph{lower} bound on those energies relative to information.
+
+\section{A recursion in the separation}\label{sec:recursion}
+
+All measurements in this section use the same period $n$.
+Choose integers $1\le j<b$ with $b\le m-1$ and let
+$r$ range from $j+1$ through $b$. In the first row below
+one can instead take any $b\le n-2$. Suppose for one of
+the three choices of energy $E_r$ that
+\begin{equation}\label{eq:test}
+        E_r\ge\frac{c_r}{r^2}(\overline I_r-d_0),\qquad
+               c_r\ge0,\quad d_0\ge0 .
+\end{equation}
+The coefficients can vary in $r$ and with the lattice
+parameters. A common $d_0$ can be taken as the maximum
+of individual defects. In the first row $\overline I_r$
+can be replaced by $C_{r+1}$ or $I_{r+1}$, and in the
+other rows by $\theta_r I_{r+1}+(1-\theta_r)Y(n)$.
+The table gives the sequence $L_r$ to which the comparison
+will be applied, and the coefficient $Q_r$.
+\[
+ \begin{array}{lcc}
+    E_r & L_r & Q_r\\ \hline
+    \EE_r(\Hg)                & C_r & c_r/2\\
+    \EE_r(\Hg)+\EE_r(\Hh)     & I_r & \theta_r c_r/2\\
+    \EE_r(p_{s,t})            & I_r & \theta_r c_r/4
+ \end{array}
+\]
+Here $L_r$ is a scalar sequence, unrelated to the spatial
+side $L$.
+
+\begin{theorem}\label{th:rec}
+Compute $g_r$ backwards from the two terminal values by
+\begin{equation}\label{eq:rec}
+   g_b=g_{b+1}=1,\qquad
+       g_{r-1}-2g_r+g_{r+1}=\frac{Q_r}{r^2}g_{r+1}.
+\end{equation}
+Under \eqref{eq:test},
+\begin{equation}\label{eq:result}
+ F(n)\le d_0+
+ \begin{cases}
+       (F(j)-d_0)_+/g_j &\text{in the first row},\\[2pt]
+       2(F(j)-d_0)_+/(1+g_j)&\text{in the other rows}.
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The case $F(n)\le d_0$ is immediate. Otherwise
+$L_r\ge F(n)>d_0$ and $L_b\ge L_{b+1}$. For the first row
+use \eqref{eq:between} to give
+$\overline I_r\ge A_{r+1}\ge C_{r+1}$.
+Also $I_{r+1}\ge C_{r+1}$ if this endpoint information
+is used for the test. For the other rows use
+\eqref{eq:theta} and $Y(n)\ge F(n)$. It follows from
+\eqref{eq:g}--\eqref{eq:p} that
+\begin{equation}\label{eq:scalar}
+    \Delta^2 (L_r-d_0)\ge
+                (Q_r/r^2)(L_{r+1}-d_0).
+\end{equation}
+For any sequence satisfying this inequality the two
+quantities $L_{r+1}-d_0$ and $L_r-L_{r+1}$ are propagated
+backwards by addition and multiplication by nonnegative
+coefficients, with a nonnegative remainder. In detail,
+\[
+   L_{r-1}-L_r\ge L_r-L_{r+1}
+                     +(Q_r/r^2)(L_{r+1}-d_0).
+\]
+Comparing with equality in \eqref{eq:rec} gives
+$L_j-d_0\ge g_j(F(n)-d_0)$. Use $C_j\le F(j)$ in
+the first row, and
+$I_j\le F(j)+F(n-j)-F(n)\le2F(j)-F(n)$ in the others,
+to obtain \eqref{eq:result}.
+\end{proof}
+
+For the reduced scalar problem \eqref{eq:scalar}, the
+factor $g_j$ is optimal given only the terminal lower
+bound on $L_{b+1}$ and the nonnegative terminal difference.
+Equality is attained by $L_r=d_0+g_r(F(n)-d_0)$ in that
+problem. This is no assertion of optimality among Wilson
+laws. In the two rows for $I_r$, the term with $Y(n)$
+in \eqref{eq:theta} gives a further finite improvement.
+One may replace $Q_r g_{r+1}$ in \eqref{eq:rec} by
+\[
+    (Q_r/\theta_r)\big[\theta_r g_{r+1}+1-\theta_r\big]
+\]
+using $Y(n)-d_0\ge F(n)-d_0$. The same induction applies.
+
+\subsection{Sharp scaling of the scalar comparison}
+
+For constant $q\ge0$ put
+\[
+  p=\phi(q)=\sqrt{\tfrac14+q}-\tfrac12,\qquad
+  f_p(x)=\frac{(p+1)x^{-p}+p x^{p+1}}{2p+1}.
+\]
+Thus $p(p+1)=q$, $f_p(1)=1$, $f_p'(1)=0$ and
+$f_p''=q f_p/x^2$. If $Q_r=q$ or $Q_r=q\theta_r$
+and $b,j\to\infty$ with $j/b\to x\in(0,1]$, then
+\begin{equation}\label{eq:profile}
+                        g_j\longrightarrow f_p(x).
+\end{equation}
+In the latter case $b\le m-1$ is understood. The same
+limit holds with the finite improvement above.
+
+Here are details of the approximation. On
+$r/b\ge x/2$, put $u_r=f_p(r/b)$. Taylor's theorem gives
+$\Delta^2u_r-q u_{r+1}/r^2=O_{x,q}(b^{-3})$.
+The initial errors at $b$ for the value and for
+$b(u_b-u_{b+1})$ are zero and $O_{x,q}(b^{-1})$
+respectively. A step with state
+$(g_{r+1},b(g_r-g_{r+1}))$ first forms $g_r$ by adding
+the second component divided by $b$ to the first, and
+adds $(bQ_r/r^2)g_{r+1}$ to the second. Its operator
+norm in the maximum norm is at most $1+C_{x,q}/b$.
+The discretization error in this state is $O_{x,q}(b^{-2})$
+per step. Including $\theta_r$ or the affine improvement
+adds at most $C_{x,q}(1-\theta_r)/b$ when evaluated on
+the smooth comparison sequence. The sum of $1-\theta_r$
+over the steps is $O(\log(b+1))$ for $b\le m-1$.
+Iteration proves \eqref{eq:profile}.
+
+As $x\downarrow0$, $f_p(x)\sim(p+1)x^{-p}/(2p+1)$.
+In particular $q=12$ gives power three exactly. The
+constant-coefficient scalar recursion alone yields a
+power strictly greater than three precisely for $q>12$.
+This statement refers to the normalized energy in
+\eqref{eq:test} and the factors in the table.
+
+\subsection{Varying coefficients without an upper cutoff}
+
+Define the finite product
+\begin{equation}\label{eq:product}
+    P(a,b)=\prod_{r=a}^{b}
+          \left(1+\frac{2(r-1)}{r^2}\phi(Q_r)\right).
+\end{equation}
+For $j<a\le b$ the solution of \eqref{eq:rec} satisfies
+\begin{equation}\label{eq:prod}
+        g_j^2\ge
+        \left(1-\frac{(j-1)^2}{(a-1)^2}\right)P(a,b).
+\end{equation}
+This bound uses no upper bound or smoothness condition
+on the coefficients.
+
+To prove it let $z_r=r(g_r/g_{r+1}-1)\ge0$. The exact
+recurrence gives
+\[
+ z_{r-1}=\frac{(r-1)(rz_r+Q_r)}{r(r+z_r)} .
+\]
+Consequently
+\begin{align*}
+ \frac{g_r^2(1+2z_{r-1})}{g_{r+1}^2(1+2z_r)}
+   &=1+\frac{r(2r-1)z_r^2+2(r-1)(r+z_r)Q_r}
+           {r^3(1+2z_r)}\\
+   &\ge 1+\frac{2(r-1)}{r^2}\phi(Q_r).
+\end{align*}
+The inequality follows from
+$z^2+Q-(1+2z)\phi(Q)=(z-\phi(Q))^2$.
+Multiply from $a$ through $b$ using $g_{b+1}=1$, $z_b=0$.
+Convexity gives $(a-j)(g_{a-1}-g_a)\le g_j-g_a$. Hence
+\[
+  P(a,b)\le g_a^2(1+2z_{a-1})
+       \le g_a^2+\frac{2(a-1)}{a-j}g_a(g_j-g_a)
+       \le\frac{(a-1)^2}{(a-j)(a+j-2)}g_j^2 .
+\]
+The last step maximizes a quadratic in $g_a$. This proves
+\eqref{eq:prod}.
+
+If $Q_r$ stay bounded, $\frac12\log P(2j,b)$ differs from
+$\sum_{r=2j}^b\phi(Q_r)/r$ by $O(1/j)$ with constant
+depending on the bound. With arbitrary $Q_r$ the product
+itself is valid. For example, one may use directly the
+measured ratios $c_r=r^2 E_r/\overline I_r$ when the
+denominator is positive, with $d_0=0$. If
+$\overline I_r=0$ then $Y(n)=0$ by \eqref{eq:between}.
+
+\section{Pressure in physical units}\label{sec:pressure}
+
+Use the ordered limits and hypotheses of \cite{pressure}.
+Set $L=R/a\in4\mathbb N$ at mesh $a$ and side $R$.
+For fixed $t_0>0$, $t>2t_0$ put
+\[
+   j=2\lfloor t_0/(2a)\rfloor,\quad
+   n=2\lfloor t/(2a)\rfloor,\quad b=n/2-1,\qquad
+   \Pi(t)=\liminf_{R\to\infty}\liminf_{a\downarrow0}
+                      R^{-3}F(n).
+\]
+The selections for the field data are fixed independently
+of $t$. Bare parameters can depend on $a,R$, and are the
+same for all the period comparisons at this pair $a,R$.
+Assume $\Pi(t_0)<\infty$. If a defect is used, suppose
+$\limsup_{R\to\infty}\limsup_{a\downarrow0}d_0/R^3=0$
+at each of the large times tested.
+
+\begin{corollary}\label{cor:power}
+Suppose \eqref{eq:test} holds on the ordered tails for
+each fixed $t$ in an unbounded sequence. For a constant
+$c_r=c_*$ throughout $j<r\le b$, set $q=c_*/2$ in either
+of the first two rows or $q=c_*/4$ in the last row. Let
+$p=\phi(q)$. Then at the indicated times
+\[
+ \Pi(t)\le
+ \begin{cases}
+    \Pi(t_0)/f_p(2t_0/t)&\text{in the first row},\\
+    2\Pi(t_0)/(1+f_p(2t_0/t))&\text{in the other rows}.
+ \end{cases}
+\]
+In particular $c_*>24$ in the first two rows, or $c_*>48$
+in the last row, suffices for $t^3\Pi(t)=O(t^{3-p})$
+with $p>3$. Under the reconstruction and field hypotheses
+of \cite[Theorem 1.1]{pressure}, this implies a positive
+gap in almost every vacuum phase.
+
+For varying coefficients and $t>4t_0$, the same conditional
+gap conclusion holds if for some $\epsilon>0$ and $c>0$
+\begin{equation}\label{eq:productcriterion}
+   \liminf_{R\to\infty}\liminf_{a\downarrow0}
+            P(2j,b)^{1/2}\ \ge\ c(t/t_0)^{3+\epsilon}
+\end{equation}
+along an unbounded sequence of such times.
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:result} and \eqref{eq:profile} with
+$j/b\to2t_0/t$. For \eqref{eq:productcriterion}, apply
+\eqref{eq:prod} with first index $2j$, so
+$g_j\ge(\sqrt3/2)P(2j,b)^{1/2}$. In either case take the
+upper bounds along nested selections realizing the finite
+initial lower limit at $t_0$. The unrestricted lower limits
+on the left can only decrease. The assumed defect vanishes.
+The power bounds now follow from the explicit positive
+profile or the product, and the last implication uses
+the pressure criterion cited above.
+\end{proof}
+
+\subsection{A logarithmic improvement at the critical power}
+
+One need not keep a fixed margin over the critical coefficient
+if the time estimates hold on a sufficiently large set.
+Let $\delta:[t_0,\infty)\to[0,\infty)$ be continuous and
+bounded. At each sufficiently large $t$ in a measurable
+set of positive upper logarithmic density suppose that
+\eqref{eq:test} holds with
+\[
+       \frac{c_r}{\sigma}\ge 12+\delta(ar)
+                 \qquad (2j\le r\le b)
+\]
+on the same ordered tails, with $\sigma=2$ for the first
+two rows and $\sigma=4$ for the last row. We allow $c_r=0$
+for $j<r<2j$. Then
+\begin{equation}\label{eq:critical}
+ t^3\Pi(t)\le C\,t_0^3\Pi(t_0)
+    \exp\!\left[-\int_{2t_0}^{t/2}
+         \frac{\delta(s)}{\sqrt{49/4+\delta(s)}+7/2}
+                                           \frac{\dd s}{s}\right].
+\end{equation}
+Indeed replace $Q_r$ in the product by the indicated lower
+bound, including $\theta_r$ when present. Omitting this last
+factor in the log sum costs $O(\log(b+1)/j)$ since $\phi$
+is Lipschitz and $\delta$ bounded. At fixed $t$ the remaining
+sum converges to the integral of $\phi(12+\delta(s))$
+against $\dd s/s$ from $2t_0$ to $t/2$. Its constant part
+is $3\log(t/(4t_0))$. Apply \eqref{eq:prod} and
+\eqref{eq:result} as above. This proves \eqref{eq:critical}
+with an absolute prefactor. If
+$\int_{t_0}^\infty\delta(s)\dd s/s=\infty$, the right
+side tends to zero on the stated set, sufficient under
+\cite[Theorem 1.1(a)]{pressure}. For example
+$\delta(s)=A/(1+\log(s/t_0))$ with $A>0$ gives a factor
+$O((1+\log(t/t_0))^{-A/7})$. Indeed the integrand before
+$\dd s/s$ differs from $\delta/7$ by at most $\delta^2/343$,
+whose integral in logarithmic scale is finite in this example.
+
+\subsection{Necessary scales and what is missing}
+
+The initial pressure in this argument requires control at
+only one physical time. For example, the Green function
+test in \cite{pinned} with bounded ordered lower limit
+of $aK$ at $t_0$ would suffice, where $K$ there denotes
+a comparison coefficient. It is enough here to have this
+initial bound along the selections on which the comparison
+of bridge energies is subsequently applied.
+
+Suppose $0<\Pi(t)$ at one fixed $t>2t_0$. On nested
+selections realizing $\Pi(t_0)<\infty$ the factor $g_j$
+is bounded if \eqref{eq:test} holds with the stated defect,
+by \eqref{eq:result}. By \eqref{eq:prod} this rules out
+coefficients $c_r$ diverging uniformly on any fixed positive
+fraction of the indices in $[\alpha n,\gamma n]$ with
+$t_0/t<\alpha<\gamma<1/2$. Indeed use the product starting
+at $\lceil\alpha n\rceil$. There $\theta_r$ is bounded
+below, and if at least $\eta n$ of the $c_r$ exceed
+$M\to\infty$, the log product is bounded below by
+$\eta n\log(1+c\,\phi(c'M)/n)$ for positive constants
+$c,c'$, which diverges. In particular one cannot replace
+$r^{-2}$ in \eqref{eq:test} by a uniformly larger order
+on such a fraction while keeping positive limiting pressure.
+
+For the same fixed $t$ the lower bound
+$\overline I_r\ge F(n)$ implies that \eqref{eq:test}
+with a positive constant would require $E_r/V$ at least
+of order $n^{-5}$ on those macroscopic separations.
+This follows from $F(n)/R^3$ bounded below and
+$n^3/V\sim t^3/R^3$. Proposition~\ref{prop:mean} gives
+the corresponding upper order in the mean, along the
+finite initial pressure selections. It gives no lower
+bound on the normalized energies, even on a subinterval.
+A lower estimate with the necessary coefficient or product
+growth for the actual Wilson measurements as the mesh goes
+to zero is the unresolved input.
+
+The checks in \path{checks/pairbridge} include finite
+endpoint laws, the two Gaussian observation channels,
+the Hessian identities, and the scalar recursion. These
+checks do not establish \eqref{eq:test} at continuum tuning.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{step} \emph{A one-step Gaussian bridge for Wilson
+energy sums and thermal traces}, companion draft,
+\path{papers/gaussstep.pdf}.
+\bibitem{pinned} \emph{Two pinned trees and a massless Green
+function on Wilson links}, companion draft,
+\path{papers/pinnedgreen.pdf}.
+\bibitem{pressure} \emph{A mass gap test at the inverse cube
+of the thermal period}, companion draft,
+\path{papers/pressuregap.pdf}.
+\end{thebibliography}
+\end{document}

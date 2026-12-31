@@ -1,0 +1,986 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Lim}{\mathcal I}
+\numberwithin{equation}{section}
+\begin{document}
+
+\notetitle{A mass gap test from the relative entropy of two Gibbs states}{Relative entropy of Gibbs states}
+\begin{abstract}
+Start at the Gibbs state of a long period and measure its
+relative entropy against a shorter period on the same spatial
+box. We bound this quantity below by a sum of local transition
+probabilities with individual thermal weights, up to an
+exponentially small error per site. A bounded perturbation of
+the Hamiltonian controls the reverse transitions without
+charging the initial energy. This allows an affine part of
+the log partition function, including common multiplicities,
+to cancel. A symmetric version is an affinity of two ordinary
+Wilson cut densities and has a positive integral formula in
+terms of conditional forces. We state the separate compactness
+and field assumptions needed for spectral conclusions.
+The large-distance upper bounds remain open.
+\end{abstract}
+
+\section{The comparison}\label{sec:start}
+
+On a periodic Wilson lattice with compact matrix group take
+a spatial cube of side $M$ and even time lengths
+$4\le n\le M$, $M\in4\mathbb N$, $M\ge12$. Use the same bare Wilson
+action at all time lengths. Write $K$ for the unnormalized
+positive one-step transfer with split spatial weights as in
+\cite{cuts}, $T=K/\norm K$, and put
+\[
+    F(j)=\log Z(j,M^3),\qquad Y(j)=\log\Tr T^j,\qquad
+             \gamma_j=T^j/\Tr T^j .
+\]
+Use real $j>2$ for $Y$ by spectral calculus. Let
+$\KL(\sigma\Vert\rho)=\Tr\sigma(\log\sigma-\log\rho)$ be
+relative entropy, with natural logarithms, on the common
+support when the states are Gibbs states of $T$.
+Consider the two finite readings
+\begin{align}
+ B(n,M)&=\KL(\gamma_M\Vert\gamma_n)
+           =Y(n)-Y(M)+(M-n)Y'(M),\label{eq:B}\\
+ D(n,M)&=F(n)+F(2M-n)-2F(M).\label{eq:D}
+\end{align}
+The scalar transfer normalization cancels in each, so one
+can use $Y$ in place of $F$ in \eqref{eq:D}. We have
+\begin{align}
+ D(n,M)&=B(n,M)+\KL(\gamma_M\Vert\gamma_{2M-n}),\nonumber\\
+ 0\le B(n,M)&\le D(n,M)\le Y(n)-Y(M)
+                    \le F(n)-(n/M)F(M).\label{eq:order}
+\end{align}
+Indeed the energy terms cancel in the sum of the two relative
+entropies. Monotonicity and nonnegativity of $Y$ give the
+remaining bounds. Zero transfer eigenvalues can be omitted.
+Each of $B,D$ decreases as $n$ increases to $M$ by convexity
+of $Y$.
+
+More explicitly, let $U=-\log T$ on the support. Taylor's
+formula gives the nonnegative integrals
+\begin{align*}
+ B(n,M)&=\int_n^M (x-n)\operatorname{Var}_{\gamma_x}(U)\,\dd x,\\
+ D(n,M)&=\int_n^{2M-n}(M-n-|x-M|)
+                         \operatorname{Var}_{\gamma_x}(U)\,\dd x .
+\end{align*}
+The variance depends on the entire spectrum at each period.
+Both readings discard any additive affine function of the
+period in the log trace. For example a tensor product with
+a fixed multiplicity space at zero Hamiltonian adds the same
+constant to every $Y(j)$ and leaves \eqref{eq:B}--\eqref{eq:D}
+unchanged. More generally an independent factor with all
+energies in an interval of length $\delta$ contributes at
+most $(M-n)^2\delta^2/4$ to $D$, in units of one lattice step.
+This follows by integrating the second derivative of its log
+trace, a variance bounded by $\delta^2/4$. The statement allows
+arbitrary multiplicities in that factor. There is no assumption
+that a Wilson spectrum splits in this way.
+
+\subsection{Conditional conclusions}
+
+Set $R=aM$ at lattice spacing $a$, $n=2\lfloor t/(2a)\rfloor$
+for fixed $t>0$, and use the ordered lower limits
+\[
+ \Lim X=\liminf_{R\to\infty}\liminf_{a\downarrow0} X_{a,R},\qquad
+ \KK(t)=\Lim\frac{B(n,M)}{R^3},\qquad
+ \DD(t)=\Lim\frac{D(n,M)}{R^3}.
+\]
+The independent spectral factor above contributes at most
+$(\delta/a)^2/(4R)$ to the normalized readings. Thus even
+unbounded multiplicity with bounded physical energy spread
+makes no contribution in the ordered limit. Additional
+levels in a direct sum can change the Gibbs weights and
+are not covered by this cancellation.
+
+Use specified field selections independent of $t$. Assume
+the quarter-period trace condition
+\begin{equation}\label{eq:quarter}
+         Y(M/4)-\tfrac14Y(M)\le C_R<\infty
+\end{equation}
+on the selected mesh tails at each sufficiently large $R$.
+There is no bound on its growth with $R$. We give an
+alternative that enforces this input in Section~\ref{sec:mesh}.
+
+\begin{theorem}\label{th:gap}
+Take $P=\KK$ or $P=\DD$ with \eqref{eq:quarter}.
+\begin{enumerate}[label=(\alph*)]
+\item Under the field and reconstruction assumptions of
+\cite[Section 3]{ordered}, for every positive spectral point
+$E$ of any of its phases and every $\epsilon>0$ one has
+\begin{equation}\label{eq:exponential}
+              P(t)\ge c_\epsilon e^{-t(E+\epsilon)}
+                               \qquad(t>0).
+\end{equation}
+Thus $\limsup_{t\to\infty}(-\log P(t))/t\ge\mu>0$ implies
+$\spec H_\sigma\subset\{0\}\cup[\mu,\infty)$
+in every phase covered there.
+\item Under the separate assumptions of
+\cite[Section 2]{pressuregap}, put $h(t)=t^3P(t)$.
+Each of the following conditions suffices for a gap above
+zero in almost every vacuum phase.
+\begin{enumerate}[label=(\roman*)]
+\item $h(t)\to0$ on a measurable set of positive upper
+logarithmic density.
+\item $h(t_j)=O(t_j^{-\eta})$ for some $\eta>0$ along a
+sequence $t_j\to\infty$.
+\item $h(t_j)\to0$ on a sequence $t_j\to\infty$ and the
+dimensionless stress readings of \cite[Section 6]{pressuregap}
+are uniformly tight in the phase measure on that sequence
+for an admissible order $q$.
+\end{enumerate}
+If the power bound holds at all large times, then
+$\int m_\sigma^{-\beta}\,\dd\nu(\sigma)<\infty$
+for every $0<\beta<\eta$, where $m_\sigma$ is the lower
+endpoint of the strictly positive spectrum and $\nu$ is the
+phase measure.
+\end{enumerate}
+\end{theorem}
+
+The inequality \eqref{eq:order} is in the wrong direction
+to deduce these implications from the corresponding upper
+tests on the ordinary pressure. The central estimate is a
+lower bound directly on $B$. Its proof replaces the use of
+the initial mean energy in \cite[Sections 3--4]{intensity}
+by a relative entropy estimate. Sections~\ref{sec:mesh}
+and~\ref{sec:signals} identify what is used from the field
+hypotheses.
+
+\section{A perturbed Gibbs bound for lowering operators}\label{sec:lower}
+
+Let $H\ge0$ be self-adjoint with $Z(R/4)=\Tr e^{-RH/4}<\infty$,
+write $Y_H(s)=\log Z(s)$ and $\rho_R=e^{-RH}/Z(R)$.
+The parameter $R$ in the operator estimates is the inverse
+temperature in whichever units are being used. Set
+$C(u)=e^{\ii uH}Ce^{-\ii uH}$.
+Let $C_i$, $1\le i\le N$, be bounded operators with transfer
+in a fixed band $[d,b]$, $0<d<b$. Thus the entry from input
+$l$ to output $a$ vanishes unless $d\le E_a-E_l\le b$.
+Assume the row estimate
+\begin{equation}\label{eq:rows}
+   \max_i\sum_j\norm{[C_i(z)^*,C_j]}
+                    \le K_0(1+|z|)^p
+                    \qquad(z\in\R)
+\end{equation}
+with $K_0\ge1$, $p\ge0$. All spectral matrix formulas use
+an orthonormal energy basis. For a smooth compact multiplier
+$f$ write $f(\ad H)C$ for the operator obtained by multiplying
+each entry by $f(E_a-E_l)$. Equivalently use Fourier
+inversion against the time translates of $C$. A cutoff equal
+to one on the transfer band shows that the $C_i$ are smooth
+under time translations in norm and have bounded commutators
+with $H$.
+
+\begin{lemma}\label{lem:tilt}
+Fix $0<\kappa<d$ and put $r=(d-\kappa)/2$.
+Take a real even $g_0\in C_c^\infty((-r,r))$ of $L^2$ norm
+one, with unitary Fourier convention
+\[
+         g_0(x)=(2\pi)^{-1/2}\int q_0(v)e^{\ii vx}\,\dd v .
+\]
+For $u\in\R$ let
+\[
+  W_u^\circ=\sum_i\int |q_0(v)|^2
+                          C_i(u+v)C_i(u+v)^*\,\dd v .
+\]
+For every state $\sigma$ supported on a bounded spectral
+subspace of $H$,
+\begin{equation}\label{eq:tilt}
+      \Tr\sigma W_u^\circ
+       \le \frac{1}{\theta R}\KL(\sigma\Vert\rho_R)
+                       +\frac{N K_0}{e^{\kappa R}-1}
+\end{equation}
+with $\theta>0$ depending only on $r,K_0,p,g_0$.
+In particular it is independent of $u,R,N$.
+\end{lemma}
+
+\begin{proof}
+Define the lowering family and its column by
+\[
+    A_{i,\eta}=\big(g_0(\ad H-\eta)C_i(u)\big)^*,\qquad
+    (D\xi)_{i,\eta}=A_{i,\eta}\xi ,
+\]
+with Lebesgue measure on $\eta$ and counting measure on $i$.
+Write $W=W_u^\circ$ temporarily. Parseval gives
+\begin{align}
+       D^*D&=W,\qquad
+       \sum_i\int A_{i,\eta}A_{i,\eta}^*\,\dd\eta
+                         \le W+N K_0 I,\label{eq:Dparse}\\
+ \operatorname{Re} D^*(\widehat H D-DH)
+       &=-\sum_i\int\eta A_{i,\eta}^* A_{i,\eta}\,\dd\eta
+                        \le -(d-r)W .\label{eq:negative}
+\end{align}
+Here $\operatorname{Re}$ takes the Hermitian part. Hats
+denote diagonal amplification to the column space.
+In \eqref{eq:Dparse} the difference of the two products is
+the $|q_0(v)|^2$ average of the sum of
+$[C_i(u+v)^*,C_i(u+v)]$, bounded using \eqref{eq:rows}
+at zero. For \eqref{eq:negative} the two positive drops
+$x,y$ associated with two input entries leading to the
+same output have average $(x+y)/2$. Reflection about this
+midpoint gives
+\[
+   \int\eta g_0(x-\eta)g_0(y-\eta)\,\dd\eta
+       =\tfrac{x+y}{2}\int g_0(x-\eta)g_0(y-\eta)\,\dd\eta.
+\]
+The support in $\eta$ lies in $[d-r,b+r]$. All commutators
+in \eqref{eq:negative} extend boundedly by band limitation
+and Fourier inversion, so the energy-core calculation
+extends to $\operatorname{Dom}H$.
+
+We also have
+\begin{equation}\label{eq:rowmatrix}
+ DD^*\le \widehat W+K_1 I,\qquad
+ K_1=K_0\int |q_0(v)|^2(1+|v|)^{2p}\,\dd v .
+\end{equation}
+Indeed a Fourier change of coordinates on the column space
+replaces the family by $A_{i,v}'=q_0(v) C_i(u+v)^*$,
+up to a reflection of the variable. In the matrix
+$A_\alpha' (A_\beta')^*$ commute the factors.
+The commutator matrix has norm at most $K_1$. To see this,
+the site matrix of norms at fixed $v,w$ has row and column
+sums bounded by
+$K_0 |q_0(v)q_0(w)|(1+|v|)^p(1+|w|)^p$
+by \eqref{eq:rows} and adjoints. Apply the matrix norm
+bound first on the sites and then the rank-one integral
+bound on the times. The reversed product in the quadratic
+form is bounded by
+\[
+ \iint \norm{A'_\beta\xi_\alpha}
+               \norm{A'_\alpha\xi_\beta}\,\dd\alpha\,\dd\beta
+                 \le\int\langle\xi_\alpha,W\xi_\alpha\rangle
+                                                     \,\dd\alpha .
+\]
+This is the row argument of \cite[Lemma 2.2]{ordered}
+before using any comparison with $H$.
+
+Set $\theta=r/K_1$ and $H_\theta=H-\theta W$.
+By \eqref{eq:rowmatrix},
+$W^2-D^*\widehat W D\le K_1 W$.
+Thus \eqref{eq:negative} gives
+\begin{equation}\label{eq:perturbed}
+       \operatorname{Re} D^*(\widehat H_\theta D-D H_\theta)
+                             \le-\kappa W .
+\end{equation}
+The bounded perturbation has discrete spectrum and finite
+Gibbs trace at $R$ by the min--max principle. Use its
+orthonormal eigenbasis, energies $\lambda_l$ and Gibbs
+weights $p_l=e^{-R\lambda_l}/Z_\theta$, with
+$Z_\theta=\Tr e^{-RH_\theta}$. The nonnegative weights
+$p_l|(A_{i,\eta})_{al}|^2\,\dd\eta$ have total mass
+$w=\Tr(e^{-RH_\theta}W)/Z_\theta$. If $w>0$ their normalized
+mean of $\lambda_a-\lambda_l$ is at most $-\kappa$ by
+\eqref{eq:perturbed}. The first absolute moment is finite
+by the bounded column commutator and Cauchy--Schwarz.
+Hence Jensen's inequality gives
+\[
+ w e^{R\kappa}\le
+ \sum_{i,a,l}\int p_l|(A_{i,\eta})_{al}|^2
+                 e^{-R(\lambda_a-\lambda_l)}\,\dd\eta
+ =\sum_{i,a,l}\int p_a|(A_{i,\eta})_{al}|^2\,\dd\eta
+ \le w+N K_0 .
+\]
+This also holds if $w=0$.
+
+Finally $Z(R)\ge\sum_l\exp[-R\langle l,Hl\rangle]$
+in the perturbed basis by spectral Jensen, so
+$\log Z_\theta-Y_H(R)\le R\theta w$ by another Jensen
+inequality. The variational inequality
+$\log Z_\theta\ge\mathcal S(\sigma)-R\Tr\sigma H_\theta$
+with $\mathcal S(\sigma)=-\Tr\sigma\log\sigma$ now gives
+\eqref{eq:tilt}. One may obtain the variational inequality
+by the same spectral Jensen bound in the eigenvectors of
+$\sigma$ followed by the scalar log-sum inequality.
+\end{proof}
+
+\section{A relative entropy bound linear in the signal}\label{sec:intensity}
+
+\begin{theorem}\label{th:signal}
+Under the assumptions of Section~\ref{sec:lower}, for each
+$0<\kappa<d$ there exist $c,C>0$ depending only on
+$d,b,\kappa,K_0,p$ such that, for $R\ge1$ and $0<t\le R$,
+\begin{align}
+ \KL(\rho_R\Vert\rho_t)&\ge
+       c\sum_{i,a,l}(\rho_R)_{ll}
+           e^{-t(E_a-E_l)} |(C_i)_{al}|^2
+                       -C N e^{-\kappa R}.\label{eq:main}
+\end{align}
+If $Z(t)=\infty$ take the left side to be $+\infty$.
+\end{theorem}
+
+Since
+\[
+  \KL(\rho_R\Vert\rho_t)
+       = Y_H(t)-Y_H(R)-(R-t)\Tr\rho_R H ,
+\]
+the initial energy is subtracted. The proof does not use
+a uniform upper bound on $\Tr\rho_R H$ or allow that
+quantity as an error term.
+
+\subsection{Frequency windows}
+
+Use the frequency decomposition of
+\cite[Sections 2--4]{intensity}. We give the identities
+and estimates relevant to the new comparison.
+Choose a fixed real even smooth $\phi$ supported in $[-1,1]$
+with $\norm\phi_2=1$, and set
+\[
+  \delta=\frac d{1+td},\qquad g(x)=\delta^{-1/2}\phi(x/\delta),
+  \qquad g_t(x)=e^{-tx/2}g(x).
+\]
+Use $q,q_t$ for the inverse unitary transforms of $g,g_t$,
+as in Lemma~\ref{lem:tilt}. Write
+\begin{align*}
+  D_i&= e^{-t\ad H/2} C_i,\qquad
+  B_i(\eta)=g(\ad H-\eta)D_i,\\
+  V&=\sum_i\int B_i(\eta)^*B_i(\eta)\,\dd\eta,\qquad
+  J=\sum_i\int\eta B_i(\eta)^*B_i(\eta)\,\dd\eta,\\
+  W&=\sum_i\int e^{t\eta}B_i(\eta)B_i(\eta)^*\,\dd\eta .
+\end{align*}
+For $D_i$ use a smooth multiplier equal to the indicated
+one on $[d,b]$ with a fixed compact cutoff. Let
+\[
+  \LL\sigma=
+   \sum_i\int B_i(\eta)\sigma B_i(\eta)^*\,\dd\eta
+                           -\tfrac12(V\sigma+\sigma V).
+\]
+Parseval and the midpoint identity in Section~\ref{sec:lower}
+give
+\begin{align}
+    V &=\sum_i\int |q(v)|^2 D_i(v)^* D_i(v)\,\dd v,\nonumber\\
+    \LL^*H &=J\le (b+\delta)V,\label{eq:trialops}\\
+    W &=\sum_i\int |q_t(v)|^2 C_i(v) C_i(v)^*\,\dd v .\nonumber
+\end{align}
+Indeed $e^{t\eta/2}B_i(\eta)=g_t(\ad H-\eta)C_i$.
+The gain term of $\LL$ can equally be written as the
+mixture of jumps $D_i(v)$ with density $|q(v)|^2$.
+All identities hold also on compressing the operators
+to a bounded energy interval before forming the products.
+
+The pointwise weight $|q_t|^2$ is dominated uniformly in $t$
+by $C w_\delta$, with
+\[
+    w_\delta(v)=\frac{\delta}{\pi(1+\delta^2v^2)}.
+\]
+In fact $t\delta\le1$, so the rescaled smooth kernel on
+$[-1,1]$ and its first derivative are uniformly bounded.
+Fourier inversion and one integration by parts prove the
+claim. Moreover $w_\delta*|q_0|^2\ge c w_\delta$ for the
+\emph{fixed} window $q_0$ from Lemma~\ref{lem:tilt}.
+Restrict the convolution to a fixed bounded interval of
+positive $|q_0|^2$ mass and use $\delta\le d$. Hence
+\begin{equation}\label{eq:Wrelative}
+  W\le C\int w_\delta(u) W_u^\circ\,\dd u,\qquad
+  \Tr\sigma W\le\frac{C}{R}\KL(\sigma\Vert\rho_R)
+                  + C N e^{-\kappa R}
+\end{equation}
+for finite spectral support, using $R\ge1$. This averaging
+step keeps the perturbation strength in Lemma~\ref{lem:tilt}
+uniform even for very narrow trial windows.
+
+\subsection{The two entropy inequalities}
+
+Work first on the compression $P_L=\mathbf1_{[0,L]}(H)$
+with all superscripts $L$ suppressed except where needed.
+Start the trace-preserving trial evolution
+$\sigma_s=e^{s\LL}\rho_R^L$ at the normalized compressed Gibbs
+state. The generator has a positive gain map and loss by
+left and right multiplication by $-V/2$. The integral
+expansion around $X\mapsto e^{-sV/2} X e^{-sV/2}$ gives
+positivity and preserves strict positivity in finite
+dimension. Denote expectations at time $s$ by $V_s,W_s,J_s$.
+In an eigenbasis of $\sigma_s$ with eigenvalues $p_l>0$,
+\[
+   \frac{\dd}{\dd s}\mathcal S(\sigma_s)
+       =\sum_{i,a,l}\int |(B_i(\eta))_{al}|^2
+                           p_l\log(p_l/p_a)\,\dd\eta .
+\]
+Using $x\log(x/y)\ge(1+t\eta)x-e^{t\eta}y$ gives
+$\mathcal S'(\sigma_s)\ge V_s+tJ_s-W_s$. The derivative
+of the energy equals $J_s$ by \eqref{eq:trialops}.
+Apply the Gibbs variational inequality at $t$ and also
+differentiate $X_s=\KL(\sigma_s\Vert\rho_R^L)$ to get
+\begin{align}
+ \KL(\rho_R^L\Vert\rho_t^L)
+       &\ge\int_0^\tau (V_s-W_s)\,\dd s,\label{eq:target}\\
+ X_0&=0,\qquad X'_s\le R(b+d)V_s+W_s .\label{eq:start}
+\end{align}
+These estimates use different reference Gibbs states.
+
+The row bound \eqref{eq:rows} need not survive compression.
+We use \eqref{eq:Wrelative} in the full space, since the
+compressed product satisfies $W^L\le P_L W P_L$ by the last
+line of \eqref{eq:trialops}. For the same trial state on
+the full space
+\[
+   \KL(\sigma_s\Vert\rho_R)=X_s+\ell_L,\qquad
+           \ell_L=\log Z(R)-\log Z^L(R)\to0 .
+\]
+It follows that, with $E_L=N e^{-\kappa R}+\ell_L/R$,
+\[
+        W_s\le C(X_s/R+E_L),\qquad
+           (X_s/R)'\le (b+d)V_s+C X_s/R+C E_L .
+\]
+Integrating \eqref{eq:start} with these bounds gives,
+for $0\le\tau\le1$,
+\begin{equation}\label{eq:gronwall}
+    \int_0^\tau W_s\,\dd s\le
+             C_1\tau\int_0^\tau V_s\,\dd s+C_1\tau E_L ,
+\end{equation}
+where $C_1$ is independent of $t,R,L,N$.
+
+Take $0<\tau\le1$ fixed with $C_1\tau\le1/2$.
+Remove the compression at fixed data. At $R$ the log trace
+and initial energy converge since $Z(R/4)<\infty$, while at
+$t$ the trace converges monotonically. The compressed jumps
+and their adjoints converge strongly with uniform bounds for
+these fixed data. Thus the gain maps and the loss terms
+converge on every trace class input in trace norm, first by
+testing rank one and then by approximation. The same is true
+of the exponentials uniformly on $0\le s\le\tau$ by their
+series. The initial states converge in trace norm, and
+$V^L\to V$ strongly with bounded norms by
+\eqref{eq:trialops}. Therefore \eqref{eq:target} and
+\eqref{eq:gronwall} yield
+\begin{equation}\label{eq:full}
+ \KL(\rho_R\Vert\rho_t)
+    \ge \tfrac12\int_0^\tau V_s\,\dd s-C_1\tau N e^{-\kappa R}
+\end{equation}
+with $V_s$ now computed on the uncompressed evolution.
+
+\subsection{The intensity cannot fall too quickly}
+
+We recall the uncompressed argument from
+\cite[Section 4]{intensity}. Write $A_D(z)$ for the left
+side of \eqref{eq:rows} with $C_i$ replaced by $D_i$.
+Use $D_\alpha=D_i(u)$ with counting measure on sites and
+$|q(u)|^2\,\dd u$ on time. Direct expansion gives
+\begin{align*}
+ \LL^* V={}&\tfrac12\iint [D_\alpha,D_\beta]^*[D_\alpha,D_\beta]\,
+                                        \dd\alpha\,\dd\beta\\
+           &+\iint D_\beta^*[D_\alpha^*,D_\beta]D_\alpha\,
+                                        \dd\alpha\,\dd\beta .
+\end{align*}
+The second line is bounded below by $-S V$, where
+\[
+ S^2=\iint |q(u)|^2|q(v)|^2
+                 A_D(u-v)A_D(v-u)\,\dd u\,\dd v .
+\]
+Indeed in a vector $\xi$ first bound the matrix of
+commutator norms on the sites by the square root of its
+row and column bounds. Next apply Cauchy--Schwarz in
+$u,v$ to the product of that bound and the two site
+norms $(\sum_i\norm{D_i(u)\xi}^2)^{1/2}$ and its copy
+at $v$.
+
+Take the cutoff for $e^{-t\omega/2}$ supported in
+$[d/2,2b]$. The $L^1$ norm of the inverse transform with
+weight $(1+|u|)^p$ is bounded by
+$C_l(1+t)^l e^{-td/4}$ by $l>p+1$ integrations by parts.
+Thus
+\[
+ A_D(z)\le C_l K_0(1+t)^{2l} e^{-td/2}(1+|z|)^p .
+\]
+The corresponding time moments in $S$ grow at most
+polynomially in $\delta^{-1}$ by scaling of $q$.
+Consequently $S\le S_*$ uniformly in $t$, with dependence
+only on the fixed band and row data. We get
+$V_s\ge e^{-S_*s}V_0$. Stationarity at $s=0$ makes $V_0$
+exactly the sum in \eqref{eq:main}. Inserting this bound
+in \eqref{eq:full} proves Theorem~\ref{th:signal}.
+
+\paragraph{A boundary case.}
+At $t=R$ the relative entropy vanishes. For a two-level
+system with a nonzero upward transition the intensity is
+still strictly positive. An error term or a restriction on
+the two temperatures is therefore necessary. The error of
+\eqref{eq:main} will vanish at fixed physical time when
+the reference period diverges. This is where the order
+of limits matters.
+
+\section{The mesh limit and the missing compactness}\label{sec:mesh}
+
+For each selected $R$, condition \eqref{eq:quarter} bounds
+$Y(M/4)$ since $Y(M)\le Y(M/4)$. Take the fixed-period
+transfer selections of \cite{pointlimit} with this bound.
+Along these subsequences the ordered nonzero transfer
+eigenvalues have physical energies $E_{a,i}$ converging in
+$[0,\infty]$, padding by infinity if necessary. Use only
+the finite limits for the Hamiltonian $H_R$.
+Fatou bounds its quarter trace and gives
+\[
+                 Y_{H_R}(t)\le \liminf_a Y(n)
+                                        \qquad(an\to t).
+\]
+At $R$ there is convergence of both the log trace and
+the mean energy. Indeed for the ordered list one has
+$e^{-R E_{a,i}/4}\le C'_R/i$. The $R$-weights are thus
+dominated by a constant times $i^{-4}$, and
+$E_{a,i} e^{-R E_{a,i}}\le C''_R i^{-3}$.
+It follows from \eqref{eq:B}, with
+$-Y'(M)=a\Tr\gamma_M H_a$ for $H_a=-a^{-1}\log T$
+on the support, that
+\begin{equation}\label{eq:limit}
+   \KL(\rho_R\Vert\rho_t)
+             \le\liminf_a B(n,M)
+             \le\liminf_a D(n,M)
+\end{equation}
+on the same selection, using $H_R$ for both Gibbs states
+on the left. When estimating a particular lower limit,
+first choose meshes realizing it and then take transfer
+subsequences. These steps place no growth bound on $C_R$.
+
+\subsection{A way to include compactness in the test}
+
+For any positive weights $\eta_R$ independent of the mesh
+one may replace $B$ or $D$ in the definition of $P$ by
+\begin{equation}\label{eq:aug}
+           B\ \text{or}\ D
+              \quad\text{plus}\quad
+              \eta_R\big[Y(M/4)-\tfrac14Y(M)\big] .
+\end{equation}
+Theorem~\ref{th:gap} holds for this reading without assuming
+\eqref{eq:quarter} separately, provided the remaining field
+hypotheses hold on the resulting selections. Indeed at any
+fixed $t$ with finite lower limit, take periods and then
+meshes approaching it. The positive weight at each such
+period bounds the bracket along those meshes, even if
+$\eta_R$ decreases arbitrarily fast with $R$. The unaugmented
+reading is bounded above by the new one. If
+\eqref{eq:quarter} already holds one can take
+$\eta_R C_R/R^3\to0$ to preserve the original limit.
+
+\paragraph{Why the unaugmented bound alone does not suffice.}
+On a fixed physical box let $k_M\to\infty$, let $P_0$
+project onto the normalized constant vector in dimension
+$k_M$, and take
+\[
+               T_M=P_0+e^{-1/M^2}(I-P_0).
+\]
+This matrix is positive definite and entrywise strictly
+positive, with simple top. Its energy range in lattice
+steps is $1/M^2$. Thus $0\le B\le D\le1/(4M^2)$ for
+$4\le n\le M$ even, while $Y(M/4)-Y(M)/4=
+(3/4)\log k_M+O(1/M)$ diverges.
+The example concerns positive transfer spectra. It shows
+the need to account for the compactness input in this
+argument, without asserting a Wilson counterexample.
+
+\section{From thermal signals to the spectral conclusions}\label{sec:signals}
+
+We make explicit the two distinct sets of hypotheses used in
+Theorem~\ref{th:gap}. Both require that further transfer
+selections preserve the specified field limits. Our estimates
+do not prove these inputs.
+
+\subsection{A positive interval in an individual phase}
+
+For part (a) use the point and cell data, the reflected
+labels and the open real-time commutation cone of
+\cite{pointlimit,pointcone}, and the separated Euclidean
+limits and full-support continuous phase readings of
+\cite[Section 2]{visible} as specified by
+\cite[Section 3]{ordered}. These include density of the
+separated positive-time word vectors. Literal spatial
+translates of the microscopic representatives are retained
+on the transfer selections, for each required finite grid.
+
+Fix a spectral point $E>0$ in such a phase. Choose
+$0<d<E<b<E+\epsilon$.
+For clarity the bounded-operator conclusion of
+\cite[Section 3]{ordered} used here is as follows. Along a
+family of the above transfer limits with $R\to\infty$ there
+is a grid of $c_1R^3\le N\le c_2R^3$ translates and bounded
+operators $C_i$ of transfer in $[d,b]$ with
+\[
+            \norm{C_i\rho_R^{1/2}}_2^2\ge v>0 .
+\]
+Here $\norm\cdot_2$ on operators denotes Hilbert--Schmidt
+norm. The constants are uniform on that family for all
+large $R$. The construction first detects a positive
+interval with a word and a smooth final frequency filter
+by \cite{visible}. Its time kernels can be truncated at
+fixed times by the uniform thermal moments. The bound on
+the fourth moment permits replacing the closed word $F$
+by $F(1+\delta^2 F^*F)^{-1}$ at fixed small $\delta$.
+The affiliation argument of \cite{aff} and the open cone
+then give bounded local operators $Z_i$ before the final
+filter. Thus $C_i=\chi(\ad H_R)Z_i$ for a common smooth
+$\chi$ supported in $[d,b]$.
+
+These operators obey the relative-time row bound
+\eqref{eq:rows}. In fact if $r_{ij}$ is the largest circular
+coordinate distance, the commutator of $Z_i(u)^*$ with
+$Z_j(v)$ vanishes for $|u-v|<c_3 r_{ij}-c_4$ when $i\ne j$.
+For the filtered pair translated by $z$, Fourier inversion
+and the Schwartz tails give for each integer $l$ a bound
+\[
+       C_l\big(1+(c_3 r_{ij}-c_4-|z|)_+\big)^{-l}
+\]
+on its commutator norm. There are at most $C(1+j)^2$
+sites in a unit-width shell of radius $j$ by fixed grid
+spacing. Summing gives \eqref{eq:rows} with $p=3$.
+With any fixed $0<\kappa<d$, Theorem~\ref{th:signal} now
+gives on that family
+\begin{equation}\label{eq:visible}
+   R^{-3}\KL(\rho_R\Vert\rho_t)
+                   \ge c_5 e^{-tb}-C_5 e^{-\kappa R}
+                         \qquad (0<t\le R).
+\end{equation}
+
+If \eqref{eq:exponential} failed, choose $t_j>0$ with
+$e^{t_j(E+\epsilon)}P(t_j)\to0$. By the ordered lower
+limits choose increasing $R_j\to\infty$, $R_j>4t_j+1$
+with $\kappa R_j\ge b t_j+j$, and mesh subsequences with
+the selected finite readings divided by $R_j^3$ at most
+$\delta_j e^{-t_j(E+\epsilon)}$, $\delta_j\to0$.
+Use \eqref{eq:quarter} or \eqref{eq:aug} at each $R_j$
+and extract the transfer data. Combining \eqref{eq:limit}
+and \eqref{eq:visible} on this family gives
+\[
+       \delta_j e^{-t_j(E+\epsilon-b)}
+                     \ge c_5-C_5 e^{-j}
+\]
+for large $j$. This is impossible. The exponential spectral
+conclusion follows by taking the upper limit of the negative
+log rate and sending $\epsilon$ to zero.
+
+\subsection{Bounded local measurements and phases}
+
+For part (b) use the mark and the thermal lift of
+\cite[Section 2]{pressuregap}. In particular its mixed
+Euclidean and real-time word assumptions, uniform point
+bounds, stress tensor and local translation identities and
+the measurable family of phase representations are needed.
+One spatial position in the limiting moments suffices.
+If several positions are used for a measurement below, we
+assume the corresponding joint moment limits and lift.
+Take the same prescribed representatives on each further
+mesh selection. Denote by $H,\Omega$ the limiting cyclic
+Hamiltonian and vacuum, by $\mathcal A(O)$ the local algebra
+generated by the closed time smears at the specified
+positions, and by $P_E$ the spectral family of $H$. Use
+$O_s=\{(u,x):|u|+|x|<s\}$.
+
+For any contraction $F_0\in\mathcal A(O_{\gamma L})$,
+$L>0$ and fixed $0<d_1<d_2$ we claim
+\begin{equation}\label{eq:band}
+     \int_{[d_1/L,d_2/L]} e^{-tE}\,
+          \dd\langle F_0\Omega,P_E F_0\Omega\rangle
+                       \le C_{\gamma,d_1,d_2} L^3 P(t).
+\end{equation}
+The constant is independent of $t,L,F_0$. This is the
+analogue of \cite[Proposition 3.1]{pressuregap} with the
+new reading.
+
+Fix $t,L,F_0$, consider finite $P(t)$, and take periods
+and meshes approaching the two lower limits. Before taking
+the transfer limits at each $R$, include the translates to
+a grid with $\lfloor R/(2L)\rfloor$ equidistant sites per
+spatial coordinate. The eigenbasis on every nonzero transfer
+eigenspace can diagonalize the commuting spatial translations.
+Pass to a common subsequence for the phases of the lattice
+translations approaching each of the finite grid displacements
+on all retained basis indices. The resulting unitaries commute
+with $H_R$ and conjugate the time smears and their closures
+to the translated ones by the transfer construction of
+\cite[Section 3]{pressuregap}.
+
+Use the thermal lift of \cite[Theorem 1.1]{thermallift}
+with time margin $L$. It gives contractions $F_R$ such that
+for smooth compactly supported $\zeta$,
+\[
+ \lim_{R\to\infty}
+  \norm{\zeta(\ad H_R)(F_R\rho_R^{1/2})}_2
+       =\norm{\zeta(H)F_0\Omega}.
+\]
+For a local algebra involving several positions first use
+the finite approximations of \cite[Section 4]{thermallift}
+at fixed accuracy. Retain every position of the chosen
+finite pattern and its grid translates. One then lets the
+accuracy tend to zero since the support bounds and constants
+are uniform. As in \cite[Section 3]{pressuregap}, the
+open cone and the time-interval criterion of \cite{aff}
+give commutation of $F_{R,i}(u)^*$ and $F_{R,j}(v)$ for
+$|u-v|<c_0r_{ij}-c_1L$. Indeed each displacement of a
+generator from its grid center and each time support radius
+is at most $(\gamma+1)L$.
+
+Choose $\chi\in C_c^\infty((d,b))$ equal to one on
+$[d_1,d_2]$ where $0<d<d_1<d_2<b$. Apply
+Theorem~\ref{th:signal} with generator $L H_R$, times
+$R/L,t/L$ and $C_i=\chi(L\ad H_R)F_{R,i}$. The shell
+argument above in the variable $r_{ij}/L$ gives uniform
+row constants. All grid norms agree by conjugation. Thus
+for $R/L$ large and $R>t$, with $\zeta(w)=e^{-tw/2}\chi(Lw)$,
+\[
+ \frac{\KL(\rho_R\Vert\rho_t)}{R^3}
+ \ge \frac{c}{L^3}
+       \norm{\zeta(\ad H_R)(F_R\rho_R^{1/2})}_2^2
+            -\frac{C}{L^3}e^{-\kappa R/L}.
+\]
+Pass to the outer limit using \eqref{eq:limit} and the
+thermal lift. This proves \eqref{eq:band}, with a constant
+independent also of $t/L$. Sending $L$ to infinity first
+at bounded $R/L$ would lose the error estimate.
+
+\subsection{Using the stress records}
+
+We specify how the implications of
+\cite[Sections 4--6]{pressuregap} use \eqref{eq:band}.
+Let $B_\sigma(e)$ denote the norm of the compression of
+$T_{00,\sigma}(0)$ to energies at most $e$ on the stress
+word subspace. For $q>\max(q_0,4)$ with $q_0$ the common
+polynomial order, set
+\[
+ S_j=\{\sigma: 2^{qj} B_\sigma(2^{-j})
+        =\sup_{k\le j}2^{qk} B_\sigma(2^{-k})>0\},
+                         \qquad j\in\mathbb Z.
+\]
+The polar measurement from \cite{rigidity} at $L=2^j$
+is common to all phases in $S_j$. Its squared band norm
+there is bounded below, with $d_1,d_2$ depending only on
+the record order. The direct integral identity of
+\cite[Section 4]{pressuregap} gives the mixed squared norm
+by averaging the squared norms in the phases. Thus
+\eqref{eq:band} and $e^{-tE}\ge e^{-2d_2}$ on this band
+when $t\le2^{j+1}$ give
+\begin{equation}\label{eq:records}
+ h(t)\ge c_q(t2^{-j})^3\nu(S_j)
+                             \qquad(0<t\le2^{j+1}).
+\end{equation}
+
+In each gapless phase the lower density of the records is
+at least $1-4/q$ by \cite[Section 4]{stressrate}. If the
+gapless phases have total measure $p>0$, the mean deficit
+$p-\nu(S_j\cap\{m_\sigma=0\})$ over $1\le j\le J$ has
+upper limit at most $4p/q$ by Fatou. On a set where
+$h(t)\to0$ this deficit at $j=\lfloor\log_2 t\rfloor$
+tends to $p$ by \eqref{eq:records}. Since all the dyadic
+intervals have equal logarithmic length, the upper
+logarithmic density of that set is at most $4/q$.
+Letting $q$ grow proves (i).
+
+For $0<\vartheta<1$ choose also $q>4/(1-\vartheta)$.
+The finite record count of \cite[Section 6]{pressuregap}
+gives at least $(1-\vartheta-4/q)J-O(1)$ records between
+$\lceil\vartheta J\rceil$ and $J$ in each phase with
+$m_\sigma<c_0 2^{-J}$, where $c_0$ is the inverse of
+four times the boost constant of \cite{stressrate}.
+Average \eqref{eq:records} on these indices at their own
+dyadic times or at a common $0<t\le2^{\vartheta J}$. For
+large $J$ this yields
+\[
+ \nu\{m_\sigma<c_0 2^{-J}\}
+ \le C_\vartheta\min\left\{
+     \frac1J\sum_{j=\lceil\vartheta J\rceil}^J h(2^j),
+                  (2^J/t)^3 h(t)\right\}.
+\]
+For (ii) use $J=\lceil(\log_2 t)/\vartheta\rceil$ and
+$3(1/\vartheta-1)<\eta$. The second term tends to zero
+on the sequence. For the all-time bound the first term is
+$O(2^{-\eta\vartheta J})$. Choosing $\eta\vartheta>\beta$
+and integrating the tail gives the stated moment.
+
+Finally the one-scale normalization argument of
+\cite[Section 3]{stressrate} supplies a common detector
+at $L=t$ on $\{m_\sigma<c_0/t,\ J_{q,\sigma}(t)\le U\}$,
+where $J_{q,\sigma}$ is the stress integral there. Applying
+\eqref{eq:band} and the direct integral formula as above,
+\[
+ \nu\{m_\sigma<c_0/t\}\le C(q,U)h(t)
+                          +\nu\{J_{q,\sigma}(t)>U\}.
+\]
+First use the sequence in (iii) and then take $U\to\infty$.
+This completes the proof of Theorem~\ref{th:gap}.
+
+\section{An exact positive Wilson integral}\label{sec:heat}
+
+Here we use a nontrivial compact connected matrix group,
+a fixed bi-invariant metric and Haar probability. Take
+$M\ge5$. Denote by $J_j$ the joint density of the spatial
+links on two opposite cuts of the Wilson torus of even time
+length $j$, with $j=n$ or $j=2M-n$. Both densities are on
+the same product of $6M^3$ group copies. By gluing,
+\[
+ J_j(x,y)=\frac{K^{j/2}(x,y)^2}{Z(j,M^3)},\qquad
+ \Aff(J_n,J_{2M-n})=\int\sqrt{J_n J_{2M-n}}=e^{-D(n,M)/2}.
+\]
+Indeed the positive kernels in the geometric mean compose
+to period $M$. The normalized geometric mean is exactly
+the Wilson law on two cuts of period $M$ separated by arcs
+of lengths $n/2$ and $M-n/2$. It can be asymmetric in the
+arc lengths even though the density is symmetric in the
+two arguments.
+
+Let $p_s,q_s$ now denote the densities obtained from
+$J_n,J_{2M-n}$ respectively by independent heat flow
+of duration $s$ on every observed link. The generator on
+one link is $\Delta=\operatorname{div}\nabla$. Put
+\[
+ A_s=\int\sqrt{p_s q_s},\qquad
+ \dd\vartheta_s=A_s^{-1}\sqrt{p_s q_s}\,\dd x\,\dd y,
+ \qquad D_s=-2\log A_s .
+\]
+In box $j$ write $\mathcal F_{j,e}$ for the derivative
+of the full Wilson log weight on observed link $e$ in an
+orthonormal invariant frame. It uses the six incident
+plaquettes. Denote its conditional mean given both noisy
+cuts by $b_{j,e}(s,x,y)$, using the original box $j$ and
+the heat channel in this conditional expectation.
+
+\begin{proposition}\label{prop:heat}
+For every $u\ge0$,
+\begin{align}
+ D_0&=D(n,M),\nonumber\\
+ D_u&=\tfrac12\int_u^\infty\sum_e
+   \E_{\vartheta_s}
+   \norm{b_{n,e}(s)-b_{2M-n,e}(s)}^2\,\dd s .\label{eq:heat}
+\end{align}
+There are constants $u_0,C$ depending only on the group,
+metric and representation such that
+\begin{equation}\label{eq:tail}
+               D_u/M^3\le C e^{-8\lambda_1 u}
+                         \qquad(u\ge u_0)
+\end{equation}
+with $\lambda_1$ the first positive eigenvalue of $-\Delta$
+on one group copy.
+\end{proposition}
+
+\begin{proof}
+The integration by parts of \cite[Section 2]{heatinfo}
+gives
+\[
+  A_s'=\tfrac14\int\sqrt{p_s q_s}
+                  \norm{\nabla\log p_s-\nabla\log q_s}^2 .
+\]
+Each score on a link equals its conditional force. This
+follows by differentiating the Wilson integral at fixed
+observed links, then commuting the invariant derivatives
+with heat flow and dividing by the noisy density. The two
+posterior means are taken in the two different boxes.
+Only the final mean in \eqref{eq:heat} uses $\vartheta_s$.
+At fixed volume both densities tend uniformly to one by
+connectedness. Integration gives the formula. This
+comparison represents $D$ and gives an upper test for
+$B$ by \eqref{eq:order}. It does not identify $B$ with
+a classical relative entropy of the two cut laws.
+
+We prove a pointwise bound on each score. Let $h_s$ be the
+one-link heat kernel. For $s\ge2$ one has
+\[
+ \norm{h_s-1}_\infty+\norm{\nabla h_s}_\infty
+                 \le C_G e^{-\lambda_1s}=\epsilon_s
+\]
+by the $L^2$ spectral gap between two fixed unit-time
+smoothing steps. First take an arbitrary input on the two
+cuts, independently randomize by Haar rotations at all
+vertices, and apply the noise. For a vertex subset $U$
+let $Z_U$ be this output density on the induced subgraph
+at the given link values. It is positive, and
+$Z_\varnothing=1$. Expand the heat kernels as $1+(h_s-1)$.
+An edge subset with a leaf contributes zero since rotation
+at this leaf integrates its single factor to zero.
+Weights factor across vertex-disjoint components.
+For each remaining connected edge set $H$ the weight
+$w(H)$ and its gradient norm on any one link are bounded
+by $\epsilon_s^{|H|}$.
+
+For $v\in U$, grouping by the component at $v$ gives
+\[
+ Z_U=Z_{U\setminus\{v\}}
+             +\sum_{H:\ v\in V(H)} w(H)Z_{U\setminus V(H)} ,
+\]
+where the sum is over connected nonempty leafless sets
+in the induced graph. They have $k=|H|\ge4$ edges and
+at most $k$ vertices. At most $6^{2k}$ such sets contain
+$v$, by doubling each edge and taking a closed Euler
+walk from $v$. Choose $u_0$ so large that
+$\sum_{k\ge4}(72\epsilon_s)^k\le1/2$ for $s\ge u_0$.
+Then induction on $|U|$ gives
+\[
+       \left|Z_U/Z_{U\setminus\{v\}}-1\right|
+                     \le\sum_{k\ge4}(72\epsilon_s)^k .
+\]
+In fact deleting the other vertices of $H$ in succession
+costs at most a factor two per deletion by induction.
+For an edge $e$ incident to $v$ only the weights of sets
+containing $e$ contribute to the derivative. The same
+sum times two thus bounds $\norm{\nabla_e\log Z_U}$,
+giving $C\epsilon_s^4$. Every gauge invariant input law
+is a mixture of the randomized inputs just considered.
+A score of the mixture is a posterior average of their
+scores, so the same bound holds. Both cut laws have this
+invariance independently on each cut. Square, sum over
+$6M^3$ links and integrate to obtain \eqref{eq:tail}.
+\end{proof}
+
+At fixed physical $t$ the contribution of $[u,\infty)$
+to $t^3D/R^3$ vanishes in the mesh limit if
+$u=(3\log n+\omega(n))/(8\lambda_1)$ with
+$\omega(n)\to\infty$, since $t/a=n+O(1)$.
+At the other end the incident force bound $C_G\beta$
+for bare coupling $\beta$ gives a contribution at most
+$C_G(n+2)^3\beta^2 v$ from $[0,v]$. For example take
+$v=n^{-4}/(1+\beta^2)$. Spatial translations, coordinate
+permutations and cut exchange make all $6M^3$ terms equal
+in an isotropic box. Consequently for any one observed link
+$e$ the unaugmented reading satisfies
+\[
+ t^3\DD(t)=3\Lim\left[
+    n^3\int_v^u\E_{\vartheta_s}
+       \norm{b_{n,e}(s)-b_{2M-n,e}(s)}^2\,\dd s\right].
+\]
+Replacing $(t/a)^3$ by $n^3$ here preserves even infinite
+lower limits by positivity and convergence of their ratio
+to one. The remaining integral requires a bound on differences
+of conditional forces across the two periods. Neither the
+row estimates nor gauge invariance prove the required decay
+there.
+
+The checks in \path{checks/coldratio} use small matrices,
+finite Fourier windows and a circle plaquette. They test
+identities and the compactness obstruction. Proving either
+large-distance upper test, constructing the stated fields
+and verifying the continuum axioms remain separate tasks.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{cuts} \emph{A test on the joint law of two cuts of one Wilson torus},
+companion draft, \path{papers/cuts.pdf}.
+\bibitem{ordered} \emph{Thermal pressure forced by a visible energy interval},
+companion draft, \path{papers/ordered.pdf}.
+\bibitem{pressuregap} \emph{A mass gap test at the inverse cube of the thermal period},
+companion draft, \path{papers/pressuregap.pdf}.
+\bibitem{intensity} \emph{A trace bound linear in the local spectral weight},
+companion draft, \path{papers/intensity.pdf}.
+\bibitem{pointlimit} \emph{Point insertions in a periodic transfer limit},
+companion draft, \path{papers/pointlimit.pdf}.
+\bibitem{pointcone} \emph{Finite propagation for point insertions in a periodic transfer limit},
+companion draft, \path{papers/pointcone.pdf}.
+\bibitem{visible} \emph{Detecting positive energy with filtered point insertions},
+companion draft, \path{papers/visible.pdf}.
+\bibitem{aff} \emph{Local bounded operators from time-smeared fields},
+companion draft, \path{papers/affiliation.pdf}.
+\bibitem{thermallift} \emph{From thermal moments to bounded local measurements},
+companion draft, \path{papers/thermallift.pdf}.
+\bibitem{rigidity} \emph{Low-energy matrix elements from vacuum measurements},
+companion draft, \path{papers/rigidity.pdf}.
+\bibitem{stressrate} \emph{A power test for the mass gap from one vacuum correlator},
+companion draft, \path{papers/stressrate.pdf}.
+\bibitem{heatinfo} \emph{Thermal entropy from noisy Wilson cuts},
+companion draft, \path{papers/heatinfo.pdf}.
+\end{thebibliography}
+\end{document}

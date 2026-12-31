@@ -1,0 +1,1034 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eig}{\mathcal E}
+\newcommand{\X}{\mathcal X}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\numberwithin{equation}{section}
+\begin{document}
+
+\notetitle{Tunnelling and the first Wilson energy levels on a fixed spatial lattice}{Eight electric sectors}
+
+\begin{abstract}
+For the $\mathrm{SU}(2)$ Wilson transfer on a fixed periodic
+spatial cube we give a weak-coupling analysis of individual low
+levels. The first eight states occupy the eight electric sectors
+once each. The positive splittings from the vacuum among these
+states have upper and lower bounds exponential in $-\sqrt\beta$.
+At scale $\beta^{-1/3}$ the spectrum in each sector tends to that
+of a nine-dimensional quartic Schr\"odinger operator, shifted
+by its lowest eigenvalue. Matching bounds on counts throughout
+a shrinking energy window give a scaled thermal trace limit.
+We use a strict closed-walk estimate
+away from the central flat connections, a local reduction by
+rooted gauge transformations, and compactness from transverse
+oscillators. All limits keep the number of spatial sites fixed.
+\end{abstract}
+
+\section{Two scales on one cube}\label{sec:statement}
+
+Identify $G=\mathrm{SU}(2)$ with the unit quaternions. We use
+the round metric on $G$, Euclidean chordal distances $|p-q|$,
+and probability Haar measures. The Lie algebra $\g$ is the space
+of imaginary quaternions, so $[u,v]=2u\times v$. Put
+\[
+ v(g)=1-\tfrac12\operatorname{Re}\Tr g
+     =\tfrac12|g-1|^2,\qquad
+ I_\beta=\int_G e^{-\beta v(g)}\,\dd g,\qquad
+ h=\beta^{-1/2},\quad \eps=h^{2/3}.
+\]
+Fix $L\ge3$, $V=L^3$, and the periodic spatial lattice with
+$V$ vertices and $3V$ positive edges. Each elementary square
+is counted once. On the configurations $\X=G^{3V}$ put
+$S(x)=\sum_p v(x_p)$, where $x_p$ is the plaquette holonomy.
+The unprojected transfer kernel and the physical transfer are
+\begin{align}
+ B(x,y)&=e^{-[S(x)+S(y)]/(2h^2)}
+             \prod_e I_\beta^{-1} e^{-|x_e-y_e|^2/(2h^2)},
+ \label{eq:transfer}\\
+ K&=BP=PB,\qquad \lambda=\norm K=\norm B .\nonumber
+\end{align}
+Here $P$ averages vertex gauge transformations. The Gaussian
+kernel restricted from Euclidean space is positive definite
+by Fourier transformation. The two multiplication factors
+are strictly positive. The top eigenvector of $B$ is simple
+and strictly positive by positivity of its continuous kernel,
+hence invariant under gauge transformations. We use $K$ on
+the physical space of gauge invariant functions. All energies
+below are in lattice units.
+
+Let $A=\{\pm1\}^3$ act by multiplying links that wrap in
+direction $i$ by the central factor $\sigma_i$. This commutes
+with gauge transformations and the transfer. Each of the
+eight real characters $\chi$ determines an electric sector.
+Denote the positive eigenvalues in this sector in decreasing
+order by $\lambda_{\chi,j}$, counted with multiplicity.
+Write $E_{\chi,j}=-\log(\lambda_{\chi,j}/\lambda)$, and let
+$0=E_1<E_2\le\cdots$ list the energies in all sectors together.
+
+On $L^2(\g^3)$ restricted to functions invariant under simultaneous
+conjugation, consider the Friedrichs operator
+\begin{equation}\label{eq:quartic}
+ \HH_V=-\tfrac12\Delta_u+W_4(u),\qquad
+ W_4(u)=\frac1{2V}\sum_{i<j}|[u_i,u_j]|^2 .
+\end{equation}
+Let $e_1(V)<e_2(V)\le\cdots$ be its eigenvalues, counted
+with multiplicity. Discreteness and simplicity at the bottom
+are justified in Section~\ref{sec:limit}. By rescaling,
+$e_j(V)=L^{-1}e_j(1)$.
+
+\begin{theorem}\label{th:main}
+With $L$ fixed, for each fixed $j$ and each $\chi$,
+\begin{equation}\label{eq:limit}
+ \lim_{\beta\to\infty} L\beta^{1/3} E_{\chi,j}
+                         = e_j(1)-e_1(1).
+\end{equation}
+There are positive constants $c,C$ such that for all sufficiently
+large $\beta$,
+\begin{equation}\label{eq:split}
+ e^{-C\sqrt\beta}\le E_2\le E_8\le e^{-c\sqrt\beta},
+ \qquad
+ L\beta^{1/3} E_9\longrightarrow e_2(1)-e_1(1)>0 .
+\end{equation}
+The first eight states contain one state per character.
+For each fixed $j$ there are also $c_j,C_j>0$ such that
+\[
+ \max_{\chi,\chi'}|E_{\chi,j}-E_{\chi',j}|
+                     \le C_j e^{-c_j\sqrt{\beta}} .
+\]
+All bounds and starting values of $\beta$ can depend on $L$.
+\end{theorem}
+
+The picture of a quartic zero-mode Hamiltonian and electric
+splittings in small periodic volumes has a long history,
+including \cite{luscher,flux}. We make no priority claim for
+that picture. Our argument works with the one-step isotropic
+Wilson kernel itself. In particular it treats a growing
+\emph{time} scale without taking a spatial continuum limit.
+The fixed-energy counting asymptotic of \cite{torons} does
+not itself identify the limits of individual shrinking energies.
+We supply the estimates for this different limit below.
+
+\section{An exponential barrier outside the central orbits}
+\label{sec:barrier}
+
+Let $o_\sigma$ be the identity configuration with the central
+seams $\sigma\in A$ inserted. The eight gauge orbits
+$\mathcal O_\sigma$ of these configurations are disjoint.
+Write $\mathcal O$ for their union. Distances on $\X$ use the
+product round metric. Define
+\begin{align}
+ \mu_k&=4\sum_{i=1}^3\sin^2(k_i/2),\qquad
+ \omega_k=\operatorname{arcosh}(1+\mu_k/2),\nonumber\\
+ \Lambda&=\exp\left(-3\sum_{k\ne0}\omega_k\right),
+ \qquad k\in (2\pi/L)(\Z/L\Z)^3 .
+ \label{eq:Lambda}
+\end{align}
+
+\begin{lemma}\label{lem:barrier}
+Fix any closed set $D$ disjoint from $\mathcal O$. There
+are $c_D,C_D>0$ such that any normalized eigenfunction
+$\phi$ of $B$ with eigenvalue tending to $\Lambda$ satisfies
+\[
+             \norm{\mathbf1_D\phi}_2\le C_D e^{-c_D/h}
+\]
+for small enough $h$. Also $\limsup_{h\downarrow0}\lambda\le\Lambda$.
+\end{lemma}
+
+\begin{proof}
+We give the closed-walk argument of \cite[Section 4]{torons}
+with a strict loss. For a fixed positive integer $m$ the row
+sum $B^m1$ is the expectation for a random walk with independent
+left increments of density $e^{-\beta v}/I_\beta$ on every
+link. The weight multiplies $e^{-S/h^2}$ on every intermediate
+layer with half powers at both ends. For any sequence of
+starting fields with row sums bounded below away from zero,
+the initial $S$ is $O(h^2)$. Pass to a subsequence with a
+flat limit $x$ and convergent initial plaquette logarithms
+divided by $h$, with limit $f$.
+
+The step logarithms divided by $h$ converge to independent
+standard Gaussians on the edge Lie algebra, by the quadratic
+minimum of $v$ and the smooth Haar density. Outside a fixed
+chart the tails are exponentially small in $1/h^2$. On bounded
+sets of scaled increments the limiting scaled plaquette logs
+at step $j$ are $f+D_x W_j$ with $D_x$ the covariant curl at
+$x$ and $W_j$ the sum of the first $j$ Gaussian increments.
+This follows by differentiating the plaquette along left
+variations. The differential can be evaluated at the limiting
+flat field by continuity. Since the weights are at most one,
+tightness gives the limiting expectation
+\[
+ \mathbb E\exp\left(-\tfrac12\sum_{j=0}^m
+                      a_j|f+D_x W_j|^2\right),
+ \qquad a_0=a_m=\tfrac12,\quad a_j=1\ (0<j<m).
+\]
+Completing the square bounds it by the value at $f=0$.
+
+The adjoint forward shifts at a flat field are commuting
+orthogonal operators. In a joint eigenbasis the curl is exterior
+multiplication by the vector of shift eigenvalues minus one.
+Hence $D_x^*D_x$ has the nonzero spectrum of the adjoint
+vertex Laplacian $\Delta_x$ twice. For a scalar eigenvalue
+$\mu$ the walk determinant is
+$\cosh(m\operatorname{arcosh}(1+\mu/2))$, by the tridiagonal
+recurrence with diagonal $2+\mu$ except for the last entry
+$1+\mu/2$ and off-diagonals $-1$. The Gaussian exponent of
+the determinant is $-1/2$. Combining the two copies and
+factoring this polynomial in $\mu$ at its Chebyshev roots
+gives the row bound
+\begin{equation}\label{eq:row}
+ \prod_{j=1}^m\det(I+c_j\Delta_x)^{-1},\qquad
+ c_j=\big(2-2\cos((2j-1)\pi/(2m))\big)^{-1}\ge\tfrac14 .
+\end{equation}
+For the identity field this is
+$\prod_{k\ne0}\cosh(m\omega_k)^{-3}
+ \le 2^{3(V-1)}\Lambda^m$.
+
+For $c\ge1/4$ write $\Delta_x=6I-J_x$ and $q=c/(1+6c)$.
+Then $1/10\le q<1/6$ and
+\[
+ \log\frac{\det(I+c\Delta_x)}{\det(I+c\Delta_1)}
+ =\sum_{\ell\ge1}\frac{q^\ell}{\ell}
+                   \big(\Tr J_1^\ell-\Tr J_x^\ell\big)\ge0 .
+\]
+Indeed the series converges since $\norm{J_x}\le6$, and
+each closed walk contributes a nonnegative trace deficit
+relative to the three trivial colors. Thus
+$\limsup\lambda\le\Lambda$ by the symmetric row bound and
+then $m\to\infty$.
+
+Enlarge $D$ to a closed neighborhood $D'$ still at positive
+distance from $\mathcal O$. On flat fields in $D'$ at least
+one straight based period holonomy $H_i$ has
+$1-(\tfrac12\Tr H_i)^2\ge b>0$ uniformly. Otherwise compactness
+gives a flat field with three central holonomies. Transport
+from a root on the universal cover identifies it with the
+corresponding central seam configuration up to gauge, since
+contractible paths differ by elementary squares. For the
+length $L$ closed walk around that period the trace deficit
+is $3-\Tr\Ad H_i=4(1-(\tfrac12\Tr H_i)^2)$. Thus each log
+determinant gains at least $\delta=4b\,10^{-L}/L$. By the
+subsequence argument above,
+\[
+ \limsup_{h\downarrow0}\sup_{x\in D'}\Lambda^{-m}B^m1(x)
+                       \le 2^{3(V-1)}e^{-m\delta}.
+\]
+If there are no flat fields in $D'$ the left side is zero.
+Fix $m$ sufficiently large that for small $h$ this supremum
+is at most $1/2$.
+
+Put $M(x)=\exp(\alpha\dist(x,(D')^c)/h)$ and $T=B^m/\Lambda^m$.
+The absolute row and column sums of $MTM^{-1}-T$ are at most
+$C_m\alpha$ for $0<\alpha\le1$. In fact the extra absolute
+factor is bounded by $\alpha u e^u$ with $u=\dist(x,y)/h$.
+Drop the spatial weights and bound $u$ by the sum of $m$
+scaled step lengths. These have uniform exponential moments
+by $v(g)\ge c\,\dist(g,1)^2$ and $I_\beta\asymp h^3$.
+The Schur test bounds the norm of the conjugated operator
+compressed to $D'$ by $3/4$ for a small fixed $\alpha$.
+Its full norm is bounded, and $M=1$ outside $D'$.
+Apply the eigenvalue equation to $M\phi$. The eigenvalue of
+the conjugated $T$ tends to one, so $\norm{\mathbf1_{D'}M\phi}_2$
+is bounded. The positive distance from $D$ to $(D')^c$
+proves the claim.
+\end{proof}
+
+
+\section{Local coordinates and the transfer kernel}\label{sec:chart}
+
+The central seams are exact symmetries. We work at the identity
+and translate the same coordinates to each orbit. Let $d_0,d_1$
+be the ordinary forward gradient and curl with Lie algebra
+coefficients. Use the subspace
+\[
+ \mathcal N=\ker d_0^*=\g^3_{\rm const}\oplus\B,\qquad
+ X_{x,i}=U_i/\sqrt V+b_{x,i},\quad b\in\B .
+\]
+The second summand consists of transverse arrays with zero
+mean in each direction. By the discrete Fourier transform,
+$A_0=d_1^*d_1|_{\B}$ is positive, with eigenvalues $\mu_k$
+for $k\ne0$ each repeated six times. Put
+$p=\dim\B=6(V-1)$, $q=3(V-1)$ and $d=\dim\mathcal N=9+p$.
+In particular $9V=d+q$.
+
+Use the rooted gauge group $\G_*$ with value one at a chosen
+root vertex. The map
+\[
+                     (g,X)\longmapsto g\cdot\exp X
+              \qquad (g\in\G_*,\ X\in\mathcal N)
+\]
+is a chart for the orbit neighborhood when $|X|$ is small.
+Indeed its derivative at the identity is the orthogonal sum
+of the rooted gradient up to sign and the inclusion of
+$\mathcal N$. The rooted gradient has trivial kernel and
+the same image as $d_0$. The map at $X=0$ is one-to-one by
+rooting. Compactness and local invertibility give injectivity
+on a small product tube, since any collisions on shrinking
+tubes would tend along a subsequence to the same point on
+the orbit. The residual global gauge action is simultaneous
+conjugation. In particular a physical function is independent
+of $g$ here and invariant under this conjugation.
+
+Writing $\dd g$ for probability Haar on the rooted group, the
+measure in the chart is $J(X)\dd X\dd g$. With $v_G=2\pi^2$
+the Riemannian volume of $G$ and $D$ the rooted gradient,
+\begin{equation}\label{eq:jac}
+ J(X)=J(0)(1+O(|X|^2)),\qquad
+ J(0)=v_G^{-(3V-(V-1))}\sqrt{\det(D^*D)}.
+\end{equation}
+The constant is the volume factor of the indicated derivative.
+The smooth function $J$ is invariant under simultaneous
+conjugation and such a linear functional on copies of $\g$
+vanishes. This explains the absence of a first-order term.
+
+\subsection{Reduction of the Gaussian step}
+
+Use Lebesgue space in the chart by multiplying physical
+functions by $\sqrt J$. Write $G_a^{(k)}$ for the Gaussian
+convolution kernel on $\R^k$ of covariance $a^2 I$. A dimension
+superscript is omitted when clear.
+
+\begin{lemma}\label{lem:gauss}
+After the measure change the kinetic kernel, without the two
+spatial weights, is
+\begin{equation}\label{eq:local}
+                   G_h^{(d)}(X-Y)+R_h(X,Y),\qquad
+ |R_h(X,Y)|\le C(h+|X|^2+|Y|^2)\,G_{Ch}^{(d)}(X-Y)
+\end{equation}
+on a sufficiently small fixed chart, as an operator on
+conjugation-invariant functions.
+\end{lemma}
+\begin{proof}
+A single rooted gauge integration remains after using the
+joint gauge symmetry of $B$ at both ends. More precisely, the
+kernel is
+\[
+ \sqrt{J(X)J(Y)}I_\beta^{-3V}
+ \int_{\G_*}\exp\{-T(X,Y,g)/h^2\}\,\dd g,\qquad
+ T=\tfrac12\sum_e|(\exp X)_e-(g\cdot\exp Y)_e|^2 .
+\]
+Let $w=|X|+|Y|$. At $X=Y=0$ the unique minimum in $g$ is
+the identity with Hessian $D^*D$. By compactness and the
+implicit function theorem there is a unique smooth minimizer
+$g_*=\exp t_*$ for small $w$. In rooted exponential coordinates
+the gauge derivative at $t=0$ is $O(w|X-Y|)$, since it
+vanishes on the diagonal and its linear term is, up to sign,
+$D^*(X-Y)=0$. Thus $|t_*|\le C w|X-Y|$. The group exponential
+in normal coordinates has metric $I+O(w^2)$, and chordal
+squared distance differs from squared round distance by
+a fourth-order remainder. Consequently
+\[
+ T(X,Y,g_*)=\tfrac12|X-Y|^2+O(w^2|X-Y|^2).
+\]
+The determinant of the gauge Hessian at the minimum in
+orthonormal coordinates is $\det(D^*D)(1+O(w^2))$,
+again by smoothness and simultaneous conjugation.
+
+The gauge integral equals $e^{-T(X,Y,g_*)/h^2}$ times
+\[
+          \frac{(2\pi h^2)^{q/2}}{v_G^{V-1}\sqrt{\det(D^*D)}}
+                          (1+O(w^2+h)).
+\]
+For a uniform error, use normal coordinates centered at $g_*$
+and rescale by $h$. The phase after subtracting its minimum
+has a uniform quadratic lower bound in a fixed ball and a
+strictly positive lower bound outside. In the ball the
+Taylor remainder divided by $h^2$ is bounded by $Ch|t|^3$
+in the rescaled variable. The exponential difference is
+therefore integrable against a wider Gaussian with total
+error $O(h)$. The same argument gives
+$I_\beta=(2\pi h^2)^{3/2}v_G^{-1}(1+O(h))$.
+Using \eqref{eq:jac}, all volume and determinant constants
+cancel. The error from the phase minimum is bounded by
+$Cw^2 |X-Y|^2/h^2$ times a wider Gaussian. Absorb the
+polynomial into another widening to get \eqref{eq:local}.
+\end{proof}
+
+\subsection{Transverse oscillators}
+
+Denote $S(\exp X)$ by $S(U,b)$. Put $W(U)=S(U,0)$ and
+$A_U=\partial_b^2 S(U,0)$ on $\B$. For $U$ small,
+\begin{align}
+ S(U,b)&=W(U)+\tfrac12\langle b,A_U b\rangle+O(|b|^3),
+       \qquad A_U\ge cI,\label{eq:potential}\\
+ W(U)&=\frac2V\sum_{i<j}|U_i\times U_j|^2 s_i^2s_j^2,\qquad
+ s_i=\operatorname{sinc}(|U_i|/\sqrt V).
+ \nonumber
+\end{align}
+Here $\operatorname{sinc}(t)=\sin(t)/t$ with value one at
+zero. The first derivative in $b$ vanishes by translation
+invariance of the constant field, and $A_U$ at zero is $A_0$
+above by linearization of the curl. For the second identity
+use $|aba^{-1}b^{-1}-1|=|ab-ba|=2|\Im a\times\Im b|$
+on unit quaternions. In particular $W(U)\asymp W_4(U)$ on
+the chart, with relative error $O(|U|^2)$.
+
+Rescale $b=h z$ unitarily, extending functions by zero off
+the chart. Define
+\[
+ a_h(U)=e^{-W(U)/(2h^2)},\qquad
+ m_U(z)=e^{-\langle z,A_U z\rangle/4},\quad
+ Q_U=m_U G_1^{(p)}m_U,\qquad \Lambda(U)=\norm{Q_U}.
+\]
+We write Gaussian kernels also for their convolution operators.
+The reduced transfer between points in the chart now has
+principal kernel
+\begin{equation}\label{eq:principal}
+ a_h(U)a_h(U')G_h^{(9)}(U-U')\,
+                  m_U(z)G_1^{(p)}(z-z')m_{U'}(z') .
+\end{equation}
+The error is bounded in absolute value by
+\begin{equation}\label{eq:err}
+ C(h+|U|^2+|U'|^2)\,G_{Ch}^{(9)}(U-U')e^{-c(|z|^2+|z'|^2)} .
+\end{equation}
+Indeed $S(U,b)\ge W(U)+c|b|^2$ on a small chart.
+Replacing a half spatial weight by $a_h m_U$ costs at most
+$Ch |z|^3 e^{-c|z|^2}$ by \eqref{eq:potential}. Apply
+Lemma~\ref{lem:gauss} and absorb the remaining powers of $z,z'$
+into the Gaussian. In particular the error in the quadratic
+form on $f$ is bounded by
+$C\int(h+|U|^2)|f(U,z)|^2\,\dd U\,\dd z$, by the row bound
+and symmetry.
+
+Each $Q_U$ is a compact positive operator with a simple
+strictly positive ground function. Diagonalizing $A_U$
+gives
+\begin{equation}\label{eq:osc}
+ \Lambda(U)=\exp\left(-\tfrac12\Tr
+            \operatorname{arcosh}(I+A_U/2)\right)
+            =\Lambda(1+O(|U|^2)).
+\end{equation}
+In one coordinate of curvature $\mu>0$, with
+$\cosh\omega=1+\mu/2$, the Gaussian
+$\exp(-(\sinh\omega)z^2/2)$ has eigenvalue $e^{-\omega/2}$
+by direct integration. Positivity makes this the top.
+The multiplicities of $A_0$ give \eqref{eq:Lambda}.
+The last estimate follows by smoothness on positive matrices
+and conjugation invariance. Denote the positive unit top
+function of $Q_0$ by $\Phi$. It is invariant under simultaneous
+conjugation by simplicity.
+
+
+\section{Confinement of the slow variables}\label{sec:tight}
+
+For a function $f$ in the reduced coordinates put
+$g(U)=\norm{f(U,\cdot)}_2$. In the kernel
+\eqref{eq:principal} the norm of the mixed transverse factor
+is bounded by $\sqrt{\Lambda(U)\Lambda(U')}$, using
+$G_1^{(p)}=(G_{1/\sqrt2}^{(p)})^2$ and Cauchy--Schwarz.
+By \eqref{eq:osc} and \eqref{eq:err}, for functions supported
+in one small chart,
+\begin{equation}\label{eq:reduce}
+ \Lambda^{-1}\langle f,B f\rangle
+   \le\langle a_h g,G_h^{(9)}a_h g\rangle
+                +C\int (h+|U|^2)g(U)^2\,\dd U .
+\end{equation}
+Here we identify functions in a chart with their physical
+versions. In bounding integrated errors one uses
+$\int |U'|^2 G_h^{(9)}(U-U')\,\dd U'=|U|^2+9h^2$.
+
+\begin{lemma}\label{lem:tight}
+On a sufficiently small fixed chart,
+\begin{equation}\label{eq:tight}
+ \Lambda^{-1}\langle f,B f\rangle
+ \le (1+Ch)\norm f^2-c\int |U|g(U)^2\,\dd U .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix two distinct directions $i,j$. In Fourier variables the
+Gaussian on all nine coordinates is bounded as a positive
+operator by convolution in $U_j$ only. For $U_i$ fixed and
+nonzero, \eqref{eq:potential} gives
+$W(U)\ge c|U_i|^2 |U_j^\perp|^2$ on the support, where the
+perpendicular component is relative to $U_i$. Since
+$g\ge0$, replace the weights in this last convolution by
+$\exp(-c|U_i|^2|U_j^\perp|^2/(2h^2))$ using positivity of
+the kernel. The two perpendicular factors, rescaled by $h$,
+are oscillators as in \eqref{eq:osc}. The remaining convolution
+has norm one. Their product has norm at most
+\[
+ \exp\{-\operatorname{arcosh}(1+c|U_i|^2)\}
+                     \le 1-c'|U_i|
+\]
+for small $|U_i|$, including zero by continuity. Average
+the estimates for $i=1,2,3$ with any corresponding $j\ne i$.
+Shrink the chart to absorb $C|U|^2$ from \eqref{eq:reduce}.
+\end{proof}
+
+Fix smaller disjoint tubes inside the eight charts and smooth
+invariant cutoffs $\xi_\sigma$ supported there, equal to one
+near the respective orbits, related by the central seams.
+For each normalized physical eigenfunction $\phi$ with
+eigenvalue $\lambda'$ such that
+$\lambda'/\Lambda\to1$ and $\lambda'/\Lambda\ge1-C\eps$,
+write $f_\sigma$ for $\xi_\sigma\phi$ in the reduced coordinates.
+It follows that
+\begin{equation}\label{eq:moment}
+ \sum_\sigma\norm{f_\sigma}^2=1+O(e^{-c/h}),\qquad
+ \sum_\sigma\int |U|\,|f_\sigma(U,z)|^2\,\dd U\,\dd z=O(\eps),
+ \qquad \lambda'/\Lambda\le1+Ch .
+\end{equation}
+Indeed Lemma~\ref{lem:barrier} controls the norm off the
+smaller tubes. Mixed matrix elements between different tubes
+are $O(e^{-c/h^2})$ by separation and \eqref{eq:transfer}.
+Apply \eqref{eq:tight} to the sum of the diagonal terms.
+
+\subsection{Strong compactness after rescaling}
+
+Rescale $U=\eps u$ unitarily and put
+$\mathcal Q=Q_0/\Lambda$. For any sequence of eigenfunctions
+as in \eqref{eq:moment}, the eight rescaled $f_\sigma$ are
+precompact in $L^2$, and every limit has the form
+$F_\sigma(u)\Phi(z)$. To prove this, let
+$\eta$ be a smooth cutoff, supported in $|u|\le 2R$ and one
+in $|u|\le R$, radial and between zero and one. Multiply a
+chart component by $\eta$ and call the result $f_R$. The
+physical cutoff $\zeta=\xi_\sigma\eta(U/\eps)$ has Lipschitz
+constant at most $C_R/\eps$. Symmetry of the kernel gives
+\[
+ \left|\langle \zeta\phi,B\zeta\phi\rangle
+                -\lambda'\norm{\zeta\phi}^2\right|
+ \le\tfrac12\iint B(x,y)|\phi(x)\phi(y)|
+                         |\zeta(x)-\zeta(y)|^2\,\dd x\,\dd y
+ \le C_R h^2/\eps^2=C_R\eps .
+\]
+The last inequality uses the row second moment of the
+normalized steps, dropping the spatial weights.
+
+On this support, $a_h(U)=1+O_R(\eps)$ because
+$W(U)=O_R(\eps^4)$ and $h^2=\eps^3$. Also
+$|m_U(z)-m_0(z)|\le C_R\eps e^{-c|z|^2}$, and the form
+error \eqref{eq:err} is $O_R(h+\eps^2)$. Thus
+\[
+ \big\langle f_R,(I-G_{\sqrt\eps}^{(9)}
+                       \otimes\mathcal Q)f_R\big\rangle
+                         \le C_R\eps
+\]
+in rescaled variables. By the strict spectral gap of the
+fixed compact operator $\mathcal Q$ below its simple first
+eigenvalue, the squared norm perpendicular to $\Phi$ in the
+fast factor is $O_R(\eps)$. The Fourier transform of the
+coefficient of $\Phi$ has squared norm outside $|p|\le M$
+at most $C_R\eps/(1-e^{-\eps M^2/2})$, of upper limit
+at most $2C_R/M^2$. Compactness at fixed $R$ follows by
+truncating in position and frequency, since the product
+of the two bounded-window projections is Hilbert--Schmidt.
+Finally the omitted squared norm is $O(1/R)$ by
+\eqref{eq:moment}. This proves the assertion by exhaustion.
+
+\section{The scaled eigenvalue limit}\label{sec:limit}
+
+The operator \eqref{eq:quartic} has compact resolvent even
+before restriction to invariant functions. For each $i$
+retain a fixed fraction of the kinetic energy in a variable
+$u_j$, $j\ne i$, and the corresponding pair potential.
+At fixed $u_i$ the two-dimensional perpendicular oscillator
+bounds this form below by $c|u_i|$. Averaging over $i$ while
+retaining half the full kinetic energy gives a form lower bound
+$-c_1\Delta+c_2|u|$ for positive $c_1,c_2$. Compactness follows
+from the tail bound and local compact Sobolev embedding.
+The ground state is simple and positive by positivity
+improvement of the heat operator, for instance by the
+Brownian bridge formula with the continuous nonnegative
+potential. It is invariant by simplicity. Compact smooth
+invariant functions are a form core, by cutoff and smoothing
+followed by averaging.
+
+Let $T_h=(I-B/\Lambda)/\eps$. In one chart transplant
+$F(u)\Phi(z)$ with $F$ smooth, compactly supported and
+invariant, using the unitary coordinate changes above and
+the fixed cutoff $\xi_\sigma$. Denote the result by
+$J_{\sigma,h}F$. Its norm tends to $\norm{F}_2$.
+In the rescaled chart the following convergence holds in $L^2$,
+with output extended by zero beyond the chart,
+\begin{align}
+ T_h J_{\sigma,h}F
+ &\longrightarrow
+    (\HH_V F)(u)\Phi(z)+
+    F(u)(I+\mathcal Q)(d_u\Phi)(z),\label{eq:strong}\\
+ d_u(z)&=\tfrac14\langle z,A'_0[u] z\rangle .\nonumber
+\end{align}
+Here $A'_0[u]$ denotes the derivative of $A_U$ at zero in
+direction $u$. The last summand has zero projection on $\Phi$.
+Indeed $\langle\Phi,d_u\Phi\rangle$ is a linear functional
+of $u$ invariant under simultaneous conjugation, hence zero,
+and $\mathcal Q\Phi=\Phi$.
+
+For details, the fixed cutoff on the input removes only an
+exponentially small Gaussian tail for small $h$. The input
+cutoff has support strictly inside the chart, so the output
+outside the chart also has exponentially small norm by the
+kinetic kernel. Within the chart one may keep
+$u$ in a fixed ball strictly containing the support of $F$,
+since the rest is bounded by Gaussian tails of order
+$O(e^{-c/\eps})$ in operator norm from that support, using
+\eqref{eq:principal} and \eqref{eq:err}. The error from
+\eqref{eq:err} on the ball is $O(h+\eps^2)=o(\eps)$.
+Uniformly on bounded $u$ we have
+\[
+ a_h(\eps u)=1-\tfrac12\eps W_4(u)+O(\eps^2),\qquad
+ m_{\eps u}(z)=m_0(z)(1-\eps d_u(z))
+                        +O(\eps^2 e^{-c|z|^2}).
+\]
+In the slow factor
+$(I-G_{\sqrt\eps}^{(9)})F/\eps\to-\Delta F/2$ strongly,
+by the Fourier multiplier. For terms already carrying a
+factor $\eps$ only strong convergence of the convolution
+to the identity is needed. Substitution in
+\eqref{eq:principal} gives \eqref{eq:strong}. The input and
+output corrections in the fast variable are respectively
+$\mathcal Q(d_u\Phi)$ and $d_u\Phi$.
+
+\begin{proof}[Proof of \eqref{eq:limit}]
+For character $\chi$ use
+$8^{-1/2}\sum_\sigma\chi(\sigma)J_{\sigma,h}F$ as trial
+function. The supports are disjoint and the seam action
+permutes them. The convergence \eqref{eq:strong} applies
+to the matrix of form values on any fixed finite span.
+Using a core approximation to the first $j$ eigenfunctions of
+$\HH_V$ in the invariant space and the variational principle
+therefore gives
+\[
+ \limsup_{h\downarrow0}
+     \frac{1-\lambda_{\chi,j}/\Lambda}{\eps}\le e_j(V).
+\]
+The trial spaces also ensure that the required positive levels
+exist. Lemma~\ref{lem:barrier} now gives
+$\lambda_{\chi,i}/\Lambda\to1$ for all $i\le j$,
+so \eqref{eq:moment} applies and the scaled energy differences
+are bounded below.
+
+Take a subsequence attaining the lower limit and extract
+simultaneously the first $j$ rescaled eigenvalues and the
+strong limits of the corresponding normalized eigenfunctions.
+For each eigenfunction the eight limiting coefficients
+$F_\sigma$ equal $\chi(\sigma)F_1$. Hence the $j$ functions
+$\sqrt8 F_1$ are orthonormal. Test the eigenvalue equations
+against $J_{1,h}F$ with arbitrary compact smooth invariant $F$.
+By \eqref{eq:strong}, each limiting coefficient solves
+$\HH_V F_1=e F_1$ weakly with its limiting eigenvalue $e$.
+This holds against arbitrary compact smooth tests by averaging
+under conjugation. To see that the weak solution belongs to the
+operator domain, use local elliptic regularity and test against
+a squared compact cutoff times the solution. For a cutoff
+$\eta$ one obtains
+\[
+ \langle\eta F_1,\HH_V\eta F_1\rangle
+ =e\norm{\eta F_1}^2+\tfrac12\int|\nabla\eta|^2|F_1|^2 .
+\]
+Exhaustion gives finite form energy, and the form core then
+gives the operator equation. By the variational principle the
+largest of the $j$ limits is at least $e_j(V)$. This proves
+convergence to $e_j(V)$ for every fixed $j$.
+
+The positive ground eigenfunction of $B$ is invariant also
+under the central seams. Thus
+$\lambda=\Lambda(1-\eps e_1(V)+o(\eps))$. Dividing by this
+eigenvalue, taking negative logarithms and rescaling proves
+\eqref{eq:limit}.
+\end{proof}
+
+
+\section{Pairing and a lower bound on the splitting}\label{sec:tunnel}
+
+\subsection{Uniform pairing in a fixed small energy window}
+
+Fix one straight period loop $H_i(x)$ through the root for
+each of the three directions and put $f_i(x)=\tfrac12\Tr H_i(x)$.
+These functions are real, gauge invariant and $\sqrt L$-Lipschitz
+in the product distance, by telescoping the matrix products.
+Under the seam action they transform by $\sigma_i$.
+Let $D=\bigcup_i\{|f_i|\le1/4\}$. This set is disjoint from
+$\mathcal O$. In the proof of Lemma~\ref{lem:barrier}, fix
+$m$ for this $D$. Choose $E_*>0$ so small that
+$e^{-2mE_*}>7/8$. Since $\lambda\to\Lambda$, the eigenvalue
+of $B^m/\Lambda^m$ exceeds $7/8$ eventually for all physical
+energies at most $2E_*$. The same proof gives a uniform
+bound $Ce^{-c/h}$ on the norm in $D$ for their individual
+unit eigenvectors.
+
+This bound extends, with a smaller $c$, to all unit vectors
+in their span. Indeed $\Tr B^2\le C h^{-9V}$ from the kernel
+bound $B\le C h^{-9V}$ and the row sums at most one. The
+number of such eigenvectors is therefore at most polynomial
+in $1/h$. Apply Cauchy--Schwarz to the expansion coefficients.
+
+For a character $\eta(\sigma)=\prod_{i\in J}\sigma_i$, use
+the sign multiplier $F_\eta(x)=\prod_{i\in J}\operatorname{sgn}f_i(x)$.
+The zero sets of the traces are Haar null by conditioning
+on the other links of each loop. The multiplier is a unitary
+map between sectors $\chi$ and $\chi\eta$. For every unit
+$\phi$ in the stated low-energy subspace,
+\begin{equation}\label{eq:flip}
+ \big|\langle F_\eta\phi,B F_\eta\phi\rangle
+               -\langle\phi,B\phi\rangle\big|\le C e^{-c/h}.
+\end{equation}
+If the signs differ and neither endpoint lies in $D$, the
+distance is at least $1/(2\sqrt L)$. The corresponding part
+of $B$ has norm at most $Ce^{-c'/h^2}$ by the Gaussian step
+tail and the Schur test. The terms with either endpoint in
+$D$ are bounded by a constant times
+$\norm{\mathbf1_D\phi}_2$ using kernel positivity.
+
+If $E_{\chi,j}\le E_*$, the first $j$ eigenvectors in that
+sector and \eqref{eq:flip} give
+$\lambda_{\chi\eta,j}\ge\lambda_{\chi,j}-Ce^{-c/h}$
+by the variational principle. This places the new energy
+below $2E_*$ for small $h$, so the reverse comparison applies
+as well. Consequently the pairing bound of
+Theorem~\ref{th:main} holds uniformly for all indices having
+at least one energy below $E_*$. By \eqref{eq:limit} this
+includes every fixed index for sufficiently large $\beta$.
+Taking $j=1$ gives the upper bound in \eqref{eq:split}.
+The separation from $e_2(V)$ in \eqref{eq:limit} locates the
+first eight states, and gives the assertion on $E_9$.
+
+\subsection{An elementary lower bound}
+
+For $H>0$ set $\mathcal D_H=\{x:S(x)\le H h^2\}$.
+The convolution part of $B$ has norm one, hence
+$\norm{\mathbf1_{\mathcal D_H^c} B}\le e^{-H/2}$.
+Since $\lambda\to\Lambda>0$, choose $H$ so large that
+every unit eigenvector with eigenvalue at least $\lambda/2$
+has norm at most $1/10$ outside $\mathcal D_H$.
+
+We claim that any two points of $\mathcal D_H$ can be joined
+in $\X$ by a curve of length at most $C_{L,H}$ along which
+$S\le C_{L,H} h^2$. We include details because changing a
+twist through a fixed number of large link jumps would cost
+a different exponential scale. Choose a spanning tree crossing
+no seam. Put a field in tree gauge by rooted gauge rotations.
+The rotations themselves are reached by paths of bounded
+length on the compact product group, and the gauge action
+has uniformly bounded derivative. This part preserves $S$.
+
+In tree gauge every nonwrapping link is within $C_{L,H}h$
+of one, and every link wrapping in direction $i$ is within
+$C_{L,H}h$ of the root loop $H_i$. In fact closing a link
+with tree paths gives its value as a based holonomy, of
+winding zero or the unit winding in that direction. Its
+difference from the specified reference loop is a contractible
+word. Each such word is a finite product of conjugates of
+elementary face loops or their inverses. One can lift to
+the cubic grid, interchange adjacent steps in distinct
+directions by a plaquette, then cancel inverse pairs.
+There are only finitely many words needed at fixed $L$.
+Each face is within $\sqrt{2H}\,h$ of one in chordal norm.
+The same argument gives
+$|H_i H_j H_i^{-1}H_j^{-1}-1|\le C_{L,H} h$.
+
+Move each link by its short geodesic to the indicated reference,
+so the resulting field is one away from seams and is $H_i$
+on seam $i$. All face errors stay $O_{L,H}(h)$ along this
+short path by smoothness. Write
+$H_i=\sigma_i\exp(\theta_i n_i)$ with $\sigma_i=\pm1$,
+$|n_i|=1$ imaginary and $0\le\theta_i\le\pi/2$. Simultaneously
+replace each $\theta_i$ by $s\theta_i$ as $s$ decreases from
+one to zero. The only potentially nonidentity plaquettes
+are commutators at seam intersections. Their chordal defects
+are $2\sin(s\theta_i)\sin(s\theta_j)|n_i\times n_j|$,
+which do not increase. Finally move the three central factors
+to one in a common circle, preserving flatness. Reversal
+and concatenation prove the claim.
+
+Let $m=\lceil h^{-1}\rceil$ and divide such a path by arclength
+into $m$ parts. Around each intermediate point integrate over
+the product-metric ball of radius $h$. Consecutive fields are
+at distance $O_{L,H}(h)$ and their spatial actions stay
+$O_{L,H}(h^2)$. Thus every step has density at least
+$c_{L,H}h^{-9V}$ and each ball has Haar volume at least
+$c_L h^{9V}$. Multiplying and integrating gives
+\[
+                 B^m(x,y)\ge e^{-C_{L,H}/h}
+                         \qquad(x,y\in\mathcal D_H).
+\]
+Here $B$ can be used throughout, since the chosen paths
+include gauge rotations. Write $\psi$ for the positive unit
+ground eigenfunction and $\dd\nu=\psi^2\,\dd x$.
+The row bound and $\lambda\ge\Lambda/2$ give
+$\norm\psi_\infty\le C_L h^{-9V}$ by the eigenvalue equation.
+Consequently the reversible Markov operator
+$T=\psi^{-1}(B/\lambda)\psi$ has $m$-step density relative
+to $\nu$ at least $e^{-C_L/h}$ on $\mathcal D_H^2$, increasing
+$C_L$ to absorb polynomial factors.
+
+For the second unit physical eigenfunction $\phi$ take
+$f=\phi/\psi$. If its eigenvalue is below $\lambda/2$
+the desired bound is immediate. Otherwise restrict the
+Dirichlet form of $I-T^m$ to $\mathcal D_H^2$. It gives
+\begin{align*}
+ m E_2&\ge 1-e^{-m E_2}\\
+ &\ge e^{-C_L/h}
+ \left(\nu(\mathcal D_H)\int_{\mathcal D_H}|\phi|^2\,\dd x
+                 -\left|\int_{\mathcal D_H}\psi\phi\,\dd x\right|^2\right).
+\end{align*}
+The bracket is at least $(1-10^{-2})^2-10^{-4}$ by orthogonality
+and the two exterior norm bounds. Absorb the factor $m$ to
+complete \eqref{eq:split} and Theorem~\ref{th:main}.
+
+\section{Counting in the shrinking energy window}\label{sec:window}
+
+Write $N_\chi(E)=\#\{j:E_{\chi,j}\le E\}$. The following
+bounds interpolate between the individual levels and the
+fixed positive energy regime of \cite{torons}.
+
+\begin{theorem}\label{th:window}
+There is a fixed $E_0>0$ such that, uniformly for small $h$
+and $\eps\le E\le E_0$, with $t=E/\eps$,
+\begin{equation}\label{eq:window}
+             N_\chi(E)\asymp_L t^{9/2}(1+\log t)
+\end{equation}
+for every electric character.
+In particular, if $n\eps\to s\in(0,\infty)$, then
+\begin{equation}\label{eq:thermal}
+ \lim_{\beta\to\infty}\Tr (K/\lambda)^n
+       =8 e^{s e_1(V)}\Tr e^{-s\HH_V}
+\end{equation}
+with the trace on the right taken in the invariant space.
+If $n\eps\to\infty$ and $h\log n\to0$, the normalized trace
+tends to eight.
+\end{theorem}
+
+\subsection{Upper count}
+
+Shrink $E_0$ so the uniform barrier argument of
+Section~\ref{sec:tunnel} applies to the complement of the
+sets where the eight fixed cutoffs are one. For any unit
+eigenfunction of energy at most $E$, its Rayleigh quotient
+divided by $\Lambda$ is at least $1-C E$ by the ground
+asymptotic and $E\ge\eps$. We use $f_\sigma$ in the scaled
+variables $u,z$ and abbreviate $a=a_h(\eps u)$.
+All constants below are independent of $t$. By the argument
+of \eqref{eq:moment},
+$\sum_\sigma \int \eps |u||f_\sigma|^2\le C E$.
+Replacing $m_U$ by $m_0$ in \eqref{eq:principal} now costs
+$O(E)$ in the sum of the quadratic forms, since the kernel
+error has a factor $C(|U|+|U'|)$ times a Gaussian in the
+fast variables and $G_h^{(9)}(U-U')$. Use the row estimate
+as in \eqref{eq:reduce}. Consequently, with
+$\mathcal T=G_{\sqrt\eps}^{(9)}\otimes\mathcal Q$,
+\[
+ \sum_\sigma\left(
+ \int (1-a^2)|f_\sigma|^2+
+ \langle a f_\sigma,(I-\mathcal T)a f_\sigma\rangle\right)
+                                                      \le C E .
+\]
+Both terms are nonnegative, and
+$\norm{(1-a)f_\sigma}^2\le\int(1-a^2)|f_\sigma|^2$.
+Since $\norm{I-\mathcal T}\le1$, this proves
+\begin{align}
+ &\sum_\sigma\int
+  \left(\eps|u|+\min\{1,\eps W_4(u)\}\right)|f_\sigma|^2
+                                                        \le C E,\nonumber\\
+ &\sum_\sigma\langle f_\sigma,(I-\mathcal T)f_\sigma\rangle
+                                                        \le C E.
+ \label{eq:both}
+\end{align}
+Here $1-a^2\ge c\min\{1,\eps W_4(u)\}$ by
+\eqref{eq:potential}. For a large fixed $A$ put
+\[
+ \Omega_t=\{|u|\le At,\ W_4(u)\le At\},\qquad
+ \ell=(At)^{-1/2},\qquad M=\mathbf1_{\Omega_t}.
+\]
+After decreasing $E_0$ take $AE_0\le1$. The first bound
+in \eqref{eq:both} gives squared norm at most $C/A$ off
+$\Omega_t$. The second controls the squared norm perpendicular
+to $\Phi$ by $CE$ and gives the slow convolution defect
+$O(1/A)$ for $G_\ell^{(9)}$, since
+$\ell^2/\eps=1/(AE)\ge1$ and
+$1-e^{-b x}\le b(1-e^{-x})$ for $b\ge1$, $x\ge0$.
+By the triangle inequality, taking $A$ large and $E_0$
+small, the sum of the quadratic forms of
+\[
+       (M G_\ell^{(9)} M)\otimes|\Phi\rangle\langle\Phi|
+\]
+on the eight components of each eigenvector is at least
+$1/2$. The map from the physical space to these eight
+components is a contraction by disjointness and the unitary
+coordinate changes. Bessel's inequality bounds the number
+of such orthogonal vectors by sixteen times the invariant
+trace of $M G_\ell^{(9)} M$.
+
+This trace is
+\begin{equation}\label{eq:orbit}
+ \int_{\Omega_t}\int_G G_\ell^{(9)}(u-\Ad(g)u)\,\dd g\,\dd u ,
+\end{equation}
+by inserting the conjugation projection. One can factor
+the Gaussian into two half steps and take the trace of the
+Hilbert--Schmidt product, justifying the formula also for the
+indicator cutoff. Take $u_1$ to be a longest vector after
+permuting the labels. Put $r=|u_1|$ and let $s$ be the larger
+length of the components of $u_2,u_3$ perpendicular to $u_1$.
+If $s$ comes from $u_2$, rotate coordinates so
+$u_1=r e_1$ and $u_2=l e_1+s e_2$. For a unit quaternion
+$g=(b_0,b)$,
+\[
+ \sum_i|\Ad(g)u_i-u_i|^2=4\sum_i|b\times u_i|^2
+      \ge c\big(r^2(b_2^2+b_3^2)+s^2 b_1^2\big),
+\]
+using $|l|\le r$. The case of $u_3$ is identical. The
+integral of the Gaussian exponential over the group is at
+most $C\ell^3/(r^2 s)$ for $r,s>0$. Indeed cover the unit
+three-sphere by $|b_j|\ge1/2$, $0\le j\le3$. Each chart has
+bounded density in the other three coordinates. Integrate
+the remaining Gaussian variables, and if $j>0$ use
+$e^{-c d^2/\ell^2}\le C\ell/d$ for the missing direction
+of weight $d=r$ or $s$. The zero denominators are null sets.
+
+The two longitudinal components have lengths at most $r$.
+The four transverse coordinates have a volume element
+bounded after angular integration by $Cs^3\,\dd s$, and
+$s\le C\min(r,\sqrt t/r)$ by the quartic bound.
+Hence \eqref{eq:orbit} is at most
+\[
+ C\ell^{-9}\ell^3
+  \int_0^{At} r^2\min(r,\sqrt t/r)^3\,\dd r
+                \le C t^{9/2}(1+\log t),
+\]
+splitting at $t^{1/4}$. This proves the upper count.
+
+\subsection{Matching trial spaces}
+
+For large $t$ choose dyadic radii $t^{1/4}\le R\le t$,
+put $S_*=\sqrt t/R$, and use the moving oriented frame
+\[
+ u_1=r e_1,\quad u_2=l_2 e_1+s e_2,\quad
+ u_3=l_3 e_1+p e_2+q e_3,\qquad e_3=e_1\times e_2 .
+\]
+The six invariant coordinates range in the box
+\[
+ R<r<3R/2,\quad 0<l_2,l_3<R,\quad
+ S_*<s<2S_*,\quad 0<p,q<S_* .
+\]
+Here $S_*\le R$. On this box $|u|\le C t$ and
+$W_4(u)\le C R^2 S_*^2=C t$. The volume element is a constant
+times $r^2 s$ times the six coordinate differentials and
+rotation Haar measure, by polar coordinates for $u_1$
+and the transverse part of $u_2$. All six coordinate
+gradients are uniformly bounded. Indeed
+$|\dd e_1|\le C|\dd u|/R$,
+$|\dd e_2|+|\dd e_3|\le C|\dd u|/S_*$, and the components
+of $\dd e_2,\dd e_3$ along $e_1$ are bounded by
+$|\dd e_1|$ by orthogonality. This controls the apparent
+large factors $l_3$ in the differentials of $p,q$.
+
+The box contains at least
+$c (R\sqrt t)^3(S_*\sqrt t)^3=c t^{9/2}$
+disjoint small boxes of side $c_0/\sqrt t$ for a fixed
+sufficiently small $c_0$. Choose one smooth rescaled bump
+inside each, independent of the moving frame. By the gradient
+and volume estimates every linear combination $F$ of these
+bumps over all the dyadic radii satisfies
+$\norm{\nabla F}_2^2\le C t\norm{F}_2^2$.
+The radii give at least $c\log t$ disjoint boxes of the
+displayed large type for large $t$.
+
+Use the character trial functions of Section~\ref{sec:limit}
+with these $F$. If $\eps t\le\delta$ for a sufficiently small
+constant $\delta$, their slow supports are strictly inside
+the fixed cutoffs. The fast Gaussian tails outside the cutoffs
+have exponentially small norm uniformly on this trial space.
+On the support $|U|\le C\eps t$, so
+$1-a_h(U)\le C\eps t$ and
+$|m_U-m_0|\le C\eps t e^{-c|z|^2}$. By
+\eqref{eq:principal}--\eqref{eq:err} the quadratic form
+divided by $\Lambda$ differs from the form of $\mathcal T$
+by at most $C\eps t\norm{F}_2^2$. The slow convolution loses
+at most $\eps\norm{\nabla F}_2^2/2$ and the fast factor
+acts as the identity on $\Phi$. Thus the whole trial space
+has quotient at least $\Lambda(1-C\eps t)$. By the ground
+asymptotic and min--max this gives
+$N_\chi(C'\eps t)\ge c t^{9/2}\log t$ with fixed $C'\ge1$.
+Replace $t$ here by $t/C'$ for large $t$. For bounded
+$t\ge1$, the exponentially small first energy in each sector
+suffices after decreasing the constant. This proves
+\eqref{eq:window}.
+
+\subsection{Thermal limits}
+
+For energies above $E_0$, the remainder of the normalized
+trace is at most $C h^{-9V}e^{-(n-2)E_0}$ by the bound
+on $\Tr B^2$. Below $E_0$, group the energies in intervals
+of length $\eps$. For $n\eps$ bounded below away from zero
+the polynomial-logarithmic count times the decaying exponential
+is summable uniformly in $h$. Equivalently the $j$th energy
+in units of $\eps$ grows at least as $c j^{1/6}$ for large
+$j$ within the window, by \eqref{eq:window}. Dominated
+convergence using \eqref{eq:limit} proves \eqref{eq:thermal}.
+When $n\eps\to\infty$, all terms except the first in each
+sector vanish by the same domination. If also $h\log n\to0$,
+the upper bound in \eqref{eq:split} implies $n E_8\to0$.
+This proves the remaining assertion of Theorem~\ref{th:window}.
+In the latter regime the second R\'enyi entropy
+$2\log\Tr(K/\lambda)^n-\log\Tr(K/\lambda)^{2n}$ tends
+to $\log 8$.
+
+\section{A consequence for smoothing and the scope of the result}
+
+There is a separate obstruction even in the neutral sector.
+Fix $q_0>2$. If for a positive integer $N$ the physical ground
+transfer $T^N$ satisfies
+\[
+        \norm{T^N f}_{L^{q_0}(\nu)}\le\norm{f}_{L^2(\nu)}
+\]
+on all gauge and seam invariant functions, then
+$N\ge c_{L,q_0}\sqrt\beta$ for large $\beta$.
+Indeed $\nu(D)\le C e^{-c/h}$ for the sign barrier of
+Section~\ref{sec:tunnel}. Take a flat field with a single
+period trace zero, realized by a common trace-zero seam factor
+in one direction and identity elsewhere. The normalized
+indicator $u$ of a ball of radius $h$ about this field is
+supported in $D$ and has $\langle u,Bu\rangle\ge c_L>0$
+by the same small-ball bound as above. If $M$ is averaging
+over both vertex gauges and seams, the function
+$\phi=(M|u|^2)^{1/2}$ is invariant, has unit norm and is
+supported in $D$. The Rayleigh quotient cannot decrease by
+Cauchy--Schwarz on the common transformation at the two
+endpoints, using invariance and positivity of the kernel.
+Set $f=\phi/\psi$. By spectral Jensen and H\"older, for a
+fixed $0<c'_L<1$,
+\[
+ (c'_L)^N\le\langle f,T^N f\rangle_\nu
+       \le \nu(D)^{1/2-1/q_0}\norm{T^N f}_{L^{q_0}(\nu)} .
+\]
+The claim follows. The inverse of the first nonzero neutral
+energy has the smaller order $\beta^{1/3}$ at fixed $L$.
+
+\paragraph{Limitations.}
+The row loss, gauge charts, compactness and path constants
+are all for a fixed spatial lattice. A continuum limit at a
+fixed physical side requires $L$ to grow as the inverse mesh,
+and physical energies divide lattice energies by that mesh.
+None of these estimates gives the needed uniformity, a
+continuum gap, or an obstruction to a continuum gap.
+The checks in \path{checks/tunnel} test finite-dimensional
+identities and sign and scaling conventions. They give no
+numerical certification of the asymptotic assertions.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{luscher} M. L\"uscher,
+\href{https://doi.org/10.1016/0550-3213(83)90436-4}
+{Some analytic results concerning the mass spectrum of
+Yang--Mills gauge theories on a torus},
+Nucl. Phys. B \textbf{219} (1983), 233--261.
+\bibitem{flux} P. van Baal and J. Koller,
+\href{https://doi.org/10.1016/0003-4916(87)90032-7}
+{QCD on a torus, and electric flux energies from tunneling},
+Ann. Phys. \textbf{174} (1987), 299--371.
+\bibitem{torons} \emph{A weak-coupling counting law for the
+Wilson transfer spectrum on a fixed torus}, companion draft,
+\path{papers/torons.pdf}.
+\end{thebibliography}
+\end{document}

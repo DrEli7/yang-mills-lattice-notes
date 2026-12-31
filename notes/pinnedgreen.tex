@@ -1,0 +1,650 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\F}{\mathrm F}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Gr}{\mathcal G}
+\newcommand{\X}{F_X}
+\newcommand{\Y}{F_Y}
+\newcommand{\Lim}{\mathcal I}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Two pinned trees and a massless Green function on Wilson links}{Two pinned trees}
+
+\begin{abstract}
+On the graph of links sharing a plaquette, pin a spatial
+spanning tree on each of two opposite cuts. For a specified
+tree we compute the squared Frobenius norm per spatial site
+of the cross block of the Dirichlet Green function. Its
+leading term is $3\pi^2/(1000n^5)$ when the time period $n$
+and the spatial aspect ratio tend to infinity. This is a
+massless comparison. The two powers beyond inverse spatial
+volume come from the boundary response. We apply it to an
+information bound for Wilson fields and verify the comparison
+in a fixed strong-coupling interval. A corresponding weak-coupling
+estimate with a loss as large as one inverse mesh would
+suffice for a conditional pressure test. Proving that estimate
+along a continuum trajectory remains open.
+\end{abstract}
+
+\section{The graph and the comparison}
+
+Use an $n\times L^3$ periodic lattice with $n=2h\ge4$,
+$L\ge4$ and $V=L^3$. Use one positive link in each direction
+at every site. Two distinct links are adjacent if they belong
+to a common plaquette. Each link has 18 neighbors, since it
+belongs to six plaquettes sharing no other link in pairs.
+Let $A$ be the adjacency matrix and put $D=18I-A$.
+Here $D$ acts on scalar functions of the links. The energy
+is the sum of squared differences over unordered adjacent
+pairs. There is no mass term.
+
+Let $X,Y$ denote the sets of spatial links on layers $0,h$.
+On each of these layers pin the following identical tree.
+Number spatial coordinates $1,2,3$, taking values from zero
+to $L-1$ and calling the step from $L-1$ to zero a seam.
+\begin{itemize}
+\item Take every nonseam link in direction 3.
+\item On the plane $x_3=0$ take the nonseam links in direction 2.
+\item On the line $x_2=x_3=0$ take the nonseam links in direction 1.
+\end{itemize}
+This joins each vertex to the origin with $V-1$ links in
+total. Write $\X,\Y$ for the unpinned links on the two cuts
+and $R$ for all unpinned links, including the interior.
+The graph is connected, so the Dirichlet matrix $D_{RR}$
+is positive definite. Define
+\[
+  \Gr=(D_{RR})^{-1},\qquad
+  \mathcal N(h,L)=\norm{\Gr_{\X,\Y}}_{\F}^2
+             =\sum_{i\in\X,\ j\in\Y}|\Gr_{ij}|^2 .
+\]
+
+\begin{theorem}\label{th:green}
+There are absolute constants $0<c<C<\infty$ such that
+\begin{equation}\label{eq:power}
+ c h^{-2}(1+L/h)^3\le\mathcal N(h,L)
+                  \le C h^{-2}(1+L/h)^3 .
+\end{equation}
+Let $h,L\to\infty$ and $L/h\to\ell\in(0,\infty]$. Then
+\begin{equation}\label{eq:limit}
+ \frac{h^5}{V}\mathcal N(h,L)\longrightarrow
+        \left(\frac{3}{160}\right)^2 b(\ell),\qquad
+ b(\ell)=\frac{16}{\ell^3}\sum_{k\in\Z^3}
+      \left(\frac{2\pi|k|/\ell}{\sinh(2\pi|k|/\ell)}\right)^2
+\end{equation}
+for finite $\ell$, with the zero-mode ratio set to one
+and $b(\infty)=4\pi^2/15$. In particular the limit with
+$n^5/V$ in place of $h^5/V$ at infinite aspect ratio is
+$3\pi^2/1000$.
+\end{theorem}
+
+The pinned links are useful because under the Wilson law
+the entire tree on each layer carries no information about
+the opposite cut. After the graph calculation we give a
+comparison involving the conditional force covariance on
+the other links. It does not require a positive mass for
+the comparison graph on infinite space.
+
+\section{Eliminating the interior}\label{sec:flux}
+
+Write $Z=X\cup Y$ and $B$ for all links off $Z$, including
+all time links. First eliminate $B$ before pinning the trees.
+The resulting operator is
+\begin{equation}\label{eq:schur}
+ Q=D_{ZZ}-D_{ZB}D_{BB}^{-1}D_{BZ}
+     =\begin{pmatrix}H&-C\\-C&H\end{pmatrix}.
+\end{equation}
+The equal blocks follow from translation by $h$ time steps.
+The quadratic form on $Z$ is the minimum energy over
+extensions to $B$. Write $F=\X\cup\Y$. By block inversion
+$\Gr_{FF}=Q_{FF}^{-1}$. In fact
+\begin{equation}\label{eq:bounded}
+      I\le Q_{FF}\le30I .
+\end{equation}
+Every horizontal link, in direction 1 or 2, lies on a
+plaquette with a pinned direction 3 link. At the last
+layer in direction 3 use the plaquette immediately below.
+A direction 3 seam link meets a pinned horizontal link
+on a plaquette at its endpoint on the base plane, since
+the base tree touches every vertex. The energy therefore
+contains at least one distinct unit Dirichlet contribution
+for each free boundary variable. For the upper bound use
+$Q\le D_{ZZ}$, whose diagonal entries are 18 and whose
+off-diagonal absolute row sums are 12.
+
+Let $C_F=C_{\X,\Y}$, with both free sets identified by time
+translation. Then
+\begin{equation}\label{eq:twosides}
+  \Gr_{\X,\Y}=H_{\X,\X}^{-1} C_F\,\Gr_{\Y,\Y},\qquad
+   30^{-2}\norm{C_F}_{\F}\le\norm{\Gr_{\X,\Y}}_{\F}
+                            \le\norm C_{\F}.
+\end{equation}
+We now compute $C$ before restricting the two sets.
+
+\subsection{Exact spatial Fourier transform}
+
+Use momenta $\theta\in(2\pi/L)\Z^3$ in $(-\pi,\pi]^3$ and
+attach the spatial Fourier phase of each link to its
+midpoint. Use the unitary normalization. Set
+\[
+  b_j=2-2\cos\theta_j,\quad s=\sum_{j=1}^3 b_j,\quad
+  w_j=2\cos(\theta_j/2),\quad |w|^2=12-s,\quad a=12+s .
+\]
+At fixed momentum write $u_l\in\mathbb C^3$ for the spatial
+variables on layer $l$ and $v_l\in\mathbb C$ for the temporal
+links to $l+1$. The temporal equation for a minimizing
+extension is
+\[
+   a v_l=w^{\mathsf T}(u_l+u_{l+1}).
+\]
+The spatial on-layer block has diagonal $14+s-b_j$ and
+off-diagonal entries $-w_i w_j$. Indeed the parallel
+spatial neighbors in transverse direction $i$ contribute
+$2\cos\theta_i$ to adjacency, while the four perpendicular
+links contribute the two midpoint factors. Parallel
+neighbors in time have coefficient one. Eliminating the
+time links gives a matrix with spatial diagonal block
+$D_0$ and off-diagonal blocks $-E$ between neighboring
+time layers, where
+\begin{align}
+ E&=I+ww^{\mathsf T}/a,\qquad I\le E\le2I,\nonumber\\
+ D_0&=\diag(18+s-2b_j)-(1+2/a)ww^{\mathsf T},\nonumber\\
+ P&=D_0-2E=\diag(16+s-2b_j)
+                    -\frac{16+s}{12+s}ww^{\mathsf T}.
+ \label{eq:matrices}
+\end{align}
+Using $b_j\le s$ in the last line gives
+\[
+    P\ge\left(16-s-\frac{(16+s)(12-s)}{12+s}\right)I
+      =\frac{8s}{12+s}I .
+\]
+Since $\norm E_{\op}=24/(12+s)$, we have
+\begin{equation}\label{eq:pbound}
+  (s/3)I\le E^{-1/2}P E^{-1/2}\le28I .
+\end{equation}
+Take an orthonormal eigenbasis $U$ in which
+\[
+  E^{-1/2}D_0 E^{-1/2}=U\diag(2\cosh\omega_j)U^*,
+              \qquad 0\le\omega_1\le\omega_2\le\omega_3.
+\]
+There is a single zero at $\theta=0$ on the first branch.
+
+In variables $U^*E^{1/2}u_l$ the minimizing recurrence
+between either pair of endpoints is scalar with diagonal
+$2\cosh\omega$ and neighboring entries $-1$. Its solution
+on $[0,h]$ with boundary values $v_0,v_h$ in one component
+is
+\[
+  \frac{\sinh((h-l)\omega)}{\sinh(h\omega)}v_0+
+  \frac{\sinh(l\omega)}{\sinh(h\omega)}v_h.
+\]
+Use linear interpolation at zero. Adding the two arcs of
+the time circle, including when $h=2$, gives
+\begin{align}
+  \widehat C(\theta)
+     &=2E^{1/2}U\diag\!\left(
+                \frac{\sinh\omega_j}{\sinh(h\omega_j)}
+                         \right)U^* E^{1/2},\label{eq:c}\\
+  \widehat H(\theta)
+     &=2E^{1/2}U\diag\!\left(
+             \sinh\omega_j\,\coth(h\omega_j)
+                         \right)U^* E^{1/2}.\label{eq:h}
+\end{align}
+Both scalar entries in parentheses have value $1/h$ at
+zero. These are the full unpinned boundary blocks. At zero
+spatial momentum the constant spatial direction has
+$\widehat C$ eigenvalue $4/h$, in agreement with the
+critical case of the layer comparison in \cite{link} after
+normalizing its adjacency coefficient to one.
+
+\subsection{Bounds uniform in the two lengths}
+
+By \eqref{eq:pbound} and $s\ge4|\theta|^2/\pi^2$,
+$\omega_j\ge c_0|\theta|$ with all $\omega_j$ bounded above.
+In particular
+\begin{equation}\label{eq:decay}
+ \norm{\widehat C(\theta)}_{\op}
+    \le \min\{4/h,\ C_1 h^{-1}e^{-c_1 h|\theta|}\}.
+\end{equation}
+This uses $\sinh(h\omega)\ge h\sinh\omega$ and the
+exponential bound on $x/\sinh x$ for $x\ge0$.
+For the converse, the least frequency is at most
+$C_2|\theta|$. For example test $P$ against the vector
+of three ones. Since $w_j=\sqrt{4-b_j}\ge2-b_j/2$,
+\[
+  3(16+s)-2s-\frac{16+s}{12+s}\Big(\sum_j w_j\Big)^2
+       \le 10s .
+\]
+Indeed $(16+s)/(12+s)\ge4/3-s/36$ and
+$(\sum_j w_j)^2\ge36-6s$, which gives the stated bound.
+The Rayleigh denominator for $E$ is at least three.
+Thus $\norm{\widehat C(\theta)}_{\op}\ge c_2/h$ on
+$|\theta|\le1/h$.
+
+The squared Frobenius norm of $C$ is the sum of the squared
+norms of the symbols. Counting the momenta in this ball
+for the lower bound, and summing the exponential using
+a product of three geometric series for the upper bound,
+gives
+\[
+      \norm C_{\F}^2\asymp h^{-2}(1+L/h)^3.
+\]
+The zero momentum is included even when $L<h$.
+To bound $C_F$ from below, take the block from direction 1
+to direction 1. Since $\widehat C$ is positive semidefinite,
+$\norm{\widehat C}_\F^2\le(\Tr\widehat C)^2
+ \le3\sum_j|\widehat C_{jj}|^2$.
+Permutation symmetry after summation shows that this one
+block contributes at least $\norm C_\F^2/9$. Spatial
+translation invariance makes its entries depend only on
+displacement. At each displacement a fraction at least
+$1-2/L$ of pairs avoid the plane $x_3=0$ at both ends
+and hence survive pinning. We obtain
+\[
+      \norm{C_F}_\F^2\ge\norm C_\F^2/18 .
+\]
+Together with \eqref{eq:twosides} this proves
+\eqref{eq:power}.
+
+\section{The leading coefficient after pinning}\label{sec:coefficient}
+
+The tree destroys spatial translation symmetry. We can
+nevertheless compute the leading coefficient by replacing
+it temporarily by a translation invariant set, with a
+controlled error in the cross block.
+
+\subsection{Reduction to a translation invariant inverse}
+
+Identify both boundary spaces with the $3V$-dimensional
+link space of one layer. For a subset $J$ of a layer let
+$P_J$ denote coordinate projection and $R_J$ the inverse
+of $H_{JJ}$ extended by zero. Use $J=\X$ or the reference
+set $J_0$ of all direction 1 and 2 links, which pins
+every direction 3 link. Write $R_0=R_{J_0}$. Both
+$R_J$ have norm at most one by the same direct neighbor
+argument as in \eqref{eq:bounded}. Extend the free Green
+blocks by zero to full layers. The two block equations
+for the inverse give
+\[
+  \Gr_{\X,\Y}=R_{\X}C\Gr_{\Y,\Y},\qquad
+  \Gr_{\Y,\Y}=R_{\X}+R_{\X}C\Gr_{\X,\Y}.
+\]
+Thus
+\begin{equation}\label{eq:one}
+    \norm{\Gr_{\X,\Y}-R_{\X}C R_{\X}}_\F
+       \le(4/h)^2\norm C_\F
+\end{equation}
+by \eqref{eq:decay} and \eqref{eq:twosides}.
+
+The sets $\X$ and $J_0$ differ on at most $2L^2$ links.
+Write $U_0=R_0 C$, $U_1=R_{\X} C$ and $P_1=P_{\X}$.
+The matrices $U_0$ and $C-HU_0$ are translation invariant
+and have Frobenius norms bounded by $31\norm C_\F$ since
+$\norm H_{\op}\le30$. Each row of either matrix therefore
+has Euclidean norm at most $31\norm C_\F/\sqrt V$, since
+it has $V$ translated copies. The identity
+\[
+ U_1-U_0=-(I-P_1)U_0+
+      R_{\X}\big[C-HU_0+H(I-P_1)U_0\big]
+\]
+follows from $R_{\X}HP_1=P_1$. In the first term
+$(I-P_1)U_0$ is supported on rows in $J_0\setminus\X$.
+In $R_{\X}(C-HU_0)$ only rows of $C-HU_0$ in
+$\X\setminus J_0$ matter because the $J_0$ rows vanish.
+It follows that
+\[
+      \norm{(R_{\X}-R_0)C}_\F
+          \le C_3 L^{-1/2}\norm C_\F .
+\]
+Using the transpose bound on the other side and
+\eqref{eq:one} gives
+\begin{equation}\label{eq:replace}
+ \norm{\Gr_{\X,\Y}-R_0 C R_0}_\F
+       \le C_4(h^{-2}+L^{-1/2})\norm C_\F .
+\end{equation}
+In particular no assumption on translation invariance of
+the actual pinned Green function is needed.
+
+\subsection{The lowest Fourier branch}
+
+Let $e=(1,1,1)^{\mathsf T}/\sqrt3$ and $P_e=ee^{\mathsf T}$.
+At $\theta=0$,
+\[
+     E=I+P_e,\qquad P=16(I-P_e).
+\]
+The middle matrix in \eqref{eq:pbound} has one simple zero
+and two eigenvalues 16. Its entries change by $O(s)$ at
+small momentum. Its lowest eigenvector may be taken as
+$e+O(s)$, by projecting its eigenvalue equation onto
+$e^\perp$ and using the gap there. In the original
+generalized eigenvalue problem the eigenvector is therefore
+proportional to $e+O(s)$. Now
+\[
+    \sum_j w_j=6-s/4+O(s^2),\qquad
+    e^{\mathsf T}Pe=2s+O(s^2),\qquad
+    e^{\mathsf T}Ee=2+O(s).
+\]
+Replacing $e$ by $e+O(s)$ in this Rayleigh quotient changes
+it by $O(s^2)$, since $Pe=O(s)$. Hence
+$2\cosh\omega_1-2=s+O(s^2)$ and
+$\omega_1=|\theta|+O(|\theta|^3)$.
+
+For $h\to\infty$, $h\theta\to p$ with $p$ finite, the two
+symbols in \eqref{eq:c}--\eqref{eq:h} consequently satisfy
+\begin{equation}\label{eq:scaling}
+   h\widehat C(\theta)\longrightarrow
+        4\,\frac{|p|}{\sinh |p|}P_e,\qquad
+   \widehat H(\theta)\longrightarrow 8\sqrt5(I-P_e).
+\end{equation}
+Indeed on the other two branches $\cosh\omega\to9$,
+while the lowest branch contributes $O(1/h)$ to
+$\widehat H$ on this scale. Let $R_*$ be the inverse
+of the upper two by two block of $8\sqrt5(I-P_e)$,
+extended by zero on direction 3. The reference inverse
+$\widehat R_0$ tends to $R_*$, and
+\[
+      |R_* e|^2=\frac23\left(\frac{3}{8\sqrt5}\right)^2
+               =\frac{3}{160}.
+\]
+Thus the limiting squared Frobenius norm of
+$h\widehat R_0\widehat C\widehat R_0$ equals that of
+$h\widehat C$ times $(3/160)^2$ in \eqref{eq:scaling}.
+
+For finite $\ell>0$ the momenta $h\theta$ approach
+$2\pi k/\ell$ and the exponential estimate
+\eqref{eq:decay} is summable uniformly for $L/h$ near
+$\ell$. At infinite aspect ratio the normalized sum
+$(h/L)^3\sum_\theta$ becomes the integral with measure
+$(2\pi)^{-3}\dd p$. The convergence in \eqref{eq:scaling}
+is uniform on compact sets of $p$, and the exponential
+bound controls the tails of these Riemann sums.
+The integral for the full block is
+\[
+  \frac{16}{(2\pi)^3}\int_{\R^3}
+       \left(\frac{|p|}{\sinh|p|}\right)^2\dd p
+   =\frac{8}{\pi^2}\int_0^\infty\frac{r^4}{\sinh^2 r}\dd r
+   =\frac{4\pi^2}{15}.
+\]
+The last step uses $1/\sinh^2 r=4\sum_{j\ge1}je^{-2jr}$
+and $\sum j^{-4}=\pi^4/90$. The same integral is the
+limit of $b(\ell)$ as $\ell\to\infty$. Now
+\eqref{eq:replace} proves \eqref{eq:limit}, completing
+Theorem~\ref{th:green}.
+
+\section{A Wilson information comparison}\label{sec:law}
+
+Let $G$ be a compact connected nontrivial Lie group with
+a bi-invariant metric of diameter $\delta$ and a faithful
+unitary representation of dimension $d$. Take the periodic
+Wilson probability at inverse coupling $\beta\ge0$ with
+log weight
+\[
+   W=(\beta/d)\sum_P\operatorname{Re}\Tr U_P
+\]
+relative to product Haar probability. Also use $X,Y$ for
+the random link values on the indicated cuts. On each
+cut reveal all tree links first, in any deterministic
+order, and then reveal the other links in any deterministic
+order. For $i\in\X$ and $j\in\Y$, let
+\[
+   Z_{ij}=(X_{<i},Y_{<j})
+\]
+be the two prefixes. Let $p_z(u,v)$ be the conditional
+joint density of $X_i,Y_j$ given $Z_{ij}=z$, and put
+\begin{equation}\label{eq:mixed}
+   M_{ij}(z,u,v)=\nabla_u\nabla_v\log p_z(u,v)
+     =\Cov\big(\nabla_i W,\nabla_j W
+              \mid Z_{ij}=z,X_i=u,Y_j=v\big).
+\end{equation}
+Gradients are in orthonormal invariant frames. There is
+no direct mixed derivative in the log weight because no
+plaquette touches both cuts. The covariance formula follows
+by differentiating the conditional integrals. This is the
+unnormalized force covariance in \cite{probe}.
+
+\begin{theorem}\label{th:compare}
+Suppose for some $K=K(n,L,\beta)\ge0$ that
+\begin{equation}\label{eq:k}
+      \norm{M_{ij}(z,u,v)}_{\op}\le K\Gr_{ij}
+        \qquad (i\in\X,\ j\in\Y)
+\end{equation}
+for all fixed values of the indicated links. If $T$ is
+the one-step Wilson transfer divided by its top eigenvalue
+and $Z_n^*=\Tr T^n$, then
+\begin{equation}\label{eq:mutual}
+    \log Z_n^*\le I(X;Y)\le
+            \frac{\delta^4}{4}K^2\mathcal N(h,L).
+\end{equation}
+Consequently for $L\ge h$ the information per spatial site
+is at most $C_G K^2 n^{-5}$.
+\end{theorem}
+
+\begin{proof}
+The two cut density is the pointwise square of the kernel
+$T^h/\sqrt{Z_n^*}$ by transfer gluing and nonnegativity.
+The affinity with the product of the two marginals is at
+least $\exp(-I(X;Y)/2)$ by Jensen. It is bounded above
+by $1/\sqrt{Z_n^*}$ by testing this operator against the
+square roots of the marginal densities. This gives the
+first bound, as in \cite{link}.
+
+The chain rule in both variables expresses $I(X;Y)$ as
+the sum over all link pairs of the expected mutual
+information conditional on both prefixes. On either cut
+the tree has independent Haar values independent of the
+opposite cut. Indeed gauge transformations on that layer
+fixed at one root act transitively on the tree, and the
+Haar average of this action produces product Haar on
+its links by successive updates away from the root.
+As the tree is revealed first, all its rows or columns
+in the sum vanish.
+
+For a remaining pair take independent conditional draws
+$(u,v),(u',v')$ with density $p_z$, and let
+\[
+    \Delta_{ij}=\log
+      \frac{p_z(u,v)p_z(u',v')}{p_z(u,v')p_z(u',v)} .
+\]
+The conditional mean of $\Delta_{ij}$ is twice the sum
+of the two relative entropies between $p_z$ and the product
+of its marginals. Interchanging $v,v'$ changes measure
+by $e^{-\Delta_{ij}}$ and negates $\Delta_{ij}$. Thus
+the conditional mean also equals that of
+$\Delta_{ij}\tanh(\Delta_{ij}/2)$, which is at most
+half the conditional second moment. The conditional
+information is therefore at most a quarter of that second
+moment \cite{probe}. Integrate \eqref{eq:mixed} along
+shortest geodesics joining the two values of each link.
+The rectangle bound gives $|\Delta_{ij}|\le\delta^2 K\Gr_{ij}$.
+Here $\Gr$ is nonnegative entrywise, as follows also from
+the walk expansion below. Summing proves \eqref{eq:mutual}.
+\end{proof}
+
+\subsection{Verification in a fixed interval}
+
+For the defining $\SU(2)$ model with the unit three-sphere
+metric take $q=\sqrt{12}$, or $q=4$ using the chord
+covariance lemma in \cite{hb}. Then \eqref{eq:k} holds
+with $K=18q$ at $0\le\beta\le q/18$. This gives a
+massless comparison even at the endpoint of the matrix
+estimate. It does not enlarge the strong-coupling intervals
+for exponential decay in the companion notes.
+
+To prove this, let $J$ be the remaining dynamic links after
+conditioning as in \eqref{eq:mixed}. Then $J\subset R$
+since both prefixes contain the trees. In any pair of unit
+directions the two scalar force components are separately
+affine in each remaining quaternion. Their individual
+link Lipschitz constants for chord distance are bounded by
+$\beta A_{iJ}$ and $\beta A_{jJ}$ respectively, since each
+neighbor occurs in a single plaquette. The matrix comparison
+of \cite[Section 4]{link} gives
+\[
+      \norm{M_{ij}}_{\op}
+       \le \beta^2 A_{iJ}(qI-\beta A_{JJ})^{-1}A_{Jj}.
+\]
+The inverse exists even at equality since $D_{JJ}$ is a
+Dirichlet restriction. For a proper subset of the connected
+18-regular graph, the adjacency spectral radius is less
+than 18 by the positive Dirichlet form and entrywise
+nonnegativity. Expand the inverse in powers of $\beta A_{JJ}/q$.
+A walk of length $k+2$ with all $k+1$ intermediate links
+in $J$ has coefficient $\beta^{k+2}/q^{k+1}$.
+Its coefficient in
+\[
+           \Gr=\sum_{l\ge0}18^{-l-1}(A_{RR})^l
+\]
+is $18^{-k-3}$. Their ratio is
+$18q(18\beta/q)^{k+2}\le18q$. The Green function
+includes all these walks, proving the claim.
+
+\subsection{Variants for testing the comparison}
+
+The pointwise bound is stronger than needed in two respects.
+First, define the nonnegative matrix
+\[
+     B_{ij}=\delta^{-2}(\E\Delta_{ij}^2)^{1/2}
+\]
+with expectation over the prefixes and the two independent
+conditional draws. It suffices to prove
+\begin{equation}\label{eq:avg}
+         \norm B_{\F}\le K\sqrt{\mathcal N(h,L)} .
+\end{equation}
+In particular a bound on $B_{ij}$ by the corresponding
+entry of $K U\Gr_{\X,\Y}V_0$ works for nonnegative
+matrices $U,V_0$ of operator norms at most one. The same
+conclusion follows if these bounds use the root mean
+square over prefixes of the supremum of the norm in
+\eqref{eq:mixed}. One can thus allow spatial averaging
+and exceptional conditioning values with controlled cost.
+
+Second, the more local probes in \cite{probe} can be
+used. For clarity, keep that note's order after the
+tree, first the three closing links and then the links
+completing plaquettes. Let $J_X,J_Y$ denote the last
+sets. Write $b=1+\beta$, $d_G=\dim G$, $\mu_{ij}$
+for the prefix law, and $r_z(u,v)^2$ for the sum of
+squared distances of $u,v$ from their predictions obtained
+by setting the respective completed plaquettes to identity.
+For $2<p<\infty$ and the weight $\alpha_p>0$ of
+\cite[Theorem 1.1]{probe}, use
+\[
+    B'_{ij}=\left(
+        \int b^{d_G}e^{-\alpha_p b r_z(u,v)^2}
+        \norm{b^{-1}M_{ij}(z,u,v)}_\F^p
+        \dd u\dd v\dd\mu_{ij}(z)\right)^{1/p}.
+\]
+If $\sum_{i\in J_X,j\in J_Y}(B'_{ij})^2\le K^2\mathcal N(h,L)$,
+then the result of that note gives
+\begin{equation}\label{eq:local}
+   I(X;Y)\le C_{G,p}K^2\mathcal N(h,L)
+           +6\log\!\left(1+C_G(b/L)^{d_G/2}e^{-c_G L/b}\right).
+\end{equation}
+This alternative tests the covariance in units of $1+\beta$
+near the local predictions. No bound of this form on the
+probes is assumed in the calculation of the Green function.
+
+\section{Consequences and required size of the comparison}
+
+Use the notation and choices of \cite{pressure}, with
+physical side $R_{\rm ph}$, mesh $a$, $L=R_{\rm ph}/a\in4\mathbb N$
+and $n=2\lfloor t/(2a)\rfloor$ at each fixed physical
+time $t>0$. Use the same bare action in both boxes.
+Write
+\begin{align}
+   \Lim U&=\liminf_{R_{\rm ph}\to\infty}
+            \liminf_{a\downarrow0} U_{a,R_{\rm ph}},\nonumber\\
+   \Pi(t)&=\Lim\!\left[
+     R_{\rm ph}^{-3}
+      \left(\log Z(n,L^3)-(n/L)\log Z(L,L^3)\right)\right],
+        \qquad H(t)=t^3\Pi(t).\label{eq:thermal}
+\end{align}
+The selections for the limiting field data are fixed
+independently of $t$. Here $H(t)$ is denoted $h(t)$ in
+\cite{pressure}. The uppercase letter distinguishes this
+quantity from the lattice half period $h$.
+
+\begin{corollary}\label{cor:limit}
+If \eqref{eq:k} or \eqref{eq:avg} holds with
+$K=K_{a,R_{\rm ph}}(t)$, put $\mathcal K(t)=\Lim(a K)$.
+Then
+\begin{equation}\label{eq:needed}
+    0\le H(t)\le
+       \frac{3\pi^2\delta^4}{4000\,t^2}\mathcal K(t)^2 .
+\end{equation}
+The alternative \eqref{eq:local} gives the same estimate
+with a different prefactor if $b/L$ is bounded on the
+ordered tails. In particular, bounded $\mathcal K(t)$
+along any sequence $t\to\infty$ suffices for a positive
+mass gap in almost every vacuum phase under the field
+hypotheses of \cite[Theorem 1.1]{pressure}.
+\end{corollary}
+
+\begin{proof}
+The bulk term from the largest transfer eigenvalue cancels
+in the logarithmic difference. For $L\ge n$ this difference
+is nonnegative by monotonicity of sequence norms, and
+at most $\log Z_n^*$ since $Z_L^*\ge1$. As $an\to t$,
+Theorem~\ref{th:compare} therefore gives
+\[
+   H(t)\le\frac{\delta^4}{4}\Lim
+   \left[\frac{(aK)^2}{(an)^2}\,
+                    \frac{n^5}{V}\mathcal N(h,L)\right].
+\]
+At fixed $R_{\rm ph}$ the last factor converges by
+\eqref{eq:limit} with $\ell=2R_{\rm ph}/t$. Its limit is
+strictly positive and tends to $3\pi^2/1000$ as
+$R_{\rm ph}\to\infty$. This proves \eqref{eq:needed}
+without interchanging limits. In \eqref{eq:local} the
+extra term multiplied by $n^3/V$ is $O((t/R_{\rm ph})^3)$
+under the stated bound on $b/L$. The final implication
+uses the power saving $H(t)=O(t^{-2})$ on the given
+sequence.
+\end{proof}
+
+The scaling of the loss matters. For example $K\le C/a$
+with $C$ independent of the large times in question gives
+the stated power saving. More generally
+$\mathcal K(t)=O(t^{1-\epsilon})$ with $\epsilon>0$
+would give a saving of order $t^{-2\epsilon}$.
+Conversely $K=o(1/a)$ at each fixed time would force
+$\Pi(t)=0$ at every such time. With the local spectral
+hypotheses of \cite[Section 3]{pressure}, any one bounded
+local measurement having positive vacuum spectral weight
+on a compact subinterval of $(0,\infty)$ gives
+$\Pi(t)>0$ for each finite $t$ by the pressure lower bound
+there. Thus a sublinear loss in inverse mesh would be
+incompatible with such a measurement. In particular a
+comparison with a uniform constant at the couplings of
+the proposed continuum theory cannot be inferred from
+the fixed strong-coupling calculation. We have no proof
+of the required comparison at those couplings.
+
+The script in \path{checks/pinnedgreen} builds actual periodic
+link graphs, compares the spatial Fourier symbols with sparse
+elimination, checks the two tree restrictions and walk
+comparison, and tests the asymptotic constants. It does
+not estimate weak-coupling conditional forces.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{link} \emph{Single-link spectral gaps and information
+between Wilson cuts}, companion draft, \path{papers/linkgap.pdf}.
+\bibitem{probe} \emph{Wilson entropy and forces on two links},
+companion draft, \path{papers/forceprobe.pdf}.
+\bibitem{hb} \emph{From a four-link heat bath to the Wilson
+transfer gap in four dimensions}, companion draft,
+\path{papers/heatbath.pdf}.
+\bibitem{pressure} \emph{A mass gap test at the inverse cube
+of the thermal period}, companion draft,
+\path{papers/pressuregap.pdf}.
+\end{thebibliography}
+\end{document}
