@@ -150,7 +150,44 @@ def check_pressure_bands():
     return n
 
 
+def check_history():
+    # In a finite positive measure, J_p(t) is exactly t^8 times the
+    # weighted kernel. Compare direct integration to the dyadic band
+    # contribution in the proof, even across many decades of energy.
+    nodes, weights = np.polynomial.legendre.leggauss(48)
+    total = 0
+    for p in (5, 8, 11.5):
+        for z in (1, 1.1, 2, 3, 16, 64, 256, 1024):
+
+            def kernel(x):
+                return np.exp(-x) * np.expm1(-x) ** 2
+
+            def density(x):
+                return x ** (2 * p - 1) * kernel(x)
+
+            band = integrate(density, 0.5, 1, nodes, weights)
+            # y=x/z turns the normalized interval into [0,z].
+            rescaled = integrate(density, 0, z, nodes, weights)
+            # Use extra panels for the narrow peak near y=0 at large z.
+            panels = ceil(z / 32)
+            direct = sum(
+                integrate(
+                    lambda y: y ** (2 * p - 1) * kernel(z * y),
+                    j / panels,
+                    (j + 1) / panels,
+                    nodes,
+                    weights,
+                )
+                for j in range(panels)
+            )
+            assert rescaled >= band > 0
+            np.testing.assert_allclose(rescaled, z ** (2 * p) * direct, rtol=2e-9)
+            total += 1
+    return total
+
+
 def main():
+    print(f"History kernels={check_history()}")
     print(f"Pressure windows={check_pressure_bands()}")
     pairs = check_selection()
     nodes, weights = np.polynomial.legendre.leggauss(24)

@@ -672,6 +672,114 @@ from the bounded measurement and the cost $x/q$
 from the choice of length are of the same order.
 \end{proof}
 
+\section{One time and an integral of earlier readings}
+
+The qualitative alternative in \cite[Theorem 3.1]{rate}
+admits an estimate with explicit dependence on the
+size of the integral. Fix $p>\max(4,q_0)$, using a
+common exponent in a mixture. In each sector let
+\[
+ J_p(t)=t^8\int_0^1 y^{2p-1}D(ty)\,\dd y .
+\]
+The integral is finite by the energy bound. This
+section does not require the thermal assumptions of
+Section 5.
+
+\begin{theorem}\label{th:hist}
+There is a numerical $K$ and for each such $p$
+a constant $c_p>0$ independent of the sector.
+For $H_0\ge1$ let
+$\delta(H_0)=c_p\exp(-K\sqrt{\log H_0})$.
+At every $t>0$,
+\begin{equation}\label{eq:alt}
+  J_p(t)\le H_0
+    \quad\Longrightarrow\quad
+           \max\{tm,\,t^8 D(t)\}\ge\delta(H_0).
+\end{equation}
+Consequently for any of the mixtures of Section 4,
+\begin{equation}\label{eq:quant}
+   \nu\{tm<\delta(H_0)\}
+       \le \frac{\overline J_p(t)}{H_0}
+              +\frac{t^8\overline D(t)}{\delta(H_0)} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Work on the stress word sector as in Section 1.
+Its gap $m_0$ satisfies $m_0\le2m$ under the
+comparison of \cite[Section 2.1]{rate}. By the
+envelope estimate of \cite[Section 3]{rate},
+\begin{equation}\label{eq:histup}
+           B(v)\le C_p t^{-4}\sqrt{H_0}\max(1,tv)^p
+                            \qquad(v>0).
+\end{equation}
+To recall why it holds, choose $z\ge1/t$ within
+a factor two of the supremum of $(tz)^{-p}B(z)$,
+if positive. Normalizing at $z$ bounds the compression
+at relative energy $s$ by $2\max(1,s)^p$. The fixed
+band estimate of \cite[Theorem 1.2]{rigidity} gives
+mass at least $c_p' B(z)^2$ between fixed multiples
+of $z$. In the integral for $J_p$, restricting $y$
+to $[1/(2tz),1/(tz)]$ gives weight at least
+$c_p''t^8(tz)^{-2p}$ there. This proves
+\eqref{eq:histup}, including $tv<1$ by monotonicity.
+
+Use $L=L_0(p)+\log H_0$ in place of $\log t$
+in the scale choice of Section 3. Keep the same
+numerical $\epsilon,A$ there, $u=t^{-1}e^{-A\sqrt L}$,
+and let $e=u/(\lambda L^2)$ with the boost factor
+of \cite[Section 1]{logward}. We first show
+\begin{equation}\label{eq:histlo}
+          tm<te/4\quad\Longrightarrow\quad B(u)\ge c e^4 .
+\end{equation}
+In fact if $B(u)<c e^4$, all tensor components at
+$es$, divided by $e^4$, have norm at most $C_*'c$
+on that cut for $s\le L^2$, by the finite boosts.
+Choose $c$ small enough for the smallness test
+in \cite[Theorem 1.1]{logward} and $C_*'c<1$.
+For $s>L^2$ use \eqref{eq:histup} at $\lambda es$
+and the same boosts. The positive log of the
+rescaled maximum is bounded by
+\[
+      C_p'+\tfrac12 L+4A\sqrt L+8\log L+p\log s .
+\]
+Its sum at $s=2^j>L^2$ with weights $2^{-j}$ is
+$O_p(1/L)$. Thus for $L_0(p)$ sufficiently large
+the theorem gives $m_0\ge e/2$, proving
+\eqref{eq:histlo}.
+
+Assume now $tm<te/4$. With $J(v)$ as in Section 3,
+\eqref{eq:histup} and \eqref{eq:histlo} imply, for
+$x=\log(v/u)\ge0$,
+\[
+   J(v)\le C_p''+\tfrac12 L+4A\sqrt L+8\log L+p x
+                                         \le5L+p x .
+\]
+This is precisely the estimate needed for
+\eqref{eq:v}. The same choice \eqref{eq:max} and
+proof through \eqref{eq:band} give
+$t^8D(t)\ge c'\exp(-10A\sqrt L)L^{-16}$.
+The complementary case gives
+$tm\ge e^{-A\sqrt L}/(4\lambda L^2)$.
+Absorb the powers of $L$ by increasing the numerical
+exponent and use $\sqrt L\le\sqrt{L_0(p)}+
+\sqrt{\log H_0}$. This proves \eqref{eq:alt}.
+Split the event on the left of \eqref{eq:quant}
+according to $J_p(t)>H_0$ and use Markov's inequality
+on the two nonnegative readings.
+\end{proof}
+
+For example if $\overline J_p(t_j)=O((\log t_j)^b)$
+for some finite $b\ge0$ on an arbitrary sequence
+$t_j\to\infty$, then
+$t_j^8\overline D(t_j)=O((\log t_j)^{-\alpha})$
+with any $\alpha>0$ on that sequence suffices for
+a gap almost surely. Take $H_0=(\log t_j)^{b+1}$.
+The hypothesis on the earlier readings is essential
+to this argument. More generally \eqref{eq:quant}
+bounds the probability of small positive masses
+as well as of zero mass.
+
 \paragraph{Checks and limitations.}
 The calculations in \path{checks/sparsevacuum/}
 exercise the near-maximum selection, harmonic
@@ -680,7 +788,7 @@ any operator identity, establish the required
 local net or estimate the actual momentum-density
 ratio in four-dimensional gauge theory. We have
 not obtained a lower bound with only an inverse
-power of $\log t$ in \eqref{eq:main}, nor shown
+power of $\log t$ in \eqref{eq:main} without a history bound, nor shown
 that the loss displayed there is necessary.
 
 \begin{thebibliography}{9}
