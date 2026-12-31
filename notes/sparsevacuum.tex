@@ -1,0 +1,710 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lgen}{\mathcal L}
+\newcommand{\ex}[1]{\langle #1\rangle}
+\newcommand{\HS}{\mathcal S_2}
+\numberwithin{equation}{section}
+\newcommand{\om}{\Omega}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\lp}{\log^+}
+\newcommand{\cM}{\mathcal M}
+\begin{document}
+
+\notetitle{A subpower loss in a sparse vacuum test for a mass gap}{A sparse vacuum test for a mass gap}
+\begin{abstract}
+We give a conditional gap test using one vacuum
+two-point function along an arbitrarily sparse
+sequence of times. For the centered energy density
+of a gapless sector the proposed lower bound on
+the second difference at $t,2t,3t$ is
+$t^{-8}\exp(-C\sqrt{\log t})$ at every sufficiently
+large time. The inputs include local translation
+identities for the stress tensor and compatible point
+forms. We quantify how a point operator with a large
+matrix element between low-energy states must also
+create a vacuum signal. The cost in its logarithm is
+quadratic in a growth parameter. Choosing the energy
+scale as a function of that parameter leads to the
+square root in the loss. Under additional thermal hypotheses we get a
+related two-box pressure test with loss
+$\exp[-C(\log t)^{2/3}]$. The required Yang--Mills
+decay estimates remain open.
+\end{abstract}
+
+\section{A lower bound in a gapless sector}
+
+Use the hypotheses of \cite[Section 1]{rate}
+with the local field and domain conventions there.
+In particular assume a four-dimensional Poincar\'e
+covariant Wightman theory with positive energy,
+a unique vacuum $\om$, a real symmetric conserved
+local covariant stress tensor and the local
+translation identities on field words. Its
+centered point forms on energy cuts are compatible
+with the field distributions and polynomially
+bounded in the energy cutoff. Write $H$ for energy,
+$P_s=\mathbf1_{[0,s]}(H)$, $P_J=\mathbf1_J(H)$
+and $T=T_{00}(0)$ centered. Put
+\[
+ B(s)=\norm{P_s T P_s},\quad
+ m=\inf(\spec H\cap(0,\infty)),\qquad
+ \mu(J)=\norm{P_J T\om}^2
+\]
+with the measure first defined on bounded energy
+sets. The infimum of the empty set is infinite.
+For $t>0$ let
+\begin{align*}
+ G(t)&=\int_{(0,\infty)}e^{-tE}\,\dd\mu(E),\\
+ D(t)&=G(t)-2G(2t)+G(3t)
+       =\int_{(0,\infty)}e^{-tE}(1-e^{-tE})^2\,\dd\mu(E).
+\end{align*}
+The second formula removes a constant without
+using the vacuum expectation. Take fixed time units.
+
+\begin{theorem}\label{th:main}
+There is a numerical $K<\infty$ such that if $m=0$
+then for all sufficiently large $t$ in this sector,
+\begin{equation}\label{eq:main}
+           t^8 G(t)\ge t^8D(t)\ge\exp(-K\sqrt{\log t}).
+\end{equation}
+The starting time may depend on the sector.
+\end{theorem}
+
+In particular for any $\alpha>1/2$ and $c>0$ the
+condition $t^8D(t)=O(\exp[-c(\log t)^\alpha])$
+on any sequence tending to infinity suffices for a
+gap. This weakens the power saving along arbitrary
+sequences in \cite{rate}. It gives no improvement
+over the little-oh criterion there when information
+is available at all large times.
+
+\subsection{The two inputs}
+
+We work on a sector admitting the local net and
+affiliation assumption of \cite[Section 1]{rigidity}.
+If necessary use the stress tensor word sector of
+\cite[Section 2.1]{rate}. The vacuum readings are
+unchanged, and in the gapless case that sector
+is gapless by the threshold comparison used there.
+Take $B$ on the sector in use. The argument uses
+two specific bounds from companion drafts.
+
+First, by \cite[Corollary 1.2]{logward}, in a
+gapless sector
+\begin{equation}\label{eq:ward}
+          B(v)\ge c\,(v/\log(1/v))^4
+                             \quad\text{for small }v>0 .
+\end{equation}
+Second, write $O_r=\{(t,x):|t|+|x|<r\}$ and
+$\cM(O_r)$ for the local algebra. For every bounded
+$A\in\cM(O_r)$,
+\begin{equation}\label{eq:dist}
+ \norm{P_s(A-\ip{\om}{A\om}1)P_s}\le C_*rs\norm A
+\end{equation}
+with a numerical constant by \cite[Theorem 1.1]{rigidity}.
+For real smooth time tests supported in $(-r,r)$ the
+closures of the time-smeared point forms from the
+smooth energy domain are affiliated with this algebra.
+These assumptions and the assertions invoked from
+other drafts all need independent verification in
+an application. The main issue here is to quantify
+vacuum detection when the rescaled growth bound
+is allowed to deteriorate.
+
+\section{A quantitative detection estimate}
+
+This section uses $H,P_s,\om$ for a net satisfying
+\eqref{eq:dist} with time translation covariance, invariant vacuum
+and the spectrum condition as in \cite[Section 1]{rigidity}, with
+no choice of energy scale prescribed. Let $S$ be a
+centered Hermitian point form, with consistent
+polynomially bounded compressions and the time-smear
+affiliation just described. Suppose for some $q\ge1$
+that
+\begin{equation}\label{eq:norm}
+ \norm{P_1 S P_1}=1,\qquad
+ \log\norm{P_s S P_s}\le q(1+\log s)+(\log s)^2
+                               \quad(s\ge1).
+\end{equation}
+Neither the degree nor the constant of the separate
+polynomial bound is required to be uniform.
+
+\begin{theorem}\label{th:detect}
+For numerical $C,q_*>0$, if $q\ge q_*$ then
+\begin{equation}\label{eq:detect}
+      \norm{P_{[\exp(-Cq^2),q^6]}S\om}^2\ge\exp(-Cq^2).
+\end{equation}
+\end{theorem}
+
+\subsection{A bounded local approximation}
+
+Fix a small numerical $0<r<1/2$ to be specified below.
+Subscripts $r$ allow constants to depend on it.
+Take a nonnegative smooth probability density $g$
+supported in $(-r/4,r/4)$ with
+\[
+ |\widehat g^{(j)}(\xi)|\le C_r\exp(-c_r\sqrt{|\xi|})
+                                     \qquad(0\le j\le2).
+\]
+For example convolve uniform probabilities of
+radii $a/n^2$ for $n\ge1$ with $a>0$ sufficiently
+small. The first $\lfloor\sqrt{a|\xi|}\rfloor$
+sinc factors have absolute value at most $0.85$.
+Two derivatives lose at most two such factors
+with bounded sum of coefficients by summability
+of the radii. Fourier inversion gives smoothness.
+
+Put $F=S(g)$, the time smear. The smooth energy domain
+is invariant by the unit block calculation of
+\cite[Section 4]{rigidity}. Since $H$ is bounded by
+one on the unit cut, $\norm{P_1 F P_1}\ge1-r/2$.
+For $Q_j=\mathbf1_{[j,j+1)}(H)$ and $M=2+i+j$,
+\begin{equation}\label{eq:block}
+ \norm{Q_i F Q_j}\le C_r\exp\big(q(1+\log M)
+                   +(\log M)^2-c_r\sqrt{|i-j|}\big).
+\end{equation}
+Indeed multiply $\widehat g$ by a fixed smooth
+cutoff translated to the frequency interval around
+$i-j$ and equal to one on a neighborhood of that
+block's transfers, with the appropriate sign. The
+inverse Fourier kernel has $L^1$ norm bounded by
+the sum of the $L^1$ norms of the multiplier and
+its second derivative times a constant. Apply it
+to the compressed point form by averaging translates.
+
+In particular for $q$ large enough depending on $r$,
+\begin{equation}\label{eq:rough}
+ \norm{F^2P_{q^2}}\le e^{C_r q\log q},\qquad
+ \norm{P_{(q^6,\infty)}F\om}\le e^{-c_r q^3}.
+\end{equation}
+For the first bound sum paths of two blocks starting
+at index at most $q^2$. Up to maximal index
+$4q^2$ the assertion follows by counting the
+blocks. For maximal index $m>4q^2$ some jump is
+at least $m/4$. The logarithm of the product,
+including the polynomial number of paths, is
+bounded by
+\[
+ C_r+C q\log(2+m)+C\log^2(2+m)-c_r\sqrt m .
+\]
+Keep half the last decay for summation and maximize
+the rest, using $\log^2(2+m)=o(\sqrt m)$ and
+$\sup_{x\ge1}(C q\log x-c'_r x)=O_r(q\log q)$.
+The same estimate for a single jump past $q^6$
+proves the second inequality.
+
+For the closure $L$ of $F$ let
+\[
+              D=L(1+\lambda^2 L^*L)^{-1}.
+\]
+This letter denotes a bounded local operator in
+Section 2 only. By polar decomposition,
+\[
+ \norm D\le (2\lambda)^{-1},\qquad
+ \norm{D\om}\le\norm{F\om},\qquad
+ \norm{(D-F)P_{q^2}}\le\lambda\norm{F^2P_{q^2}} .
+\]
+The last estimate uses $L^*L=F^2$ on the smooth
+domain, since $F$ is symmetric and preserves that
+domain. Choose $\lambda$ using \eqref{eq:rough}
+so that the error is at most $1/8$ and
+$\norm D\le\exp(C_r q\log q)$. Affiliation gives
+$D\in\cM(O_{r/4})$.
+
+\subsection{Keeping the relevant input at bounded energy}
+
+For $a,b\ge s$, $1\le s\le q$, we claim
+\begin{equation}\label{eq:heat}
+       \log\norm{e^{-aH}D e^{-bH}}
+                      \le C q(1+\log(q/s))
+\end{equation}
+with $C$ independent of $r$ once $q$ is large
+enough depending on $r$. Discarding either high
+end above $q^2$ costs at most
+$2\exp(C_r q\log q-sq^2)$. On the remaining cut
+replace $D$ by $F$ with bounded error. Use simply
+$\norm{Q_i F Q_j}\le\norm{P_{2+i+j} S P_{2+i+j}}$
+since $g$ is a probability density. Here
+$\log^2(2+i+j)\le q$ for large $q$ on this cut.
+After retaining $e^{-s(i+j)/2}$ for summability
+use
+\[
+   \sup_{x\ge0}\{q\log(2+x)-sx/2\}
+                         \le Cq+q\log(q/s).
+\]
+This proves \eqref{eq:heat} and ensures the order
+of choices below is legitimate.
+
+Write $A=e^{-2qH}D e^{-qH}$. The unit compression
+of $D$ has norm at least $1/2$, so
+$\norm A\ge e^{-3q}/2$ by removing the two heat
+factors on this compression. Choose $R$ numerical
+and large, independently of $r$. By \eqref{eq:heat}
+with $s=q/2$,
+\[
+   \norm{A(1-P_R)}\le\exp(-qR/2+C'q)\le\norm A/8 .
+\]
+Thus there is a unit vector $\eta\in P_R\HH$ with
+$\norm{A\eta}\ge3\norm A/4$.
+Fix $r$ so small that $C_* rR\le1/64$, and keep
+this $r$ for the rest of the argument.
+
+\subsection{Propagation in one complex time}
+
+Set $a=r/2$, $I=(-a,a)$ and use time translations
+$\alpha_u$. For $l>0$ put
+\[
+ X=\frac1{|I|}\int_I\alpha_u(D^*D)\,\dd u,\qquad
+                    E=X(X+l)^{-1}\in\cM(O_r).
+\]
+As in \cite[Section 3]{rigidity}, \eqref{eq:dist}
+and spectral calculus give
+\begin{align}
+ \norm{E\eta}^2&\le C_*rR+l^{-1}\norm{D\om}^2,\nonumber\\
+ |I|^{-1}\int_I\norm{\alpha_u(D)(1-E)\eta}^2\,\dd u
+             &\le l/4 .                                  \label{eq:effect}
+\end{align}
+Indeed $E^2\le E\le X/l$ and
+$xl^2/(x+l)^2\le l/4$. Suppose
+$\norm{D\om}^2\le l/64$. Then $\norm{E\eta}\le1/4$,
+so $\norm{A(1-E)\eta}\ge\norm A/2$.
+
+Take a unit vector $\psi$ along this last vector
+and use the scalar function with inner product linear
+in its second argument
+\[
+ f(z)=\ip{\psi}{e^{-3qH} e^{\ii zH}D
+                      e^{-\ii zH}(1-E)\eta}.
+\]
+It is analytic for $0<-\operatorname{Im}z<3q$ and
+continuous up to the real axis, with the first two
+exponentials interpreted as a product. At $z=-\ii q$
+it has modulus at least $e^{-3q}/4$. Apply the
+subharmonic inequality to $\log|f|$ in the part
+of the disk
+\[
+          |z+\ii q|<\sqrt{q^2+a^2}
+\]
+below the real axis. One can first truncate the log
+from below, then use monotone convergence. The
+boundary consists of $I$ and a circular arc.
+Here are the two harmonic measure estimates at the
+center needed for this argument.
+
+\begin{enumerate}
+ \item On the arc harmonic measure is bounded by
+ full-disk uniform angular measure $\dd\theta/(2\pi)$.
+ On $I$ it is bounded by the lower half-plane Poisson
+ measure and thus has density at most $1/(\pi q)$.
+ Both comparisons follow by extending nonnegative
+ boundary data from the relevant part by zero to
+ the larger boundary and using the maximum principle.
+ \item The mass $p$ of $I$ is at least
+ $\arctan(a/q)/\pi\ge c_r/q$ since the omitted
+ upper arc has at least this full-disk mass.
+ In fact with $\alpha=\arctan(a/q)$ the map
+ $(z+a)/(a-z)$ gives a sector of opening
+ $\pi-\alpha$. The image of the center has argument
+ $-\pi+2\alpha$, giving $p=\alpha/(\pi-\alpha)$.
+\end{enumerate}
+
+By \eqref{eq:effect} the integral of $|f|^2$ against
+harmonic measure on $I$ is at most $C_r p l$.
+Hence the log integral on $I$ is at most
+$(p/2)\log(C_r l)$ by Jensen's inequality.
+On the arc denote the depth by
+$\sigma=q-\sqrt{q^2+a^2}\cos\theta$,
+$-\pi\le\theta\le\pi$. Where $\sigma<1$ the angle
+has length $O(q^{-1/2})$ and the log is at most
+$C_r q\log q$ by the norm of $D$. Elsewhere
+\eqref{eq:heat} applies with
+$s=\min(\sigma,3q-\sigma,q)\ge1$ for large $q$,
+since real translations only change the unit vectors.
+There $3q-\sigma\ge q/2$ and
+$q(1-\cos\theta)\le\sigma+C/q\le2\sigma$.
+Thus $1+\log(q/s)$ is bounded by
+$C(1+\lp(1/|\theta|))$, integrable uniformly.
+The entire arc contributes at most $C_r q$.
+
+It follows that
+\[
+       -3q-\log4\le C_r q+\tfrac p2\log(C_r l).
+\]
+Taking $l=\exp(-K_0q^2)$ with $K_0$ a sufficiently
+large fixed constant contradicts this inequality.
+Therefore $\norm{F\om}^2\ge\norm{D\om}^2>l/64$.
+
+\begin{proof}[Completion of Theorem~\ref{th:detect}]
+The high part above $q^6$ is negligible by
+\eqref{eq:rough}. For $0<b<1$ redo the bounded
+approximation with $\lambda=\sqrt b$. The new
+operator $D_b$ satisfies
+\[
+ \norm{P_b F\om}\le
+  2\norm{(F-D_b)P_1}+C_*rb\norm{D_b}
+       \le C_r\sqrt b\,e^{C_r q\log q}.
+\]
+Here centering and \eqref{eq:dist} were used before
+the approximation error. Choose $b=\exp(-K_1q^2)$
+with $K_1>K_0+1$. For $q$ sufficiently large the
+two removed tails have total squared norm less than
+$l/128$. On the remaining band, time smearing
+multiplies $S\om$ by a function of modulus at most
+one. Increasing the constant to cover the lower
+endpoint and the signal proves \eqref{eq:detect}.
+\end{proof}
+
+\section{Adapting the energy to the cost}
+
+We give the proof of Theorem~\ref{th:main}.
+Let $L=\log t$ and for constants $A>0$ and
+$0<\epsilon\le1/4$ to be fixed put
+\[
+ u=t^{-1}\exp(-A\sqrt L),\qquad
+ J(v)=1+\log(B(v)/B(u)),\quad v\ge u .
+\]
+For large $t$, \eqref{eq:ward} makes $B(u)>0$,
+and $J\ge1$ by monotonicity. Choose $v\ge u$
+within $\epsilon$ of the supremum of
+\begin{equation}\label{eq:max}
+            \sqrt{J(v)}-\epsilon\log(v/u).
+\end{equation}
+This supremum is finite by polynomial growth.
+An exact maximizer is unnecessary.
+
+There is a useful bound on the location of this
+choice. Write $x=\log(v/u)\ge0$. By \eqref{eq:ward}
+and the original polynomial bound,
+\[
+ J(v)\le 4L+4A\sqrt L+O(\log L)+q_0 x
+                   \le 5L+q_0 x
+\]
+for all large $t$. The starting time may depend on
+$A$ and on the theory. Since \eqref{eq:max} at $u$
+equals one, $\epsilon^2 x^2\le J(v)$.
+Thus $x\le 3\sqrt L/\epsilon$ for all sufficiently
+large $t$. Take $A=4/\epsilon$. We have
+\begin{equation}\label{eq:v}
+         u\le v\le t^{-1}e^{-\sqrt L/\epsilon},\qquad
+                     J(v)\le6L .
+\end{equation}
+
+By near maximality, for $s\ge1$,
+\[
+     \sqrt{J(vs)}\le\sqrt{J(v)}+\epsilon(1+\log s).
+\]
+Squaring and subtracting $J(v)$ gives
+\begin{align}
+  \log(B(vs)/B(v))&\le q(1+\log s)+(\log s)^2,\nonumber\\
+  q&=\max(q_*,\lceil4\epsilon\sqrt{J(v)}\rceil).
+                                                        \label{eq:q}
+\end{align}
+Indeed $\epsilon^2(1+y)^2\le2\epsilon^2(1+y)+y^2$
+for $y\ge0$. In units of energy $v$ use the point
+field $S(z)=T_{00}(z/v)/B(v)$ with centered tensor.
+The energy generator is now $H/v$, the unit
+compression has norm one and \eqref{eq:dist} has
+the same constant by dilating regions and energies
+in opposite directions. The time-smear and polynomial
+assumptions hold for each such rescaling.
+Theorem~\ref{th:detect} yields
+\begin{equation}\label{eq:band}
+       \mu([v e^{-Cq^2},v q^6])\ge B(v)^2 e^{-Cq^2}.
+\end{equation}
+
+By \eqref{eq:v} we have $tvq^6\le1$ eventually.
+On this band $e^{-tE}(1-e^{-tE})^2\ge c(tE)^2$,
+so that
+\[
+  D(t)\ge c(tu)^2 B(u)^2
+                \exp\big(2J(v)-2-3Cq^2\big).
+\]
+Since $q^2\le C_*'+32\epsilon^2 J(v)$ for a numerical
+$C_*'$, choose $\epsilon$ so small that
+$96 C\epsilon^2\le1$, before fixing $A$. The gain
+in $B(v)$ pays for the cost of detecting it even when
+$q$ grows. The remaining bound is
+\[
+       t^8D(t)\ge c'\,e^{-10 A\sqrt L}(L+A\sqrt L)^{-8}.
+\]
+This proves \eqref{eq:main} with for example
+$K=10A+1$ after increasing the starting time.
+\hfill$\square$
+
+\section{Mixtures and finite-lattice targets}
+
+For the measurable mixtures of \cite[Section 5]{rate},
+write bars for averages and $\nu$ for the probability
+on sectors. Fatou's lemma on any sequence tending
+to infinity gives
+\begin{equation}\label{eq:mixture}
+    \nu\{m=0\}\le
+      \liminf_{t\to\infty} t^8 e^{K\sqrt{\log t}}\overline D(t) .
+\end{equation}
+No common onset scale is needed. With $K=10A+1$
+as above, the scaled quantity in fact tends to
+infinity in each gapless phase by the penultimate
+bound of Section 3. Thus even a finite right side
+in \eqref{eq:mixture} implies almost sure gappedness. For the ratio
+$Q(t;t_0)$ obtained after the ordered continuum
+limits of \cite{clover}, assume all its representative,
+reconstruction, stress and averaging hypotheses.
+The comparison there is
+\[
+       0\le\overline D(t)\le
+                   3\overline G_{01}(t_0)Q(t;t_0),
+\]
+where $\overline G_{01}$ is the positive momentum-density
+transform, finite and nonzero at $t_0$. Consequently
+a sufficient condition for almost every phase to
+be gapped is
+\[
+   \limsup_{t\to\infty}
+     \frac{-\log(t^8 Q(t;t_0))}{\sqrt{\log t}}=+\infty .
+\]
+This does not give a common positive lower bound on
+the phase gaps.
+
+For example let $B_{\rm test}(t)$ be any of the
+trial lower bounds for the logarithmic decay rate
+in \cite[Section 5]{odd}. For $p>1$, $t_j=t_0p^j$,
+a sufficient condition is
+\[
+   \limsup_{k\to\infty}
+       \frac{(1-p^{-1})\sum_{j=1}^k t_j B_{\rm test}(t_j)
+                     -8k\log p}{\sqrt k}=+\infty .
+\]
+Indeed the logarithmic decay rate is decreasing.
+Its integral on $[t_{j-1},t_j]$ is at least
+$(1-p^{-1})t_j B_{\rm test}(t_j)$, and the fixed
+normalization disappears in the quotient.
+This permits arbitrarily sparse upper excursions
+without a lower bound on the expression between
+them. The two-layer trial values must still use
+the order of limits in that draft.
+
+\section{An application to two ordinary partition functions}
+
+There is also a sparse test using the pressure ratio
+of \cite{pressure}. We use stronger hypotheses here.
+Take all the transfer, cone, lifting, moment, phase
+and uniformity requirements of Sections 1 and 2 of
+that draft. In particular take its point mark
+$a_\sigma T_{00,\sigma}+b_\sigma1$ with $a_\sigma>0$
+in phase $\sigma$. For a physical period $R$,
+mesh $a$, $M=R/a\in4\mathbb N$ and
+$l_t=2\lfloor t/(2a)\rfloor$, use the same bare
+parameters in the two boxes. Write
+\[
+ \Pi(t)=\liminf_{R\to\infty}\liminf_{a\downarrow0}
+ \frac{\log Z(l_t,M^3)-(l_t/M)\log Z(M,M^3)}{R^3},
+ \qquad h(t)=t^3\Pi(t)
+\]
+on the selections of that paper.
+
+\begin{theorem}\label{th:pressure}
+Under these inputs, if $\nu\{m=0\}>0$ then
+for some $C<\infty$ and every sufficiently large $t$,
+\begin{equation}\label{eq:pressure}
+              h(t)\ge \exp[-C(\log t)^{2/3}] .
+\end{equation}
+Thus $\limsup_{t\to\infty}(-\log h(t))/(\log t)^{2/3}
+=+\infty$ implies a gap in almost every phase, with
+$-\log0=+\infty$.
+\end{theorem}
+
+\subsection{One common bounded observation}
+
+In Theorem~\ref{th:detect} the same fixed $g$ works
+for every $q\ge q_*$. Let $Y=\overline{S(g')}$ and
+$Y=V|Y|$ with the polar factor zero on the kernel.
+After increasing $C,q_*$ if necessary,
+\begin{equation}\label{eq:polar}
+     \norm{P_{[\exp(-Cq^2),q^6]}V\om}^2\ge\exp(-Cq^2).
+\end{equation}
+Indeed the proof of Theorem~\ref{th:detect}
+before undoing the time smear gives the same
+lower bound for $F\om$ with its own constant.
+Since $Y\om=-\ii HF\om$, $\norm{Y\om}\ge e^{-C_1q^2}$.
+The same block calculations as in \eqref{eq:rough}
+give $\norm{Y^*Y\om}+\norm{Y\om}+\norm{F\om}\le
+e^{C_r q\log q}$ and
+$\norm{P_{(q^6,\infty)}Y\om}\le e^{-c_r q^3}$.
+The Fourier multiplier for the derivative adds
+only a linear factor. By moment interpolation
+\[
+ \ip{Y\om}{V\om}=\ip{\om}{|Y|\om}
+       \ge \norm{Y\om}^3/\norm{Y^*Y\om}\ge e^{-C_2q^2}.
+\]
+The part of $Y\om$ below $b$ has norm at most
+$b\norm{F\om}$. Take $b=e^{-C_3q^2}$ with
+$C_3>C_2+1$ and remove the two tails. On the band
+Cauchy--Schwarz proves \eqref{eq:polar}.
+
+At physical length $L_0$ apply this construction
+to the mark smeared with $g'(u)$ at time $L_0u$.
+The resulting $V_{L_0}$ is a local contraction in
+$O_{L_0}$. The derivative removes the additive
+constant and the polar factor is unchanged by a
+positive scalar. For every Borel set $J$,
+\[
+ \norm{P_J V_{L_0}\om}^2
+   =\int \norm{P_{J,\sigma}V_{L_0,\sigma}\om_\sigma}^2
+                                     \,\dd\nu(\sigma)
+\]
+by the closed-graph reduction of \cite[Section 4]{pressure}.
+Use the stress word spaces as in that reduction.
+In particular the scale may be chosen before
+measuring any individual phase.
+
+\subsection{A bound with explicit band dependence}
+
+We record the dependence needed in the spectral
+estimate of \cite[Proposition 3.1]{pressure}. For a
+contraction $U\in\mathcal A(O_{L_0})$ in the cyclic limit algebra of
+\cite[Section 2]{pressure} and any $w>0$,
+\begin{equation}\label{eq:scale}
+ \int_{[w/L_0,2w/L_0]} e^{-tE}\,
+      \dd\ip{U\om}{P_E U\om}
+      \le C\max(1,w^{-3})L_0^3\Pi(t).
+\end{equation}
+The point is that the constant here is independent
+of $w$. To verify this, in the proof of that proposition
+keep the lifting margin $L_0$, use the transfer length
+$L'=L_0/w$ and choose a grid of spacing at least
+$L''=\max(L_0,L')$. There are at least $c(R/L'')^3$
+sites at large $R$. The lifted contractions still
+have the commutation cone
+$|u-v|<c_0r_{ij}-c_1 L_0$ for distinct sites
+at circular grid distance $r_{ij}$. Apply
+\cite[Theorem 1.1]{intensity} to $L'H_R$ with
+one fixed smooth transfer cutoff supported inside
+$(0,\infty)$ and equal to one on $[1,2]$.
+Here $H_R$ is the finite-period generator of the
+lifting argument.
+
+In its time variable the commutator bound from the
+two Fourier kernels at separation $z$ is at most
+\[
+ C_n\left(1+
+       \big((c_0r_{ij}-c_1 L_0)/L'-|z|\big)_+\right)^{-n}.
+\]
+Indeed outside the commutation cone at least one
+kernel is in its tail. On shells far enough that
+$c_0 r_{ij}/L''-c_1\ge0$ the term before subtracting
+$|z|$ is at least $c_0 r_{ij}/L''-c_1$, since
+$L''\ge L_0,L'$. The bounded number of near shells
+uses just the contraction bound. Summation over
+shells of width $L''$ gives the uniform row bound
+$C(1+|z|)^3$ for $n>3$. Thus the constant in that
+theorem is fixed, and $(R-t)/L'\ge1$ eventually.
+Pass to the lifted limit with this smooth cutoff
+and restrict to the indicated band, exactly as in
+\cite[Section 3]{pressure}. Dividing by the number
+of sites costs $C(L'')^3$ in the pressure bound.
+All three lengths are fixed before this passage.
+
+Covering $[d,b]$, $0<d\le1\le b$, by the bands
+$[2^jd,2^{j+1}d]$ up to $b$ therefore costs at most
+\begin{equation}\label{eq:price}
+           C L_0^3\big(d^{-3}+1+\log b\big)
+\end{equation}
+as a factor multiplying $\Pi(t)$ for the energy
+interval $[d/L_0,b/L_0]$. This includes arbitrarily
+small $d$ without an unspecified dependence on the
+transfer cutoff.
+
+\subsection{Selecting a scale before averaging}
+
+\begin{proof}[Proof of Theorem~\ref{th:pressure}]
+Let $x=\log t$, $q=\lceil x^{1/3}\rceil$ and take
+$u=t^{-1}\exp(-8x^{2/3})$. For $j\ge0$ put
+$v_j=2^j u$. In each gapless phase choose a maximizing
+index of
+\[
+                    2^{-qj} B_\sigma(v_j) .
+\]
+For $q>q_0$ the expression tends to zero and
+$B_\sigma(u)>0$ by monotonicity and \eqref{eq:ward}.
+If $v=v_j$ is selected, rounding up a dyadic
+scale gives $B_\sigma(vs)/B_\sigma(v)\le (2s)^q$
+for $s\ge1$. Thus \eqref{eq:norm} holds after
+normalizing at $v$. By the same lower bound and
+polynomial growth, eventually in each gapless phase,
+\[
+ (q-q_0)j\log2\le
+       4x+32 x^{2/3}+O_\sigma(\log x),
+                  \qquad j\log2\le6x^{2/3}.
+\]
+The selected $v$ therefore obeys $tv q^6\le1$.
+
+Let $p_0>0$ be the probability of gapless phases.
+Use the smallest maximizing index to break ties.
+These selections are measurable as in
+\cite[Section 5]{pressure}. The mass with selected
+index in the displayed range is eventually at least
+$p_0/2$ by bounded convergence. Some single index
+in that range consequently accounts for at least
+$c p_0 x^{-2/3}$ of the phases in probability.
+Fix this index and use its length $L_0=1/v_j$
+in the same bounded observation on the entire
+mixture. Equations \eqref{eq:polar} and
+\eqref{eq:price}, with $d=e^{-Cq^2}$ and $b=q^6$,
+give
+\[
+ c p_0 x^{-2/3}e^{-Cq^2}
+            \le C L_0^3 e^{C' q^2}\Pi(t)
+\]
+because the heat weight on this band is at least
+$e^{-1}$. Finally $t/L_0\ge\exp(-8x^{2/3})$.
+This proves \eqref{eq:pressure}. The cost $q^2$
+from the bounded measurement and the cost $x/q$
+from the choice of length are of the same order.
+\end{proof}
+
+\paragraph{Checks and limitations.}
+The calculations in \path{checks/sparsevacuum/}
+exercise the near-maximum selection, harmonic
+measure, angular estimates and the band costs in Section 5. They do not prove
+any operator identity, establish the required
+local net or estimate the actual momentum-density
+ratio in four-dimensional gauge theory. We have
+not obtained a lower bound with only an inverse
+power of $\log t$ in \eqref{eq:main}, nor shown
+that the loss displayed there is necessary.
+
+\begin{thebibliography}{9}
+\bibitem{rate}
+\emph{A power test for the mass gap from one vacuum
+correlator}, companion draft, \path{papers/stressrate.pdf}.
+\bibitem{rigidity}
+\emph{Low-energy matrix elements from vacuum measurements},
+companion draft, \path{papers/rigidity.pdf}.
+\bibitem{logward}
+\emph{A logarithmic growth condition for the local
+translation identity}, companion draft,
+\path{papers/logward.pdf}.
+\bibitem{clover}
+\emph{A mass gap test with two uncalibrated clover
+readings}, companion draft, \path{papers/clover.pdf}.
+\bibitem{odd}
+\emph{Odd observations on two layers and the lower
+spectral edge}, companion draft, \path{papers/oddresponse.pdf}.
+\bibitem{pressure}
+\emph{A mass gap test at the inverse cube of the thermal
+period}, companion draft, \path{papers/pressuregap.pdf}.
+\bibitem{intensity}
+\emph{A trace bound linear in the local spectral weight},
+companion draft, \path{papers/intensity.pdf}.
+\end{thebibliography}
+\end{document}
