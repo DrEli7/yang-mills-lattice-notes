@@ -1,0 +1,982 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\numberwithin{equation}{section}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\om}{\omega}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\CC}{\mathcal C}
+\begin{document}
+
+\notetitle{Locating the Wilson vacuum with two spatial cuts}{Locating the vacuum}
+
+\begin{abstract}
+A relative asymptotic for partition functions of bounded
+aspect ratio controls an energy distribution but could
+miss a few exceptional eigenvalues. We give a proposed
+operator norm estimate using two spatial cuts on a
+periodic torus. We average the winding loops after
+transport to a common base, partition the range modulo
+conjugation, and estimate the Hilbert--Schmidt norm
+between two cells. An orbit volume estimate compensates
+for the constant gauge directions even when stabilizers
+change. The vacuum lies within $o(1/L)$ of its Gaussian
+reference in logarithmic units when $\beta/L^4\to\infty$. The
+result also gives a spectral count measured from the
+true vacuum at that scale. This remains a weak-coupling
+regime far above logarithmic tuning.
+\end{abstract}
+
+\section{The vacuum location}
+
+We use the conventions and results of
+\cite{criticalgauge,shapetrace}. Fix a compact connected
+semisimple nontrivial matrix group $G$, dimension $d$,
+center $Z$ and the metric induced by the normalized
+real trace. The three spatial periods are $L$.
+Let $K$ denote the physical Wilson transfer with site
+gauge averaging and the kinetic convolution normalized
+on each link by
+\[
+       I_\beta=\int_G e^{-\beta v(g)}\,\dd g,
+       \qquad v(g)=1-\operatorname{Re}\Tr(g)/m
+\]
+for the chosen embedding in $U(m)$.
+On a periodic time interval of $n$ steps with
+$N=nL^3$, $\Tr K^n= Z_\beta/I_\beta^{3N}$ for
+the ordinary Wilson partition function.
+Set
+\begin{align*}
+ h&=\beta^{-1/2},\qquad \lambda=\norm K,\qquad
+ \Lambda=\exp[-d\sum_k\omega(k)],\\
+ \omega(k)&=2\operatorname{arsinh}
+           ((\textstyle\sum_i\sin^2(k_i/2))^{1/2}).
+\end{align*}
+The sum uses the spatial momentum grid $k_i=2\pi m_i/L$
+modulo $2\pi$. No center twist is needed for the
+vacuum bound.
+
+\begin{theorem}\label{th:vac}
+For the above Wilson transfer,
+\begin{equation}\label{eq:regime}
+   L\to\infty,\quad \beta/L^4\to\infty
+      \quad\Longrightarrow\quad
+                  L\log(\lambda/\Lambda)\to0 .
+\end{equation}
+\end{theorem}
+
+For a character $\chi$ of the three independent
+spatial center seams write $E_{\chi,j}$ for the
+physical energies, counted with multiplicity, measured
+from $\lambda$. Put $\nu=3d/2$,
+$D_\beta=\beta^{d/2}(\log\beta)^p$ with $p$ the
+number of $\su(2)$ ideals. Write $\CC_G$ for the
+constant in \cite[Theorem 1.1]{shapetrace}.
+
+\begin{corollary}\label{cor:vac}
+Under \eqref{eq:regime}, for each fixed $x>0$,
+\[
+ \lim\frac{\#\{j:L E_{\chi,j}\le x\}}{D_\beta}
+  =\frac{\CC_G}{|Z|^3\Gamma(1+\nu)}
+       \sum_J\left(x-2\pi\sum_{a,b}|a|J_{a,b}\right)_+^\nu .
+\]
+Here $J$ runs over finitely supported arrays of
+nonnegative integers indexed by $a\in\mathbb Z^3
+\setminus\{0\}$ and $1\le b\le 2d$. The same holds
+with strict inequality. If $n/L\to t>0$, then
+\[
+  D_\beta^{-1}\sum_j e^{-n E_{\chi,j}}\longrightarrow
+   \frac{\CC_G}{|Z|^3}t^{-\nu}
+       \prod_{a\ne0}(1-e^{-2\pi t|a|})^{-2d}.
+\]
+\end{corollary}
+
+Indeed these statements follow immediately from
+\cite[Corollary 1.2]{shapetrace} and
+Theorem~\ref{th:vac} by continuity of the count
+on the right. The count implies $L E_{\chi,j}\to0$
+for each fixed $j$, but does not resolve the first
+splittings. The finer scales in \cite{jointlevels}
+currently require a stronger hypothesis.
+
+\subsection{A norm estimate from two cuts}
+
+For each fixed $t>0$ take $n/L\to t$. The largest
+eigenvalue satisfies $\lambda^n\ge\Tr K^{2n}/\Tr K^n$. By \cite[Corollary 1.2]{shapetrace}
+with the deterministic shift, this gives
+\begin{equation}\label{eq:lower}
+ \liminf L\log(\lambda/\Lambda)
+       \ge t^{-1}\{-\nu\log 2+\log[\cR(2t)/\cR(t)]\},
+\end{equation}
+where $\cR(t)$ is the product in Corollary~\ref{cor:vac}.
+Let $t\to\infty$ to obtain a nonnegative lower limit.
+For the upper bound take
+a fixed even integer $T\ge2$ and put
+\[
+              n=TL,\qquad q=n/2,\qquad N=TL^4 .
+\]
+First take $L\to\infty$ with $\beta/L^4\to\infty$.
+We will prove
+\begin{equation}\label{eq:long}
+          \limsup\norm{(K/\Lambda)^q}\le C T^C
+\end{equation}
+with $C$ independent of $T$. Taking logs and then
+letting $T\to\infty$ proves Theorem~\ref{th:vac}.
+A factor exponential in $T$ here would invalidate
+the argument. A factor that is only polynomial in
+$\beta$ would also be too large for the first limit.
+
+For a set $B$ of spatial configurations use the
+same symbol for its multiplication projection.
+If $B,B'$ are gauge invariant, then
+\begin{equation}\label{eq:join}
+  \norm{B(K/\Lambda)^q B'}_{\hs}^2
+     =\mu\{U_0\in B,\ U_q\in B'\},\qquad
+   \dd\mu=\frac{e^{-S/h^2}\dd U}{I_\beta^{3N}\Lambda^{n}},
+\end{equation}
+where $\dd U$ is product Haar probability on the
+four-dimensional periodic lattice. This is the
+trace of two successive powers with both projections,
+by the ordinary time-link integral. In particular
+$\mu$ is unnormalized. We choose the sets to keep
+the right side small even though $\mu$ has total
+mass of order $D_\beta$ for each fixed $T$.
+A polynomial bound below means at most $C T^C$.
+Constants or convergence rates indexed by $T$ may
+instead depend arbitrarily on that fixed integer.
+
+\section{A quantitative choice of flat backgrounds}
+
+Let $\cP$ be the commuting quadruples in $G$.
+Use the complex matrix algebra $\mathcal A$ spanned
+by $G$, with its Hilbert--Schmidt inner product.
+For $P\in\cP$ define $\gamma(P)\in(0,1]$ to be the
+minimum of one and the distances to zero on the
+angle torus of the nonzero joint angles of conjugation
+by $P_i$ on $\mathcal A$. This includes all the
+nonzero adjoint angles. An empty list gives one.
+Finite-dimensional conjugations are simultaneous.
+
+\begin{lemma}\label{lem:net}
+For any fixed $a\ge1$ and $0<c\le1$, there is a
+set $\mathcal F_T\subset\cP$ of cardinality polynomial
+in $T$, with $\gamma(P)$ bounded below polynomially
+for all its members, such that every commuting tuple
+$H$ satisfies
+\begin{equation}\label{eq:net}
+        \dist(H,P)< c(\gamma(P)/T)^a
+                 \qquad\text{for some }P\in\mathcal F_T .
+\end{equation}
+All common centralizer Lie algebras that occur belong
+to finitely many conjugacy classes of subalgebras.
+\end{lemma}
+
+\begin{proof}
+Near a fixed commuting tuple $P^0$, with centralizer
+algebra $\kk_0$, a tuple $H$ after conjugation
+has the form $H_i=P_i^0\exp(X_i+B_i)$,
+$X_i\in\kk_0$, $B_i\perp\kk_0$, with $B$ normal to
+the conjugacy orbit. Use its ordinary tubular
+neighborhood. As in \cite[Section 2.1]{jointflux},
+for small commutators of size at most $\rho$ one has
+\begin{equation}\label{eq:slice}
+ |B|+\max_{i,j}|[X_i,X_j]|\le C_{P^0}\rho .
+\end{equation}
+Indeed on a complementary joint mode with inverse
+angles represented by eigenvalues $\zeta_i$, the
+linear kernel of the commutation equations satisfies
+$(\zeta_j-1)B_i=(\zeta_i-1)B_j$. It consists of
+the orbit directions. Project the log commutators
+onto the complement. They vanish there at $B=0$,
+so the linear lower bound on the normal subspace
+persists by Taylor expansion. Dropping $B$ leaves
+small commutators of the exponentials of the $X_i$,
+giving the bracket bound by the unit square argument
+in \cite{criticalgauge}. A finite collection of
+such neighborhoods about fixed tuples suffices.
+In particular every tuple of sufficiently small
+commutators is within $C\sqrt\rho$ of a commuting
+one by the four-entry Cartan estimate of
+\cite[Section 4]{shapetrace}, applied inside the
+fixed $\kk_0$ of its neighborhood.
+
+For commuting $H$ one has $B=0$ and the $X_i$ commute.
+Conjugate them by the connected part of the common
+centralizer into a single chosen Cartan subalgebra of
+$\kk_0$. In this fixed parametrization the joint angles
+on $\mathcal A$ are affine linear functions of the
+tuple $X$, modulo $2\pi$. Indeed one simultaneously
+diagonalizes conjugation by $P_i^0$ and the action
+of the chosen Cartan. The joint zero space on
+the complexified Lie algebra is determined by the
+subset of these functions that vanish. This proves
+the finiteness assertion, including at nontoral tuples.
+
+Keeping the same parametrization, a tuple whose smallest
+positive angle distance is $u$ sufficiently small
+can be moved by at most $C u$ to a commuting tuple
+having one more zero angle, with all previous zero
+angles retained. Impose the affine equations for the
+old zero angles and for an angle realizing $u$, with
+the nearest $2\pi$ multiples as targets. There are
+only finitely many systems on a fixed bounded
+neighborhood of the parameters, even with a small
+enlargement. An inconsistent system has strictly
+positive minimal residual. For a consistent system
+orthogonal projection costs at most a constant times
+the residual by the finite list of linear maps.
+Conjugate back to get the assertion uniformly.
+
+Here is a choice of scales. Put $M=\dim_{\mathbb C}
+\mathcal A$, fix a small $b_0>0$ and put
+$b_{j+1}=c_1(b_j/T)^{a+1}$ for $0\le j<M$ with
+$c_1$ sufficiently small. At any given tuple, among
+the $M+1$ disjoint intervals
+$[b_{j+1},b_j)$, $0\le j\le M$ (extend the recursion
+one step), some interval is free of angle distances.
+Project all distances below $b_{j+1}$ to zero at once
+by the same finite-system argument. The change is at
+most $C b_{j+1}$ and other nonzero distances stay
+above $b_j/2$. Take $c_1$ so that this change uses
+less than one fourth of $c(b_j/(2T))^a$.
+For each $j$, a finite net of mesh
+$c(b_j/(2T))^a/4$ in the subset $\gamma\ge b_j/2$
+with centers in that subset suffices. Its cardinality
+is polynomial in $T$ by packing in the fixed ambient
+compact matrix space. The union gives \eqref{eq:net}.
+\end{proof}
+
+\section{Uniformity of the small-action estimates}
+
+We give the dependence needed from the chart arguments
+of \cite{criticalgauge}. Before selecting a net put
+\[
+                           D=T/\gamma(P).
+\]
+The constants for a local chart centered at $P$ will
+be bounded by fixed powers of $D$. This local assertion
+is needed first, so that choosing a finer net does
+not impose a circular condition on its own radius.
+
+\subsection{The chart and the entry test}
+
+Use $L_i=L$ for the first three directions and
+$L_4=n$. Write $p(P)$ for the seam field,
+$\kk$ for the common centralizer Lie algebra,
+$k_0=\dim\kk$, and
+\[
+ X=A+b,\qquad A\in\kk^4,\quad
+ b\in\B_P=(\operatorname{im}d_0\oplus\kk^4)^\perp .
+\]
+Here the flat gradient $d_0$ and curl $d_1$ use
+the background $p(P)$. The full chart allows all site
+gauge transformations of $\exp(X)p(P)$.
+Use a product domain $L|A|<r$, $\norm{d_1 b}_2<r$
+with $r=c D^{-a_0}$ for a sufficiently large
+fixed $a_0$. The coordinates may be used with twice
+these radii by initially decreasing $c$.
+The following details ensure that the chart radii
+can be fixed before Lemma~\ref{lem:net} is applied.
+We need polynomial control of these radii and of a
+conditional covariance. The action threshold for
+coverage need only be positive for each fixed $T$.
+
+The off-parallel scalar frequencies on $\g$ or
+$\mathcal A$ satisfy
+\[
+       \mu\ge c/(LD)^2,\qquad
+       N^{-1}\sum_{\mu>0}1/\mu\le C D^C .
+\]
+Indeed for centered integer vectors $m'$ the symbol
+is at least $c(|m'|^2+\gamma(P)^2)/(LT)^2$ off the
+parallel space. Sum over shells up to $C LT$.
+Multilinear interpolation and rescaling each side
+to unit length give the scalar Sobolev inequality
+with a factor $C T^C$. Applied to pointwise lengths
+it gives off the parallel space
+\[
+      \norm u_4+L^{-1}\norm u_2\le C D^C\norm{d_0u}_2,
+\]
+and the same bound with $d_1$ on $\B_P$.
+In particular $\norm X_4\le C D^C r$. The normalized
+differential of the chart in \cite[Section 3]{criticalgauge}
+is within $C D^C r$ of an isometry. Its injectivity
+argument uses the same bound on $\mathcal A$.
+The face remainder relative to the fast curl is
+at most $C D^C r$. All follow by using these embeddings
+in the products $Xu$ and $Xb$. Therefore, by taking
+$a_0$ large and $c$ small,
+\begin{equation}\label{eq:small}
+ \norm{d_1 b}_2+L^2\max_{i,j}|[A_i,A_j]|\le C D^C\sqrt S,
+ \quad c' d_1^*d_1\le\partial_b^2 S\le C d_1^*d_1 .
+\end{equation}
+For the Hessian use also $\sqrt S\le C D^C r$ inside
+the chart. The Hessian of the log density in
+\cite[Section 5]{criticalgauge} has norm bounded by
+$C D^C$, by the reciprocal eigenvalue sum.
+
+For the entry criterion we can replace the tubular
+radius of a varying orbit by the following direct
+bound for $Y_i\in\kk$ with $|Y|\le c\gamma(P)$,
+\begin{equation}\label{eq:normal}
+     \dist_{G^4/G}((e^{Y_i}P_i)_i,P)\ge c'|Y| .
+\end{equation}
+Use normalized matrix chords for a lower bound.
+For $g\in G$ put $S_i g=P_i g P_i^{-1}$ and let $\bar g$
+be the projection in $\mathcal A$ onto the common fixed
+space. If $e=\norm{(e^{Y_i} S_i g-g)_i}\le 2|Y|$,
+then $|g-\bar g|\le C |Y|/\gamma(P)$ by the spectral
+bound. Thus $\bar g$ has least singular value at least
+$1/2$ for small $c$. Projecting the residual onto
+the common fixed space gives exactly
+$((e^{Y_i}-I)\bar g)_i$, since the $e^{Y_i}$ commute
+with all $P_j$. This proves \eqref{eq:normal}.
+
+Consequently $U=e^Y p(P)$ enters the chart whenever
+$\norm Y_4+\sqrt{S(U)}\le cD^{-a_1}$ for a sufficiently
+large fixed $a_1$. In the continuation argument of
+\cite[Section 3]{criticalgauge}, along $e^{tY}p(P)$
+the square root of the action is bounded by
+$C(\sqrt S+\norm Y_4^2)$. Before first exit,
+\eqref{eq:small} controls the curl. The mean loop
+distance costs at most $C T^C(\norm Y_4+\norm b_4)$
+since each link occurs at most $LT$ times. Apply
+\eqref{eq:normal} to $(L_i A_i)_i$, which is
+permitted on first choosing $a_0$ large. This
+keeps $L|A|$ small as well. The two bounds are
+strictly inside the radii for sufficiently large
+$a_1$. All constants here require only a fixed
+number of products and powers of $D$.
+
+\subsection{Choosing the cover and the discarded region}
+
+In the seam comparison of \cite[Section 4]{criticalgauge}
+for two exact commuting tuples $H,P$ the difference
+from $p(P)$ in the fourth-power norm after a gauge
+is at most $CT^C\dist(H,P)$ for sufficiently close
+tuples. Indeed the initial discrepancies are zero
+off the seams, and each of four interpolations only
+uses bounded group derivatives and $1/(L_i-1)\le2/L$.
+The final supremum bound $C\dist(H,P)/L$ gives the
+assertion since $N^{1/4}=T^{1/4}L$.
+For a critical field with curvature bounded in
+maximum norm by $u/L^2$ the preliminary path
+interchanges in that proof cost at most $C T u/L$
+off the seams and $C T^2 u$ at the seams. For each
+fixed $T$ these costs in the fourth-power norm
+after interpolation tend uniformly to zero as
+$u\downarrow0$.
+
+Choose $a,c$ in Lemma~\ref{lem:net} so that
+\eqref{eq:net} uses less than half the entry allowance,
+including the seam comparison. This is possible
+since $T\le D$ and $a_1$ is already fixed. For each
+fixed $T$ the union of the resulting open charts
+covers $\{S<\epsilon_T\}$ with $\epsilon_T>0$.
+To spell out the compactness used here, every
+sufficiently low critical point has
+$\norm F_\infty\le C_T\sqrt S/L^2$ by
+\cite[Lemma 2.1]{criticalgauge}. Its based tuple
+approaches the commuting set by the path comparisons.
+Hence it enters one of these charts by the strict
+margin. A low point in the closure of a chart has
+small $\norm b_4$ by \eqref{eq:small} and the bounded
+tuple $(L_i A_i)$ approaches commuting tuples inside
+$\kk$ as $S\downarrow0$. Replacing it by such a tuple
+costs $o_T(1)$ in link $\ell^4$ in this small-action
+limit. The resulting flat field can be gauged to a
+seam field, so the original point lies inside some
+chart by the same margin. The union is relatively
+closed on a sufficiently small sublevel. A minimum
+on a nonempty complement there would be a missed
+critical point. All thresholds are uniform in $L$
+for fixed $T$. This is the open and closed argument
+of \cite{criticalgauge} applied to this specified cover.
+
+On the complement we have $\mu$-mass at most
+$e^{-c_T/h^2}$ for all sufficiently large $L$ at
+fixed $T$, by the tree integration in
+\cite[Section 2]{shapetrace}. Indeed the loss after
+division by $I_\beta^{3N}\Lambda^n$ is at most
+$e^{C N+C|\log h|}$ and $h^2N\to0$. It will not
+matter how fast $c_T$ decreases with $T$.
+
+\section{The chart bound for the cut measure}\label{sec:bound}
+
+Use variables $a_i=L A_i$ for \emph{all four} directions,
+and $u=b/h$. Write
+\[
+        B(a)=\left(\sum_{i<j}|[a_i,a_j]|^2\right)^{1/2}.
+\]
+For each allowed $a$, let $\pi_a$ be the conditional
+fast probability on $\norm{d_1 u}_2<r/h$ in this chart.
+The density includes the actual action and the volume
+factor. All expressions below apply to gauge invariant
+functions. We claim that the restriction of $\mu$ in
+one chart has the following upper bound, for $L$
+sufficiently large at each fixed $T$,
+\begin{equation}\label{eq:chartmass}
+        C T^C h^{-3k_0}
+             \exp[-c T B(a)^2/h^2]\,\dd a\,\pi_a(\dd u).
+\end{equation}
+The constants in front and in the exponential have
+no other dependence on $T$.
+
+\subsection{The determinant in a commuting background}
+
+With notation from \cite[Section 4]{shapetrace} let
+\[
+    D_P(A)=\frac{(\det{}'\Delta_P)^{1/2} J(A)}
+                          {\sqrt{\det H_A}},
+        \qquad H_A=\partial_b^2 S(A+0) .
+\]
+First let the $A_i$ commute. Then $D_P(A)$ is the
+inverse product of the shifted scalar eigenvalues
+over all colors and all originally nonparallel modes,
+times a bounded exponential derivative determinant
+on the $4k_0$ parallel directions. This follows
+from the transverse Gram determinant cancellation
+in \cite[Section 4]{shapetrace}. For one color let
+$\alpha$ be the original four angles and $\theta$
+the new ones modulo $2\pi$. The change is at most
+$C T|a|$, so small that $|\theta|\ge\gamma(P)/2$
+if $\alpha\ne0$, and $|\theta|\le c_0$ otherwise.
+Distances to zero here are periodic.
+
+For a shifted spatial momentum
+$k=(2\pi m'+\theta_{\rm sp})/L$, the product over
+all temporal frequencies is
+\[
+       e^{n\omega(k)}
+       |1-\exp[-n\omega(k)+\ii\theta_4]|^2.
+\]
+By the heat kernel representation in
+\cite[Section 1]{jointflux},
+\begin{equation}\label{eq:sign}
+       \sum_{k\ {\rm shifted}}\omega(k)
+              \ge\sum_{k\ {\rm unshifted}}\omega(k).
+\end{equation}
+Indeed the scalar function $2\operatorname{arsinh}(\sqrt x/2)$
+has completely monotone derivative
+$1/\sqrt{x(4+x)}$, a product of two Laplace
+transforms. Integrating in $x$ gives a positive
+mixture of $1-e^{-s x}$. The sum of $e^{-s\mu(k)}$
+on a shifted spatial grid is maximized at zero shift
+by the nonnegative Fourier coefficients of the
+one-dimensional lattice heat multiplier.
+
+For $m'\ne0$ in centered representatives we have
+$n\omega(k)\ge cT|m'|$. The product of the second
+factors there is bounded below by a uniform positive
+constant, using the summable exponential series.
+For $m'=0$ the factor is at least
+\[
+        c\min(1,T^2|\theta_{\rm sp}|^2+|\theta_4|^2)
+\]
+by the scalar identity for $|1-e^{-x+\ii y}|^2$.
+When $\alpha\ne0$ this is at least $c\gamma(P)^2$.
+When $\alpha=0$ the original zero slot must be
+removed. Here $T|\theta_{\rm sp}|+|\theta_4|$
+is small, by $T|a|\le Tr$ and the original zero
+angles. Divide the last factor by
+$\mu_0=2\sum_i(1-\cos(\theta_i/L_i))$, the shifted
+eigenvalue in this slot. The result is at least
+$c n^2$ since
+$n^2\mu_0\asymp T^2|\theta_{\rm sp}|^2+|\theta_4|^2$
+on these branches. At the origin the quotient has
+continuous extension $n^2$. Exactly $k_0$ colors have
+this exclusion. Thus \eqref{eq:sign} yields
+\begin{equation}\label{eq:det}
+        D_P(A)/\Lambda^n\le C T^C L^{-2k_0}.
+\end{equation}
+
+\subsection{The constant variables}
+
+For general $a$ use the Cartan projection in
+\cite[Section 4]{shapetrace}. For each fixed $T$
+the set of centers is finite and
+$\norm{\partial_A^2\log D_P}\le C_T N$.
+The bound applies along the projection segment
+because the chart is inside the region of Hessian
+comparability. Averaging over the Cartan torus
+kills the first variation. The log cost compared
+to \eqref{eq:det} at the projected background is
+at most $C_T N B(a)/L^2$. It is bounded by
+\[
+         \tfrac12 S(A)/h^2+C_T' N h^2
+\]
+using $S(A)\ge c N B(a)^2/L^4$ from the commutator
+integral for small $A$. Here $S(A)=S(\exp(A)p(P))$.
+Thus \eqref{eq:det} holds with the additional factor
+$e^{S(A)/(2h^2)+o_T(1)}$, where now $o_T(1)$ denotes
+the limit at fixed $T$ as $L\to\infty$.
+
+By \cite[Sections 3 and 5]{shapetrace} the marginal
+of $\mu$ in the product chart has density relative
+to $\dd A$ equal to
+\[
+ (1+o_T(1))
+ \frac{N^{3k_0/2}}{\V_{K_P}(2\pi h^2)^{3k_0/2}}
+     e^{-S(A)/h^2} D_P(A)/\Lambda^n ,
+ \qquad K_P=Z_G(P_1,\dots,P_4).
+\]
+The volume $\V_{K_P}$ has a uniform positive lower
+bound by exponentiating a fixed small ball in the
+Lie algebra, also when the dimension is zero.
+The fast integration estimate is uniform for each
+fixed finite cover. Substituting the determinant
+bound and using
+$N^{3k_0/2} L^{-2k_0} L^{-4k_0}=T^{3k_0/2}$
+proves \eqref{eq:chartmass}. This cancellation of
+the powers of $L$ leaves a factor $h^{-3k_0}$,
+which will be canceled using the two observations.
+
+\section{An observation on each cut}\label{sec:observable}
+
+For a spatial configuration $X$ on one cut, let
+$H_{x,i}$ be its straight loop in direction $i$
+based at $x$, and $t_x$ the product along the
+coordinate path from zero to $x$ in order $1,2,3$,
+with no seam crossings. Use the three matrices
+\begin{equation}\label{eq:observable}
+       Y_i=L^{-3}\sum_x t_x H_{x,i} t_x^{-1},
+             \qquad \mathcal Y(X)=[(Y_i)_{i=1}^3].
+\end{equation}
+Brackets here are orbits under simultaneous conjugation
+by $G$ in a triple of ambient matrices. Use the
+quotient of product normalized Hilbert--Schmidt distance,
+denoted by $d_{\rm orb}$. A gauge change conjugates
+all three averages by the single group element at
+zero. In particular $\mathcal Y$ is gauge invariant.
+The averages may be outside $G$.
+
+In a chart as above put $Q_i=e^{a_i}P_i$ for $1\le i\le3$.
+For either of the two cuts $s=0,q$ and every fixed
+integer $m'\ge2$, we have
+\begin{equation}\label{eq:obs}
+  \left\|d_{\rm orb}(\mathcal Y(U_s),[Q])\right\|_{L^{m'}(\pi_a)}
+                \le C_{m'} T^{C_{m'}}(h+B(a)).
+\end{equation}
+We prove this in the gauge $\exp(A+h u)p(P)$ by
+invariance.
+
+\subsection{Covariance on a single slice}
+
+Write $D_{\rm f}=d_1^*d_1$ on $\B_P$.
+The negative log density of $\pi_a$ has Hessian at
+least $cD_{\rm f}$ on the ellipsoid for all sufficiently
+large $L$ at fixed $T$, by \eqref{eq:small} and the
+$h^2$ factor on the log Jacobian. The mean of $u$
+is zero by invariance under the flat shifts. For a
+linear functional with full link coefficients $l$,
+the $L^{m'}(\pi_a)$ norm is bounded by
+\[
+       C_{m'}\langle l,D_{\rm f}^{-1}l\rangle^{1/2},
+\]
+where the inverse is extended by zero off $\B_P$.
+Indeed use the convex-domain variance bound of
+\cite[Section 3]{shapetrace} for every tilt by this
+linear functional, which preserves the Hessian
+bound. Integrating the second derivative of the
+log moment generating function gives the Gaussian
+tail estimate. In particular every single link
+has norm at most $C_{m'} T^{C_{m'}}$ by the
+reciprocal eigenvalue sum.
+
+If $l$ is supported in just one slice then
+\begin{equation}\label{eq:slicevar}
+       \langle l,D_{\rm f}^{-1}l\rangle
+                  \le C T^C L\norm l_2^2 .
+\end{equation}
+Compare first with the inverse covariant scalar
+Laplacian off parallel fields, component by component,
+using the flat decomposition. In each spatial
+momentum and color the restriction of that inverse
+to the slice is
+\[
+ \frac1n\sum_{m_4:\,\mu>0}
+ \frac{1}{\mu_{\rm sp}+
+       4\sin^2((2\pi m_4+\alpha_4)/(2n))}.
+\]
+Here $\mu_{\rm sp}$ is the spatial part of the
+symbol and $\alpha_4$ is the temporal angle.
+The non-nearest terms sum after division by $n$
+to $O(n)$ by the reciprocal square series. The
+nearest allowed term costs at most $Cn/\gamma(P)^2$
+using the four angles jointly. This proves
+\eqref{eq:slicevar}.
+
+\subsection{Tree paths and straight loops}
+
+Put $t_x^0$ for the constant-background paths.
+At $h=0$ the straight loops equal $Q_i$ at every
+site, since $P_i$ commutes with every $a_j$.
+Writing $C_{x,i}=t_x^0 Q_i(t_x^0)^{-1}$, we have
+\[
+                         |C_{x,i}-Q_i|\le C B(a).
+\]
+Indeed $t_x^0$ is a product of at most three
+exponentials of $s_j a_j$, $0\le s_j\le1$.
+Commute them past $e^{a_i}$ by the commutator
+integral and past $P_i$ exactly.
+
+For fixed $u$ differentiate in the scalar multiplying
+$u$, at zero. Write $V_x=\dot t_x(t_x^0)^{-1}$ and
+$\bar V=L^{-3}\sum_x V_x$. With
+$\bar C_i=L^{-3}\sum_x C_{x,i}$,
+\begin{align}
+ Y_i={}&\bar C_i+h[\bar V,Q_i]+
+       h L^{-3}\sum_x [V_x,C_{x,i}-Q_i]\nonumber\\
+     &+h L^{-3}\sum_x t_x^0\dot H_{x,i}(t_x^0)^{-1}
+           +\mathcal R_i .                            \label{eq:tree}
+\end{align}
+Because links are unitary, each first variation of
+a product along a path is bounded by the sum of
+the corresponding $|u_e|$ with repetitions. Its
+second variation is bounded by a constant times
+the square of this sum, also along the intervening
+segment, by differentiating the exponentials under
+their integral formula. Thus
+\[
+ \sup_x\norm{V_x}_{L^{m'}}\le C_{m'}T^{C_{m'}} L,\qquad
+ \norm{\mathcal R_i}_{L^{m'}}\le C_{m'}T^{C_{m'}}h^2L^2 .
+\]
+The third term on the first line of \eqref{eq:tree}
+has norm bounded by $C_{m'}T^{C_{m'}} h L B(a)$.
+The loop derivative average on the second line has
+coefficients bounded by $C/L^2$ per spatial link,
+since each link occurs in exactly $L$ of the
+straight loops in its direction. Their squared
+sum is $O(1/L)$, so \eqref{eq:slicevar} gives
+an $L^{m'}$ bound $C_{m'}T^{C_{m'}}$ on that
+average before multiplication by $h$.
+
+Finally compare to the common conjugate
+$e^{h\bar V}Q_i e^{-h\bar V}$. Its first variation
+absorbs $h[\bar V,Q_i]$ and the remainder has norm
+bounded by $C_{m'}T^{C_{m'}}h^2L^2$.
+Since $h L^2\to0$, all errors fit \eqref{eq:obs}.
+A bound on the tree path variation alone would miss
+the removal of this common rotation.
+
+\section{Orbit volume at singular stabilizers}\label{sec:orbit}
+
+For $a'=(a_1,a_2,a_3)\in\kk^3$ consider
+\[
+   S_{a'}:\kk\longrightarrow\kk^3,\qquad
+                 (S_{a'}\xi)_i=[\xi,a_i].
+\]
+We need the volume of an orbit neighborhood with
+a weight from the \emph{fourth} constant variable.
+Keeping this weight avoids any need for a lower bound
+on the nonzero singular values of $S_{a'}$.
+
+\begin{lemma}\label{lem:orb}
+For any orbit $y$ of triples of complex matrices,
+$0<h\le1$ and $R\ge1$, we have
+\begin{equation}\label{eq:orbit}
+ \int_{\substack{|a'|<r\\ d_{\rm orb}([Q],y)\le Rh}}
+       \frac{\dd a'}{\sqrt{\det(I+h^{-2}S_{a'}^* S_{a'})}}
+                \le C (Rh)^{3k_0}.
+\end{equation}
+The constant can be chosen uniformly over all commuting
+quadruples $P$. Here $r$ is bounded above by a small
+constant depending only on $G$.
+\end{lemma}
+
+\begin{proof}
+Let $w_i=\exp a_i\in K_P$ and
+$S_w\xi=((I-\Ad_{w_i})\xi)_{i=1}^3$. The Jacobian of
+this change of variables is bounded above and below
+by fixed positive constants in the exponential ball,
+for Riemannian volume. Integration of the derivative
+of $\Ad_{\exp(t a_i)}$ gives
+$S_w^*S_w\le S_{a'}^*S_{a'}$. Thus it suffices to bound
+the integral with $S_w$ and volume on the entire
+$K_P^3$, subject to the same orbit constraint
+on $(w_iP_i)_i$.
+
+Fix a representative $Y$ of $y$. For each $w$ choose
+a minimizer $g=g(w)\in G$ of
+$|(g w_i P_i g^{-1})_i-Y|$, resolving ties by the
+lexicographically first matrix in real coordinates.
+Consider the map
+\[
+             F(w)=\big((g w_i P_i g^{-1})_i,\ h g\big).
+\]
+All sets and maps in this paragraph form semialgebraic
+families with parameters $P,Y,h$.
+Indeed $G$ is real algebraic in the unitary group.
+For each $x\in U(m)\setminus G$, separate the disjoint
+compact sets $G$ and $xG$ by a real polynomial using
+uniform polynomial approximation. Average on the
+right over $G$ to obtain a polynomial constant on
+each set with different constants. Subtract the
+constant on $G$ and use finite generation of the
+ideal of such vanishing polynomials. The centralizer
+equations are polynomial, and minimization and the
+tie rule are semialgebraic by quantifier elimination.
+We use two standard consequences of cell decomposition
+\cite[Theorems 3.12, 6.6 and 6.7]{coste}. The map is $C^1$
+on a relatively open subset of full volume, and
+the number of isolated points in the fibers of each
+coordinate projection of $F$ is bounded uniformly
+in the parameters and the target. For the second
+assertion apply uniform finiteness of connected
+components to the semialgebraic family of preimages
+in $K_P^3$. There are finitely many possible dimensions.
+
+At a differentiability point let $v_i=\dot w_i w_i^{-1}$
+and $\xi=g^{-1}\dot g$. Conjugating the output tangent
+back by $g$ and translating on the right gives the
+three components $v_i+(I-\Ad_{w_iP_i})\xi$.
+Projection to $\kk$ replaces the second term by
+$(I-\Ad_{w_i})\xi_0$, where $\xi_0$ is the projection
+of $\xi$ onto $\kk$. Both adjoint actions preserve
+$\kk$ and $P_i$ acts trivially there. Hence
+\begin{align*}
+ |F'(w)v|^2
+ &\ge |v+S_w\xi_0|^2+h^2|\xi_0|^2\\
+ &\ge \langle v,(I+h^{-2}S_wS_w^*)^{-1}v\rangle .
+\end{align*}
+The last inequality minimizes a positive quadratic
+form. Thus the $3k_0$-dimensional area Jacobian of $F$
+is at least $\det(I+h^{-2}S_w^* S_w)^{-1/2}$.
+
+In ambient orthonormal coordinates this Jacobian is
+at most the sum of the absolute coordinate minors
+of order $3k_0$. On the set to be integrated,
+$F$ lies in a ball of radius $C Rh$ about $(Y,0)$.
+Integrate each minor where it is nonzero on the open
+smooth part. The corresponding coordinate projection
+is a local diffeomorphism there, so its preimages
+there are isolated points in the full fiber.
+The change of variables formula with multiplicity
+bounds the integral by a uniform constant times the
+volume of a projected ball, at most $C(Rh)^{3k_0}$.
+One may use a countable cover by inverse neighborhoods
+and a disjoint measurable refinement. When $k_0=0$
+the same bound follows from uniform finiteness of
+the zero-dimensional fibers $K_P^3$ themselves.
+This proves \eqref{eq:orbit}.
+\end{proof}
+
+\section{From blocks to the vacuum}\label{sec:finish}
+
+Take a maximal $h$-separated set $(y_i)$ in the
+quotient of the closed ball of radius $\sqrt3$ of
+matrix triples by conjugation. It contains the range
+of \eqref{eq:observable} in its $h$-neighborhood.
+Use measurable nearest-center cells and let $\Pi_i$
+be the corresponding projections on the spatial
+Hilbert space. The number of centers in any
+quotient ball of radius $Rh$ is at most
+$C(1+R)^{6m^2}$ by choosing representatives closest
+to one fixed lift of its center and packing ordinary
+balls. The total number is $O(h^{-6m^2})$.
+
+Write $d_i=d_{\rm orb}([Q],y_i)$ and
+$d_{ij}=d_{\rm orb}(y_i,y_j)$, and let
+$e_s=d_{\rm orb}(\mathcal Y(U_s),[Q])$. On the joint
+event for cells $i,j$ in \eqref{eq:join},
+\[
+             d_i\le h+e_0,\qquad
+             d_{ij}\le 2h+e_0+e_q .
+\]
+For any integer $M>6m^2+2$, multiply the event
+indicator by $(1+d_i/h)^M(1+d_{ij}/h)^{2M}$.
+Using \eqref{eq:obs} at moment $3M$ bounds its
+expectation under $\pi_a$ by
+$C_M T^{C_M}(1+B(a)/h)^{3M}$. No independence
+of the two cuts is used. Absorb the last polynomial
+by half the exponential in \eqref{eq:chartmass}.
+
+At fixed $a'$, integrating the remaining exponential
+over $a_4$ costs at most
+\[
+ \int_{|a_4|<r} e^{-c T B(a)^2/(2h^2)}\,\dd a_4
+           \le \frac{C}{\sqrt{\det(I+h^{-2} S_{a'}^*S_{a'})}} .
+\]
+Indeed $B(a)^2\ge |S_{a'}a_4|^2$. Insert the majorant
+$e^{r^2-|a_4|^2}$ for one on this ball and extend the
+Gaussian integral to $\kk$.
+Integrating this bound times $(1+d_i/h)^{-M}$ over
+$a'$ costs at most $C_M h^{3k_0}$ by
+Lemma~\ref{lem:orb}, first on $d_i\le h$ and then
+on the successive doubled balls. Here $M>3k_0$.
+This cancels the entire prefactor in powers of $h$.
+Summing the polynomial number of charts, including
+overlaps for an upper bound, and adding the discarded
+mass, we obtain
+\begin{equation}\label{eq:blocks}
+   \norm{\Pi_i (K/\Lambda)^q\Pi_j}_{\hs}
+     \le C_M T^{C_M}(1+d_{ij}/h)^{-M}
+                          +e^{-c_T/h^2}.
+\end{equation}
+The estimate holds for each fixed $M,T$ and all
+sufficiently large $L$ along \eqref{eq:regime}.
+
+Row and column sums are bounded by $C_M T^{C_M}+o_T(1)$,
+by the packing estimate and a second dyadic sum.
+Apply the scalar Schur test to the matrix of block
+norms on the orthogonal sum of the cell spaces,
+using the Hilbert--Schmidt bounds for the operator
+norms. This proves \eqref{eq:long}, completing the
+proof of Theorem~\ref{th:vac}.
+
+\subsection{Two consequences}
+
+First let $\mathsf P_x$ be the spectral projection
+of $K$ onto eigenvalues at least $\lambda e^{-x/L}$
+for fixed $x\ge0$. The estimate also yields a bound
+on how much of this subspace can occupy an orbit ball
+$B$ of radius $Rh$ in the observable, with $R\ge1$ as follows.
+\begin{equation}\label{eq:local}
+                \Tr(B\mathsf P_x B)\le C e^{2x}R^{3d}.
+\end{equation}
+Here $B$ denotes multiplication by its indicator,
+and $L$ is sufficiently large in \eqref{eq:regime}.
+Indeed use $T=2$, $\mathsf P_x\le e^{2x}(K/\lambda)^{2L}$,
+and bound $\mu\{U_0\in B\}$ directly. On this event
+$d_{\rm orb}([Q],y)\le Rh+e_0$ for the center $y$ of
+the ball. The preceding moment argument with weight
+$(1+d_{\rm orb}([Q],y)/(Rh))^M$ and doubled balls
+starting at $Rh$ now gives per chart at most
+$C h^{-3k_0}(Rh)^{3k_0}\le C R^{3d}$. The change from
+$\Lambda$ to $\lambda$ in the one-cut trace costs a
+bounded factor by Theorem~\ref{th:vac}.
+The bound is uniform even near a reducible tuple.
+
+Second put $p_0(L)=L^{-3}\log\lambda$ and use the
+same $\beta$ on the doubled spatial cube. Then
+under \eqref{eq:regime},
+\begin{equation}\label{eq:drop}
+ \lim L^4[p_0(L)-p_0(2L)]
+         =\frac{15d}{16\pi^2}
+             \sum_{u\in\mathbb Z^3\setminus\{0\}}\frac1{|u|^4}.
+\end{equation}
+Indeed both pressures agree with their Gaussian
+references up to $o(L^{-4})$, so the Fourier sum
+in \cite[Section 6]{vacuum} applies. Equivalently
+the leading nonzero Fourier coefficients of $\omega$
+are $-1/(\pi^2|u|^4)+O(|u|^{-6})$, and the grid retains
+multiples of its side length. This improves the
+range of the leading term of \cite[Theorem 1.2]{vacuum}
+from $\beta/L^{12}\to\infty$ to $\beta/L^4\to\infty$.
+The error here does not resolve the next coefficient.
+
+\subsection{An upper bound on comparable spatial rectangles}
+\label{sec:rect}
+
+Here are two versions needed for taking large-volume
+limits. Fix $A_*\ge1$, allow spatial lengths
+$L\le L_i\le A_*L$ and use their own momentum grid
+in $\Lambda$. Then
+\begin{align}
+ &\limsup L\log(\lambda/\Lambda)\le0
+        &&\text{if } L\to\infty,\quad L^4/\beta\to0,\label{eq:rect}\\
+ & L\log(\lambda/\Lambda)\le C_*
+        &&\text{if } L\ge L_*,\quad L^4/\beta\le c_*.\label{eq:smallratio}
+\end{align}
+All three constants in the second line can depend on
+$A_*$ and the group. In particular $c_*>0$ is fixed.
+
+For \eqref{eq:rect} use $n=TL$ as before. In the chart
+replace each of the first three $a_i$ by $L_i A_i$,
+retaining $a_4=L A_4$. The shape factors in the volume
+and in the action bound $S(A)\ge c_{A_*} T B(a)^2$
+are bounded above and below for the prescribed shapes.
+One can retain $L|A|<r$ as the integration domain,
+bounding $|a|$ there by $C_{A_*}r$ and reducing the
+chart radii initially. The estimates for the entry
+test and the mode sums hold with $A_* T$ in place
+of $T$ in their polynomial bounds. In the time product
+$n\omega(k)\ge cT |m'|/A_*$ off the nearest spatial
+mode, and $n/L_i\in[T/A_*,T]$ replaces $T$ in each
+spatial term of the zero-slot calculation. The
+spatial sign is unchanged. The average in
+\eqref{eq:observable} uses $(L_1L_2L_3)^{-1}$
+and each spatial link occurs $L_i$ times in the
+straight loops. All paths have length $O_{A_*}(L)$.
+The same moment proof and orbit lemma yield
+\eqref{eq:long} with constants depending on $A_*$,
+proving \eqref{eq:rect}.
+
+For \eqref{eq:smallratio} use only $T=2$. The cover
+and its action threshold can now be fixed over all
+these shapes. Choose $c_*$ small enough that
+$h^2N\le 2 A_*^3 c_*$ permits both the discarded-region
+bound in Section 3 and a bounded fast integral ratio
+in Section 4. For clarity, in \cite[Section 3]{shapetrace}
+the Hessian estimates and both variance estimates
+require $h^2L^2$ small, which holds here. Integration
+of the log density interpolation costs at most
+$C h^2N$ in the logarithm. For an upper bound the
+initial truncated Gaussian integral is at most its
+unrestricted integral. Also the noncommuting correction
+in Section 4 costs at most $C h^2N$ after absorption.
+Thus the small errors in \eqref{eq:chartmass} need
+only be bounded factors. The residual $h^2L^2$ in
+\eqref{eq:tree} is still $O(h)$. This gives
+$\norm{(K/\Lambda)^L}\le C$ with a fixed constant
+and proves \eqref{eq:smallratio}. No limit in $T$
+is claimed at a fixed positive ratio $L^4/\beta$.
+
+\paragraph{Scope and checks.}
+The tests in \path{checks/vacuumwindow/} exercise
+finite instances of the observation and determinant
+estimates. They cannot certify the chart cover, the
+uniform integral inequalities or the limit argument.
+The true-vacuum normalization settles the reference
+energy for the count at this scale. It leaves open
+control of the low spectrum on the logarithmic
+weak-coupling trajectory and in infinite physical
+volume.
+
+\begin{thebibliography}{9}
+\bibitem{criticalgauge}
+\emph{Small action and stationary Wilson fields on
+four-dimensional tori}, companion draft,
+\path{papers/criticalgauge.pdf}.
+\bibitem{shapetrace}
+\emph{Wilson partition functions and spectral counts
+at fixed aspect ratio}, companion draft,
+\path{papers/shapetrace.pdf}.
+\bibitem{jointflux}
+\emph{Electric flux splitting in a joint limit on growing
+Wilson cubes}, companion draft, \path{papers/jointflux.pdf}.
+\bibitem{jointlevels}
+\emph{The quartic spectrum below the momentum scale on
+growing Wilson cubes}, companion draft, \path{papers/jointlevels.pdf}.
+\bibitem{vacuum}
+\emph{The Wilson vacuum energy and the cost of doubling
+a spatial cube}, companion draft, \path{papers/vacuum.pdf}.
+\bibitem{coste}
+M.~Coste, \emph{An Introduction to O-minimal Geometry},
+Pisa lecture notes, 1999, Chapters 2, 3 and 6.
+\end{thebibliography}
+\end{document}

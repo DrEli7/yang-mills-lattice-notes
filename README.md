@@ -47,7 +47,7 @@ For the particular aspect ratio $m=2$, the same pair of tori appears in the [29 
 
 The proof of the pressure test uses [point insertions](papers/pointlimit.pdf), [finite propagation](papers/pointcone.pdf), [detection of a positive interval](papers/visible.pdf) and [bounded local operators](papers/affiliation.pdf). A trial evolution raises energy at a fixed spatial density of sites. Its entropy gain gives a lower bound on the log trace difference, including at times proportional to the period. At $t=c\log R$, a log trace difference of at most $R^{b+o(1)}$ with $b<3$ would imply the lower spectral bound $(3-b)/c$, given the field hypotheses and a short trace bound at each fixed period. The [earlier information argument](papers/coding.pdf) uses a quantitative growth bound in the period.
 
-The [explicit Wilson calculation](papers/vacuum.pdf) reaches a short-distance regime. Its limit for the scaled pressure drop per group dimension is $1.5703817\ldots$. The proof needs $L^{12}=o(\beta)$ and does not determine the large-distance behavior. The [reading guide](#reading-guide) links each manuscript to its source and checks.
+The [explicit Wilson calculation](papers/vacuum.pdf) reaches a short-distance regime. Its limit for the scaled pressure drop per group dimension is $1.5703817\ldots$. The [two-cut estimate](papers/vacuumwindow.pdf) extends this limit to $L^4=o(\beta)$. Its large-distance behavior remains open. The [reading guide](#reading-guide) links each manuscript to its source and checks.
 
 <details>
 <summary>More on the hypotheses and conclusions of selected drafts</summary>
@@ -136,7 +136,7 @@ $$
 R(t)=\prod_{m\in\mathbb{Z}^3\setminus\{0\}}(1-e^{-2\pi t|m|})^{-2d}.
 $$
 
-This cancels the vacuum normalization. The count measured from the true vacuum in that draft uses the stronger hypothesis $\beta/L^{12}\to\infty$. The geometric input is a [uniform small-action theorem](papers/criticalgauge.pdf) for a fixed matrix realization. It gives a threshold below which every classical stationary field is flat relative to the prescribed center twist. The gradient estimate $\|\nabla S\|_2\ge c S^{3/4}/L$ controls the classical flow. The quantum mass gap remains open.
+This cancels the vacuum normalization. A normalized count can miss a small number of low eigenvalues. The [two-cut estimate](papers/vacuumwindow.pdf) uses averages of winding loops on two slices to control the largest eigenvalue. It gives the count from the true vacuum at fixed thresholds $x/L$ under the same hypothesis $\beta/L^4\to\infty$. The finer individual splittings above still require stronger coupling assumptions. The geometric input is a [uniform small-action theorem](papers/criticalgauge.pdf) for a fixed matrix realization. It gives a threshold below which every classical stationary field is flat relative to the prescribed center twist. The gradient estimate $\|\nabla S\|_2\ge c S^{3/4}/L$ controls the classical flow. The quantum mass gap remains open.
 
 On the separate [three-period route](papers/localcurve.pdf), the time second difference of the log partition function per spatial site reaches order $n^{-5}$ with a positive leading coefficient for $M=4n^2$, $\beta=n^{20}$. Thus a strict improvement over this rate must use information on the choice of coupling. Section 2 gives a finite noise interval for estimating this difference through predictions of one link at a time.
 
@@ -156,6 +156,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [Locating the Wilson vacuum with two spatial cuts](papers/vacuumwindow.pdf) | Two spatial observations and a weighted orbit volume estimate give $L\log(\lambda/\Lambda)\to0$ under $\beta/L^4\to\infty$. This locates the reference for the sector count and extends the leading vacuum pressure drop. | [TeX](notes/vacuumwindow.tex) · [checks](checks/vacuumwindow) |
 | [Wilson partition functions and spectral counts at fixed aspect ratio](papers/shapetrace.pdf) | For $\beta/L^4\to\infty$, a relative partition function asymptotic gives a three-period ratio and the law of thermal energy fluctuations. The last section compares the true shifted sector trace to two oscillator factors for $\beta/L^{12}\to\infty$ and $n\ge aL$. | [TeX](notes/shapetrace.tex) · [checks](checks/shapetrace) |
 | [Small action and stationary Wilson fields on four-dimensional tori](papers/criticalgauge.pdf) | A finite collection of Coulomb charts covers the low-action sublevel at bounded aspect ratio. The proposed classical action gap, sharp gradient inequality and deformation to flat fields include center twists. | [TeX](notes/criticalgauge.tex) · [checks](checks/criticalgauge) |
 | [The quartic spectrum below the momentum scale on growing Wilson cubes](papers/jointlevels.pdf) | In the same joint limit, each electric sector has the invariant matrix oscillator spectrum below $o(1/L)$, with a counting law for increasing indices and a long-period trace comparison. | [TeX](notes/jointlevels.tex) · [checks](checks/jointlevels) |
