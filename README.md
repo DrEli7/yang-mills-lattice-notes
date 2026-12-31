@@ -12,6 +12,7 @@ The main missing step is an estimate at large **physical** distances that surviv
 
 | Data available | First calculation to check | What still needs proof |
 | --- | --- | --- |
+| One spatial marginal of an even time torus | [Alternating time slices](papers/alternating.pdf), Theorem 1.1 and Sections 5 and 6 | A vector field estimate of order $1/a$ outside a fixed finite number of directions, in the long-period limit, and a compatible continuum reconstruction |
 | Three periods on one spatial box | [Gibbs relative entropy](papers/coldratio.pdf) | An upper bound for the centered log partition difference, plus quarter-period compactness and the field inputs |
 | One periodic box with a Gaussian interpolation inside a single step | [Energy sums and thermal traces](papers/gaussstep.pdf), Sections 3 and 4 | A lower bound on the ratio of conditional Fisher information to mutual information and one finite initial pressure |
 | Two whole cuts or partial measurements | [Noisy cuts](papers/heatinfo.pdf), [random masks](papers/reveal.pdf) and [conditional forces](papers/forceprobe.pdf) | A long-distance bound in the retained range of the integral, or a bound for the sum of squared conditional force responses |
@@ -158,6 +159,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [Alternating time slices and lower bounds on Wilson energies](papers/alternating.pdf) | The Hessian of a one-layer log marginal defines a diffusion. Its eigenvalues give a proposed lower bound for every physical Wilson energy. An equivalent vector-field test uses no derivatives of the density. | [TeX](notes/alternating.tex) · [checks](checks/alternating) |
 | [Electric traces from a differentiated Wilson kernel](papers/kernelgram.pdf) | A differentiated positive kernel bounds an inverse spectral moment. On all cubes the electric trace has logarithmic loss at most $C(1+tL/\beta)$ relative to the full trace. The large-cube thermal and counting limits have common volume conditions in all sectors. | [TeX](notes/kernelgram.tex) · [checks](checks/kernelgram) |
 | [Sparse gauge fixing and the bulk Wilson pressure](papers/pinnedbulk.pdf) | One pin per block and a cancellation on each face give a variational lower bound. The bulk pressure has error $O(1/\beta)$, and $t^4(p_t-p_*)\to\pi^2 d/45$ if $t^4=o(\beta)$ and $t\to\infty$. The last section treats finite cubes, electric sectors and counts. | [TeX](notes/pinnedbulk.tex) · [checks](checks/pinnedbulk) |
 | [Locating the Wilson vacuum with two spatial cuts](papers/vacuumwindow.pdf) | Two spatial observations and a weighted orbit volume estimate give $L\log(\lambda/\Lambda)\to0$ under $\beta/L^4\to\infty$. This locates the reference for the sector count and extends the leading vacuum pressure drop. | [TeX](notes/vacuumwindow.tex) · [checks](checks/vacuumwindow) |

@@ -1,0 +1,753 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\numberwithin{equation}{section}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\om}{\omega}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\cX}{\mathcal X}
+\begin{document}
+
+\notetitle{Alternating time slices and lower bounds on Wilson energies}{Alternating time slices}
+
+\begin{abstract}
+We propose a lower bound for each physical Wilson
+energy by the spectrum of a diffusion on just one
+spatial layer. The diffusion uses the layer marginal
+and the inverse of a shifted Hessian of its log density.
+We first take a finite periodic box. Integration by
+parts against a sum with alternating signs gives a
+comparison with the covariance of the corresponding
+sum of observables. The scores of nonadjacent layers
+are orthogonal even at strong correlations. In the
+long time limit the alternating covariance becomes a
+hyperbolic tangent of the energy operator. This yields
+an operator inequality for the transfer and a static
+sufficient condition for a continuum gap above a
+finite band. We do not prove the required uniform
+inequality for the spatial marginal.
+\end{abstract}
+
+\section{A single-layer criterion}
+
+Let $G\subset U(m)$ be a nontrivial compact connected
+semisimple matrix group. Use the normalized real
+matrix inner product $m^{-1}\operatorname{Re}\Tr X^*Y$
+and the associated bi-invariant metric on $G$.
+Let $\cX=G^{3L^3}$ be one spatial layer, $L\ge3$,
+with the product metric and Haar probability $\dd x$.
+Use periodic Wilson weights with $\beta>0$ and face
+potential $v(U)=1-m^{-1}\operatorname{Re}\Tr U$.
+Take gauge-invariant observables. For any even time
+period $n\ge4$ let $\pi_n$ be the marginal of one
+spatial layer in the ordinary four-dimensional
+periodic probability. In formulas involving the
+logarithm of a measure we mean the log of its
+density relative to product Haar.
+
+The physical transfer $K$ is the restriction to
+invariant functions of the operator $B$ with kernel
+\[
+    B(x,y)=M(x)\exp(\beta x\cdot y)M(y),
+\]
+where $M$ is a fixed positive constant times the
+square root of the spatial weight. We use the real
+product inner product for $x\cdot y$. The site gauge
+average commutes with $B$. Integrating the time
+links inserts this average between consecutive
+powers, giving the usual transfer formulas
+\cite{gaussstep}. As in \cite{kernelgram}, $B$ is
+positive definite, compact and trace class.
+Write $\psi$ for the positive unit leading
+eigenfunction, $\lambda$ for its eigenvalue,
+$\pi=\psi^2\,\dd x$, and put
+\[
+      T f=\frac{K(\psi f)}{\lambda\psi},\qquad
+      H=-\log T,\qquad 0=E_1<E_2\le\cdots .
+\]
+This is a positive self-adjoint Markov transfer on
+the invariant part of $L^2(\pi)$, with $E_i$ the
+energies in lattice units including multiplicity.
+Strict positivity of the kernel gives simplicity
+of the top eigenvalue.
+
+For a layer probability $\mu$ among $\pi_n,\pi$ set
+\begin{equation}\label{eq:def}
+  W_\mu=16\beta I+\Hess\log\mu,\qquad
+  q_\mu(f)=\int_{\cX}
+   \langle\nabla f,W_\mu^{-1}\nabla f\rangle\,\dd\mu .
+\end{equation}
+All Hessians on the layer are Riemannian. The matrix
+$W_\mu$ is bounded below by $2\beta I$, as proved
+below. On invariant functions use the nonnegative
+self-adjoint operator $\LL_\mu$ of this form and
+eigenvalues $0=\ell_1(\mu)<\ell_2(\mu)\le\cdots$.
+At each fixed lattice the form is uniformly elliptic
+with smooth coefficients on a compact manifold.
+The gauge action preserves it. The form domain is
+the invariant first Sobolev space, and smooth
+invariant functions form a core by gauge averaging.
+
+\begin{theorem}\label{th:main}
+For the Wilson transfer just described we have the
+operator inequality and the level-by-level bounds
+\begin{align}
+         T&\le (I+2\LL_\pi)^{-1},                         \label{eq:op}\\
+        E_j&\ge\log(1+2\ell_j(\pi)),\qquad
+        \ell_j(\pi)=\lim_{\substack{n\to\infty\\ n\ {\rm even}}}
+                            \ell_j(\pi_n).               \label{eq:levels}
+\end{align}
+There is also a finite-period inequality. For any real
+invariant $f$ on the layer,
+\begin{equation}\label{eq:finite}
+ \frac1n\,\E_n\left|\sum_{s=0}^{n-1}(-1)^s f(X_s)\right|^2
+          \ \ge\ \langle f,\LL_{\pi_n}(I+\LL_{\pi_n})^{-1}f
+                           \rangle_{\pi_n}.
+\end{equation}
+Here $X_s$ is the spatial field at time $s$ under
+the full periodic law and $f\in L^2(\pi_n)$.
+\end{theorem}
+
+The coefficient $16$ uses the spatial face geometry and
+the metric normalization. No derivative of the
+unknown vacuum is needed to define the finite-period
+tests. Section 4 gives versions using an ordinary
+gradient after moving the layer by a conditional
+mean, and Section 5 gives a sufficient condition
+using just vector fields and integration against the
+layer law. Compared with the interpolated estimates
+in \cite{gaussstep}, \eqref{eq:levels} gives a bound
+at each index on the original layer. It need not
+improve a heat trace bound at small time.
+
+\section{A finite periodic calculation}
+
+\subsection{Derivatives at a single layer}
+
+Let $S$ be the sum of the face potentials before
+multiplication by $\beta$. Keep all links outside
+$X_s$ fixed, including all time links. With $\nabla_s$
+denoting differentiation in that layer, define
+\[
+     C_n(x)=\Cov_n(-\beta\nabla_s S\mid X_s=x).
+\]
+Identify the covariance with a positive operator on
+the tangent space at $x$. Differentiating the marginal,
+using the connection for the second derivative, gives
+\begin{equation}\label{eq:hess}
+ \Hess\log\pi_n(x)= C_n(x)
+                 -\beta\,\E_n[\Hess_s S\mid X_s=x].
+\end{equation}
+The differentiation is under smooth integrals on
+compact sets. In these units
+\begin{equation}\label{eq:local}
+      \Hess_s S\le14 I,\qquad
+      |(\nabla_s\nabla_{s+1} S)(b,c)|\le |b|\,|c|.
+\end{equation}
+We give the spatial estimate, which uses cancellation
+between the two edges incident to each corner.
+Take geodesics at all links. For one positively
+oriented spatial face with holonomy $Q$ the varying
+product has the form
+\[
+       Q(t)=e^{t B_1}e^{t B_2}e^{t B_3}e^{t B_4}Q .
+\]
+The skew matrices $B_i$ are the right-trivialized
+velocities of the directed links transported to the
+base by the preceding links at time zero. On quadruples
+of all ambient matrices let
+\[
+     U B=(B_2,B_3,B_4,Q B_1 Q^*),\qquad
+                       (R B)_i=B_i Q .
+\]
+The maps $R,U$ are commuting real isometries.
+Expanding the second derivative gives
+\begin{align*}
+   v''(0)&=\sum_i\langle B_i,B_i Q\rangle
+                 +2\sum_{i<j}\langle B_i,B_j Q\rangle\\
+          &=\tfrac12\langle B,R(I+U)^2(I+U^2) B\rangle\\
+          &\le\norm{(I+U) B}^2
+                         =4\norm B^2-\norm{(I-U) B}^2 .
+\end{align*}
+Indeed the polynomial has coefficients $1,2,2,2,1$.
+Terms wrapping around the corner use
+$\langle B_i,Q B_j\rangle=\langle B_j,B_i Q\rangle$
+by cyclicity and skew symmetry. For the bound move
+one $I+U$ to the other side, using
+$\norm{(I+U)^* B}=\norm{(I+U) B}$ and $\norm{I+U^2}\le2$.
+
+Each squared difference in $\norm{(I-U) B}^2$
+is $|\xi+\eta|^2$ at a corner, with the two
+right-trivialized velocities directed outward from
+that vertex. Reversing the incoming edge explains
+the sign, and conjugation preserves the norm.
+At a vertex write $\xi_{i,\pm}$ for its six outgoing
+velocities, $s_i=\xi_{i,+}+\xi_{i,-}$ and
+$D=\sum_{i,\pm}|\xi_{i,\pm}|^2$.
+The sum of the squared corner terms over all
+pairs of different spatial axes and both signs is
+\[
+        4D+\left|\sum_i s_i\right|^2-\sum_i |s_i|^2
+                                                    \ge 2D.
+\]
+Each spatial link occurs on four faces and has
+two ends. Thus summing the last bound on $v''$
+over spatial faces gives at most
+$(16-4)|b|^2=12|b|^2$. This is attained at the
+identity on an even spatial cube by a mode with
+all three momenta $\pi$ and the sum of its three
+link amplitudes zero. Equivalently the flat curl
+square then has eigenvalue $12$ on transverse modes.
+
+There are two temporal faces per spatial link with
+just that link varying on the layer. Each pure second
+derivative costs at most the squared speed by
+unitarity and the normalized trace inequality.
+They give the other $2|b|^2$.
+For two neighboring layers each temporal face
+pairs corresponding spatial links just once.
+Cauchy--Schwarz gives the mixed estimate. For
+nonadjacent distinct layers the mixed derivative
+is zero. In particular
+\begin{equation}\label{eq:W}
+             W_{\pi_n}\ge C_n+2\beta I .
+\end{equation}
+
+\subsection{An alternating sum of divergences}
+
+For a real smooth vector field $b$ on the layer set
+\[
+    \delta_\mu b=-\Div b-\langle b,\nabla\log\mu\rangle,\qquad
+    G_s=-\Div b(X_s)+\beta\,\dd_s S[b(X_s)] .
+\]
+The first operator is the adjoint of the layer
+gradient in $L^2(\mu)$. The second is the adjoint
+applied to $b$ in the full periodic law. For any
+smooth test $U$ on all links, integration by parts
+on the compact layer gives
+\[
+         \E_n G_s U=\E_n\dd_s U[b(X_s)] .
+\]
+Thus $\E_n(G_s\mid X_s)=\delta_{\pi_n} b(X_s)$ and
+\[
+     \E_n G_s^2=\norm{\delta_{\pi_n} b}_{L^2(\pi_n)}^2
+                 +\int\langle b,C_n b\rangle\,\dd\pi_n .
+\]
+For $s\ne r$ a second use of the identity gives
+\[
+ \E_n G_s G_r=
+     \beta\,\E_n(\nabla_s\nabla_r S)(b(X_s),b(X_r)).
+\]
+In particular the scores at nonadjacent layers are
+orthogonal. Their underlying variables can be strongly
+correlated. Each neighboring term has absolute
+value at most $\beta\int|b|^2\,\dd\pi_n$, without
+a factor for the number of spatial links.
+
+Put $R_n(f)$ equal to the left side of
+\eqref{eq:finite}. Summing with alternating signs
+and using the two neighbors per layer gives
+\begin{align}
+   \frac1n\E_n\left|\sum_s(-1)^s G_s\right|^2
+    &\le \norm{\delta_{\pi_n} b}_{L^2(\pi_n)}^2+
+               \int\langle b,(C_n+2\beta I)b\rangle\,\dd\pi_n .
+                                                           \label{eq:score}
+\end{align}
+In the product with the alternating sum of $f(X_r)$,
+only $s=r$ survives. Therefore, with either
+$W=C_n+2\beta I$ or $W=W_{\pi_n}$ and $\mu=\pi_n$,
+\begin{equation}\label{eq:dual}
+  \left|\int\langle\nabla f,b\rangle\,\dd\mu\right|^2
+   \le R_n(f)
+      \left(\norm{\delta_\mu b}_{L^2(\mu)}^2+
+                      \int\langle b,W b\rangle\,\dd\mu\right).
+\end{equation}
+
+\subsection{Passing from vector fields to a resolvent}
+
+For any smooth positive $W$ as above, put
+$\LL=\delta_\mu W^{-1}\nabla$.
+For smooth invariant $f$ take $u=(I+\LL)^{-1}f$
+and $b=W^{-1}\nabla u$. This is smooth by elliptic
+regularity on the full compact layer. Invariance
+follows by uniqueness and equivariance. Both the
+unsquared pairing on the left of \eqref{eq:dual}
+and the parenthesis on the right equal
+\[
+          \langle f,\LL u\rangle_\mu
+                 =\norm{\LL u}_{L^2(\mu)}^2+
+                                  \langle u,\LL u\rangle_\mu .
+\]
+Cancel this quantity when positive. This proves
+\eqref{eq:finite} for both weights, first for smooth
+functions and then by density, since the normalized
+alternating sum has squared norm at most
+$n\norm f_{L^2(\pi_n)}^2$ by Cauchy--Schwarz.
+
+\section{The energy lower bound}
+
+\subsection{The finite spectral formula}
+
+Write $\lambda_i=\lambda e^{-E_i}$ and choose a real
+orthonormal physical eigenbasis $\psi_i$ with
+$\psi_1=\psi$. For a real continuous invariant $f$,
+let $f_{ij}=\langle\psi_i,f\psi_j\rangle$ with Haar
+inner product, and $p_i^{(n)}=\lambda_i^n/\Tr K^n$.
+The trace formula on the torus, with two insertions
+of $f$, yields
+\begin{align}
+ R_n(f)
+ &=\frac{1}{\Tr K^n}\sum_{s=0}^{n-1}(-1)^s
+                       \Tr(K^{n-s} f K^s f) \nonumber\\
+ &=\sum_{i,j}p_i^{(n)} |f_{ij}|^2
+                     \frac{\lambda_i-\lambda_j}{\lambda_i+\lambda_j}.
+                                                         \label{eq:spectral}
+\end{align}
+In the finite geometric sum use
+$(1-r^n)/(1+r)$ with $r=\lambda_j/\lambda_i$.
+Exchange $i,j$ in the term with $\lambda_j^n$
+and use symmetry of $|f_{ij}|^2$. The two parts
+are absolutely summable by boundedness of $f$.
+Equation \eqref{eq:spectral} is a signed average.
+At finite $n$ the energy differences can be negative.
+
+The weights $p_i^{(n)}$ concentrate on $i=1$.
+Thus at fixed box and coupling
+\begin{equation}\label{eq:limit}
+        R_n(f)\ \longrightarrow\
+       \langle f,(I-T)(I+T)^{-1}f\rangle_\pi
+             =\langle f,\tanh(H/2)f\rangle_\pi .
+\end{equation}
+There is no factor of $n$ left in this limit.
+The alternating sum cancels the equal-energy
+contribution exactly.
+
+\subsection{Convergence of the forms}
+
+The marginal density is $(K^n)(x,x)/\Tr K^n$ using
+the projected kernel extended by zero off the
+physical space. The kernels $(K/\lambda)^n$
+converge in every fixed derivative norm to
+$\psi(x)\psi(y)$. Indeed reserve one smooth
+projected kernel factor on each side of
+$(K/\lambda)^{n-2}$ and use operator norm convergence
+of the middle power. Derivatives of the two outer
+kernels have bounded $L^2$ norms at this fixed
+lattice. Also $\Tr(K/\lambda)^n\to1$. It follows
+that the densities and their logarithms converge
+smoothly since $\psi$ is strictly positive.
+This proves $W_\pi\ge2\beta I$ and gives convergence
+of $\ell_j(\pi_n)$ to $\ell_j(\pi)$ by comparing
+both the forms and the norms with multiplicative
+errors tending to zero in min--max.
+
+For the operator assertion, take the limit in
+\eqref{eq:dual} for fixed smooth $f,b$ using
+$W=W_{\pi_n}$. Apply the same resolvent test as
+in Section 2 with $\mu=\pi$. By \eqref{eq:limit},
+\[
+         2(I+T)^{-1}-I
+               \ \ge\ I-(I+\LL_\pi)^{-1}.
+\]
+All operators here are bounded. Invert the resulting
+inequality between the positive invertible operators
+$(I+T)^{-1}$ and $\tfrac12[I+(I+\LL_\pi)^{-1}]$.
+Subtract $I$ to obtain \eqref{eq:op}. Min--max
+for the decreasing eigenvalues gives
+\eqref{eq:levels}. This proves Theorem~\ref{th:main}.
+The form inequalities extend by complexification,
+applying them to real and imaginary parts separately.
+The operators commute with the center seams. Thus
+the comparisons restrict to each electric sector
+with eigenvalues listed there. Retain the full
+physical marginal, vacuum and leading eigenvalue
+even in a sector with no zero energy.
+
+\subsection{A check on the factor of two}
+
+Consider a scalar stationary Gaussian chain of
+variance one and correlation $r\in(0,1)$ per step.
+Its precision has diagonal
+$d_0=(1+r^2)/(1-r^2)$ and neighboring entries
+$-\gamma=-r/(1-r^2)$. In the analogue of
+\eqref{eq:score} the diagonal conditional score
+variance plus twice the mixed bound is
+$W=d_0-1+2\gamma=2r/(1-r)$.
+For the linear function one has $\ell=1/W$ and
+$1+2\ell=1/r$ exactly. Thus this conversion of
+the alternating bound into an energy bound is
+sharp for the scalar example. On the finite even
+cycle with marginal variance $v$ the weight becomes
+$d_0-1/v+2\gamma$ and the linear ratio in
+\eqref{eq:finite} is $1/[v(d_0+2\gamma)]$.
+Both terms of the weight matter even in one
+dimension.
+
+\section{An ordinary gradient after a displacement}
+
+There is a second version in which the test uses
+a Euclidean metric on an embedded copy of the layer.
+In a fixed time slice let $Y_+$ and $Y_-$ be the next
+and preceding spatial fields, respectively, transported
+to this slice using the intervening time links at both
+endpoints of each spatial edge. For an edge $e=(u,v)$, write $a$ for
+the forward time links and $c$ for the time links
+from the preceding layer to this layer. Then
+\[
+   Y_{+,e}=a_u X_{s+1,e}a_v^{-1},\qquad
+   Y_{-,e}=c_u^{-1}X_{s-1,e}c_v .
+\]
+The part of the Boltzmann weight involving
+those temporal faces is proportional to
+$\exp(\beta X_s\cdot(Y_-+Y_+))$.
+
+Define the ambient map on the layer by
+\[
+ m_n(x)=\E_n[Y_-+Y_+\mid X_s=x],\qquad
+                  F_n(x)=x+\tfrac14 m_n(x).
+\]
+The ordinary gradient on $F_n(\cX)$ uses the metric
+induced by the ambient product. Let $b_j(n)$ be
+the eigenvalues of the ordinary Dirichlet form
+$\int|\nabla u|^2\,\dd(F_n)_*\pi_n$ on invariant
+functions in these coordinates. The gauge action
+is by the same orthogonal maps on the image.
+
+\begin{corollary}\label{cor:mean}
+Each $F_n$ is a smooth embedding, and
+\begin{equation}\label{eq:mean}
+           E_j\ge\log\left(1+\beta^{-1}
+                         \lim_{n\to\infty,\ n\ {\rm even}} b_j(n)\right).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+At fixed $X_s=x$ the conditional law of the other
+links depends on $x$ only through the displayed
+linear exponential. Hence $m_n$ extends to the
+whole ambient space with derivative
+$\beta\Cov_n(Y_-+Y_+\mid x)\ge0$. In particular
+$F_n$ expands distances by at least one, by
+integration along straight line segments. It is
+equivariant by the temporal transports. Restricted
+to the tangent space, the covariance multiplied
+by $\beta^2$ as a bilinear form is precisely $C_n$,
+since the spatial score is deterministic given $x$.
+Thus the pullback metric $P_n=(\dd F_n)^*\dd F_n$
+satisfies
+\[
+      P_n\ \ge\ I+\frac{C_n}{2\beta}.
+\]
+This follows by squaring $I+\dd m_n/4$ before
+restricting to the tangent space. Inverting gives
+$(2\beta)^{-1}P_n^{-1}\le(C_n+2\beta I)^{-1}$.
+
+For completeness the matrices $C_n$ converge smoothly
+on the fixed layer. The joint law on three consecutive
+layers with the two intervening sets of time links
+is obtained by keeping those two step weights
+unaveraged and using the projected kernel of power
+$n-2$ for the rest, with common normalization.
+The same outer kernel argument as in Section 3
+gives convergence of its integrals with any
+smooth function of these variables, including
+derivatives in the central field. Divide by the
+positive marginal to treat conditional expectations.
+The proof of Theorem~\ref{th:main} therefore works
+also with $C_n+2\beta I$ and its limit. Min--max
+and the pullback metric comparison prove
+\eqref{eq:mean}. The same smooth convergence holds
+for $m_n$, so $P_n\ge I$ converges smoothly and the
+pulled-back variational eigenvalues $b_j(n)$ have
+ordinary limits.
+\end{proof}
+
+In the long time limit $Y_-$ and $Y_+$ in this
+description have the one-step conditional law
+in temporal gauge independently given $x$.
+Indeed the projected closing kernel tends after
+normalization to the vacuum product. Change the
+variables at the two outer layers by the time
+links and use invariance of $\psi$. The limiting
+map is $x+\tfrac12\E[Y_+\mid x]$.
+It is important to keep this displacement. A
+noncontracting map can decrease an ordinary
+Poincar\'e gap of the pushforward measure, and
+a lower bound for the undisplaced layer alone
+does not justify \eqref{eq:mean} with that bound.
+
+\subsection{A direct one-step inequality}
+
+A two-point version explains the coefficient and
+does not require the vacuum equation. Suppose a
+positive symmetric pair density on the layer has
+the form
+\[
+  p(x,y)=a(x)\exp(\beta x\cdot y)a(y)
+\]
+with $a$ positive smooth and the normalization
+absorbed in $a$. Let $\mu$ denote its marginal,
+$P$ the conditional expectation operator and
+$C(x)=\beta^2\Cov(Y\mid X=x)$ restricted as a
+bilinear form to the tangent space at $x$. Use
+$\LL=\delta_\mu(C+\beta I)^{-1}\nabla$. Then
+\begin{equation}\label{eq:one}
+                      P\le(I+\LL)^{-1}.
+\end{equation}
+To see this, let $G_x,G_y$ be the adjoint
+divergences in the two variables for the same
+field $b$, taken under $p$. Their common second
+moment is $\norm{\delta_\mu b}_2^2+\int\langle b,Cb\rangle
+\,\dd\mu$, and
+$\E G_xG_y=-\beta\E[b(X)\cdot b(Y)]$ by the mixed
+derivative. Test $G_x-G_y$ against $f(X)-f(Y)$.
+The cross expectation equals $2\langle\delta_\mu b,f\rangle$.
+Cauchy--Schwarz, with
+$\E|f(X)-f(Y)|^2=2\langle f,(I-P)f\rangle$, yields
+\eqref{eq:dual} with $R_n(f)$ replaced by this
+last quadratic form $\langle f,(I-P)f\rangle$
+and $W=C+\beta I$. Use the resolvent test to get
+\eqref{eq:one}. In particular for the vacuum pair
+$B(x,y)\psi(x)\psi(y)/\lambda$, twice this
+single-neighbor weight is the limit of $C_n+2\beta I$.
+
+\section{A test without derivatives of the density}
+
+There is an alternative implementation of the
+resolvent estimate which uses integrals of prescribed
+test functions. Let $\nabla b$ be the covariant
+derivative as an endomorphism of the tangent space,
+and $\operatorname{Ric}$ the Ricci tensor.
+Define the quadratic form
+\begin{equation}\label{eq:D}
+ \mathcal D_\mu(b)=\int\left[
+     \tr((\nabla b)^2)+\operatorname{Ric}(b,b)+16\beta|b|^2
+                                     \right]\dd\mu .
+\end{equation}
+The first term is the trace of the \emph{square},
+which can be negative. The entire integral is positive
+for nonzero fields in this setting. Indeed for a
+smooth probability density $e^{-V}$ times volume,
+integration by parts gives
+\begin{align}
+ \norm{\delta_\mu b}_2^2
+     &=\int [\tr((\nabla b)^2)+
+           (\operatorname{Ric}+\Hess V)(b,b)]\,\dd\mu ,
+                                                            \label{eq:bochner}\\
+ \mathcal D_\mu(b)&=\norm{\delta_\mu b}_2^2+
+                       \int\langle b,W_\mu b\rangle\,\dd\mu
+                                 \qquad(\mu=\pi,\pi_n).   \label{eq:Dpos}
+\end{align}
+For \eqref{eq:bochner} pair $b$ with
+$\nabla(-\Div b+\langle\nabla V,b\rangle)$.
+Commute the two derivatives in the divergence term.
+The commutator gives the Ricci term. Integrating the
+outer derivative by parts gives
+$\sum_{i,j}\nabla_i b^j\nabla_j b^i$ in a normal
+frame, while the derivative of the weight cancels
+the term involving $\nabla V$ times $\nabla b$.
+This proves \eqref{eq:bochner}, and adding $W_\mu$
+cancels the density Hessian.
+
+In this section use real scalar functions and real
+fields. For complex tests one must complexify both
+the fields and the quadratic forms in the variational
+identity. For every smooth real invariant $f$,
+\begin{equation}\label{eq:sup}
+ \sup_{b\ne0}
+   \frac{|\int\dd f[b]\,\dd\mu|^2}{\mathcal D_\mu(b)}
+         =\langle f,\LL_\mu(I+\LL_\mu)^{-1}f\rangle_\mu .
+\end{equation}
+The supremum is over smooth fields. With
+$u=(I+\LL_\mu)^{-1}f$, the bilinear form from
+\eqref{eq:Dpos} paired at $W_\mu^{-1}\nabla u,b$
+equals $\int\dd f[b]\,\dd\mu$. Cauchy--Schwarz
+gives equality in \eqref{eq:sup} by using this
+first field as the test, with constants treated
+separately. The optimizing field is gauge equivariant.
+
+One can sharpen the test without differentiating
+the density. Use the weight
+\[
+    \Hess\log\mu+\beta(\Hess S_{\rm sp}+4I)
+\]
+where $S_{\rm sp}$ is the spatial face sum on the
+layer. It lies between $C_n+2\beta I$ and
+$W_{\pi_n}$ for $\mu=\pi_n$, by keeping the spatial
+part in \eqref{eq:hess}. The comparison passes to
+$\mu=\pi$ by the same limit. Replace the last term
+$16\beta |b|^2$ in \eqref{eq:D} by
+$\beta(\Hess S_{\rm sp}[b,b]+4|b|^2)$. Formula
+\eqref{eq:Dpos} with the new weight proves positivity
+even when the spatial Hessian has negative directions.
+All the spectral and variational bounds apply with
+this choice.
+
+For a simpler sufficient test the denominator can
+be increased to
+\[
+       \int \big(\norm{\nabla b}_{\hs}^2+
+                         (16\beta+C_G)|b|^2\big)\,\dd\mu ,
+\]
+where $C_G$ bounds the Ricci tensor of just one group
+factor. Products have the same upper bound. The
+inequality $\tr(A^2)\le\tr(A^*A)$ applies to real
+matrices. In either test the only dependence on
+the layer law is through ordinary integrals.
+Maximizing over a finite list of fields gives
+lower bounds for individual tests. A finite list
+of scalar functions alone cannot establish a
+lower bound on the infimum over all scalar functions.
+
+\subsection{A sufficient estimate in physical units}
+
+For example, suppose for each smooth gauge-invariant
+$f$ with $\int f\,\dd\mu=0$ one can find a field
+$b$ with
+\[
+        \int\dd f[b]\,\dd\mu=\norm f_2^2,\qquad
+        \mathcal D_\mu(b)\le A\norm f_2^2
+\]
+with $A>1$ uniform in the choice of $f$.
+One can instead use an approximating sequence
+with these limiting bounds. Then
+$\ell_2(\mu)/(1+\ell_2(\mu))\ge1/A$ by
+\eqref{eq:sup}. If $\mu=\pi$, Theorem~\ref{th:main}
+implies
+\[
+              E_2\ge\log\frac{A+1}{A-1}\ge\frac2A .
+\]
+If $\mu=\pi_n$ it suffices to have the estimate
+along a sequence of even periods going to infinity
+at each fixed lattice. Thus $A\le C/a$ for lattice
+spacing $a$ would give a physical lower bound
+$E_2/a\ge2/C$. One may exempt a subspace of dimension
+$r$ including constants, testing its orthogonal
+complement in $L^2(\mu)$. For example use a smooth
+invariant exceptional space and the corresponding
+form core. The min--max principle then gives the
+same lower bound on $E_{r+1}$. The exceptional
+spaces can vary with the lattice.
+
+\section{What the finite band would imply}
+
+For precision we give one possible transfer-to-continuum
+hypothesis. This section is conditional. Suppose along
+a sequence of regulators with spacing $a\downarrow0$
+and spatial size $aL\to\infty$ there is a Hilbert space
+with a strongly continuous unitary representation of
+the connected Poincar\'e group, commuting translation
+generators in the joint spectral sense, and joint
+spectrum in the closed forward cone. Write $H_c$ for
+the time generator. Suppose a dense family of vectors
+$u$ admits lattice representatives $u_a$, simultaneously
+for every finite list, with norm convergence in the
+sense of Gram matrices and
+\[
+  \langle u_a,e^{-\lfloor s/a\rfloor H}v_a\rangle
+        \longrightarrow\langle u,e^{-sH_c}v\rangle
+                          \qquad (s>0).
+\]
+This assumption can also be made on a diagonal
+selection of volumes and meshes if the desired
+field limits hold on that selection.
+
+\begin{corollary}\label{cor:continuum}
+Under these hypotheses, if for some fixed finite
+$r$ the static estimate of the previous subsection
+holds with $A\le C/a$ outside $r$ dimensions, then
+$\operatorname{spec}(H_c)\cap(0,2/C)=\varnothing$.
+\end{corollary}
+
+\begin{proof}
+Set $m_0=2/C$. For every continuous function $h$
+with compact support in $(0,m_0)$,
+$h(H/a)$ has rank at most $r$. The transfer
+hypothesis gives convergence of its matrix elements
+to those of $h(H_c)$. Indeed approximate $h(x)$
+uniformly on $[0,\infty]$ by polynomials in $e^{-x}$.
+For each fixed positive integer $s$ the difference
+between $e^{-sH/a}$ and the rounded power tends
+to zero in norm, by maximizing the scalar exponential
+difference on $[0,\infty)$. All $(r+1)$-rowed
+minors on the dense family therefore vanish in the
+limit. By continuity the same holds on the whole
+space. Approximating the indicator by bounded
+continuous functions increasing to it shows
+the spectral subspace of $(0,m_0)$ has dimension
+at most $r$.
+
+This subspace reduces all translations. If it is
+nonzero, the commuting translations in finite
+dimension have a common eigenvector with nonzero
+four-momentum and energy in $(0,m_0)$. Small boosts
+give infinitely many distinct four-momenta still in
+the energy window, by choosing a direction with a
+nonconstant boost orbit. The resulting vectors are
+orthogonal, contradicting finite dimension.
+\end{proof}
+
+The argument allows finitely many near-vacua.
+The existence, field axioms and nontriviality of
+a four-dimensional continuum theory require separate
+inputs. In particular no uniform bound $A\le C/a$
+on the relevant Wilson trajectory has been proved
+here. Such a bound must address large-scale
+dependence of the entire layer. Smoothness and
+ellipticity for each particular finite box are
+insufficient.
+
+\paragraph{Checks.}
+The program in \path{checks/alternating/} compares
+the complete spatial Hessian on $\mathrm{SU}(2)$
+lattices with the corner formula, including two
+flat transverse modes attaining $12$. It tests the
+score and resolvent formulas by Gaussian quadrature
+and periodic covariances, including higher Hermite
+modes. For example at $n=4$, $r=0.75$ the linear
+alternating ratio is about $0.07418$, while omission
+of the two-neighbor allowance would give a false
+lower bound about $0.14540$. The checks concern the comparison formulas. They do
+not establish a uniform bound on the Wilson layer.
+
+\begin{thebibliography}{9}
+\bibitem{gaussstep}
+\emph{A one-step Gaussian bridge for Wilson energy
+sums and thermal traces}, companion draft,
+\path{papers/gaussstep.pdf}.
+\bibitem{kernelgram}
+\emph{Electric traces from a differentiated Wilson
+kernel}, companion draft, \path{papers/kernelgram.pdf}.
+\end{thebibliography}
+\end{document}
