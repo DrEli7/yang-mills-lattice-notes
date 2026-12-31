@@ -1,0 +1,440 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\J}{\mathcal J}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Remainder}{\mathcal R}
+\newcommand{\bs}{{\boldsymbol s}}
+\newcommand{\bl}{{\boldsymbol \ell}}
+\newcommand{\et}{\eta_\beta}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A longest-side recursion for finite Wilson traces and energy counts}{A recursion for Wilson traces}
+
+\begin{abstract}
+We derive a finite-volume Wilson trace estimate from the
+rectangular vacuum energy bound in a companion draft.
+After separating a zero-mode factor, the error in the
+log trace on a $t\times L^3$ torus is
+$O(\log L+tL^3\beta^{-1/3})$ for $3\le t\le L$.
+Removing the scalar Gaussian term makes it possible to halve
+a longest side at a cost bounded by a constant plus a
+volume error. The same determinant in two orientations
+gives the logarithmic correction in a singular momentum sum.
+The resulting counting law covers fixed positive lattice
+energies when $L\to\infty$ and $L^9=o(\beta)$, and
+also some shrinking thresholds. These weak-coupling
+regimes leave the continuum mass gap open.
+\end{abstract}
+
+\section{The trace and the counting problem}
+
+Fix a nontrivial compact connected semisimple matrix group
+$G\subset U(D)$ of dimension $d$. Let $s$ be the number of
+simple Lie algebra ideals isomorphic to $\mathfrak{su}(2)$.
+Use Haar probability on links and one weight
+$q(g)=\exp[-\beta(1-D^{-1}\Re\Tr g)]$ per plaquette.
+Put
+\[
+ I_\beta=\int_G q(g)\,\dd g,\qquad
+ D_\beta=\beta^{d/2}(\log\beta)^s,\qquad \et=\beta^{-1/3}.
+\]
+All sides are integers at least three. On a periodic
+four-dimensional box $\bl$ with $N=\prod_i\ell_i$ vertices,
+let $Z(\bl)$ be the integral of the weights and write
+\[
+                F(\bl)=\log Z(\bl)-3N\log I_\beta.
+\]
+Take a time side $n$ and transverse triple $\bs$ with
+$V_{\bs}=\prod_i s_i$. Let $K_\bs$ be the Wilson transfer,
+using the single-link convolutions by $q/I_\beta$,
+a half spatial weight on each side and vertex gauge
+averaging. Write $\lambda_\bs$ for its top eigenvalue
+and $T_\bs=K_\bs/\lambda_\bs$. With the transfer
+conventions of \cite{thermal},
+\begin{equation}\label{eq:glue}
+ F(n,\bs)=\log\Tr K_\bs^n=n\log\lambda_\bs+Y(n,\bs),
+ \qquad Y(n,\bs)=\log\Tr T_\bs^n .
+\end{equation}
+In particular $F$ is symmetric under all permutations.
+The nonnegative spectrum of $T_\bs$ lies in $[0,1]$
+and contains $1$, so $Y$ is nonnegative and nonincreasing
+in its first argument.
+
+For the spatial cube $\bs=(L,L,L)$ set $V=L^3$.
+For $A\le Z(G)$ let $P_A$ be the projection onto the
+vectors invariant under the $A^3$ electric seam shifts.
+The trivial subgroup gives the full trace. Define
+\[
+ Y_A(t)=\log\Tr(P_A T_\bs^t),\qquad
+ N_A(E)=\#\{i:\eps_i<E\},\qquad
+ \eps_i=-\log\rho_i ,
+\]
+where $\rho_i$ runs over the positive eigenvalues on this
+invariant space, including multiplicity and the vacuum.
+This projection concerns the electric shifts on one
+spatial torus. We do not sum over spatial twists.
+
+Write $\int_k$ for integration on the three-torus of
+momenta with measure $\dd^3k/(2\pi)^3$. Put
+\begin{align*}
+ \omega(k)&=2\operatorname{arsinh}
+               \sqrt{\textstyle\sum_i\sin^2(k_i/2)},&
+ H_t(k)&=-\log(1-e^{-t\omega(k)}),\\
+ \bar\omega&=\int_k\omega(k),&
+ \J(t)&=\int_k H_t(k),\qquad a_d=\pi^2d/45.
+\end{align*}
+
+\begin{theorem}\label{th:main}
+For all sufficiently large $\beta$, uniformly for
+$3\le t\le L$,
+\begin{align}
+ Y_A(t)&=\log D_\beta+2dV\J(t)
+                     +O(\log L+tV\et),\label{eq:trace}\\
+ F(t,L,L,L)&=\log D_\beta-dtV\bar\omega+2dV\J(t)
+                     +O(\log L+tV\et).\label{eq:F}
+\end{align}
+In particular $\Tr T_\bs^L\le D_\beta L^C\exp(C L^4\et)$
+on the cube. Constants depend only on the matrix group.
+\end{theorem}
+
+The inputs are the rectangular vacuum estimate of
+\cite{vacuum}, the trace bound on a fixed small cube of
+\cite[Lemma 2.1]{growing}, and, for one lower bound, the
+single-chart integral of \cite[Eq.~(4.1)]{growing}.
+The recursion replaces the $O(tL^2)$ spatial boundary
+term from \cite[Theorem 1.1]{thermal} by a logarithmic
+error. It has the same coupling error per site and step
+as the vacuum estimate.
+
+\begin{corollary}\label{cor:scales}
+For $t\to\infty$ with $t^{12}=o(\beta)$ and
+$t^3\log L=o(L^3)$ one has
+\[
+                   Y_A(t)-\log D_\beta\sim a_d V/t^3 .
+\]
+For $L\to\infty$ and $E>0$ with
+\begin{equation}\label{eq:range}
+ \frac EV\to0,\qquad
+ \frac{V\et}{E}\to0,\qquad
+ \frac{(\log L)^{4/3}}{LE}\to0,
+\end{equation}
+one has
+\begin{equation}\label{eq:count}
+ \log N_A(E)-\log D_\beta
+          \sim \tfrac43(3a_d)^{1/4}V^{1/4}E^{3/4}.
+\end{equation}
+For every $E>0$, $L\ge3$ and sufficiently large $\beta$,
+\begin{equation}\label{eq:all}
+ \log N_A(E)\le \log D_\beta+
+       C\big(\log L+E+V^{1/4}E^{3/4}+V\beta^{-1/4}\big).
+\end{equation}
+\end{corollary}
+
+In particular \eqref{eq:range} holds at fixed $E>0$
+if $L^9=o(\beta)$. It also holds for $E=L^{-1+\delta}$
+if $0<\delta<1$ is fixed and $L^{12-3\delta}=o(\beta)$.
+The strict inequality in the count will be retained when
+tilting the spectral weights.
+
+\section{Halving a longest side}
+
+Let $\K_{\bs}$ be the product of the three grids
+$2\pi\{0,\ldots,s_i-1\}/s_i$, and set
+\[
+ W(\bs)=\sum_{k\in\K_{\bs}}\omega(k),\qquad
+ B(n,\bs)=\sum_{k\in\K_{\bs}\setminus\{0\}} H_n(k).
+\]
+The uniform vacuum estimate of \cite[Theorem 1.1
+and the subsection on arbitrary aspect ratios]{vacuum}
+is
+\begin{equation}\label{eq:vac}
+     e_\beta(\bs)=\log\lambda_\bs+d W(\bs),\qquad
+                     |e_\beta(\bs)|\le C V_\bs\et.
+\end{equation}
+The normalization by $I_\beta$ in \eqref{eq:glue} is
+needed here. The upper estimate in the recursion uses
+both sides of \eqref{eq:vac}.
+
+Let $\Delta_{\bl}$ be the scalar periodic Laplacian with
+Fourier symbol $4\sum_{i=1}^4\sin^2(k_i/2)$ and denote
+the product of its nonzero eigenvalues by $\det'\Delta_{\bl}$.
+For a transverse frequency $k\ne0$, multiplication over the
+time frequencies gives
+\[
+ \prod_{j=0}^{n-1}2(\cosh\omega(k)-\cos(2\pi j/n))
+                  =e^{n\omega(k)}(1-e^{-n\omega(k)})^2 .
+\]
+This follows by factoring over the $n$th roots of unity.
+At $k=0$ omission of the zero eigenvalue gives $n^2$
+by the same factorization after dividing out the zero mode.
+Consequently
+\begin{align}
+ \log\det'\Delta_{\bl}
+    &=2\log n+n W(\bs)-2B(n,\bs),\label{eq:det}\\
+ \Remainder(\bl)&=F(\bl)+d\log\det'\Delta_{\bl}\nonumber\\
+    &=Y(n,\bs)+n e_\beta(\bs)+2d\log n-2d B(n,\bs).
+                                                \label{eq:remainder}
+\end{align}
+Both $\Remainder$ and the left side of \eqref{eq:det} are
+independent of the chosen time direction.
+
+\begin{lemma}\label{lem:long}
+If $2n\ge\max_i s_i$ then $0\le B(n,\bs)\le C$.
+For any four-dimensional box of largest side $M$,
+\begin{equation}\label{eq:upper}
+     -C-CN\et\le\Remainder(\bl)
+        \le\log D_\beta+C(\log M+N\et).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For centered integer representatives $m_i$ of the
+transverse modes one has
+$\omega(k)\ge c |m|/\max_i s_i$ by comparison of the
+sine with its argument on $[0,\pi/2]$. Thus
+$B(n,\bs)\le\sum_{m\in\Z^3\setminus\{0\}}
+-\log(1-e^{-c'|m|})<\infty$. The lower bound follows from
+\eqref{eq:remainder} with $n=M$ and $Y\ge0$.
+
+For the upper bound choose any longest side $n=M>3$
+and replace it by $r=\max(3,\lceil n/2\rceil)$. Since
+$n/2\le r\le3n/4$, the mode sum is bounded at both
+lengths. By monotonicity of $Y$ and \eqref{eq:vac},
+\begin{align*}
+ \Remainder(n,\bs)-\Remainder(r,\bs)
+ &\le(n-r)e_\beta(\bs)+2d\log(n/r)+2d B(r,\bs)\\
+ &\le C+CN\et .
+\end{align*}
+Repeat on the new rectangle, choosing a longest side
+afresh. Each change reduces the current volume to at
+most three quarters of its old value. The sum of the
+volumes before the changes is at most $4N$. There are
+$O(\log N)=O(\log M)$ changes before every length is
+three. On this last cube \cite[Lemma 2.1]{growing}
+gives $Y(3,(3,3,3))\le\log D_\beta+C$. Apply
+\eqref{eq:remainder} there and sum.
+\end{proof}
+
+For $\bl=(t,L,L,L)$, $3\le t\le L$, one obtains
+\begin{equation}\label{eq:R}
+ \Remainder(t,L,L,L)=\log D_\beta+O(\log L+tV\et).
+\end{equation}
+Indeed below $\beta=C_0(tV)^8$, one has
+$\log D_\beta=O(\log L)$, so \eqref{eq:upper} suffices.
+For $\beta\ge C_0(tV)^8$ the additional input
+\cite[Eq.~(4.1)]{growing} gives
+\[
+       \exp F(t,L,L,L)\ge
+       c D_\beta (tV)^{d/2}(\det'\Delta_{\bl})^{-d}
+\]
+and hence the required lower bound. This division into
+cases is essential if $\log\beta$ can grow much faster
+than $\log L$.
+
+\section{The singular momentum sum}
+
+We next compare the discrete momentum sum with the
+integral. This treats the singularity of $H_t$ at
+zero by computing the determinant twice.
+
+\begin{lemma}\label{lem:modes}
+For $3\le t\le L$,
+\begin{align}
+ W((L,L,L))&=L^3\bar\omega+O(L^{-1}),\label{eq:cube}\\
+ W((t,L,L))&=tL^2\big(\bar\omega-2\J(t)/t\big)
+                                      +O(L^{-1}),\label{eq:rect}\\
+ B(t,(L,L,L))&=L^3\J(t)+\log(t/L)+O(1).\label{eq:sum}
+\end{align}
+The constants are absolute.
+\end{lemma}
+
+\begin{proof}
+The Fourier coefficients of $\omega$ satisfy
+$|\widehat\omega(u)|\le C |u|^{-4}$ for $u\ne0$,
+as in \cite[Section 6]{vacuum}. To see the bound directly,
+localize near zero to smooth dyadic annuli of radius
+$\rho$. The rescaled functions divided by $\rho$ have
+bounded derivatives through order five, from the sine
+and inverse hyperbolic sine formulas away from the
+rescaled origin. Each integral is at most
+$C\rho^4\min(1,(\rho|u|)^{-5})$ by integration by parts.
+Sum the two geometric series on either side of
+$\rho=|u|^{-1}$. The complement is smooth and periodic.
+
+Absolute summability now gives
+$W(\bs)/V_\bs=\sum_{u\in\Z^3}\widehat\omega((s_i u_i)_i)$.
+The nonzero modes for a cube cost $O(L^{-4})$ in the
+average. For $(t,L,L)$ the modes with nonzero winding
+in at least one long direction cost at most
+\[
+ C\sum_{v\in\Z^2\setminus\{0\}}\sum_{j\in\Z}
+       \big(L^2|v|^2+t^2 j^2\big)^{-2}
+ \le C\sum_{v\ne0}\big((L|v|)^{-4}
+                       +t^{-1}(L|v|)^{-3}\big)
+ \le C/(tL^3).
+\]
+Here we bounded the sum over the nonzero $j$ by an integral.
+
+The remaining average has one discrete direction of size
+$t$ and two continuous ones. It equals
+$\bar\omega-2\J(t)/t$ by averaging the logarithm of the
+four-dimensional Laplacian symbol. In fact the continuous
+average in one of the three continuous directions gives
+$\omega$ in the remaining variables by factoring
+$2(\cosh\omega-\cos k)$ and integrating the logarithm.
+Averaging first in the discrete direction gives
+$\omega-2H_t/t$ on the continuous three-torus by
+the product identity used for \eqref{eq:det}. The exceptional zero
+has measure zero and the logarithmic singularity is
+integrable. This proves \eqref{eq:cube} and \eqref{eq:rect}.
+
+Finally compare \eqref{eq:det} at time $t$ and at time $L$.
+The difference gives
+\[
+ B(t,(L,L,L))=\log(t/L)+B(L,(t,L,L))
+     +\tfrac12\big(tW((L,L,L))-L W((t,L,L))\big).
+\]
+Apply \eqref{eq:cube}, \eqref{eq:rect} and
+Lemma~\ref{lem:long}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Use \eqref{eq:R} and \eqref{eq:remainder} with time $t$,
+then apply \eqref{eq:vac} and \eqref{eq:sum}.
+This gives the unrestricted estimate \eqref{eq:trace},
+since all explicit logarithms of sides are $O(\log L)$.
+The seam translations commute with the transfer and
+their inserted traces are nonnegative by the
+nonnegative integral kernel. Averaging over $A^3$ and
+retaining the identity term gives
+\[
+             |A|^{-3}\Tr T_\bs^t
+           \le\Tr(P_A T_\bs^t)\le\Tr T_\bs^t .
+\]
+The upper bound follows from the commuting projection.
+Since $|A|\le|Z(G)|<\infty$, the logarithmic cost is
+bounded. Equation~\eqref{eq:F} follows from
+\eqref{eq:glue} in the unrestricted case,
+\eqref{eq:vac} and \eqref{eq:cube}. Lastly
+$\J(L)\le C L^{-3}$ by comparison of $\omega(k)$
+with $|k|$ on the centered torus.
+\end{proof}
+
+\section{Counts with a moving threshold}
+
+The continuum integral in the dispersion variables satisfies
+\begin{equation}\label{eq:int}
+       2d\J(t)=a_d/t^3+O(t^{-5}).
+\end{equation}
+Indeed the substitution $p=tk$ gives
+$t\omega(p/t)=|p|+O(|p|^3/t^2)$ with
+$t\omega(p/t)\ge c|p|$. The derivative of the positive log
+term is bounded in magnitude along the comparison by
+$C(1+|p|^{-1})e^{-c'|p|}$. Integrate and use
+$\int_0^\infty-x^2\log(1-e^{-x})\,\dd x=2\zeta(4)$ by
+the positive exponential series, as in \cite[Section 6]{thermal}.
+This proves the first assertion of Corollary~\ref{cor:scales}
+by \eqref{eq:trace}.
+
+For a quantitative form of \eqref{eq:count} put
+\[
+ u=(3a_d V/E)^{1/4},\qquad S=V/u^3,\qquad
+ \delta=u^{-2}+u^4\et+(\log L)/S .
+\]
+\begin{proposition}\label{prop:tilt}
+For sufficiently small $\delta$ and sufficiently large
+$\beta$,
+\[
+ -C S\sqrt{\delta}\le
+       \log N_A(E)-\log D_\beta-4a_d S\le C S\delta .
+\]
+\end{proposition}
+
+\begin{proof}
+For small $\delta$, $[u/2,2u]\subset[3,L]$ since
+$S\ge(\log L)/\delta$ and $u\ge\delta^{-1/2}$. Uniformly
+for integers $t$ in this interval, writing $r=t/u$,
+\begin{equation}\label{eq:tilt}
+ Y_A(t)-\log D_\beta=S f(r)+O(S\delta),\qquad
+                  f(r)=a_d r^{-3},
+\end{equation}
+by \eqref{eq:trace} and \eqref{eq:int}. At the nearest integer
+to $u$ the bound $\log N_A(E)\le Y_A(t)+tE$ gives the
+upper estimate. Indeed $u E=3a_d S$ and
+$f(r)+3a_d r$ has derivative zero at $1$.
+
+For the lower bound choose a large constant $K\ge1$ and set
+$j=\lceil K u\sqrt\delta\rceil$, $h=j/u$,
+$t=\lceil u\rceil+2j$. Since $1/u\le\sqrt\delta$,
+$K\sqrt\delta\le h\le(K+1)\sqrt\delta\le1/8$ for
+small enough $\delta$. Thus $r=t/u\in[1+2h,1+3h]$.
+Give level $i$ probability
+$e^{-t\eps_i-Y_A(t)}$ and put $X=u\eps_i/S$.
+By \eqref{eq:tilt},
+\[
+  S^{-1}\log\E_t e^{\pm h S X}
+        = f(r\mp h)-f(r)+O(\delta).
+\]
+Write $m(x)=3a_d x^{-4}=-f'(x)$. The differences on the
+right are bounded above by $h m(1+h)$ for the plus sign
+and $-h m(1+4h)$ for the minus sign. Exponential Markov
+bounds give
+\[
+ \Prb_t(X\ge m(1))+\Prb_t(X\le m(1+5h))
+                 \le 2\exp\big(S(-c h^2+C\delta)\big)
+                 \le\tfrac12 .
+\]
+Indeed $-m'$ has a positive lower bound on $[1,2]$.
+Choose $K$ large, using $S\delta\ge\log L\ge\log3$,
+then take $\delta$ sufficiently small.
+
+The intervening interval is strictly below the energy
+threshold, and each Boltzmann weight there is at most
+$e^{-S r m(1+5h)}$. Consequently
+$\log N_A(E)\ge Y_A(t)+S r m(1+5h)-\log2$.
+Use \eqref{eq:tilt} and $r=1+O(h)$ to finish.
+\end{proof}
+
+The three terms of $\delta$ vanish under
+\eqref{eq:range}, yielding \eqref{eq:count}.
+For \eqref{eq:all} let $Q=E+V\et$. The same elementary
+upper count bound with any integer $3\le t\le L$ gives
+\[
+ \log N_A(E)\le\log D_\beta+
+                     C(\log L+V/t^3+t Q).
+\]
+Take $t$ to be $\lfloor(V/Q)^{1/4}\rfloor$ clipped to
+$[3,L]$. When $(V/Q)^{1/4}>L$ the last two terms are
+bounded. When $(V/Q)^{1/4}<3$ one has $E\ge V/162$
+for sufficiently large $\beta$, so they cost $O(E)$.
+In the middle range they cost $O(V^{1/4}Q^{3/4})$.
+This proves \eqref{eq:all}.
+
+The checks in \path{checks/recursion} test the telescoping
+of the residual, the determinant with its zero eigenvalue
+removed, the singular sum and the probability tilt.
+They cannot verify the uniform interacting vacuum estimate.
+In particular the bounds do not reach fixed physical
+energies and periods under logarithmic running of the
+bare coupling, and do not establish a gap for the theory
+of \cite{clay}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{vacuum} \emph{The Wilson vacuum energy and the cost
+of doubling a spatial cube}, \path{notes/vacuum.tex}.
+\bibitem{thermal} \emph{Thermal traces and energy counts in
+weakly coupled Wilson theory}, \path{notes/thermal.tex}.
+\bibitem{growing} \emph{Many neutral Wilson levels in shrinking
+lattice energy windows}, \path{notes/growing.tex}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

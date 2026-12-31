@@ -1,0 +1,375 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bs}{\boldsymbol s}
+\newcommand{\bl}{\boldsymbol l}
+\newcommand{\vol}{\operatorname{vol}}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Bounded cubic defects and a collapsing transfer spectrum}{A modular trace example}
+\begin{abstract}
+We construct a symmetric partition function of four positive lengths.
+In each direction it is a positive trace with integer multiplicities,
+a simple leading eigenvalue and a strictly positive continuous kernel.
+A bounded layer probe has power-law temporal correlations in a
+limit. The defect between successive cubes is constant. At time $c\log R$
+on a spatial cube of side $R$, the logarithm of the vacuum-normalized
+trace is asymptotic to $\pi R/(8c\log R)$. Nevertheless every fixed
+excitation energy tends to zero. We compute the counting law, exhibit
+a tunable change of the leading sector and distinguish this spectral
+obstruction from a question about local fields.
+\end{abstract}
+
+\section{The comparison}
+
+For every triple of positive real transverse lengths $\bs$ suppose
+\begin{equation}\label{eq:trace}
+ Z(t,\bs)=\sum_{i\ge1} e^{t h_i(\bs)}<\infty
+ \qquad(t>0),\qquad h_1\ge h_2\ge\cdots .
+\end{equation}
+We require symmetry under permutations of all four lengths.
+A repeated exponent contributes once per state. Restriction to
+lengths $a n_j$ on any mesh $a>0$ gives \cite[Section 1]{onebox}
+with one-step eigenvalues $e^{a h_i}$. Write $F=\log Z$, use one
+argument for a cube, and put
+\[
+ \begin{aligned}
+ D_R&=16F(R)-F(2R),&
+ Y_R(t)&=\log Z(t,R,R,R)-t h_1(R,R,R),\\
+ g_R&=R h_1(R,R,R)-R^4 p_*,&
+ \delta_R&=g_R-g_{2R}/16,
+ \end{aligned}
+\]
+where $p_*=\lim_{R\to\infty}F(R)/R^4$.
+The last two quantities are the excess ground pressure and the
+ground pressure drop of \cite{logtest}, both scaled by $R^4$.
+
+\begin{theorem}\label{th:main}
+There is a scale-invariant $Z$ satisfying \eqref{eq:trace}
+with $h_1>h_2$ for every transverse triple. In every direction
+the trace can be realized by a semigroup with a strictly positive
+continuous integral kernel at each positive time. With
+$\kappa=\pi/8$ one has
+\begin{align}
+ &p_*=0,\qquad D_R=15 F(1),\qquad
+     g_R=\kappa,\qquad \delta_R=15\kappa/16, \label{eq:defect}\\
+ &Y_R(t)=\kappa\left(\frac{R}{t}-\frac{t}{R}\right)
+              +O(e^{-\pi R/t}) \qquad (t/R\to0). \label{eq:thermal}
+\end{align}
+Each energy $E_i(R)=h_1(R,R,R)-h_i(R,R,R)$ at fixed $i\ge2$
+is a positive constant times $1/R$.
+The counting function $N_R(E)=\#\{i:E_i(R)\le E\}$ obeys
+\begin{equation}\label{eq:count}
+ \log N_R(E)\le 2\sqrt{\kappa ER}\quad(E\ge0),\qquad
+ \log N_R(E)\sim 2\sqrt{\kappa ER}\quad(ER\to\infty).
+\end{equation}
+\end{theorem}
+
+In particular the cubic bound used for compactness in
+\cite[Section 4]{covers}, even imposed at every scale, and
+$Y_R(c\log R)=o(R)$ for every fixed $c>0$ together do not
+force a gap above any fixed number of transfer levels. The
+logarithmic-time growth exponent in this example is exactly one.
+The construction specifies spectra separately in each direction.
+It supplies no common local four-dimensional Gibbs law.
+
+\section{An inversion identity}
+
+Define for $u>0$
+\begin{equation}\label{eq:f}
+ f(u)=e^{\pi u/24}
+          \prod_{r=0}^\infty (1+e^{-\pi(2r+1)u}),\qquad
+ L(u)=\log f(u).
+\end{equation}
+The logarithmic series converges locally uniformly by geometric
+comparison. The exponential factor supplies the precise linear
+term needed for inversion.
+
+\begin{lemma}\label{lem:inv}
+For every $u>0$, $L(u)=L(1/u)$.
+\end{lemma}
+\begin{proof}
+We give the Fourier calculation. Let
+$G(x)=\log(1+e^{-2\pi|x|})$ and use the Fourier phase
+$e^{-2\pi i\xi x}$. Expanding the logarithm and integrating
+gives
+\[
+ \widehat G(\xi)=\frac1\pi\sum_{m\ge1}\frac{(-1)^{m+1}}{m^2+\xi^2}
+      =\frac{1}{2\pi\xi^2}-\frac{1}{2\xi\sinh(\pi\xi)},\qquad
+ \widehat G(0)=\frac{\pi}{12}.
+\]
+The integrals of the absolute values of the series terms sum
+to $\sum_{m\ge1}1/(\pi m^2)$. For the second equality, the
+$m$th Fourier coefficient of $\cosh(\xi x)$ on $[-\pi,\pi]$
+is $(-1)^m \xi\sinh(\pi\xi)/(\pi(\xi^2+m^2))$. Sum this
+absolutely convergent Fourier series at zero and separate $m=0$.
+The value at $\xi=0$ follows by continuity. In particular
+$\sum_{m\ge1}(-1)^{m+1}/m^2=\pi^2/12$.
+
+The continuous periodic sum $\sum_{j\in\Z}G((j+y)u)$ has
+Fourier coefficients $u^{-1}\widehat G(m/u)$ by substitution.
+They are absolutely summable. At $y=1/2$ we obtain
+\begin{align*}
+ L(u)&=\frac{\pi u}{24}+\frac12\sum_{j\in\Z}G((j+1/2)u)\\
+ &=\frac{\pi u}{24}+\frac{\pi}{24u}
+     +\frac{u}{2\pi}\sum_{m\ge1}\frac{(-1)^m}{m^2}
+     +\sum_{m\ge1}\frac{(-1)^{m+1}}{2m\sinh(\pi m/u)} .
+\end{align*}
+The first and third terms cancel. Expanding the logarithms
+in \eqref{eq:f} at $1/u$ and summing a geometric series gives
+exactly the remaining terms. The double series is absolutely
+convergent for each fixed $u>0$.
+\end{proof}
+
+\section{The four lengths}
+
+For each of the three unordered pairings $ij\mid km$ of the four
+axes write $u_{ij\mid km}=l_i l_j/(l_k l_m)$, choosing either
+pair for the numerator. Set
+\[
+ A(\bl)=\prod_{ij\mid km} f(u_{ij\mid km}).
+\]
+By Lemma~\ref{lem:inv} this is independent of the choices.
+It is symmetric and homogeneous of degree zero. Take $Z=A$.
+
+\subsection{A trace in every direction}
+
+Choose the numerator in each factor to include the time length
+$t$. With $\bs=(s_1,s_2,s_3)$ put
+$\alpha_j=s_j^2/(s_1s_2s_3)$. The factors are $f(t\alpha_j)$.
+Label states by three finite subsets $B_1,B_2,B_3$ of the
+positive odd integers. The product expansion is \eqref{eq:trace}
+with one exponent per triple,
+\[
+ h(B_1,B_2,B_3)=
+      \frac{\pi}{24}\sum_{j=1}^3\alpha_j
+       -\pi\sum_{j=1}^3\alpha_j\sum_{m\in B_j}m .
+\]
+Only finitely many triples lie above any fixed lower threshold.
+All coefficients count states. The leading state is the empty
+triple. On cubes $h_1=\kappa/R$, $E_2=\pi/R$ and every energy
+is $\pi/R$ times an integer independent of $R$ when listed in
+order. In particular for any fixed $d\ge1$ the normalized
+weight of the first $d$ states at time $R/2$ is independent
+of $R$ and strictly below one. Since $F(R)=3 L(1)$,
+\eqref{eq:defect} follows. Restricting to any refining meshes
+and rounding to nearby sides gives the same physical shape
+limit locally uniformly on positive lengths, by continuity.
+
+\subsection{Strictly positive kernels}
+
+Take the compact product of fair signs $x_{jm}$ indexed by
+$j\in\{1,2,3\}$ and positive odd $m$. Write $\nu$ for product
+probability. On the same space for every transverse triple put
+\[
+ P_t(x,y)=\prod_{j,m}\left(1+e^{-t\pi\alpha_j m}x_{jm}y_{jm}\right),
+ \qquad K_t=e^{t h_1} P_t .
+\]
+The sum of the exponential coefficients is finite at every $t>0$.
+The product therefore converges uniformly to a continuous kernel,
+bounded below by $\prod_{j,m}(1-e^{-t\pi\alpha_j m})>0$.
+Integrating over one sign gives
+\[
+  \tfrac12\sum_{z=\pm1}(1+b xz)(1+c zy)=1+bc xy .
+\]
+Thus $P_t$ is a reversible Markov semigroup and $K_t K_s=K_{t+s}$
+with composition against $\nu$. Products of any finite subset of
+the signs form an orthonormal basis because they span all functions
+of finitely many signs. Their eigenvalues for $K_t$ are precisely
+the terms in \eqref{eq:trace}, with the subsets grouped by $j$.
+There is no assignment of these signs to spatial sites.
+
+\section{Thermal growth and level counting}
+
+Write $u=t/R$. The logarithm of the normalized trace is
+\[
+ Y_R(t)=3L(u)-\kappa u
+       =\kappa(u^{-1}-u)+3\sum_{r\ge0}
+                      \log(1+e^{-\pi(2r+1)/u}).
+\]
+The sum including its factor three is bounded by
+$3e^{-\pi/u}/(1-e^{-2\pi/u})$. This proves
+\eqref{eq:thermal}. There is also a global bound.
+On $[0,\infty)$ the function $G$ of Lemma~\ref{lem:inv} is
+convex. The midpoint sum gives
+\[
+        Y_R(t)=3\sum_{r\ge0}G((r+1/2)u)
+                     \le \frac3u\int_0^\infty G(x)\,\dd x
+                     =\frac{\kappa}{u}.
+\]
+Each state counted by $N_R(E)$ contributes at least $e^{-tE}$
+to the normalized trace. Minimizing $tE+\kappa R/t$ proves
+the upper bound in \eqref{eq:count}, with $E=0$ obtained by
+a limit.
+
+For the reverse estimate take $ER\to\infty$, fix
+$0<\epsilon<1$ and set
+\[
+      t=\sqrt{(1+\epsilon)\kappa R/E},\qquad
+      M=\kappa R/t,\qquad E_*=M/t=E/(1+\epsilon).
+\]
+Then $M\to\infty$ and $t/R\to0$. Under probabilities
+$e^{-tE_i(R)-Y_R(t)}$ let $X$ be the random energy.
+For fixed $0<v<1$,
+\[
+  \log \mathbb E e^{\pm vt(X-E_*)}
+  =Y_R((1\mp v)t)-Y_R(t)\mp vM
+  =M\left(\frac{v^2}{1\mp v}+o(1)\right).
+\]
+Choose $v$ small enough that $v/(1-v)<\epsilon$.
+Exponential Markov bounds put probability $1-o(1)$ on
+$[(1-\epsilon)E_*,E]$. Every state there has probability
+at most $\exp(-(1-\epsilon)M-Y_R(t))$. Thus
+\[
+ \liminf_{ER\to\infty}
+ \frac{\log N_R(E)}{\sqrt{\kappa ER}}
+      \ge\frac{2-\epsilon}{\sqrt{1+\epsilon}} .
+\]
+Sending $\epsilon$ to zero proves \eqref{eq:count} and
+completes Theorem~\ref{th:main}.
+
+\section{A bounded probe with a slow temporal correlation}
+
+Consider the product kernels on a spatial cube of side $R$.
+Give the time circle period $R$ too. At separation $0<s<R$
+the joint law of two layers has density
+\[
+       P_s(x,y)P_{R-s}(y,x)e^{-Y_R(R)}
+\]
+with respect to $\nu\otimes\nu$. It is normalized by the trace
+identity. The different modes are independent under this law,
+each sign has zero mean, and for $e_m=\pi m/R$,
+\begin{equation}\label{eq:bit}
+ \mathbb E[x_{1m}y_{1m}]
+    =\frac{e^{-e_m s}+e^{-e_m(R-s)}}{1+e^{-e_m R}} .
+\end{equation}
+This follows by multiplying the two factors for that mode.
+
+For $n\ge1$ take $m_n(R)$ to be a nearest positive odd
+integer to $2^{-n}R/\pi$. At any fixed finite set of indices
+these choices are eventually distinct. Define the bounded layer
+reading
+\[
+       U_R(x)=\sum_{1\le n\le \lfloor\log_2 R\rfloor}2^{-n}x_{1,m_n(R)} .
+\]
+It obeys $|U_R|\le1$. Each fixed summand has limiting energy
+$2^{-n}$. For each fixed $s>0$, equation~\eqref{eq:bit} and
+dominated convergence for the double sum give
+\[
+ C(s)=\lim_{R\to\infty}\mathbb E[U_R(x)U_R(y)]
+          =\sum_{n\ge1}4^{-n}e^{-s2^{-n}} .
+\]
+Possible coincidences of the last indices do not affect this
+limit. For $s\ge2$ put $J=\lceil\log_2 s\rceil$. The terms with
+$n\ge J$ sum to a quantity between $(4/3)e^{-1}4^{-J}$
+and $(4/3)4^{-J}$. Those with $n<J$ sum to at most
+$4^{-J}\sum_{k\ge1}4^k e^{-2^{k-1}}$. Hence $C(s)$ is bounded
+above and below by positive constants times $s^{-2}$.
+Its explicit Laplace measure has positive atoms accumulating
+at zero. This probe is a family of functions on the abstract
+layers. No fixed physical bound on spatial support is available.
+
+\section{Changing the leading sector}
+
+A second example allows a change of the leading sector at a
+prescribed physical scale. Fix $\rho\ge1$, put
+$\kappa_B=\kappa(\rho+\rho^{-1})$ and define
+\begin{align*}
+ B(\bl)&=\prod_{ij\mid km} f(\rho u_{ij\mid km})f(u_{ij\mid km}/\rho),\\
+ Z_\eta(\bl)&=A(\bl)+e^{-\eta\vol(\bl)}B(\bl),
+            \qquad \eta\ge0,\qquad \vol(\bl)=\prod_i l_i .
+\end{align*}
+The factors in each pair interchange under reversal followed by
+inversion. For each choice of time, the two lists of exponents
+are concatenated, with the second list shifted by
+$-\eta s_1s_2s_3$. Hence \eqref{eq:trace} still holds.
+On cubes the two leading exponents are $\kappa/R$ and
+$\kappa_B/R-\eta R^3$ within their respective sectors. They
+coincide at a crossing, where simplicity is lost.
+For $\eta>0$ its location $((\kappa_B-\kappa)/\eta)^{1/4}$
+can be arbitrarily large. In either leading sector there are
+at least $d+1$ states within $\pi(2d-1)/R$ of the top
+for each fixed $d\ge1$, uniformly in $\eta$. Indeed take the empty
+state and excite a single odd mode among the first $d$ modes of a
+factor with multiplier $1$ or $1/\rho$.
+
+Since $1\le Z_\eta(R)\le A(1,1,1,1)+B(1,1,1,1)$,
+the bulk pressure is zero and the cubic defects are bounded
+uniformly in $R$ and $\eta$ at fixed $\rho$. Here we use one
+argument again for a cube. The scaled quantities are
+\[
+   g_R=\max\{\kappa,\kappa_B-\eta R^4\},\qquad
+   \delta_R=g_R-g_{2R}/16\ \ge\ 15\kappa/16 .
+\]
+Along joint sequences $\eta R^4\to\lambda\ge0$ this gives every
+limiting value in $[\kappa,\kappa_B]$ for $g_R$.
+For fixed $\eta>0$ the large-$R$ value is always $\kappa$.
+
+\section{Local versus full spectral conclusions}
+
+Return to the first example $Z=A$. For $0<q<1$ let $r_q(t,R)$
+be the smallest number of states
+carrying normalized weight at least $q$ at time $t$. Then
+\begin{equation}\label{eq:rank}
+       \log r_q(t,R)\sim 2\kappa R/t\qquad (t/R\to0).
+\end{equation}
+Indeed the exponential tilt estimate of Section~4 applies with
+$M=\kappa R/t$, $E_*=M/t$. For any fixed $0<\epsilon<1$, a band
+$|E_i-E_*|\le\epsilon E_*$ has probability $1-o(1)$.
+Each state in that band has probability between
+$e^{-Y_R(t)-(1+\epsilon)M}$ and $e^{-Y_R(t)-(1-\epsilon)M}$.
+The band itself is admissible eventually, whereas any admissible
+set includes probability at least $q-o(1)$ from that band.
+Consequently
+\[
+ (q-o(1))e^{Y_R(t)+(1-\epsilon)M}\le r_q(t,R)
+                   \le e^{Y_R(t)+(1+\epsilon)M}.
+\]
+Use $Y_R(t)\sim M$ and then let $\epsilon$ decrease to zero.
+In particular the rank needed at time $c\log R$ grows faster
+than any power of $R$, even with $q$ held small.
+
+For any fixed $c>0$,
+\[
+  Y_R(c\log R)\sim\frac{\kappa R}{c\log R}=o(R).
+\]
+In particular $Y_R(c\log R)=R^{1+o(1)}$, outside the
+$b<1$ hypothesis of \cite[Theorem 1.1]{information}.
+The more general local test in \cite[Theorem 4.1]{information}
+can use this numerical rate. Indeed, on the scales of that
+test take $2ak\sim c\log R$ and $l_1=l_2=k$. Then both spatial
+bounds hold since $Y_R(2ak)=o(R)$, while
+\[
+ \frac{Y_R(2ak)-Y_R(R)}{R^3/(1+ak)^2}
+      =O((\log R)/R^2)
+      \le \exp\big(-(2/c-o(1))2ak\big).
+\]
+That theorem requires the Wilson slab laws and reconstruction
+hypotheses to infer a gap for local fields. The separate kernels
+constructed here do not supply those hypotheses. This distinction
+prevents interpreting a local estimate as a gap for all transfer
+states. The example also has a nonsummable positive pressure drop
+on dyadic scales, in agreement with \cite{logtest}.
+
+The script \path{checks/modular/check_modular.py} encloses selected
+values of the inversion identity, checks integer multiplicities by
+two expansions, bounds the exact rank for half the Gibbs weight at
+four times and tests the pressure, counting and periodic kernel formulas.
+The infinite-volume conclusions above use the analytic argument.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{onebox} \emph{One spatial cube suffices for a finite-rank
+gap test}, companion draft, \path{papers/onebox.pdf}.
+\bibitem{covers} \emph{Comparing periodic cubes at the same
+bare coupling}, companion draft, \path{papers/covers.pdf}.
+\bibitem{logtest} \emph{An inverse logarithm test for the vacuum
+energy}, companion draft, \path{papers/logtest.pdf}.
+\bibitem{information} \emph{Information between two cuts and a slab
+at logarithmic distance}, companion draft,\newline
+\path{papers/information.pdf}.
+\end{thebibliography}
+\end{document}

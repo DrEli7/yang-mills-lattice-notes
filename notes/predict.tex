@@ -1,0 +1,609 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\topT}{\mathsf T}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Predicting signs and testing the energy spectrum}{Predictable sign estimates}
+
+\begin{abstract}
+We give a conditional gap test for a periodic Wilson lattice
+using a list of noisy binary readings. Revealing one sign changes the
+predictions of the others. We modify these changes using only the past
+and bound the loss by a spectral tail of a random matrix. This permits
+extensive entropy loss within the list. The other input is a bound on
+information about a distant cut or a reflected list. For a complete cut
+we bound the conditional information by a difference of log thermal
+traces with coefficient one. This coefficient and its analogue
+for two slabs are sharp for positive transfer matrices. The required large-distance bounds and continuum
+hypotheses remain open here for Yang--Mills theory.
+\end{abstract}
+
+\section{Prediction on a finite list}
+
+Let $S=(S_1,\ldots,S_n)^\topT$ be signs with some initial data $W$,
+possibly constant. Let $Z$ be other data. Use standard Borel spaces
+and natural logarithms. Write $\calF_j=\sigma(W,S_1,\ldots,S_j)$,
+with $\calF_0=\sigma(W)$. Assume
+\[
+  m_j=\E[S_j\mid\calF_{j-1}],\qquad |m_j|\le 1/2,\qquad
+  r_j=S_j-m_j,\qquad d_j=1-m_j^2 .
+\]
+Thus $d_j\ge 3/4$. A column indexed by $j$ is called predictable
+if it is $\calF_{j-1}$-measurable. For a square integrable vector $X$
+measurable with respect to $\calF_n$, form the predictable columns
+\[
+  v_j(X)=\tfrac12\big(\E[X\mid\calF_{j-1},S_j=1]
+                    -\E[X\mid\calF_{j-1},S_j=-1]\big).
+\]
+Both signs have positive probability at every step. The conditional
+expectation after the next sign is affine in that sign. Subtracting
+its conditional mean and summing gives
+\begin{equation}\label{eq:Doob}
+  X-\E[X\mid W]=\sum_{j=1}^n v_j(X)r_j,\qquad
+  \E\norm{\textstyle\sum_j u_jr_j}^2
+                   =\sum_j \E\big[d_j\norm{u_j}^2\big]
+\end{equation}
+for any square integrable predictable columns $u_j$ in the second
+identity. The latter follows by conditioning each cross term on the
+past of its later index. Norms of finite real vectors are Euclidean.
+
+Put $v_j=v_j(S)$ and $V=[v_1,\ldots,v_n]$. This matrix is lower
+triangular with unit diagonal. Define
+\[
+  \Gamma_j=\sum_{l\le j}v_lv_l^\topT,\quad \Gamma_0=0,\quad \Gamma=VV^\topT,
+  \qquad e_K=\frac1n\E\tr\big[\Gamma^2(K\Id+\Gamma)^{-1}\big],\quad K>0.
+\]
+By \eqref{eq:Doob}, $\E\tr \Gamma\le4n/3$. In $e_K$ each eigenvalue
+$\lambda$ contributes $\lambda^2/(K+\lambda)$ before averaging.
+This lies between $\lambda/2$ and $\lambda$ for $\lambda\ge K$.
+
+\begin{theorem}\label{th:clip}
+For each $K>0$ there are predictable $u_j\in\R^n$, determined by the
+law of $(W,S)$, such that $U=[u_1,\ldots,u_n]$ and $g=\sum_j u_jr_j$
+satisfy
+\begin{align}
+ UU^\topT &\le K\Id,\qquad \E\norm g^2\le n,
+                  \label{eq:bound}\\
+ \frac1n\E\norm{S-g}^2
+    &\le e_K+\frac1n\E\norm{\E[S\mid W]}^2,\label{eq:loss}\\
+ \E\norm{\E[g\mid Z]}^2&\le 2K I(S;Z\mid W).\label{eq:proj}
+\end{align}
+The last estimate holds simultaneously for all choices of $Z$.
+\end{theorem}
+
+\begin{proof}
+Take
+\[
+ P_j=(\Id+\Gamma_j/K)^{-1},\qquad
+ u_j=\frac{P_{j-1}v_j}{(1+v_j^\topT P_{j-1}v_j/K)^{1/2}} .
+\]
+All inputs use the past. The modified columns can have nonzero
+entries above the diagonal. Multiplying out the rank-one inverse
+formula gives $u_ju_j^\topT=K(P_{j-1}-P_j)$, hence
+\[
+ UU^\topT=K(\Id-P_n)=K\Gamma(K\Id+\Gamma)^{-1}.
+\]
+The matrix taking $v_j$ to $u_j$ is a positive contraction even
+when the denominator depends on $v_j$. Thus $\norm{u_j}\le\norm{v_j}$
+and $\norm{v_j-u_j}^2\le\norm{v_j}^2-\norm{u_j}^2$ by the scalar
+inequality $(1-x)^2\le 1-x^2$ on $[0,1]$. Pathwise,
+\[
+ \sum_j\norm{v_j-u_j}^2\le \tr \Gamma-\tr(UU^\topT)
+                        =\tr\big[\Gamma^2(K\Id+\Gamma)^{-1}\big].
+\]
+Apply \eqref{eq:Doob}, using $d_j\le1$ for the error. The conditional
+mean $\E[S\mid W]$ is orthogonal to every predictable sum in
+\eqref{eq:Doob}. This proves \eqref{eq:bound} and \eqref{eq:loss}.
+
+For $w_j=\E[r_j\mid\calF_{j-1},Z]$ and the column $w=(w_j)_j$,
+predictability gives $\E[g\mid Z]=\E[Uw\mid Z]$. The binary
+relative entropy between probabilities $p,q$ is at least
+$2(p-q)^2$, by its second derivative in $p$ and continuity at the
+endpoints. Apply this to the probability of the next positive sign
+given the past, with and without $Z$. Since the mean difference is
+twice the probability difference,
+\[
+    \E\norm w^2\le 2\sum_j I(S_j;Z\mid\calF_{j-1})
+                         =2I(S;Z\mid W).
+\]
+Conditional Jensen and the pathwise matrix bound prove
+\eqref{eq:proj}.
+\end{proof}
+
+\section{What the spectral tail measures}
+
+Take a family indexed by $R\to\infty$. All matrix inequalities below
+hold almost surely for each member. A deterministic upper bound
+$R^{\kappa+o(1)}$ can vary with the member.
+
+\begin{proposition}\label{prop:equivalence}
+Fix $\kappa\ge0$. The following are equivalent.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item For some $K=R^{\kappa+o(1)}$ one has $e_K=o(1)$.
+\item There are square integrable predictable columns with
+$UU^\topT\le L\Id$ for some $L=R^{\kappa+o(1)}$, for which
+\[
+    \frac1n\E\norm{S-\E[S\mid W]-\textstyle\sum_j u_jr_j}^2=o(1).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The first implication was proved above. In the reverse direction,
+\eqref{eq:Doob} and $d_j\ge3/4$ give
+$\E\norm{V-U}_{\mathrm F}^2=o(n)$ in Frobenius norm.
+Let $Q$ be the spectral projection of $\Gamma$ onto $(4L,\infty)$.
+Then
+\[
+ \norm{QU}_{\mathrm F}^2\le L\tr Q\le\tfrac14\tr(Q\Gamma)
+                              =\tfrac14\norm{QV}_{\mathrm F}^2.
+\]
+Consequently $\tr(Q\Gamma)\le4\norm{V-U}_{\mathrm F}^2$. The remaining
+eigenvalues contribute at most $(4L/K)\tr \Gamma$ to the unaveraged
+tail. Take $K=L\log R$ and use $\E\tr \Gamma\le4n/3$.
+\end{proof}
+
+\subsection{Two ways to check the tail}
+
+For $C_j=\cov(S\mid\calF_{j-1})$, conditioning the orthogonality
+calculation on $\calF_{j-1}$ gives
+\[
+ C_j=\E\!\left[\sum_{l\ge j} d_l v_lv_l^\topT
+                                   \,\middle|\,\calF_{j-1}\right],
+ \qquad C_j\mathbf e_j=d_jv_j ,
+\]
+where $\mathbf e_j$ is a coordinate vector. The second identity
+also follows directly from binary regression. Summing the squares
+of all inner products of columns, using symmetry, yields
+\begin{equation}\label{eq:cov}
+ \E\tr \Gamma^2
+ \le 2\sum_j\E\!\left[v_j^\topT
+                 \left(\sum_{l\ge j}v_lv_l^\topT\right)v_j\right]
+ \le \frac83\sum_j \E[v_j^\topT C_j v_j].
+\end{equation}
+In particular if $C_j\le L\Id$ at every prefix, then
+$e_K\le 32L/(9K)$. A bound $L=R^{\kappa+o(1)}$ suffices by
+taking $K=L\log R$. The average on the right of \eqref{eq:cov}
+can also be used directly.
+
+For a different sufficient condition, let $\mathsf H$ be Shannon
+entropy. The binary inequality used in Theorem~\ref{th:clip} gives
+\[
+ \sum_j \E m_j^2\le 2\big(n\log 2-\mathsf H(S\mid W)\big).
+\]
+If the right side is $o(n)$ then
+$\E\norm{\E[S\mid W]}^2=o(n)$ by contraction. In
+Proposition~\ref{prop:equivalence} use $U=\Id$, since
+$S-\sum_j\mathbf e_jr_j=(m_j)_j$. Thus $\kappa=0$ suffices.
+For constant $W$ this includes the marginal entropy test of
+\cite[Section 4]{gridfields}. If its coin means are allowed up
+to one in modulus, first multiply each sign by an independent
+sign of mean $1/2$. This channel mixes permutations, so the marginal entropy cannot
+decrease. Data processing preserves the upper bounds on mutual
+information.
+Equivalently one doubles the observation normalization below.
+
+\subsection{Strictness for a prescribed list}
+
+For even $n$, use independent pairs. In each pair draw a fair
+hidden sign $J$ and, given $J$, draw two independent signs each
+with mean $J/2$. Take $W$ constant. The correlation is $1/4$.
+In pair order $V$ consists of diagonal blocks
+$\left(\begin{smallmatrix}1&0\\1/4&1\end{smallmatrix}\right)$
+so $\norm V_{\rm op}\le5/4$. Yet the entropy deficit is
+$\tfrac n2(\log 2-\mathsf h(5/8))$, with $\mathsf h$ binary
+entropy. Hence the tail hypothesis can hold with extensive
+entropy loss on the same list. This comparison makes no claim
+about a change of sampling positions.
+
+Conversely if all $n$ signs share one hidden $J$, the first
+column of $V$ has squared norm $1+(n-1)/16$. For $K=o(n)$ this
+one direction prevents $e_K$ from tending to zero. Indeed
+$I(S;J)\le\log 2$ while $\E\norm{\E[S\mid J]}^2=n/4$.
+Small information by itself cannot give the desired prediction
+estimate in this class of binary laws.
+
+\subsection{Why predictability matters}
+
+The matrix norm alone cannot control the information cost.
+Take independent fair signs, $W$ constant and $Z=S_1$. Set
+$u_j=S_1 S_j\mathbf e_j$, so $UU^\topT=\Id$ on every path.
+Then $\sum_j u_j r_j$ equals $S_1$ in every component.
+Its projection onto $Z$ has expected squared norm $n$ while
+$2I(S;Z)=2\log 2$. For $j>1$ the column uses the current
+sign before taking its increment. This is why the update in
+Theorem~\ref{th:clip} uses the columns available so far.
+
+\newpage
+\section{A conditional information bound on a circle}
+
+We prove a sharper coefficient for the conditional cut estimate
+in \cite[Section 2]{information}. Write $T$ for a symmetric
+transfer operator normalized to have operator norm one, with
+nonnegative spectrum and strictly positive integral kernels for
+the positive integer powers used below. We use a finite matrix with counting measure or continuous Wilson
+kernels on a compact space with Haar probability. Set
+\[
+ z(v)=\Tr T^v,\qquad Y(v)=\log z(v),\qquad
+ \Delta(v)=Y(v)-Y(M).
+\]
+Here $M$ is an even period in steps. The layer law on the circle
+has density proportional to the cyclic product of transfer kernels.
+Extra slab variables can be sampled conditionally independently
+on each interval given the endpoint layers, as for Wilson links.
+All powers inside kernel arguments are operator powers.
+
+Let $2\le k\le M/6$, let $B$ be the pair of layers at $0,M/2$,
+and let $X$ be the full slab $[k,M/2-k]$, including the two ends.
+Write $W$ for its last layer and $t=M/2-2k$ for its width.
+Denote the marginal density on one layer by $p$ and the density
+on layers at distance $s$ by $P_s$. Explicitly,
+\[
+ p(u)=T^M(u,u)/z(M),\qquad
+ P_s(u,v)=T^s(u,v)T^{M-s}(v,u)/z(M).
+\]
+Use the auxiliary probability density
+$Q_k(u,v)=T^k(u,v)^2/z(2k)$, with pointwise square.
+
+\begin{proposition}\label{prop:cut}
+For relative entropy $\KL$ one has
+\begin{equation}\label{eq:sharp}
+ I(X;B\mid W)\le \Delta(2k)-\KL(P_k\Vert Q_k)\le\Delta(2k).
+\end{equation}
+The bound $I(X;B\mid W)\le\Delta(2k)$ is sharp in its coefficient
+over positive transfer matrices in this setting.
+\end{proposition}
+\begin{proof}
+For $1\le s<M$ define
+\[
+ L_s=\int P_s(u,v)
+ \log\frac{T^s(u,v)}{z(M)\sqrt{p(u)p(v)}}\,\dd u\,\dd v .
+\]
+First, $L_s\ge0$. Indeed the expectation under $P_s$ of the
+reciprocal of the ratio inside the logarithm is
+$\ip{\sqrt p}{T^{M-s}\sqrt p}\le1$. Apply Jensen.
+In fact $L_s$ is nonincreasing. For three successive layers
+$u,v,w$ with gaps $s,r,M-s-r$ all positive, write
+\[
+ L_s-L_{s+r}=-\E\log
+ \frac{T^{s+r}(u,w)\sqrt{p(v)}}{T^s(u,v)\sqrt{p(w)}} .
+\]
+Under their joint density
+$T^s(u,v)T^r(v,w)T^{M-s-r}(w,u)/z(M)$, the expectation
+of this last ratio is $\ip{\sqrt p}{T^r\sqrt p}\le1$.
+To see this, cancel $T^s$ and integrate out $u$ to get
+$T^M(w,w)$. Jensen proves the monotonicity.
+
+Let $y$ be the layer at zero and $x$ the layer at $k$.
+Given $x,W$, the slab interior adds no information about $B$.
+Given $y,W$, the layer at $M/2$ adds no information about $x$.
+Thus $I(X;B\mid W)=I(x;y\mid W)$. Dividing the three-layer
+density by the appropriate conditional marginals gives
+\begin{align*}
+ I(x;y\mid W)
+ &=\E\log
+ \frac{T^k(y,x)\,T^M(W,W)}
+      {T^{k+t}(y,W)\,T^{M-t}(W,x)}\\
+ &=L_k-L_{k+t}-L_{M-t}.
+\end{align*}
+Since $t\ge k$, this is at most $L_k-L_{M-k}$.
+Finally $P_{M-k}=P_k$ and
+\[
+ L_k-L_{M-k}
+   =\int P_k(u,v)\log\frac{T^k(u,v)}{T^{M-k}(u,v)}
+                                      \,\dd u\,\dd v
+   =\Delta(2k)-\KL(P_k\Vert Q_k).
+\]
+
+For sharpness, take a fixed number $q\ge2$ of states and the
+orthogonal projection $J$ onto the constants. For integers
+$j\ge2$ put
+\[
+ T_j=J+(1-j^{-2})(\Id-J),\qquad k=j,\qquad M=2j^3 .
+\]
+All entries and eigenvalues are positive. Then $T_j^k\to\Id$,
+whereas $T_j^t$, $T_j^{M-k-t}$ and $T_j^M$ tend to $J$.
+The limiting $y$ is uniform, $x=y$, and $W$ is independently
+uniform. By finite entropy continuity $I(x;y\mid W)\to\log q$,
+and $\Delta(2k)\to\log q$ as well.
+\end{proof}
+
+\begin{corollary}\label{cor:slabs}
+Let $X_1,X_2$ be two slabs whose widths and two gaps are all
+at least $l\ge2$. Then
+\begin{align}
+  Y(M)\le I(X_1;X_2)
+   &\le Y(M)+2\big[\Delta(2l)-\KL(P_l\Vert Q_l)\big]
+                         \label{eq:uncut}\\
+   &\le 2Y(2l)-Y(M).\nonumber
+\end{align}
+In particular $I(X;B)\le 2Y(2k)-Y(M)$ in
+Proposition~\ref{prop:cut}. The coefficient two in front
+of $Y(2l)$ cannot be decreased uniformly.
+\end{corollary}
+\begin{proof}
+The ends suffice by conditional independence. Write $r,s$ for
+the widths and $m,n$ for the gaps. In the ratio of the joint
+density of the four ends to the product of the two pair densities,
+the kernels for $r,s$ cancel. The two bridges of widths $m,n$
+remain in the numerator and those of widths $M-r,M-s$ are in
+the denominator. Taking logarithms and averaging gives
+\[
+ I(X_1;X_2)=Y(M)+L_m+L_n-L_{M-r}-L_{M-s}.
+\]
+Since $m\le M-r$ and $n\le M-s$, the lower bound follows from
+monotonicity. The four indices of $L$ lie in $[l,M-l]$, proving
+the upper bound. Take the other half of the circle as $X_2$
+and $X_1=X$ to treat $B$. For the matrices in
+Proposition~\ref{prop:cut}, this choice gives two independent
+uniform pairs of identical states in the limit. Hence
+$I(X;B)\to2\log q$ while $Y(2k)\to\log q$ and $Y(M)\to0$.
+\end{proof}
+
+\section{From binary readings to a local spectrum}
+
+\subsection{Geometry and reconstruction inputs}
+
+We specify the application to ordinary periodic Wilson cubes.
+The mesh $a$ first tends to zero at each fixed physical side $R=aM$,
+then $R$ tends to infinity along a chosen sequence. Use the transfer
+in Section~3 in time, with all spatial sizes $M$. Let $\calT_l$
+denote time translation by $l$ steps, $\Theta$ time reflection
+at zero with conjugation and $\tau=\calT_h$ where $d=ah>0$ is fixed
+in physical units. Take $h$ an even integer. Use real positive-time
+readings with a complex linear span. For a reading $D$ in the slab
+$[0,w]$ write
+\[
+ C_D(l)=\E[(\Theta D)\calT_l D],\qquad 0\le l\le M-2w .
+\]
+Here $l$ counts lattice steps, including in $C_D(sh)$ for
+integer $s\ge0$.
+
+We recall the finite transfer facts being used.
+The two halves given $B$ are independent reflected copies, so
+$C_D(2k)=\norm{\E[\calT_kD\mid B]}_2^2$ for $k+w\le M/2$.
+A marked slab has kernel $X_D$ obtained by integrating its interior
+with the insertion. Reflection gives the adjoint and gluing gives
+\[
+ C_D(l)=\frac1{z(M)}
+     \sum_{i,j}|(X_D)_{ij}|^2
+                      \rho_i^{\,l}\rho_j^{\,M-2w-l}
+\]
+in an eigenbasis of $T$ with eigenvalues $\rho_i$, using $0^0=1$.
+The formula follows by expanding
+$\Tr(X_D^*T^l X_D T^{M-2w-l})$.
+We can take $w\ge1$ so the marked kernels are square integrable
+for readings bounded at finite cutoff. In particular the pairings
+are nonnegative, bounded by $\norm D_2^2$ by Cauchy--Schwarz,
+and satisfy log convexity by H\"older, also at zeros.
+Any finite average obeys the same interpolation inequality.
+
+Use the time-difference version of the assumptions in
+\cite[Section 4]{gridfields}. For each word $F$ let $A=(1-\tau)F$
+and suppose for every fixed integer $s\ge0$ that in the ordered limits
+\begin{equation}\label{eq:phase}
+ C_A(sh)\longrightarrow
+ L_A(s)=\int \ip{v_\sigma}{e^{-sdH_\sigma}v_\sigma}
+                         \,\dd\nu(\sigma),\qquad
+ v_\sigma=(1-e^{-dH_\sigma})[F]_\sigma .
+\end{equation}
+The self-adjoint $H_\sigma$ are nonnegative. The probability
+$\nu$ has full support on the phase space, the integrands are
+continuous with finite integrals, and the words span a dense
+subspace in each phase. Suppose $A_p=(1-\tau)F_p$ where, at each
+fixed $p$, the $F_p$ are uniformly bounded readings in fixed
+positive-time physical boxes on the selected cutoffs. Require
+\begin{equation}\label{eq:replace}
+ \lim_{p\to\infty}\calL_p^+ |C_{A_p}(sh)-C_A(sh)|=0
+                         \qquad(s\ge0\text{ fixed}),
+\end{equation}
+where $\calL_p^+$ is the ordered upper limit on the selections
+below. No common bound in $p$ is imposed.
+
+\subsection{The two tests}
+
+Fix $F,p$ and choose $N_p\ge1$ with $|A_p|\le N_p/2$.
+Take $n=R^{3+o(1)}$ spatial translates $D_i$ of $A_p/N_p$,
+in a deterministic order. For some $c>0$ take
+$2ak=(c+o(1))\log R$. Place the translates an additional
+$k$ steps into positive time, so they lie in $X$ for large $R$.
+Given the links, sample independent signs $S_i$ with means
+$\calT_k D_i$ and, for the mirror test, independently sample
+the reflected list $S'_i$ with means $\Theta\calT_k D_i$.
+All signs are marginally fair by translation invariance.
+
+For initial data use either the last layer $W$ of $X$ or constant
+data. We use the symbol $W$ for either choice from now on.
+Write $W'$ for its reflection. Use the prediction matrix of
+Section~1 computed with these initial data. Conditional means
+of individual signs given the initial data and past signs are
+bounded in modulus by $1/2$ by averaging over the links.
+
+\begin{theorem}\label{th:spectrum}
+Under \eqref{eq:phase}--\eqref{eq:replace} suppose, for every
+word and fixed $p$, that on arbitrarily fine cutoffs at every
+sufficiently large selected period one has
+\[
+ K=R^{\kappa+o(1)},\qquad e_K=o(1),\qquad
+ I(S;Z\mid W)\le R^{b+o(1)},\qquad
+        \kappa,b\ge0,\quad b+\kappa<3.
+\]
+The constants $c,\kappa,b$ are common. All asymptotic bounds on
+the selections hold as $R\to\infty$ uniformly over the chosen
+cutoffs at that period. Lists and selections may depend on $F,p$.
+Then in every phase
+\[
+ \spec H_\sigma\subseteq\{0\}\cup[\mu,\infty),\qquad
+ \mu=
+ \begin{cases}
+   (3-b-\kappa)/c     & Z=B,\\
+   (3-b-\kappa)/(2c)  & Z=(S',W').
+ \end{cases}
+\]
+For the complete cut $Z=B$ it suffices to bound $\Delta(2k)$
+by $R^{b+o(1)}$ when using the last layer, or $Y(2k)$ by
+$R^{b+o(1)}$ for constant data, retaining the respective tail
+hypothesis in both cases.
+\end{theorem}
+
+\begin{proof}
+The alternative thermal inputs follow from \eqref{eq:sharp}
+and \eqref{eq:uncut} by data processing. Indeed $S$ is sampled
+from $X$ with independent coins, and $W$ is a function of $X$.
+
+\paragraph{The initial data.}
+We first show
+\begin{equation}\label{eq:remote}
+   \frac1n\E\norm{\E[S\mid W]}^2=o(1).
+\end{equation}
+This is immediate for constant data. Otherwise put two opposite
+time cuts at $k-m$ and $k-m+M/2$, modulo $M$, where
+$m=\lfloor M/4\rfloor$. The observations are in the intervening
+half and $W$ is in the opposite half for large $R$. Here $k/M\to0$. Write $D_i=(1-\tau)D$ where $D$ is the corresponding translate
+of $F_p/N_p$ supported in $[0,w]$ with $aw=O_p(1)$.
+By conditional independence across these cuts, projecting the
+translated difference on $W$ costs at most its projection on both
+cuts in $L^2$ norm. By reflection and translation, the square
+of the latter is
+\[
+ C_D(2m)-2 C_D(2m+h)+C_D(2m+2h).
+\]
+In each positive exponential term in the transfer formula the
+second difference is the larger endpoint value of the three
+terms times $(1-e^{-hu})^2$, where
+$u=|\log(\rho_i/\rho_j)|$. This larger value is bounded by
+the sum of the two values at $0,M-2w$ multiplied by
+$e^{-2\ell u}$ with
+$\ell=\min(m,M/2-m-h-w)$. Zero eigenvalues contribute zero
+in the interior. Since
+$(1-e^{-hu})^2e^{-2\ell u}\le h^2/(e\ell)^2$ and
+$\ell/M\to 1/4$, the display is $O_p(R^{-2})$ uniformly in $i$,
+as in \cite[Section 3]{information}. This proves \eqref{eq:remote}.
+
+\paragraph{The long delay.}
+Use the columns in Theorem~\ref{th:clip}. Integrate the sampling
+coins of the resulting $g_i$ given all the links, then translate
+back by $k$ steps to obtain $G_i$. These are deterministic
+readings in $[0,t]$, $t=M/2-2k$. They can depend on the full
+spatial layer at $t$. They are bounded at each finite cutoff
+since $\norm{u_j}\le\norm{v_j}\le\sqrt n$ and $|r_j|\le2$.
+Conditional expectation is contractive, so
+\begin{equation}\label{eq:avg}
+ \frac1n\sum_i\norm{G_i}_2^2\le1,\qquad
+ \epsilon^2:=\frac1n\sum_i\norm{G_i-D_i}_2^2
+              \le e_K+\frac1n\E\norm{\E[S\mid W]}^2=o(1).
+\end{equation}
+Let $\overline C(l)=n^{-1}\sum_i C_{G_i}(l)$.
+For $Z=B$, reflection and conditioning on the cuts give
+\[
+   \overline C(2k)=\frac1n\E\norm{\E[g\mid B]}^2
+                      \le 2K I(S;B\mid W)/n .
+\]
+For the other test take $g'$ defined by the same functions of
+$(S',W')$. Its law agrees with that of $g$ by reflection.
+Given the links the two sets of coins are independent, and the
+corresponding conditional averages are reflected copies. Thus
+\[
+   \overline C(2k)=\frac1n\E\ip{g}{g'}
+        \le \left(2K I(S;S',W'\mid W)/n\right)^{1/2}.
+\]
+Here the last inequality projects the first vector onto the
+data $(S',W')$ before using Cauchy--Schwarz. In both tests
+$\overline C(2k)\le\exp(-2ak(\mu-o(1)))$.
+
+\paragraph{Short delays and the approximation limit.}
+For each fixed $s\ge1$ and large $R$, interpolate at $sh$ between
+$0$ and $2k$. By \eqref{eq:avg}, $\overline C(0)\le1$. Hence
+\[
+    \overline C(sh)\le \exp(-sd(\mu-o(1))),\qquad
+    \big|\overline C(sh)-C_{A_p}(sh)/N_p^2\big|\le 2\epsilon .
+\]
+The second inequality expands the difference of pairings, uses
+Cauchy--Schwarz in the joint average over links and indices,
+and removes spatial translations. Only the fixed delay needs
+this error bound. We obtain
+$\calL_p^+ C_{A_p}(sh)\le N_p^2 e^{-sd\mu}$.
+
+For any fixed integers $0<s<S_*$, another log convexity
+interpolation for $A_p$ gives
+\[
+ \calL_p^+ C_{A_p}(sh)\le
+ (\calL_p^+ C_{A_p}(0))^{1-s/S_*}
+                  N_p^{2s/S_*}e^{-sd\mu}.
+\]
+First let $S_*\to\infty$ at fixed $p$. Then let $p\to\infty$
+using \eqref{eq:replace}. This gives
+$L_A(s)\le L_A(0)e^{-sd\mu}$ with no approximation prefactor.
+
+\paragraph{Passage to each phase.}
+For any $e^{-d\mu}<\eta<1$ and any continuous
+$0\le f\le1$ supported in $[\eta,1]$, the spectral reading
+$\ip{v_\sigma}{f(e^{-dH_\sigma})v_\sigma}$ is continuous in
+$\sigma$. Polynomial approximation is locally uniform for these
+readings because $\norm{v_\sigma}^2$ is continuous. The reading
+is nonnegative and its integral is at most $\eta^{-s}L_A(s)$,
+which tends to zero. Full support forces the reading to vanish
+in every phase. Varying $\eta,f$ excludes energies below $\mu$
+on each $v_\sigma$. The closed span of these vectors is the
+orthogonal complement of $\ker H_\sigma$, by density of the
+words and the kernel of $1-e^{-dH_\sigma}$. This proves the claim.
+\end{proof}
+
+\subsection{A bound before taking limits}
+
+For fixed parameters the proof gives an explicit estimate in
+terms of the chosen sign law. Define
+\[
+ q_K=\frac{2K}{n}I(S;Z\mid W),\quad
+ \delta_K=e_K+\frac1n\E\norm{\E[S\mid W]}^2,\qquad
+ \omega=\begin{cases}
+    1 & Z=B,\\
+    1/2 & Z=(S',W').
+ \end{cases}
+\]
+If $2\le k\le M/6$ and all $D_i$ are supported in the slab
+$[0,M/2-2k]$, then for each integer $1\le l\le2k$
+\[
+ \frac{C_{A_p}(l)}{N_p^2}
+       \le \min(1,q_K)^{\omega l/(2k)}+2\sqrt{\delta_K}.
+\]
+Indeed $\overline C(2k)\le\min(1,q_K)^\omega$ and
+$\epsilon^2\le\delta_K$ in \eqref{eq:avg}. The bound permits
+choosing $K$ separately on each fixed law. It also exhibits
+why the error in the prediction estimate only needs to tend
+to zero when testing a fixed delay.
+
+The hypotheses on the sign law depend on the ordering and the
+choice of $W$. In particular a bound on the marginal prediction
+matrix need not be available for the conditional test. Neither
+the required matrix tails nor the infrared information estimates
+are established here for the Wilson continuum trajectory.
+The checks in \path{checks/predict/check_predict.py} exercise
+finite sign laws, the role of predictability and the circular
+transfer identities. An example with two coupled spins on each
+layer compares the bound above to the directly computed trace at
+every integer delay, with and without the remote layer.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{gridfields}
+\emph{Bounded grid approximations and an infrared test for local
+fields}, companion draft, \path{papers/gridfields.pdf}.
+\bibitem{information}
+\emph{Information between two cuts and a slab at logarithmic
+distance}, companion draft, \path{papers/information.pdf}.
+\end{thebibliography}
+\end{document}

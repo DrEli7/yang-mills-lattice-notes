@@ -1,0 +1,736 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\B}{\mathcal B}
+\newcommand{\K}{\mathcal K}
+\newcommand{\C}{\mathcal C}
+\newcommand{\V}{\mathcal V}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spzero}{\mathrm{zero}}
+\newcommand{\allp}{\mathrm{all}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Many Wilson levels at zero momentum on growing tori}{Zero momentum on growing tori}
+
+\begin{abstract}
+On a spatial cube of side $L$, at inverse coupling $\beta\ge C L^{12}$,
+we find at least $cL^{6d}(\log L)^s$ transfer levels in a window of
+lattice energies of width $C' L^3\beta^{-1/3}\log(2+\beta^{1/3}/L^3)$.
+Here $d$ is the group dimension and $s$ counts simple ideals of type
+$\mathfrak{su}(2)$. The count holds at zero spatial momentum in each
+electric character. The argument uses a uniform coordinate estimate
+near flat connections, a Gaussian bound on displacements at a translated
+time join, and the vacuum and finite trace estimates of two companion
+drafts. The lower estimate before vacuum normalization retains the
+fixed-volume leading coefficient with a modified logarithm. The
+couplings are far outside the expected regime for a continuum
+mass-gap estimate.
+\end{abstract}
+
+\section{Traces and counts}
+
+Let $G\subset U(D)$ be nontrivial, compact, connected and semisimple.
+Use the real inner product $\langle X,Y\rangle=D^{-1}\Re\Tr(X^*Y)$,
+its norm $|X|$, the associated group volume $\V_G$ and Haar probability.
+Let $d=\dim G$ and $s$ be
+as in the abstract. Use
+\[
+ v(u)=\tfrac12|u-I|^2,\qquad
+ w(u)=e^{-\beta v(u)},\qquad I_\beta=\int_G w(u)\,\dd u .
+\]
+Each plaquette has weight $w$ applied to its holonomy.
+All sides are integers at least three. Write
+\[
+ S=(\Z/L\Z)^3,\qquad V=L^3,\qquad N=nV,\qquad
+ g_*=1+n/V,\qquad W=\frac{\beta}{Ng_*^2} .
+\]
+Here $n$ is the time length. Constants may depend on the fixed
+matrix group. The estimates are in lattice units.
+
+On spatial link fields let $a(x)$ be the square root of the spatial
+weight and let $P$ average over vertex gauges. With the norm on
+arrays given by summing the squared component norms, put
+\[
+ B(x,y)= I_\beta^{-3V}a(x)a(y)e^{-\beta\norm{x-y}^2/2},
+ \qquad K=BP,\qquad \lambda=\norm K_\op=\norm B_\op,\qquad T=K/\lambda.
+\]
+Indeed $B$ is positive semidefinite by the Gaussian kernel and commutes
+with $P$. A nonnegative top eigenvector has nonzero gauge average.
+For a subgroup $A\le Z(G)$, use $U_b$ for the three electric seam
+shifts by $b\in A^3$, and $\tau_r$ for spatial translation by $r\in S$.
+The shifts multiply links on fixed coordinate seams by central elements.
+These transformations commute with $K$. On gauge-invariant vectors
+they commute with each other, since moving a seam is a vertex gauge.
+Use the projections
+\[
+ P_\chi=|A|^{-3}\sum_{b\in A^3}\overline{\chi(b)}U_b,\qquad
+ Q_{\spzero}=V^{-1}\sum_{r\in S}\tau_r,\qquad Q_{\allp}=I
+\]
+for a character $\chi$ of $A^3$ and spatial momentum zero or unrestricted.
+For $\sigma\in\{\spzero,\allp\}$ put
+$z^\sigma_\chi(n)=\Tr(Q_\sigma P_\chi T^n)$.
+Let $N^0_\chi(E)$ count the positive eigenvalues $\rho$ of $T$ in
+the joint zero-momentum and $\chi$ sector with $-\log\rho<E$.
+Count with multiplicity, including the vacuum when present.
+
+Write $\K=(2\pi/L)\{0,\ldots,L-1\}^3$ and define
+\begin{align*}
+ \omega_k&=2\operatorname{arsinh}\sqrt{\sum_i\sin^2(k_i/2)},&
+ \Lambda&=\exp\Big(-d\sum_{k\in\K}\omega_k\Big),\\
+ H_n(r)&=\prod_{0\ne k\in\K}|1-e^{-n\omega_k+i k\cdot r}|^{-2d},&
+ H_n^{\allp}&=H_n(0),\qquad H_n^{\spzero}=V^{-1}\sum_{r\in S}H_n(r).
+\end{align*}
+Both $H_n^\sigma$ are at least one. Indeed pairing $k$ and $-k$
+allows removal of the absolute values in the product, including
+self-inverse modes whose factors are positive. Expand in nonnegative
+powers of $e^{-n\omega_k+i k\cdot r}$. The spatial average keeps the
+terms of zero total momentum, including the constant.
+In addition $H_n^{\spzero}\ge H_n^{\allp}/V$ by positivity.
+
+Use $\nu=3d/2$ and
+\[
+ \C_G=\frac{|Z(G)|^4 M_\g}{\V_G(2\pi)^\nu},
+\]
+where $\g$ is the Lie algebra and $M_\g$ is the quartic integral
+coefficient in \cite[Section 2]{torons}, recalled in Section~\ref{sec:action}.
+
+\begin{theorem}\label{th:chart}
+Uniformly as $W\to\infty$,
+\begin{equation}\label{eq:main}
+ \frac{\Tr(Q_\sigma P_\chi K^n)}{\Lambda^n}
+ \ \ge\ (1-o(1))\frac{\C_G}{|A|^3}\,
+       \beta^{d/2}(\log W)^s (L/n)^\nu H_n^\sigma .
+\end{equation}
+In particular for $W\ge C_0$,
+\begin{equation}\label{eq:normalized}
+ z^\sigma_\chi(n)\ge
+    c\beta^{d/2}(\log W)^s (L/n)^\nu H_n^\sigma
+                       \exp(-C N\beta^{-1/3}) .
+\end{equation}
+For $\beta\ge C_1 N^3$ the last exponential can be absorbed into $c$.
+\end{theorem}
+
+The last two claims use the uniform vacuum estimate
+\begin{equation}\label{eq:vac}
+       |\log(\lambda/\Lambda)|\le C V\beta^{-1/3}
+\end{equation}
+of \cite[Theorem 1.1]{vacuum}. Indeed $g_*\le C N$ and
+$\beta\ge C_1N^3$ ensures $W\ge C_0$ for $C_1$ sufficiently large.
+The lower integral without an electric projection will be obtained
+independently of \eqref{eq:vac}. For nontrivial electric characters
+we use \eqref{eq:vac} to bound a discarded term.
+At fixed lattice sizes the coefficient in \eqref{eq:main} agrees
+with the asymptotic in \cite{torons,momentum}. We claim only a lower
+bound in growing volume.
+
+\begin{theorem}\label{th:count}
+If $n\ge2L$ and $\beta\ge C_1(nV)^3$, then
+\begin{equation}\label{eq:count}
+ N^0_\chi(C_2\log n/n)\ \ge\
+          c\beta^{d/2}(\log W)^s (L/n)^\nu .
+\end{equation}
+Consequently for $\beta\ge C_3 L^{12}$,
+\begin{equation}\label{eq:window}
+ N^0_\chi\left(C_4 V\beta^{-1/3}\log(2+\beta^{1/3}/V)\right)
+              \ \ge\ c L^{6d}(\log L)^s .
+\end{equation}
+\end{theorem}
+
+For example at $\beta=L^{12+\delta}$ with any fixed $\delta>0$,
+the last window has width $O_\delta(L^{-1-\delta/3}\log L)$.
+For a comparison at width $C/L^2$, take $n=\lceil L^2\log L\rceil$
+in \eqref{eq:count}. This gives
+\[
+   N^0_\chi(C/L^2)\ge c\beta^{d/2}(\log\beta)^s (L\log L)^{-\nu}
+            \qquad\text{for }\beta\ge C' L^{15}(\log L)^3 .
+\]
+Indeed $n\ge2L$, $g_*$ is bounded and $\log W\asymp\log\beta$
+in this range. The earlier estimate in \cite[Theorem 1.1]{growing}
+used $\beta\ge C(nV)^8$ and gave $c\beta^{d/2}(\log\beta)^s L^{-6d}$
+at this width for $\beta\ge C' L^{64}$, counting all spatial momenta
+in the trivial electric character.
+For the count here we also use the upper bound on $\Tr T^L$
+from \cite[Theorem 1.1]{recursion}. Neither theorem requires a
+hypothesis on the low spectrum.
+
+\section{Translated periods and a rooted chart}\label{sec:chart}
+
+For a translation $r$ choose integer representatives $|r_j|\le L/2$.
+Consider the quotient of $\Z^4$ by the periods $(n,-r)$ and
+$(0,L e_j)$, $1\le j\le3$. Use the convention for $\tau_r$ with
+time join $(n,x)\sim(0,x+r)$. Changing the convention replaces
+$r$ by $-r$, leaving $H_n(r)$ unchanged. Integration of the time links
+or temporal gauge fixing gives the ordinary partition function on
+this quotient divided by $I_\beta^{3N}$ as $\Tr(\tau_r K^n)$
+\cite[Section 2]{momentum}. Explicitly one can keep one vertex gauge
+average at the join by commutation and $P^2=P$. The $n$ factors of
+$B$ then supply the temporal plaquettes and exactly one spatial
+weight per slice. A gauge-invariant multiplier in the trace reads
+the spatial field of a specified slice.
+
+Let $d_0$ be the forward gradient and $d_1$ the curl on this quotient.
+The scalar Laplacian $\Delta=d_0^*d_0$ has eigenvalues
+\[
+ \mu_k+4\sin^2((2\pi j+k\cdot r)/(2n)),\qquad
+ \mu_k=4\sum_i\sin^2(k_i/2),\qquad 0\le j<n,\quad k\in\K .
+\]
+A prime omits the single zero eigenvalue and $\Delta^+$ denotes
+the inverse on the orthogonal complement of constants, extended by
+zero. The roots of unity product gives
+\begin{equation}\label{eq:det}
+  (\det{}'\Delta)^{-d}
+       = n^{-2d}\Lambda^n H_n(r).
+\end{equation}
+For $k\ne0$ the product over $j$ is
+$2(\cosh(n\omega_k)-\cos(k\cdot r))$. For $k=0$, after removal
+of the zero mode, it is $n^2$.
+
+The diagonal of $\Delta^+$ is constant. It satisfies
+\begin{equation}\label{eq:green}
+  (\Delta^+)_{xx}\le \frac1V\sum_{k\ne0}\mu_k^{-1}
+              +\frac1N\sum_{j=1}^{n-1}\frac1{4\sin^2(\pi j/n)}
+              \le C g_* .
+\end{equation}
+The first sum with its prefactor is bounded by grouping centered
+integer frequencies into shells of radius $m$, with $O(m^2)$
+points and reciprocals at most $CL^2/m^2$. The second term
+is $O(n/V)$ by summability of $j^{-2}$. For any vertex field
+$v$ vanishing at a fixed root, including matrix-valued fields,
+\begin{equation}\label{eq:root}
+        \norm v_\infty\le C\sqrt{g_*}\norm{d_0 v}.
+\end{equation}
+Apply Cauchy--Schwarz on the nonzero modes to $v(x)-\bar v$
+and subtract the value at the root.
+
+With Lie algebra coefficients split the full edge space orthogonally
+as gradients, constant arrays $Y$ and the remainder $\B$.
+Write $X=Y+b$ with $b\in\B$ and $|Y|^2=\sum_\alpha|Y_\alpha|^2$
+for the sum at a single site, hence $\norm X^2=N|Y|^2+\norm b^2$.
+On a nonconstant mode the gradient is multiplication by a nonzero
+four-vector and the curl is exterior multiplication by that vector.
+Thus $d_1^*d_1$ on $\B$ has the nonzero Laplacian eigenvalues
+each with multiplicity $3d$ relative to the scalar spectrum.
+
+\subsection{Injectivity and separated central holonomies}
+
+For $\zeta\in Z(G)^4$ let $z$ be a flat central field with the
+indicated period transports. Such a field can be made by fixing a
+lift of each vertex and writing the endpoint of each lifted edge
+as the chosen endpoint lift plus a period. Evaluate that period by
+the homomorphism taking each generator to its prescribed central
+element. The periods telescope, giving trivial plaquette factors.
+Consider the map from vertex gauges $h$ fixed to $I$ at the root and
+the above $X$ to
+\begin{equation}\label{eq:map}
+            U_{xy}=h_x z_{xy} e^{X_{xy}} h_y^{-1}.
+\end{equation}
+On $\sqrt{g_*}\norm X\le\eps$ with sufficiently small $\eps$ it is
+one-to-one, also across all the stated choices of $\zeta$.
+
+First, if a rooted gauge $h$ relates two representatives with
+different central labels, the link equations imply
+\[
+ \sum_{xy}|h_y-c_{xy}h_x|^2
+      \le 2(\norm X^2+\norm{X'}^2)
+\]
+for the ratio $c$ of the two central fields, up to inverting it.
+Use $|e^X-I|\le|X|$. Choose a period generator on which the
+ratio is nonidentity. A path around it of length $m\le n+3L$
+has a fixed positive lower bound on the sum of the chord errors
+by telescoping and finiteness of the center. The same holds for
+every translate of this path. Squaring by Cauchy--Schwarz and
+summing over all $N$ translates bounds the left side below by
+$c_1 N/m^2$, since each step in the path uses each edge in its
+direction once as the translate varies. But
+$N/(n+3L)^2\ge c_2/g_*$, which precludes overlap.
+
+For the same label, \eqref{eq:root} applied to $h-I$ shows that
+$h$ lies in a small chart. Write $h=e^v$. On one edge the equation
+$e^{X'_{xy}}=e^{v_x}e^{X_{xy}}e^{-v_y}$ gives
+\[
+ \norm{X'-X+d_0v}
+ \le C\big[(\norm v_\infty+\norm X_\infty)\norm{d_0v}
+                     +\norm X\,\norm v_\infty\big].
+\]
+Indeed, at $v_y=v_x$ the change is conjugation of $X_{xy}$.
+Vary $v_y$ to its final value using the derivative of the local
+logarithm, whose derivative in this variable at the origin is
+minus the identity. Projection onto gradients and \eqref{eq:root}
+give $\norm{d_0v}\le C\eps\norm{d_0v}$. Thus $h=I$ and $X'=X$.
+
+\subsection{Control of the volume element}
+
+Use Riemannian volume on the rooted group and Euclidean volume
+on the amplitudes $Y_\alpha$ and orthonormal coordinates of $b$.
+Let $J(X)$ be the Jacobian of \eqref{eq:map} to product Riemannian
+volume. We claim
+\begin{equation}\label{eq:jac}
+ J(0)=(\det{}'\Delta/N)^{d/2}N^{2d},\qquad
+ \left|\log\frac{J(X)}{J(0)}\right|\le Cg_*\norm X^2
+ \quad\text{if }\sqrt{g_*}\norm X\le\eps .
+\end{equation}
+At zero the differential is the rooted gradient up to sign
+and the identity on its orthogonal complement in edge coordinates.
+The squared gradient determinant per color is the Laplacian
+cofactor $\det{}'\Delta/N$ by the constant null vector.
+The $4d$ constant coordinates each acquire a factor $\sqrt N$.
+
+For the ratio, vary $h$ by right multiplication and translate
+the output isometrically. In orthonormal edge coordinates for
+the complement, the differential $A_X$ acts on $(v,u)$ with
+$v$ rooted, $u\perp\operatorname{im}d_0$, by
+\[
+ (A_X(v,u))_e
+     =v_x-\Ad(e^{X_e})v_y+
+          \int_0^1\Ad(e^{tX_e})u_e\,\dd t,\qquad e=(x,y).
+\]
+Given any edge increment $w$, $A_0^{-1}w=(v,u)$ has
+$\norm{d_0v},\norm u\le\norm w$ by orthogonality. The row
+operators $w\mapsto v_y$ and $w\mapsto u_e$ have norms at most
+$C\sqrt{g_*}$ and one, by \eqref{eq:root}. Their matrices are
+scalar in color. Put $E=(A_X-A_0)A_0^{-1}$. Its row at edge $e$
+has linear term
+\[
+                 w\mapsto\ad(X_e)(-v_y+u_e/2)
+\]
+and a remainder of operator norm at most $C\sqrt{g_*}|X_e|^2$.
+Each row takes values in fixed dimension $d$. Its linear term
+has a diagonal block of trace zero by skew symmetry of $\ad(X_e)$.
+Consequently
+\[
+         \norm E_{\hs}^2\le Cg_*\norm X^2,\qquad
+         |\Tr E|\le C\sqrt{g_*}\norm X^2 .
+\]
+Choose $\eps$ small enough for $\norm E_\op\le1/2$. The
+determinant of $I+E$ is positive, and the absolute error after
+the linear term in its log determinant is at most $C\norm E_{\hs}^2$
+by the power series. This proves \eqref{eq:jac} without paying for
+the dimension times a worst singular value.
+
+\section{The action in the chart}\label{sec:action}
+
+For large $W$ put $u=\log W$. In \eqref{eq:map} use
+\begin{equation}\label{eq:set}
+ |Y|\le\frac{1}{u\sqrt{Ng_*}},\qquad
+ \norm b^2\le\frac{uNg_*}{\beta},\qquad
+ \sum_e|b_e|^4\le\frac{uNg_*^2}{\beta^2}.
+\end{equation}
+Under the Gaussian law on $\B$ with density proportional to
+$e^{-\beta\norm{d_1 b}^2/2}$ the last two bounds hold together
+with probability $1-O(1/u)$. In fact each scalar component has
+variance at most $(\Delta^+)_{xx}/\beta$, by the transverse
+projection on each Fourier mode. Use \eqref{eq:green}, the
+Gaussian fourth moment and Markov's inequality. Throughout
+\eqref{eq:set},
+\[
+         \sqrt{g_*}\norm X\le u^{-1}+\sqrt{u/W}=o(1).
+\]
+In particular the charts do not overlap and their Jacobian
+ratios converge uniformly to one.
+
+Write $\mathcal S(Y,b)$ for the plaquette action in these
+coordinates, with $\beta$ omitted. It is independent of $h,z$.
+Use an overline for averaging independently over the two signs
+of $Y$ and the two signs of $b$. Define
+\[
+       P_4(Y)=\tfrac12\sum_{\alpha<\gamma}
+                            |[Y_\alpha,Y_\gamma]|^2 .
+\]
+Then
+\begin{equation}\label{eq:sym}
+  \overline{\mathcal S}(Y,b)
+  \le NP_4(Y)+\tfrac12\norm{d_1 b}^2+
+              C\left(|Y|^2\norm b^2+\sum_e|b_e|^4\right).
+\end{equation}
+For one face at $b=0$ the chord of the commutator is
+$|e^U e^V-e^V e^U|$ with $U,V$ the two constant components.
+Commuting first through one exponential, then through the other,
+writes the matrix difference as a double integral of left and
+right unitary multiples of $[U,V]$. Thus its norm is bounded by
+$|[U,V]|$ with coefficient one. For the correction, Taylor
+expand that face action in its four $b$ variables to order
+three. Averaging over the sign of $b$ leaves the quadratic term
+and an error at most $C\sum_{e\in\partial p}|b_e|^4$ beyond the
+constant term. Averaging over the sign of $Y$ changes the
+Hessian at $Y=0$ by at most $C|Y|^2$. Here all derivatives are
+bounded on a fixed chart and the Hessian term at zero is
+$\tfrac12|(d_1b)_p|^2$. Summing with bounded incidence proves
+\eqref{eq:sym}.
+
+The error multiplied by $\beta$ is $O(1/u+u/W)$ by
+\eqref{eq:set}. The domain and coordinate measure are invariant
+under both sign changes. After using the uniform lower bound
+on $J(X)$, Jensen's inequality permits replacing the exponential
+by $e^{-\beta\overline{\mathcal S}(Y,b)}$ in a lower bound.
+
+For the constant modes change variables to $Y'=(\beta N)^{1/4}Y$.
+Their new radius is $M=W^{1/4}/u$. The quartic integral satisfies
+\begin{equation}\label{eq:quartic}
+ \int_{|Y'|\le M}e^{-P_4(Y')}\,\dd Y'
+                   \ \ge\ (1-o(1))M_\g(\log W)^s .
+\end{equation}
+This follows from \cite[Lemma 2.1]{torons} with scale
+$M^4$ since $\log M^4\sim\log W$. To recall the coefficient,
+the metric splits orthogonally over the simple ideals.
+For each ideal other than $\mathfrak{su}(2)$ the factor in
+$M_\g$ is the integral over its full fourfold product, finite
+by that lemma. In an orthonormal orientation on a rank-one
+ideal write the bracket as $c\,X\times Y$. On the unit sphere
+in twelve variables the rank-one matrices form the product of
+the two- and three-spheres modulo simultaneous sign, with induced
+volume $4\pi^3$. The quadratic normal part of $P_4$ is
+$c^2|z|^2/2$ in six normal variables, as seen at the matrix
+with only its first entry equal to one. At radius $r$, integrating
+over a tube with normal coordinates scaled by $r^{-2}$ gives
+an angular lower bound
+$(1-o(1))4\pi^3(2\pi)^3 c^{-6}r^{-12}$ by the Gaussian integral
+on expanding normal balls. One may take fixed scaled balls
+first and then increase them. Integrating with radial weight
+$r^{11}$ yields the factor $8\pi^6 c^{-6}\log W$.
+Restricting the separate ideals to balls of radius a fixed
+small multiple of $M$ leaves these lower coefficients unchanged.
+
+Let $Z_{\rm chart}(r)$ be the unnormalized Wilson integral
+with Haar probability over the union of the $|Z(G)|^4$ chart
+images of \eqref{eq:set} on the translated torus.
+The rooted gauge volume, link densities and the integrals above
+give
+\begin{align*}
+ Z_{\rm chart}(r)\ge {}&
+  (1-o(1))|Z(G)|^4\V_G^{-(3N+1)}
+                  (\det{}'\Delta/N)^{d/2}N^{2d}\\
+ &{}\times(2\pi/\beta)^{3d(N-1)/2}(\det{}'\Delta)^{-3d/2}
+               (\beta N)^{-d} M_\g(\log W)^s .
+\end{align*}
+There are $N-1$ free gauges and $4N$ Haar links. At the
+identity, $v(e^X)=|X|^2/2+O(|X|^4)$ and the smooth exponential
+density relative to metric volume is $1+O(|X|^2)$. Gaussian
+integration in a fixed chart and exponential decay outside it
+give $I_\beta=(2\pi/\beta)^{d/2}\V_G^{-1}(1+O(\beta^{-1}))$.
+Since $N/\beta\le1/W$, it follows that
+\begin{align}
+  I_\beta^{-3N}Z_{\rm chart}(r)
+   &\ge (1-o(1))\C_G\,\beta^{d/2}(\log W)^s
+                               N^{d/2}(\det{}'\Delta)^{-d}\nonumber\\
+   &=(1-o(1))\C_G\,\beta^{d/2}(\log W)^s
+                         (L/n)^\nu\Lambda^n H_n(r).\label{eq:lower}
+\end{align}
+The last line denotes the bound obtained by
+\eqref{eq:det}. Every error here is uniform in $r$.
+
+\section{Electric characters at a translated join}
+
+A character average can have negative or complex coefficients.
+To handle these, we restrict one spatial layer to a neighborhood
+of central winding holonomies before averaging.
+
+\subsection{A bound on displacements}
+
+On the ambient real space of the $3V$ link matrices take the array
+inner product of Section~1. For any real vector $p$ in this space
+define
+\[
+              B_p(x,y)=e^{\langle p,y-x\rangle}B(x,y).
+\]
+For every Schatten index $1\le q\le\infty$,
+\begin{equation}\label{eq:tilt}
+          \norm{B_p}_q\le e^{\norm p^2/(2\beta)}\norm B_q.
+\end{equation}
+Here $\norm B_\infty$ means operator norm. To prove this, take
+the centered Gaussian $\gamma$ of covariance $\beta I$ in the
+ambient metric, and define
+\[
+     \mathcal F f(\xi)=I_\beta^{-3V/2}
+          \int e^{i\langle\xi,y\rangle} a(y)f(y)\,\dd y .
+\]
+The target measure is $\gamma$. The Gaussian characteristic
+function gives $B=\mathcal F^*\mathcal F$ and
+$B_p=e^{\norm p^2/(2\beta)}\mathcal F^*U \mathcal F$, with $U$ multiplication by
+$e^{-i\langle\xi,p\rangle/\beta}$. Apply Schatten H\"older and
+$\norm{\mathcal F}_{2q}^2=\norm B_q$. In particular for a stationary
+ground-state path of $B$ one gets
+\[
+ \mathbb E e^{\langle p,x_n-x_0\rangle}
+        =\lambda^{-n}\langle\psi,B_p^n\psi\rangle
+        \le e^{n\norm p^2/(2\beta)}
+\]
+by telescoping, where $\psi$ is the positive unit top eigenfunction
+and the transition is $B(x,y)\psi(y)\dd y/(\lambda\psi(x))$.
+
+For a set $\mathcal E$ of spatial fields write $M_{\mathcal E}$
+for its indicator multiplier. For fixed $r,b$ define the nonnegative
+trace integral
+\[
+     J_{r,b}=\Tr(M_{\mathcal E}B^n P\tau_r U_b).
+\]
+It integrates the $n$ successive kernels of $B$ with $x_0\in\mathcal E$
+and $x_n$ determined from $x_0$ by a vertex gauge, a translation
+and a seam shift, possibly with inverse conventions. These integral
+identities follow also by splitting off one step and using the
+Hilbert--Schmidt trace pairing. If every such pair of endpoints obeys
+$\norm{x_n-x_0}\ge R$, then
+\begin{equation}\label{eq:cost}
+       J_{r,b}\le\lambda^n
+                  \exp\left(CV\log\beta-c\beta R^2/n\right)
+                       \quad(\beta\ \text{sufficiently large}).
+\end{equation}
+Indeed a $1/2$-net of the unit sphere has size at most $5^{6D^2 V}$
+by packing disjoint balls of radius $1/4$. For every such endpoint
+pair some net vector $u$ satisfies $\langle u,x_n-x_0\rangle\ge R/2$.
+Use nonnegativity of the integrands and insert
+$\exp(\theta\langle u,x_n-x_0\rangle-\theta R/2)$ on each corresponding
+event, then drop that event and sum. For each net vector, the
+integral before the factor $e^{-\theta R/2}$ is a trace with
+$B_{\theta u}^n$ at the same join. Its modulus is at most
+\[
+     \norm{B_{\theta u}^n}_1
+           \le e^{n\theta^2/(2\beta)}\Tr B^n
+           \le e^{n\theta^2/(2\beta)}\lambda^{n-1} I_\beta^{-3V}.
+\]
+This uses \eqref{eq:tilt} with $q=n$ and
+$\Tr B=\norm{\mathcal F}_{\hs}^2\le I_\beta^{-3V}$. Use $\theta=\beta R/(2n)$,
+$I_\beta\ge c\beta^{-d/2}$ and $\lambda\ge e^{-CV}$
+from \eqref{eq:vac}. This proves \eqref{eq:cost}.
+
+\subsection{The event on the first layer}
+
+Let $P_{i,j}(x)$ denote the product around the straight $i$-cycle
+in a spatial layer, with a fixed choice of basepoint for each
+of the $L^2$ parallel cycles indexed by $j$. Take $\mathcal E$
+to be the event that for some $c_i\in Z(G)$ in each direction,
+\begin{equation}\label{eq:event}
+        \frac1{L^2}\sum_j |P_{i,j}(x)-c_i|^2\le\delta^2
+                          \quad (1\le i\le3).
+\end{equation}
+Choose $\delta>0$ less than a quarter of the minimum chord
+between distinct central elements if the center is nontrivial.
+This event is invariant under gauge transformations, translations
+and seam shifts. A change of basepoint only conjugates the holonomy.
+
+There can be no uniform endpoint separation over the entire layer
+space. For example, in unit quaternion notation for $\mathrm{SU}(2)$
+take $u=e^{\mathbf i\pi/(2L)}$ on every link along one direction and
+identity links in the others. The holonomy $\mathbf i$ is conjugate
+to $-\mathbf i$. After changing the sign on the last seam, the gauge
+$h_j=u^{-j}\mathbf j u^j$ at coordinate $0\le j<L$ restores every
+original link, since $u^{-L}\mathbf j u^L=-\mathbf j$.
+
+For $b=1$ every chart in \eqref{eq:lower} gives first-layer
+fields in $\mathcal E$ for all large $W$. Indeed the average
+in \eqref{eq:event} is bounded by $\norm X^2/L$ using telescoping,
+Cauchy--Schwarz and disjoint cycles, with $c_i$ the corresponding
+central period transport. Thus $J_{r,1}$ has the lower bound
+\eqref{eq:lower}.
+
+For $b\ne1$ choose $i$ with $b_i\ne1$. At the final layer the
+holonomies in this direction are within root mean square $\delta$
+of $b_i^{\pm1} c_i$ by conjugation and permutation of the initial
+cycles. The root mean square of the differences of the endpoint
+holonomies is therefore at least $2\delta$.
+On the other hand, telescoping each cycle gives
+\[
+     4\delta^2 L^2
+       \le\sum_j |P_{i,j}(x_n)-P_{i,j}(x_0)|^2
+       \le L\norm{x_n-x_0}^2 .
+\]
+Use \eqref{eq:cost} with $R=2\delta\sqrt L$ and
+\eqref{eq:vac} to conclude that
+\[
+    J_{r,b}/\Lambda^n
+       \le\exp(CV\log\beta+C N\beta^{-1/3}-c\beta L/n)
+       =o(1) .
+\]
+Both positive costs are negligible as $W\to\infty$.
+Indeed, put $q=\beta/(nL^2)=WLg_*^2$. For $W\ge1$ we have
+$L\le q$ and $n\le L^3\sqrt q$, so $\log\beta\le C\log q$.
+Also
+\[
+    \frac{\beta L/n}{N\beta^{-1/3}}
+          =W^{4/3}(V/n)^{2/3}(1+n/V)^{8/3}\ge W^{4/3}.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{th:chart}]
+The operator $Q_\sigma P_\chi K^n$ is positive semidefinite on
+the gauge-invariant subspace and vanishes on its orthogonal
+complement. Its trace is at least its trace with $M_{\mathcal E}$
+inserted, by $0\le M_{\mathcal E}\le I$. Expand that restricted
+trace as the character average of $J_{r,b}$, using $r=0$ for
+$\sigma=\allp$ or averaging over $r$ for $\sigma=\spzero$.
+The identity seam gives \eqref{eq:lower} in each summand of
+the spatial average. The other seams together cost $o(\Lambda^n)$
+in absolute value, uniformly. This is negligible after the spatial
+average since $H_n^\sigma\ge1$ and
+$\beta(L/n)^3=W(1+V/n)^2\ge W$. The identity term in the character
+average carries coefficient $|A|^{-3}$. This proves \eqref{eq:main}
+and hence the theorem by \eqref{eq:vac}.
+\end{proof}
+
+\section{Counting in shrinking windows}
+
+\begin{proof}[Proof of Theorem~\ref{th:count}]
+Under the stated hypotheses the trace at time $n$ in this
+sector is at least
+\[
+         B_* = c\beta^{d/2}(\log W)^s (L/n)^\nu .
+\]
+The contribution from energies at least $E$ to that trace is at most
+$e^{-(n-L)E}\Tr T^L$. By \cite[Theorem 1.1]{recursion},
+\[
+          \Tr T^L\le \beta^{d/2}(\log\beta)^s
+                         L^C\exp(C L^4\beta^{-1/3}).
+\]
+Here $L^4\beta^{-1/3}$ is bounded. Also
+$\log\beta=\log W+\log(Ng_*^2)$ with $\log(Ng_*^2)=O(\log n)$
+for $n\ge2L$, and $\log W\ge1$ after increasing $C_1$.
+Hence $\Tr T^L/B_*\le n^{C'}$. Select $E=C_2\log n/n$
+with $C_2$ sufficiently large so the discarded contribution
+is at most $B_*/2$. Each remaining weight is at most one,
+which proves \eqref{eq:count}.
+
+Now take $n=\lfloor c_0\beta^{1/3}/V\rfloor$ with $c_0$ a
+sufficiently small fixed positive constant. Taking $C_3$
+large ensures $n\ge2L$, $\beta\ge C_1(nV)^3$ and
+\[
+      W\asymp\min(\beta^{2/3},V^4)\ge c L^8,\qquad
+      \beta^{d/2}(L/n)^\nu\asymp L^{6d}.
+\]
+These estimates give \eqref{eq:window}.
+\end{proof}
+
+\subsection{A larger energy range with a leading coefficient}
+
+Put $a_d=\pi^2d/45$ and $D_\beta=\beta^{d/2}(\log\beta)^s$.
+The same argument extends the asymptotic count in
+\cite[Corollary 1.2]{recursion} to individual electric characters
+at zero spatial momentum under a size condition on the chart.
+
+\begin{corollary}\label{cor:entropy}
+Let $L,\beta\to\infty$, let $E>0$ vary, and set
+$u=(3a_d V/E)^{1/4}$, $S_*=V/u^3$. If
+\[
+ u\to\infty,\qquad u^4\beta^{-1/3}\to0,\qquad
+ S_*/\log L\to\infty,\qquad \beta/(uV)\to\infty ,
+\]
+then
+\begin{equation}\label{eq:entropy}
+      \log N^0_\chi(E)-\log D_\beta
+        \ \sim\ 4a_d S_* = \tfrac43(3a_d)^{1/4}V^{1/4}E^{3/4}.
+\end{equation}
+In particular this holds at every fixed $E>0$ if $L^9=o(\beta)$.
+\end{corollary}
+\begin{proof}
+For $3\le t\le L$ with $\beta/(tV)$ sufficiently large,
+\begin{equation}\label{eq:as}
+ \log z^\spzero_\chi(t)
+      =\log D_\beta+2dV\mathcal J(t)+O(\log L+tV\beta^{-1/3}),
+\end{equation}
+where $\mathcal J(t)$ is the normalized integral of
+$-\log(1-e^{-t\omega_k})$ over the three-torus. The upper
+bound follows by dropping the projections and using
+\cite[Theorem 1.1]{recursion}. For the lower bound use
+\eqref{eq:normalized} with $n=t$,
+$H_t^{\spzero}\ge H_t^{\allp}/V$ and
+$\log H_t^{\allp}=2dV\mathcal J(t)+O(\log L)$ by
+\cite[Lemma 3.1]{recursion}. In this range $g_*$ is bounded
+and $\log\beta/\log W=O(1+\log L)$.
+
+For every $r\in[1/2,2]$ take integer $t$ with $t/u\to r$.
+The hypotheses give $t/L\to0$ and allow \eqref{eq:as}.
+Using $2d\mathcal J(t)=a_d t^{-3}+O(t^{-5})$
+from \cite[Section 4]{recursion} gives
+\[
+     \frac{\log z^\spzero_\chi(t)-\log D_\beta}{S_*}
+                              \longrightarrow f(r)=a_d r^{-3}.
+\]
+At $r=1$ the upper count bound follows by
+$N^0_\chi(E)\le e^{tE}z^\spzero_\chi(t)$, since $uE=3a_d S_*$.
+
+For $1<r<3/2$ weight the energies $E_j$ in the sector by
+$e^{-tE_j}/z^\spzero_\chi(t)$. Then $uE_j/S_*$ concentrates at
+$m=-f'(r)=3a_d r^{-4}$. Indeed for sufficiently small fixed
+$h>0$, the logarithmic moment generating functions for
+$\pm\lfloor hu\rfloor E_j$ divided by $S_*$ tend to
+$f(r\mp h)-f(r)$. For any fixed $\epsilon>0$, differentiability
+and the exponential Markov inequalities thus give a vanishing
+probability outside $[m-\epsilon,m+\epsilon]$.
+Choose $\epsilon$ with $m+\epsilon<3a_d$. Every retained level
+is below $E$ and carries unnormalized weight at most
+$\exp[-(t/u) S_*(m-\epsilon)]$. This gives a lower limit of
+$f(r)+r(m-\epsilon)$ for the scaled log count after subtracting
+$\log D_\beta$. Send $\epsilon\downarrow0$ and then $r\downarrow1$.
+\end{proof}
+
+\subsection{A restriction on a finite-volume test}
+
+For a subgroup $A\le Z(G)$ let $\widehat Z_A$ be the sum of
+Wilson partition functions over all six center twists in $A$,
+divided by $|A|^3$ as in \cite{split}.
+Set $L=2n$ and
+\[
+             R_A(n)=
+               \frac{\widehat Z_A(n,L,L,L)^2}
+                    {\widehat Z_A(2n,L,L,L)} .
+\]
+For $\beta\to\infty$, bounded $R_A(n)$ requires
+\begin{equation}\label{eq:obstruction}
+                     n\ge c\beta^{1/12}(\log\beta)^{1/4}
+\end{equation}
+eventually. In fact every twisted term is positive and at most
+the untwisted one by the successive removal of unitary insertions
+\cite[Section 1]{growing}. Thus the ratio is at least
+$|A|^{-9}(\Tr T^n)^2/\Tr T^{2n}\ge |A|^{-9}\Tr T^n$,
+since the normalization and the top eigenvalue cancel. When
+$n\le c_0\beta^{1/12}(\log\beta)^{1/4}$ we have
+$W\to\infty$ uniformly and $N\beta^{-1/3}\le8c_0^4\log\beta$.
+Use \eqref{eq:normalized} for the trivial subgroup and all momenta,
+then take $c_0$ small enough that the resulting lower bound grows
+at least as a positive constant times $\beta^{d/4}$. This proves
+\eqref{eq:obstruction}. For some surviving centers the earlier
+bounds in \cite{sharper} extend to much larger side lengths.
+
+\clearpage
+\subsection{Scope and checks}
+
+All counts here concern the Wilson transfer at a specified bare
+coupling. Even the hypothesis on $W$ in \eqref{eq:main} fails
+along $\beta=O(\log L)$ with $n\ge3$ and $L\to\infty$.
+No conclusion about a gap in physical units on that trajectory
+follows. None of these statements supplies a construction
+of the theory sought in \cite{clay}.
+
+The checks in \path{checks/chart} cover tilted Fourier spectra,
+central periods, the Jacobian expansion, the face average, Gaussian
+tilting, seam displacement, a fixed gauge orbit, character projections
+and scale factors. They test finite identities and do not verify the
+asymptotic integral bounds.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{torons} \emph{A weak-coupling counting law for the Wilson
+transfer spectrum on a fixed torus}, \path{notes/torons.tex}.
+\bibitem{momentum} \emph{The weak-coupling spectral edge at fixed
+lattice momentum}, \path{notes/momentum.tex}.
+\bibitem{growing} \emph{Many neutral Wilson levels in shrinking
+lattice energy windows}, \path{notes/growing.tex}.
+\bibitem{vacuum} \emph{The Wilson vacuum energy and the cost of
+doubling a spatial cube}, \path{notes/vacuum.tex}.
+\bibitem{recursion} \emph{A longest-side recursion for finite
+Wilson traces and energy counts}, \path{notes/recursion.tex}.
+\bibitem{split} \emph{Which center subgroups can pass a
+transfer-matrix test?}, \path{notes/split.tex}.
+\bibitem{sharper} \emph{How many low transfer energies must a
+weak-coupling test retain?}, \path{notes/sharper.tex}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

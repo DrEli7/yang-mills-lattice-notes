@@ -1,0 +1,609 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\cl}[2]{[#1]_{#2}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lsup}{\mathcal L^+}
+\newcommand{\PA}{\mathcal P}
+\newcommand{\cor}{\mathcal E}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A bound on spatial information from a long periodic cylinder}{Information on a long cylinder}
+\begin{abstract}
+For periodic Wilson measure in four dimensions, we bound the
+dependence among a grid of parallel lines of observations. Three
+successive changes of measure isolate the lines on independent
+cylinders. The cost is a difference of ordinary periodic pressures.
+This gives a conditional mass-gap test at physical period $R$. The
+logarithm of the normalized thermal trace at time $c\log R$ may
+grow as $R^{b+o(1)}$ for any $0\le b<3$, if a separate excess
+log partition function on a cylinder of length $R$ is $o(R)$.
+The resulting lower bound on positive energies is $(3-b)/c$.
+We do not prove these inputs on a Yang--Mills continuum trajectory.
+\end{abstract}
+
+\section{The test}
+
+Use isotropic Wilson measure on an ordinary periodic cube with even
+side $M$ in lattice steps, mesh $a$, and physical period $R=aM$ in
+fixed units. The group is a compact matrix group in $U(D)$, link
+measures are Haar probabilities, and each plaquette has weight
+$\exp\{\beta(\operatorname{Re}\Tr U_p/D-1)\}$ with $\beta\ge0$.
+First take the mesh to zero at each selected period, then take the
+period to infinity. On a further selection one may pass to an
+unbounded subsequence of periods and arbitrarily fine meshes at
+each of them. Asymptotic estimates hold on the selected mesh tails
+with errors tending to zero as $R\to\infty$. The coupling may depend
+on both $a$ and $R$. Keep it fixed in every comparison for that pair.
+
+Write $\cl l j$ for $j$ sides of length $l$, $F=\log Z$ for the log
+partition function, and
+\[
+ p(\boldsymbol l)=F(\boldsymbol l)/\vol(\boldsymbol l),\qquad
+ C(\boldsymbol l)=F(\boldsymbol l)-p(\cl M4)\vol(\boldsymbol l).
+\]
+Volume counts sites. The one-step transfer on the spatial cube of
+side $M$, divided by its top eigenvalue, is $T_M$. Put
+\[
+ Y_M(u)=\log\Tr T_M^u,\qquad
+ \Delta_M(u)=Y_M(u)-Y_M(M),\qquad
+ D_v=16F(\cl v4)-F(\cl{2v}4).
+\]
+A scalar per site cancels from these quantities. We give the simple
+case first.
+
+\begin{theorem}\label{th:main}
+Assume the reconstruction and zero-delay approximation hypotheses of
+\cite[Theorem 1.1]{smear}. Suppose on a further selection there
+are integers $k$ and even $v$ with
+\begin{align}
+  2ak&\le(c+o(1))\log R,\qquad 2k\ge4,\qquad
+           \Delta_M(2k)\le R^{b+o(1)}, \label{eq:time}\\
+  V&=av\to\infty,\qquad V=R^{o(1)},\qquad
+             C(\cl v3,M)=o(R), \label{eq:space}
+\end{align}
+where $c>0$ and $0\le b<3$. Then in each reconstructed phase
+\[
+            \spec H_\sigma\subset\{0\}\cup[(3-b)/c,\infty).
+\]
+In \eqref{eq:time} a bound of the same order on $Y_M(2k)$ suffices.
+In \eqref{eq:space} one may replace the last condition by
+$D_v=o(V)$. In particular, one may take $v=2k$ if those lengths
+have the required properties.
+\end{theorem}
+
+The test of \cite{information} needs no auxiliary cylinder when
+$b<1$. The extra spatial input here allows, for example, a log
+trace of order $R^2$ and gives $1/c$ in that case. There is no
+assumed entropy bound on a growing list of measured observables.
+We prove the requisite bound below. The conclusion is about local
+spectral readings. It leaves the multiplicity at zero unrestricted.
+
+\paragraph{Conventions on transfer kernels.}
+We use the positive transfer in each direction, with a real,
+strictly positive kernel. This applies also on rectangular tori.
+Split the weights of tangential faces equally at a cut. The blank
+step between two layers is the tensor product of positive
+single-link kernels in temporal gauge, averaged over gauge
+transformations and multiplied on each side by the same positive
+diagonal factor. The single-link positivity follows by expanding
+the exponential of a real inner product, and the gauge average is
+a commuting orthogonal projection before the diagonal factors.
+See \cite{luscher} and \cite[Section 3]{shear}. In particular $F$
+is separately convex on integer lengths by trace H\"older, and
+$p$ is nonincreasing in each length by monotonicity of sequence
+norms. Hence $C$ is nonnegative for sides at most $M$.
+
+\section{Separating many slabs at once}
+
+Take one direction of a periodic rectangle with length $M$ and
+transverse data $\boldsymbol s$. Let $K$ be its unnormalized
+one-step transfer and write $Z(u)=Z(u,\boldsymbol s)=\Tr K^u$.
+Mark $N$ disjoint closed slabs of width $r\ge2$, in cyclic order,
+leaving intervening gaps $d_i\ge r$ with $\sum_i(r+d_i)=M$.
+Write $P$ for the joint law of the marked slabs, including their
+tangential boundary layers. Let $Q$ be the product of $N$ laws of
+one such slab in a torus of length $2r$ with unchanged transverse
+lengths. Set
+\[
+   J(P,Q)=\log\int\left(\frac{\dd P}{\dd Q}\right)^2\dd Q .
+\]
+
+\begin{lemma}\label{lem:split}
+The exact change-of-measure cost is
+\begin{equation}\label{eq:split}
+      J(P,Q)=N\log Z(2r)+\sum_{i=1}^N\log Z(2d_i)
+                                      -2\log Z(M).
+\end{equation}
+For all $N$ it is at most
+\[
+     2M\vol(\boldsymbol s)\,[p(2r,\boldsymbol s)-p(M,\boldsymbol s)].
+\]
+For $N=1$ one has the better upper bound
+\[
+     2r\vol(\boldsymbol s)\,[p(2r,\boldsymbol s)-p(M,\boldsymbol s)] .
+\]
+\end{lemma}
+\begin{proof}
+Conditional on the two ends of every marked slab, the interiors
+under both laws have the same product of bridge laws. This follows
+by the nearest-layer factorization and the common transverse data.
+Writing $x_i,y_i$ for those ends, the two densities on them are
+\[
+ \frac{\prod_i K^r(x_i,y_i)K^{d_i}(y_i,x_{i+1})}{Z(M)},
+ \qquad
+ \prod_i\frac{K^r(x_i,y_i)^2}{Z(2r)},\qquad x_{N+1}=x_1.
+\]
+Here powers of the operator denote their kernels, and the squares
+outside kernel evaluations are pointwise. Squaring the first
+density and dividing by the second cancels every internal kernel.
+Each remaining squared bridge integrates to $Z(2d_i)$ on its own
+pair of variables. This proves \eqref{eq:split} even for one slab.
+For the first bound use $2d_i\ge2r$ and the sum of lengths. For one
+slab $2d_1\ge M$, so its pressure is at most the original one.
+The formula extends the second moment in
+\cite[Proposition 2.1]{information} to any number of slabs.
+\end{proof}
+
+We can retain arbitrary functions of the marked variables. The
+density ratio of the induced laws is a conditional mean of the
+original ratio. By Jensen, $J$ cannot increase under this operation,
+including the use of a common random channel. Independent parent
+boxes have additive costs.
+
+\section{A bound for parallel lines}\label{sec:lines}
+
+Use directions $0,1,2,3$. Choose widths $r_i$ with
+$2\le r_i\le M/2$ for $i=0,1,2$. Retain one slab in direction zero
+and $N_i=\lfloor M/(2r_i)\rfloor$ slabs in direction $i=1,2$,
+each of width $r_i$ and with gaps at least $r_i$. For example
+put the whole remainder into the last gap. There are
+$N_1N_2$ intersections, each a tube running around direction three.
+Take a vector of observations $X_\ell$ within each tube $\ell$.
+A support can use the full third axis but must lie inside the
+indicated closed slabs, with boundary links understood as above.
+Let $P$ be the joint law of the vectors on the original cube and
+$P_\ell$ their actual marginals. Define
+\[
+ {\cal I}_{\rm lines}=\KL\left(P\,\middle\|\,\bigotimes_\ell P_\ell\right),
+ \qquad U=C(2r_0,2r_1,2r_2,M),
+\]
+where $\KL$ is relative entropy with natural logarithms.
+
+\begin{proposition}\label{prop:lines}
+The finite-cutoff bound is
+\begin{equation}\label{eq:linecost}
+          {\cal I}_{\rm lines}\le\frac{M^2}{r_1r_2}\,U
+                              \le16N_1N_2\,U .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Make three changes to the law of the readings. First realize the
+time slab in a torus of side $2r_0$ in time. Next realize the first
+spatial slabs in independent tori shortened also to $2r_1$ in
+direction one. Finally for each of those tori use independent tori
+of side $2r_2$ in direction two. This procedure preserves the
+relative positions of the readings within the slabs at every step.
+The last law is a product over the tubes. Denote the successive
+laws of the full observation list by $P^0=P,P^1,P^2,P^3$.
+
+Let $p_j$ be the pressure after the first $j$ coordinates have been
+shortened, so $p_0=p(\cl M4)$. By Lemma~\ref{lem:split} and data
+processing, $J_i=J(P^i,P^{i+1})$ satisfy
+\begin{align*}
+ J_0&\le 2r_0M^3(p_1-p_0),\\
+ J_1&\le 4r_0M^3(p_2-p_1),\\
+ J_2&\le 8N_1r_0r_1M^2(p_3-p_2)
+         \le 4r_0M^3(p_3-p_2).
+\end{align*}
+The middle bound uses a parent with transverse volume $2r_0M^2$.
+The last bound uses $N_1$ independent parents with transverse
+volume $4r_0r_1M$. For every nonnegative $f$, three applications
+of Cauchy--Schwarz give
+\[
+ \E_{P^0} f\le
+  \exp\left(J_0/2+J_1/4+J_2/8\right)
+                             \left(\E_{P^3} f^8\right)^{1/8}.
+\]
+Use $f=(\dd P^0/\dd P^3)^{1/8}$ and apply Jensen to its logarithm.
+All likelihood ratios on the finite lattice are bounded for fixed
+sizes and parameters, by compactness and strict positivity before
+taking the observation law. Thus
+\[
+ {\cal I}_{\rm lines}\le \KL(P^0\Vert P^3)
+     \le 4J_0+2J_1+J_2\le 8r_0M^3(p_3-p_0).
+\]
+The first inequality subtracts the marginal relative entropies.
+The right side equals $M^2 U/(r_1r_2)$. Since
+$N_i\ge M/(4r_i)$, this proves \eqref{eq:linecost}.
+\end{proof}
+
+This proof never identifies the marginal law of a tube with the
+law in a smaller torus. It pays for all changes of measure, and
+requires no divisibility of the ambient period by the widths.
+
+
+\section{From a cylinder bound to the spectrum}
+
+Here is a rectangular version. It is useful to separate the
+auxiliary time width $r_0$ from the delay $k$ used in the spectrum
+test. Assume \eqref{eq:time}, and take the widths of
+Section~\ref{sec:lines} with
+\begin{align}
+ ar_i&\longrightarrow\infty\quad(0\le i\le2),\qquad
+  2r_0\le M/4,\qquad (ar_1)(ar_2)\le R^{\alpha+o(1)},\nonumber\\
+ U&=C(2r_0,2r_1,2r_2,M)=o(R),\qquad 0\le\alpha<3-b .
+                                                        \label{eq:rect}
+\end{align}
+
+\begin{theorem}\label{th:rect}
+With the reconstruction and approximation in
+Theorem~\ref{th:main}, conditions \eqref{eq:time} and
+\eqref{eq:rect} give a lower bound $\mu=(3-\alpha-b)/c$
+on all positive energies in each phase.
+\end{theorem}
+
+\subsection{Ordering the local observations}
+
+We prove the estimate for bounded families required in
+\cite[Theorem 1.1]{smear}. Fix a physical translation $d>0$ as
+there, with $h=d/a$ an even integer. Write $\tau_j$ for a shift by
+$h$ steps in direction $j$ and $\mathcal T_u$ for a shift by $u$
+lattice steps in time. Use a complex cylinder $F_0$ bounded by one
+in modulus, in a fixed physical box in positive time. Take
+$f=(1-\tau_3)F_0$ with its box in the time slab $[0,w]$, $w=O(h)$.
+Increasing $k$ if necessary so $2ak\ge\sqrt{\log R}$, up to
+rounding, preserves the two upper bounds in \eqref{eq:time}.
+
+Translate all readings by $k$ in time. Use the first retained
+slab $[k,k+r_0]$. In each of the $N_1N_2$ tubes take $m$ translates
+of $\mathcal T_k f$, all at the same first and second spatial
+coordinates relative to their corresponding slabs. In the third
+direction place the boxes consecutively with free gaps at least
+$2Lh$, $L\ge1$ a fixed integer, in an interval of length at most $M/8$.
+Use as many as fit with these gaps, so
+\[
+        m\asymp_{F_0,d,L} R,\qquad
+        n=mN_1N_2\ge R^{3-\alpha-o(1)}.
+\]
+All placements are possible eventually by \eqref{eq:rect}.
+Order the tubes in any way and each line by the third coordinate.
+Call the readings $f_i$, their joint list $S$, the earlier readings
+$\PA_i$ and the earlier readings in the same line $\PA_i^0$.
+
+Use the two complete time layers $B$ at $0,M/2$ and the single
+layer $W$ at $M/2-k$. The list is contained in the time slab
+$X=[k,M/2-k]$. The finite periodic information estimates of
+\cite[Section 2]{information} give
+\begin{align}
+ I(S;B\mid W)&\le I(X;B\mid W)\le3\Delta_M(2k),\label{eq:timeinfo}\\
+ I(S;W)&\le4Y_M(2r_0).
+                                                        \label{eq:farinfo}
+\end{align}
+In the second inequality enclose $[k,k+w]$ and $W$ in separate
+slabs of width $M/4$ rounded down, with both gaps at least $r_0$.
+This is possible since $k+w=o(M)$ and $r_0\le M/8$.
+Use the two-slab comparison with minimum width $r_0$.
+By pressure monotonicity and the trace formula,
+\begin{align}
+ (1-2r_0/M)Y_M(2r_0)
+ &\le Y_M(2r_0)-(2r_0/M)Y_M(M)=C(2r_0,\cl M3)\nonumber\\
+ &\le\frac{M^2}{4r_1r_2}U .
+                                                        \label{eq:far}
+\end{align}
+Together with Proposition~\ref{prop:lines}, this yields
+\begin{equation}\label{eq:average}
+        \frac{{\cal I}_{\rm lines}+I(S;W)}{n}
+                     \le {\rm const}\,\frac{U}{m}=o(1).
+\end{equation}
+In particular \eqref{eq:timeinfo} may use the log trace
+\emph{difference} even if $Y_M(M)$ is not bounded.
+
+\subsection{Removing earlier lines}
+
+Write $P_i$ for conditional expectation given $\PA_i,W$ and
+$P_i^0$ for conditional expectation given $\PA_i^0$. Set
+\[
+ g_i=f_i-P_i f_i,\quad
+ J'_i=I(f_i;B\mid\PA_i,W),\quad
+ E_i=I(f_i;\PA_i\setminus\PA_i^0,W\mid\PA_i^0).
+\]
+The set difference here takes the list of earlier lines.
+The chain rules, first within each line and then over the lines,
+give the identities
+\[
+       \sum_i J'_i=I(S;B\mid W),\qquad
+       \sum_i E_i={\cal I}_{\rm lines}+I(S;W).
+\]
+Indeed the sum in a line is its information about all preceding
+lines and $W$. Remove $W$ by the chain rule after grouping the
+lines. This uses no differential entropy of the observations.
+
+Conditional Pinsker for a variable bounded by two, followed in
+the first inequality by projection onto $B$, gives
+\[
+ \norm{\E[g_i\mid B]}_2^2\le8J'_i,\qquad
+                  \norm{P_i f_i-P_i^0 f_i}_2^2\le8E_i .
+\]
+For the first, the change of conditional mean when $B$ is added
+to $(\PA_i,W)$ is $\E[g_i\mid\PA_i,W,B]$. The estimates hold
+also for complex variables by total variation duality.
+
+The remaining prediction is along one line. By
+\cite[Lemma 3.1]{information},
+\begin{equation}\label{eq:past}
+                     \norm{P_i^0 f_i}_2\le C_0/L .
+\end{equation}
+To recall the argument, put a spatial cut $Lh$ before the current
+box and another half a period away. All earlier boxes on this
+line are on the other half. Conditional independence reduces
+the estimate to projection on the two cuts. Its squared norm
+for the difference is a second difference with step $h$ of
+the reflected self-pairing of $F_0$. This pairing is a positive
+sum of exponentials of the separation. For each term with absolute
+log slope $u$, the second difference costs at most
+$(hu)^2 e^{-2Lhu}$ times the sum of the two endpoint values,
+because both boxes have margin $Lh$. The endpoint sums are bounded
+by two and the displayed cost is $O(L^{-2})$. Zero eigenvalues
+contribute zero away from the endpoints. This proves
+\eqref{eq:past} with $C_0$ independent of $L$.
+
+\subsection{Interpolate at fixed delay}
+
+There is an index with both $E_i$ and $J'_i$ at most three
+times their respective averages. At this index set
+$G=\mathcal T_{-k}g_i$. The translated $W$ and all earlier
+observations fit in $[0,M/2-2k]$. Hence $\norm G_\infty\le4$
+and, writing $\Theta$ for the time reflection with conjugation,
+\[
+  C_G(u)=\E[(\Theta G)\mathcal T_u G],\qquad
+  C_G(2k)=\norm{\E[g_i\mid B]}_2^2
+        \le 72\Delta_M(2k)/n .
+\]
+This identity is conditional independence of two reflected halves.
+For $0\le u\le 2k$ the left pairing is log convex on the lattice
+grid since the two blank time intervals give a sum of terms
+$c_{ij}\lambda_i^u\lambda_j^{2k-u}$ with nonnegative coefficients.
+Use $C_G(0)\le16$. At every fixed positive integer $s$,
+\[
+       C_G(sh)\le16^{1-sh/(2k)}
+                    [72\Delta_M(2k)/n]^{sh/(2k)} .
+\]
+On the further selection the ordered upper limit is at most $16e^{-sd\mu}$ by
+\eqref{eq:time}, the lower bound for $n$, and $ak\to\infty$.
+By \eqref{eq:average} and \eqref{eq:past}, the $L^2$ distance
+between $G$ and the corresponding spatial translate of $f$
+is at most $C_0/L+o(1)$. At this fixed delay Cauchy--Schwarz
+controls the change of the pairing by six times that distance.
+Take the ordered upper limit, then $L\to\infty$. We obtain
+\[
+             \lsup_{*} C_f(sh)\le 16e^{-sd\mu}.
+\]
+The order avoids asking for any polynomial rate in
+\eqref{eq:average}. The same bound holds on exchanging two axes,
+by isotropy. This proves the bounded-family hypothesis of
+\cite[Theorem 1.1]{smear}, giving Theorem~\ref{th:rect}.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Choose $2r_i=v$ for $i=0,1,2$ and $\alpha=0$. For the claim
+about the alternative normalization, pressure monotonicity gives
+\[
+  \frac{C(\cl v3,M)}{R}\le\frac{C(\cl v4)}{V}
+                          \le\frac{D_v}{V}.
+\]
+For the last inequality start with the $2v$-cube and grow each
+length to $M$. At each step the deficit from $p(\cl v4)$ grows
+by a factor of at most two, by convexity of $F$ in that length
+between $v$ and $M$ after division by volume. Iterate four times.
+The resulting factor 16 accounts for the volume change from $v$
+to $2v$ in the formula for $D_v$.
+\end{proof}
+
+
+\subsection{Other time scales}
+
+The proof works with $ak\to\infty$, $k=o(M)$, $U=o(R)$ and the
+geometric width conditions in \eqref{eq:rect} if the two power
+bounds are replaced by
+\begin{equation}\label{eq:other}
+       \frac{(ar_1)(ar_2)}{R^3}\,\Delta_M(2k)
+                             \le e^{-(\mu-o(1))\,2ak}
+\end{equation}
+for some $\mu>0$. Indeed $n\ge c_L R^3/[(ar_1)(ar_2)]$ and
+the fixed factor $c_L$ disappears in the interpolation. One can
+also use $I(X;B\mid W)$ directly in \eqref{eq:other}, testing the
+required directions. For example take $2ak=(c+o(1))\log\log R$,
+$2ar_i=(1+o(1))\log\log R$ and
+$\Delta_M(2k)\le R^3/(\log R)^{p-o(1)}$, $p>0$.
+The lower bound is then $p/c$ if $U=o(R)$. This example tests
+an earlier time than a multiple of $\log R$.
+
+For fixed $L$ a finite version of the interpolation step is
+\[
+ \sqrt{C_f(sh)}
+ \le 4\left(\frac{72\Delta_M(2k)}{16n}\right)^{sh/(4k)}
+           +\frac{C_0}{L}+
+                 \sqrt{\frac{24({\cal I}_{\rm lines}+I(S;W))}{n}},
+ \qquad 1\le sh\le 2k.
+\]
+Use the triangle inequality for the square root of a reflected
+pairing and its upper bound by the ordinary $L^2$ norm. At even
+$sh$ the seminorm is obtained by translating to the reflection
+plane. The inequalities in the proof are for $\norm{F_0}_\infty
+\le1$.
+
+\section{An alternative in terms of the ground energy}
+
+For the same bare parameters on every box, set
+\[
+ p_*=\lim_{l\to\infty}p(\cl l4),\qquad
+ p_0(v)=v^{-3}\log\lambda_1(v,v,v),\qquad
+ \delta_v=v^4[p_0(v)-p_0(2v)] ,
+\]
+where $\lambda_1$ is the unnormalized leading eigenvalue. The limit
+exists by pressure monotonicity and the bounded face weight.
+Taking the long direction to infinity shows $p_0(v)\ge p_*$.
+Convexity in each of the three remaining lengths, after first
+dividing by the length of the long direction, gives
+\begin{equation}\label{eq:drop}
+       0\le v^4[p_0(v)-p_*]\le 8\delta_v.
+\end{equation}
+Indeed, as in \cite[Section 3]{screw}, grow each side of the
+transverse $2v$-cube to $l\ge 2v$. The deficit from $p_0(v)$
+increases by a factor at most two per side, and $p_0(l)\to p_*$
+by the bounds $p_*\le p_0(l)\le p(\cl l4)$.
+
+\begin{corollary}\label{cor:vac}
+Assume \eqref{eq:time} and the reconstruction and zero-delay approximation hypotheses of
+Theorem~\ref{th:main}. Suppose on the same selection there are
+integers $w$ with $aw\to s_*>0$ and $D_w=O(1)$. Then it suffices
+for the conclusion of Theorem~\ref{th:main} that at some even
+$v$ with $V=av\to\infty$, $V=R^{o(1)}$,
+\begin{equation}\label{eq:dsmall}
+                            \delta_v=o(V).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Write $C_*=F-p_*\vol$. The argument bounding $C(\cl w4)$ by $D_w$
+works with the ambient side tending to infinity too, so
+$C_*(\cl v4)\le(v/w)^4D_w=O(V^4)$. At spatial side $v$ the
+normalized trace is nonincreasing in time. Thus
+\begin{align*}
+ C(\cl v3,M)
+ &\le C_*(\cl v3,M)=Y_v(M)+Mv^3[p_0(v)-p_*]\\
+ &\le C_*(\cl v4)+8(M/v)\delta_v .
+\end{align*}
+Divide by $R$ and use \eqref{eq:dsmall}.
+\end{proof}
+
+A further sufficient condition uses the one-scale bound and a
+compatible limit of the physical ground energies. Suppose on the thermal selection, after further
+selection if needed, that for each fixed $x>s_*$ the ordered
+limit exists:
+\[
+ h(x)=\lim_{R\to\infty}\lim_{a\downarrow0}
+            \frac{l^3}{a}[p_0(l)-p_*],
+       \qquad l=2\lfloor x/(2a)\rfloor .
+\]
+The compactness mechanism for these functions is described in
+\cite[Section 4]{covers}. If $\liminf_{x\to\infty} h(x)=0$,
+choose $x_j\to\infty$ with $h(x_j)\to0$. At each $j$ choose a
+sufficiently large selected $R_j$ for the outer limit and
+$x_j\le R_j^{1/j}$, then a mesh tail on which the displayed
+quantity is at most $h(x_j)+1/j$. We can require $al$ to be
+within $1/j$ of $x_j$. Take $v=l$ there. Since
+$\delta_v/V\le v^3[p_0(v)-p_*]/a$, this supplies
+\eqref{eq:dsmall}. The selection must preserve the field limits
+and the thermal estimate. An unrelated shape limit would not do.
+
+\section{A pressure test in the order of the field limits}
+
+The following version works with two functions of one fixed
+physical length. It takes the small-mesh limit before the
+large-period limit, as in Theorem~\ref{th:main}. Assume the
+one-scale bound of Corollary~\ref{cor:vac}. On one common further
+selection suppose $h(x)$ as above and the following fixed-shape
+limits exist for $t,x>s_*$:
+\[
+  G(t,x)=\lim_{R\to\infty}\lim_{a\downarrow0}
+       C_*(l_t,\cl{l_x}3),\qquad l_x=2\lfloor x/(2a)\rfloor .
+\]
+Define the excess log partition function per unit spatial volume by
+\[
+            \Phi(t)=\lim_{x\to\infty} x^{-3}G(t,x).
+\]
+It exists and is nonnegative since $x^{-3}G(t,x)$ decreases in
+$x$ by pressure monotonicity. The reference $p_*$ is taken separately
+at each original pair $(a,R)$, before any of these limits.
+
+\begin{corollary}\label{cor:physical}
+Assume the field hypotheses in Theorem~\ref{th:main}. If
+\[
+  \liminf_{x\to\infty} h(x)=0,\qquad
+  \limsup_{t\to\infty}\frac{-\log\Phi(t)}{t}\ge\mu>0
+\]
+with $-\log0=+\infty$, the positive spectrum in every phase
+is at least $\mu$.
+\end{corollary}
+\begin{proof}
+For fixed $t$ and $x$ with $R>x$ and fine mesh,
+\[
+  0\le\frac{\Delta_M(l_t)}{R^3}
+   \le\frac{C_*(l_t,\cl M3)}{R^3}
+   \le\frac{C_*(l_t,\cl{l_x}3)}{(a l_x)^3}.
+\]
+The first upper bound uses
+$\log\lambda_1(M,M,M)\ge M^3p_*$, and the second uses monotonicity
+in the three spatial lengths. Take ordered upper limits, then
+$x\to\infty$, obtaining an upper bound $\Phi(t)$.
+
+Choose $x_j\to\infty$ with $h(x_j)\to0$. Independently choose
+$t_j\to\infty$ with $\log x_j=o(t_j)$ and
+$\Phi(t_j)\le\exp[-(\mu-1/j)t_j]$. At each $j$ take a sufficiently
+large $R_j$ and then sufficiently fine meshes so that
+$R_j\ge j(t_j+x_j^5)$, the approximation to $h(x_j)$ has
+error at most $1/j$, and
+$\Delta_M(l_{t_j})/R_j^3\le2\exp[-(\mu-1/j)t_j]$.
+These requirements are compatible by the common ordered limits.
+Take $2r_i=l_{x_j}$, $2k=l_{t_j}$, further refining for rounding.
+As in Corollary~\ref{cor:vac},
+\[
+  U/R_j\le O(x_j^4/R_j)+h(x_j)+1/j\longrightarrow0.
+\]
+The logarithm of $(ar_1)(ar_2)$ is $o(t_j)$, giving
+\eqref{eq:other}. This proves the claim.
+\end{proof}
+
+Here $\Phi$ is formed from a limit of finite shapes. No identification
+with the infinite-space Gibbs states at each cutoff in
+\cite{pressure} is used. Both the ground-energy condition and the
+large-time rate need justification in an actual application.
+
+The role of the auxiliary condition here differs from a demand
+for a uniform gap above a fixed number of transfer levels. For
+example, the symmetric trace in \cite{modular} can have a bounded
+cubic defect at all scales, a log trace $o(R)$ at $c\log R$,
+and many levels of energy of order $1/R$. It does not supply
+the common four-dimensional local law used to compare the
+\emph{same} spatial readings in three transfer directions.
+
+\paragraph{Checks and limits.}
+The tests in \path{checks/cells} compare exact slab density
+ratios with \eqref{eq:split}, including unequal gaps. They
+also check the successive entropy estimate and the geometric
+and normalization factors. They neither establish the inputs
+\eqref{eq:time}--\eqref{eq:space} for four-dimensional Yang--Mills
+theory nor supply the local field construction of \cite{clay}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{smear} \emph{From bounded observations to smeared fields
+by reflection}, companion draft, \path{papers/smear.pdf}.
+\bibitem{information} \emph{Information between two cuts and
+a slab at logarithmic distance}, companion draft,
+\path{papers/information.pdf}.
+\bibitem{luscher} M.~L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a
+selfadjoint, strictly positive transfer matrix for Euclidean
+lattice gauge theories}, \emph{Commun.\ Math.\ Phys.}
+\textbf{54} (1977), 283--292.
+\bibitem{shear} \emph{A finite torus test with sixteen shear
+insertions}, companion draft, \path{papers/shear.pdf}.
+\bibitem{screw} \emph{A translated time seam and two ordinary cubes},
+companion draft, \path{papers/screw.pdf}.
+\bibitem{covers} \emph{Comparing periodic cubes at the same bare coupling}, companion
+draft, \path{papers/covers.pdf}.
+\bibitem{modular} \emph{Bounded cubic defects and a collapsing transfer spectrum},
+companion draft, \path{papers/modular.pdf}.
+\bibitem{pressure} \emph{Thermal pressure and the local transfer gap in
+Wilson lattice gauge theory}, companion draft, \path{papers/pressure.pdf}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}

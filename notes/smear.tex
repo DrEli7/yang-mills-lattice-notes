@@ -1,0 +1,527 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\lsup}{\mathcal L^+}
+\newcommand{\dd}{\mathrm d}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{From bounded observations to smeared fields by reflection}{Smeared fields by reflection}
+\begin{abstract}
+We give a conditional gap criterion for separated smooth tests in an
+ordered limit of Wilson cubes. An estimate for bounded local
+observations passes to the positive spectrum of every phase if the
+test words can be approximated in the reflected norm at delay zero.
+The uniform bound on each approximant can grow arbitrarily with its
+precision. Exchanging two axes at finite cutoff handles the part
+invariant under a spatial translation, without assuming boosts in the
+reconstructed phases. A signed estimate in a single reflection cell
+supplies the approximation directly for smeared words. We specify
+what this uses from the informal continuum manuscript. The required
+long-distance bound remains open for Yang--Mills theory.
+\end{abstract}
+
+\section{A criterion using bounded observations}
+
+We extend the bounded approximation test of \cite{gridfields}
+to smooth words and use two lattice directions to recover the
+positive spectrum. Use four-dimensional periodic isotropic Wilson lattices with mesh
+$a$, even period $M$ in steps and physical side $R=aM$. Use the
+ordinary Wilson probabilities, with no sources or twists. The group
+is a compact matrix group and the face weight is
+$\exp(\beta(\operatorname{Re}\Tr U_p/D-1))$ in the chosen
+$D$-dimensional representation, with $\beta\ge0$. The coupling may
+depend on $a,R$. The mesh tends to zero first at each selected $R$,
+then $R$ tends to infinity on a selected sequence. Write
+\[
+ \lsup X=\limsup_{R\to\infty}\limsup_{a\downarrow0} X .
+\]
+A further selection means an unbounded subsequence of these periods
+and a subsequence of the meshes tending to zero at each of them.
+The corresponding ordered upper limit is denoted by $\lsup_*$. An
+ordered limit, when assumed, has the same value on all such selections.
+
+Take one fixed physical step $d>0$ with $d/a$ an even integer.
+Write $\tau_i$ for translation by $d$ along axis $i$ and $\Theta_i$
+for reflection in the site plane at coordinate zero on this axis,
+with complex conjugation and the actual orientation action on links.
+For a reading $G$ supported in the positive half of axis $i$, write
+\begin{equation}\label{eq:C}
+ C^i_G(s)=\E[(\Theta_i G)\tau_i^s G],\qquad
+ \norm G_i^2=C^i_G(0),\qquad s=0,1,\ldots .
+\end{equation}
+The arguments $s$ count physical steps. The norm is a seminorm.
+All supports below lie in fixed physical boxes on the required
+tails, so each fixed delay fits eventually. We use a subscript
+$0$ for time and fix one spatial direction $j$.
+
+\paragraph{Reconstruction input.}
+Let $\mathcal F$ be a complex linear space of positive-time words
+with linear microscopic representatives $F$ implementing the
+indicated translations literally on the relevant tails. Each is a bounded cylinder
+at each fixed cutoff, with no uniform bound required. Include their
+forward time translations and spatial translates by integral steps.
+Suppose that
+\begin{equation}\label{eq:recon}
+ C^0_F(s)\longrightarrow
+ L_F(s)=\int \ip{[F]_\sigma}{K_\sigma^s[F]_\sigma}\,\dd\nu(\sigma),
+ \qquad K_\sigma=e^{-dH_\sigma},\qquad H_\sigma\ge0 ,
+\end{equation}
+in the ordered limits, for every $F\in\mathcal F$ and fixed $s$.
+The probability $\nu$ has full support on a compact phase space
+and all displayed integrands are continuous in $\sigma$. In each
+phase the linear image $[\mathcal F]_\sigma$ is dense in $\HH_\sigma$,
+$[\tau_0F]_\sigma=K_\sigma[F]_\sigma$, and
+$[\tau_j F]_\sigma=U_\sigma[F]_\sigma$ with $U_\sigma$ unitary and
+commuting with $K_\sigma$. A single phase is allowed.
+
+\paragraph{Approximation at one delay.}
+For each $F$ suppose there are positive-time cylinders $F_p$
+with
+\begin{equation}\label{eq:single}
+ \epsilon_p^2=\lsup\norm{F-F_p}_0^2\longrightarrow0 .
+\end{equation}
+At each fixed $p$ their supremum norms on the mesh and period tails
+are uniformly bounded, and their boxes are fixed. Both bounds and
+boxes may depend on $F,p$. The cylinders may depend on $a,R$.
+They need no limiting vectors of their own.
+
+\paragraph{Infrared input.}
+For some $\mu>0$ assume the following for every uniformly bounded
+local cylinder family $B$ in positive time, supported in a fixed
+physical box. One can make a further selection on which
+\begin{equation}\label{eq:bounded}
+ \liminf_{s\to\infty}
+ \bigl(\lsup_* C^0_{(1-\tau_j)B}(s)\bigr)^{1/s}
+      \le q,\qquad q=e^{-d\mu}.
+\end{equation}
+The rate is common. The selection and the delays witnessing the
+lower limit can depend on the family. By isotropy the same assertion
+holds upon interchanging $0,j$ in the microscopic test. The selections
+need not agree for the two directions.
+
+\begin{theorem}\label{th:main}
+Under \eqref{eq:recon}--\eqref{eq:bounded}, in every phase
+\[
+             \spec H_\sigma\subseteq\{0\}\cup[\mu,\infty).
+\]
+\end{theorem}
+
+The approximation will be deduced for a particular class of
+smeared words in Section~\ref{sec:smear}. Section~\ref{sec:thermal}
+gives an example of an input implying \eqref{eq:bounded}. The
+conclusion leaves the multiplicity of energy zero unrestricted.
+
+\section{Proof of the criterion}
+
+\subsection{Passing a rate through the approximation}
+
+Reflection positivity gives the triangle inequality for $\norm{\cdot}_i$
+and for $\sqrt{C^i_{\cdot}(s)}$, the latter also following by
+translation of both halves by half the delay. In fact, for each
+fixed regulator and an insertion in a slab of $w$ lattice steps,
+the positive transfer expansion gives
+\[
+ C^i_G(s)=
+   \frac{\sum_{u,v}|A_{uv}|^2\rho_u^{sd/a}\rho_v^{M-2w-sd/a}}
+        {\Tr(T^M)} ,\qquad 0^0=1 .
+\]
+Here $T$ is the one-step transfer divided by its top eigenvalue,
+$\rho_u$ its nonnegative eigenvalues, and $A$ the kernel for the
+marked slab normalized by the same factor to power $w$.
+This follows by gluing the marked slab, its adjoint and the two
+blank slabs as in \cite[Section 3]{information}. Consequently, for
+fixed integers $0<s<S$, on sufficiently large tori,
+\begin{equation}\label{eq:lc}
+       C^i_G(s)\le C^i_G(0)^{1-s/S}C^i_G(S)^{s/S}.
+\end{equation}
+This is H\"older's inequality for the sum, including zero endpoints.
+
+On any selection on which $a_G(s)=\lsup_* C^i_G(s)$ is finite at
+each fixed $s$, \eqref{eq:lc} holds with $a_G$ in place of $C^i_G$.
+Sending $S$ to infinity along a sequence realizing the lower rate
+therefore gives
+\begin{equation}\label{eq:rate}
+ \liminf_{S\to\infty}a_G(S)^{1/S}\le r
+   \quad\Longrightarrow\quad a_G(s)\le r^s a_G(0)\quad(s\ge1).
+\end{equation}
+If $a_G(0)=0$, apply \eqref{eq:lc} at any $S>s$.
+In particular, a bounded sequence $a_G$ allows $r=1$.
+
+Fix $F$ and $p$. For $E=F-F_p$, the sequence $\lsup C^0_E(s)$
+is bounded in $s$ by
+$2L_F(0)+2\limsup_R\limsup_a\norm{F_p}_\infty^2$.
+Indeed, use \eqref{eq:recon}, contraction of $K_\sigma$ and ordinary
+Cauchy--Schwarz for the bounded term. Thus
+\begin{equation}\label{eq:uniform}
+       \lsup C^0_E(s)\le\epsilon_p^2 \qquad(s\ge0).
+\end{equation}
+The upper limit precedes the assertion for each $s$.
+Spatial translation preserves the reflected seminorms, so for
+$A=(1-\tau_j)F$ and $A_p=(1-\tau_j)F_p$ we have
+$\lsup C^0_{A-A_p}(s)\le4\epsilon_p^2$. On the selection for $F_p$,
+\eqref{eq:bounded} and \eqref{eq:rate} now give
+\[
+ \sqrt{L_A(s)}
+ \le 2\epsilon_p+q^{s/2}\sqrt{\lsup_* C^0_{A_p}(0)}
+ \le 2\epsilon_p+q^{s/2}\bigl(\sqrt{L_A(0)}+2\epsilon_p\bigr).
+\]
+The left side is independent of the selection by
+\eqref{eq:recon}. Send $p\to\infty$ with $s$ fixed to obtain
+\begin{equation}\label{eq:spgap}
+                  L_A(s)\le q^s L_A(0).
+\end{equation}
+
+\subsection{Which low energies can still occur?}
+
+The spectral measure of $K_\sigma$ on $[A]_\sigma$, averaged over
+$\sigma$, is supported on $[0,q]$ by \eqref{eq:spgap}. Indeed, mass
+above $q+\delta$ would violate the inequality at large $s$. To make
+the averaging precise, integrate polynomial readings on $[0,1]$ and
+use uniform approximation. This gives a positive functional of mass
+$L_A(0)$ and hence a finite measure. Each continuous spectral test
+has continuous readings in $\sigma$, by the same approximation and
+boundedness of $\norm{[A]_\sigma}^2$ on the compact phase space.
+For a nonnegative continuous test vanishing on $[0,q]$, zero
+average then gives zero in every phase by full support. Thus with
+$P_\sigma=\mathbf 1_{(q,1]}(K_\sigma)$,
+\[
+ P_\sigma(1-U_\sigma)[F]_\sigma=0,\qquad
+ \operatorname{ran}P_\sigma\subseteq\ker(1-U_\sigma).
+\]
+The inclusion follows by commutation and density. This argument
+has used no information about how spatial momentum constrains
+positive energy.
+
+\subsection{Removing the invariant part at positive energy}
+
+Put $D=(1-\tau_0)F$, $D_p=(1-\tau_0)F_p$. Since
+$\norm{\tau_0 E}_0^2=C^0_E(2)$ by translation invariance,
+\eqref{eq:uniform} gives $\lsup\norm{D-D_p}_0^2\le4\epsilon_p^2$.
+For integer $v\ge0$ set
+\[
+ J(v)=\int\ip{[D]_\sigma}{U_\sigma^v[D]_\sigma}\,\dd\nu(\sigma).
+\]
+By polarization in \eqref{eq:recon} at $s=0$, $J(v)$ is the ordered
+limit of $\E[(\Theta_0D)\tau_j^v D]$. Replacing $D$ on both sides
+by $D_p$ has error, in ordered upper limit of the modulus, at most
+\begin{equation}\label{eq:err}
+           4\epsilon_p\bigl(\sqrt{L_D(0)}+\epsilon_p\bigr)
+\end{equation}
+for every fixed $v$, by reflected Cauchy--Schwarz and spatial isometry.
+
+At fixed $p$, choose an integer $m$ large enough for both
+$B_R=\tau_j^mD_p$ and $B_L=\Theta_j\tau_j^{-m}\Theta_0D_p$
+to lie strictly in the positive half of axis $j$ for all
+sufficiently large tori. For $v\ge2m$,
+\begin{align*}
+ \E[(\Theta_0D_p)\tau_j^v D_p]
+    &=\E[(\Theta_jB_L)\tau_j^{v-2m} B_R],\\
+ \left|\E[(\Theta_jB_L)\tau_j^{v-2m} B_R]\right|^2
+    &\le C^j_{B_L}(v-2m) C^j_{B_R}(v-2m).
+\end{align*}
+The first identity translates both factors by $-m$ steps of size
+$d$ along $j$. The second uses positivity in that direction.
+The right insertion is $(1-\tau_0)\tau_j^mF_p$. Apply the
+axis-interchanged \eqref{eq:bounded} to this difference, followed by
+\eqref{eq:rate}. The left insertion only needs its supremum bound.
+On the resulting selection the upper limit of the modulus is at
+most $C_p q^{(v-2m)/2}$, with $C_p<\infty$ independent of $v$.
+Thus \eqref{eq:err} bounds $\limsup_{v\to\infty}|J(v)|$. Sending
+$p\to\infty$ gives $J(v)\to0$.
+
+Set $M_n(U)=n^{-1}\sum_{v=0}^{n-1}U^v$. With
+$J(-v)=\overline{J(v)}$, we have
+\[
+ \int\norm{M_n(U_\sigma)[D]_\sigma}^2\,\dd\nu
+     =n^{-2}\sum_{u,v=0}^{n-1}J(v-u)\longrightarrow0.
+\]
+For any continuous $g$ with $0\le g\le1$ supported in $(q,1)$,
+$g(K_\sigma)M_n(U_\sigma)=g(K_\sigma)$ by the inclusion above.
+Consequently the integral of $\norm{g(K_\sigma)[D]_\sigma}^2$
+vanishes. Continuity and full support give the same conclusion at
+every $\sigma$. Since $[D]_\sigma=(1-K_\sigma)[F]_\sigma$ and the
+word vectors are dense, $K_\sigma$ has no spectrum in $(q,1)$.
+The spectral theorem proves Theorem~\ref{th:main}.
+\hfill$\square$
+
+\section{A signed cell estimate for smooth words}\label{sec:smear}
+
+Here we derive \eqref{eq:single} from a microscopic input on a
+fixed grid. We use auxiliary grids only for the proof. The sums
+defining the words run over the entire microscopic lattice.
+
+\subsection{Observable and cell hypotheses}
+
+Use the hierarchy geometry of \cite[pp.~14--15]{oa}. The physical
+spacings $a_0=1,a_1,\ldots$ have successive ratios odd integers
+at least three, $a=a_N$, and $R$ is divisible by four. In particular
+$d=2$ works. For a finite list of labels let $O^a(x)$ be the
+literal translates of bounded gauge-invariant cylinders at zero.
+Their coefficients may depend on $a,R$ and are held fixed in the
+translation. The support radii in physical units tend to zero on
+the prescribed tails. Use finite linear combinations of
+\begin{equation}\label{eq:word}
+ F=a^{4n}\sum_{x_1,\ldots,x_n}
+           \varphi(x_1,\ldots,x_n)\prod_{\alpha=1}^n O_\alpha^a(x_\alpha)
+\end{equation}
+and the constant. The test is smooth and compactly supported where
+the anchors are distinct and strictly positive in time. Use the
+representatives containing this compact support inside the period
+cell, for large $R$. Split complex labels into their real and
+imaginary parts as necessary.
+
+For a hierarchy side $s$ fixed before $a\to0$, tile the torus by
+cubes with centers at sites, with spacing $s$ between centers.
+The seams pass through link midpoints because $s/a$ is odd.
+An overall shift by lattice sites is allowed. For a bounded
+gauge-invariant cylinder $G$ strictly inside one cell let
+\[
+       z_s(G)=\left(\E\prod_i \mathcal R_i G\right)^{1/n_s},
+                 \qquad n_s=(R/s)^4.
+\]
+Here $\mathcal R_i$ copies by successive seam reflections, with
+conjugation at each reflection. In each axis it reverses orientation
+according to the parity of the cell index relative to the initial
+cell. Since $R/s$ is even, these parities are consistent on the
+torus. We use nonnegativity of the replicated expectation and the
+chessboard inequalities \cite[pp.~261--262, (23.9)--(23.11)]{oa},
+\begin{equation}\label{eq:chess}
+ \left|\E\prod_i\mathcal R_i G_i\right|\le\prod_i z_s(G_i),
+ \qquad z_s(G+G')\le z_s(G)+z_s(G').
+\end{equation}
+A unit in an unused cell has seminorm one. A cylinder and its
+image under reflection about a cell midplane, with conjugation,
+have equal seminorms. Reflecting the whole product carries each
+copy to the corresponding copy of the transformed cylinder. This
+also follows by permuting cell indices and using the microscopic
+symmetries. These centered transformations and translations allow
+any one occupied cell to be taken back to the initial orientation
+in \eqref{eq:chess}.
+
+\paragraph{Signed estimate.}
+For every sufficiently fine \emph{fixed} hierarchy side $h$ for
+the chosen finite family, assume there are real bounded
+gauge-invariant approximants $B_p(O;0)$ for the real labels,
+with centered-cell estimates
+\begin{equation}\label{eq:signed}
+   z_h(O^a(0))\le C_h,\qquad
+   z_h\bigl(B_p(O;0)-O^a(0)\bigr)\le\eta_{h,p}\to0
+                   \quad(p\to\infty).
+\end{equation}
+The constants apply on sufficiently fine mesh and large period
+tails at each fixed $h,p$. Require
+$\norm{B_p(O;0)}_\infty\le C_{h,p}$ there and the supports inside
+a radius tending to zero in physical units as $p\to\infty$,
+uniformly on these tails. We use this input only for fixed $h$
+after the test has been chosen. There is no requirement that a
+single choice of approximants work for every $h$.
+
+\subsection{Moving one stencil to all interior anchors}
+
+\begin{lemma}\label{lem:nested}
+Fix a coarser hierarchy side $S$, let $S/h=b$ be odd and fix
+$0<\delta<1/4$ with $h<\delta S/4$. Suppose $G$ is supported
+within distance $h/4$ in maximum norm of a site, taken as the
+origin. In an $S$-cell let $G_u$ be its literal translate to a
+site with offset $u$ from the center. For all anchors with
+distance at least $\delta S$ from every seam,
+\begin{equation}\label{eq:upgrade}
+                       z_S(G_u)\le z_h(G).
+\end{equation}
+The right side uses the centered $h$-cell.
+\end{lemma}
+
+\begin{proof}
+At an offset $u=hr$, $r\in\Z^4$, use the nested link-midpoint
+tilings, centered at zero in the initial coarse cell. The reflected
+copy in coarse cell $i$ is centered in fine cell $j(i)$ with
+\[
+               j_\alpha(i)=b i_\alpha+(-1)^{i_\alpha}r_\alpha
+                                    \pmod{R/h}.
+\]
+There is one such fine cell in each coarse cell. Because $b$ is odd,
+$j_\alpha(i)-r_\alpha\equiv i_\alpha\pmod{2}$. Relative to the
+initial fine cell at $r$, both the orientations and the
+conjugations therefore agree with the coarse ones. Apply
+\eqref{eq:chess} in the fine tiling with units in the other cells.
+The coarse replicated expectation is at most $z_h(G)^{n_S}$.
+Taking the $n_S$-th root gives \eqref{eq:upgrade} at these offsets.
+
+For any coordinate vector $e$, translating the replicated product
+by one microscopic site gives, in the fixed tiling, equal numbers
+of the two offsets $u-ae$ and $u+ae$ after reorientation.
+Consequently
+\[
+                z_S(G_u)^2\le z_S(G_{u-ae})z_S(G_{u+ae})
+\]
+whenever all three positions fit. A nonnegative sequence with
+this property is bounded on an integer interval by its larger
+endpoint. In fact, a positive interior maximum above both endpoints
+would propagate to both neighbors. Bracket each coordinate of $u$
+by the nearest multiples of $h$ on either side. Every corner and
+intermediate stencil fits since $h+h/4<\delta S$. Apply the
+endpoint bound one coordinate at a time to reduce to the grid
+corners. This proves the claim.
+\end{proof}
+
+The lemma adapts the interior placement argument of
+\cite[p.~263]{oa} to the signed cylinder in \eqref{eq:signed}.
+A support may grow in microscopic lattice steps. The hypothesis
+concerns only its physical fit at the fixed fine side.
+
+\subsection{Sums on the microscopic mesh}
+
+\begin{proposition}\label{prop:signed}
+Under the cell hypotheses above, every finite sum of
+\eqref{eq:word} admits the approximation \eqref{eq:single}.
+\end{proposition}
+\begin{proof}
+The constant can be kept unchanged. For all remaining monomials
+there is a common positive lower bound on the time of each
+anchor and on the maximum-norm distance between distinct anchors
+in that monomial, whenever the coefficient is nonzero.
+In a product of a reflected and an unreflected monomial the two
+sets are also separated from each other by the time margins.
+Thus one fixed hierarchy side $S$ can be chosen strictly smaller
+than the minimum pair separation in every such product. The
+separations hold also modulo the period on its large tail.
+
+Let $r\ge1$ bound the total number of anchors in any such pair
+of monomials. Set $\delta=1/(16r)$, then fix
+$h<\delta S/4$ as in \eqref{eq:signed}. For large $p$ on the
+required tails all origin stencils fit within $h/4$ and their
+positive-time copies remain strictly positive in time. Define
+$B_p(O;x)$ at \emph{every} microscopic site by literally translating
+$B_p(O;0)$. This uses no new blocking at the shifted location.
+Let $F_p$ be obtained by this substitution in \eqref{eq:word}.
+At fixed $p$ its supremum is uniformly bounded since each test has
+\[
+                  a^{4n}\sum_{x_1,\ldots,x_n}|\varphi(x_1,\ldots,x_n)|
+                            \le C_\varphi .
+\]
+The boxes stay bounded in physical units.
+
+For each fixed tuple of the product choose a translated $S$-tiling.
+In any coordinate there are $S/a$ choices of shift modulo $S$.
+At most $r(2\delta S/a+2)$ put an anchor too near a seam in that
+coordinate. This is less than $S/a$ for sufficiently fine meshes.
+Choose a good shift independently in each coordinate. Distinct
+anchors lie in distinct cells since their separation is greater
+than $S$ in maximum norm. The tiling can depend on the tuple since
+the estimate is applied to its expectation before summation.
+
+Telescope the difference in each half of
+$\E[(\Theta_0(F-F_p))(F-F_p)]$. In a term with $m$ anchors
+there are two signed differences. Lemma~\ref{lem:nested} and
+\eqref{eq:chess} bound its absolute expectation before multiplying
+by the test coefficients by
+\[
+                  \eta_{h,p}^2 (1+C_h+\eta_{h,p})^{m-2}.
+\]
+For the negative-time half, use the actual reflected stencils,
+which have the same centered bounds by the microscopic symmetries.
+Multiplying by the coefficients and summing now gives
+$\lsup\norm{F-F_p}_0^2\le C_{F,h}\eta_{h,p}^2$ for large $p$.
+All limits were taken with $S,h$ fixed. This proves
+\eqref{eq:single}.
+\end{proof}
+
+\subsection{Inputs from the archived construction}
+
+We state the dependence on the informal manuscript \cite{oa}
+explicitly. The argument above assumes the following parts of
+that construction on the same admitted sequence.
+\begin{itemize}
+\item The mesh and period conventions are on pp.~14--15. Use the
+literal normalization in (3.5) on p.~18, including the microscopic
+action of reflection on labels, and the separated smooth limits
+(3.6) on pp.~18--19. The action on normalized cutoff cylinders
+is given in Lemma~22.2, pp.~247--248. Products of two such tests with one reflected
+and the other translated forward are themselves smooth separated
+tests. This step requires no pointwise convergence where two
+coordinates happen to agree along one axis.
+\item Lemma~23.2 on p.~262 supplies the first bound in
+\eqref{eq:signed}. The second is an intermediate estimate in the
+proof of Lemma~33.1, p.~340, after the level-$p$ cylinder has been
+averaged conditionally on the microscopic links. That page also
+gives the shrinking dependence radius and the fixed-$p$ supremum
+bound. Use the restrictions on the family, grid and admitted tails
+on p.~336, and the per-label schedule on p.~401. The translated
+two-cluster estimate (33.1) alone would leave the signed
+single-cylinder bound unverified.
+\item Section~44.1, pp.~381--382, gives the full-support character
+average for a whole separated word, the continuity of its readings
+and the phase reflection spaces with their time contractions and
+commuting spatial unitaries. Use the density of separated
+positive-time words in these spaces. If the dense words are
+initially given at individual separated positions, approximate
+each by smooth normalized averages on small disjoint neighborhoods
+in positive time. The squared norm of the difference tends to zero
+by continuity of the separated reflected kernels in that phase.
+\end{itemize}
+These are conditional uses of the stated estimates and the phase
+reconstruction. We have not verified the construction as a whole.
+
+\section{A thermal application}\label{sec:thermal}
+
+\begin{corollary}\label{cor:thermal}
+Assume \eqref{eq:recon} and the cell hypotheses of
+Proposition~\ref{prop:signed} for the smeared word space.
+Let $c>0$, $0\le b\le1$ and $Y(v)=\log\Tr(T^v)$ on the original
+spatial torus. Suppose on a further selection one has integers
+$k\ge2$ with
+\[
+   2ak\le(c+o(1))\log R,\qquad Y(2k)\le R^{b+o(1)},\qquad
+                            Y(2k)=o(R),
+\]
+where the errors tend to zero with $R$ on the selected tails.
+Then the positive spectrum of each phase lies at or above $(3-b)/c$.
+\end{corollary}
+\begin{proof}
+Increase $k$ if necessary to ensure $2ak\ge\sqrt{\log R}$,
+up to rounding. This preserves the bounds by monotonicity of $Y$.
+In \cite[Theorem 4.1]{information} take $l_1=l_2=k$ in the
+spatial separations. In its notation $V=R^{3+o(1)}$, and the
+spatial assumptions hold since $Y(2k)=o(R)$. Also
+\[
+       \frac{Y(2k)-Y(M)}{V}
+            \le R^{-(3-b)+o(1)}
+            \le \exp\left[-\left(\frac{3-b}{c}-o(1)\right)2ak\right].
+\]
+Use only the estimate for bounded local differences preceding
+reconstruction in \cite[eq.~(4.9)]{information}. Measuring length
+in units of $d$ replaces $R,c$ by $R/d,c/d$, which changes the log
+side by a constant and the exponent per delay step to $d(3-b)/c$.
+This gives \eqref{eq:bounded}. Apply Proposition~\ref{prop:signed}
+and Theorem~\ref{th:main}.
+\end{proof}
+
+For $b<1$ the final little-$o$ assumption is redundant. At $b=1$
+it is essential to this argument. No such thermal estimate is
+proved here. The script \path{checks/smear/check_smear.py}
+checks finite instances of the cell geometry, delay inequalities
+and axis change, including failures when a required sign or grid
+condition is dropped.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{information} \emph{Information between two cuts and
+a slab at logarithmic distance}, companion draft,
+\path{papers/information.pdf}.
+\bibitem{gridfields} \emph{Bounded grid approximations and an
+infrared test for local fields}, companion draft,
+\path{papers/gridfields.pdf}.
+\bibitem{oa} OpenAI,
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115/blob/6ca21d98b4022263fd7f2a3de5b5913b8495ee02/continuum-yang-mills-theory.pdf}{Continuum
+Yang--Mills theory}, informal manuscript of 15 November 2026,
+archived by the Yang--Mills group. Page references use the
+printed numbering of this version.
+\end{thebibliography}
+\end{document}

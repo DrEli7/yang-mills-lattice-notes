@@ -8,19 +8,23 @@ OpenAI Codex assisted extensively with the manuscripts, computations and interna
 
 ## Start here
 
-The main missing step is an estimate at large **physical** distances that survives removal of the lattice cutoff. The table separates three proposed routes to such a result. Each also needs the continuum hypotheses in the cited drafts.
+The main missing step is an estimate at large **physical** distances that survives removal of the lattice cutoff. The table separates proposed routes to such a result. Each also needs the continuum hypotheses in the cited drafts.
 
 | Data available | First calculation to check | What still needs proof |
 | --- | --- | --- |
 | Leading transfer eigenvalues on spatial cubes | [Vacuum pressure drop](papers/logtest.pdf), Sections 3 and 6, followed by the [one-cube test](papers/onebox.pdf) | A [bounded reading on one cube](#a-bounded-reading-on-a-single-cube) and a large-distance bound on the successive drops in every shape limit |
-| Joint laws on the original periodic cube | [Bounded grid approximations for local fields](papers/gridfields.pdf) | Passing a thermal estimate to each phase through reflected pairs, with a separate test using only noisy binary observations. | [TeX](notes/gridfields.tex) · [checks](checks/gridfields) |
-| [Information between cuts and a slab](papers/information.pdf), Sections 2 and 4, or the [half-period shift](papers/shift.pdf) | Bounds on information or translation cost. For unbounded fields use [bounded grid approximations](papers/gridfields.pdf) with the stated local estimates |
+| Joint laws on the original periodic cube | [Information between cuts and a slab](papers/information.pdf), or the [half-period shift](papers/shift.pdf) | Bounds on information or translation cost. The [smeared-field argument](papers/smear.pdf) specifies the needed reconstruction and approximation. |
+| A thermal trace difference and one auxiliary cylinder | [Information on a long cylinder](papers/cells.pdf), Theorems 1.1 and 4.1 | Sublinear excess on the cylinder and a growth bound for the log trace difference at logarithmic time |
 | Correlators after reconstruction | [Energy density](papers/stress.pdf) and the [low-energy stress tensor](papers/ward.pdf) | The required decay or suppression at low energies, with the translation Ward identities |
 
 The [explicit Wilson calculation](papers/vacuum.pdf) reaches a short-distance regime. Its limit for the scaled pressure drop per group dimension is $1.5703817\ldots$. The proof needs $L^{12}=o(\beta)$ and does not determine the large-distance behavior. The [reading guide](#reading-guide) links each manuscript to its source and checks.
 
 <details>
 <summary>More on the hypotheses and conclusions of selected drafts</summary>
+
+The [long-cylinder test](papers/cells.pdf) allows the log trace **difference** at physical time $c\log R$ and at period $R$ to be at most $R^{b+o(1)}$, with $0\le b<3$. It requires one more number. On a cylinder with three physical sides $V$ and one side $R$, subtract the log partition function on the original cube times $(V/R)^3$. The remainder must be $o(R)$ for some $V\to\infty$ with $V=R^{o(1)}$. The estimate for positive energies is then $(3-b)/c$, subject to [reconstruction and approximation](papers/smear.pdf). The proof separates many observation lines by changing the time period and then two spatial periods. Section 6 gives a version using a thermal pressure after taking the mesh limit first. The required large-distance estimates are open.
+
+The [prediction test](papers/predict.pdf) uses a different input, the conditional changes of the expected signs in a sequence of noisy binary observations. It allows extensive dependence among the signs. The same draft improves the information cost of a slab given its far boundary to a single log trace difference. The [modular example](papers/modular.pdf) shows why the distinction between a local spectrum and all states in a finite-volume trace matters.
 
 The [information bound](papers/information.pdf) allows the normalized transfer trace at physical time $c\log R$ to grow as $\exp(R^{b+o(1)})$ for $0\le b<1$. With its bounded-observation hypothesis, the lower bound on positive energies is $(3-b)/c$. The argument first conditions on a distant layer, so the relevant temporal cost involves a difference of log traces. The [field version](papers/gridfields.pdf) removes the approximation-dependent constant by log convexity. It identifies the centered-cell estimate needed from the proof of Lemma 33.1 in the informal continuum manuscript, subject to that construction. A separate test uses two strings of binary readings. The infrared bounds on an actual continuum sequence remain open.
 
@@ -62,6 +66,8 @@ A [one-torus version](papers/cuts.pdf) asks about two spatial layers half a peri
 
 Another route uses the [thermal pressure in infinite space](papers/pressure.pdf). Exponential decay of the excess pressure as the time period grows would give a local transfer gap without a finite-torus purity test. This argument first takes the spatial volume to infinity. Its physical application requires a pressure estimate along the cutoff trajectory and control of that order of limits.
 
+The [longest-side recursion](papers/recursion.pdf) sharpens the weak-coupling error in the log trace to $O(\log L+tL^3\beta^{-1/3})$ on $3\le t\le L$ after separating the zero modes and the free contribution. The [zero-momentum count](papers/chart.pdf) constructs many states even after selecting an electric character. Its finite-chart estimates extend the range of the comparison with a four-dimensional Gaussian integral. These are short-distance results. Neither estimate controls the required log trace on a physical trajectory with logarithmic growth of the bare parameter.
+
 The [weak-coupling thermal estimate](papers/thermal.pdf) allows the spatial side to grow without an upper limit. The proposed error in the log trace per site after separating an explicit zero-mode factor is $O(t/L+t(\log\beta/\beta)^{1/4})$. It recovers the free coefficient in a joint limit. The error is too large at long physical times for the gap criterion above.
 
 The [fixed-torus counting law](papers/torons.pdf) asks how many energies lie below a fixed positive threshold in lattice units as $\beta\to\infty$. For a compact connected semisimple group of dimension $d$ the proposed scale is $\beta^{d/2}(\log\beta)^s$, where $s$ counts the simple Lie algebra factors of type $\mathfrak{su}(2)$. A [momentum refinement](papers/momentum.pdf) also determines the limiting edge at fixed spatial momentum and electric character. Both calculations keep the number of lattice sites fixed.
@@ -78,6 +84,13 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [A bound on spatial information from a long periodic cylinder](papers/cells.pdf) | Three changes of measure bound the dependence of many spatial lines. A sublinear cylinder excess permits any log trace exponent below three. | [TeX](notes/cells.tex) · [checks](checks/cells) |
+| [From bounded observations to smeared fields by reflection](papers/smear.pdf) | Zero-delay approximation and an axis exchange give the phasewise spectral conclusion for separated smooth words. | [TeX](notes/smear.tex) · [checks](checks/smear) |
+| [Predicting signs and testing the energy spectrum](papers/predict.pdf) | Sharp slab information estimates and a test that limits the influence of a few large prediction modes. | [TeX](notes/predict.tex) · [checks](checks/predict) |
+| [Bounded cubic defects and a collapsing transfer spectrum](papers/modular.pdf) | A positive trace example has simple leading eigenvalues and a shrinking gap. A joint four-dimensional local law is not supplied. | [TeX](notes/modular.tex) · [checks](checks/modular) |
+| [A longest-side recursion for finite Wilson traces and energy counts](papers/recursion.pdf) | Successive changes of transfer direction bound the weak-coupling error and improve the energy count. | [TeX](notes/recursion.tex) · [checks](checks/recursion) |
+| [Many Wilson levels at zero momentum on growing tori](papers/chart.pdf) | A lower bound in every electric character, using a local gauge chart, central holonomies and tilted traces. | [TeX](notes/chart.tex) · [checks](checks/chart) |
+| [Bounded grid approximations for local fields](papers/gridfields.pdf) | Pass a thermal estimate to each phase through reflected pairs, or test two strings of noisy binary observations. | [TeX](notes/gridfields.tex) · [checks](checks/gridfields) |
 | [Information between cuts and a slab](papers/information.pdf) | A finite-volume bound for conditional mutual information and a three-dimensional grid test for a local gap. | [TeX](notes/information.tex) · [checks](checks/information) |
 | [An inverse logarithm test for the vacuum energy](papers/logtest.pdf) | The trace loses weight between consecutive integers. This yields a sufficient criterion even at a nonsummable logarithmic bound. | [TeX](notes/logtest.tex) · [checks](checks/logtest) |
 | [Comparing periodic cubes at the same bare coupling](papers/covers.pdf) | A conditional normalization comparison and a separate compactness theorem turning integrability in every limit into a uniform bound on the test scale. | [TeX](notes/covers.tex) · [checks](checks/covers) |
