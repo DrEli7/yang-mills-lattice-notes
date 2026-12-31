@@ -18,7 +18,10 @@ The main missing step is an estimate at large **physical** distances that surviv
 | The original thermal trace and point-field bounds | [Thermal cost of local transitions](papers/coding.pdf), Theorems 1.1 and 2.1 | A log trace exponent below three at logarithmic time, with the stronger point-field hypotheses in Section 7 |
 | The normalized thermal trace on the original cube | [Two-dimensional arrays](papers/planes.pdf), Theorems 1.1 and 1.2 | A bound on the log trace, with exponent below two at logarithmic time, or separate estimates at two times |
 | A thermal trace difference and one auxiliary cylinder | [Information on a long cylinder](papers/cells.pdf), Theorems 1.1 and 4.1 | A growth bound on the log trace difference and sublinear cylinder excess, or [linear excess with separated moments](papers/batches.pdf) |
+| One stress tensor two-point function | [A vacuum power test](papers/stressrate.pdf), Theorems 1.1 and 3.1 | A large-time bound for the second difference, with point-field and local translation identities |
 | Correlators after reconstruction | [Energy density](papers/stress.pdf) and the [low-energy stress tensor](papers/ward.pdf) | The required decay or suppression at low energies, with the translation Ward identities |
+
+The [vacuum power test](papers/stressrate.pdf) uses the energy density at a single spatial point. Let $G(t)$ be its Euclidean two-point function at time separation $t>0$ and put $D(t)=G(t)-2G(2t)+G(3t)$. Vacuum constants cancel. Under the stated Wightman, point-field and local Ward assumptions, **$D(t)=o(t^{-8})$ would imply a mass gap** in a vacuum sector. Even $D(t_j)=O(t_j^{-8-\eta})$ with $\eta>0$ on an arbitrary diverging sequence suffices. For a mixture the conclusion holds almost everywhere. A [local vacuum estimate](papers/rigidity.pdf) connects this reading with the norm on low-energy states. The weighted test in Section 3 also bounds the mass from one scale, though the threshold has no practical numerical evaluation here.
 
 The [pressure test](papers/ordered.pdf) uses a ratio of two ordinary partition functions. In the same spatial box of physical side $R=aM$, let $j$ be the largest even integer at most $t/a$. Take
 
@@ -102,6 +105,10 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [A power test from one vacuum correlator](papers/stressrate.pdf) | A weighted integral of a vacuum second difference gives a one-scale threshold. The power tests give a gap almost everywhere in a mixture. | [TeX](notes/stressrate.tex) · [checks](checks/stressrate) |
+| [Low-energy matrix elements from vacuum measurements](papers/rigidity.pdf) | A linear local distance bound and positive-energy analytic continuation give a uniform signal for normalized point fields in a common finite band. | [TeX](notes/rigidity.tex) · [checks](checks/rigidity) |
+| [A trace bound linear in the local spectral weight](papers/intensity.pdf) | Frequency-resolved trial states give a log trace lower bound with the Boltzmann factor applied to each transition. | [TeX](notes/intensity.tex) · [checks](checks/intensity) |
+| [From thermal moments to bounded local measurements](papers/thermallift.pdf) | Mixed Euclidean limits, varying Schatten exponents and graph approximation give local contractions in the periodic transfer spaces. | [TeX](notes/thermallift.tex) · [checks](checks/thermallift) |
 | [Thermal pressure forced by a visible energy interval](papers/ordered.pdf) | A fixed-volume variational estimate gives a conditional gap test from one pressure after the field limits, without a separate cylinder bound | [TeX](notes/ordered.tex) · [checks](checks/ordered) |
 | [Local bounded operators from time-smeared fields](papers/affiliation.pdf) | Strong commutation from an open interval, uniform inverse bounds on graph spaces and thermal approximation by polar calculus | [TeX](notes/affiliation.tex) · [checks](checks/affiliation) |
 | [A thermal cost for spatially separated positive-energy transitions](papers/coding.pdf) | A positive energy E requires a log trace difference with exponent at least 3 − cE at logarithmic time when cE is below three, subject to the field inputs. | [TeX](notes/coding.tex) · [checks](checks/coding) |

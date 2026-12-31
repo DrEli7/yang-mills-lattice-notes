@@ -1,0 +1,381 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lgen}{\mathcal L}
+\newcommand{\ex}[1]{\langle #1\rangle}
+\newcommand{\HS}{\mathcal S_2}
+\numberwithin{equation}{section}
+\begin{document}
+
+\notetitle{Low-energy matrix elements from vacuum measurements}{Vacuum detection}
+\begin{abstract}
+Consider a centered local point field in four-dimensional spacetime.
+Normalize its compression to energies at most one to have norm at
+least one, and impose a common polynomial bound on all its
+compressions. In this class we obtain a strictly positive lower
+bound on the vacuum signal in one common finite energy interval
+away from zero. A single bounded local measurement works even if
+the field is subsequently multiplied by an unknown positive factor
+or shifted by a constant. The argument uses a linear bound on the
+local distance to the vacuum, a local positive contraction and
+one-variable analytic continuation. No lower bound on discrete
+particle weights enters. The result is conditional on locality,
+positive energy, vacuum uniqueness and the stated field bounds.
+\end{abstract}
+
+\section{Two uniform estimates}
+
+Let $\mathcal M$ be an isotone, local net of von Neumann algebras
+on $\R^{1+3}$. Translations are implemented by strongly continuous
+unitaries $U(t,x)=\exp\ii(tH-x\cdot\mathbf P)$ with joint spectrum
+in $H\ge|\mathbf P|$. Write $\alpha$ for their action,
+$\alpha_t=\alpha_{t,0}$ and
+\[
+ O_r=\{(t,x): |t|+|x|<r\},\qquad
+ P_s=\mathbf1_{[0,s]}(H),\qquad P_J=\mathbf1_J(H)
+\]
+with interval subscripts for other spectral sets. A unit vector
+$\Omega$ spans $\ker H$ and is cyclic for the union of bounded
+local algebras. Write $\omega$ for its state. We require covariance
+under translations but need no boosts.
+
+\begin{theorem}\label{th:distance}
+There is a numerical constant $C_*$ such that for every such net
+and every $A\in\mathcal M(O_r)$,
+\begin{equation}\label{eq:distance}
+ \norm{P_s(A-\omega(A)1)P_s}\le C_*rs\norm A.
+\end{equation}
+\end{theorem}
+
+A Hermitian point form $T$ is specified by consistent bounded
+self-adjoint compressions $P_s T P_s$ and their translates.
+Use the normalization and bound
+\begin{equation}\label{eq:bounds}
+  \omega(T)=0,\qquad \norm{P_1TP_1}\ge1,\qquad
+  \norm{P_sTP_s}\le C(1+s)^q\quad(s\ge0).
+\end{equation}
+Assume $C>0$ and $q\ge0$. For $g\in C_c^\infty(\R)$ write
+$T(g)=\int g(t)\alpha_t(T)\,\dd t$ on
+$\D=\bigcap_{k\ge0}\operatorname{dom}(1+H)^k$. Section~\ref{sec:time}
+justifies this definition. For real $g$ supported in $(-r,r)$
+assume the closure from $\D$ is affiliated with $\mathcal M(O_r)$.
+Thus its polar partial isometry and the spectral projections of
+its absolute value belong to that algebra. This is an explicit
+locality hypothesis on closed operators. See also \cite{affiliation}
+for a way to check it. We never select a self-adjoint extension.
+
+\begin{theorem}\label{th:detect}
+Given $C,q$ there are a nonnegative real $g\in C_c^\infty((-1,1))$
+of integral one and numbers $0<d<M<\infty$, $b>0$ depending
+only on these data such that
+\begin{align}
+ \norm{P_{[d,M]}T\Omega}&\ge b,&
+ \norm{P_{[d,M]}T(g)\Omega}&\ge b,\label{eq:point}\\
+ \norm{P_{[d,M]}V\Omega}&\ge b,&
+ \overline{T(g')} &= V |\overline{T(g')}|.\label{eq:bounded}
+\end{align}
+Here $V$ is zero on the kernel of the closed operator.
+In particular the same local contraction $V$ is obtained from
+$aT+b_0 1$ for any $a>0$ and any real $b_0$.
+\end{theorem}
+
+The vector $T\Omega$ in \eqref{eq:point} is used only with the
+displayed cutoff. The theorem is a uniform implication across
+different nets and different Hilbert spaces. Separating properties
+of one vacuum by themselves give no such family estimate.
+The argument below uses positive-energy uniqueness in the spirit
+of \cite{hegerfeldt}. We include the quantitative step.
+For context on additional phase space conditions and accessible
+vacua see \cite{dybalski}. No compactness of a local unit ball or
+assumption about a finite number of species is used here.
+
+\section{The local distance to the vacuum}\label{sec:local}
+
+\begin{proof}[Proof of Theorem~\ref{th:distance}]
+Change length units by $r$, multiplying the generators by $r$.
+It suffices to take $r=1$, $0<s\le1$ and a self-adjoint
+contraction $A$. For $rs\ge1$ the triangle inequality suffices
+in the original units. Take real and imaginary parts at the end.
+Average translates of $A$ against a fixed smooth nonnegative
+spacetime test of integral one supported in $O_1$. The result
+$B$ lies in $\mathcal M(O_2)$, satisfies $\omega(B)=\omega(A)$
+and has uniformly bounded translation derivatives. All averages
+of bounded operators can first be taken weakly. On $P_s\HH$,
+$\norm{(U(t,x)-1)P_s}\le s(|t|+|x|)$, so
+$\norm{P_s(A-B)P_s}\le 2s$.
+
+For real Schwartz $h$ on $\R^3$ set $h_\rho(x)=\rho^3h(\rho x)$,
+$Z_\rho(h)=\int h_\rho(x)\alpha_{0,x}(B)\,\dd^3x$.
+For $K=H,H+P^{\rm sp}_k,H-P^{\rm sp}_k$, with
+$P^{\rm sp}_k$ a component of $\mathbf P$, one has
+\begin{equation}\label{eq:double}
+ \norm{[Z_\rho(h),[K,Z_\rho(h)]]}\le C_h\rho^3 .
+\end{equation}
+Indeed the derivative $[K,B]$ is bounded and localized in a
+fixed slightly larger cone, by the construction of $B$.
+In the double integral only $|x-y|\le 6$ contributes by locality.
+Use the $L^1$ norm of one weight and the supremum of the other.
+
+For a unit $\psi\in P_L\HH$ and $Z=Z_\rho(h)$, the function
+$\langle e^{\ii uZ}\psi,K e^{\ii uZ}\psi\rangle$ is nonnegative
+for all real $u$, starts at most at $2L$ and has second
+derivative bounded in modulus by \eqref{eq:double}. Bounded
+first commutators give invariance of $\operatorname{dom}K$
+by the exponential series in the graph norm. Minimizing the
+quadratic upper bound and using self-adjointness gives
+\begin{equation}\label{eq:first}
+ \norm{P_L\ii[K,Z_\rho(h)]P_L}
+ \le 2\sqrt{C_h L}\,\rho^{3/2}\qquad (L>0).
+\end{equation}
+By taking differences the estimate holds for each spatial
+generator as well.
+
+Choose real even Schwartz $w$ with $\widehat w$ smooth, compactly
+supported and equal to one on the ball of radius three. Use
+$\widehat w(p)=\int e^{-\ii p\cdot x}w(x)\,\dd^3x$.
+Then
+\[
+ P_sBP_s=P_s Z_s(w)P_s,\qquad
+ w_\rho-w_{\rho/2}=\rho^{-1}\sum_{k=1}^3\partial_k(h_k)_\rho
+\]
+for fixed real Schwartz $h_k$. The first identity follows by
+joint spectral approximation on the ball $|\mathbf P|\le s$.
+All differences there have size at most $2s$. For the second,
+take $\widehat h_k(p)=-\ii p_k
+(\widehat w(p)-\widehat w(2p))/|p|^2$, extended by zero near zero.
+Integration by parts and \eqref{eq:first} give
+\[
+ \norm{P_s(Z_\rho(w)-Z_{\rho/2}(w))P_s}
+ \le C\sqrt s\,\rho^{1/2}.
+\]
+The sum for $\rho=s, s/2,\ldots$ is at most $C's$.
+
+To identify the endpoint, $Z_\rho(w)\Omega$ converges in norm
+as $\rho\downarrow0$ to the spatially invariant projection of
+$B\Omega$ by the spectral theorem. For every fixed $L>0$,
+\[
+ \norm{H P_L Z_\rho(w)\Omega}\le 2\sqrt{C_w L}\,\rho^{3/2}.
+\]
+Thus the limiting vector belongs to $\ker H$ and equals
+$\omega(B)\Omega$. The commutator of $Z_\rho(w)$ with any fixed
+bounded local observable tends to zero in norm, since only a
+bounded spatial region can contribute. Global cyclicity and
+uniform boundedness give strong convergence to $\omega(B)1$.
+The sum above now proves \eqref{eq:distance}.
+\end{proof}
+
+\section{A time average and its vacuum cost}\label{sec:analytic}
+
+Here is the one-dimensional analytic estimate we need.
+Fix $D\in\mathcal M(O_{r/4})$, $\norm D\le N$ with $N>0$,
+and $I=(-r/2,r/2)$. Put
+\[
+ X=\frac1{|I|}\int_I\alpha_u(D^*D)\,\dd u,\qquad
+ E=X(X+\ell)^{-1},\qquad \ell>0.
+\]
+Both are in $\mathcal M(O_r)$ and $0\le E\le1$. Two complementary
+bounds follow from \eqref{eq:distance} and scalar spectral calculus,
+\begin{equation}\label{eq:effect}
+ \norm{EP_1}^2\le C_*r+\ell^{-1}\norm{D\Omega}^2,\qquad
+ \frac1{|I|}\int_I\norm{\alpha_u(D)(1-E)\eta}^2\,\dd u
+ \le \ell/4\quad(\norm\eta\le1).
+\end{equation}
+Indeed $E^2\le E\le X/\ell$ and $x\ell^2/(x+\ell)^2\le\ell/4$.
+
+\begin{lemma}\label{lem:analytic}
+For fixed $f\in C_c^\infty(\R)$ put
+$Z=\int f(t)\alpha_t(D)\,\dd t$. As $\ell\downarrow0$,
+\[
+ \norm{P_1 Z(1-E)}\longrightarrow0
+\]
+uniformly for fixed $r,N,f$, including variation of the underlying
+net.
+\end{lemma}
+\begin{proof}
+Take unit vectors $\psi,\eta$ and $\xi=(1-E)\eta$. The function
+\[
+ F(z)=\langle\psi,e^{\ii z(H-1)}P_1 D e^{-\ii zH}\xi\rangle
+\]
+is analytic for $\operatorname{Im}z<0$, bounded by $N$, and
+continuous up to the real line. Here the inner product is
+linear in its second entry. At real $u$ its modulus is at most
+$\norm{\alpha_u(D)\xi}$. Positivity of $H$ on the right and
+the upper energy cutoff on the left are both essential.
+
+Fix $a>0$. For $t\in\supp f$ let
+\[
+ \beta_a=|I|\inf_{\substack{t\in\supp f\\ u\in I}}
+ \frac{a}{\pi((u-t)^2+a^2)}>0
+\]
+for nonzero $f$. The Poisson bound for $\log(|F|/N)\le0$ gives
+\begin{equation}\label{eq:poisson}
+ |F(t-\ii a)|\le N\big(\ell/(4N^2)\big)^{\beta_a/2}
+ \quad(0<\ell<4N^2).
+\end{equation}
+In detail one can use the bounded subharmonic function
+$\max(\log(|F|/N),-k)$ and the disk mean inequality after
+mapping the half-plane to the disk. Let $k$ increase to infinity,
+discard the nonpositive contribution outside $I$, and use the
+minimum of the kernel on $I$. Jensen's inequality for the
+normalized integral of $|F|^2$ and \eqref{eq:effect} give the claim.
+
+To return to the boundary set $w(t)=e^{\ii t}f(t)$. Integrating
+the Cauchy--Riemann equation against $w$ and integrating by parts
+bounds the difference between the integrals at depths $a$ and
+zero by $aN\norm{w'}_1$. Start at positive depth and use dominated
+convergence at zero. Thus
+\begin{equation}\label{eq:transfer}
+ \norm{P_1Z(1-E)}\le
+ aN\norm{w'}_1+N\norm f_1\big(\ell/(4N^2)\big)^{\beta_a/2}.
+\end{equation}
+First take $\ell$ to zero at fixed $a$, then let $a$ decrease.
+The proof required no energy bound on $(1-E)\eta$.
+\end{proof}
+
+\section{Time smearing and closed graphs}\label{sec:time}
+
+Let $Q_n=P_{[n,n+1)}$ for $n=0,1,\ldots$.
+For any integer $k\ge0$,
+\begin{equation}\label{eq:block}
+ \norm{Q_m T(f)Q_n}
+ \le C_{k,f}(1+m+n)^q(1+|m-n|)^{-k}.
+\end{equation}
+To see this, write each propagator on the block as a scalar
+phase times the exponential of the bounded remainder of $H$
+after subtracting the left endpoint. The remainder has norm at
+most one. Integrate by parts $k$ times against the relative
+scalar phase, using \eqref{eq:bounds}. The constants use $C,q$
+and finitely many $L^1$ derivative norms. For each integer $p\ge0$
+the blocks after multiplication on the left by $(1+H)^p$
+and on the right by $(1+H)^{-p-\lceil q\rceil}$ have summable
+row and column bounds when $k>p+q+2$. This follows from
+$1+m+n\le 2(1+n)(1+|m-n|)$. Consequently $T(f)$ acts
+continuously on $\D$, its formal adjoint is $T(\overline f)$
+and any fixed finite product has a uniform bound on $P_1\HH$.
+Translations through a fixed time keep these energy norms.
+
+For $F=T(g)$, $g$ real, let $L=\overline F$ and
+\[
+ D=L(1+\lambda^2 L^*L)^{-1},\qquad\lambda>0.
+\]
+Then $D$ belongs to the local algebra specified by the support
+and
+\begin{align}
+ \norm{D}&\le(2\lambda)^{-1},&
+ \norm{D\Omega}&\le\norm{F\Omega},\label{eq:dominate}\\
+ \norm{(D-F)P_1}+\norm{(D^*-F)P_1}
+ &\le\lambda\norm{F^2 P_1}.\label{eq:both}
+\end{align}
+For the first error use $F-D=\lambda^2 D L^*L$ on $\D$.
+For the second use $D^*=L^*(1+\lambda^2 LL^*)^{-1}$ and the
+corresponding identity with $LL^*$. Both products agree with
+$F^2$ on $\D$, since $L,L^*$ there restrict to $F$ and
+$F\D\subset\D$. The vacuum estimate follows from the scalar
+inequality $x/(1+\lambda^2x^2)\le x$ in the polar decomposition.
+This step concerns the closure from the specified domain.
+
+\section{One common vacuum test}
+
+\begin{proof}[Proof of Theorem~\ref{th:detect}]
+Fix a smooth nonnegative real test $f$ of integral one supported
+close enough to the origin that for every sufficiently small
+$r>0$ and every smooth nonnegative real $g$ of integral one
+supported in $(-r/4,r/4)$,
+\begin{equation}\label{eq:wide}
+ \norm{P_1 T(f*g)P_1}\ge 3/4,\qquad
+ \norm{T(f*g)P_1}\le C_f .
+\end{equation}
+For the first assertion the difference from $P_1TP_1$ is at
+most $2C2^q$ times the support radius of $f*g$.
+For the second average the translates of $T(f)$ against $g$,
+using \eqref{eq:block}. In particular $C_f$ is independent
+of how small the support of $g$ will be.
+
+Choose $0<r<1$ so small that $(C_f+1)\sqrt{C_*r}<1/8$ and fix
+one such $g$. Use \eqref{eq:both} to choose $\lambda>0$ small
+enough that the sum of the two errors is at most $1/8$
+uniformly, now allowing dependence on $g$. For the resulting
+$D$ and $Z$ of Lemma~\ref{lem:analytic}, time covariance and
+\eqref{eq:wide} give
+\[
+ \norm{P_1 ZP_1}\ge5/8,\qquad \norm{Z^*P_1}\le C_f+1.
+\]
+Use the lemma at $N=(2\lambda)^{-1}$ to fix $\ell>0$ so small
+that $\norm{P_1Z(1-E)}\le1/8$. Decomposing $1=E+(1-E)$ gives
+\[
+ \frac58\le \frac18+
+ (C_f+1)\left(\sqrt{C_*r}+\ell^{-1/2}\norm{D\Omega}\right).
+\]
+By \eqref{eq:dominate}, $\norm{T(g)\Omega}\ge c>0$
+with $c$ common to the whole class. The order of the choices
+matters. Estimating $\norm{Z^*P_1}$ by $\norm D$ here would
+lose control as $r$ decreases.
+
+For $0<u\le1$ apply \eqref{eq:both} again, now with
+$\lambda=\sqrt u$. Since $F=T(g)$ is centered, \eqref{eq:distance}
+and $\Omega\in P_u\HH$ give
+\[
+ \norm{P_u F\Omega}
+ \le 2\norm{(F-D)P_1}+C_*ru\norm D\le C_g\sqrt u .
+\]
+At high energies \eqref{eq:block} gives
+$\norm{P_{(v,\infty)}F\Omega}\le C'_g/v$.
+Consequently there are $0<u<v$ with
+$\norm{P_{[u,v]}F\Omega}\ge c/2$. On this interval time
+smearing multiplies $P_{[u,v]}T\Omega$ by a function of
+modulus at most one. This proves \eqref{eq:point} with these
+preliminary endpoints.
+
+Finally take $Y=\overline{T(g')}$. Since
+$Y\Omega=-\ii HF\Omega$, we have $\norm{Y\Omega}\ge uc/2$
+and $P_{\{0\}}Y\Omega=0$. Also $\norm{Y^*Y\Omega}$ and
+$\norm{HY\Omega}$ have uniform upper bounds by \eqref{eq:block}.
+Interpolation of moments of $|Y|$ yields
+\begin{equation}\label{eq:polar}
+ \langle Y\Omega,V\Omega\rangle
+ =\langle\Omega,|Y|\Omega\rangle
+ \ge\frac{\norm{Y\Omega}^3}{\norm{Y^*Y\Omega}}\ge c_1>0 .
+\end{equation}
+Choose $0<d\le u$ and $M\ge v$ so that the norm of $Y\Omega$
+outside $[d,M]$ is at most $c_1/2$. Indeed the low tail is
+at most $d\norm{F\Omega}$ and the high tail at most
+$\norm{HY\Omega}/M$. Cauchy--Schwarz on the remaining interval
+and the uniform upper bound on $\norm{Y\Omega}$ give
+\eqref{eq:bounded}. The last assertion follows from
+$\int g'=0$ and uniqueness of the polar partial isometry.
+\end{proof}
+
+\paragraph{Limits of the argument.}
+We obtain no numerical value useful for a simulation. The exponent
+in \eqref{eq:poisson} can be very small. A field with an
+uncontrolled polynomial constant after rescaling need not have
+a uniform signal by this proof. The construction also uses a
+one-dimensional vacuum at the endpoint of the spatial averaging
+argument. For a mixture one must first work in its individual
+vacuum sectors. The checks in \path{checks/rigidity} concern
+specific algebraic estimates and the analytic bound, leaving
+the infinite-dimensional theorem for mathematical review.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{hegerfeldt} G.~C. Hegerfeldt,
+\emph{Particle Localization and the Notion of Einstein Causality},
+\href{https://arxiv.org/abs/quant-ph/0109044}{quant-ph/0109044}.
+\bibitem{dybalski} W. Dybalski,
+\emph{Coincidence Arrangements of Local Observables and
+Uniqueness of the Vacuum in QFT},
+\href{https://arxiv.org/abs/0905.2050}{arXiv:0905.2050}.
+\bibitem{affiliation} \emph{Local bounded operators from
+time-smeared fields}, companion draft, \path{papers/affiliation.pdf},
+Section 1.
+\end{thebibliography}
+\end{document}

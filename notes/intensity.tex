@@ -1,0 +1,428 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lgen}{\mathcal L}
+\newcommand{\ex}[1]{\langle #1\rangle}
+\newcommand{\HS}{\mathcal S_2}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A trace bound linear in the\\local spectral weight}{Local spectral weight}
+\begin{abstract}
+We compare the change of a log partition function with a sum of
+local transition probabilities weighted by their individual
+Boltzmann factors. The lower bound is linear even for transitions
+of arbitrarily small strength. A frequency decomposition of the
+trial evolution lets one cancel its energy cost separately in
+each frequency window. A detector inequality controls the
+reverse part and a commutator estimate bounds the loss of
+intensity during the evolution. The constants are uniform
+under joint rescaling of lengths and energies. In particular
+a pressure smaller than the inverse cube of the time suppresses
+the spatial average of bounded local signals at the reciprocal energy scale.
+\end{abstract}
+
+\section{The estimate}
+
+Let $H\ge0$ be self-adjoint with $Z(R/4)=\Tr e^{-RH/4}<\infty$
+for a period $R>0$. Write $Y(t)=\log Z(t)$, allowing $+\infty$
+at shorter times, and $\rho=e^{-RH}/Z(R)$. Work with finitely
+many bounded operators $C_i$, $1\le i\le n$, satisfying
+\begin{equation}\label{eq:band}
+       (C_i)_{ab}=0 \quad\text{unless}\quad
+       d\le E_a-E_b\le b_+,\qquad 0<d<b_+<\infty .
+\end{equation}
+Entries refer to any orthonormal energy basis, with repeated
+eigenvalues included. Denote $U(z)=e^{\ii zH}U e^{-\ii zH}$
+for an operator $U$. Assume the relative-time row bound
+\begin{equation}\label{eq:rows}
+ A_C(z)=\max_i\sum_j\norm{[C_i(z)^*,C_j]}
+                    \le K(1+|z|)^p\qquad (z\in\R)
+\end{equation}
+with $K\ge1$ and $p\ge0$. We measure time in fixed units for now.
+
+\begin{theorem}\label{th:main}
+There exists $c>0$ depending only on $d,b_+,K,p$ such that for
+$0<t\le R$,
+\begin{equation}\label{eq:main}
+ Y(t)-Y(R)\ \ge\
+ c\min\{1,R-t\}
+ \sum_{i,a,b}\rho_{bb}e^{-t(E_a-E_b)}|(C_i)_{ab}|^2 .
+\end{equation}
+There is no positive lower threshold on the signal of a single
+site. There is also no dependence of $c$ on the number of sites
+or the density of energy levels.
+\end{theorem}
+
+For a two-level system of spacing $d$ use a jump of amplitude
+$\alpha$ from the bottom state. The sum on the right is
+$|\alpha|^2 e^{-td}/(1+e^{-Rd})$. More generally, for independent
+identical sites it adds exactly over sites. Under the same row
+bound this addition still gives a lower estimate for interacting
+operators. The sum equals
+$\sum_i\norm{(e^{-t\ad H/2} C_i)\rho^{1/2}}_2^2$ where
+the multiplier is applied to entries in \eqref{eq:band}.
+In the trace bound of \cite[Theorem 2.1]{ordered} the small
+signal can enter quadratically and the energy is averaged
+before exponentiation. Here the thermal weight is applied
+before summing.
+
+\section{Time translates and frequency windows}
+
+We first work on any finite compression by a spectral projection
+$P_L=\mathbf1_{[0,L]}(H)$. All constants controlling the rows
+will be applied only after removing this compression. We write
+$C_i,H$ for the compressed operators in this section.
+
+Choose a real even $g\in C_c^\infty(\R)$ with
+$\supp g\subset[-\delta,\delta]$, $\int g^2=1$. For this
+section use the unitary Fourier pair
+\[
+ g(s)=(2\pi)^{-1/2}\int q(u)e^{\ii us}\,\dd u,\qquad
+              \norm q_2=1.
+\]
+In particular $q$ is real. Define
+\begin{align*}
+ D_i&=e^{-t\ad H/2}C_i,\\
+ B_i(\eta)&=g(\ad H-\eta)D_i,\qquad
+         d-\delta\le\eta\le b_++\delta .
+\end{align*}
+We set $B_i(\eta)=0$ outside the interval. Relative to the time
+variable $u$, $B_i$ is the Fourier transform with negative
+sign of $q(u)D_i(u)$. Introduce three self-adjoint operators
+\begin{align}
+ V&=\sum_i\int B_i(\eta)^*B_i(\eta)\,\dd\eta,\label{eq:V}\\
+ J&=\sum_i\int \eta B_i(\eta)^*B_i(\eta)\,\dd\eta,\label{eq:J}\\
+ W&=\sum_i\int e^{t\eta} B_i(\eta)B_i(\eta)^*\,\dd\eta .
+                                                        \label{eq:W}
+\end{align}
+The order of the two factors in $W$ matters.
+
+\begin{lemma}\label{lem:parseval}
+For the trace-preserving generator
+\[
+ \Lgen X=\sum_i\int B_i(\eta) X B_i(\eta)^*\,\dd\eta
+                         -\tfrac12(VX+XV)
+\]
+and its trace dual one has
+\begin{align}
+ V &=\sum_i\int |q(u)|^2 D_i(u)^*D_i(u)\,\dd u,\label{eq:PV}\\
+ \Lgen^* H &= J\le (b_++\delta)V,\label{eq:PJ}\\
+ W&=\sum_i\int |q_t(u)|^2 C_i(u) C_i(u)^*\,\dd u,
+          \qquad \norm{q_t}_2^2=M\le e^{t\delta}.\label{eq:PW}
+\end{align}
+Here $q_t$ is the inverse transform of
+$g_t(s)=e^{-ts/2}g(s)$. The completely positive part of
+$\Lgen$ can equally be written as a mixture of the jumps
+$D_i(u)$ with weight $|q(u)|^2\,\dd u$.
+\end{lemma}
+\begin{proof}
+The two versions of the jumps and \eqref{eq:PV} follow from
+Parseval by taking matrix entries. For \eqref{eq:PJ} note that
+the two entries leading from inputs $l,r$ into output $a$
+have frequencies $x=E_a-E_l$ and $y=E_a-E_r$. Their coefficient
+in $\Lgen^* H$ uses $E_a-(E_l+E_r)/2=(x+y)/2$. The evenness
+of $g$ gives
+\[
+ \int\eta g(x-\eta)g(y-\eta)\,\dd\eta
+   =\frac{x+y}2\int g(x-\eta)g(y-\eta)\,\dd\eta
+\]
+by reflection in the midpoint. This proves the operator
+identity. The upper bound follows from the support in $\eta$.
+Finally $e^{t\eta/2}B_i(\eta)=g_t(\ad H-\eta)C_i$.
+Parseval gives \eqref{eq:PW}, including the claimed bound
+on $M$ by integration of $g_t^2$.
+\end{proof}
+
+The margin $\delta$ in \eqref{eq:PJ} is useful. To see why
+one cannot in general use $b_+$ at finite time resolution, take
+two unit entries into the same output with transfers
+$b_+,b_+-x$ in $D$. In the two input states the diagonal of
+$b_+V-J$ is $0,x$, while the off-diagonal is
+$x\int g(s)g(s-x)\,\dd s/2$. For small $x>0$ the determinant
+is negative. Interference can therefore invalidate the
+pointwise energy bound even when both entries raise energy.
+
+\section{A trial state with matched entropy and energy}
+
+Start the evolution $\rho_s=e^{s\Lgen}\rho$ in the Gibbs
+state of the compressed Hamiltonian at $R$, normalizing by the
+compressed partition sum. Write $V_s=\Tr\rho_s V$, $W_s=\Tr\rho_s W$,
+$U_s=\Tr\rho_s H$. The finite-dimensional positivity and
+invertibility argument of \cite[Section 2]{ordered} applies by
+integration over $\eta$. In the eigenbasis of the current
+$\rho_s$ with eigenvalues $p_l>0$, its entropy derivative is
+\[
+ \mathcal S'(\rho_s)
+   =\sum_{i,a,l}\int |(B_i(\eta))_{al}|^2
+                           p_l\log(p_l/p_a)\,\dd\eta.
+\]
+Use $x\log(x/y)\ge(1+t\eta)x-e^{t\eta}y$ for each $\eta$.
+By \eqref{eq:PJ}, $\mathcal S'(\rho_s)-t U'_s\ge V_s-W_s$.
+Here the eigenspace indices for the entropy calculation have
+no prescribed relation to the energies. The operator identity
+in Lemma~\ref{lem:parseval} is what makes the cancellation hold.
+
+The variational inequality for the Gibbs state at $t$ now gives,
+for every $\tau\ge0$,
+\begin{equation}\label{eq:trial}
+ Y(t)-Y(R)\ge (R-t)U_0+\int_0^\tau (V_s-W_s)\,\dd s .
+\end{equation}
+The term at the initial energy will pay for the part of $W_s$
+already present at $s=0$.
+
+\paragraph{Passage to the full space.}
+Fix $R,n,t,\delta$. All multipliers above are bounded maps on
+the operators in question. For $D_i$ use a smooth compact cutoff
+equal to one on the band before Fourier inversion. Integrals
+against time translates with integrable kernels act boundedly.
+The compressed $D_i$ are $P_L D_i P_L$. They and their adjoints
+converge strongly with uniformly bounded norms for fixed data,
+also after each time translation. Thus \eqref{eq:PV} and
+\eqref{eq:PW} give strong convergence of $V,W$ by domination.
+As in \cite[Section 2]{ordered}, the generators converge on
+trace class in trace norm by the time mixture, and their
+exponentials converge on each input uniformly on bounded trial
+intervals. Consequently \eqref{eq:trial} passes to the full
+space, without taking limits of the trial entropies. The initial
+energy converges since $Z(R/4)<\infty$. Lower semicontinuity of
+the mean energy, obtained by first testing with a bounded
+spectral truncation, and \eqref{eq:PJ} give
+\begin{equation}\label{eq:U}
+            U_s\le U_0+(b_++\delta)\int_0^s V_l\,\dd l .
+\end{equation}
+In particular all these energies are finite. In the rest of the
+proof the operators are uncompressed.
+
+\section{Control during the trial evolution}
+
+Set $k=K/d$. The lowering estimate in
+\cite[Lemma 2.2]{ordered} gives $\sum_i C_i C_i^*\le k H$ as
+quadratic forms. Simultaneous time translation leaves $H$
+unchanged. Therefore \eqref{eq:PW} gives
+\begin{equation}\label{eq:Wcost}
+                           W_s\le Mk U_s .
+\end{equation}
+
+To bound the loss of $V_s$, use the mixture in \eqref{eq:PV}.
+Write $D_\alpha=D_i(u)$ with $\dd\alpha$ counting the sites
+and using $|q(u)|^2\dd u$ for time. Let $A_D$ be the row
+function \eqref{eq:rows} with $C$ replaced by $D$. Define
+\[
+ S^2=\iint |q(u)|^2 |q(v)|^2
+                A_D(u-v) A_D(v-u)\,\dd u\,\dd v .
+\]
+The anticommutator term in $\Lgen$ and the symmetry in
+$\alpha,\beta$ give the bounded operator identity
+\begin{align}
+ \Lgen^* V
+   ={}&\frac12\iint [D_\alpha,D_\beta]^*[D_\alpha,D_\beta]\,
+                                      \dd\alpha\,\dd\beta\notag\\
+      &+\iint D_\beta^*[D_\alpha^*,D_\beta]D_\alpha\,
+                                      \dd\alpha\,\dd\beta .
+                                                         \label{eq:comm}
+\end{align}
+Indeed after expanding the square, its mixed terms cancel
+the first part of the second integral. The rest gives the
+gain term and $-V^2$.
+
+In a vector $\xi$ put $a_i(u)=\norm{D_i(u)\xi}$. At fixed
+$u,v$ the absolute contribution of the last line after summing
+over sites is at most
+\[
+ \sqrt{A_D(u-v) A_D(v-u)}
+       \left(\sum_i a_i(u)^2\right)^{1/2}
+       \left(\sum_j a_j(v)^2\right)^{1/2}
+\]
+by the row and column norm bound. Cauchy--Schwarz in $u,v$
+gives at most $S\ex{\xi,V\xi}$ after integration. Consequently
+\begin{equation}\label{eq:persist}
+       \Lgen^* V\ge -S V,\qquad V_s\ge e^{-Ss} V_0 .
+\end{equation}
+Taking a supremum over absolute time shifts in the row estimate
+would lose the useful constant here.
+
+\subsection{Constants independent of the temperature}
+
+Fix once and for all a real even smooth function $g_0$ of
+$L^2$ norm one supported in $[-1,1]$. Use
+\[
+ \delta=\frac{d}{1+td},\qquad
+ g(s)=\delta^{-1/2}g_0(s/\delta),\qquad
+ q(u)=\delta^{1/2}q_0(\delta u).
+\]
+Then $M\le\mathrm e$ and $b_++\delta\le b_++d$.
+Choose a smooth cutoff $\zeta$ supported in $[d/2,2b_+]$
+and equal to one on $[d,b_+]$. Write
+$\zeta(\omega)e^{-t\omega/2}=\int f_t(y)e^{\ii y\omega}\dd y$.
+Integration by parts gives, for an integer $l>p+1$,
+\[
+ \int |f_t(y)|(1+|y|)^p\,\dd y
+                  \le C_l (1+t)^l e^{-td/4}.
+\]
+Apply this to the two time integrals in
+$[D_i(z)^*,D_j]$. By \eqref{eq:rows} we obtain
+\begin{equation}\label{eq:rowD}
+     A_D(z)\le C_l^2 K(1+t)^{2l}e^{-td/2}(1+|z|)^p .
+\end{equation}
+The root mean square of $(1+|u-v|)^p$ in the definition of
+$S$ is bounded by $C(1+\delta^{-1})^p$ by scaling. Hence
+$S\le S_*$ with a constant depending only on $d,b_+,p,K$
+and the fixed choices made from these parameters.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Combine \eqref{eq:trial}, \eqref{eq:U} and \eqref{eq:Wcost} to get
+\begin{align*}
+ Y(t)-Y(R)
+ \ge{}&(R-t-Mk\tau)U_0\\
+      &+\int_0^\tau
+        \big(1-Mk(b_++\delta)(\tau-s)\big)V_s\,\dd s .
+\end{align*}
+For $t<R$ take
+\[
+ \tau=\min\left\{\frac{R-t}{Mk},\
+         \frac1{Mk(b_++\delta)},\ \frac1{1+S_*}\right\}.
+\]
+The first term is nonnegative and the factor in parentheses
+is at least $s/\tau$. Thus the integral is at least
+$\tau V_0/(2\mathrm e)$ by \eqref{eq:persist}.
+The initial state is stationary under the time translations
+of $H$, so \eqref{eq:PV} gives exactly the sum in
+\eqref{eq:main} for $V_0$. Since $\tau\ge c'\min\{1,R-t\}$
+the theorem follows, including $t=R$ by equality.
+\end{proof}
+
+\section{No upper end of the transfer band}
+
+The following variant loses a fixed amount in inverse temperature.
+It needs neither an upper frequency cutoff nor a bounded
+commutator with $H$ for $C_i$.
+
+\begin{theorem}\label{th:high}
+Suppose only that the transfers of the bounded $C_i$ are at
+least $d>0$ and that \eqref{eq:rows} holds. For any $\ell>0$
+there exists $c>0$ depending only on $K,p,d,\ell$ such that
+\begin{equation}\label{eq:high}
+ Y(t)-Y(R)\ge c\min\{1,R-t\}
+       \sum_{i,a,b}\rho_{bb}
+               e^{-(t+\ell)(E_a-E_b)}|(C_i)_{ab}|^2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use $T=t+\ell$ in place of $t$ in the definitions of
+$D_i,g,\delta,B_i,W,M$ and in the entropy tangent. Keep $t$
+in the target Gibbs state. For the multiplier defining $D_i$
+use a cutoff that is zero below $d/2$ and one above $d$.
+The kernel estimate preceding \eqref{eq:rowD} still holds with
+$T$ in place of $t$ and constants depending on $\ell,d,l$.
+Indeed all derivatives through order $l$ are integrable on the
+upper half-line due to $T\ge\ell$. Multiplication by $\omega$
+also gives an integrable time kernel by this argument.
+In particular $D_i$ and $[H,D_i]$ are bounded. The row proof
+still gives a uniform $S_*$.
+
+In each compression use $b_+=L$ for $L>d$ and integrate over
+all real $\eta$. The window vanishes outside a bounded interval
+for that compression. We rewrite the integrals by Parseval
+before taking the limit.
+The entries of $C_i^*$ lower energy by at least $d$, which is
+all that the proof of \cite[Lemma 2.2]{ordered} uses. Hence
+\eqref{eq:Wcost} still holds. Now $J\ge0$ since
+$\eta\ge d-\delta\ge0$. In a finite compression put
+$J_s=\Tr\rho_s J$. The entropy inequality gives
+\[
+ Y(t)-Y(R)\ge (R-t)U_0+
+            \int_0^\tau (V_s+\ell J_s-W_s)\,\dd s .
+\]
+To remove the compression, use the bounded expression
+\[
+ J=\tfrac12\sum_i\int |q(u)|^2
+ \left(D_i(u)^*[H,D_i(u)]+[D_i(u)^*,H]D_i(u)\right)\dd u .
+\]
+This follows from \eqref{eq:PJ} in each compression and
+passes by strong convergence of the compressed commutators.
+Thus $J_s\ge0$ also in the limit and
+$U_s\le U_0+\int_0^s J_l\,\dd l$ by lower semicontinuity.
+All other terms pass as in Section 3. The resulting bound is
+\[
+ (R-t-Mk\tau)U_0+
+       \int_0^\tau\left(V_s+(\ell-Mk(\tau-s))J_s\right)\dd s
+       \ \le\ Y(t)-Y(R).
+\]
+Take $\tau=\min\{(R-t)/(Mk),\ell/(Mk),1/(1+S_*)\}$.
+The terms in $U_0,J_s$ are nonnegative, and
+\eqref{eq:persist} bounds the remaining integral below by
+$\tau V_0/\mathrm e$.
+\end{proof}
+
+\section{The spatial scale}
+
+Here is a useful consequence of Theorem~\ref{th:main}. Suppose
+that $F_i$ are contractions on a three-dimensional torus of
+side $R$ with centers on a grid of spacing at least $L>0$.
+Use the largest circular coordinate distance $r_{ij}$. Assume
+that for $i\ne j$
+\begin{equation}\label{eq:strict}
+ [F_i(u)^*,F_j(v)]=0\qquad
+                (|u-v|<c_0 r_{ij}-c_1 L)
+\end{equation}
+for fixed $c_0>0,c_1\ge0$. The fields may depend on $L$.
+Fix $0<d_1<d_2$ and let $\chi\in C_c^\infty((0,\infty))$
+equal one on $[d_1,d_2]$. Apply the theorem to
+$H'=LH$ at times $t/L,R/L$, using $C_i=\chi(\ad H') F_i$.
+The transfer band is fixed for $H'$. The row bound in its
+time variable follows by Fourier inversion and \eqref{eq:strict}.
+In detail,
+\[
+ \norm{[C_i(z)^*,C_j]}
+ \le C_N \left(1+
+          (c_0 r_{ij}/L-c_1-|z|)_+\right)^{-N},
+\]
+where the translate on the left uses $H'$. The double
+integral vanishes in the cone, and outside it at least one
+kernel is in a tail when the positive part is large.
+Boundedness suffices on the diagonal. Counting shells of width
+$L$ gives \eqref{eq:rows} with $p=3$ and uniform $K$ for $N>3$.
+
+In particular if $R\ge t+L$, the result is
+\begin{equation}\label{eq:local}
+ Y(t)-Y(R)\ge c
+  \sum_i\sum_{d_1\le L(E_a-E_b)\le d_2}
+             \rho_{bb}e^{-t(E_a-E_b)}|(F_i)_{ab}|^2 .
+\end{equation}
+The constant depends only on the displayed geometry and band.
+With $n\ge c_2(R/L)^3$ and identical signals at the translates,
+the log trace difference per spatial volume therefore bounds
+the single-site thermal weight times $L^{-3}$. In particular
+$t=L$ tests energies of order $1/L$ without losing any power
+of $L$. The passage from these thermal signals to a limiting
+local algebra requires a separate approximation argument.
+
+\paragraph{Checks and scope.}
+The finite examples in \path{checks/intensity} use a time circle
+with a finite Fourier window. They test the frequency identities,
+interference, the positive commutator square and trace bounds.
+They do not establish an upper bound on thermal pressure
+in the Wilson theory or a nonzero signal at every scale.
+The generator used here supplies trial states. It asserts no
+physical dissipation in the gauge theory.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{ordered} \emph{Thermal pressure forced by a visible
+energy interval}, companion draft, \path{papers/ordered.pdf},
+Section 2. The lowering bound there develops the detector
+argument of D. Buchholz,
+\href{https://doi.org/10.1007/BF02097109}{Harmonic analysis
+of local operators}, Commun. Math. Phys. \textbf{129}
+(1990), 631--641.
+\end{thebibliography}
+\end{document}

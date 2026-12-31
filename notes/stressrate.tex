@@ -1,0 +1,462 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lgen}{\mathcal L}
+\newcommand{\ex}[1]{\langle #1\rangle}
+\newcommand{\HS}{\mathcal S_2}
+\numberwithin{equation}{section}
+\begin{document}
+
+\notetitle{A power test for the mass gap from one vacuum correlator}{The energy density at long times}
+\begin{abstract}
+We study the zero-spatial-separation two-point function of the
+energy density at Euclidean time $t$ in four spacetime dimensions.
+Under the point-field and local Ward hypotheses below, decay
+$o(t^{-8})$ implies a positive mass gap, including in the
+presence of continuous spectrum. Decay $O(t^{-8-\eta})$ on any
+diverging sequence also suffices. A weighted integral of two-point
+readings gives a one-scale criterion. The
+second difference of the raw correlator removes phase-dependent
+vacuum constants. For mixtures the power tests give a gap almost
+everywhere, with no uniform size asserted. The missing input for
+pure Yang--Mills theory is the large-time estimate itself.
+\end{abstract}
+
+\section{What is measured}
+
+Take the hypotheses of \cite[Section 1]{ward}. We state their
+content to specify the interface. We use a Poincar\'e covariant
+Wightman theory on $\R^{1+3}$ with positive spectrum in the
+closed future cone, translations $U(t,x)=\exp\ii(tH-x\cdot\mathbf P)$,
+$\ker H=\mathbb C\Omega$ with $\norm\Omega=1$, and dense compactly
+smeared word vectors. There is a Hermitian symmetric conserved
+local covariant rank-two stress tensor $T_{\mu\nu}$, centered by its vacuum values.
+Its point forms agree with the Wightman fields on the word
+domain, are compatible on nested energy intervals and satisfy
+\[
+ B_*(s)=\max_{\mu,\nu}\norm{P_sT_{\mu\nu}(0)P_s}
+ \le C_0(1+s)^{q_0},\qquad P_s=\mathbf1_{[0,s]}(H).
+\]
+Assume the local translation identity on the word domain for
+every field, including the tensor itself,
+\begin{equation}\label{eq:ward}
+ \ii[T_{0\nu}(a\otimes c),F(z)]=\partial_\nu F(z).
+\end{equation}
+Here $a$ is a real smooth compact time test of integral one and
+$c$ a real compact spatial cutoff equal to one on a neighborhood
+of the causal reach of the test of $F$ through $\supp a$.
+We use $\partial_tT_{0\nu}=\sum_j\partial_j T_{j\nu}$.
+
+Write $T=T_{00}(0)$ and $m=\inf(\spec H\cap(0,\infty))$ with
+$\inf\varnothing=\infty$. Use the positive measure
+$\mu(J)=\norm{P_J T\Omega}^2$ first for bounded Borel energy
+sets $J$, then by exhaustion. Define
+\begin{align}
+ G(t)&=\int_{(0,\infty)} e^{-tE}\,\dd\mu(E),\nonumber\\
+ D(t)&=G(t)-2G(2t)+G(3t)
+      =\int_{(0,\infty)} k(tE)\,\dd\mu(E),\qquad
+      k(y)=e^{-y}(1-e^{-y})^2.\label{eq:D}
+\end{align}
+Both are finite at positive times by the polynomial bound.
+In particular $0\le D(t)\le G(t)$. The same difference can be
+formed from an uncentered correlator because the constant
+cancels. The Euclidean identification of the component is a
+separate requirement in an application, as in \cite{stress}.
+
+\begin{theorem}\label{th:rate}
+Under these hypotheses the following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+ \item $m>0$.
+ \item $G(t)=o(t^{-8})$ as $t\to\infty$.
+ \item $D(t)=o(t^{-8})$ as $t\to\infty$.
+ \item For some $\eta>0$ and $t_j\to\infty$,
+       $D(t_j)=O(t_j^{-8-\eta})$.
+ \item $\limsup_{t\to\infty}t^8D(t)<\infty$ and
+       $\liminf_{t\to\infty}t^8D(t)=0$.
+\end{enumerate}
+More generally in (c) convergence along any set of positive
+upper logarithmic density suffices.
+\end{theorem}
+
+Here upper logarithmic density is
+$\limsup_{L\to\infty}(\log L)^{-1}
+\int_{[1,L]}\mathbf1_S(t)\,\dd t/t$ for a measurable set $S$.
+The eighth power comes from the square of a four-dimensional
+energy density. We do not assume dilation symmetry or a
+scaling limit. In particular a bound merely of order $t^{-8}$
+without further smallness would not pass the test.
+
+\section{Inputs about the local fields}
+
+We give details on two successive uses of earlier results.
+They concern the same Hilbert space unless a restriction is
+explicitly made. All companion results invoked here are research
+drafts and require independent review.
+
+\subsection{The sector used in the proof}\label{sec:sector}
+
+It suffices to work in a vacuum sector where the closures of
+real compact time smears at a spatial point are affiliated with
+a translation covariant local net with cyclic vacuum, as in
+\cite[Section 1]{rigidity}. Where this is given, work on the
+original space. Otherwise restrict to the closed space $\mathcal K$
+of compactly smeared stress tensor word vectors including
+$\Omega$. This space reduces the Poincar\'e representation.
+The tensor on $\mathcal K$ inherits locality, conservation,
+\eqref{eq:ward} on its word domain and the compressed point
+bounds. All vacuum readings \eqref{eq:D} remain unchanged.
+Indeed spatial and temporal point forms on the vacuum after
+energy truncation are limits of the corresponding approximate
+identities by bounded-energy continuity.
+The translation identity on arbitrary compact words gives the
+hypotheses of \cite[Theorem 1.1]{stress} by the product rule.
+Thus the bottom $m_0$ of the positive energy spectrum on the
+space in use satisfies
+\begin{equation}\label{eq:sector}
+                  m\le m_0\le 2m .
+\end{equation}
+For the restricted space, its spectrum includes the energy
+support seen by the centered $T_{00}$ from the vacuum, whose
+lower endpoint is at most $2m$ by that theorem.
+
+Here are the details that supply the net on $\mathcal K$.
+Use $\D=\bigcap_k\operatorname{dom}(1+H)^k$ there. By the unit
+block estimate of \cite[Section 4]{rigidity}, time smears at
+spatial points and their formal adjoints preserve $\D$
+continuously. Spatial derivatives increase the polynomial
+order by at most the derivative order by the spectral cone.
+Stress word vectors are graph dense in $\D$. First truncate
+energies and apply a compact smooth spectral cutoff to word
+approximants. Then express that cutoff as a Schwartz integral
+of time translates and approximate in each fixed graph norm.
+The time-smeared fields integrated over space agree on words
+with the original spacetime smears by the point-form hypothesis.
+Approximating a spatial delta on time smears therefore extends
+spacelike commutation to points by smoothness, and to $\D$
+by graph continuity. For strictly spacelike separated compact
+segments this commutation persists on a whole open interval
+of relative time, also for the formal adjoints. The criterion
+of \cite[Theorem 1.1]{affiliation} gives commuting polar
+algebras of their closures from $\D$.
+
+Use these algebras for all compact time segments inside each
+double cone, allowing general compact time supports inside it.
+The resulting net is translation covariant and globally cyclic.
+Indeed if a vector in the global cyclic space is in $\D$,
+applying any such smear leaves it in that cyclic space by
+bounded polar truncation on the vector. Spatial integration and
+approximation of smooth compact spacetime tests by finite
+sums of products of tests preserve this statement. Induction
+now gives all the stress word vectors. This construction uses
+all tensor components and makes no cyclicity assumption on
+$T_{00}$ alone.
+
+\subsection{One estimate from the local charge}\label{sec:charge}
+
+In this sector set $B(s)=\norm{P_sTP_s}$ and redefine $B_*$ on
+the sector. A finite set of future timelike directions has
+tensor squares spanning the symmetric matrices. Boosting in
+these directions and using the cone bound gives constants
+$C_{\rm b},\lambda\ge1$ with
+\begin{equation}\label{eq:boost}
+ B_*(s)\le C_{\rm b} B(\lambda s).
+\end{equation}
+We use two consequences of \cite[Theorem 1.1]{ward}.
+\begin{enumerate}[label=(\roman*)]
+\item For fixed $A,q$ there is $\epsilon(A,q)>0$ such that
+\begin{equation}\label{eq:single}
+ B(es)\le A e^4(1+s)^q\quad(s\ge0),\qquad
+ B(e)\le \epsilon(A,q)e^4
+ \quad\Longrightarrow\quad m\ge e/(4\lambda).
+\end{equation}
+Indeed apply the one-scale result there to $B_*$ at $e/\lambda$,
+with polynomial constant $C_{\rm b}\lambda^4 A$, and use
+\eqref{eq:sector}.
+\item If $m=0$, then for each $\delta>0$,
+$B(e)/e^{4+\delta}\to\infty$ as $e\downarrow0$ by
+part (d) of that theorem and \eqref{eq:sector}.
+\end{enumerate}
+The cited argument uses a small-transfer estimate for the stress
+tensor and a quadratic iteration for \eqref{eq:ward}. We need
+this input even when the two-point function is known to be
+finite. The vacuum test below replaces the compressed norm in
+the smallness hypothesis.
+
+\section{A single weighted measurement}\label{sec:one}
+
+Fix $q>\max(4,q_0)$ and define
+\begin{equation}\label{eq:hist}
+ W_q(t)=\int_0^1 v^{2q-1}D(vt)\,\dd v,\qquad
+ J_q(t)=t^8 W_q(t).
+\end{equation}
+This uses only times between zero and $3t$ and is insensitive
+to vacuum constants. To use discrete readings one can replace
+$W_q(t)$ everywhere below by
+$\sum_{j\ge0}2^{-2qj}D(2^{-j}t)$. The two positive kernels are
+comparable, with constants depending only on $q$. Indeed for
+$y\le1$, $k(vy)$ is comparable to $v^2y^2$. For $y\ge1$ the
+integral equals $y^{-2q}\int_0^y z^{2q-1}k(z)\,\dd z$, comparable
+to $y^{-2q}$. The dyadic sum has the same bounds by splitting at
+$2^{-j}y=1$, using the first term with $1/2<2^{-j}y\le1$ for
+the lower bound, geometric decay below and exponential decay
+above. Finiteness follows by the growth bound on $\mu([0,s])$.
+
+\begin{theorem}\label{th:single}
+For every such $q$ there is $\kappa_q>0$ independent of $C_0$
+and the sector such that
+\begin{equation}\label{eq:singleJ}
+ J_q(t)<\kappa_q\quad\Longrightarrow\quad m\ge 1/(4\lambda t).
+\end{equation}
+More generally for every $L<\infty$ there is $c(q,L)>0$ such
+that
+\begin{equation}\label{eq:alternative}
+ m<1/(4\lambda t),\quad J_q(t)\le L
+ \quad\Longrightarrow\quad t^8D(t)\ge c(q,L).
+\end{equation}
+In particular $m>0$ is equivalent to $\inf_{t>0}J_q(t)=0$.
+\end{theorem}
+
+\begin{proof}
+Put $e=1/t$ and define the finite envelope
+\[
+ A_q(e)=\sup_{u\ge e}(e/u)^q B(u),\qquad
+ B(es)\le A_q(e)\max(1,s)^q .
+\]
+If $A_q(e)>0$, take $u\ge e$ with $(e/u)^qB(u)\ge A_q(e)/2$.
+Monotonicity for $s\le1$ and the definition for $s\ge1$ give
+\[
+ B(us)/B(u)\le 2\max(1,s)^q .
+\]
+Use translations $U(z/u)$ and the centered point field
+$T_{00}(z/u)/B(u)$. It has compression norm one at unit
+energy, in units of $u$. By \cite[Theorem 1.2]{rigidity}
+there are $0<d<M$, $b>0$ depending only on $q$ such that
+\begin{equation}\label{eq:band}
+             \mu([du,Mu])\ge b^2 B(u)^2.
+\end{equation}
+On this interval $E/u\in[d,M]$ and $tu\ge1$. The kernel of
+$W_q(t)$ at $E$ is at least $c_q(tu)^{-2q}$, for example
+by integrating $v$ between $1/(2tu)$ and $1/(tu)$. Thus
+\begin{equation}\label{eq:envelope}
+ A_q(e)^2\le C_q W_q(1/e),\qquad
+ e^{-4} B(es)\le C'_q\sqrt{J_q(t)}\max(1,s)^q .
+\end{equation}
+The zero case is immediate. The constants are independent of
+the position of the near maximum.
+
+For \eqref{eq:singleJ}, choose the right side coefficient in
+\eqref{eq:envelope} smaller than both one and
+$\epsilon(1,q)$ of \eqref{eq:single}. For \eqref{eq:alternative}
+let $A=1+C'_q\sqrt L$. Under its two premises,
+$B(e)>\epsilon(A,q)e^4$ by \eqref{eq:single}. Hence
+$B(es)/B(e)\le (A/\epsilon(A,q))(1+s)^q$. Apply the same
+vacuum detection theorem at $e$ itself with these constants.
+The resulting band gives $D(t)\ge c B(e)^2$ since the kernel
+$k$ has a positive minimum on a fixed compact interval inside
+$(0,\infty)$. This proves the alternative.
+If $m>0$, the large-$y$ kernel estimate gives
+$J_q(t)\le C t^{8-2q}\int_{[m,\infty)}E^{-2q}\,\dd\mu(E)\to0$,
+with zero measure understood in the trivial theory.
+\end{proof}
+
+A related positive reading is
+\[
+ \norm{(1+tH)^{-q}(1-e^{-tH})T\Omega}^2 .
+\]
+It has a comparable kernel and equals the integral of
+$G(vt)-2G((v+1)t)+G((v+2)t)$ against
+$v^{2q-1}e^{-v}\,\dd v/\Gamma(2q)$ over $v>0$.
+Equation~\eqref{eq:envelope} bounds a norm on the entire
+low-energy sector using vacuum data. The constants in this
+argument have not been evaluated for a numerical test.
+
+\section{Scales with a uniform signal}\label{sec:record}
+
+The envelope also gives a useful count of good scales.
+Write $e_n=2^{-n}$ in fixed energy units, with $n\in\mathbb Z$,
+and call $n$ a record when
+\begin{equation}\label{eq:record}
+ B(e_n)>0,\qquad 2^{qn}B(e_n)=\sup_{k\le n}2^{qk}B(e_k).
+\end{equation}
+This definition counts ties. The high-energy end of the
+weighted sequence tends to zero. At a record,
+\begin{equation}\label{eq:norm}
+ B(e_ns)/B(e_n)\le 2^q\max(1,s)^q\qquad(s\ge0).
+\end{equation}
+Use monotonicity and round $s\ge1$ up to a dyadic power.
+Consequently \eqref{eq:band} holds at $u=e_n$ with common
+constants for every record.
+
+\begin{lemma}\label{lem:record}
+At every record $B(e_n)\ge c_q e_n^4$ with a sector-independent
+$c_q>0$. If $m=0$, the lower density of records among
+$1,\ldots,N$ as $N\to\infty$ is at least $1-4/q$.
+\end{lemma}
+\begin{proof}
+For the first claim let $e=e_n$, $h=H/e$ and
+$S(z)=T_{00}(z/e)/B(e)$. Use the fixed time test $g$ of
+\cite[Theorem 1.2]{rigidity} with the constants of
+\eqref{eq:norm}. It gives $\norm{hS(g)\Omega}\ge db$ in
+these units. Choose a fixed smooth time test $a$ of integral
+one and a compact cutoff $c$ equal to one on the required
+causal reach. With $Q=S(a\otimes c)$, \eqref{eq:ward} gives
+\begin{equation}\label{eq:scaled}
+ [Q,S(g)]\Omega=\frac{e^4}{B(e)}h S(g)\Omega .
+\end{equation}
+Indeed the Ward-normalized density in these units is
+$e^{-4}T_{00}(z/e)$, with three powers coming from the spatial
+integral and one from the derivative. The point in space
+is allowed by the smooth dependence of time smears. Both
+products on the left are bounded on the vacuum uniformly in
+the record by the block bound in \cite[Section 4]{rigidity},
+integrated against the fixed cutoff. This proves the lower bound.
+
+For the density, if $m=0$ then $B(e_n)>0$ for all $n$ by
+Section~\ref{sec:charge}. Let
+$a_n=qn+\log_2 B(e_n)$ and $p_n=\max_{k\le n}a_k$.
+Only a record can increase $p_n$ and
+$p_n-p_{n-1}\le q$ by monotonicity of $B$. For every
+$\delta>0$, eventually $p_N\ge a_N\ge(q-4-\delta)N$
+by Section~\ref{sec:charge}. Divide $p_N-p_0$ by $qN$ and
+let $\delta\downarrow0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:rate}]
+A gap gives $G(t)\le G(t_0)e^{-(t-t_0)m}$ for $t\ge t_0>0$
+in the nontrivial case, hence all the stated upper bounds.
+Suppose now $m=0$. At every record, \eqref{eq:band} and
+Lemma~\ref{lem:record} give
+\begin{equation}\label{eq:all}
+ t^8 D(t)\ge c'_q (t e_n)^{10}\qquad (0<t\le 2^{n+1}).
+\end{equation}
+Indeed $k(tE)\ge c(t e_n)^2$ throughout that band in this
+range. In particular on the entire interval $[2^n,2^{n+1}]$
+there is a lower bound independent of $n$. Given a set of
+positive upper logarithmic density choose $q$ so large that
+$4/q$ is strictly smaller than that density. Infinitely many
+record intervals meet the set. This excludes (c), even on
+the indicated sets, and excludes (b) since $G\ge D$.
+
+For (d), fix $0<\alpha<\eta/10$ and choose $q$ with
+$4/q<\alpha/(1+\alpha)$. For every sufficiently large $t$
+some record has $t\le2^n\le t^{1+\alpha}$. Otherwise the
+missing fraction of records up to
+$\lfloor(1+\alpha)\log_2 t\rfloor$ would contradict the
+density bound. Equation~\eqref{eq:all} yields
+$t^8D(t)\ge c'_q t^{-10\alpha}$, contradicting (d).
+Finally the boundedness in (e) implies bounded $J_q(t)$ at
+large $t$, since
+\[
+ J_q(t)=t^{8-2q}\int_0^t u^{2q-1}D(u)\,\dd u
+\]
+and $2q>8$. Now \eqref{eq:alternative} excludes (e).
+\end{proof}
+
+\section{Averages over phases}\label{sec:mixture}
+
+Suppose a probability measure $\nu$ describes a measurable family
+of such sectors. Take a common polynomial order $q_0$, with
+finite constants allowed to depend on the phase. Assume the
+masses and the vacuum readings are measurable. Use bars for
+averages, allowing infinite values. If only a mixed uncentered
+Euclidean reading is available, take its second difference at
+positive times before computing $\overline J_q$. The difference
+equals $\overline D$ provided the three original readings are
+integrable. An arbitrary phase-dependent vacuum constant cancels.
+
+\begin{corollary}\label{cor:phases}
+With $\lambda$ as above, for every $t>0$ and $0<L<\infty$,
+\begin{align}
+ \nu\{m<1/(4\lambda t)\}
+     &\le \kappa_q^{-1}\overline J_q(t),\label{eq:dist}\\
+ \nu\{m<1/(4\lambda t)\}
+     &\le L^{-1}\overline J_q(t)+c(q,L)^{-1}t^8\overline D(t).
+       \label{eq:dist2}
+\end{align}
+Each of (c), (d) and (e) of Theorem~\ref{th:rate} applied to
+$\overline D$ suffices for $m>0$ almost everywhere, including
+the positive upper logarithmic density version of (c).
+\end{corollary}
+\begin{proof}
+The estimates follow from Theorem~\ref{th:single}, Markov's
+inequality and Tonelli. For the qualitative conclusions suppose
+$p=\nu\{m=0\}>0$. For (d), the proof of
+Theorem~\ref{th:rate} yields
+$\liminf_j t_j^{8+10\alpha}D(t_j)>0$ in every gapless phase
+for $\alpha<\eta/10$. Apply Fatou's lemma. For (c), normalize
+the indicator of the failure of $t^8D(t)\ge c'_q$ in each
+gapless phase by averaging against $\dd t/t$ on $[1,L]$.
+Its upper limit is at most $4/q$. Reverse Fatou for bounded
+functions therefore gives an upper limit of at most $4p/q$
+for the same logarithmic average of the gapless failure
+probability. On a set where $t^8\overline D(t)\to0$ this
+probability tends to $p$ by Markov's inequality, excluding
+any upper density greater than $4/q$. We may take $q$
+arbitrarily large.
+
+For (e), first restrict to sectors where the measurable quantity
+$I=\int_0^1 u^{2q-1}D(u)\,\dd u$ is at most $N$, using the
+corresponding subprobability measure. Since $k(y)/y^2$ decreases,
+$D(u)\le(2q+2)u^2 I$ for $u\ge1$ by comparison with each time
+$v\in(0,1]$ and integration. Thus the short-time integral up to
+any fixed time is uniformly bounded on this subset. The assumed
+large-time bound on the full average bounds the remaining
+contribution to the restricted $\overline J_q$ for large $t$,
+as in the single-phase proof. Apply \eqref{eq:dist2} along the
+sequence witnessing the lower limit, let $L$ increase, and then
+exhaust the phases by taking $N\to\infty$.
+\end{proof}
+
+For example, if $\overline D(t)=O(t^{-8-\eta})$ for all large
+$t$ with $\eta>0$ and the short-time integral is finite for
+a sufficiently large $q$ with $2q>8+\eta$, then
+\eqref{eq:dist} gives $\nu\{m<x\}=O(x^\eta)$ as $x\downarrow0$.
+This allows finite negative moments of order strictly below
+$\eta$. It does not imply a common gap.
+
+There is also a continuity consequence. Suppose the phases form
+a compact space, $D(t)$ is continuous there for each $t>0$,
+and $C_0,q_0$ can be chosen uniformly. The dyadic version of
+$J_q(t)$ is continuous at each fixed $t$ by uniform convergence
+of its tail, using $G(u)\le C(1+u^{-2q_0})$ from the point
+bound. The same one-scale criterion applies with an adjusted
+threshold. At every gapped phase some reading is strictly
+below that threshold. All phases in a neighborhood therefore
+have a common positive lower bound on their masses. If all
+phases are gapped, compactness gives a uniform gap. Even full
+support of $\nu$ does not by itself exclude a nonempty closed
+set of exceptional phases of measure zero.
+
+\paragraph{Scope.}
+The finite checks in \path{checks/stressrate} test the positive
+kernels, dyadic envelopes, scale counts and examples of phase
+averaging. The analytic implications use the companion proofs
+cited above. We have no proof of the needed decay in a
+continuum Yang--Mills sector. An application to the Clay
+problem \cite{clay} must also justify the continuum construction
+and all the field hypotheses for each required gauge group.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{ward} \emph{A fourth-power criterion for a mass gap
+from the stress tensor}, companion draft, \path{papers/ward.pdf}.
+\bibitem{rigidity} \emph{Low-energy matrix elements from
+vacuum measurements}, companion draft, \path{papers/rigidity.pdf}.
+\bibitem{affiliation} \emph{Local bounded operators from
+time-smeared fields}, companion draft, \path{papers/affiliation.pdf}.
+\bibitem{stress} \emph{How much of the mass gap can one stress
+tensor correlator see?} Companion draft, \path{papers/stress.pdf}.
+\bibitem{clay} A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute problem description.
+\end{thebibliography}
+\end{document}
