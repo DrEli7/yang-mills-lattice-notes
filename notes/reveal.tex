@@ -1,0 +1,897 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\J}{\mathcal J}
+\newcommand{\W}{\mathcal W}
+\newcommand{\A}{\mathcal A}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\numberwithin{equation}{section}
+\begin{document}
+
+\notetitle{Information from randomly revealed Wilson links}{Randomly revealed Wilson links}
+
+\begin{abstract}
+Reveal independent random subsets of the links on two spatial
+cuts of a periodic Wilson lattice. The mixed derivative of their
+mean mutual information is a sum of nonnegative conditional
+informations. We give bounds at all reveal probabilities, uniform
+in the inverse coupling up to an additive cost for three noisy
+holonomies. We control this cost even in the derivative, with an
+exponentially small coefficient near both endpoints. The proof
+uses a uniform plaquette estimate, a bound on the probability of
+two large disjoint clusters and a comparison of the volumes of
+approximate gauge stabilizers. For the circle group the exact
+coefficient of logarithmic growth is half the common winding
+rank. Our estimates leave the long-distance part of a conditional
+mass gap test open.
+\end{abstract}
+
+\section{The estimates}
+
+Let $G\subset U(D)$ be a compact matrix group of real dimension
+$d$, with Haar probability. Write
+\[
+ |M|^2=D^{-1}\Tr(M^*M),\quad
+ v(g)=\tfrac12 |g-1|^2,\quad b=1+\beta,\qquad \beta\ge0 .
+\]
+On the four-dimensional torus with time length $n\ge4$ even and
+spatial periods $L\ge5$, use one independent Haar variable per
+positive link as reference measure. Reverse links carry the
+inverses. For a path $\gamma$ let $U_\gamma$ be the ordered
+product along it. Give the links joint density
+\[
+ Z(\beta)^{-1}\exp(-\beta\A),\qquad
+ \A=\sum_P v(U_{\partial P}),\qquad V=L^3,\quad N=nV,
+\]
+counting each elementary square once. Constants $c,C>0$ can
+change from line to line and depend only on the fixed matrix
+group, except for numerical constants in graph estimates.
+
+Let $X,Y$ be the spatial links at times $0,n/2$. Index each
+cut by the $3V$ bonds of the spatial torus, collected in $E$.
+Choose $S,T\subset E$ by including each bond independently,
+with probabilities $p,q$ on the respective cuts and independently
+of the Wilson sample. Put
+\[
+ \J(p,q)=\E_{S,T} I(X_S;Y_T).
+\]
+We use natural logarithms, entropy $h$ relative to Haar
+probability and the usual mutual information $I$. In particular
+$h$ is nonpositive. Throughout, $X_S$ means the list at the
+specified sites. The sets themselves are known to the observer.
+
+\begin{theorem}\label{th:bounds}
+For $p,q\in[0,1]$,
+\begin{align}
+ 0\le\J(p,q)&\le C\min(p^4,q^4)(V+\log b),\label{eq:all}\\
+ \J(1,1)&\le C V+\tfrac{3d}{2}\log b,\label{eq:full}\\
+ 0\le\frac1{3V}\partial_p\J(p,q)
+   &\le C p^3[1+a_L(p)\log b],\label{eq:der}\\
+ a_L(p)&=
+ \begin{cases}
+  e^{-cL},& p\le1/10\ \text{or}\ p\ge23/24,\\
+  L^{-3/2},&\text{otherwise}.
+ \end{cases}\nonumber
+\end{align}
+The same derivative bound holds with the two cuts exchanged.
+The mixed derivative is nonnegative.
+\end{theorem}
+
+We will also isolate the entire possible logarithmic loss in
+\eqref{eq:der} in a single monotone polynomial. Let $H_i$ be
+the product around the positive $i$th coordinate circle of the
+first cut based at the origin. With an independent Haar $k$ and
+independent errors $\eta_i$ of density proportional to
+$\exp(-\beta v)$, take
+\begin{equation}\label{eq:W}
+ W_i=kH_i k^{-1}\eta_i\quad(1\le i\le3),\qquad
+ \W(p)=\E_S I(X_S;W).
+\end{equation}
+The common random conjugation is essential for the gauge
+symmetry used below. Sections~\ref{sec:local}--\ref{sec:global}
+will show
+\begin{equation}\label{eq:budget}
+ \partial_p\J(p,q)\le C V p^3+\W'(p),\qquad
+ 0\le\W(p)\le C+\tfrac{3d}{2}\log b .
+\end{equation}
+For $G=U(1)$, Section~\ref{sec:abelian} gives the leading
+logarithm for each fixed pair of sets. In particular the
+coefficient in \eqref{eq:full} is sharp for that group.
+
+\section{An exact positive decomposition}
+
+Write $S_{-e}$ for a Bernoulli sample on $E\setminus\{e\}$,
+and use the analogous convention on the second cut. The
+multilinear expectation in the individual bond probabilities
+gives
+\begin{align}
+ \partial_p\J(p,q)
+ &=\sum_{e\in E}\E I(X_e;Y_T\mid X_{S_{-e}}),\label{eq:one}\\
+ \partial_p\partial_q\J(p,q)
+ &=\sum_{e,f\in E}\E I(X_e;Y_f\mid X_{S_{-e}},Y_{T_{-f}}).
+ \label{eq:two}
+\end{align}
+Indeed each first difference inserts a single link in the
+chain rule for mutual information. A second difference on
+the opposite side then conditions on both previous lists.
+The formulas include the endpoints by polynomial continuity.
+The integrals of \eqref{eq:two} over rectangles $[0,p]\times
+[0,q]$ give $\J(p,q)$ exactly.
+
+Gauge transformations on the vertices of the first cut do
+not change any link of the second cut. The projected law
+retains this symmetry after all unobserved links are
+integrated out. A leaf link in $S$ is therefore Haar and
+independent of the remaining observed links and $Y$. Removing
+it leaves $I(X_S;Y_T)$ unchanged. By iteration only the
+subgraphs left after peeling all leaves on each side can
+matter. In particular the smallest possible nonempty
+contribution on one side uses four bonds. More explicitly, at
+fixed parameters the coefficient of $p^4 q^4$ in $\J$ equals
+\[
+            \sum_{P,Q} I(X_{\partial P};Y_{\partial Q})
+\]
+over elementary spatial plaquettes, since these are the only
+four-cycles. A bridge between two cycles can survive the
+peeling. In a noncommutative group a trace of the form
+$\Tr(D_1 A D_2 A^{-1})$ for the two based loops and the
+connecting link is invariant and can depend on $A$.
+
+For later use, a forest has product Haar law and is independent
+of $Y$. The same statement holds jointly with $W$, which is
+unchanged in law under gauge transformations of $X$. Indeed
+one can absorb the gauge value at the origin into $k$.
+On each connected component of a revealed graph choose a
+root and a tree. Let $P_x$ be the tree transport from the
+root to $x$. Keep the tree variables and express each chord
+$xy$ by its based loop $P_x X_{xy}P_y^{-1}$. This preserves
+product Haar measure by conditioning on the trees. Arbitrary
+rotations $g$ at the root extend to rotations $P_x^{-1}gP_x$
+at the other vertices, fixing the tree and conjugating the
+loops. Pointwise invariance of the marginal density under
+each gauge transformation permits this choice at any fixed
+tree values.
+
+\section{Uniform plaquette control}\label{sec:face}
+
+\begin{theorem}\label{th:face}
+On any periodic four-dimensional box with $N$ vertices and
+all periods at least three, uniformly in $\beta\ge0$,
+\begin{equation}\label{eq:face}
+ \log\frac{Z(\beta/2)}{Z(\beta)}\le C N,\qquad
+                 b\,\E |1-U_{\partial P}|^2\le C
+\end{equation}
+for every elementary plaquette $P$.
+\end{theorem}
+We include a proof to cover inverse couplings arbitrarily large
+compared with the volume. The approach uses the plaquette
+coordinates of \cite[Section 2]{growing} and a local analysis
+near commuting tuples as in \cite{torons}. Comparing two
+temperatures only requires a scaling inequality.
+
+For $u\ge0$ put
+\[
+ z(u)=\int_G e^{-u v(h)}\,\dd h,\qquad
+ J(u)=\int_{G^4} e^{-u F(h)}\,\dd h,\qquad
+ F(h)=\sum_{i<j} v(h_i h_j h_i^{-1}h_j^{-1}).
+\]
+Small balls for $|\cdot|$ of radius $r\le1$ have Haar mass
+between $c r^d$ and $C r^d$ by smooth local coordinates.
+Consequently $z(u)\asymp(1+u)^{-d/2}$. We claim that
+\begin{equation}\label{eq:doubling}
+                 J(\lambda u)\ge c\,\lambda^{-2d} J(u)
+                         \qquad(\lambda\ge1).
+\end{equation}
+
+\begin{proof}[Proof of \eqref{eq:doubling}]
+Fix a commuting tuple $a$. Write $\hh\subset\g$ for the common
+fixed algebra of the $\Ad(a_i)$ on the Lie algebra $\g$.
+Use coordinates near $a$ of the form
+\[
+ h_i=e^X a_i\exp(Y_i+Z_i)e^{-X}
+\]
+with $X\in\hh^\perp$, $Y\in\hh^4$, and $Z$ in the orthogonal
+complement of the infinitesimal conjugations in
+$(\hh^\perp)^4$. These conjugations are the arrays
+$((\Ad(a_i^{-1})-1)X)_i$. By the inverse function theorem
+the product Haar density in a small product of balls in
+these coordinates is bounded above and below.
+
+Consider the logarithms of the six commutators before the
+outer conjugation. Their differential on $Z$ is injective
+and takes values in $(\hh^\perp)^6$. Indeed the commuting
+unitaries $\Ad(a_i^{-1})$ diagonalize simultaneously after
+complexification. On a joint mode with eigenvalues $\xi_i$,
+the linearized commutation equations are
+$(\xi_j-1)Z_i=(\xi_i-1)Z_j$. At least one $\xi_i\ne1$
+on the complement of $\hh$, so the only solutions there are
+infinitesimal conjugations.
+
+At $Z=0$ the logarithms lie in $\hh$ and equal
+$[Y_i,Y_j]+O(\epsilon)|[Y_i,Y_j]|$ in the sense of a norm
+bound on the error, for coordinates of size at most $\epsilon$.
+Indeed $e^A e^B-e^B e^A$ is the double integral over $[0,1]^2$
+of
+\[
+       e^{(1-s)A}e^{(1-t)B}[A,B]e^{tB}e^{sA}.
+\]
+Multiplication by $e^{-A}e^{-B}$ and the local logarithm
+preserve the stated error. Adding $Z$ adds the indicated
+linear map of $Z$ with error $O(\epsilon)\norm Z$ by
+smoothness. Thus orthogonality of the two leading terms
+gives, on a sufficiently small patch,
+\[
+       F(h)\asymp \norm Z^2+\sum_{i<j}|[Y_i,Y_j]|^2.
+\]
+The constants can depend on the patch. The map
+$(Y,Z)\mapsto s(Y,Z)$ with $s=c_0/\sqrt\lambda$ and
+$c_0>0$ small reduces $F$ by a factor at least $\lambda$,
+keeping $X$ fixed. Its Jacobian is at least $s^{4d}$.
+Integration proves \eqref{eq:doubling} on each patch.
+Take a finite covering of the zero set. The integral off
+the covering is at most $e^{-c u}$, while the patches
+contribute at least $c(1+u)^{-2d}$ by a ball about the
+identity tuple. Finite overlaps therefore cause only a
+constant factor. This proof also works with disconnected
+groups, including dimension zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:face}]
+A tree with $N-1$ links can be fixed to the identity. Conditional
+on those links the required gauge transformations are fixed,
+and the other Haar variables remain independent in the
+reference measure. Use a tree without wraparound links. There
+is such a choice leaving as independent coordinates four
+coordinate holonomies at the origin and $3N-3$ individual
+plaquette products in the fixed gauge.
+
+To see this, in one dimension keep only the last link of a
+cycle free. Inductively use a tree on the bottom layer, and
+all nonclosing links in the new direction. Reconstruct the
+bottom layer first. Reconstruct each next layer of transverse
+links from the squares between it and the previous layer.
+Keep the closing link at the origin free. The remaining
+closing links are recovered outwards on the bottom tree
+from the squares across the seam above that tree. Every step
+introduces one variable by left and right translations and
+possibly inversion. The four free links are the prescribed
+holonomies $h_i$.
+
+A coordinate rectangle through the origin with side lengths
+equal to the periods has boundary holonomy a commutator of
+two $h_i$. The distance to the identity is bounded by the
+sum of the plaquette distances in that rectangle, by
+successive replacements of path segments across squares.
+Each rectangle contains at most $N$ faces, and the six lists
+have distinct orientations. Thus $F(h)\le N\A$. Allocating
+half the action to this bound and half to the triangular
+list gives
+\[
+             Z(\beta)\le z(\beta/2)^{3N-3}J(\beta/(2N)).
+\]
+For the lower bound place every nonclosing link at $1$ and
+every closing link in direction $i$ at $h_i$ as a reference
+configuration. Only faces crossing two seams can contribute,
+giving reference action at most $NF(h)$. At fixed $h$,
+restrict the other $3N-3$ free \emph{links} to balls of
+radius $b^{-1/2}$ about these values. Each plaquette product
+moves by at most $4b^{-1/2}$, so $\A\le2N F(h)+C N/b$.
+Consequently
+\[
+          Z(\beta)\ge e^{-CN} b^{-d(3N-3)/2} J(2N\beta).
+\]
+Comparing the upper bound at $\beta/2$ with this lower bound
+using \eqref{eq:doubling} costs at most $e^{CN}(8N^2)^{2d}$
+times a constant. This proves the first inequality. Jensen's
+inequality gives
+$\beta\E\A/2\le\log[Z(\beta/2)/Z(\beta)]$.
+Translation invariance and nonnegativity give the bound
+for each orientation, using $|1-U_{\partial P}|\le2$ at
+small $\beta$.
+\end{proof}
+
+Two consequences will be used repeatedly. First, if a closed
+path of length $\ell$ has zero winding, a lift reduces to
+the empty word in at most $\ell^2$ interchanges of adjacent
+steps on distinct axes and free cancellations. Each
+interchange uses one square. Hence by the $L^2$ triangle
+inequality
+\begin{equation}\label{eq:fill}
+                \E|1-U_\gamma|^2\le C\ell^4/b.
+\end{equation}
+Repetitions of the same face cause no difficulty.
+Second, the conditional density of a single link given all
+others is bounded by $C b^{d/2}$. Its log density has Hessian
+bounded in norm by $C\beta$ by the six incident faces. A
+ball of radius $c b^{-1/2}$ about a maximum gives the bound
+by Taylor's formula and normalization. It persists under
+conditioning on any subset of the other links by averaging.
+In particular for any $S\subset E\setminus\{e\}$ and
+$T\subset E$,
+\begin{equation}\label{eq:raw}
+       I(X_e;Y_T\mid X_S)\le C+\tfrac d2\log b .
+\end{equation}
+
+\section{Information controlled by paths and clusters}\label{sec:local}
+
+Fix a bond $e$ and a set $S\subset E\setminus\{e\}$. In
+this section put $A=X_e$. Orientation can be reversed
+whenever needed by inverting $A$.
+
+\subsection{A connecting path or an isolated component}
+
+If a path of $S$ between the endpoints closes with $e$ to a
+loop of length $\ell$ and winding zero, let $U$ denote its
+transport in the direction of $e$. Comparing the conditional
+density of $A$ given $X_S$ with
+$e^{-\alpha v(AU^{-1})}/z(\alpha)$ gives
+\[
+ h(A\mid X_S)\le \log z(\alpha)+\alpha\E v(AU^{-1})
+            \le C+\tfrac d2\log(\ell^4/b)
+               \qquad(\alpha=b/\ell^4)
+\]
+by \eqref{eq:fill}. The single-link density bound applied to
+$h(A\mid X_S,Y_T)$ cancels the $\log b$ term. Therefore
+\begin{equation}\label{eq:path}
+               I(A;Y_T\mid X_S)\le C(1+\log\ell).
+\end{equation}
+
+Suppose instead that $e$ joins different components and the
+component at its initial endpoint has $m$ vertices and only
+zero-winding cycles. Take that endpoint as root. Write $D_0$
+for the list of based loops of the chords of this component,
+and $B$ for the tree values and remaining links in $S$.
+Let $f$ be the joint density of $A,D_0,B,Y_T$.
+By gauge symmetry it is unchanged by
+$(A,D_0)\mapsto(gA,gD_0g^{-1})$ with $B,Y_T$ fixed.
+If the component is a tree, $A$ is Haar independent of
+$X_S,Y_T$. In general we have
+\begin{equation}\label{eq:bridge}
+                  I(A;Y_T\mid X_S)\le C(1+\log m).
+\end{equation}
+
+\begin{proof}
+Suppress $B,Y_T$. The marginal density of $D_0$ is
+\[
+            \int f(a,D_0)\,\dd a
+                =\int f(A,gD_0g^{-1})\,\dd g .
+\]
+Restrict to $|g-1|\le\epsilon$ and apply Jensen's inequality
+to the logarithm. This bounds $-h(A\mid X_S,Y_T)$ by
+$C+d\log(1/\epsilon)$ plus the average over the ball of
+\[
+             \E\log\frac{f(A,D_0)}{f(A,gD_0g^{-1})}.
+\]
+For each fixed $g$ this relative entropy is bounded by the
+one before integrating out any variables. Indeed the change
+of the chords by conjugation in their tree coordinates
+fixes the other links and preserves the product Haar
+reference measure. One can also apply Jensen's inequality
+directly to the density ratio in the omitted variables.
+
+A changed chord $j$ moves by
+$\delta_j\le C\epsilon |1-(D_0)_j|$, using the commutator
+of $g-1$ with $(D_0)_j-1$. Each fundamental loop has length
+at most $m$. By \eqref{eq:fill},
+$b\,\E \delta_j^2\le C\epsilon^2 m^4$. The increase in a
+face action is at most
+\[
+       |1-U_{\partial P}|\sum_{j\in\partial P}\delta_j
+                 +\tfrac12\Big(\sum_{j\in\partial P}\delta_j\Big)^2
+\]
+with zero displacements on unchanged links. There are
+$O(m)$ affected faces. Cauchy--Schwarz and \eqref{eq:face}
+bound the full relative entropy by
+$C(\epsilon m^3+\epsilon^2m^5)$. Choose
+$\epsilon=c m^{-3}$ and use $h(A\mid X_S)\le0$.
+\end{proof}
+
+\subsection{A bound for two large clusters}
+
+The following short finite graph argument uses the idea of
+the two-ghost inequality in \cite{hutchcroft}. We include
+the proof since edges near the boundary of a box need not
+be equivalent to its central edges.
+
+\begin{lemma}\label{lem:arm}
+On a finite graph with $M$ vertices and degrees at most six,
+open edges independently with probability $0<p<1$.
+For each edge $j$ let $B_j(k)$ be the event that with $j$
+omitted its endpoints are in different open clusters of
+size at least $k$ each. Then
+\[
+         \sum_j\Prob(B_j(k))\le
+                 C M [k p(1-p)]^{-1/2}\qquad(k\ge1).
+\]
+\end{lemma}
+\begin{proof}
+For $h=1/k$ set $w(r)=1-e^{-hr}$ and
+$F=\sum_C w(|C|)$, the sum over all clusters including
+isolated vertices. If two clusters of sizes $a,b'$ merge,
+$F$ decreases by $w(a)w(b')$. Differentiating the Bernoulli
+polynomial therefore gives
+\[
+       -\frac{\dd}{\dd p}\E F\ge
+                     (1-e^{-1})^2\sum_j\Prob(B_j(k)).
+\]
+On the other hand $F=\sum_x w(|C_x|)/|C_x|$ with $C_x$
+the cluster of vertex $x$. Differentiating the probabilities
+gives
+\[
+ \frac{\dd}{\dd p}\E F
+ =\frac1{p(1-p)}
+       \sum_x\E\left[\frac{w(|C_x|)}{|C_x|}\,M_x\right],
+\]
+where $M_x$ is the sum of the centered edge indicators
+queried during an exploration of $C_x$. Indeed the remaining
+indicators have conditional mean $p$ after the exploration.
+Use any deterministic exploration rule querying an untested
+edge incident to the discovered cluster until none remain.
+
+On $2^j\le |C_x|<2^{j+1}$ the exploration takes at most
+$6\cdot 2^{j+1}$ queries. The sum stopped at this deterministic
+cap or at completion, whichever comes first, has second
+moment at most $6\cdot 2^{j+1}p(1-p)$ by orthogonality of
+the centered increments. Cauchy--Schwarz bounds the
+contribution in absolute value before division by $p(1-p)$
+by
+$C\min(h,2^{-j})\sqrt{2^j p(1-p)}$.
+Sum over $j\ge0$ to obtain $C\sqrt{h p(1-p)}$ per vertex.
+\end{proof}
+
+\subsection{Stopping at the first local certificate}
+
+Use coordinates in which $e$ runs from $0$ to the first
+unit vector. For an integer $2\le r\le L/8$, look only at
+the bonds of $S$ in the box $[-r,r]^3$. Call the inspection
+successful if the endpoints are connected there or if at
+least one endpoint has a cluster there disjoint from the
+boundary. In the latter case, if they are disconnected,
+that cluster is its full cluster on the torus. Thus success
+costs at most $C(1+\log r)$ by \eqref{eq:path} or
+\eqref{eq:bridge}, since the box has at most $C r^3$
+vertices and all its cycles have zero winding.
+
+For $S=S_{-e}$ as in \eqref{eq:one}, let $F_r$ be failure.
+We claim the bounds
+\begin{align}
+ \Prob(F_r)&\le C[r p(1-p)]^{-1/2}\qquad (0<p<1),\label{eq:arm}\\
+ \Prob(F_r)&\le C(5p)^r,\label{eq:low}\\
+ \Prob(F_r)&\le [12(1-p)]^{r-1}.\label{eq:high}
+\end{align}
+For \eqref{eq:arm}, take a box of side comparable to $r/2$
+in the ordinary cubic lattice. For any edge $j$ parallel
+to $e$ in the middle half of this smaller box, translate
+it to $e$ together with the smaller box. Failure in the
+large box implies that the two clusters in the translated
+smaller box are disjoint and reach its boundary, so each
+has at least $c r$ vertices. There are at least $c r^3$
+such edges for large $r$, with identical large-box
+probabilities by translation invariance. Average and use
+Lemma~\ref{lem:arm} in the smaller box. Bounded radii
+are absorbed by the constant.
+The bound \eqref{eq:low} counts simple open paths of
+length $r$ from the origin.
+
+To prove \eqref{eq:high}, take the edge boundary of the
+open cluster of $0$ inside the box, including $e$. Regard
+two boundary edges as adjacent if they are incident to a
+common elementary square. Each component of these boundary
+edges meets each square in an even number of edges, since
+the full boundary does and all its edges on the square
+are adjacent. Thus any such component meets each closed
+walk evenly, counting multiplicities. Indeed the walk
+can be reduced by adjacent step interchanges on distinct
+axes and cancellations inside this rectangular box.
+Consequently the component containing $e$ separates the
+two endpoints. Under failure both endpoints reach the box
+boundary by paths avoiding this component. The box boundary
+is connected, so the component must contain a boundary
+edge on it. Each step between adjacent edges changes the
+maximum coordinate distance by at most one. A simple path
+of at least $r-1$ such steps from $e$ is therefore present.
+All its edges after $e$ are closed, and there are at most
+twelve choices per step. This proves \eqref{eq:high}.
+
+Let $R_*$ be the largest power of two at most $L/8$, when
+it is at least two. Inspect the dyadic radii up to $R_*$.
+The probability that $I(A;Y_T\mid X_S)$ can be nonzero
+is at most $C p^3$ for $p\le1/10$. Indeed a connecting
+path needs three edges, while a bridge with nonzero cost
+needs a cycle in the component of the origin. Either case
+requires an open connected three-edge set touching the
+origin, of which there are boundedly many. Equations
+\eqref{eq:arm}--\eqref{eq:high} now give
+\begin{align}
+ \E\!\left[{\bf1}_{F_{R_*}^c} I(A;Y_T\mid X_S)\right]
+   &\le C p^3,\label{eq:succ}\\
+ \Prob(F_{R_*})&\le C p^3
+      \begin{cases}
+       e^{-cL},&p\le1/10\ \text{or}\ p\ge23/24,\\
+       L^{-1/2},&1/10<p<23/24
+      \end{cases}\label{eq:fail}
+\end{align}
+for $L\ge32$. For \eqref{eq:succ}, sum the cost at the
+first successful radius. At radius $2^j$ after the first
+inspection use the probability of failure at $2^{j-1}$.
+In the middle range the resulting series is bounded by a
+constant times $\sum_{j\ge1}(1+j)2^{-j/2}$. Near one the
+tail is exponentially small in the radius. Near zero use
+$(5p)^r\le C p^3 2^{-r}$ for $r\ge3$ and use the three-edge
+bound for the first few terms. Failure at a larger radius
+implies failure at every smaller one.
+
+Combining \eqref{eq:succ} and \eqref{eq:fail} with
+\eqref{eq:raw} proves the endpoint bounds in \eqref{eq:der}.
+For $L<32$ use \eqref{eq:raw} and the three-edge bound with
+a larger constant. To obtain the better middle estimate
+we next separate the information carried by the windings.
+
+\section{Separating three noisy holonomies}\label{sec:global}
+
+We now work with \eqref{eq:W}. For any subset $S$ on the
+first cut and $e\notin S$, the chain rule gives
+\begin{equation}\label{eq:split}
+ I(X_e;Y_T\mid X_S)
+ \le I(X_e;W\mid X_S)+I(X_e;Y_T\mid X_S,W).
+\end{equation}
+We prove a deterministic bound on the second term that
+does not depend on $\beta$.
+
+\begin{lemma}\label{lem:wind}
+Uniformly in $S,T,e$ as above,
+\begin{equation}\label{eq:wind}
+            I(X_e;Y_T\mid X_S,W)\le C\log(2V).
+\end{equation}
+\end{lemma}
+
+\subsection{Root coordinates and approximate stabilizers}
+
+Take the one or two components of $S$ incident to $e$,
+including isolated endpoints as needed. Use tree coordinates
+as in Section 2. Denote the list of based chord loops of
+these components by $D_0$, and write $B$ for their tree
+values and all remaining observations in $X_S$. Express $e=xy$
+in root coordinates by $A=P_x X_e P_y^{-1}$. Conditional
+on $X_S$ this change preserves entropy. The group $K$ of
+independent root rotations is $G$ or $G^2$. Its action on
+$D_0$ is by conjugation at the corresponding root, and on
+$A$ by $g_1 A g_2^{-1}$, with $g_1=g_2$ in the first case.
+The density of $A,D_0,B,Y_T,W$ is invariant under this
+action, leaving $B,Y_T,W$ fixed. This follows from the
+common Haar conjugation in \eqref{eq:W} and the gauge
+symmetry of the original joint law.
+
+For a list $D_*$ equal to $D_0$ or $(D_0,A)$ let
+\[
+ \Omega_{D_*}(r)=\{g\in K:\norm{g\cdot D_*-D_*}_\infty\le r\},
+ \qquad v_{D_*}(r)=|\Omega_{D_*}(r)|_{\rm Haar}
+\]
+where the norm on lists is the maximum of the matrix
+distances, taken to be zero on an empty list. Independently
+of the number of entries we have, for $0<r\le R$,
+\begin{equation}\label{eq:volume}
+                  v_{D_*}(R)\le (1+C R/r)^{4D^2} v_{D_*}(r).
+\end{equation}
+Indeed each entry $M$ transforms by $g_i M g_j^{-1}$.
+The list $\mathcal L(g)$ of $g_i M-Mg_j$ is a real linear
+function of the matrix entries of the one or two root
+rotations. In the maximum norm the image
+$(Rg,\mathcal L(g))$ of the larger set lies in a ball of
+radius $R$ in a space of dimension at most $4D^2$.
+A maximal $c r$-separated set there has at most
+$(1+C R/r)^{4D^2}$ elements by volume comparison in this
+normed space. If two images are within $c r$, then their
+actions differ by at most $r$ for $c$ sufficiently small.
+To check this, write
+$g_i M g_j^{-1}-M=(g_i M-Mg_j)g_j^{-1}$
+and use $|\mathcal L(g)_M|\le R$ and
+$|g_j-h_j|\le c r/R$. Since the action is isometric,
+left translates of the smaller set cover the larger one.
+This proves \eqref{eq:volume}.
+
+\subsection{Lower conditional entropy}
+
+Write
+\[
+        \epsilon=c_0 V^{-1} b^{-1/2},\qquad
+        Q=\frac{v_{D_0}(\epsilon)}{v_{(D_0,A)}(\epsilon)}
+                    \ge1
+\]
+for a small fixed $c_0>0$. We claim
+\begin{equation}\label{eq:lower}
+ h(A\mid D_0,B,Y_T,W)\ge d\log\epsilon+\E\log Q-C .
+\end{equation}
+
+Fix the observations. Draw $g$ according to Haar probability
+restricted to $\Omega_{D_0}(\epsilon)$ and draw $h$ independently
+from the $\epsilon$-ball about $1$ in $G$. The density in $G$
+of $g\cdot(Ah)$ is bounded by
+\[
+         C\epsilon^{-d}
+         \frac{v_{(D_0,A)}(2\epsilon)}{v_{D_0}(\epsilon)} .
+\]
+In fact, given $g$, it is at most $C\epsilon^{-d}$ and
+supported on an $\epsilon$-ball about $g\cdot A$. For a
+fixed target point the admissible $g$ differ by elements
+of $\Omega_{(D_0,A)}(2\epsilon)$ by the triangle inequality.
+Let $f$ denote the joint density, suppressing $B,Y_T,W$.
+Using the density bound, \eqref{eq:volume} and invariance,
+\begin{align*}
+ \int f(a,D_0)\,\dd a
+ &\ge c\,\epsilon^d Q\,\E_{g,h} f(g\cdot(Ah),D_0)\\
+ &=c\,\epsilon^d Q\,\E_{g,h} f(Ah,g^{-1}\cdot D_0).
+\end{align*}
+After taking logs by Jensen, the cost of replacing the last
+density by $f(A,D_0)$ is at most a constant in expectation.
+
+Here are the details of that comparison. In the ratio of
+the two densities keep all omitted variables fixed, including
+$k$ in \eqref{eq:W}. At most $3V$ observed links move, each
+by at most $\epsilon$, since the tree is fixed. The negative
+log of the ratio after marginalization is bounded by the
+conditional average of the change in the full negative log
+density, by Jensen's inequality. This comparison is at fixed
+observations and needs no change of variables depending on
+$g$. For the Wilson part the average cost is at most
+\[
+        C V\beta(\epsilon b^{-1/2}+\epsilon^2)\le C
+\]
+by the face estimate and the displacement bound used in
+\eqref{eq:bridge}. For the three factors generating $W$ the
+holonomies change by at most $L\epsilon$ each. Moreover
+$\E|1-\eta_i|^2\le C/b$ by the estimate for $z$ and
+$x e^{-x}\le C e^{-x/2}$. Hence this additional average
+cost is at most $C\beta(L\epsilon b^{-1/2}+L^2\epsilon^2)$,
+also bounded. All displacement estimates are uniform in the
+admissible $g,h$. Integrating the conditional comparison over
+the original observations proves \eqref{eq:lower}.
+
+\subsection{Prediction up to root rotations}
+
+Join the origin to each chosen root by a fixed coordinate path
+of length at most $3L$, with transport $R_i$. Each entry $M$
+of $(D_0,A)$ determines a loop based at the origin with
+transport $R_i M R_j^{-1}$, where the indices denote its
+initial and terminal roots. This loop has length at most
+$C V$. With its winding vector $m\in\Z^3$ associate the
+prediction
+\[
+                       M^0=W_1^{m_1}W_2^{m_2}W_3^{m_3}.
+\]
+These predictions depend only on $W$ and the specified graph
+and paths. The order is fixed. Comparing the loop with the
+ordered product of true root circles gives a zero-winding
+loop of length at most $C V$. Equation~\eqref{eq:fill} and
+the bound on the errors $\eta_i$ show that for the rotations
+$u_i=R_i^{-1} k^{-1}$ we have
+\[
+            \E |M-u_i M^0 u_j^{-1}|^2\le C V^4/b .
+\]
+This uses only the triangle inequality for products of
+unitary matrices and $\sum_i|m_i|\le C V$. Thus for
+$\delta=\norm{(D_0,A)-u\cdot(D_0^0,A^0)}_\infty$
+we have $\E\delta^2\le C V^5/b$, summing over all entries.
+
+Choose the least integer $j\ge0$ with $r=2^j\epsilon\ge\delta$.
+By Jensen's inequality $\E j\le C\log(2V)$, and its discrete
+entropy $H(j)$ is at most $(1+\E j)\log 2$ by comparison with
+probabilities $2^{-j-1}$. At fixed $j,D_0,B,W$, use the following
+trial density for $A$. Take Haar $v_*$ in $K$ restricted to
+$\norm{v_*\cdot D_0^0-D_0}_\infty\le2r$, then sample uniformly
+on the $2r$-ball about $v_*\cdot A^0$. For the actual observed
+$A$ this density is at least
+\[
+              c r^{-d}\frac{v_{(D_0,A)}(\epsilon)}
+                                  {v_{D_0}(3r)} .
+\]
+Indeed the admissible set is contained in
+$\Omega_{D_0}(3r)u$, while every $v_*=g u$ for
+$g\in\Omega_{(D_0,A)}(\epsilon)$ is admissible and puts
+$A$ within its ball. Haar mass of the ball is at most
+$C r^d$, also for radii larger than one. The trial density
+itself uses no knowledge of $u$ or $A$.
+
+Comparing entropy with the trial negative log density and
+using \eqref{eq:volume} gives
+\begin{align*}
+ h(A\mid D_0,B,W)
+ &\le H(j)+ h(A\mid D_0,B,W,j)\\
+ &\le d\log\epsilon+\E\log Q+C\log(2V).
+\end{align*}
+Subtracting \eqref{eq:lower} proves Lemma~\ref{lem:wind}.
+The same stabilizer volumes occur in both bounds, even when
+the two components have nontrivial windings.
+
+\subsection{Completing the derivative estimates}
+
+For each $e$ in \eqref{eq:one}, keep \eqref{eq:succ} on
+successful inspections. On failures apply \eqref{eq:split}
+and Lemma~\ref{lem:wind}. The second term averaged over
+failures costs at most $C p^3$ by \eqref{eq:fail}, since
+$L^{-1/2}\log(2V)$ is bounded. For bounded $L$ apply
+\eqref{eq:split} only when a nonzero contribution is
+possible and use the three-edge bound. In all cases the
+first term can be summed over all masks by nonnegativity,
+giving $\W'(p)$. Also
+\[
+ \W(p)\le I(X;W)=h(W)-h(W\mid X)
+           \le -h(W\mid X,k)\le -3\log z(\beta)
+           \le C+\tfrac{3d}{2}\log b .
+\]
+This proves \eqref{eq:budget}. In the middle range of $p$,
+differentiating the mask probabilities gives
+\[
+ \W'(p)=\frac{\operatorname{Cov}_{S}(I(X_S;W),|S|)}
+                       {p(1-p)}
+             \le C(1+\log b)\sqrt{\frac{V}{p(1-p)}} .
+\]
+Using $p\ge1/10$ there proves the missing part of
+\eqref{eq:der}. Integration of \eqref{eq:budget} gives
+\eqref{eq:full}. If $\min(p,q)\ge1/10$, use monotonicity
+and \eqref{eq:full} for \eqref{eq:all}. Otherwise integrate
+\eqref{eq:der} on the side with smaller reveal probability
+and use $Ve^{-cL}\le C$. This completes the proof of
+Theorem~\ref{th:bounds}.
+
+\section{The logarithm for a circle group}\label{sec:abelian}
+
+Take $G=U(1)$ with its defining representation. For a
+specified mask $S$ let $H_S\subset\R^3$ be the real span of
+the winding vectors of its closed walks. The analogous span
+for the second cut uses the same spatial coordinates.
+
+\begin{proposition}\label{prop:rank}
+For fixed $n,L$, uniformly in $\beta\ge0$ and in the masks,
+\begin{equation}\label{eq:rank}
+    I(X_S;Y_T)=\tfrac12\dim(H_S\cap H_T)\log b+O_{n,L}(1).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Consider either one list or their union. Let $k_0$ be the
+total number of chords after choosing spanning forests
+separately, and $r$ the dimension of the span of their
+winding vectors. These vectors span the windings of all
+walks in the observed graph by tree reduction. We show that
+the entropy of the list is
+\[
+               -\tfrac12(k_0-r)\log b+O_{n,L}(1).
+\]
+In tree and chord coordinates, every chord variable is
+the value of a closed loop. The forest variables are Haar
+independent of all these loops by vertex gauge invariance.
+Choose $r$ loops with linearly independent winding vectors.
+Multiplying links on each of the three spatial seams
+through all time layers by constant phases preserves the
+Wilson law. This induces all translations on the chosen
+$r$ phases since the integer winding matrix has full row
+rank over the reals. They therefore have joint Haar law.
+Reveal those loops first after the forest. Each remaining
+chord has conditional entropy at least $-C-\tfrac12\log b$
+by the one-link density bound.
+
+Conversely, for each remaining loop value $U$ some positive
+integer multiple $a$ of its winding is an integer linear
+combination of the chosen windings. Use the corresponding
+product $P$ of chosen loop values. Then $U^a P^{-1}$ is
+the value of a zero-winding loop, joining base points by
+paths traversed in both directions. This works across the
+two cuts because the group is commutative. The loop length
+is bounded in terms of $n,L$ and the chosen integer
+relations, which can be fixed for the finitely many masks.
+Hence $\E v(U^aP^{-1})\le C_{n,L}/b$ by \eqref{eq:fill}.
+The trial density $e^{-\beta v(U^aP^{-1})}/z(\beta)$
+in $U$ is normalized because the power map preserves Haar
+probability. Comparison gives conditional entropy at most
+$C_{n,L}-\tfrac12\log b$. This proves the entropy assertion.
+Subtract the joint entropy from the two separate entropies
+and use the dimension formula for $H_S+H_T$.
+\end{proof}
+
+In particular all three winding directions contribute for
+the full cuts, while a mask with no winding gives no
+logarithmic growth. The coefficient of $\log b$ in the
+mean $\J(p,q)$ is the expected common rank divided by two.
+The error term in \eqref{eq:rank} is for fixed boxes only.
+
+\section{What remains at large time separation}
+
+The exact identity \eqref{eq:two} gives a reduction with no
+cancellations in the information. To relate it to a thermal
+trace, let $K_0$ denote the one-step positive Wilson transfer
+with split spatial weights and $\rho=K_0^n/\Tr K_0^n$.
+Writing $j(x,y)$ for the joint density of the two full cuts,
+gluing gives the integral kernel
+$\sqrt j=K_0^{n/2}/\sqrt{\Tr K_0^n}$ \cite{cuts}.
+The largest singular value is at least the affinity of $j$
+with its product of marginals by testing against the square
+roots of those marginals. Jensen's inequality bounds this
+affinity below by $\exp[-\J(1,1)/2]$. Consequently
+\begin{equation}\label{eq:thermal}
+            S_2=-\log\Tr\rho^2\le 2\J(1,1)
+\end{equation}
+as in \cite{boxentropy}. This is a sufficient upper bound,
+with no converse used.
+
+Put $\mathcal T(p,q)=(3V)^{-1}\partial_p\partial_q\J(p,q)$.
+For $0\le u\le1/10$ and $0\le w\le1/24$, \eqref{eq:der}
+bounds the four omitted strips and gives
+\begin{equation}\label{eq:trim}
+ \begin{aligned}
+ 0&\le\frac{\J(1,1)}{3V}
+       -\int_{[u,1-w]^2}\mathcal T(p,q)\,\dd p\,\dd q\\
+  &\le C(u^4+w)(1+e^{-cL}\log b).
+ \end{aligned}
+\end{equation}
+For instance, take $L\ge n$ and $\log(1+\log b)=o(L)$.
+If $u=o(n^{-3/4})$ and $w=o(n^{-3})$, the error multiplied
+by $n^3$ tends to zero.
+
+For clarity, on a reference physical box of side $R=aL$
+let the mesh $a$ decrease at fixed $R$, with $L$ a multiple
+of four, and then take $R\to\infty$. Use
+$n=2\lfloor t/(2a)\rfloor$ at fixed $t>0$ and the same
+selections of bare parameters as in \cite{pressuregap}.
+With $F(v)=\log Z(v,L,L,L)$, define
+\[
+ h_{\rm th}(t)=t^3\liminf_{R\to\infty}\liminf_{a\downarrow0}
+           R^{-3}\big[F(n)-(n/L)F(L)\big].
+\]
+The bracket is at most $S_2$ for $L\ge n$. Indeed, after
+dividing the transfer by its top eigenvalue,
+$F(v)$ is nonnegative and nonincreasing, the bracket does
+not change and $S_2=2F(n)-F(2n)\ge F(n)$. Thus under the
+strip conditions just stated,
+\[
+ h_{\rm th}(t)\le
+ 6\liminf_{R\to\infty}\liminf_{a\downarrow0}
+             n^3\int_{[u,1-w]^2}\mathcal T(p,q)\,\dd p\,\dd q .
+\]
+The bracket and the trace use a common bare action throughout.
+For example, decay of the right side as $O(t^{-\gamma})$,
+$\gamma>0$, along a sequence tending to infinity would
+suffice for the almost sure gap test under the additional
+field and thermal hypotheses of \cite[Theorem 1.1]{pressuregap}.
+Our bounds remove the endpoint strips. They do not supply the
+required inverse cubic suppression in $n$ for the remaining
+integral or its further decay in physical time.
+
+The checks in \path{checks/reveal} exercise the information
+identities, bridge dependence, the graph estimates, the
+triangular coordinates and winding prediction. They are
+finite consistency checks.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{hutchcroft}
+T.~Hutchcroft,
+\href{https://arxiv.org/abs/1808.08940}{Locality of the critical
+probability for transitive graphs of exponential growth}
+(2018).
+\bibitem{growing}
+\emph{Many neutral Wilson levels in shrinking lattice energy
+windows}, companion draft, \path{papers/growing.pdf}.
+\bibitem{torons}
+\emph{A weak-coupling counting law for the Wilson transfer
+spectrum on a fixed torus}, companion draft,
+\path{papers/torons.pdf}.
+\bibitem{cuts}
+\emph{A test on the joint law of two cuts of one Wilson torus},
+companion draft, \path{papers/cuts.pdf}.
+\bibitem{boxentropy}
+\emph{Thermal pressure from two finite boxes},
+companion draft, \path{papers/boxentropy.pdf}.
+\bibitem{pressuregap}
+\emph{A mass gap test at the inverse cube of the thermal
+period}, companion draft, \path{papers/pressuregap.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,685 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\J}{\mathcal J}
+\newcommand{\F}{\mathcal F}
+\newcommand{\W}{\mathcal W}
+\newcommand{\D}{\mathcal D}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Wilson entropy and forces on two links}{Conditional forces on two links}
+
+\begin{abstract}
+We bound the thermal entropy of order two by squared
+conditional covariances of the Wilson forces on links in two
+opposite cuts. After a choice of ordering, one need only
+vary each new link within a weighted neighborhood of a
+three-link prediction. In units of $(1+\beta)^{-1/2}$ its
+weight has a Gaussian tail. We also bound the cost of three
+initial winding loops by convolution on the group. This cost
+vanishes if the spatial length in steps grows faster than
+$1+\beta$. These are finite-volume estimates. The required
+decay of the conditional covariances with cut separation is open.
+\end{abstract}
+
+\section{A finite-volume bound}
+
+Let $G$ be a nontrivial compact connected Lie group of dimension
+$d$, in a faithful unitary representation of dimension $D$.
+Use probability Haar measure and a bi-invariant metric with
+distance $\dist$. Use a periodic Wilson lattice of size
+$n\times L^3$ with even $n\ge4$ and $L\ge4$. Put $V=L^3$,
+$B=1+\beta$, and take the log weight
+\[
+ \W=-\beta\sum_P \varphi(U_P),\qquad
+ \varphi(g)=1-D^{-1}\operatorname{Re}\Tr g,\qquad \beta\ge0 .
+\]
+Here $U_P$ is the ordered holonomy on an elementary plaquette.
+We use constants $C,c>0$ that may change from line to line
+and depend on the group, metric and representation. A subscript
+indicates additional dependence.
+
+Let $X,Y$ be the spatial links at times $0,n/2$, each with a
+deterministic order. For a pair of indices $i,j$ use
+\[
+ Z_{ij}=(X_{<i},Y_{<j}),\qquad (U,W)=(X_i,Y_j).
+\]
+Write $\mu_{ij}$ for the law of $Z_{ij}$. With $Z_{ij}=z$,
+let $p_z(u,v)$ be the density of $(U,W)$ and $I_z$ its mutual
+information in natural units. Let $\F_e=\nabla_e\W$ be the
+link force, expressed in an orthonormal invariant frame.
+Our probe is the matrix
+\begin{equation}\label{eq:probe}
+ H_{ij}(z,u,v)=B^{-1}\Cov(\F_{X_i},\F_{Y_j}\mid
+                  Z_{ij}=z,\ U=u,\ W=v).
+\end{equation}
+All unused links are averaged in the ordinary Wilson law.
+Only at the two current links will we use a different sampling
+measure. We use the Frobenius norm for matrices.
+
+On each cut one can order a spanning tree first, three
+links closing straight winding loops next, and $2V-2$ links
+last, each completing a plaquette with three previously
+read links. Section~\ref{sec:order} gives an explicit order.
+For indices in the last sets $\J_X,\J_Y$, let $a_i,b_j$
+be the unique link predictions making the corresponding
+plaquettes equal to the identity. They depend on $z$ alone.
+Write
+\[
+ R_z(u,v)^2=\dist(u,a_i)^2+\dist(v,b_j)^2 .
+\]
+For $2<q<\infty$ and $\alpha>0$ define
+\begin{equation}\label{eq:local}
+ A_{ij}(q,\alpha)^q=
+ \int\!\!\int_{G^2} B^d e^{-\alpha B R_z(u,v)^2}
+    \norm{H_{ij}(z,u,v)}^q\,\dd u\,\dd v\,\dd\mu_{ij}(z).
+\end{equation}
+The weight on the two links has total mass bounded above and
+below by positive constants depending on $\alpha$. For
+$q=\infty$ take the essential supremum of the norm.
+
+\begin{theorem}\label{th:main}
+For each $2<q\le\infty$ there is $\alpha_q>0$ such that
+\begin{align}
+ S_2(n,L)&=2\log Z(n,L^3)-\log Z(2n,L^3)\nonumber\\
+ &\le2 I(X;Y)
+ \le12\,w(L,B)+C_q\sum_{i\in\J_X,\ j\in\J_Y}
+                    A_{ij}(q,\alpha_q)^2 ,\label{eq:bound}\\
+ w(L,B)&=\log\!\left(1+C (B/L)^{d/2} e^{-cL/B}\right).\nonumber
+\end{align}
+The constants are independent of $\beta,n,L$. At $q=2$
+the same conclusion holds with a change of the prefix
+measure of bounded moments as specified in
+Proposition~\ref{prop:local}.
+\end{theorem}
+
+In particular, for each last-set pair, using raw forces and
+\emph{unnormalized} Haar weights $e^{-\alpha_q B R_z^2}$
+in \eqref{eq:local} costs a factor $B^{2d/q-2}$ in front of
+the squared $L^q$ norm. At $q=d>2$ there is no logarithmic
+loss. For arbitrary orders an unweighted Haar bound with
+power $d-2$ at $q=2$ holds when $d>2$. The locality here
+concerns the two varied links. The conditioning can involve a
+large part of both cuts.
+
+\section{An information inequality for two links}\label{sec:info}
+
+Let $K$ be the positive one-step transfer on a spatial cut and
+$\rho=K^n/\Tr K^n$. The joint density of the full cuts is
+$K^{n/2}(x,y)^2/\Tr K^n$ by gluing. Its pointwise square root
+is the kernel of $\rho^{1/2}$ by positivity of the kernel.
+Hence $S_2=-\log\Tr\rho^2$. Testing $\rho^{1/2}$ against the
+square roots of the marginal densities shows that its norm
+is at least the affinity of the joint law with the product
+of its marginals. Jensen bounds this affinity below by
+$e^{-I(X;Y)/2}$. Since $\Tr\rho^2\ge\norm{\rho^{1/2}}^4$
+in operator norm, $S_2\le2I(X;Y)$, as in \cite{cuts,boxes}.
+The chain rule, applied once on each side, gives
+\begin{equation}\label{eq:chain}
+ I(X;Y)=\sum_{i,j}\int I_z\,\dd\mu_{ij}(z).
+\end{equation}
+In this sum $I_z$ always refers to the current pair.
+The densities and all conditional densities used here are
+strictly positive and smooth, so we can use their canonical
+versions at every value of the fixed links.
+
+\begin{lemma}\label{lem:info}
+Fix $z$ and abbreviate $p=p_z$, $\ell=\log p$. Let $r$ be the
+product of the marginals of $p$ and set $\pi=(p+r)/2$.
+For any functions $f(u),g(v)$ with finite second moments,
+\begin{align}
+ I_z&\le\int_{G^2}|\ell-f-g|^2\pi\,\dd u\,\dd v,\label{eq:bg}\\
+ \nabla_u\nabla_v\ell&=B H_{ij}(z,u,v).\label{eq:deriv}
+\end{align}
+There is also a formulation using two independent draws
+$(u,v),(u',v')$ from $p$. Put
+$\Delta=\ell(u,v)+\ell(u',v')-\ell(u,v')-\ell(u',v)$.
+Then
+\begin{equation}\label{eq:rect}
+ I_z\le\tfrac12\E[\Delta\tanh(\Delta/2)]
+       \le\tfrac14\E \Delta^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The sum $J$ of the two relative entropies between $p$ and $r$
+equals $\int(p-r)(\ell-f-g)$ by agreement of both marginals.
+For positive $a,b$,
+$2(a-b)^2/(a+b)\le(a-b)\log(a/b)$ by $|\tanh x|\le|x|$.
+Cauchy--Schwarz gives $J^2\le J\int\pi|\ell-f-g|^2$,
+and $I_z\le J$. No plaquette contains both of the current
+links, so the mixed derivative of $\W$ vanishes. Differentiating
+the integrated density in both links and subtracting the product
+of its scores gives \eqref{eq:deriv}. With the two draws,
+$\E\Delta=2J$. Interchanging $v,v'$ changes the density by
+a factor $e^{-\Delta}$ and negates $\Delta$. Symmetrizing
+therefore gives $\E\Delta=\E[\Delta\tanh(\Delta/2)]$.
+\end{proof}
+
+Integrating \eqref{eq:deriv} along a pair of shortest geodesics
+bounds $|\Delta|$ by $B\dist(u,u')\dist(v,v')$ times the
+supremum of $\norm{H_{ij}}$ on the rectangle. The next bound
+avoids a supremum.
+
+\begin{lemma}\label{lem:link}
+In each link separately, the log of a marginal density on
+any subset of the links has Hessian bounded below by $-CB$
+times the metric. The same holds after fixing any disjoint
+subset. A normalized one-link density satisfying this lower
+bound is at most $C B^{d/2}$.
+\end{lemma}
+\begin{proof}
+A single link belongs to six plaquettes with uniformly bounded
+second derivatives before multiplication by $\beta$. Along
+a one-link geodesic, taking a log after integration averages
+the second derivative of the initial log and adds the variance
+of its first derivative. The Hessian bound follows. At a
+maximum of a normalized density, integrate on a ball of
+radius $c/\sqrt B$. The density there is at least a fixed
+fraction of its maximum and the Haar volume is at least
+$c' B^{-d/2}$. This argument also works on a product of two
+links with separate bounds, by first taking one conditional
+density and then its marginal.
+\end{proof}
+
+\begin{proposition}\label{prop:haar}
+For $d>2$, any pair and any fixed prefix,
+\begin{equation}\label{eq:haar}
+ I_z\le C B^{d-2}\int_{G^2}\norm{B H_{ij}(z,u,v)}^2\,
+                                     \dd u\,\dd v .
+\end{equation}
+More generally, for $2\le q<d$ the exponent becomes
+$2d/q-2$ with the squared Haar $L^q$ norm on the right.
+\end{proposition}
+\begin{proof}
+Center $\ell$ in both Haar variables,
+$h=(1-P_u)(1-P_v)\ell$, where $P_u,P_v$ take Haar means.
+Lemma~\ref{lem:link} gives $\norm{\pi}_\infty\le C B^d$.
+With $s=dq/(d-q)$, H\"older and \eqref{eq:bg} give
+$I_z\le C B^{2d/s}\norm h_s^2$. Apply the ordinary
+Sobolev--Poincar\'e inequality on a compact connected
+$d$-manifold in each factor. Explicitly,
+\[
+ \norm h_s
+ \le C_q\norm{\nabla_u h}_{L^s_v L^q_u}
+ \le C_q\norm{\nabla_u h}_{L^q_u L^s_v}
+ \le C'_q\norm{\nabla_v\nabla_u\ell}_{L^q(G^2)} .
+\]
+The middle step is Minkowski's inequality. The last uses
+the vanishing $v$-mean of each component of $\nabla_u h$
+in the fixed frame. This proves the result by \eqref{eq:deriv}.
+\end{proof}
+
+\section{The order and the cost of winding}\label{sec:order}
+
+Use the origin as root. In one dimension take the straight
+path of $L-1$ links followed by its closing link. Inductively,
+in $k$ dimensions take the $(k-1)$-dimensional tree on layer
+zero and all links in direction $k$ except the seam from layer
+$L-1$ to zero. These form a tree. Next include the earlier
+closing links and the seam link on the root axis. Now complete
+the base layer in the previous order. For layers $1$ through
+$L-1$, read every horizontal link in turn. The link directly
+below it and the two vertical links already read make the
+other three sides of a plaquette. Finally read the remaining
+seam links in parent-before-child order of the base tree.
+Each completes a plaquette using the seam link at its parent
+and two horizontal links. This proves the ordering assertion
+and gives $3V-(V-1)-3=2V-2$ last links for $k=3$.
+
+Let $T$ be the tree links on the first cut and let $H$ denote
+the three straight winding holonomies based at the root.
+Vertex transformations on this cut fixed at the root preserve
+$(H,Y)$ and act transitively on $T$. Averaging over those
+transformations gives independent Haar tree links independent
+of $(H,Y)$. At fixed $T$, the three closing links and $H$
+are related by a bijection. Thus the rows in
+\eqref{eq:chain} for the tree and closing links together cost
+$I(H;Y)$. The corresponding statement holds for columns.
+We estimate the whole cost before attempting any pairwise
+estimates.
+
+\begin{lemma}\label{lem:conv}
+Let $U_1,\ldots,U_k$ be independent $G$-valued variables
+with positive smooth Haar densities $f_i$ satisfying
+$\operatorname{Hess}\log f_i\ge-C_0 B$ in metric units.
+For the density $h_k$ of their ordered product,
+\begin{equation}\label{eq:conv}
+ \norm{h_k-1}_2^2\le C (B/k)^{d/2} e^{-ck/B}
+                    \qquad(k\ge1).
+\end{equation}
+The constants may also depend on $C_0$.
+\end{lemma}
+
+\begin{proof}
+For a density $f$ in this class, right translation by $a$
+of distance at most $\delta=c_0 B^{-1/2}$ from the identity
+has overlap at least $1/2$ with $f$. Indeed for
+$a=\exp A$, $|A|=\dist(1,a)$, the relative entropy from $f$
+to $f(\,\cdot\,a)$ is at most $C_0 B |A|^2/2$.
+The linear Taylor term integrates to zero by Haar invariance.
+Pinsker's inequality gives the overlap for small $c_0$.
+
+Let $R_g$ be the right regular unitary representation
+$R_g h(x)=h(xg)$ and $T_f h=\int f(g)R_g h\,\dd g$. Put
+\[
+ D_f(h)=\norm h_2^2-\norm{T_f h}_2^2
+       =\int f(g)\norm{R_g h-T_f h}_2^2\,\dd g.
+\]
+For $\dist(1,a)\le\delta$ integrate
+$\norm{R_{ga}h-R_g h}_2^2$ against
+$\min(f(g),f(ga))\,\dd g$. Its integrand is constant in $g$
+and the squared triangle bound about $T_fh$ gives
+$\norm{R_a h-h}_2^2\le8D_f(h)$. Subdivision of a geodesic
+therefore gives for all $r>0$
+\begin{equation}\label{eq:chainshift}
+ \sup_{\dist(1,a)\le r}\norm{R_a h-h}_2^2
+          \le C(1+B r^2)D_f(h).
+\end{equation}
+At the diameter, Haar averaging on the left gives at least
+$2\norm{h-\int h}_2^2$. This yields exponential decay of the
+squared distance from constants at rate $c/B$ per factor.
+Convolution of $h$ on the right by $f_i$ is exactly
+$T_{\check f_i}h$ with $\check f_i(g)=f_i(g^{-1})$.
+Inversion preserves the Hessian bound.
+
+For a sharper initial estimate let $h$ be the probability
+density of a partial product, $y=\norm h_2^2$. By
+Lemma~\ref{lem:link} and contraction, $y\le C B^{d/2}$.
+When $y$ exceeds a fixed threshold, average $R_a h$ over a
+ball of radius $r=A y^{-1/d}$ about the identity for a
+fixed sufficiently large $A$. Young's inequality bounds the
+norm of this average by the inverse square root of the ball
+volume, at most $\sqrt y/2$. Increase the threshold so $r$
+lies in a fixed small chart. The left of \eqref{eq:chainshift}
+is at least $y/4$. Since $1+B r^2\le C B y^{-2/d}$, we have
+\[
+                    D_f(h)\ge c B^{-1} y^{1+2/d}.
+\]
+Thus $y^{-2/d}$ increases by at least $c'/B$ per step while
+above the threshold in $y$, by convexity of $x^{-2/d}$.
+Below the threshold $y$ stays bounded. This gives
+$\norm{h_k}_2^2\le C(1+(B/k)^{d/2})$ using the initial bound.
+Apply this on the first half of the factors and exponential
+decay on the rest, absorbing the polynomial for $k>B$ by
+reducing $c$. The case $k=1$ follows from the initial bound.
+\end{proof}
+
+\begin{proposition}\label{prop:wind}
+The initial rows of \eqref{eq:chain} cost at most $3w(L,B)$,
+and the same holds for the initial columns.
+\end{proposition}
+\begin{proof}
+Condition on all links except the interior $L-2$ links of
+each of the three straight winding loops, omitting from this
+interior the first and last links. No two of the $3(L-2)$
+unfixed links belong to a common plaquette. Along a given
+axis distinct collinear links cannot share a plaquette, and
+across different axes an intersection could only occur at the
+root. The unfixed links are therefore conditionally independent
+with the bounds of Lemma~\ref{lem:link}. The other cut $Y$
+is included in the conditioning.
+
+For each loop apply Lemma~\ref{lem:conv} with $k=L-2$.
+Fixed endpoint factors preserve the $L^2$ norm. For a density
+$h$, $\int h\log h\le\log\int h^2$ by Jensen, so the relative
+entropy of the three products against product Haar is at most
+$3w(L,B)$ after adjustment of constants. Averaging over the
+conditioning gives this bound for $I(H;Y)$, by data processing
+and nonnegativity of the marginal relative entropy.
+\end{proof}
+
+The initial links remain in the conditioning for every later
+pair. The bound only removes their own rows and columns
+from the sum.
+
+\section{Localizing the two varying links}\label{sec:local}
+
+\begin{lemma}\label{lem:tail}
+For each elementary plaquette, uniformly in the shape and
+coupling,
+\begin{equation}\label{eq:face}
+             \E\exp\big((\beta/2)\varphi(U_P)\big)\le C.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $N=nV$ use the finite partition comparison of
+\cite[Section 3]{reveal},
+$Z(\beta/2)/Z(\beta)\le e^{C N}$, in the normalization
+$\W=-\beta\sum_P\varphi(U_P)$. We give the step from this
+comparison to a single face. Insert the exponential in
+\eqref{eq:face}, halving the coupling of that face.
+Successively copy the insertion along each of the four axes,
+taking the inverse axis length as a power after each copying.
+
+Indeed, for an axis of length $m$, all insertions thus far
+occupy one step or one layer in that direction. With $K$
+the unmodified transfer along this axis, the modified trace
+is $\Tr(A K^{m-1})$. For a layer insertion $M$ by positive
+multiplication take $A=K^{1/2} M K^{1/2}$. For an insertion
+on one step, $A$ is the transfer with those crossing couplings
+halved. It is positive because each single-link convolution
+has a positive definite central kernel and commutes with the
+vertex gauge projection. Indeed the exponential of a
+nonnegative multiple of $\operatorname{Re}\Tr g$ has a power
+series in products of characters with nonnegative coefficients.
+The two equal within-layer weights sandwich this projected
+convolution. All operators have the finite trace powers
+used here. Trace H\"older gives
+\[
+ \frac{\Tr(AK^{m-1})}{\Tr K^m}
+ \le\left(\frac{\Tr A^m}{\Tr K^m}\right)^{1/m}.
+\]
+The numerator inside the power copies the insertion over
+the full axis. The four steps give the $1/N$ power of the
+ratio with every face of the chosen orientation modified.
+Halving the remaining couplings can only increase this ratio,
+as $\varphi\ge0$. This proves \eqref{eq:face}.
+\end{proof}
+
+\begin{proposition}\label{prop:local}
+For each $i\in\J_X,j\in\J_Y$ and $1<p_0<\infty$ there exist
+$\alpha>0$ and a function $M_z\ge1$ of the prefix with
+$\int M_z^{p_0}\,\dd\mu_{ij}(z)\le C_{p_0}$ such that
+\begin{equation}\label{eq:pi}
+ I_z\le C_{p_0} M_z
+     \int_{G^2} B^d e^{-\alpha B R_z(u,v)^2}
+                     \norm{H_{ij}(z,u,v)}^2\,\dd u\,\dd v .
+\end{equation}
+The constants and $\alpha$ are uniform in the pair, the
+ordering subject to the plaquette rule, and the lattice
+and its coupling. In Theorem~\ref{th:main} at $q=2$ one can
+use $M_z\,\dd\mu_{ij}(z)$ in place of $\dd\mu_{ij}(z)$.
+\end{proposition}
+\begin{proof}
+Keep the notation of Lemma~\ref{lem:info}. Take
+\[
+ \Phi_z(u,v)=\varphi(a_i^{-1}u)+\varphi(b_j^{-1}v),
+ \qquad M_z=\int_{G^2}e^{\tau\beta\Phi_z}\pi\,\dd u\,\dd v
+\]
+with $0<\tau\le1/(4p_0)$. By cyclicity of the trace and
+invariance of $\varphi$ under inversion, the two summands
+are exactly the costs of the completed faces. The two
+one-variable marginals of $\pi$ agree with those of $p_z$.
+Jensen for the $p_0$ power and
+$e^{x+y}\le(e^{2x}+e^{2y})/2$ give the claimed moment bound
+by \eqref{eq:face} after averaging the prefix.
+
+The normalized tilted density $e^{\tau\beta\Phi_z}\pi/M_z$
+still satisfies the separate log Hessian bounds in
+Lemma~\ref{lem:link}. A positive sum preserves those bounds
+by the same variance argument as an integral, and the
+added functions have uniformly bounded second derivatives
+before multiplication by $\tau\beta$. Thus the tilted
+density is at most $C B^d$. Faithfulness and compactness
+give $\varphi(g)\ge c\dist(g,1)^2$, by the nondegenerate
+quadratic term at the identity. As the diameter is bounded,
+\begin{equation}\label{eq:weight}
+               \pi(u,v)\le C M_z B^d e^{-c\tau B R_z(u,v)^2}.
+\end{equation}
+
+We detail the two Poincar\'e steps so the loss at large
+$\beta$ is explicit. Choose a small fixed chart radius $r_*$
+and put $r_0=r_* B^{-1/2}$. In each variable use concentric
+balls about its predicted center, with radii $r_k=2^k r_0$.
+At the first $k$ with $r_k\ge r_*$ replace both balls by $G$
+and stop. Write $D_k$ for the product of these sets. Let
+$P_u^0,P_v^0$ average in the two balls at index zero
+(using $G$ there if it is already the last index). Set
+$h=(1-P_u^0)(1-P_v^0)\ell$. On either factor at index $k$,
+\[
+ \int |f-P^0 f|^2\le C\,2^{kd}r_k^2\int |\nabla f|^2 .
+\]
+Indeed Poincar\'e with the mean at index $k$ has constant
+$C r_k^2$ by normal coordinates, or by the global inequality
+on $G$ at the last index. Changing the mean costs at most
+a constant times the volume ratio, bounded by $C2^{kd}$.
+Applying this estimate twice, commuting derivatives in the
+other variable with averaging, gives
+\[
+ \int_{D_k}|h|^2\le C 2^{2kd}r_k^4
+               \int_{D_k}\norm{\nabla_u\nabla_v\ell}^2 .
+\]
+On $D_k\setminus D_{k-1}$ the Gaussian in \eqref{eq:weight}
+is bounded by $C e^{-c'4^k}$, taking $D_{-1}=\varnothing$.
+Use \eqref{eq:bg} with the subtraction defining $h$. Since
+$r_k^4 B^2=r_*^4 2^{4k}$, \eqref{eq:deriv} gives
+\[
+ I_z\le C M_z B^d\sum_k e^{-c'4^k}2^{(2d+4)k}
+                 \int_{D_k}\norm{H_{ij}}^2 .
+\]
+On $D_k$ one has $B R_z^2\le C4^k$ even for the last index.
+Absorb $e^{\alpha B R_z^2}$ into the summable coefficients
+for sufficiently small $\alpha$. This proves \eqref{eq:pi}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For finite $q>2$ take $p_0=q/(q-2)$ in
+Proposition~\ref{prop:local}. Integrate \eqref{eq:pi}
+and apply H\"older to $M_z$ and $\norm{H_{ij}}^2$ in the
+measure of \eqref{eq:local}, whose conditional mass is
+bounded uniformly in the prefix. For $q=\infty$ use
+$p_0=2$ and a supremum. Combine \eqref{eq:chain} and
+Proposition~\ref{prop:wind}, bounding the union of the
+initial rows and columns by the sum of their costs. Then
+apply $S_2\le2 I(X;Y)$.
+\end{proof}
+
+\paragraph{Why the power occurs.}
+For general smooth pair densities the power $B^{2d/q-2}$
+with unnormalized Haar probes cannot be reduced on the
+basis of curvature and concentration alone. In a fixed
+normal chart about the identity take a nonconstant smooth
+compactly supported function $\psi$ on the tangent space.
+Set $\psi_B(g)=\psi(\sqrt B\log g)$ inside the chart and
+zero outside for large $B$. Use the density proportional to
+\[
+ \exp\{-B(\varphi(u)+\varphi(v))+\psi_B(u)\psi_B(v)\}.
+\]
+It satisfies the separate Hessian lower bounds and has
+uniformly bounded exponential moments of
+$cB(\dist(1,u)^2+\dist(1,v)^2)$ for small $c>0$.
+The mixed log derivative has size $O(B)$ on a set of
+product volume $O(B^{-d})$ and vanishes elsewhere. After
+rescaling the normal coordinates by $\sqrt B$ the law
+converges to a pair of independent nondegenerate Gaussians
+tilted by $e^{\psi(x)\psi(y)}$, by Gaussian domination.
+The chart complement has vanishing mass. The limiting
+density does not factor, so the mutual information stays
+bounded below by a positive constant. For example take a
+bounded product test with distinct joint and product means
+in the limit and apply Pinsker's inequality. This example
+concerns the analytic estimate for two variables only.
+
+\section{Using only one probe link}\label{sec:one}
+
+One can retain the actual conditional law on the entire
+opposite cut. There is then a bound on its contribution as
+a whole, with a uniform tail estimate for the one remaining
+probe. In this section $z$ denotes only the earlier links
+$X_{<i}$ on the first cut. Write $p_z(u)$ for the density
+of $U=X_i$ at this prefix. For $i\in\J_X$ set
+\begin{align}
+ M_i(z)&=\int e^{(\beta/4)\varphi(a_i^{-1}u)}p_z(u)\,\dd u,
+ \nonumber\\
+ D_i(z,u)&=B^{-1}\E\left[
+   \norm{\E[\F_{X_i}\mid z,u,Y]-\E[\F_{X_i}\mid z,u]}^2
+            \,\middle|\, z,u\right].\label{eq:single}
+\end{align}
+The inner difference is the gradient of the log conditional
+density of $Y$ as a function of $u$. At each $z,u$, its
+squared norm in conditional $L^2$ equals the sum of the
+squared norms of the successive martingale differences
+of the force estimate as the links of $Y$ are revealed
+in any order. This follows by orthogonality.
+
+\begin{theorem}\label{th:single}
+Let $\xi$ be a standard Gaussian vector in the Lie algebra,
+independent of the prefix. For a sufficiently large fixed
+$\sigma$ put $u_z(\xi)=a_i\exp(\sigma\xi/\sqrt B)$. Then
+\begin{align}
+ S_2(n,L)&\le6w(L,B)+C\sum_{i\in\J_X} Q_i,\nonumber\\
+ Q_i&=\E_{z,\xi}\big[M_i(z)D_i(z,u_z(\xi))\big].
+ \label{eq:singlebound}
+\end{align}
+Each $Q_i$ is bounded uniformly in $n,L,\beta$. Restricting
+its defining expectation to $|\xi|\ge R$ gives at most
+$C e^{-cR^2}$, also uniformly.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:face}, $\E_z M_i^2\le C$.
+As in \eqref{eq:weight}, with a single tilt,
+\begin{equation}\label{eq:dom}
+ p_z(u)\le C M_i(z)B^{d/2}e^{-cB\dist(u,a_i)^2}.
+\end{equation}
+The law $\nu_z$ of $u_z(\xi)$ dominates
+$c_\sigma B^{d/2}e^{-B\dist(u,a_i)^2/(2\sigma^2)}\,\dd u$.
+Indeed on the injective exponential coordinates up to the
+cut locus, which is Haar null, the exponential map has
+Jacobian bounded above. For the bi-invariant metric its
+differential after translation is an average of adjoint
+isometries, of norm at most one. Retaining just the minimizing
+preimage proves the lower bound. Thus $p_z\,\dd u\le
+C M_i(z)\nu_z$ for a fixed large $\sigma$.
+
+For a probability measure $\lambda$ write
+$\operatorname{Ent}_\lambda f=\int f\log f\,\dd\lambda
+-(\int f\,\dd\lambda)\log\int f\,\dd\lambda$.
+Equivalently take the infimum over $s>0$ of the integral
+of the nonnegative function $f\log(f/s)-f+s$.
+For smooth positive $f$ we obtain
+\[
+ \operatorname{Ent}_{p_z}f\le C M_i(z)\operatorname{Ent}_{\nu_z}f
+ \le \frac{C M_i(z)}{B}\int \frac{|\nabla f|^2}{f}\,\dd\nu_z .
+\]
+The last step is the Gaussian logarithmic Sobolev inequality
+and the differential bound just given. For completeness,
+on standard Gaussian space the Ornstein--Uhlenbeck averages
+$P_s f(x)=\E f(e^{-s}x+\sqrt{1-e^{-2s}}\,\xi)$ satisfy
+$\nabla P_s f=e^{-s}P_s\nabla f$. Differentiation and Gaussian
+integration by parts give entropy derivative
+$-\int|\nabla P_s f|^2/(P_s f)$. Cauchy--Schwarz bounds its
+magnitude by $e^{-2s}\int|\nabla f|^2/f$. Integrating to
+equilibrium proves the inequality with constant $1/2$.
+Apply it to the pullback under $u_z$. Now take $f(u)$ to
+be the conditional density of $Y=y$ at $z,u$, and integrate
+over $y$. The left side gives the row information at $z$,
+and the right side gives $C M_i(z)\int D_i(z,u)\,\dd\nu_z(u)$.
+Use just the row estimate of Proposition~\ref{prop:wind}
+and $S_2\le2 I(X;Y)$.
+
+To control the size of the probes, let $\theta_w(u)$ be the
+one-link density with every other link $w$ fixed. At $u$ its
+log gradient equals the full force. Follow the geodesic with
+initial velocity $\nabla\log\theta_w(u)/(C_0 B)$ for one unit
+of time, where $-C_0 B$ bounds the log Hessian from below.
+The increase of the log density is at least
+$|\F_{X_i}|^2/(2C_0 B)$. By Lemma~\ref{lem:link},
+\[
+ B^{-1}|\F_{X_i}|^2\le C\log(C'B^{d/2}/\theta_w(u)).
+\]
+Given $z,u$, the posterior on $w$ is the law given $z$
+tilted by $\theta_w(u)/p_z(u)$. Nonnegative relative entropy
+therefore gives $\E[\log\theta_w(u)\mid z,u]\ge\log p_z(u)$.
+Conditional projection cannot increase the second moment.
+Consequently
+\begin{equation}\label{eq:score}
+ D_i(z,u)\le C\log(C' B^{d/2}/p_z(u))
+ \le C''\big(1+\log M_i(z)+B\dist(u,a_i)^2\big).
+\end{equation}
+For the last step put $m=M_i(z)$. By \eqref{eq:dom}, a
+ball of radius $C\sqrt{(1+\log m)/B}$ about $a_i$ carries
+at least half the probability, by a Gaussian tail bound.
+Its volume is at most $C'((1+\log m)/B)^{d/2}$, so the
+maximum of $p_z$ is at least $c B^{d/2}(1+\log m)^{-d/2}$.
+Applying \eqref{eq:dom} at a maximizer places it within
+$C\sqrt{(1+\log m)/B}$ of $a_i$. The log Hessian lower
+bound along a geodesic from that maximizer proves
+\eqref{eq:score}. Finally $B\dist(u_z(\xi),a_i)^2\le
+\sigma^2|\xi|^2$. Use $\E M_i^2\le C$ and the Gaussian tail
+to conclude.
+\end{proof}
+
+\section{The remaining physical estimate}
+
+For spatial side $R=aL$, with $L\in4\mathbb N$ and mesh $a$,
+take $n=2\lfloor t/(2a)\rfloor$ at the bare coupling of
+the reference cube of side $L$. Write $F_u=\log Z(u,L^3)$.
+For $2n\le L$, put $P_u=F_u-(u/L)F_L$. Normalize the
+transfer by its top eigenvalue. Its log trace is nonnegative
+and nonincreasing, so $P_n\ge P_{2n}\ge0$. Hence
+\[
+                P_n\le 2P_n-P_{2n}=S_2(n,L).
+\]
+With the selections of \cite{pressure} let
+$\mathcal I=\liminf_{R\to\infty}\liminf_{a\downarrow0}$
+and $h(t)=t^3\mathcal I(R^{-3}P_n)$. For each fixed $t$
+use $an\to t$ and $2n\le L$ eventually on the relevant tails.
+Theorem~\ref{th:main} gives
+\begin{equation}\label{eq:pressure}
+ h(t)\le\mathcal I\left[
+   \frac{n^3}{V}
+     \left(12w(L,B)+C_q\sum_{i\in\J_X,\ j\in\J_Y}
+        A_{ij}(q,\alpha_q)^2\right)\right].
+\end{equation}
+For example, if $B/L$ is bounded uniformly on these tails
+then the winding contribution vanishes because
+$n^3/V\to(t/R)^3$ at fixed $R$.
+With the same proviso, Theorem~\ref{th:single} gives the
+alternative
+\[
+          h(t)\le C\mathcal I\left(\frac{n^3}{V}
+                                  \sum_{i\in\J_X}Q_i\right).
+\]
+For this version, $|\xi|\ge A\sqrt{\log n}$ can be discarded
+for a fixed sufficiently large $A$, since the total error
+after normalization is $O(n^{3-cA^2})$. The remaining target
+is a bound on the mean of the $Q_i$ at order $n^{-3}$ with
+a coefficient vanishing at large physical $t$.
+
+To see the spatial summability needed, let $r_{ij}$ be the
+periodic spatial distance in lattice steps between the
+starting sites of the two links. A sufficient estimate for
+the remaining pairs would be
+\begin{equation}\label{eq:wanted}
+ A_{ij}(q,\alpha_q)\le \epsilon(t)\,n^{-3}
+                       (1+r_{ij}/n)^{-\gamma},
+ \qquad \gamma>3/2 .
+\end{equation}
+Indeed the sum over $j$ of the squared spatial factor is
+at most $C_\gamma n^3$ by shell counting. With the bounded
+ratio above, \eqref{eq:pressure} would then give
+$h(t)\le C_{q,\gamma}\epsilon(t)^2$. An averaged version
+controlling just the sum of squares suffices. Under the
+field hypotheses of \cite[Section 2]{pressure}, decay of
+$\epsilon(t)$ to zero for all large $t$, or a power saving
+along a diverging sequence, would give a positive gap in
+almost every vacuum phase. We have no such bound on the
+conditional forces. In particular the single-face
+concentration in Lemma~\ref{lem:tail} gives no decay in the
+temporal separation. Neither these estimates nor that
+conditional implication construct the continuum theory.
+
+\paragraph{Checks.}
+The script in \path{checks/forceprobe} tests the ordering,
+information inequalities, derivative identity, convolution,
+Gaussian probes and two-variable scaling on finite examples.
+It does not
+test \eqref{eq:wanted} on a continuum trajectory.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{cuts} \emph{A test on the joint law of two cuts of one
+Wilson torus}, companion draft, \path{papers/cuts.pdf}.
+\bibitem{boxes} \emph{Thermal pressure from two finite boxes},
+companion draft, \path{papers/boxentropy.pdf}.
+\bibitem{reveal} \emph{Information from randomly revealed
+Wilson links}, companion draft, \path{papers/reveal.pdf}.
+\bibitem{pressure} \emph{A mass gap test at the inverse cube
+of the thermal period}, companion draft, \path{papers/pressuregap.pdf}.
+\end{thebibliography}
+\end{document}

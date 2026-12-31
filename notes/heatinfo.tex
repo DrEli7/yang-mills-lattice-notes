@@ -1,0 +1,655 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lgen}{\mathcal L}
+\newcommand{\ex}[1]{\langle #1\rangle}
+\newcommand{\HS}{\mathcal S_2}
+\numberwithin{equation}{section}
+\begin{document}
+
+\notetitle{Thermal entropy from noisy Wilson cuts}{Noisy Wilson cuts}
+\begin{abstract}
+On a Wilson torus the second R\'enyi entropy of a transfer
+state is an integral of a nonnegative squared difference of
+local force estimates. We also express it as a double
+integral of squared mixed derivatives using a geometric mean
+of two densities. A related double integral of squared
+conditional force covariances gives the mutual information
+between the two cuts. The auxiliary heat flow acts independently
+on observed spatial bonds. Gauge symmetry removes every term
+with a leaf in its large-noise expansion. We bound the tails
+uniformly in the volume and bare coupling, and identify the
+first coefficient at fixed volume. The remaining integral over
+a finite noise range is a positive local test for a conditional
+mass gap criterion. Its required large-distance bound is open.
+\end{abstract}
+
+\section{The two cuts}
+
+Let $G$ be a nontrivial compact connected Lie group with a
+faithful unitary representation of dimension $d$. Use its
+Haar probability and a fixed bi-invariant metric. Consider a
+periodic Wilson box with even time length $n\ge4$ and spatial
+lengths $L,L,L$ with $L\ge5$. Write $V=L^3$, let $\mathcal E$
+denote the $3V$ positive spatial bonds on a layer, and put
+$\mathcal X=G^{\mathcal E}$. The log weight is
+\[
+ {\cal W}=\frac{\beta}{d}\sum_P\operatorname{Re}\Tr U_P,\qquad
+                       \beta\ge0 .
+\]
+Constants in the log weight cancel. Use $X,Y\in\mathcal X$
+for the spatial links on layers $0,n/2$. Let $K$ be the
+positive one-step transfer with nonnegative kernel and split
+spatial weights as in \cite{seam}. Gluing gives the joint
+density $p$ and the entropy $S_2$,
+\begin{align}
+ p(x,y)&=\frac{K^{n/2}(x,y)^2}{Z(n,L^3)},\qquad
+ \rho=\frac{K^n}{Z(n,L^3)},\nonumber\\
+ S_2&=-\log\Tr\rho^2=2\log Z(n,L^3)-\log Z(2n,L^3).
+ \label{eq:entropy}
+\end{align}
+Densities on the cuts use product Haar probability. They are
+smooth and strictly positive, and $p$ is invariant under
+independent vertex gauge transformations on its two arguments.
+Write $\mu$ for the marginal law of $X$.
+
+For $s,t\ge0$ apply the heat semigroup on each cut, with
+times $s$ on $X$ and $t$ on $Y$. Use independent heat kernels
+on all bonds, generator $\Delta=\operatorname{div}\nabla$
+on each group copy. Denote the noisy variables by $X_s,Y_t$,
+their joint density by $p_{s,t}$, and the mutual information
+by $I(s,t)$. A subscript zero means the original variable.
+The heat time is an auxiliary noise parameter unrelated to
+the length $n$. For an edge $e$ of a cut write
+$\mathcal F_e=\nabla_e{\cal W}$, the derivative before
+integrating any links, expressed in a fixed orthonormal family
+of invariant vector fields. It uses only the incident
+plaquettes. Use superscripts $X,Y$ when needed.
+
+\section{One positive integral for the entropy}
+
+Let $f_t^x$ denote the conditional density of $Y_t$ given
+$X=x$. Set
+\begin{align}
+ a_t(x,x')&=\int\sqrt{f_t^x(y)f_t^{x'}(y)}\,\dd y,\nonumber\\
+ B_t&=\int a_t(x,x')^2\,\dd\mu(x)\,\dd\mu(x'),\qquad
+ R_t=-\log B_t,\label{eq:affinity}\\
+ \dd\pi_t&=B_t^{-1} a_t(x,x')\sqrt{f_t^x(y)f_t^{x'}(y)}
+                  \,\dd\mu(x)\,\dd\mu(x')\,\dd y.\nonumber
+\end{align}
+Thus $\pi_t$ is a probability law. Define
+\[
+ b_{e,t}(x,y)=
+  \mathbb E[\mathcal F_e^Y\mid X=x,Y_t=y],\qquad
+ D(t)=\frac{1}{3V}\sum_{e\in\mathcal E}
+   \mathbb E_{\pi_t}|b_{e,t}(x,y)-b_{e,t}(x',y)|^2 .
+\]
+The sum may be replaced by any one term by spatial symmetry.
+The conditional means use the original Wilson law followed
+by the indicated observation channel. Only the final
+expectation uses the weight $\pi_t$.
+
+\begin{theorem}\label{th:one}
+At every finite volume and inverse coupling,
+\begin{equation}\label{eq:identity}
+ R_0=S_2,\qquad R_u=\frac{3V}{2}\int_u^\infty D(t)\,\dd t,
+ \qquad 0\le R_u\le 2I(0,u).
+\end{equation}
+At $t=0$ the law $\pi_0$ is the law of three consecutive cuts
+at spacings $n/2$ in the ordinary Wilson box of time length
+$2n$, ordered as $x,y,x'$.
+\end{theorem}
+
+\begin{proof}
+The integral operator with kernel $\sqrt{p_{0,t}}$ has
+Hilbert--Schmidt norm one. The squared norm of its product
+with its adjoint is $B_t$ in Hilbert--Schmidt norm, by
+\eqref{eq:affinity}. At zero noise the operator is
+$K^{n/2}/\sqrt{Z(n,L^3)}$ by \eqref{eq:entropy}, and this
+product equals $\rho$. The four kernels in the integral for
+$B_0$ form a periodic chain of four half periods. Integrating
+out the unused fourth cut gives precisely the indicated
+three-cut law.
+
+To bound $B_t$ from below, observe that the largest singular value
+of $\sqrt{p_{0,t}}$ as an integral operator is at least the
+affinity between the joint law and the product of its marginals,
+by testing against the square roots of the two marginal
+densities. Jensen's inequality bounds this affinity below by
+$\exp(-I(0,t)/2)$. Since $B_t$ is the sum of fourth powers
+of the singular values, $B_t\ge e^{-2I(0,t)}$.
+Cauchy--Schwarz gives $B_t\le1$.
+
+For smooth positive densities $f,g$ evolving by the same
+heat flow on the cut, integration by parts gives
+\begin{equation}\label{eq:heat}
+ \frac{\dd}{\dd t}\int\sqrt{fg}
+   =\frac14\int\sqrt{fg}\,\norm{\nabla\log f-\nabla\log g}^2 .
+\end{equation}
+Indeed $\partial_t\sqrt f=\Delta\sqrt f+
+|\nabla\sqrt f|^2/\sqrt f$ and the two Laplacians give the
+cross term. The score of $f_t^x$ on bond $e$ equals $b_{e,t}$.
+Before adding noise, differentiate the Wilson integral at fixed
+cut links. After adding noise commute the invariant derivative
+with the bi-invariant heat semigroup and divide by the new
+density. The marginal of $X$ has no $y$ derivative. Hence
+differentiation of $a_t^2$ gives
+$-R_t'=B_t'/B_t=3V D(t)/2$. The heat flow converges to Haar
+uniformly at fixed volume, so $R_t\to0$. This proves
+\eqref{eq:identity}.
+\end{proof}
+
+In the preceding proof a force is evaluated at the hidden
+link and expressed in the same Lie algebra basis as at the
+observed link. This is why the commutation with the heat
+semigroup on the group is relevant. No bound on derivatives
+of a posterior normalization is needed.
+
+\section{Two noise variables and connected forces}
+
+Define the matrix-valued conditional covariance
+\[
+ C_{ef}(s,t)=\operatorname{Cov}
+  (\mathcal F_e^X,\mathcal F_f^Y\mid X_s,Y_t)
+\]
+and take its squared Frobenius norm entry by entry. For the
+zero-noise case the conditioning fixes the original cuts.
+For positive noise it conditions on their noisy images.
+
+\begin{theorem}\label{th:two}
+With all mutual informations in natural units,
+\begin{align}
+ \partial_s\partial_t I(s,t)
+  &=2\sum_{e,f\in\mathcal E}\mathbb E\norm{C_{ef}(s,t)}_{\rm F}^2 ,
+ \label{eq:mixed}\\
+ I(0,0)&=2\int_0^\infty\int_0^\infty
+       \sum_{e,f\in\mathcal E}\mathbb E\norm{C_{ef}(s,t)}_{\rm F}^2
+                                      \,\dd s\,\dd t .\label{eq:two}
+\end{align}
+The part of the last integral including its prefactor outside
+$[0,u]^2$ equals $I(0,u)+I(u,0)-I(u,u)$.
+\end{theorem}
+
+\begin{proof}
+For a positive density $p=p_{s,t}$ write
+$\mathcal H(p)=\int p\log p$. Differentiating in $s$ gives
+$-\int p|\nabla_x\log p|^2$. For any fixed invariant derivative
+$D_x$ on the first factor, $q=D_xp$ evolves in $t$ by the same
+heat equation on the second factor as $p$. Direct differentiation
+and integration by parts give
+\[
+ \partial_t\int\frac{q^2}{p}
+ =\int\left(2\frac qp\Delta_y q-\frac{q^2}{p^2}\Delta_y p\right)
+ =-2\int p\left|\nabla_y\frac qp\right|^2 .
+\]
+The two marginal terms in the mutual information have zero
+mixed derivative. Thus the mixed derivative is twice the
+mean squared mixed Hessian of $\log p$.
+
+No plaquette contains spatial bonds in both cuts when $n\ge4$.
+Therefore the mixed derivative of the original log weight
+vanishes. Differentiating the density twice before adding noise,
+then commuting with both heat flows, gives
+\[
+  \nabla_x^e\nabla_y^f\log p_{s,t}
+    =\mathbb E[\mathcal F_e^X\otimes\mathcal F_f^Y\mid X_s,Y_t]
+       -\mathbb E[\mathcal F_e^X\mid X_s,Y_t]
+          \otimes\mathbb E[\mathcal F_f^Y\mid X_s,Y_t].
+\]
+This is the claimed covariance. Integrate over the square.
+Both single-side infinite-noise limits have zero mutual
+information. The corner $I(u,u)$ tends to zero as well by
+data processing. This proves both assertions.
+\end{proof}
+
+Entropy dissipation and Fisher information under heat flow
+are classical tools, see for example \cite{wj} for mutual
+information in Euclidean space. The two independent noise
+parameters here avoid a sign assumption on a second derivative
+in a single time variable.
+
+
+\section{An exact second integration for entropy}\label{sec:geometric}
+
+There is a second positive integral even for $S_2$ itself.
+Here the heat flow in the second step acts on a geometric
+mean. In the following definitions $y'$ is a second copy of
+the noisy observation. Set
+\begin{align*}
+ F_t(x;y,y')&=\sqrt{p_{0,t}(x,y)p_{0,t}(x,y')},&
+ c_t(y,y')&=\int F_t(x;y,y')\,\dd x,\\
+ \dd\eta_t(y,y')&=B_t^{-1}c_t(y,y')^2\,\dd y\,\dd y',&
+ \nu_t(x\mid y,y')&=F_t(x;y,y')/c_t(y,y').
+\end{align*}
+Write $P_s$ for heat flow in $x$ alone with output variable
+$z$, and define
+\[
+ J(s,t)=8\int \dd\eta_t(y,y')\int\dd z\,
+ (P_s\nu_t)(z\mid y,y')
+ \norm{\nabla_z\nabla_y\log (P_s F_t)(z;y,y')}_{\rm F}^2,
+\]
+and $J_u=\int_0^u\int_0^u J(s,t)\,\dd s\,\dd t$.
+Only $y$ is differentiated in the second slot, with $y'$
+held fixed. The gradients include all bonds on their cuts.
+
+\begin{theorem}\label{th:geometric}
+One has
+\begin{equation}\label{eq:geometric}
+ -R'_t=\int_0^\infty J(s,t)\,\dd s,\qquad
+ S_2=\lim_{u\to\infty}J_u .
+\end{equation}
+At $s=t=0$ the mixed derivative inside $J$ is precisely
+one half the matrix of conditional force covariances
+in Theorem~\ref{th:two}. Its averaging law there comes from
+the box of time length $2n$.
+\end{theorem}
+
+\begin{proof}
+Use the probability density
+$B_t^{-1} F_t(x;y,y')F_t(x';y,y')$ on the four variables.
+Its marginal on $x,x',y$ is $\pi_t$ and its marginal on
+$y,y'$ is $\eta_t$. Given $y,y'$, the variables $x,x'$ are
+independent with common density $\nu_t$. Thus with
+$b(x)=\nabla_y\log p_{0,t}(x,y)$,
+\[
+ -R'_t=\frac12\mathbb E|b(x)-b(x')|^2
+      =\int\operatorname{Var}_{\nu_t}(b)\,\dd\eta_t,
+\]
+where variance includes the sum over components. For fixed
+$y,y'$ use the calculation of Section 3 with $P_s(\nu_t b)$
+and $P_s\nu_t$ as numerator and denominator before squaring
+the numerator. The quotient at infinite time is the mean, so
+\begin{equation}\label{eq:var}
+ \operatorname{Var}_{\nu_t}(b)=
+ 2\int_0^\infty\int(P_s\nu_t)
+  \left\|\nabla_z\frac{P_s(\nu_t b)}{P_s\nu_t}\right\|_{\rm F}^2
+                                                  \dd z\,\dd s .
+\end{equation}
+The quotient equals $2\nabla_y\log P_s F_t$, since
+$F_t b=2\nabla_y F_t$ and $c_t$ cancels. This gives 8 in
+the definition of $J$. Nonnegativity justifies taking the
+limit over squares. At $s=t=0$ the $y'$ factor drops out of
+the differentiated log and the four cuts are precisely the
+four factors of the trace in Theorem~\ref{th:one}.
+\end{proof}
+
+\paragraph{Why the integral matters.}
+Positivity and gauge invariance alone do not bound the entropy
+by a multiple of the mean squared mixed derivative at zero
+noise. On a fixed spatial cut choose two nonnegative smooth
+gauge invariant functions $f,g$ of disjoint supports, each of
+unit $L^2$ norm. One can use disjoint smooth windows of the
+real trace of a plaquette. Take the positive semidefinite kernel
+$H_\epsilon=f\otimes f+g\otimes g+\epsilon$ and joint density
+$p_\epsilon=H_\epsilon^2/\norm{H_\epsilon}_{\rm HS}^2$,
+where the square in the numerator is pointwise. As
+$\epsilon\downarrow0$, the two nonzero singular values of
+the limiting square-root kernel are both $1/\sqrt2$. Hence
+$R_0\to\log2$. On the $f$ block the contribution to
+$p_\epsilon\norm{\nabla_x\nabla_y\log p_\epsilon}_{\rm F}^2$
+before the common normalization is
+\[
+ \frac{4\epsilon^2|\nabla f(x)|^2|\nabla f(y)|^2}
+      {(f(x)f(y)+\epsilon)^2}.
+\]
+It tends to zero in the integral by domination, since the
+derivatives vanish on the zero set of a smooth nonnegative
+function. The same holds on the $g$ block and the rest
+contributes zero. This example is a kernel comparison only.
+It does not use a Wilson action.
+
+\section{Uniform control of both tails}\label{sec:tails}
+
+Let $h_u$ be the heat kernel of one group copy based at the
+identity, and $\lambda_1>0$ the first positive eigenvalue of
+$-\Delta$. For $u>0$ write
+\begin{equation}\label{eq:hu}
+ r(u)=\norm{h_u-1}_2^2=h_{2u}(1)-1,\qquad
+ H(u)=3r(u)^4+\frac{(36r(u))^5}{1-36r(u)}
+ \quad (36r(u)<1).
+\end{equation}
+The spectral expansion gives $r(u)=O_G(e^{-2\lambda_1u})$
+for $u\ge1$ by factoring out the decay from time 1.
+
+\begin{lemma}\label{lem:loops}
+For any gauge invariant probability on a cut, the density
+$k$ obtained after heat time $u$ satisfies
+\[
+ \log\int k^2\le V H(u).
+\]
+This includes the heat output of the uniform gauge orbit
+of any single input configuration.
+\end{lemma}
+\begin{proof}
+Expand $\mathbb E\prod_{e\in\mathcal E}h_u(y_e Y_e^{-1})$
+over subsets $S$ by picking $h_u-1$ on $S$ and $1$ elsewhere.
+The terms are orthogonal for different $S$ by integration on a
+bond in their symmetric difference. Each squared norm is at
+most $r(u)^{|S|}$ by Jensen's inequality. A term vanishes if
+the selected graph has a leaf, since an independent gauge
+rotation at that vertex integrates its sole selected link
+against Haar.
+
+Every nonempty connected component left has at least four
+edges. The four-edge components are just the $3V$ elementary
+plaquettes, as $L\ge5$. For any $k$ the number of connected
+$k$-edge supports is at most $V6^{2k}$ by doubling the edges
+and tracing a closed Euler tour. Summing the product of weights
+over all collections of components, even allowing incompatible
+distinct components, gives the bound
+\[
+ \int k^2\le\prod_C(1+r(u)^{|C|})
+   \le\exp\left(3V r(u)^4+V\sum_{k\ge5}(36r(u))^k\right),
+\]
+where the product runs over nonempty connected supports with
+no leaf. This proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{th:tail}
+For every $u$ in \eqref{eq:hu} and
+$\delta(u)=\min\{1,4(\exp(VH(u))-1)\}$ one has
+\begin{align}
+ I(0,u)&\le V H(u),\qquad R_u\le2V H(u),\label{eq:tail1}\\
+ (1-\delta(u))(S_2-R_u)&\le J_u\le S_2-R_u .\label{eq:tail2}
+\end{align}
+Hence when $VH(u)$ is small the error in replacing $S_2$
+by $J_u$ has both an additive bound and a relative term,
+\[
+ 0\le S_2-J_u\le 2V H(u)+\delta(u)S_2 .
+\]
+\end{theorem}
+\begin{proof}
+Subtracting the relative entropy of the marginal of $Y_u$
+from the mean relative entropy of $f_u^x$ against Haar gives
+$I(0,u)$. For each conditional density the latter entropy
+is at most $\log\int (f_u^x)^2$ by Jensen's inequality.
+Use the lemma and Theorem~\ref{th:one}.
+
+For the other tail fix $y,y'$ as in Section~\ref{sec:geometric}.
+Both $\nu=\nu_t$ and the function $b$ are gauge invariant in
+$x$. In the pair of heat transforms $P_u\nu,P_u(\nu b)$
+we may first randomize the gauge orbit of each input $x$.
+Denote the resulting output density for fixed $x$ by $k_x$,
+and $m=\int k_x\,\dd\nu(x)$. From Lemma~\ref{lem:loops},
+\[
+ \norm{\sqrt{k_x}-1}_2^2\le\norm{k_x-1}_2^2
+ \le e^{VH(u)}-1 .
+\]
+The triangle inequality and Cauchy--Schwarz give, for every
+$x,x'$,
+\[
+ \int\frac{k_x k_{x'}}m
+ \ge\left(\int\sqrt{k_x k_{x'}}\right)^2
+ \ge 1-\delta(u).
+\]
+Indeed the affinity equals one minus half the squared distance
+of the square roots. Under $x\sim\nu$, $z\sim k_x$, the mean
+posterior variance of $b$ is
+\[
+ \frac12\iint |b(x)-b(x')|^2
+       \left(\int\frac{k_x k_{x'}}m\right)\dd\nu(x)\dd\nu(x'),
+\]
+so it is at least $(1-\delta(u))\operatorname{Var}_\nu b$.
+This posterior variance is exactly the part of
+\eqref{eq:var} integrated up to $u$, by the same differentiation
+and the law of total variance. Average over $\eta_t$ and
+integrate $0\le t\le u$ to get \eqref{eq:tail2}.
+\end{proof}
+
+
+\begin{corollary}\label{cor:mult}
+When $2\delta(u)\le1$ both errors admit relative bounds,
+\[
+ R_u\le2\delta(u)S_2,\qquad
+ (1-\delta(u))(1-2\delta(u))S_2\le J_u\le S_2 .
+\]
+\end{corollary}
+\begin{proof}
+For gauge invariant densities $f,g$ on the same cut write
+$A=\int\sqrt{fg}$ and
+$D_*=\frac12\int(f-g)^2/(f+g)$. Then
+\[
+ 1-A\le D_*\le 1-A^2 .
+\]
+The lower bound is pointwise after factoring the difference
+of squares. For the upper bound use
+$A^2\le 2\int fg/(f+g)$ by Cauchy--Schwarz.
+The quantity $D_*$ is the variance of $(f-g)/(f+g)$ under
+$(f+g)/2$. After heat flow on both densities its new value
+is the variance of the posterior mean. The posterior estimate
+in Theorem~\ref{th:tail} bounds this by $\delta(u)D_*$.
+Thus $1-A_u^2\le2\delta(u)(1-A^2)$ for the affinity after
+noise. Apply this to the two conditional densities at zero
+time and average. By weighted arithmetic--geometric means,
+\[
+ B_u\ge 1-2\delta(u)+2\delta(u) B_0\ge B_0^{2\delta(u)} .
+\]
+Taking logarithms and using \eqref{eq:tail2} proves the claim.
+\end{proof}
+
+\section{The leading large-noise term at fixed volume}
+
+Use one orientation for each spatial plaquette $P$ and write
+$\chi_\lambda(Y_P)$ for the character of its holonomy.
+Let $\mathcal A_1$ be the irreducible unitary representations
+whose matrix coefficients have eigenvalue $\lambda_1$ for
+$-\Delta$, counting each equivalence class once. Put
+\[
+ C=\sum_{P,\lambda\in\mathcal A_1}
+ \operatorname{Var}\big(\mathbb E[\chi_\lambda(Y_P)\mid X]\big),
+\]
+using the absolute square for complex variables.
+
+\begin{proposition}\label{prop:sharp}
+At each fixed $n,L,\beta$, as $u\to\infty$,
+\[
+ e^{8\lambda_1u} I(0,u)\longrightarrow C/2,\qquad
+ e^{8\lambda_1u} R_u\longrightarrow C/2 .
+\]
+One has $C>0$ for $\beta>0$.
+\end{proposition}
+\begin{proof}
+The product Laplacian preserves each subspace of functions
+constant off a given set of edges and centered in every edge
+of the set. As in Lemma~\ref{lem:loops}, any such nonconstant
+gauge invariant mode has eigenvalue at least $4\lambda_1$.
+For equality the support must be a plaquette and all four
+edges must be in the first eigenspace. By gauging three edges
+to the identity, an invariant function of a single cycle is
+a class function of its holonomy. Orthogonality of characters
+and Peter--Weyl on the group give precisely the orthonormal
+basis of characters in the display for $C$. Distinct plaquettes
+are orthogonal by integrating an unshared edge. In particular
+\[
+ f_u^x=1+\epsilon v_x+o(\epsilon),\qquad
+ \epsilon=e^{-4\lambda_1 u},
+\]
+where $v_x$ is the orthogonal projection of $f_0^x$ onto that
+character space. The remainder is uniform in $x,y$ at fixed
+volume, by the spectral gap to the next eigenspace and
+boundedness of the time-one heat operator from $L^2$ to
+$L^\infty$. The initial family is bounded in $L^2$.
+
+Writing $\bar v=\int v_x\,\dd\mu(x)$, the Taylor expansion
+of relative entropy against Haar for the conditional and
+marginal densities gives
+$I(0,u)=\frac12\epsilon^2\mathbb E\norm{v_X-\bar v}_2^2+
+o(\epsilon^2)$. Also
+\[
+ 1-a_u(x,x')=\tfrac12\norm{\sqrt{f_u^x}-\sqrt{f_u^{x'}}}_2^2
+   =\tfrac18\epsilon^2\norm{v_x-v_{x'}}_2^2+o(\epsilon^2).
+\]
+Squaring the affinity, averaging and taking the negative log
+gives the same leading term for $R_u$. Parseval identifies
+the variance with $C$.
+
+For positivity, on the invariant spatial subspace $K$ is
+injective at $\beta>0$. Indeed the one-link convolution in the
+transfer formula has kernel
+$\exp((\beta/d)\operatorname{Re}\Tr U)$. Its character expansion
+has strictly positive coefficients for all irreducibles.
+Expand the exponential in powers of the defining character
+and its conjugate. Tensor products have nonnegative integer
+multiplicities, and each irreducible occurs, since the
+matrix coefficient algebra with conjugates separates points
+by faithfulness and is uniformly dense by Stone--Weierstrass.
+An omitted coefficient would contradict orthogonality. Thus
+the product convolution is injective. The gauge projection
+acts trivially on the invariant subspace, and the spatial
+weight factors are invertible and gauge invariant.
+
+Let $f$ be any of the plaquette characters centered in the
+slice marginal. It is nonconstant, and multiplication by $f$
+is nonzero on invariant functions. Therefore
+\[
+ \mathbb E[f(X)\overline{f(Y)}]
+ =\frac{\norm{K^{n/4}M_f K^{n/4}}_{\rm HS}^2}{Z(n,L^3)}>0 ,
+\]
+where the fractional power is spectral and the invariant
+range is dense. Thus the associated conditional mean is
+nonconstant. This proves positivity, without any uniform
+lower bound on $C$.
+\end{proof}
+
+
+\begin{corollary}
+The square truncation has a strictly positive leading term
+at fixed $n,L$ and $\beta>0$. Write $Q_1$ for projection
+in Haar $L^2$ of the first cut onto the plaquette character
+space used above. With $b$ as in Section~\ref{sec:geometric}
+define
+\[
+ A(t)=\int\dd\eta_t\,
+  \left\| Q_1\!\left(\nu_t(b-\mathbb E_{\nu_t}b)\right)
+  \right\|_2^2 .
+\]
+Then
+\[
+ \lim_{u\to\infty}e^{8\lambda_1u}(S_2-J_u)
+      =C/2+\int_0^\infty A(t)\,\dd t,\qquad
+      0<A(t)<\infty .
+\]
+\end{corollary}
+\begin{proof}
+At fixed $t$ the tail in $s$ equals
+\[
+ \int_u^\infty J(s,t)\,\dd s
+ =\int\dd\eta_t\int
+   \frac{|P_u(\nu_t(b-\mathbb E_{\nu_t}b))|^2}{P_u\nu_t}
+    \,\dd z
+\]
+by \eqref{eq:var}. Multiplying by $e^{8\lambda_1u}$ gives
+the limit $A(t)$ by the spectral expansion, since the
+numerator uses a centered gauge invariant input and
+$P_u\nu_t\to1$ uniformly. The posterior estimate in the
+proof of Theorem~\ref{th:tail} bounds the multiplied tail by
+$e^{8\lambda_1u}\delta(u)(-R'_t)$, integrably in $t$ and
+uniformly for large $u$ at fixed volume. Integrate over
+$t\le u$ and add the tail $R_u$ from $t>u$.
+
+Finally $\nu_t(b-\mathbb E_{\nu_t}b)=2\nabla_y\nu_t$.
+If $A(t)=0$, smoothness and positivity make the $\nu_t$-mean
+of every such character independent of $y$ and, by symmetry,
+of $y'$. On the diagonal $y=y'$ this mean is the conditional
+mean given $Y_t=y$. Its covariance with the matching noisy
+character is the positive covariance from
+Proposition~\ref{prop:sharp} times $e^{-4\lambda_1 t}$, a
+contradiction.
+\end{proof}
+
+\section{The remaining large-distance estimate}\label{sec:use}
+
+Take the geometry and ordered limits of \cite{pressuregap},
+with physical time $T$, spatial side $R$, mesh $a$,
+$n=2\lfloor T/(2a)\rfloor$, $L=R/a\in4\mathbb N$. At the
+same parameters put
+\[
+ F(k)=\log Z(k,L^3)-(k/L)\log Z(L,L^3),\qquad
+ h(T)=T^3\,\mathcal I[R^{-3}F(n)],\qquad
+ \mathcal I=\liminf_{R\to\infty}\liminf_{a\downarrow0}.
+\]
+All selections are as in that reference. Let $\omega(n)$
+tend to positive infinity arbitrarily slowly, and set
+\[
+ u_n=\frac{3\log n+\omega(n)}{8\lambda_1}.
+\]
+
+\begin{theorem}\label{th:read}
+The following readings agree, with values in $[0,\infty]$,
+\begin{align}
+ \mathcal J(T)
+ &=\mathcal I\left[\frac{n^3}{V}S_2\right]
+   =\mathcal I\left[\frac{3n^3}{2}\int_0^{u_n}D(t)\,\dd t\right]
+   =\mathcal I\left[\frac{n^3}{V}J_{u_n}\right].
+ \label{eq:read}
+\end{align}
+They satisfy $h(T)\le\mathcal J(T)\le2h(T)$, and if
+$h(T)<\infty$ the upper bound improves to
+$2h(T)-h(2T)/8$.
+\end{theorem}
+\begin{proof}
+For fixed $R,T$ one has $V/n^3\to(R/T)^3$ and
+$n^3 H(u_n)=O_G(e^{-\omega(n)})$. Thus $\delta(u_n)\to0$
+in the inner limit. Apply Corollary~\ref{cor:mult} and
+Theorem~\ref{th:one} before the outer limit.
+
+For $R>2T$, $F(k)$ is nonnegative and nonincreasing up to $L$
+by normalizing the transfer eigenvalues to have sum of
+$L$-th powers one. In particular, with
+$n'=2\lfloor 2T/(2a)\rfloor\ge 2n$,
+\[
+ F(n)\le S_2=2F(n)-F(2n)\le 2F(n)-F(n')\le 2F(n).
+\]
+Replacing $(an)^3$ by $T^3$ does not change the lower limit
+of a nonnegative quantity. The first comparison follows.
+For the refinement use $S_2+F(n')\le2F(n)$ and
+superadditivity of both lower limits. No equality between
+lower limits of differences is needed.
+\end{proof}
+
+Thus smallness of any reading in \eqref{eq:read} at large
+$T$ is a test for the pressure hypothesis of
+\cite{pressuregap}, subject to all the field and lift
+hypotheses there. The same comparison applies to a power
+saving along a sequence. Alternatively, in the fixed aspect
+geometry $L=mn$ of \cite{boxentropy}, the entropy in its upper
+bound can be replaced by $J_{u_n}$ inside the mesh lower limit
+for fixed $m$. For $m=2$ the two partition functions in
+\eqref{eq:entropy} are also the pair in the finite-torus
+proposal \cite{tori}. We use none of its gap implications.
+The estimates proved here control the noise tails for all
+bare parameters. They leave open the decay of the integral
+on the retained square in a weak-coupling continuum limit.
+
+\paragraph{Checks.}
+The script in \path{checks/heatinfo} uses a continuous
+circle model to test the two differentiations, the geometric
+mean and the leading coefficient. It also checks finite
+support counts and variance contraction. The examples do
+not establish the missing estimate.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{seam} \emph{Counting low transfer energies by changing
+two layers of plaquettes}, companion draft, \path{papers/seam.pdf}.
+\bibitem{wj} A. Wibisono and V. Jog, \emph{Convexity of mutual
+information along the heat flow} (2018), \href{https://arxiv.org/abs/1801.06968}{arXiv:1801.06968}.
+\bibitem{pressuregap} \emph{A mass gap test at the inverse cube
+of the thermal period}, companion draft, \path{papers/pressuregap.pdf}.
+\bibitem{boxentropy} \emph{Thermal pressure from two finite
+boxes}, companion draft, \path{papers/boxentropy.pdf}.
+\bibitem{tori} D. Bhattacharjee et al.,
+\emph{Proof of the Yang--Mills Mass Gap on $\R^4$ from Two
+Finite Tori}, alphaXiv preprint (29 December 2026),
+\href{https://doi.org/10.83249/7ycr-3s71}{doi:10.83249/7ycr-3s71}.
+\end{thebibliography}
+\end{document}

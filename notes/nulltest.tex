@@ -1,0 +1,449 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lgen}{\mathcal L}
+\newcommand{\ex}[1]{\langle #1\rangle}
+\newcommand{\HS}{\mathcal S_2}
+\numberwithin{equation}{section}
+\begin{document}
+
+\notetitle{Testing the gap at nonzero spatial momentum}{The edge of the spectral cone}
+\begin{abstract}
+We compare the infrared stress spectrum in four spacetime
+dimensions with the spectrum in a fixed spatial momentum
+annulus just above $E=|p|$. A pair of elementary boost estimates
+converts an eighth-power vacuum test to a first-power test
+at this edge. A sublogarithmic bound on an integrated resolvent
+also suffices. No spectral density or particle pole is assumed.
+We give the exact edge reading for a free scalar example and a
+prescription with spatially separated Wilson clovers. The
+required edge bound for the interacting gauge theory is open.
+\end{abstract}
+
+\section{Two variables and two measurements}
+
+Use a Poincar\'e covariant vacuum sector with joint spectrum
+in $E\ge |p|$, vacuum $\Omega$ and a centered real symmetric
+conserved covariant tensor $T_{\alpha\beta}$ with compatible
+polynomially bounded energy compressions at a point. Use
+$U(t,x)=\exp\ii(tH-x\cdot\mathbf P)$. The projection-valued
+measure of $(H,\mathbf P)$ is denoted by $P$. Work away from
+the vacuum on $E>0$, and set
+\[
+ \mu_{\alpha\beta}(S)=\norm{P(S)T_{\alpha\beta}(0)\Omega}^2,
+ \qquad A(u)=\mu_{00}\{0<E\le u\},\qquad
+ G_{\alpha\beta}(t)=\int e^{-tE}\,\dd\mu_{\alpha\beta}.
+\]
+Define the measures first on bounded energy intervals and then
+by exhaustion. Use fixed units. Choose $0\le\chi\le1$ smooth
+with support in $(1/8,3)$ and equal to one on $[1/4,2]$.
+Put
+\begin{align}
+ r&=|p|,\quad z=E-r,\nonumber\\
+ K(s)&=\int_{\{0\le z\le s\}}\chi(r)\,\dd\mu_{01},&
+ F(T)&=\int e^{-Tz}\chi(r)\,\dd\mu_{01},\qquad T>0 .
+ \label{eq:read}
+\end{align}
+We use $T$ without indices for the positive time parameter.
+All conclusions below about the integrals extend to probability
+averages of phases with common polynomial point bounds,
+measurable spectral measures and measurable masses. For
+spectral gap conclusions we require in addition the hypotheses
+of \cite[Section 1]{stressrate} in the phases, including
+the local translation Ward identities. Write $m$ for the
+bottom of the positive energy spectrum, with
+$\inf\varnothing=\infty$.
+
+\begin{theorem}\label{th:edge}
+There is a fixed $C\ge1$ such that for $0<u\le1/4$,
+\begin{align}
+ A(u)+\mu_{01}\{0<E\le u\}&\le C u^6 K(2u^2),\label{eq:forward}\\
+ K(u^2)&\le C u^{-6} A(Cu).\label{eq:back}
+\end{align}
+The constants do not involve the polynomial order, its
+coefficient or the size of a gap.
+\end{theorem}
+
+\begin{theorem}\label{th:gap}
+Under the additional field hypotheses and the results of
+\cite{stressrate}, any one of the following conditions implies
+$m>0$ in a single sector. For an average reading it implies
+$m>0$ in almost every sector.
+\begin{enumerate}[label=(\alph*)]
+\item $F(T)=o(T^{-1})$ as $T\to\infty$, even on a set of
+positive upper logarithmic density.
+\item $F(T_j)=O(T_j^{-1-\eta})$ for some $\eta>0$ and
+some sequence $T_j\to\infty$.
+\item $\liminf_{B\to\infty}(\log B)^{-1}\int_1^B F(T)\,\dd T=0$.
+\item The following resolvent reading has zero lower limit,
+\begin{equation}\label{eq:res}
+ \liminf_{\delta\downarrow0}\frac{1}{\log(1/\delta)}
+       \int\frac{\chi(r)e^{-z}}{z+\delta}\,\dd\mu_{01}=0 .
+\end{equation}
+\end{enumerate}
+A gap in a single sector implies all four conditions. In
+(a) and (b) one can also use $K(1/T)$ instead of $F(T)$.
+\end{theorem}
+
+The kernel at fixed positive $T$ in \eqref{eq:read} uses
+only the momentum density at spatial momenta bounded away
+from zero. In particular, \eqref{eq:res} needs only a saving
+over a logarithm, with no power of $\delta$ specified.
+For background on spectral representations of stress tensors
+see \cite{karateev}. The comparisons below work directly with
+joint spectral projections.
+
+\section{A cap estimate for boosts}\label{sec:boost}
+
+For $n\in S^2$ and $0<v<1$ use a boost $\Lambda_n$ with
+\[
+ E'=\gamma(E+v n\cdot p),\qquad
+ p'_\parallel=\gamma(n\cdot p+v E),\qquad
+ p'_\perp=p_\perp,\qquad \gamma=(1-v^2)^{-1/2}.
+\]
+A tensor transformation of $T_{00}$ uses the quadratic form
+with coefficients $\gamma^2(1,\pm v n)^{\otimes2}$, with
+the common sign determined by index placement. All identities
+can be applied on bounded energy intervals since every fixed
+boost takes bounded spectral sets into bounded ones. Covariance
+there follows by taking smooth approximate identities in the
+point forms. As in \cite[Section 5]{clover}, conservation gives
+on each band
+\[
+ E\,t_{00}=-\sum_{j=1}^3 p_j t_{0j},\qquad
+ |t_{00}|^2\le \sum_{j=1}^3|t_{0j}|^2.
+\]
+Here $t_{\alpha\beta}$ denote the vector components of
+$T_{\alpha\beta}(0)\Omega$ in any common spectral
+representation on the band. Equivalently use the positive
+matrix of measures of the ten vectors relative to its trace,
+and a square root of that matrix. The absolute values denote
+fiber norms. On rotation-invariant sets $S$, this implies
+$\mu_{00}(S)\le3\mu_{01}(S)$ by spatial rotations.
+
+\begin{proof}[Proof of \eqref{eq:forward}]
+First work on the shell $u/2<E\le u$ and set $\gamma=1/u$.
+For each $n$ restrict to $n\cdot p\ge0$, calling the set $S_n$.
+Then
+\[
+ 1/2<E'\le2,\qquad r'=|p'|\ge v/2>1/4,\qquad
+ E'-r'=\frac{E^2-r^2}{E'+r'}\le2u^2.
+\]
+Also $p'_\parallel\ge v/2$ and $|p'_\perp|\le u$, so the
+direction of $p'$ is within $C u$ of $n$. Integrate
+$\mu_{00}(\Lambda_n S_n)$ against probability area $\dd n$ on
+the sphere. For each output momentum only a cap of area at
+most $C u^2$ can occur, and $\chi(r')=1$ there. Hence
+\begin{equation}\label{eq:out}
+ \int_{S^2}\mu_{00}(\Lambda_n S_n)\,\dd n
+ \le C u^2\mu_{00}\{1/4\le r\le2,\ z\le2u^2\}
+ \le C' u^2 K(2u^2).
+\end{equation}
+
+Pull the measurements back before integrating instead.
+After dividing by $\gamma^4$, the integrand on each initial
+spectral fiber is the squared norm of
+\[
+ t_{00}\ \pm 2v\sum_i n_i t_{0i}
+                    +v^2\sum_{i,j}n_i n_j t_{ij}
+\]
+integrated over $n\cdot p\ge0$. The squared $L^2$ norm on
+any hemisphere controls that on the sphere for restrictions
+of polynomials of degree at most two. Indeed vanishing on a
+hemisphere implies vanishing on the sphere by analyticity,
+so the norms are equivalent on a finite-dimensional space,
+uniformly by rotations. For vector values sum in an orthonormal
+basis of their finite span. The full sphere norm controls
+that of the odd part, whose square is
+$(4v^2/3)\sum_i|t_{0i}|^2$. At $p=0$ use the whole sphere.
+Since $v$ is bounded below, the initial shell masses for both
+$00$ and $01$ times $\gamma^4$ are controlled by
+\eqref{eq:out}. This gives the sixth power on the shell.
+Sum over $u,u/2,\ldots$ using monotonicity of $K$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:back}]
+Use the same $\gamma$. For each $n$ take
+\[
+ D_n=\{1/8\le r\le3,\ 0\le z\le u^2,\
+                         n\cdot p\ge(1-u^2)r\}.
+\]
+The fraction of directions in this cap at fixed eligible
+momentum is $u^2/2$. The opposite boost gives
+\[
+ E'=\gamma(E-v n\cdot p)
+       \le u^{-1}\big(u^2+(1-v+u^2)r\big)\le7u .
+\]
+Express the initial momentum density in terms of the boosted
+tensor. All transformation coefficients are bounded by
+$C\gamma^2$, hence
+\[
+ \tfrac12 u^2 K(u^2)
+ \le\int_{S^2}\mu_{01}(D_n)\,\dd n
+ \le C u^{-4}\sum_{\alpha,\beta}\mu_{\alpha\beta}\{0<E\le7u\}.
+\]
+Fix finitely many future unit timelike vectors whose tensor
+squares span the symmetric matrices. Such a set exists since a
+quadratic form zero on the timelike cone is zero everywhere.
+The corresponding fixed boosts express every tensor component
+as a linear combination of transformed energy densities.
+Their energy dilations are bounded by a joint constant, so the
+last sum is at most $C A(Cu)$. This proves the claim.
+\end{proof}
+
+\section{Consequences for the infrared power}
+
+By \eqref{eq:forward} the energy measures of $00$ and $01$
+below $u$ are $O(u^6)$. They are $o(u^6)$ if $K(0)=0$.
+Conversely if $K(0)>0$, \eqref{eq:back} gives
+$A(u)\ge c u^6$ for all small $u$. For these two components
+the corresponding Laplace bounds are $O(t^{-6})$ at large
+times, or $o(t^{-6})$ in the case $K(0)=0$. Indeed, integrating
+a cumulative measure $A$ against $t e^{-t u}\,\dd u$ gives
+its Laplace transform by Tonelli. Use the polynomial point
+bound for the tail. This reasoning also applies in the
+presence of a point mass on the null cone, with $K(0)$
+defined by the actual measure of that cone in the window.
+
+More generally, for every $a\ge0$ the following are equivalent,
+\begin{equation}\label{eq:equiv}
+ A(u)=O(u^{6+2a}),\quad G_{00}(t)=O(t^{-6-2a}),\quad
+ K(s)=O(s^a),\quad F(T)=O(T^{-a})
+\end{equation}
+at the respective endpoints zero and infinity. They remain
+equivalent with all big-oh symbols replaced by little-oh.
+Use \eqref{eq:forward}--\eqref{eq:back}, the Laplace argument
+just given, and $A(u)\le\mathrm e\, G_{00}(1/u)$,
+$K(s)\le\mathrm e\,F(1/s)$. The same conclusions hold with
+$G_{01}$ by the fixed-boost comparison in \cite{clover}.
+Thus removing a null-cone atom leaves a further two powers
+of energy to control in the vacuum gap test.
+
+Another consequence concerns the compression of $T_{00}$,
+rather than just its action on the vacuum. On the cyclic
+sector used in \cite{stressrate}, put
+$B(u)=\norm{P_{[0,u]}T_{00}(0)P_{[0,u]}}$.
+Under the hypotheses there, the bound $A(u)=O(u^{6+2a})$
+implies $B(u)=O(u^{3+a})$, also with little-oh.
+Indeed the maximization in Section 3 of that draft gives
+for sufficiently large $q$
+\[
+ B(u)\le C_q\sup_{v\ge u}(u/v)^q\sqrt{A(M_qv)} .
+\]
+Take $q$ larger than both $3+a$ and the ultraviolet point
+order, and split the supremum at a small fixed $v_0$.
+The part above $v_0$ is $O_{v_0}(u^q)$, and the coefficient
+of $u^{3+a}$ on the other part can be taken arbitrarily
+small in the little-oh case. On the full Hilbert space this
+uses a cyclic local net with the required affiliation there.
+
+\section{The logarithmic threshold}\label{sec:gap}
+
+\begin{proof}[Proof of Theorem~\ref{th:gap}]
+Choose $q$ larger than four and the common polynomial order.
+In each gapless sector the record lemma and band estimate of
+\cite[Sections 3--4]{stressrate} give a set of integers $n$
+of lower density at least $1-4/q$ such that
+\begin{equation}\label{eq:rec}
+             A(M_q2^{-n})\ge c_q 2^{-8n}.
+\end{equation}
+The constants $M_q,c_q>0$ are common. We can increase $M_q$
+to be at least one. Apply \eqref{eq:forward} at $u=M_q2^{-n}$.
+All sufficiently large such $n$ satisfy
+\[
+     K(2M_q^2 4^{-n})\ge c'_q 4^{-n}.
+\]
+Put $T_n=4^n/(2M_q^2)$. For $0<T\le T_n$ we have
+\begin{equation}\label{eq:plateau}
+ F(T)\ge e^{-1}K(1/T)\ge c''_q/T_n .
+\end{equation}
+On every such interval $[T_n/4,T_n]$ both $T F(T)$ and
+$T K(1/T)$ have a common positive lower bound.
+
+For a single gapless sector these intervals have lower
+logarithmic density at least $1-4/q$. Since $q$ is arbitrarily
+large this excludes (a). For an average with gapless weight
+$p>0$, let $p_n$ be the weight of gapless sectors satisfying
+\eqref{eq:rec}. The upper Ces\`aro mean of $p-p_n$ is at most
+$4p/q$ by bounded reverse Fatou. On the interval
+$[T_n/4,T_n]$ the averaged $TK(1/T)$ is at least $c p_n$.
+If the averaged reading tends to zero along a set of positive
+upper logarithmic density, the step function of the deficits
+$p-p_n$ tends to $p$ there. Its upper logarithmic average is
+at most $4p/q$ since the intervals have equal log length.
+This gives the same contradiction. Integrating the positive
+lower bound also excludes (c) for any fixed $q>4$ above the
+common order.
+
+For (b) take $0<\alpha<\eta$ and $q$ with
+$4/q<\alpha/(1+\alpha)$. In each gapless sector every
+sufficiently large $T$ admits an index in \eqref{eq:rec}
+with $T\le T_n\le T^{1+\alpha}$. Otherwise the fraction of
+missing indices up to the upper endpoint would contradict
+the density statement. Thus $K(1/T)\ge c T^{-1-\alpha}$
+eventually, where the onset may depend on the sector.
+Fatou along the proposed sequence excludes (b) for any
+positive weight of gapless sectors.
+
+Finally for $B\ge2$ and $z\ge0$,
+\[
+ \int_1^B e^{-Tz}\,\dd T
+ =e^{-z}\frac{1-e^{-(B-1)z}}{z}
+ \asymp \frac{e^{-z}}{z+B^{-1}},
+\]
+with absolute comparison constants and the continuous value at
+zero. Integration proves equivalence of (c) and (d).
+If $m>0$ in a single sector, every nonzero joint spectral
+point has invariant mass at least $m$ by boost invariance
+of the spectrum. The null case could be boosted to arbitrarily
+small positive energies. Thus $z\ge\sqrt{9+m^2}-3>0$ on
+the window in a nontrivial gapped sector, giving all four
+conditions. The empty case is immediate.
+\end{proof}
+
+In particular, in a sector satisfying the field hypotheses,
+a finite integral $\int \chi(r)e^{-z}z^{-1}\,\dd\mu_{01}$
+is sufficient, with infinite integrand where $z=0$ and $\chi(r)>0$.
+Absence of an atom at zero alone permits logarithmic
+divergence, as the example below shows.
+
+\subsection{A finite-time bound on the distribution of gaps}
+
+For a measurable family with common polynomial order $q_0$ and
+coefficient $C_0$, let bars denote averages. Take
+$q>\max(4,q_0)$ and the constant $\lambda$ of \cite{stressrate}.
+For $T\ge16$,
+\begin{equation}\label{eq:quant}
+ \nu\{m<(4\lambda\sqrt T)^{-1}\}
+ \le C_q T\int_0^1 v^{q-4}\overline F(1+Tv)\,\dd v
+           +C_{q,q_0} C_0^2 T^{4-q} .
+\end{equation}
+In particular the all-time estimate
+$\overline F(T)=O(T^{-1-\eta})$, $\eta>0$, gives
+$\nu\{m<x\}=O(x^{2\eta})$ for small $x$ by choosing
+$q>4+\eta$ as well.
+
+To see \eqref{eq:quant}, take $t=\sqrt T$ and bound the
+reading $J_q(t)$ in \cite[Section 3]{stressrate} by integrating
+$C_q t^8\min(1,(tE)^{-2q})$ against the energy marginal of
+$\mu_{00}$. Use $A(1/t)$ up to $1/t$ and $A(2^j/t)$
+on the shells ending at $u_j=2^j/t\le1/4$ for $j\ge1$.
+By \eqref{eq:forward} and
+$K(2u_j^2)\le e^3 F(1+u_j^{-2})$, these terms together
+are at most
+\[
+ C_q T\sum_{j\ge0}4^{-(q-3)j}F(1+4^{-j}T).
+\]
+Monotonicity of $F$ bounds the sum by a constant times
+the integral in \eqref{eq:quant} before averaging.
+Use the intervals $[4^{-j-1},4^{-j}]$.
+The remaining energies are above $1/8$, where
+$\int E^{-2q}\,\dd\mu_{00}\le C_{q,q_0}C_0^2$ by dyadic
+summation on that range. Now integrate over the sectors
+and apply \cite[Corollary 5.1]{stressrate}.
+
+\section{Relation to the clover reading}\label{sec:clover}
+
+Use the representatives, limits and Wick convention of
+\cite{clover}, including convergence of the two-point
+functions on spatially separated configurations at each
+fixed positive time. Uniform polynomial point bounds give
+the corresponding finite averaged spectral integrals.
+For fixed $T,t_0>0$ use the ratio in that note but move the
+second mark of the numerator by $x$ in space. The limiting
+reading, with $\pm x$ equivalent here by spatial symmetry,
+is
+\[
+ Q(T,x;t_0)=\frac{\int e^{-TE-\ii p\cdot x}\,
+                         \dd\overline\mu_{01}(E,p)}
+                  {\overline G_{01}(t_0)} .
+\]
+Here the bar denotes the phase average and the denominator
+is assumed positive. The per-mesh normalization cancels
+before the two limits. For each fixed $T$ the function
+$w_T(p)=e^{T|p|}\chi(|p|)$ is smooth of compact support.
+With $\check w_T(x)=(2\pi)^{-3}\int e^{\ii p\cdot x}w_T(p)\,\dd^3p$
+we obtain
+\begin{equation}\label{eq:fourier}
+ \int_{\R^3} \check w_T(x)Q(T,x;t_0)\,\dd^3x
+                     =\frac{\overline F(T)}{\overline G_{01}(t_0)}.
+\end{equation}
+The integral is absolutely convergent for fixed $T$ since
+$|Q|\le\overline G_{01}(T)/\overline G_{01}(t_0)$.
+One may first use a compact spatial window, take the ordered
+limits on it by local uniform convergence, then enlarge the
+window and finally vary $T$. No uniform spatial tail at
+finite mesh has been assumed. This prescription avoids an
+inverse Laplace transform but can be severely ill-conditioned,
+since $w_T$ grows exponentially on its support. An uncontrolled
+finite-volume Fourier reading would not certify the criterion.
+
+\section{An exact free-field calculation}\label{sec:example}
+
+For comparison take the canonical momentum density of one
+massless real scalar field with one-particle measure
+$\dd\ell(q)=\dd^3q/[2|q|(2\pi)^3]$.
+The Wick product of the time and first spatial derivatives
+on the vacuum has two-particle weight
+\[
+       \tfrac12\big(|q|k_1+|k|q_1\big)^2
+                     \,\dd\ell(q)\,\dd\ell(k).
+\]
+Indeed symmetrization gives the sum of the two derivative
+assignments divided by two, and the two-particle squared
+norm supplies a factor two. Use $a=|q|,\ b=|k|$ and
+$w=q\cdot k/(ab)$. The angular average of the displayed
+polynomial at fixed $a,b,w$ is $a^2b^2(1+w)/3$.
+Thus for any radial integrand $\varphi(E,r)$ the integral
+against the joint measure is
+\[
+ \frac{1}{96\pi^4}\int_0^\infty\!\int_0^\infty
+ a^3 b^3\int_{-1}^1(1+w)\varphi(a+b,\sqrt{a^2+b^2+2ab w})
+                         \,\dd w\,\dd b\,\dd a .
+\]
+Change first to $r=|q+k|$ using $\dd w=r\,\dd r/(ab)$,
+then to $E=a+b$, $y=a-b$. The remaining $y$ integral is
+$\int_{-r}^r(E^2-y^2)(r^2-y^2)\,\dd y
+=4r^3(5E^2-r^2)/15$. The radial law becomes
+\[
+      \mathbf1_{\{E\ge r\ge0\}}
+        \frac{r^4(5E^2-r^2)}{5760\pi^4}\,\dd E\,\dd r .
+\]
+It has no atom on the light cone. Direct integration gives
+\begin{align}
+ G_{01}(t)&=\frac{3}{4\pi^4t^8},\nonumber\\
+ F(T)&=\frac1{5760\pi^4}\int \chi(r)
+        \left(\frac{4r^6}T+\frac{10r^5}{T^2}
+                         +\frac{10r^4}{T^3}\right)\dd r.
+\end{align}
+The leading coefficient is positive. Hence the integral in
+(c) grows as a positive multiple of $\log B$. These exact
+powers explain the strict smallness in the test.
+
+The script in \path{checks/nulltest} verifies the cap geometry,
+the hemisphere inequality in a polynomial basis and the
+free-field integral by two changes of variables. These checks
+do not validate a continuum field construction. In particular
+the estimates at the edge of the spectral cone are still
+missing for four-dimensional pure Yang--Mills theory.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{karateev} D. Karateev, \emph{Two-point Functions and
+Bootstrap Applications in Quantum Field Theories},
+\href{https://arxiv.org/abs/2012.08538}{arXiv:2012.08538}.
+\bibitem{clover} \emph{A mass gap test with two uncalibrated
+clover readings}, companion draft, \path{papers/clover.pdf}.
+\bibitem{stressrate} \emph{A power test for the mass gap from
+one vacuum correlator}, companion draft, \path{papers/stressrate.pdf}.
+\end{thebibliography}
+\end{document}

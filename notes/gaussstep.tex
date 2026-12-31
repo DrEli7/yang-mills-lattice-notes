@@ -1,0 +1,661 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lgen}{\mathcal L}
+\newcommand{\ex}[1]{\langle #1\rangle}
+\newcommand{\HS}{\mathcal S_2}
+\numberwithin{equation}{section}
+\begin{document}
+
+\notetitle{A one-step Gaussian bridge for Wilson energy sums and thermal traces}{Gaussian bridges and energy sums}
+
+\begin{abstract}
+We insert a Euclidean Gaussian bridge inside a single lattice
+time step. A determinant identity compares partial sums of the
+Wilson energies with averaged eigenvalue sums of reversible
+diffusions on the interpolating cuts. It gives a log thermal
+trace bound with no factor depending on the size of the slice.
+For the trace, the bridge can be built with just the marginal
+on a finite periodic lattice. On the same finite bridge a
+logarithmic Sobolev estimate gives a recursion in the thermal
+period, even with a defect and even if tested only on a family
+of conditional densities. These are finite inequalities. We
+have no estimate on the interpolating cuts with the necessary
+continuum scaling.
+\end{abstract}
+
+\section{A transfer step with a Euclidean interior}
+
+Fix a nontrivial compact matrix group $G\subset U(d)$ and spatial side
+$L\ge 3$. The $3L^3$ oriented positive spatial links of a cut
+form $\mathcal X=G^{3L^3}$ with product Haar probability
+$\dd x$. Embed these matrices in $\R^D$ using real and
+imaginary parts, $D=6d^2L^3$, with the Hilbert--Schmidt
+metric. Spatial gauge transformations act orthogonally on
+this space. Use Wilson weights
+$\exp\{\beta(d^{-1}\operatorname{Re}\Tr U_P-1)\}$ with
+$\beta>0$. Let $v(x)$ be the product of the spatial
+weights. Define $\tau=d/\beta$ and
+\[
+ g_s(z)=(2\pi\tau s)^{-D/2}e^{-|z|^2/(2\tau s)},
+ \qquad
+ K_0(x,x')=c\sqrt{v(x)v(x')}\,g_1(x'-x),
+ \qquad c=(2\pi\tau)^{D/2}.
+\]
+Indeed $\norm{U-V}_{\rm HS}^2=2(d-\operatorname{Re}\Tr UV^*)$.
+With the time links on one step gauged to the identity,
+$K_0$ is the usual transfer kernel on that step. The full
+transfer is $K=K_0 P=P K_0$ with $P$ the spatial gauge
+average. This follows by integrating the time links as the
+gauge rotation of the next slice. See also \cite{seam}.
+Write
+\[
+ \lambda=\norm K,\qquad
+ K\psi_i=\lambda e^{-E_i}\psi_i,\qquad
+ 0=E_1<E_2\le E_3\le\cdots,\qquad
+ Y(n)=\log\Tr(K/\lambda)^n .
+\]
+We work on the gauge invariant subspace and count multiplicity.
+The kernel before projection is continuous, strictly positive
+and positive definite. Strictness of its quadratic form follows
+by Fourier transformation of the Gaussian against finite
+measures. The factorization through $g_{1/2}$ gives trace class.
+The leading eigenfunction is simple and positive by strict
+kernel positivity, hence gauge invariant. Thus $K_0$ also
+has norm $\lambda$. All nonzero eigenfunctions are continuous.
+If the invariant subspace is finite, all energy sums below
+stop at its dimension.
+
+Let $w>0$ be any continuous invariant function on $\mathcal X$
+of unit $L^2$ norm. Write $Z_w=\langle w,K w\rangle$ and
+\begin{align}
+ h_s(z)&=\int g_s(z-x)\sqrt{v(x)}w(x)\,\dd x,\nonumber\\
+ \dd\nu_s(z)&=\frac{c}{Z_w}h_s(z)h_{1-s}(z)\,\dd z,
+             \qquad 0<s<1,\label{eq:nu}\\
+ \dd\pi_w(x)&=\frac{w(x)(Kw)(x)}{Z_w}\,\dd x,\qquad
+ T_w f=\frac{K(w f)}{K w} .\label{eq:tw}
+\end{align}
+The operator $T_w$ is a positive self-adjoint Markov operator
+in the invariant subspace of $L^2(\pi_w)$. Let
+$0=e_1(w)<e_2(w)\le\cdots$ be the negative logs of its
+positive eigenvalues. The endpoint joint density before
+projection is $w(x)K_0(x,x')w(x')/Z_w$. Given these endpoints,
+take a Brownian bridge $Z_s$ of covariance parameter $\tau$.
+At time $s$ it is Gaussian of mean $(1-s)x+sx'$ and covariance
+$\tau s(1-s)I$. Its law is \eqref{eq:nu} by convolution.
+This interpolation concerns one time step. Its real variables
+need not belong to $G$.
+
+On the invariant subspace of $L^2(\nu_s)$ use the closed form
+\begin{equation}\label{eq:form}
+ \mathfrak q_s(f)=\tau\int|\nabla f|^2\,\dd\nu_s,\qquad
+ 0=\ell_1(s;w)<\ell_2(s;w)\le\cdots
+\end{equation}
+with eigenvalues of the associated nonnegative operator
+$\Lgen_s$. Use the closure of smooth compactly supported
+invariant functions. Constants belong to the form domain by
+cutoff. For each $s$ the spectrum is discrete with finite
+heat trace at positive times. In fact, with
+$V_s=-\log(\dd\nu_s/\dd z)$, conjugation by the square root
+of the density yields
+$\tau(-\Delta+|\nabla V_s|^2/4-\Delta V_s/2)$.
+The gradient is $z/(\tau s(1-s))+O_s(1)$ at infinity and
+$\Delta V_s$ is bounded for fixed $s$, by compact support
+of the two source measures in \eqref{eq:nu}. Comparison of
+forms with a shifted harmonic oscillator gives the claims,
+also after restriction. The eigenvalues are measurable in $s$
+by min--max on a countable dense set of smooth compactly
+supported tests averaged over the compact group.
+
+\section{Energy sums and the trace}\label{sec:sums}
+
+\begin{theorem}\label{th:ky}
+For every $w$ as above and every admissible $k$,
+\begin{equation}\label{eq:ky}
+ 2\sum_{i=1}^k e_i(w)
+      \ge \int_0^1\sum_{i=1}^k\ell_i(s;w)\,\dd s .
+\end{equation}
+For $w=\psi_1$ of unit norm we have $e_i(w)=E_i$. In
+particular, if a second level exists,
+$E_2\ge\frac12\int_0^1\ell_2(s;\psi_1)\,\dd s$.
+For every integer $n\ge2$ there is a second choice using
+the original periodic box,
+\begin{equation}\label{eq:thermal}
+ w_n(x)=\left(\frac{K^n(x,x)}{\Tr K^n}\right)^{1/2}.
+\end{equation}
+For either $w=w_n$ or $w=\psi_1$,
+\begin{equation}\label{eq:therm}
+ Y(n)\le\log\Tr T_w^n
+ \le\log\sum_i\exp\left(-\frac n2\int_0^1\ell_i(s;w)\,\dd s\right)
+ \le\int_0^1\log\Tr e^{-n\Lgen_s/2}\,\dd s .
+\end{equation}
+The thermal comparison for $w_n$ is a bound for this period.
+It does not identify the individual eigenvalues of $T_{w_n}$
+with those of $K/\lambda$.
+\end{theorem}
+
+\subsection{A moving Gram matrix}
+
+For real continuous invariant $f$ let
+\[
+ A_s f(z)=\frac{\int g_s(z-x)\sqrt{v(x)}w(x)f(x)\,\dd x}
+                 {h_s(z)}
+ =\mathbb E[f(X)\mid Z_s=z].
+\]
+Here $X,X'$ are the endpoints of the bridge. The first
+endpoint has law $\pi_w$. There is conditional independence
+of the two endpoints given $Z_s$. As $s\downarrow0$ the
+conditional estimate converges in mean square to $f(X)$.
+Indeed a bounded continuous extension applied to $Z_s$ already
+has this property and conditional expectation minimizes the
+error. As $s\uparrow1$, $A_sf(Z_s)$ converges in mean square
+to $T_w f(X')$ by continuity of the convolution quotient at
+time one, bounded convergence and gauge invariance of $f$.
+
+For $0<s<1$, put $a=A_s f$. The numerator and denominator
+satisfy the forward heat equation and $h_{1-s}$ satisfies
+the backward equation. Thus
+\begin{align}
+ \partial_s a&=\tfrac{\tau}{2}\Delta a+
+                     \tau\nabla\log h_s\cdot\nabla a,\nonumber\\
+ \frac{\dd}{\dd s}\int a^2\,\dd\nu_s
+                 &=-\tau\int|\nabla a|^2\,\dd\nu_s .\label{eq:diss}
+\end{align}
+For the second formula, differentiate
+$\int h_s a^2 h_{1-s}$. The forward heat equation for $h_sa$
+and $h_s$ gives
+$(\partial_s-\tau\Delta/2)(h_sa^2)=-\tau h_s|\nabla a|^2$.
+The two Laplacians cancel after integration. On closed
+subintervals of $(0,1)$ the ratio and its spatial derivatives
+are bounded by differentiating the normalized Gaussian
+averages of compactly supported inputs. Gaussian tails
+justify integration by parts and approximation by cutoffs.
+For related work on spectra under Gaussian convolution and on
+functional inequalities for Schr\"odinger bridges see
+\cite{kp,conf}. We use no log-concavity assumption.
+
+\begin{proof}[Proof of \eqref{eq:ky}]
+Choose orthonormal real eigenfunctions $f_1,\ldots,f_k$ of
+$T_w$ in order of decreasing eigenvalue. Let $G_s$ be the
+Gram matrix of $a_i=A_s f_i$ in $L^2(\nu_s)$ and $Q_s$
+their matrix of polarized form values from \eqref{eq:form}.
+Then
+\[
+ G'_s=-Q_s,\quad G_0=I,\quad
+ G_1=\operatorname{diag}(e^{-2e_i(w)})_{i=1}^k .
+\]
+These endpoint values are limits. In particular
+$G_s\ge G_1>0$ in the matrix order. At each interior $s$,
+orthonormalizing the $a_i$ with $G_s^{-1/2}$ gives
+\[
+ -\frac{\dd}{\dd s}\log\det G_s=\Tr(G_s^{-1}Q_s)
+                 \ge\sum_{i=1}^k\ell_i(s;w).
+\]
+The inequality is the variational principle for the sum of
+the first $k$ eigenvalues. Integrating to the two endpoints
+proves the result. The ground choice conjugates $T_w$ to
+$K/\lambda$ by multiplication by $\psi_1$.
+\end{proof}
+
+
+\subsection{The finite marginal}
+
+\begin{proof}[Proof of \eqref{eq:therm}]
+Put $b_i=\tfrac12\int_0^1\ell_i(s;w)\,\dd s$. The partial
+sums in \eqref{eq:ky} give
+\[
+ \sum_i(r-e_i(w))_+\le\sum_i(r-b_i)_+
+\]
+by maximizing $kr$ minus the partial sum over $k\ge0$.
+Integrate against $n^2e^{-nr}\dd r$ on $[0,\infty)$ to get
+the middle inequality. Convexity of log sum exp on each
+finite initial segment and monotone convergence give the
+last. These arguments allow an infinite right side.
+
+For the first inequality set $R_w=Kw/w$ and denote by
+$\mu_n=w_n^2\,\dd x$ the marginal of any spatial cut in
+period $n$. Multiplication by the square root of the
+density of $\pi_w$ conjugates $T_w$ to
+$R_w^{-1/2}K R_w^{-1/2}$ on invariant functions.
+Integrating the cyclic kernel gives
+\begin{align}
+ \log\Tr T_w^n
+ &=Y(n)+\log\mathbb E_n
+                \prod_{j=0}^{n-1}\frac{\lambda}{R_w(X_j)}
+ \ge Y(n)+n\,B_n(w),\nonumber\\
+ B_n(w)&=\int\log(\lambda/R_w)\,\dd\mu_n .
+ \label{eq:jensen}
+\end{align}
+For $w=\psi_1$ this is equality with $B_n=0$.
+For $w=w_n$,
+\begin{equation}\label{eq:wn}
+ B_n(w_n)\ge \log\frac{\lambda}{\int R_{w_n}\,\dd\mu_n}
+          =\log\frac{\lambda}{\langle w_n,K w_n\rangle}\ge0 .
+\end{equation}
+This proves the trace bound with the finite marginal.
+\end{proof}
+
+\begin{corollary}\label{cor:finite}
+There is also a finite-dimensional choice of weight for a
+partial sum of actual energies. With orthonormal real
+eigenfunctions and $w^{[k]}=(k^{-1}\sum_{i\le k}\psi_i^2)^{1/2}$,
+\[
+ 2\sum_{i\le k} E_i\ge 2\sum_{i\le k}e_i(w^{[k]})
+ \ge\int_0^1\sum_{i\le k}\ell_i(s;w^{[k]})\,\dd s .
+\]
+\end{corollary}
+\begin{proof}
+The weight is strictly positive since it includes $\psi_1$.
+Write $R=R_w$ and compress $R^{-1/2}K R^{-1/2}$ to the
+span of $R^{1/2}\psi_i$, $1\le i\le k$. In this basis the
+form matrix is $\operatorname{diag}(\lambda e^{-E_i})$.
+The Gram matrix has trace $k\langle w,K w\rangle\le k\lambda$,
+hence determinant at most $\lambda^k$. The product of the
+first $k$ eigenvalues of $T_w$ is at least the determinant
+of this compression in an orthonormal basis. Taking negative
+logs gives the first bound. Apply \eqref{eq:ky} for the rest.
+\end{proof}
+
+\section{A one-step entropy inequality}\label{sec:entropy}
+
+Here we use only the two opposing cuts of a periodic box,
+one neighbouring cut and the Gaussian inside the step between
+neighbours. Fix $n=2m\ge6$. Use the same $w$ throughout
+this step. Let $X,X'$ be the cuts at times 0 and 1, and
+$Y$ the cut at time $m$. Gauge the time links on the first
+step to the identity. Thus the density on $x,x',y$ is
+\begin{equation}\label{eq:joint}
+ \frac{K_0(x,x')K^{m-1}(x',y)K^m(x,y)}{\Tr K^n}.
+\end{equation}
+Using $K_0$ on one step is legitimate since both surrounding
+kernels are invariant in each argument. In particular
+the cut marginals are still $\mu_n$. Given $X,X'$ insert
+the same independent Gaussian bridge as before.
+Expectations in this section use \eqref{eq:joint} and this
+bridge, unless a reference law is specified.
+
+For $0<s<1$ let
+\[
+ r_s(z,y)=\frac{\dd\mathbb P_{Z_s\mid Y=y}}{\dd\nu_s}(z),\quad
+ H_s=\mathbb E\log r_s(Z_s,Y),\quad
+ F_s=\tau\mathbb E|\nabla_z\log r_s(Z_s,Y)|^2 .
+\]
+Here and below this ratio denotes a Radon--Nikodym derivative.
+The conditional laws are explicit, as we will show. In
+particular $H_s$ is the mean relative entropy with reference
+$\nu_s$, which need not be the marginal of $Z_s$ in this
+periodic experiment.
+
+\begin{theorem}\label{th:log}
+Suppose $\rho_s\ge0$ is integrable and $b\ge0$ satisfies
+\begin{equation}\label{eq:lsi}
+ F_s\ge 2\rho_s(H_s-b)\qquad\text{for almost every }0<s<1 .
+\end{equation}
+Write $\rho_*=\int_0^1\rho_s\,\dd s$ and
+$\gamma=2\tanh(\rho_*/4)$. For any $w$ with $B_n(w)\ge0$,
+in particular $w_n$ or $\psi_1$, one has
+\begin{equation}\label{eq:drop}
+ \gamma\big(Y(n)-b\big)+2B_n(w)\le Y(n-2)-Y(n).
+\end{equation}
+It suffices in \eqref{eq:lsi} to check the displayed average
+on the indicated conditional densities. A logarithmic Sobolev
+inequality for all gauge invariant densities on $\nu_s$ with
+the same constants is a stronger sufficient condition.
+\end{theorem}
+
+\subsection{Two endpoint costs}
+
+Put $q_w(x,x')=K_0(x,x')w(x')/(Kw)(x)$, a probability
+kernel with respect to Haar. Write $D_{\rm f}$ for the
+expected relative entropy of the conditional law of $X'$
+given $X,Y$ against $q_w(X,\cdot)$, and $D_{\rm b}$ for
+the reverse cost with $X,X'$ exchanged. Use $Z_n=\Tr K^n$
+in this section. From \eqref{eq:joint} the log ratios are
+\begin{align*}
+ &\log\frac{K^{m-1}(x',y)(Kw)(x)}{K^m(x,y)w(x')},
+ &\log\frac{K^m(x,y)(Kw)(x')}{K^{m+1}(x',y)w(x)} .
+\end{align*}
+On summing and averaging we obtain the exact balance
+\begin{align}
+ D_{\rm f}+D_{\rm b}
+   &=Y(n-2)-Y(n)-2 B_n(w)
+        -D_{\rm KL}(\mathbb P_{X',Y}\Vert Q_{n-2}),
+ \label{eq:cost}\\
+ \frac{\dd Q_{n-2}}{\dd x'\,\dd y}
+   &=\frac{K^{m-1}(x',y)^2}{Z_{n-2}}.\nonumber
+\end{align}
+Indeed $\mathbb P_{X',Y}$ has density
+$K^{m-1}(x',y)K^{m+1}(x',y)/Z_n$.
+The two powers of $\lambda$ in the log trace difference
+are canceled by $2B_n$.
+
+\subsection{Dissipation in the interior}
+
+Set
+\[
+ U_s(z,y)=\int g_s(z-x)\sqrt{v(x)}K^m(x,y)\,\dd x,\qquad
+ W_s(z,y)=\int g_s(z-x)\sqrt{v(x)}K^{m-1}(x,y)\,\dd x .
+\]
+By Gaussian convolution the joint density of $Z_s,Y$ is
+$c\,U_s W_{1-s}/Z_n$. In particular the score relative to
+$\nu_s$ is $a_s+b_s'$ with
+\[
+ a_s=\nabla\log(U_s/h_s),\qquad
+ b_s'=\nabla\log(W_{1-s}/h_{1-s}).
+\]
+The prime labels the second vector and is not a derivative.
+Writing $A_s^\circ=\tau\mathbb E|a_s|^2/2$ and
+$B_s^\circ=\tau\mathbb E|b_s'|^2/2$, we have
+\begin{align}
+ \int_0^1 A_s^\circ\,\dd s=D_{\rm b},\qquad
+ \int_0^1 B_s^\circ\,\dd s=D_{\rm f},\qquad
+ H_s'=B_s^\circ-A_s^\circ .\label{eq:rates}
+\end{align}
+To see this, apply the computation of \eqref{eq:diss} to
+$U_s/h_s$ with convex function $r\log r$ in place of $r^2$
+and backward factor $W_{1-s}$ in place of $h_{1-s}$. It gives
+\[
+ \frac{\dd}{\dd s}\mathbb E\log(U_s/h_s)=-A_s^\circ .
+\]
+With time reversed the other derivative is $B_s^\circ$.
+The remaining term in $\log r_s$ depends on $Y$ alone.
+At $s=0,1$ the first quotient has respective limits in the
+bridge experiment
+$K^m(X,Y)/w(X)$ and $K^{m+1}(X',Y)/(Kw)(X')$.
+Likewise the second has limits $K^m(X,Y)/(Kw)(X)$ and
+$K^{m-1}(X',Y)/w(X')$. These give the two cost identities.
+For the zero-time limits of the Gaussian quotients one can
+also use the conditional prediction argument of Section 2
+with compact continuous functions depending on $y$. For
+fixed parameters all the endpoint ratios are bounded above
+and below by positive constants. The experiment is a bounded
+change of the reference endpoint law times Haar on $y$.
+Therefore the same limits hold in mean for the logarithms.
+
+
+\subsection{Closing the estimate}
+
+In the ordinary periodic box before fixing any time links,
+for any two distinct cuts $U,V$ with separation $j$ one has
+\begin{equation}\label{eq:mutual}
+ I(U;V)\ge Y(n).
+\end{equation}
+Indeed the square root of their joint density is
+$\sqrt{K^j(x,y)K^{n-j}(x,y)/Z_n}$. Its integral against
+$w_n(x)w_n(y)$ is at most
+\[
+ Z_n^{-1/2}\sqrt{\langle w_n,K^j w_n\rangle
+                         \langle w_n,K^{n-j}w_n\rangle}
+ \le e^{-Y(n)/2}.
+\]
+This affinity is at least $\exp(-I(U;V)/2)$ by Jensen's
+inequality. The two joint laws needed here, those of
+$(X,Y)$ and $(X',Y)$, are unchanged by the one fixed step
+in \eqref{eq:joint} since that step is integrated against
+an invariant kernel. The joint law of $X,X'$ itself would
+instead contain $K_0$ on that step.
+The endpoint values $H_0,H_1$ use $\pi_w$ as
+reference, hence dominate $I(X;Y),I(X';Y)$, respectively.
+This follows also from the quotient limits in the preceding
+paragraph.
+
+\begin{proof}[Proof of Theorem~\ref{th:log}]
+For any $|\theta|\le1$ use \eqref{eq:rates} and the weighted
+quadratic inequality for $|a_s+b_s'|^2$ to obtain
+\begin{align*}
+ A_s^\circ+B_s^\circ-\theta H_s'
+   &=(1+\theta)A_s^\circ+(1-\theta)B_s^\circ\\
+   &\ge\tfrac14(1-\theta^2)F_s
+    \ge\tfrac12(1-\theta^2)\rho_s(H_s-b).
+\end{align*}
+Choose
+\[
+ \theta(s)=\tanh\left(\tfrac12\int_0^s\rho_u\,\dd u
+                               -\tfrac14\rho_*\right).
+\]
+Then $\theta'=(1-\theta^2)\rho_s/2$, so the sum
+$A_s^\circ+B_s^\circ$ dominates the derivative of
+$\theta(s)(H_s-b)$. By integration,
+\[
+ D_{\rm f}+D_{\rm b}\ge
+ \tanh(\rho_*/4)(H_0+H_1-2b)\ge\gamma(Y(n)-b).
+\]
+Use \eqref{eq:cost} and nonnegativity of relative entropy.
+\end{proof}
+
+\begin{corollary}\label{cor:loss}
+Write $\Delta_n=Y(n-2)-Y(n)$. Without \eqref{eq:lsi} one
+has
+\begin{align}
+ \int_0^1 \tau\mathbb E|\nabla_z\log p(Y\mid Z_s)|^2\,\dd s
+      &\le4\Delta_n,\label{eq:fisher}\\
+ I(X;Y)-\Delta_n\le I(Z_s;Y)&\le I(X;Y)+\Delta_n
+                    \qquad(0<s<1).\label{eq:inf}
+\end{align}
+Here $p(y\mid z)$ is a conditional density against Haar.
+\end{corollary}
+\begin{proof}
+Take $w=w_n$. Subtracting the conditional expectation given
+$Z_s$ from $\nabla_z\log r_s$ gives the score in
+\eqref{eq:fisher}. The mean square can only decrease, and
+$\int F_s\le4(D_{\rm f}+D_{\rm b})$ by the same quadratic
+inequality with $\theta=0$. For the upper bound in
+\eqref{eq:inf}, data processing gives
+$I(Z_s;Y)\le I(X;Y)+I(X';Y\mid X)$ and the extra term is
+bounded by $D_{\rm f}$. For the lower bound, the chain rule
+gives $I(X;Y)\le I(Z_s;Y)+I(X;Y\mid Z_s)$. Condition first
+on $X',Y$. Compare the law of $X$ to $q_w(X',\cdot)$ and
+attach the same bridge in both laws. The relative entropy
+is unchanged. Given $Z_s=z$, the reference conditional law
+of $X$ is proportional to
+$g_s(z-x)\sqrt{v(x)}w(x)\,\dd x$, independently of $X',Y$.
+The chain rule therefore gives
+$I(X;X',Y\mid Z_s)\le D_{\rm b}$. Use \eqref{eq:cost}.
+\end{proof}
+
+
+\subsection{A criterion with only the actual bridge law}
+
+One can replace the reference comparison in \eqref{eq:lsi}
+by a condition involving just the one periodic box. Write
+$I_s=I(Z_s;Y)$ and $\widetilde F_s=\tau\mathbb E
+|\nabla_z\log p(Y\mid Z_s)|^2$. The sole observation channel
+here adds a known Gaussian to the linear interpolation of
+the two neighbouring cuts.
+
+\begin{theorem}\label{th:centered}
+The bound \eqref{eq:drop} holds with the same $\gamma$
+if \eqref{eq:lsi} is replaced by
+\begin{equation}\label{eq:actual}
+ \widetilde F_s\ge 2\rho_s(I_s-b)
+                    \quad\text{for almost every }0<s<1 .
+\end{equation}
+In particular $\gamma(Y(n)-b)\le\Delta_n$ under this
+condition, using $w_n$ in the proof. For all $s$ in the
+interior, $I_s\ge Y(n)-\Delta_n/2$. If only
+$\int_0^1\widetilde F_s\,\dd s\ge
+2r(\int_0^1 I_s\,\dd s-b)$ with $r>0$ is available,
+then
+\[
+ \Delta_n\ge\frac{2r}{4+r}(Y(n)-b).
+\]
+\end{theorem}
+
+\begin{proof}
+Subtract conditional means given $Z_s$ from $a_s,b_s'$ and
+write the results as $\tilde a_s,\tilde b_s$. For example
+\[
+ \tilde a_s=\frac{\mathbb E[X\mid Z_s,Y]-\mathbb E[X\mid Z_s]}
+                    {\tau s},\qquad
+ \tilde b_s=\frac{\mathbb E[X'\mid Z_s,Y]-\mathbb E[X'\mid Z_s]}
+                    {\tau(1-s)}
+\]
+in the real matrix embedding. This follows by differentiating
+the Gaussian. Their sum is the conditional score. The joint
+density $p_s$ of $Z_s,Y$ satisfies
+\[
+ \partial_s p_s=\tfrac{\tau}{2}
+   \operatorname{div}_z\big[p_s(\nabla\log U_s-
+                                     \nabla\log W_{1-s})\big].
+\]
+Differentiate $I_s$ and integrate by parts against
+$\log p(Y\mid Z_s)$. The score has mean zero conditional on
+$Z_s$, so the two gradients inside the bracket can also be
+centered. Thus
+\[
+ I_s'=\tfrac{\tau}{2}\mathbb E
+                        (|\tilde b_s|^2-|\tilde a_s|^2).
+\]
+The sum of the two nonnegative rates is bounded by
+$A_s^\circ+B_s^\circ$. In particular the endpoint limits
+of $I_s$ exist, and by lower semicontinuity of relative
+entropy under weak convergence they are at least the mutual
+informations of the limiting cut pairs. Applying the same
+$\theta$ argument now proves the first assertion.
+
+For the pointwise lower bound apply the proof of
+\eqref{eq:inf} in both orientations. This gives
+$I_s\ge\max(I(X;Y)-D_{\rm b},I(X';Y)-D_{\rm f})$.
+Use \eqref{eq:mutual} and \eqref{eq:cost} with $w_n$.
+The integrated version follows on combining this bound
+with \eqref{eq:fisher}.
+\end{proof}
+
+\section{Scaling and limitations}
+
+\subsection{What would be sufficient}
+
+For $n\le M$ at a common spatial side $M$ write
+$F(n)=\log Z_n-(n/M)\log Z_M$. Equivalently
+$F(n)=Y(n)-(n/M)Y(M)\ge0$. If the constants in
+Theorem~\ref{th:log} or Theorem~\ref{th:centered} depend on
+the period, then
+\[
+ (1+\gamma_n)F(n)\le F(n-2)+\gamma_n b_n .
+\]
+Indeed $F(n)\le Y(n)$ and $F(n-2)-F(n)\ge\Delta_n$.
+Consequently for $4\le j<n\le M$, $j,n$ even,
+\begin{equation}\label{eq:product}
+ F(n)\le b_{\max}+F(j)
+       \prod_{k=j+2,j+4,\ldots,n}(1+\gamma_k)^{-1},
+ \qquad b_{\max}=\max_{k=j+2,j+4,\ldots,n} b_k .
+\end{equation}
+The weight $w_k$ can be recomputed at each step from its
+own finite marginal. For any fixed $k$ all the comparisons
+use the same bare coupling. In particular no adjustment of
+that coupling when shortening the box is allowed.
+
+Use the ordered pressure of \cite{pressuregap,ordered}
+\[
+ \Pi(t)=\liminf_{R\to\infty}\liminf_{a\downarrow0}
+             R^{-3} F(2\lfloor t/(2a)\rfloor),\qquad M=R/a ,
+\]
+with the mesh and volume conventions and selections of those
+papers. Suppose $\Pi(t_0)<\infty$ for one $t_0>0$ and, for
+each fixed $t>t_0$, $b_{\max}/R^3$ tends to zero in the
+ordered upper limits over $j=2\lfloor t_0/(2a)\rfloor$ to
+$n=2\lfloor t/(2a)\rfloor$. Two examples illustrate
+the constants required in \eqref{eq:lsi}.
+\begin{enumerate}[label=(\alph*)]
+\item If $\rho_*(k)\ge4\mu a$ for $\mu>0$ throughout each
+such interval for all sufficiently large $R$ and sufficiently
+small $a$, then
+$\Pi(t)\le e^{-\mu(t-t_0)}\Pi(t_0)$.
+\item If $\rho_*(k)\ge c_*/k$ in the same sense,
+then $\Pi(t)\le(t_0/t)^{c_*/4}\Pi(t_0)$.
+\end{enumerate}
+For (a) use $\log(1+2\tanh(\mu a))=2\mu a+O(a^2)$
+and $(n-j)/2$ steps. For (b) sum
+$c_*/(2k)+O(k^{-2})$ on the even grid. In each case
+take lower limits along the selections for $t_0$ on the
+right of \eqref{eq:product}. The left side can only decrease
+on taking unrestricted lower limits. With the respective
+reconstruction hypotheses, (a) gives the exponential test
+of \cite{ordered} and (b) with $c_*>12$ gives the
+inverse-cube test of \cite{pressuregap}, with a gap in
+almost every phase and finite inverse mass moments of orders
+$0<q<c_*/4-3$. Both conclusions on rates remain valid
+when using the integrated version in Theorem~\ref{th:centered}
+with $r$ in place of $\rho_*$ since $2r/(4+r)=r/2+O(r^2)$.
+Neither the finite
+initial pressure nor these rate estimates are proved here
+at continuum tuning.
+
+\subsection{A sharp check for the energy sum}
+
+In a one-dimensional example outside the compact group
+setting, take a centered Gaussian pair $X,X'$ of variance
+$v_0>0$ and correlation $r\in(0,1)$. Its joint density has
+the form $w_0(x)g_1(x'-x)w_0(x')$ up to normalization, with
+$\tau=v_0(1-r^2)/r$ and
+$w_0(x)=\exp(-(1-r)x^2/(2v_0(1-r^2)))$.
+The conditional operator has Hermite eigenvalues $r^j$,
+$j\ge0$, by expanding the Gaussian exponential generating
+function. The bridge variance is
+\[
+ v_s=v_0\left[1+s(1-s)(1-r)^2/r\right].
+\]
+The form \eqref{eq:form} has eigenvalues $j\tau/v_s$ by
+the same Hermite basis with rescaled argument. Since
+\[
+ \tau/v_s=\frac{1-r^2}{(r+(1-r)s)(1-(1-r)s)},\qquad
+ \int_0^1\tau/v_s\,\dd s=-2\log r ,
+\]
+every partial sum in \eqref{eq:ky} is an equality. The
+coefficient $1/2$ in front of the integrated energies is
+therefore exact for this interpolation in general.
+
+\subsection{An obstruction to a curvature shortcut}
+
+For each $s$, let $\Sigma_s(z)$ denote the covariance matrix
+of $x$ in the integral defining $h_s(z)$, normalized to a
+probability. Differentiating gives
+\[
+ \tau\nabla^2 V_s(z)=\frac{I}{s(1-s)}
+       -\frac{\Sigma_s(z)}{\tau s^2}
+       -\frac{\Sigma_{1-s}(z)}{\tau(1-s)^2}.
+\]
+For $G=SU(2)$ in the defining representation and $z=0$,
+each link is Haar by independent endpoint gauge rotations.
+All its nonzero covariance eigenvalues are $1/2$, since
+the standard embedding is a three-sphere of radius $\sqrt2$
+in a real four-dimensional subspace. Thus in any one such
+link direction at $s=1/2$ the displayed Hessian is
+$4-4/\tau$, negative when $\beta>2$. This rules out a
+positive ambient Hessian lower bound there. It does not
+rule out a logarithmic Sobolev inequality on invariant
+functions or on the specific densities in \eqref{eq:lsi}.
+
+\paragraph{Checks.}
+The tests in \path{checks/gaussstep} include a finite kernel
+with two unequal endpoints, the trace comparison for several
+different weights, the entropy balance, and Gaussian quadrature
+for the energy and entropy derivatives. They do not test the
+large-volume, weak-coupling bounds.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{seam} \emph{Counting low transfer energies by changing
+two layers of plaquettes}, companion draft, \path{papers/seam.pdf}.
+\bibitem{kp} B. Klartag and E. Putterman, \emph{Spectral
+monotonicity under Gaussian convolution},
+\href{https://arxiv.org/abs/2107.09496}{arXiv:2107.09496}.
+\bibitem{conf} G. Conforti, \emph{Weak semiconvexity estimates
+for Schr\"odinger potentials and logarithmic Sobolev inequality
+for Schr\"odinger bridges},
+\href{https://arxiv.org/abs/2301.00083}{arXiv:2301.00083}.
+\bibitem{ordered} \emph{Thermal pressure forced by a visible
+energy interval}, companion draft, \path{papers/ordered.pdf}.
+\bibitem{pressuregap} \emph{A mass gap test at the inverse cube
+of the thermal period}, companion draft, \path{papers/pressuregap.pdf}.
+\end{thebibliography}
+\end{document}

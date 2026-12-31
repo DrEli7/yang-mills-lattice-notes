@@ -1,0 +1,1026 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\SU}{\mathrm{SU}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\diag}{diag}
+\numberwithin{equation}{section}
+\begin{document}
+
+\notetitle{Single-link spectral gaps and information between Wilson cuts}{Link gaps and Wilson cuts}
+\begin{abstract}
+On the unit three-sphere we bound the spectral gap of a
+linear tilt at every field strength, with matching terms at
+zero and infinity. After an independent heat observation the
+conditional gap is at least two, uniformly in the field and the
+observation. The constant is sharp. We also prove a uniform
+logarithmic Sobolev inequality. For the four-dimensional
+$\SU(2)$ Wilson model we bound the mutual information of
+opposite cuts directly by a squared response estimate. The
+bound is exponential at strong coupling and algebraic at the
+endpoint of the comparison. We also bound the mixed Hessian
+of the noisy cut density uniformly in both noise times in a
+smaller interval. A curvature obstruction on gauge-invariant
+functions and the limitations of the comparison are explicit.
+These estimates do not imply a continuum mass gap.
+\end{abstract}
+
+\section{The model and the three gaps}
+
+Use a periodic lattice with time length $n=2h\ge4$, spatial
+length $L\ge4$ and spatial volume $V=L^3$. Put unit quaternions
+on the positive links, with the inverse on the reverse link.
+We identify $\SU(2)$ with the round sphere $\sph^3$ of radius
+one, so that normalized area is Haar probability. Write
+\[
+  W=\beta\sum_P z_P,\qquad z_P=\tfrac12\Tr U_P=\Re U_P,
+  \qquad\beta\ge0,
+\]
+where $U_P$ is the oriented plaquette product. The Wilson density
+is proportional to $e^W$ relative to product Haar measure.
+A link $w$ conditional on the others has density proportional
+to $e^{b\cdot w}$ for $b\in\R^4$ with $|b|\le6\beta$. Indeed
+each of its six plaquettes is linear in $w$ with a unit
+coefficient vector. This uses the orthogonality of quaternion
+conjugation and multiplication by unit quaternions.
+
+The first gap in this note is the optimal Poincar\'e constant
+in the convention
+\[
+  \lambda(\nu)\Var_\nu f\le\int|\nabla f|^2\dd\nu
+\]
+for a single link with its conditional law $\nu$. A heat
+observation with positive time $s$ and value $x\in\sph^3$
+multiplies this density by $k_s(x\cdot w)$, the heat kernel of
+the unit sphere for generator $\Delta=\operatorname{div}\nabla$.
+Both cases will be treated. We then use a second operator,
+the heat bath resampling one link at a time, to compare
+conditional covariances. Neither operator is the physical
+transfer matrix whose gap is relevant to the mass problem.
+
+Let $X,Y$ be the entire spatial link layers at times $0,h$.
+We write $J$ for their joint density and $J_{s,t}$ for the
+joint density after adding independent heat noise on their
+links at respective times $s,t\ge0$. Zero time means perfect
+observation. At positive times the conditional law of the
+hidden field is the Wilson law with the above heat factors
+on these two layers. The size of a single-link gap alone does
+not control the dependence between the layers.
+
+\section{A linear tilt on the sphere}\label{sec:tilt}
+
+For $m=2,3$ let $\lambda_m(r)$ be the gap on $\sph^m$ for
+density proportional to $e^{rz}$ with $r\ge0$ and $z$ one
+coordinate. The constant bound $\lambda_3(r)\ge3$ and a
+quadratic improvement through $r=18/5$ were used in
+\cite[Section 3]{hb}. We give additional comparisons that
+work on the entire half-line.
+
+\begin{theorem}\label{th:tilt}
+One has $\lambda_2(r)\ge2$. Set
+\[
+  d=\frac{2}{75},\qquad u=\frac{2}{875},\qquad H=\frac{3u}{5},
+  \qquad B(r)=H+\frac{Hu^2r^2}{H-d^2}.
+\]
+For $r\ge0$,
+\begin{equation}\label{eq:tilt}
+ \begin{split}
+  \lambda_3(r)\ \ge\ \max\bigg\{&
+   3+\frac{2r^2}{15}-r^4 B(r),\
+   3+\frac{r^2}{r+15/2},\
+   r+\frac12+\frac{5}{2(1+4r)}\bigg\}.
+ \end{split}
+\end{equation}
+In particular $\lambda_3(r)\ge3+0.113r^2$ through $r=18/5$.
+The asymptotics at the two ends are
+\[
+ \lambda_3(r)=3+\frac{2r^2}{15}+O(r^4)\quad(r\downarrow0),
+ \qquad
+ \lambda_3(r)=r+\tfrac12+O(r^{-1})\quad(r\to\infty).
+\]
+\end{theorem}
+
+\begin{proof}
+Use $z=\cos\theta$, $A=1-z^2$ and write
+\[
+  L_0=\partial_\theta^2+
+       ((m-1)\cot\theta-r\sin\theta)\partial_\theta,\qquad
+  L_1=L_0-(m-1)/\sin^2\theta.
+\]
+For functions with zero angular mean at each $\theta$, the
+first nonzero spherical eigenvalue $m-1$ on $\sph^{m-1}$
+reduces the lower bound to $-L_1$. A nonconstant radial
+eigenfunction of $-L_0$ has nonzero derivative solving the
+eigenvalue equation for $-L_1+rz$. Both comparisons act in
+weight $\sin^{m-1}\theta\,e^{rz}$. In fact only the first
+one is needed. Conjugating by multiplication by $e^{rz/2}$
+to remove the tilt changes $-L_1+\kappa rz$ to
+\[
+   -L_1\big|_{r=0}+\frac{r^2 A}{4}+(\kappa-m/2)rz.
+\]
+The form bottom is even in the last coefficient by reflection
+and concave in it by taking the infimum of Rayleigh quotients.
+It is thus lower at $\kappa=0$ than or equal to its value
+at $\kappa=1$. Smooth first angular amplitudes and radial
+derivatives vanish as $O(\sin\theta)$ at the poles. Both
+use the form domain obtained by closing interior tests, since
+cutting off a layer of width $\epsilon$ costs $O(\epsilon^m)$
+for these amplitudes. Smooth eigenfunctions suffice by
+compact elliptic spectral theory.
+
+For $\psi=\sin\theta\,F(z)>0$ in the interior we have
+\begin{equation}\label{eq:test}
+  \frac{-L_1\psi}{\psi}
+   =m+rz-A\frac{F''}{F}+\big((m+2)z-rA\big)\frac{F'}{F}.
+\end{equation}
+A lower bound on this expression is a form lower bound.
+Writing a compactly supported test as $\psi g$ and integrating
+by parts leaves the nonnegative remainder
+$\int\psi^2|\partial_\theta g|^2\sin^{m-1}\theta\,e^{rz}\dd\theta$.
+With $F=e^{-rz/(m+2)}$ the quotient is
+$m+(m+1)r^2A/(m+2)^2$, giving both constant bounds.
+
+Now take $m=3$. For the first comparison in \eqref{eq:tilt}
+set
+\[
+  \frac{F'}{F}=-\frac r5+d r^2 z+u r^3 A.
+\]
+Substitution gives exactly
+\[
+ 3+\frac{2r^2}{15}-r^4 A\big[H A+(d z+u r A)^2\big].
+\]
+The coefficient of $r^4$ being subtracted is bounded by
+$H-(H-d^2)z^2+2dur|z|+u^2r^2$, which is at most $B(r)$
+by completing the square. Here $H>d^2$, and
+$2/15-(18/5)^2B(18/5)>0.113$.
+
+For the second comparison take
+$v=r/[5(r+15/2)]$, $c=1/5-vz$ and $F'/F=-rc$.
+The quotient becomes
+\[
+  3+5vr+\big[r^2c(1-c)-6vr\big]A .
+\]
+For $r>0$, $0<c<2/5$ and
+$c(1-c)\ge(4/5)(1/5-v)=6v/r$. The bound follows.
+For the last comparison take $a=1/(2r)$ and
+$F=1/(1+z+a)$. Subtracting $r+1/2$ from \eqref{eq:test}
+leaves
+\[
+  \frac{2a(1-z)}{(1+z+a)^2}+\frac{5a}{2(1+z+a)}
+            \ \ge\ \frac{5}{2(1+4r)} .
+\]
+Both estimates extend to zero by direct substitution in the
+claimed bounds.
+
+For the small-$r$ upper bound test the first angular mode with
+$F=e^{-rz/5}$. Its Rayleigh quotient is the mean of
+$3+4r^2 A/25$ under weight $A^{3/2}e^{3rz/5}\dd z$.
+The mean of $A$ is at most its zero-field value $5/6$,
+since symmetrization multiplies the weight by a function
+increasing in $|z|$. This yields the upper bound $3+2r^2/15$.
+For large $r$ test any transverse coordinate $y$. Its
+Rayleigh quotient is $1/\E y^2-1=r/\E z-1$ by integrating
+the generator on $z$ and using symmetry. With $v=r(1-z)$
+the density is proportional to
+$v^{1/2}e^{-v}(1-v/(2r))^{1/2}$ on $[0,2r]$.
+The zeroth and first integrals differ from their gamma
+integrals by $O(1/r)$, using $1-\sqrt{1-w}\le w$ on $[0,1]$
+and the exponential tail. Thus $\E z=1-3/(2r)+O(r^{-2})$.
+The two upper bounds and \eqref{eq:tilt} prove the asymptotics.
+\end{proof}
+
+\section{Conditioning on a heat observation}
+
+\begin{theorem}\label{th:heat}
+For each $s>0$ and all $x\in\sph^3$, $b\in\R^4$, the law
+\[
+   \dd\nu(w)\ \propto\ e^{b\cdot w}k_s(x\cdot w)\dd w
+\]
+has $\lambda(\nu)\ge2$. The infimum over these parameters
+equals two.
+\end{theorem}
+
+\subsection{Two concavity facts}
+
+First, $\log k_s(z)$ is concave in $z\in[-1,1]$. To see this,
+start the heat equation with a normalized multiple of $e^{cz}$
+for $c>0$. The logarithm $F$ of the solution satisfies
+\[
+  F_s=A(F''+(F')^2)-3zF',\qquad A=1-z^2,
+\]
+where the subscript denotes time differentiation and the
+primes denote $z$ derivatives. Thus $w=F''$ satisfies
+\[
+ w_s=A w''+(-7z+2AF')w'
+            +(-8-8zF'+2Aw)w-2(F')^2 .
+\]
+The solution is smooth up to the poles in $z$, by rotational
+symmetry and smoothness on the sphere. On each compact time
+interval at fixed $c$ the coefficient of $w$ is bounded above.
+Multiplying by a decreasing exponential of time makes it
+strictly negative. A positive maximum is then impossible,
+including at $z=\pm1$ where $A$ vanishes and the drift points
+inward. Initially $w=0$. Passing $c\to\infty$ at each positive
+time gives the claimed concavity, since the initial laws tend
+to a point mass and the heat kernel is continuous.
+
+\begin{lemma}\label{lem:disk}
+For a positive continuous log-concave density $\rho$ on the
+closed unit disk $D\subset\R^2$, taken as a probability law,
+\[
+  2\Var_\rho g\le\int_D(1-|u|^2)|\nabla g(u)|^2\rho(u)\dd u
+       \qquad(g\in C^1(D)).
+\]
+\end{lemma}
+
+\begin{proof}
+We first prove the one-dimensional statement for any log-concave
+probability density on a segment $[a,b]$ with weight
+$(t-a)(b-t)$ in the Dirichlet integral. By affine rescaling
+take $[-1,1]$ with weight $A=1-t^2$ and first suppose the
+density is $e^{-V}$ for a smooth convex $V$ on the closed
+interval. Put
+\[
+   L=A\partial_t^2+(A'-AV')\partial_t .
+\]
+Differentiating $-Lf$ gives the operator on $f'$,
+\[
+   T=-A\partial_t^2-(2A'-AV')\partial_t+2+A'V'+AV''.
+\]
+It is symmetric in weight $Ae^{-V}$, and
+\[
+   T(e^{V/2})/e^{V/2}=2+AV''/2+A(V')^2/4\ \ge\ 2.
+\]
+The same ground state calculation as in \eqref{eq:test} gives
+\[
+   \int (Lf)^2 e^{-V}\dd t
+       =\int f'T(f')Ae^{-V}\dd t
+       \ge 2\int A(f')^2 e^{-V}\dd t .
+\]
+Boundary terms vanish by $A=0$ there. For smooth mean-zero
+$g$, solve $-Lf=g$ by integrating
+$(Ae^{-V}f')'=-e^{-V}g$ from the left endpoint. The numerator
+vanishes at both endpoints, giving smooth $f'$. Cauchy--Schwarz
+applied to $\int g^2 e^{-V}=\int g'f'Ae^{-V}$ gives the
+inequality. Approximation extends it to $C^1$ tests. For a
+general log-concave density take closed subintervals exhausting
+the interior of its support, smooth its convex negative log
+there by convolution, and pass to the limit. The smaller
+interval weights are bounded by the original weight.
+
+For the disk suppose a mean-zero $g$ violates the inequality
+and put $D_g=2g^2-(1-|u|^2)|\nabla g|^2$. Its mean is
+$\delta>0$. Bisect the current convex domain by a line that
+halves both its area and the signed integral of $g\rho$.
+Indeed for each oriented normal there is a unique area
+bisector, continuous in direction, and reversing the normal
+changes the sign of the integral on the selected half. Keep
+a closed half on which the conditional mean of $D_g$ is at
+least $\delta$. The nested intersection is a point or a
+line segment. A point is impossible since the mean-zero
+condition would give $g=0$ there.
+
+In the segment case the normalized restrictions of $\rho$
+have a subsequential limit on it with log-concave density.
+Here are details. Project orthogonally onto its line.
+The perpendicular section lengths, divided by area, are
+concave probability densities on nested intervals shrinking
+to the segment. Their suprema are bounded by two divided by
+the segment length. On compact subintervals of the interior,
+concavity gives local equicontinuity, hence a subsequence
+converges to a concave density with integral one. Transverse
+widths tend uniformly to zero by compactness. The limiting
+density is therefore proportional to this concave function
+times the restriction of $\rho$, which is log-concave.
+The mean-zero condition and the lower bound $\delta$ persist.
+In arc length $t$ on the line, $1-|u|^2\ge(t-a)(b-t)$ on
+the limiting segment $[a,b]$, since the full chord contains
+it. The derivative along the line has absolute value at most
+$|\nabla g|$. The one-dimensional result now contradicts the
+positive mean of $D_g$.
+\end{proof}
+
+\subsection{Proof of the conditional gap and its sharpness}
+
+\begin{proof}[Proof of Theorem~\ref{th:heat}]
+Take a two-plane containing $x$ and $b$, using an arbitrary
+second direction if necessary. Let $u=(z,y)$ be the orthogonal
+projection onto this plane in coordinates with first axis
+$x$. The projection of Haar probability on $\sph^3$ is uniform
+on $D$. In the parametrization
+$(u,\sqrt{1-|u|^2}\cos\phi,\sqrt{1-|u|^2}\sin\phi)$ the
+surface element is $\dd u\dd\phi$. The projected density of
+$\nu$ is log-concave by the heat kernel result.
+
+Average $f$ over rotations of the perpendicular plane and
+write the resulting function as $g(u)$. The two summands
+$g$ and $f-g$ are orthogonal for both $L^2$ and the Dirichlet
+form by invariance. For smooth $f$ the circular average is
+$C^1$ up to the disk boundary, by the even Taylor expansion
+in the fiber radius. Its spherical gradient squared is
+\[
+    |\nabla g|^2-(u\cdot\nabla g)^2
+          \ge (1-|u|^2)|\nabla g|^2
+\]
+in terms of the planar gradient. Apply Lemma~\ref{lem:disk}.
+At fixed $z$ the other three coordinates divided by
+$\sqrt{1-z^2}$ have a linear tilt on $\sph^2$. The function
+$f-g$ has zero mean conditionally on $z$, since it has
+zero circular average on every fiber. The angular part of
+the spherical energy contains the $\sph^2$ energy multiplied
+by $1/(1-z^2)\ge1$. Theorem~\ref{th:tilt} gives the bound
+two on this summand as well.
+
+For sharpness let $b=-\pi x/(4s)$ and let $s\downarrow0$.
+For $\theta$ near $\pi/2$ we have uniformly
+$s\log k_s(\cos\theta)\to-\theta^2/4$. To check this directly,
+the radial expansion is
+\[
+  k_s(\cos\theta)=\frac{e^s}{\sin\theta}
+            \sum_{j\ge1}j e^{-sj^2}\sin(j\theta).
+\]
+The functions $\sin(j\theta)/\sin\theta$ are an orthonormal
+radial basis for Haar probability with eigenvalues $1-j^2$
+and pole values $j$. Differentiating the circle Fourier
+series of the periodized Gaussian gives
+\[
+  \sum_{j\ge1} j e^{-sj^2}\sin(j\theta)
+   =\frac{\sqrt{\pi/s}}{4s}
+       \sum_{k\in\mathbb Z}(\theta+2\pi k)
+                  e^{-(\theta+2\pi k)^2/(4s)}.
+\]
+Near $\pi/2$ the $k=0$ term dominates exponentially.
+Consequently the log tilt times $s$ converges near $z=0$ to
+$-((\arccos z)^2+\pi z)/4$, with a strict maximum at zero.
+Concavity on $[-1,1]$ gives concentration at zero. Indeed
+outside any small $[-\epsilon,\epsilon]$ the tilted log
+density relative to Haar is bounded above by its larger
+endpoint value there, and a fixed smaller neighborhood has
+a strictly larger limiting scaled log tilt. A transverse
+coordinate $y$ has mean zero and second moment tending to
+$1/3$, so its Rayleigh quotient tends to two. The fields in
+this example can occur in a Wilson single-link conditional
+law, by aligning the six staples and varying $\beta$.
+\end{proof}
+
+\subsection{A logarithmic Sobolev bound}
+
+The disk argument also gives an entropy inequality uniform
+in the field and the observation time. Write
+$\operatorname{Ent}_\mu F=\E_\mu[F\log F]-
+(\E_\mu F)\log(\E_\mu F)$ for $F\ge0$.
+
+\begin{proposition}\label{prop:lsi}
+For the laws $\nu$ of Theorem~\ref{th:heat} and for the
+ordinary linear tilts on $\sph^3$,
+\[
+     \operatorname{Ent}_\nu(f^2)\le
+                 4\pi\int|\nabla f|^2\dd\nu .
+\]
+\end{proposition}
+
+\begin{proof}
+Recall the Gaussian inequality
+$\operatorname{Ent}_\gamma(f^2)\le2\E_\gamma|f'|^2$
+for the standard normal law $\gamma$. For completeness,
+the Ornstein--Uhlenbeck averaging
+$P_v F(x)=\E_\gamma F(e^{-v}x+\sqrt{1-e^{-2v}}\,Z)$
+has derivative in $x$ equal to $e^{-v}P_v(F')$.
+For smooth bounded $F$ with bounded derivative and positive
+lower bound, differentiation in $v$ and Gaussian integration
+by parts yield
+\[
+  \operatorname{Ent}_\gamma F
+     =\int_0^\infty \E_\gamma\frac{|(P_v F)'|^2}{P_v F}\dd v
+     \le\frac12\,\E_\gamma\frac{|F'|^2}{F}.
+\]
+Here we used Cauchy--Schwarz and stationarity. Take
+$F=f^2+\epsilon$ and let $\epsilon\downarrow0$.
+
+For a smooth positive log-concave probability density $\rho$
+on $[-1,1]$ let $F(x)$ be its distribution function. Write
+$u=F(x)\le1/2$, $h=\rho(x)/u$ and $\ell=(\log\rho)'(x)$.
+The tangent upper bound for $\log\rho$ integrated on the
+left gives $\ell\le h$ if $\ell>0$. This also holds otherwise,
+so $(\log F)''=h(\ell-h)\le0$ throughout the interval,
+without the restriction on $u$ for this calculation.
+Consequently $(1-x)h\ge\log(1/u)$. On the right, if
+$\ell<0$ the tangent bound gives $1-u\le\rho(x)/(-\ell)$,
+so in every case $\ell\ge-h$ when $u\le1/2$. Integrating
+the tangent bound on the left now gives
+$u\le\rho(x)(e^{h(1+x)}-1)/h$, hence $(1+x)h\ge\log2$.
+
+Let $\Phi,\phi$ be the standard normal distribution function
+and density. The conditional mean of $-Z$ given
+$Z\le\Phi^{-1}(u)$ is $\phi(\Phi^{-1}(u))/u$ and is at
+most $\sqrt{2\log(1/u)}$, by Jensen applied to $e^{-tZ}$
+and optimization over $t>0$. Thus the monotone transport
+$T=F^{-1}\circ\Phi$ satisfies, also on the other half by
+reflection,
+\[
+     |T'|^2\le \frac{2}{\log2}(1-T^2).
+\]
+The Gaussian inequality gives a one-dimensional logarithmic
+Sobolev bound with weight $1-x^2$ and constant $4/\log2$.
+Use the same rescaling, approximation and bisection as in
+Lemma~\ref{lem:disk}. On the disk normalize $\E_\rho f^2=1$
+and bisect the integral of $(f^2-1)\rho$ while retaining a
+positive mean deficit for the entropy inequality. The
+limiting tests have the same normalization, and $v\log v$
+is continuous at zero with value zero. This proves the
+weighted disk inequality with the same constant.
+
+In the projection of Theorem~\ref{th:heat}, decompose the
+entropy into the disk entropy of the circular mean of $f^2$
+and the averaged circular entropy. In coordinates $(u,\phi)$
+the two energy contributions are
+\[
+    (\nabla_u f)^{\mathsf T}(I-uu^{\mathsf T})\nabla_u f,
+             \qquad \frac{|\partial_\phi f|^2}{1-|u|^2}.
+\]
+For the disk apply the inequality to
+$(\E_\phi f^2+\epsilon)^{1/2}$. Cauchy--Schwarz bounds its
+weighted gradient squared by the circular mean of the first
+contribution. Send $\epsilon$ to zero. On each circle
+transport $\gamma$ by $2\pi\Phi$ with derivative bounded by
+$\sqrt{2\pi}$. This gives constant $4\pi$ for the second
+contribution. Since $4\pi>4/\log2$ the assertion follows.
+\end{proof}
+
+\section{Propagation from link to link}\label{sec:comparison}
+
+Index the links that remain dynamic after any pinning and
+write $A$ for the adjacency matrix on them, where two
+distinct links are adjacent if they share a plaquette.
+Each pair shares at most one plaquette, and the degrees
+are at most 18. For interpolation we also allow pinned
+quaternions in the closed unit ball, with quaternion
+conjugation for the reverse orientation. The field of a
+dynamic link is still linear in each neighbor with operator
+norm at most $\beta$ for the coefficient of that neighbor.
+One may also include a heat observation at each of any
+subset of the dynamic links.
+
+Write $Q_i$ for conditional expectation given all links
+except $i$, $\ell_i(f)$ for the Lipschitz constant in
+coordinate $i$ using chord distance with the other links
+arbitrary, and $\ell(f)$ for their column vector. A
+function is separately linear here if in each variable
+it is affine on the sphere with the other variables fixed.
+For a single-link law choose constants $\lambda_i,q_i$
+such that its Poincar\'e gap is at least $\lambda_i$ and
+\begin{equation}\label{eq:coordinate}
+  |\Cov_i(f,v\cdot w_i)|\le
+       \ell_i(f)|v|/q_i
+\end{equation}
+uniformly in the other links. Theorems~\ref{th:tilt}
+and \ref{th:heat} give the choices
+\[
+\begin{array}{c|cc}
+ & \lambda_i & q_i\\ \hline
+ \text{ordinary link} & 3 & \sqrt{12}\\
+ \text{link with heat observation} & 2 & \sqrt{6}
+\end{array}
+\]
+by Cauchy--Schwarz. Indeed a unit coordinate $y$ satisfies
+$\lambda_i\Var_i(y)\le 1-\E_i y^2\le1-\Var_i(y)$.
+A chord-Lipschitz function has gradient bounded almost
+everywhere by its chord constant, and the Poincar\'e
+inequality extends by smooth approximation. For ordinary
+links one can improve $q_i$ to $4$ using the sharp chord
+covariance lemma of \cite[Section 3]{hb}. We distinguish
+this additional input from the self-contained choice.
+
+\begin{lemma}\label{lem:matrix}
+Let $D=\diag(q_i)$ and $M=D-\beta A$. If $M$ is positive
+definite, then for real Lipschitz $f,g$ with $g$ separately
+linear,
+\[
+   |\Cov(f,g)|\le\ell(g)^{\mathsf T}M^{-1}\ell(f).
+\]
+For every real Lipschitz $f$,
+\[
+   \Var(f)\le\max_i(q_i/\lambda_i)\,
+               \ell(f)^{\mathsf T}M^{-1}\ell(f).
+\]
+\end{lemma}
+
+\begin{proof}
+For $i\ne j$ changing link $i$ in $Q_j f$ has its direct
+cost and a cost from the conditional law at $j$. For the
+second, freeze the test and interpolate the field at $j$
+along its chord. Its derivative in the field is a covariance
+as in \eqref{eq:coordinate}. Thus
+\[
+  \ell_i(Q_j f)\le\ell_i(f)+\beta A_{ij}\ell_j(f)/q_j,\qquad
+  \ell_j(Q_j f)=0.
+\]
+The extra heat factor at $j$, if present, stays fixed.
+Let $P_v$ be the semigroup with generator $\sum_j(Q_j-I)$.
+Using the convex combination
+$I+\epsilon\sum_j(Q_j-I)$ for small $\epsilon>0$, iterating
+and passing to the exponential gives componentwise
+\[
+   \ell(P_v f)\le e^{-v M D^{-1}}\ell(f).
+\]
+The matrix exponential here is nonnegative entrywise and
+decays to zero by similarity of $M D^{-1}$ to a symmetric
+positive definite matrix. Finite products have bounded
+coordinate diameters, so $P_vf$ tends uniformly to its mean.
+Also $M^{-1}$ is entrywise nonnegative since
+$\int_0^\infty e^{-v M D^{-1}}\dd v=D M^{-1}$.
+
+Integrating the derivative of $\E[gP_v f]$ yields
+\[
+  \Cov(f,g)=\int_0^\infty\sum_i
+                 \E\Cov_i(P_v f,g)\dd v .
+\]
+For separately linear $g$, its coefficient vector in
+variable $i$ has norm at most $\ell_i(g)$, as follows by
+testing antipodes. Apply \eqref{eq:coordinate} and integrate.
+For the variance estimate use conditional Poincar\'e and
+Cauchy--Schwarz to bound each integrand in absolute value
+by $\ell_i(P_v f)\ell_i(f)/\lambda_i$.
+\end{proof}
+
+\subsection{A spatially constant boundary problem}
+
+For ordinary links take a common $q=\sqrt{12}$ or $q=4$
+and suppose $0<\beta\le q/18$. On the full graph put
+$M=qI-\beta A$. A subscript set on this matrix denotes a
+block, with $X,Y$ also denoting the respective sets of edges.
+Write $B$ for the remaining links and $U=B\cup Y$. The
+matrices $M_{BB},M_{UU}$ are positive definite even at the
+endpoint. Indeed the full adjacency graph is connected
+and 18-regular, and pinning gives a positive Dirichlet
+form for its graph Laplacian. Define
+\begin{equation}\label{eq:params}
+ \kappa=\frac{\beta(q+6\beta)}{q-6\beta},\qquad
+ \cosh m=\frac{q-10\beta-2\kappa}{2\kappa},\qquad m\ge0 .
+\end{equation}
+Here $m=0$ at $\beta=q/18$. Define the nonnegative matrices
+\[
+  C=\beta^2 A_{XB}M_{BB}^{-1}A_{BY},\qquad
+  P=(M_{UU}^{-1})_{YY}.
+\]
+Their operator norms are
+\begin{equation}\label{eq:schur}
+  c=\norm C_{\op}=\frac{2\kappa\sinh m}{\sinh(hm)},\qquad
+  k=\norm P_{\op}=\frac{\tanh(hm)}{2\kappa\sinh m}.
+\end{equation}
+At $m=0$ take $c=2\kappa/h$, $k=h/(2\kappa)$.
+
+For clarity, each norm equals the common row sum by spatial
+translations, permutations of the axes and symmetry between
+cuts, which also give the same column sum. To compute them,
+solve the equation with zero right hand side on $B$ and
+spatially constant boundary values on $X,Y$. Write $u_j$
+for the common value on spatial links of layer $j$ and
+$v_j$ for time links from $j$ to $j+1$. Counting the
+neighbors gives
+\begin{align*}
+ (q-12\beta)u_j-\beta(u_{j-1}+u_{j+1})
+                    -2\beta(v_{j-1}+v_j)&=0
+                  &&(j\ne0,h),\\
+ (q-6\beta)v_j-6\beta(u_j+u_{j+1})&=0
+                  &&(\text{all }j).
+\end{align*}
+Eliminating $v_j$ reduces the spatial equation to
+$2\cosh(m)u_j=u_{j-1}+u_{j+1}$. With $u_0=0$ and $u_h=1$
+one has $u_j=\sinh(jm)/\sinh(hm)$ between the boundaries,
+and a reflected solution on the other half. The residuals
+at the boundaries are $-c$ and $1/k$ respectively, giving
+\eqref{eq:schur} by elimination of $B$ and then inversion
+on $U$. This refines the layer comparison in
+\cite[Section 3]{seam} by retaining both boundaries.
+
+\section{The information estimate}\label{sec:information}
+
+Let $I(X;Y)$ be mutual information, using natural logarithms.
+We give two estimates with different inputs.
+
+\begin{theorem}\label{th:info}
+For $q=\sqrt{12}$, or $q=4$ with the chord lemma of
+\cite{hb}, and $0<\beta\le q/18$,
+\begin{equation}\label{eq:info}
+  \frac{I(X;Y)}{V}
+       \le 4q\kappa\,\frac{\sinh m}{\sinh(nm)}
+\end{equation}
+with \eqref{eq:params} and the ratio interpreted as $1/n$
+at $m=0$. At $\beta=0$ the information vanishes.
+\end{theorem}
+
+\begin{proof}
+We give the entropy step separately for reuse. Allow any
+$x$ in the product of closed unit balls for $X$ and denote the
+normalized conditional law of $Y$ by $p_x$. Extend $J(x,y)$
+by the Wilson integral with the above convention for pinned
+links. Any factors depending only on $x$ cancel in $p_x$.
+For two possible cuts $x_0,x_1$ let $x_r=(1-r)x_0+rx_1$ and
+$g_r(y)=\partial_r\log p_{x_r}(y)$. Differentiation under
+the finite integrals is valid also at the endpoints. With
+$D_{\rm KL}$ denoting relative entropy,
+\begin{equation}\label{eq:path}
+ D_{\rm KL}(p_{x_1}\Vert p_{x_0})
+    =\int_0^1\int_r^1
+              \Cov_{p_{x_v}}(g_r,g_v)\dd v\dd r .
+\end{equation}
+Indeed integrate $g_r$ in $r$ against $p_{x_1}$, subtract
+its zero mean against $p_{x_r}$ and differentiate
+$\E_{p_{x_v}}g_r$ in $v$. If
+$\Var_{p_{x_v}}g_r\le H_0|x_1-x_0|^2$ uniformly in $r,v$,
+Cauchy--Schwarz bounds \eqref{eq:path} by
+$H_0|x_1-x_0|^2/2$. Average over independent copies
+$x_0,x_1$ of $X$. Jensen's inequality in the second argument
+bounds $I(X;Y)$ from above by this averaged relative entropy.
+Each link has zero mean by gauge invariance, whence
+$\E|x_1-x_0|^2=6V$. Thus
+\begin{equation}\label{eq:general}
+     I(X;Y)/V\le3H_0.
+\end{equation}
+
+To bound the variance, also allow $y$ to run in the product
+of closed unit balls. For arbitrary ambient directions
+$\xi,\eta$ on $X,Y$, write $\widehat\xi,\widehat\eta$ for
+the vectors of their linkwise Euclidean norms. No plaquette
+touches both layers. Differentiating $\log J$ once at each
+layer therefore gives the conditional covariance, with $X,Y$
+fixed, of the directional derivatives of $W$. These derivatives
+are separately linear in all the remaining variables with
+Lipschitz vectors bounded by $\beta A_{BX}\widehat\xi$,
+$\beta A_{BY}\widehat\eta$. Lemma~\ref{lem:matrix} gives
+\[
+   |\partial_\xi^x\partial_\eta^y\log J(x,y)|
+               \le \widehat\xi^{\mathsf T} C\widehat\eta .
+\]
+By integrating in the chord of each $Y$ link, its component
+of $\ell(g_r)$ is bounded by the corresponding component of
+$C^{\mathsf T}\widehat{x_1-x_0}$. Now apply the variance
+bound of Lemma~\ref{lem:matrix} with only $X=x_v$ fixed and
+$g_r$ as a function of $Y$. This gives $H_0=(q/3)kc^2$.
+Using \eqref{eq:schur} in \eqref{eq:general} completes
+the proof.
+\end{proof}
+
+\subsection{A larger interval from a four-link estimate}
+
+The next bound uses the face estimates and finite arithmetic
+checks of \cite{hb}. It concerns the information itself and
+uses the order of the projections in that argument only after
+fixing the boundary links.
+
+\begin{proposition}\label{prop:wide}
+Assume the conditional four-link gap and pair correlation
+bounds of \cite{hb} for a row of the following table.
+\[
+ \begin{array}{c|ccccc}
+ b & .40 & .50 & .60 & .625 & .63\\ \hline
+ g & .532 & .250 & .088 & .016 & .004
+ \end{array}
+\]
+For even $L$, $n\ge6$, $0\le\beta\le b$ and
+$m_0=\operatorname{arsinh}(\sqrt g/(3b))$,
+\begin{equation}\label{eq:wide}
+       \frac{I(X;Y)}{V}\le
+        \frac{\beta^4}{g^3}\exp[-m_0(n-10)].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We need the laws conditional on $X$ alone or on both layers,
+including the interpolation of $X$ in \eqref{eq:path}.
+Holding the pinned layers fixed, set all time links incident
+to them equal to the identity by gauge transformations on the
+adjacent layers. Their vertex sets are disjoint for $h\ge3$.
+For each fixed choice of these time links this is a
+Haar-preserving change on all remaining variables. The
+integral is independent of the choices, so their integration
+costs no factor. Pinned $X$ values in the unit ball are
+unchanged. When only $X$ is pinned the law of $Y$ is
+unchanged as well.
+
+Every face now has zero, one or four dynamic links. A face
+with one dynamic link contributes a field of norm at most
+$b$. In a four-link face the external fields have lengths
+at most $5b$ as in \cite{hb}. Each remaining link belongs
+to six faces. With $H_i=I-Q_i$ and $H=\sum_i H_i$,
+commuting projections on nonadjacent links give
+\[
+ H^2\ge\sum_P\Big(\sum_{i\in P\ {\rm dynamic}}H_i\Big)^2-5H
+          \ \ge\ gH.
+\]
+The last step uses the conditional face gap at least
+$(5+g)/6$. The full kernel consists of the constants by
+strict positivity. Consequently
+\begin{equation}\label{eq:hb}
+  \Var(f)\le g^{-1}\sum_i\E\Var_i(f)
+         \le (3g)^{-1}\E|\nabla f|^2 .
+\end{equation}
+
+For the two fixed layers we recall how the clustering estimate
+in \cite{hb} applies to these dynamic links. Each interacting
+pair has conditional maximal correlation at most $p=b/4$.
+Take a sweep $Q$ applying the single-link projections first
+on spatial links at odd times, then on time links, then on
+spatial links at even times. Use the spatial and temporal
+color orders of \cite{hb}, with the origin shifted by one
+time step. Restricting this sweep to the dynamic links only
+deletes rows and columns of the forward adjacency matrix
+there, whose norm is bounded by 12. The angle inequality
+of \cite{hb} gives
+$\norm{H_iQ_j f}\le\norm{H_i f}+p\norm{H_j f}$ for adjacent
+links, while nonadjacent updates cannot increase this norm.
+Immediately after updating $i$ the norm vanishes.
+Summing the later losses with that matrix bound yields
+\[
+  \sum_i\norm{H_iQf}^2\le (12p)^2
+                         (\norm f^2-\norm{Qf}^2).
+\]
+Thus on centered functions $D=Q^*Q$ has spectrum in $[0,a]$
+with $a=(1+g/(12p)^2)^{-1}$. All norms here use the fixed
+conditional probability.
+
+Let $F$ be supported on layers $1,-1$ and $G$ on layers
+$h-1,h+1$, using spatial links there. Each partial sweep
+in $D^j F$ stays within $2j+1$ time steps of the initial
+support. Indeed each spatial group can add one step through
+a temporal plaquette, and each time group stays between
+the endpoints already reached. Consecutive groups of the
+same spatial parity can advance only once, including across
+successive powers. If $2j+1<h-2$, every update either
+fixes the current function or fixes $G$. By moving the
+latter projections across the inner product,
+$\langle G,D^j F\rangle=\langle G,F\rangle$. For $h\ge4$
+take $k=\lfloor(h-4)/2\rfloor$ and apply this equality to
+the polynomial
+\[
+    \frac{T_k(2D/a-1)}{T_k(2/a-1)}
+\]
+with the Chebyshev polynomial $T_k$. It equals one at
+$D=1$ and its norm on centered functions is at most
+$2e^{-2km_0}$ since $2/a-1=\cosh(2m_0)$. With centering
+this yields
+\[
+ |\Cov(F,G)|\le2e^{-m_0(h-5)}
+                 \sqrt{\Var(F)\Var(G)} .
+\]
+The bound holds for $h=3$ by Cauchy--Schwarz.
+
+For a boundary derivative $\partial_\xi^x W$ the only
+nonconstant terms after gauge fixing are linear fields on
+the two neighboring spatial layers, of norms bounded by
+$\beta|\xi_i|$ on the two copies of each link $i$.
+The analogous statement holds for $\partial_\eta^y W$.
+For a unit coordinate the conditional variance is at most
+$1/4$ by the link gap three. The first bound in \eqref{eq:hb}
+gives variance at most $\beta^2|\xi|^2/(2g)$ for the
+first derivative and likewise for the second. The two-cut
+mixed Hessian of $\log J$ is therefore bounded in operator
+norm by $(\beta^2/g)e^{-m_0(h-5)}$. Applying the second
+bound in \eqref{eq:hb} with only $X$ fixed to $g_r(Y)$
+gives
+\[
+ H_0=\frac{1}{3g}\Big(\frac{\beta^2}{g}\Big)^2e^{-m_0(n-10)}
+\]
+in \eqref{eq:general}, which proves \eqref{eq:wide}.
+\end{proof}
+
+\section{Uniform bounds for the noisy mixed Hessian}
+
+Use orthonormal invariant derivatives on each sphere.
+For $s,t\ge0$ let $B_{s,t}$ be the matrix of mixed
+derivatives of $\log J_{s,t}$ between the two layers.
+
+\begin{proposition}\label{prop:noisy}
+Take $q=\sqrt{12}$ or take $q=4$ with \eqref{eq:coordinate}
+from \cite{hb}. Use $0<\beta<q/18$, \eqref{eq:params}
+and \eqref{eq:schur}. Put $q_*=\sqrt6$, $a=1/k-(q-q_*)$.
+If $a>c$, equivalently
+\[
+    2\kappa\sinh m\,\tanh(hm/2)>q-q_* ,
+\]
+then uniformly in both noise times and all observations,
+\begin{equation}\label{eq:noisy}
+   \norm{B_{s,t}}_{\op}\le
+               (q_*+6\beta)^2\,\frac{c}{a^2-c^2}.
+\end{equation}
+In particular, if $2\kappa\sinh m>q-q_*$, the bound holds
+for all sufficiently large $n$ and is $O_\beta(e^{-mh})$.
+\end{proposition}
+
+\begin{proof}
+For positive $s,t$ the mixed derivative in given directions
+$\xi,\eta$ is the posterior covariance of the derivatives
+$F_\xi=\partial_\xi^X W$ and $G_\eta=\partial_\eta^Y W$
+on the hidden links. Indeed the invariant derivatives commute
+with heat on each group copy and no plaquette meets both
+cuts. The derivative of an individual quaternion under a
+fixed invariant vector field is a linear map of norm equal
+to the length of the field. Hence $F_\xi,G_\eta$ are
+separately linear on the full graph and
+\[
+    \ell(F_\xi)\le\beta(6I+A)\widehat\xi,\qquad
+    \ell(G_\eta)\le\beta(6I+A)\widehat\eta ,
+\]
+where the norm vectors vanish off their respective layers.
+Here the diagonal term counts the six incident plaquettes.
+
+Use $D$ with entries $q_*$ on $X,Y$ and $q$ elsewhere,
+and $M=D-\beta A$. Its interior block is positive definite.
+The Schur complement on $X,Y$ has nonpositive off-diagonal
+entries because the interior inverse is nonnegative.
+The row sum of each diagonal block is $a$ and the row sum
+of each cross block is $-c$ by the calculation of
+\eqref{eq:schur}. Hence the Schur complement and $M$ are
+positive definite if $a>c$. Inverting on the subspace of
+layerwise constants now gives
+\[
+    \norm{(M^{-1})_{XY}}_{\op}
+       =\frac{c}{a^2-c^2}.
+\]
+Indeed its entries are nonnegative and the row and column
+sums agree. In the covariance estimate of
+Lemma~\ref{lem:matrix} the resulting matrix is
+\[
+   \beta^2(6I+A)M^{-1}(6I+A)
+     =(D+6\beta I)M^{-1}(D+6\beta I)-2(D+6\beta I)+M.
+\]
+The last two terms have zero cross block. This proves
+\eqref{eq:noisy}, also at zero times by smooth convergence.
+\end{proof}
+
+The estimate controls a pointwise mixed derivative over
+the whole noise range. Its constant does not decay with
+noise time, so an integral over an infinite range also
+requires a tail estimate. The direct information estimate
+of Section~\ref{sec:information} avoids that integration.
+
+\section{Three limitations at weak coupling}
+
+\subsection{Pointwise curvature can be negative}
+
+For even $L$ and any fixed $t\ge0$, regard $J_{0,t}$ as
+a density in $X$ with the observed $Y$ held fixed. Define
+$U=-\log J_{0,t}$ and the weighted Laplacian
+$\mathcal L=\Delta-\nabla U\cdot\nabla$ on $X$. Its
+carr\'e du champ is $\Gamma(f)=|\nabla f|^2$ and
+$\Gamma_2(f)=\mathcal L\Gamma(f)/2-
+\langle\nabla f,\nabla\mathcal L f\rangle$.
+We give an explicit gauge-invariant test for which
+$\Gamma_2(f)<0$ when $\beta>32/7$.
+
+Indeed, if $W_X$ is the spatial plaquette part of $W$ on
+$X$, then
+\begin{equation}\label{eq:eff}
+  \Hess U\le -\Hess W_X+2\beta I .
+\end{equation}
+The extra conditional covariance in the log integral
+contributes with negative sign to $\Hess U$. Each remaining
+plaquette touching $X$ uses only one link there, with
+Hessian bounded by $\beta$ in norm, and there are two
+such plaquettes per link.
+
+Take $w_i(v)=(-1)^{\sum_{j<i}v_j}$ on the spatial layer,
+where $i$ is the spatial direction and $v$ the vertex.
+Even periods ensure that every spatial plaquette is $-1$.
+Multiply one link by $\exp(\theta T)$ with $T$ a unit
+imaginary quaternion, $c=\cos\theta\in(0,1)$. Let $f=z_P$
+for a spatial plaquette containing this link. Then
+\[
+    \Gamma(f)=4(1-c^2),\qquad
+       \norm{\Hess f}_{\rm F}^2=24(1+c^2).
+\]
+Indeed each of four diagonal blocks is $cI_3$.
+Each of twelve ordered mixed blocks is the restriction of
+a real orthogonal map to two three-dimensional tangent
+spaces, with squared Frobenius norm $2+c^2$ since the
+corresponding unit normals have inner product $\pm c$
+after identification. For the direction $\nabla f$ all
+four link variations lie on the same commuting circle and
+increase the plaquette angle at rate $4\sin\theta$ in total.
+Thus $\Hess f(\nabla f,\nabla f)=16c(1-c^2)$.
+Of the twelve other spatial plaquettes touching these four
+links, three contain the changed link and nine do not.
+Each shares just one link with $P$. Therefore
+\[
+   \Hess W_X(\nabla f,\nabla f)
+       =\beta(19c+9)(1-c^2).
+\]
+Using the Bochner identity with Ricci tensor twice the
+metric and \eqref{eq:eff} now gives
+\[
+  \frac{\Gamma_2(f)}{\Gamma(f)}
+       \le 2+\frac{6(1+c^2)}{1-c^2}
+                -\frac{\beta(19c+1)}4.
+\]
+At $c=1/2$ the upper bound is $12-21\beta/8$.
+For any fixed finite box and $t$ the strict sign persists
+at sufficiently small positive first noise time. This rules
+out a uniform nonnegative pointwise curvature argument on
+these observables. An integrated inequality could still hold.
+
+\subsection{The worst conditional face}
+
+In a single plaquette consider four dynamic links oriented
+around the face, with zero external fields. This can be
+realized by a fixed exterior. For each link there are five
+other faces, each with a parallel opposite link. These twenty
+opposite links are distinct and occur in none of the other
+nineteen staples, since the periods are at least four. Set
+the other exterior links to identity and choose the five
+parallel links in each group to be the fifth roots of unity
+in a quaternion circle, with orientations adjusted for the
+staples. The five fields sum to zero.
+
+Write $v$ for the mean real coordinate under a single-link
+tilt of strength $\beta$. For the resulting density
+proportional to $\exp(\beta\Re(w_1w_2w_3w_4))$ put
+$F=\Re w_1$ and $G=\Re(w_2w_3w_4)$. Each is centered by
+Haar integration. With $H_P$ the sum of the four heat-bath
+projection complements on this face, conditional integration
+gives
+\[
+    H_P F=F-vG,\qquad H_P G=3(G-vF).
+\]
+Consequently the conditional gap is at most
+$2-\sqrt{1+3v^2}$. It cannot exceed $5/6$ once
+$v^2\ge13/108$, and this upper bound on the gap tends to
+zero as $\beta\to\infty$. The worst-face criterion used in
+Proposition~\ref{prop:wide} needs a strict improvement over
+$5/6$. This argument does not test larger blocks.
+
+\subsection{Growth of the information on a fixed torus}
+
+Let $K$ be the positive Wilson transfer matrix and
+$T=K/\norm K_{\op}$, $Z_j=\Tr T^j$. The integral operator
+$S$ with pointwise kernel $\sqrt{J(x,y)}$ equals
+$T^h/\sqrt{Z_n}$ by gluing \cite{cuts}. One has the sandwich
+\begin{equation}\label{eq:trace}
+       \log Z_n\le I(X;Y)\le 2\log Z_h-\log Z_n .
+\end{equation}
+For the lower bound the affinity between the joint density
+and the product of its marginals is at least $e^{-I(X;Y)/2}$
+by Jensen, and at most $\norm S_{\op}=1/\sqrt{Z_n}$ by
+testing against the square roots of the marginals.
+For the upper bound use the probability density
+$p(x)=S(x,x)/\Tr S$. Positivity and continuity give
+$J(x,y)\le S(x,x)S(y,y)$, for instance by approximating
+point masses with normalized neighborhood averages in
+the positive quadratic form. Thus
+\[
+ I(X;Y)\le D_{\rm KL}(J\Vert p\otimes p)
+                    \le2\log\Tr S.
+\]
+The diagonal integral equals the trace by the transfer
+kernel formula. This proves \eqref{eq:trace}. Likewise
+$S_2=2\log Z_n-\log Z_{2n}\le2I(X;Y)$ for the order-two
+R\'enyi entropy in \cite{box}.
+
+Assuming the fixed-torus trace asymptotics and principal
+eigenvalue limit of \cite{torons}, for fixed $L$ and $n\ge6$
+each of $Z_h,Z_n$ grows as a positive constant times
+$\beta^{3/2}\log\beta$ in the defining $\SU(2)$ model.
+Hence
+\[
+  I(X;Y)=\tfrac32\log\beta+\log\log\beta+O_{n,L}(1)
+                          \qquad(\beta\to\infty).
+\]
+This limit holds with all lattice lengths fixed. It does
+not address an ordered continuum and large-distance limit
+with growing lengths. In particular we have no sufficiently
+small upper bound on $n^3 I(X;Y)/V$ on the proposed
+continuum trajectories. The constants in the local
+Poincar\'e inequalities survive there, but the comparison
+matrices and the worst-face argument do not supply the
+required decay.
+
+The script in \path{checks/linkgap} checks the single-link
+identities, finite graph reductions, curvature calculation
+and the trace sandwich. It does not reverify the companion
+heat-bath certificates or the fixed-torus asymptotics.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{hb} \emph{From a four-link heat bath to the Wilson
+transfer gap in four dimensions}, companion draft,
+\path{papers/heatbath.pdf}.
+\bibitem{seam} \emph{Counting low transfer energies by changing
+two layers of plaquettes}, companion draft,
+\path{papers/seam.pdf}.
+\bibitem{cuts} \emph{A test on the joint law of two cuts of
+one Wilson torus}, companion draft, \path{papers/cuts.pdf}.
+\bibitem{box} \emph{Thermal pressure from two finite boxes},
+companion draft, \path{papers/boxentropy.pdf}.
+\bibitem{torons} \emph{A weak-coupling counting law for the
+Wilson transfer spectrum on a fixed torus}, companion draft,
+\path{papers/torons.pdf}.
+\end{thebibliography}
+\end{document}
