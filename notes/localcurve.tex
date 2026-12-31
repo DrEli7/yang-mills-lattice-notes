@@ -1,0 +1,771 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\operatorname D}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Law}{\mathsf P}
+\newcommand{\Lift}{\widetilde{\Law}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\W}{\mathcal W}
+\newcommand{\D}{\mathcal D}
+\numberwithin{equation}{section}
+\begin{document}
+
+\notetitle{Local curvature of the Wilson log trace from one-link predictions}{Local curvature of the Wilson log trace}
+\begin{abstract}
+A second difference of log partition functions at three
+nearby periods equals a sum of two relative entropies on
+a pair of spatial cuts. We estimate it from both sides
+by squared differences of conditional Wilson forces on a
+fixed interval of one-link noise. Both predictions can
+also be expressed using the middle box. Moving one cut
+gives an exact relative entropy loss on a transfer bridge.
+An exponential moment estimate for its endpoint score
+turns this loss into a contraction. The initial cost per
+site is bounded at every coupling, uniformly in the length
+of the opposite arc. We derive a product criterion for a
+conditional mass gap test and verify exponential decay of
+the curvature in a fixed strong-coupling range under a
+companion face estimate. For semisimple groups a weighted
+sum of the curvatures per site is bounded at all couplings.
+The inverse fifth power and the factor of 48 in the
+summation are sharp on a sequence of Wilson boxes.
+The continuum contraction bounds are open.
+\end{abstract}
+
+\section{Three ordinary boxes}\label{sec:boxes}
+
+Let $G\subset U(D)$ be a nontrivial compact connected
+matrix group with a fixed bi-invariant metric, dimension
+$d$ and probability Haar measure. Write
+\[
+ v(g)=1-D^{-1}\operatorname{Re}\Tr g,\qquad
+ \W=-\beta\sum_P v(U_P),\qquad\beta\ge0
+\]
+for the plaquette action and the Wilson log weight. The
+spatial torus has side $M\ge4$ in lattice steps, volume
+$V=M^3$ and layer space $\mathcal X=G^{3V}$. Use one
+coupling and one spatial torus throughout each comparison.
+Write $K$ for the symmetric Wilson transfer with the split
+spatial weights of \cite{cuts}, and
+\[
+ K_r(x,y)=K^r(x,y),\qquad Z_n=\Tr K^n,\qquad
+ \Law_{r,s}(x,y)=\frac{K_r(x,y)K_s(x,y)}{Z_{r+s}}.
+\]
+The exponent denotes operator composition. The last
+expression is a density against product Haar on two cuts
+of the period $r+s$, with intervening arcs of lengths
+$r,s$. Each arc has positive integer length. We use
+periods at least four. All densities and all marginal
+densities are smooth and strictly positive.
+
+For $2\le r\le s$ let
+\[
+ p=\Law_{r,r},\qquad q=\Law_{s,s},\qquad m=\Law_{r,s},
+ \qquad
+ D_{r,s}=\log Z_{2r}+\log Z_{2s}-2\log Z_{r+s}.
+\]
+With natural logarithms, $\KL$ denoting relative entropy,
+one has
+\begin{equation}\label{eq:kl}
+ \KL(m\Vert p)+\KL(m\Vert q)=D_{r,s}\ge0 .
+\end{equation}
+In fact $\log(m^2/(pq))=D_{r,s}$ pointwise. Thus $m$
+is the normalized geometric mean, the law of two cuts
+in an ordinary box. The same statement generally fails
+for the marginals on a proper subset of links. We will
+use the chain rule with the full $m$ as reference for
+the past.
+
+The local choice is
+\begin{equation}\label{eq:H}
+ H_j=D_{j-1,j+1}=\log Z_{2j-2}+\log Z_{2j+2}-2\log Z_{2j},
+                          \qquad j\ge3.
+\end{equation}
+For even $4\le n\le M$, $M\in4\mathbb N$, the direct
+choice $r=n/2$, $s=M-n/2$ gives the quantity
+\begin{equation}\label{eq:large}
+ D(n,M)=\log Z_n+\log Z_{2M-n}-2\log Z_M
+                     =D_{n/2,M-n/2}
+\end{equation}
+of \cite{coldratio}. In this case $m$ always has period
+$M$, with the two cuts separated by $n/2$ steps on its
+shorter arc.
+
+\section{A fixed interval of noise on one link}\label{sec:heat}
+
+Order the $6V$ links of the two cuts deterministically.
+For the current link $e$ let $Z$ denote all earlier
+values. Use the same order under each of $m,p,q$.
+For $a$ one of these laws let $a_{e,u}(w\mid z)$ be
+the density of the current link after independent heat
+noise of time $u$, given $Z=z$. Only this link is
+noised, and its exact value is used in the past of later
+links. Use generator $\Delta=\operatorname{div}\nabla$ on
+one group copy and an orthonormal invariant frame. In the
+corresponding full Wilson box let
+\[
+ \F_e=\nabla_e\W,\qquad
+ b^a_e(z,w,u)=\E_a[\F_e\mid Z=z,\ U_{e,u}=w] .
+\]
+The force is evaluated on the hidden configuration, and
+$U_{e,u}$ denotes the noisy link. It uses the same frame
+as the derivative in the observation variable. For a fixed
+$T>0$ set
+\begin{align}
+ \mathcal I_{r,s}(T)
+   &=\sum_e\int_0^T
+      \E_m\!\left[
+         \norm{b^m_e-b^p_e}^2+\norm{b^m_e-b^q_e}^2
+                \right]\dd u,\label{eq:probe}\\
+ \epsilon_T&=\min_{g\in G} h_T(g)>0,\nonumber
+\end{align}
+where the three predictions use the very same
+$(Z,U_{e,u},u)$ and $h_T$ is the one-link heat kernel
+based at the identity. Positivity follows from the heat
+equation on a connected compact manifold.
+
+\begin{theorem}\label{th:heat}
+Uniformly in the lattice sizes, coupling and order,
+\begin{equation}\label{eq:equiv}
+ \epsilon_T D_{r,s}\le \mathcal I_{r,s}(T)
+          \le D_{r,s}=\mathcal I_{r,s}(\infty).
+\end{equation}
+In particular one can use $T=1$ for both \eqref{eq:H}
+and \eqref{eq:large}. The constant concerns a single
+group copy.
+\end{theorem}
+
+\begin{proof}
+Differentiating before integrating links gives
+$\nabla_w\log a_{e,0}=b_e^a(z,w,0)$. The normalizer of
+the past has no current-link derivative. Bi-invariant heat
+flow commutes with invariant derivatives, so the same
+identity holds at $u>0$ after applying the heat kernel to
+the numerator and denominator. For any two positive
+densities $f_u,g_u$ evolving under this heat equation,
+integration by parts gives
+\[
+ -\frac{\dd}{\dd u}\KL(f_u\Vert g_u)=
+          \int f_u\norm{\nabla\log f_u-\nabla\log g_u}^2.
+\]
+Indeed differentiation gives
+$\int(\Delta f_u)\log(f_u/g_u)-\int(f_u/g_u)\Delta g_u$,
+which yields the square. For $a=p,q$, apply the formula
+to $(m_{e,u},a_{e,u})$ at fixed past. Integrate and
+average over the $m$-past, then sum. The chain rule and
+\eqref{eq:kl} show that
+\[
+ D_{r,s}-\mathcal I_{r,s}(T)
+ =\sum_{a=p,q}\sum_e
+    \E_{m}\KL\big(m_{e,T}(\cdot\mid Z)\Vert
+                          a_{e,T}(\cdot\mid Z)\big).
+\]
+Each term is nonnegative. The heat channel at $T$ is the
+mixture of a Haar refresh of weight $\epsilon_T$ and a
+Markov channel with weight $1-\epsilon_T$. Revealing the
+mixture label only increases relative entropy. Applying
+data processing to the second channel bounds the remainder
+by $(1-\epsilon_T)D_{r,s}$. Iteration gives convergence
+to zero. These data processing inequalities follow from
+the chain rule for joint laws or the scalar log-sum
+inequality.
+\end{proof}
+
+One can average \eqref{eq:equiv} over orders chosen
+independently of the links. If the two spanning trees
+are read first they cost zero, since independent vertex
+gauge rotations on each cut make their joint law product
+Haar under all three measures. The same reasoning applies
+when the current edge adds a new leaf to the graph of
+earlier edges. A bridge joining two components that each
+contain loops need not have this property, as discussed
+in \cite{reveal}.
+
+The size in \eqref{eq:equiv} is logarithmic even when the
+two cut laws have very small affinity. Putting
+$L=\log(K_s/K_r)$ at the full cuts gives
+$\E_m e^L\,\E_m e^{-L}=e^{D_{r,s}}$. A bound using the
+product minus one could be exponentially larger in the
+spatial volume.
+
+\section{Predictions from the middle box}\label{sec:middle}
+
+There is a version entirely in the period $r+s$ box,
+with an explicit change of weights on two interior
+walls. Assume $r\ge3$, put $h=s-r$ and choose
+$1\le l\le r-2$. In the short arc take a subarc of
+length $l$ with both endpoint walls at least one step
+from the observed cuts. In the long arc take a subarc
+of length $l+h$ in the same manner. Write $(A,B)$ and
+$(C,D)$ for their successive endpoint layers and set
+\[
+      W_q=\frac{K_{l+h}(A,B)}{K_l(A,B)},\qquad
+      W_p=\frac{K_l(C,D)}{K_{l+h}(C,D)} .
+\]
+The end layers need no gauge fixing. With
+$\mathcal G=\sigma(Z,U_{e,u})$ in the middle box and
+$\mathcal B_a$ the two walls used by $W_a$, for $a=p,q$,
+\begin{align}
+ b_e^a-b_e^m&=
+ \frac{\Cov_m(\F_e,W_a\mid\mathcal G)}
+      {\E_m(W_a\mid\mathcal G)}\nonumber\\
+ &=
+ \E_m\left[
+    \frac{W_a}{\E_m(W_a\mid\mathcal G)}
+    \left(\E_m[\F_e\mid\mathcal G,\mathcal B_a]-b_e^m\right)
+                    \,\middle|\,\mathcal G\right].\label{eq:cov}
+\end{align}
+Indeed the observed links, all their incident faces and
+the heat channel lie outside the subarc interior. At fixed
+walls its integrated weight is $K_l$ or $K_{l+h}$,
+including half weights on the walls. Multiplication by
+the indicated ratio replaces just that portion of the
+periodic integral. The partition functions cancel in the
+conditional prediction. Conditioning once more on the two
+walls gives the second equality. Thus one may use a
+prediction with and without the two extra walls in the
+same box. Positivity bounds the norm on the left by the
+diameter of the predictions over wall values at fixed
+$\mathcal G$. Dropping the normalized weight inside the
+average would instead give zero.
+
+For $H_j$ with $j\ge4$, take $l=1$. Only one-step and
+three-step kernels occur in these weights. An alternative
+expression avoids forming the ratios. At each chosen
+location keep the links of both competing interiors,
+using independent Haar for the unused interior. Count
+spatial weights on the common walls just once. Let $U_1$
+and $U_3$ be the two interior log weights, omitting the
+common wall weights. They involve respectively $3V$ time
+plaquettes, and $9V$ time and $6V$ internal spatial
+plaquettes. Interpolate by replacing the starting interior
+log weight $U_{\rm old}$ in the middle box by
+$(1-\lambda)U_{\rm old}+\lambda U_{\rm new}$, and denote
+conditional expectations in this model by a subscript
+$\lambda$. Differentiation of the conditional integral gives
+\[
+ b_e^a-b_e^m=\int_0^1\Cov_\lambda
+      (\F_e,U_{\rm new}-U_{\rm old}\mid\mathcal G)\,\dd\lambda.
+\]
+Thus one can also use a sum of bounded plaquette responses
+at an interior location, squaring after this integral.
+The intermediate measures are auxiliary. The outer law
+of the observations remains $m$.
+
+\section{A contraction by moving one cut}\label{sec:move}
+
+For positive lengths define the one-sided cost
+\[
+ R(c;k,l)=\KL(\Law_{c,l}\Vert\Law_{c,k}),\qquad
+ D_{r,s}= R(r;r,s)+R(s;s,r).
+\]
+The arc of length $c$ is common, and $l$ is the varying
+arc in the law used for the expectation. Define the
+one-wall bridge at distance $u$ from $x$ by
+\[
+ \mu_{u,v}^{x,y}(\dd z)=
+       \frac{K_u(x,z)K_v(z,y)}{K_{u+v}(x,y)}\,\dd z .
+\]
+Moving the initial cut $u$ steps along the varying arc
+does not change either total period. In the following
+the two moving laws can have different periods.
+
+\begin{proposition}\label{prop:move}
+For $1\le u<\min(k,l)$,
+\begin{align}
+ R(c+u;k-u,l-u)-R(c;k,l)
+ &=\E_{\Law_{c,l}}\KL(\mu_{u,l-u}^{X,Y}
+                     \Vert\mu_{u,k-u}^{X,Y})\ge0 .\label{eq:chain}
+\end{align}
+Let $C_{c,k}$ be a logarithmic Sobolev constant of
+$\Law_{c,k}$ for the product metric, with convention
+$\Ent_\nu f^2\le2 C\int\norm{\nabla f}^2\dd\nu$.
+For fixed $x,y$ let $S=\partial_\xi^x\log K_u(x,Z)$,
+where $\xi$ is any unit tangent vector and
+$Z\sim\mu_{u,v}^{x,y}$. Suppose
+\begin{equation}\label{eq:score}
+   \log \E e^{t(S-\E S)}
+                      \le e_{u,v}t^2/2\qquad(t\in\mathbb R)
+\end{equation}
+uniformly in $x,y,\xi$. Then
+\begin{align}
+ R(c;k,l)&\le
+       \theta(c,k,u)\, R(c+u;k-u,l-u),\label{eq:factor}\\
+ \theta(c,k,u)&=
+ \frac{2 C_{c,k}e_{u,k-u}}{1+2 C_{c,k}e_{u,k-u}} .\nonumber
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Lift the source law to the triple with density
+\[
+   Z_{c+l}^{-1}K_c(x,y)K_u(x,z)K_{l-u}(z,y)
+\]
+and similarly use $k$ in the reference law. Given $z,y$
+both conditional laws of $x$ agree. Their joint relative
+entropy is therefore the cost at the moved cut. Computing
+it instead with $x,y$ first proves \eqref{eq:chain}.
+
+Write $f=\log(\Law_{c,l}/\Law_{c,k})$. Differentiation
+of the two compositions shows that $\partial_\xi^x f$
+is the difference between the means of $S$ under the
+two conditional bridges in \eqref{eq:chain}. For any
+other probability $\sigma$ and reference $\mu$ in
+\eqref{eq:score}, the entropy inequality yields
+\[
+ t(\E_\sigma S-\E_\mu S)
+   \le\KL(\sigma\Vert\mu)+e_{u,v}t^2/2 .
+\]
+This follows by comparison with the exponential tilt of
+$\mu$. Optimize over $t$ and take the supremum in
+$\xi$ at each pair of walls. We get
+\[
+ \norm{\nabla_x f(x,y)}^2\le2 e_{u,k-u}
+              \KL(\mu_{u,l-u}^{x,y}\Vert\mu_{u,k-u}^{x,y}) .
+\]
+There is no dimension factor from passing to the norm.
+Apply the logarithmic Sobolev inequality to $e^{f/2}$
+and use symmetry in $x,y$ of both cut densities. This
+gives
+\begin{align*}
+ R(c;k,l)
+  &\le\frac{C_{c,k}}2\E_{\Law_{c,l}}
+                    \left(\norm{\nabla_x f}^2+\norm{\nabla_y f}^2\right)\\
+  &\le 2 C_{c,k}e_{u,k-u}
+                 \big[R(c+u;k-u,l-u)-R(c;k,l)\big].
+\end{align*}
+Solving proves \eqref{eq:factor}. In particular the cost
+at the moved cut is the larger one before contraction.
+\end{proof}
+
+For each finite box such constants exist by compactness,
+the Haar logarithmic Sobolev inequality and bounded density
+comparison, or boundedness of the score for \eqref{eq:score}.
+Only the single test function $e^{f/2}$ is needed for
+$C_{c,k}$. One may also bound $e_{u,v}$ by
+\begin{equation}\label{eq:mix}
+  e_{u,v}\le B_{u,v} M_u^2,\qquad
+  M_u=\sup_{x,z}\norm{\nabla_x\nabla_z\log K_u(x,z)}_{\op},
+\end{equation}
+where on the left we take the optimal constant and $B_{u,v}$
+is a uniform logarithmic Sobolev constant for the bridge.
+Indeed $S$ has Lipschitz constant at most $M_u$ in $z$.
+For $F(t)=\log \E e^{tS}$ the bridge inequality applied to
+$e^{tS/2}$ gives $tF'(t)-F(t)\le B_{u,v} M_u^2 t^2/2$.
+Integrate the derivative of $F(t)/t$ for positive $t$, and
+use $-S$ for negative $t$. This is the score estimate
+of \cite{hypercolumn} with possibly unequal bridge lengths.
+
+The factors in \eqref{eq:factor} compare measurements at
+different cut positions within the same two periods. This
+avoids assuming monotonicity of the curvature in $j$.
+For instance the positive matrix
+$K=P+0.9(I-P)$ with $P$ the projection onto the constant
+vector in dimension $101$ has $Z_n=1+100(0.9)^n$.
+Its $H_4$ exceeds $H_3$ since
+$e^{H_j}-1=((0.9)^2+(0.9)^{-2}-2)y/(1+y)^2$ with
+$y=100(0.9)^{2j}>1$ at both indices. This is a transfer
+example only.
+
+\section{A uniform initial bound on the moving costs}\label{sec:seed}
+
+A comparison of bare action maxima would cost a factor
+growing with $\beta$. We instead retain the temporal
+transport on the varying arc.
+
+\begin{theorem}\label{th:seed}
+For $1\le k,l\le L_0$ and $c+k,c+l\ge4$ one has
+\begin{equation}\label{eq:seed}
+          R(c;k,l)\le C_{G,L_0} V
+\end{equation}
+uniformly in $c,M,\beta$. In particular $H_j\le C_G V$
+for every $j\ge3$.
+\end{theorem}
+
+\begin{proof}
+Write $b=1+\beta$, let $A(x)$ be the spatial plaquette
+action of layer $x$ before multiplication by $\beta$,
+and set
+\[
+ T(x,y)=\sum_e v(x_e y_e^{-1}),\qquad
+ z_\beta=\int_G e^{-\beta v(g)}\dd g\asymp b^{-d/2}.
+\]
+The last comparison follows from local coordinates and
+$v(g)=\norm{1-g}_{\rm HS}^2/(2D)$, with the Hilbert--Schmidt
+matrix norm. Gauge the temporal links along the varying
+arc to identity by transporting all layers to its initial
+frame. For $z_0=x,z_j=y'$ the resulting kernel is
+\begin{align*}
+ L_j(x,y')&=e^{-\beta(A(x)+A(y'))/2}
+   \int\exp\left\{-\beta\sum_{i=1}^{j-1} A(z_i)
+              -\beta\sum_{i=1}^j T(z_{i-1},z_i)\right\}
+                         \prod_{i=1}^{j-1}\dd z_i,\\
+ K_j(x,y)&=\int_{G^V} L_j(x,g\cdot y)\,\dd g .
+\end{align*}
+Here $g$ is the vector of ordered products of the time
+links on the varying arc, acting at the vertices of $y$.
+For fixed time links the rotations preserve Haar on the
+interior spatial links. Under the original product Haar
+reference the products have independent Haar laws, which
+proves the second identity and identifies $g$ under the
+weighted law as the actual temporal transport.
+
+For $1\le j\le L_0$ define the remainder
+\[
+ B_j(x,y')=\log L_j(x,y')+
+    \tfrac{\beta}{2}\big(A(x)+A(y')\big)
+                           -3V(j-1)\log z_\beta .
+\]
+It satisfies
+\begin{equation}\label{eq:B}
+ -C_{G,L_0}\big[V+\beta A(x)+\beta T(x,y')\big]
+               \le B_j(x,y')\le0 .
+\end{equation}
+For the upper bound omit all interior spatial actions
+and the last time action. Integrate successively from
+the last interior layer back to the first. For the lower
+bound restrict every interior spatial link to a ball of
+radius $c_G b^{-1/2}$ about its corresponding link of
+$x$. Each such ball has Haar mass at least $c'_G z_\beta$.
+The interior spatial actions are at most $2A(x)+C_G V/b$
+by the triangle inequality for plaquette products.
+The time actions except the last are at most $C_G V/b$
+each, and the last is at most $2T(x,y')+C_G V/b$.
+This proves \eqref{eq:B}, including the case $j=1$.
+
+Extend $\Law_{c,j}$ by retaining $g$, so its density is
+$K_c(x,y)L_j(x,g\cdot y)/Z_{c+j}$. Denote this law by
+$\Lift_j$. The uniform single-plaquette estimate
+of \cite[Section 3]{reveal} gives
+\[
+ \beta\E_{\Lift_j} A(x)\le C_G V,\qquad
+ \beta\E_{\Lift_j} T(x,g\cdot y)\le C_G j^2 V .
+\]
+For the second bound, each endpoint link difference is
+a sum of $j$ successive link differences in the transported
+frame. Their squared norms are the time plaquette actions
+times $2D$. Apply Cauchy--Schwarz along this path. The
+estimate from \cite{reveal} applies to the full periodic
+boxes and needs no restriction on $\beta$ relative to
+the volume.
+
+By data processing and then addition of the reverse
+relative entropy,
+\begin{align*}
+ R(c;k,l)&\le \KL(\Lift_l\Vert\Lift_k)
+                +\KL(\Lift_k\Vert\Lift_l)\\
+ &=\big(\E_{\Lift_l}-\E_{\Lift_k}\big)
+                  \big[B_l(x,g\cdot y)-B_k(x,g\cdot y)\big].
+\end{align*}
+All constants including the factors $z_\beta$ cancel.
+The two moment bounds and \eqref{eq:B} give \eqref{eq:seed}.
+For $H_j$ move the cuts by $j-2$ in both costs using
+\eqref{eq:chain}, leaving varying lengths $1,3$ in either
+order. This proves the last assertion.
+\end{proof}
+
+\subsection{An exponential estimate at strong coupling}
+
+For the defining $\mathrm{SU}(2)$ model on even spatial
+periods assume the conditional face bound of \cite{hb}
+for $0\le\beta\le0.63$. The last section of
+\cite{hypercolumn} gives a volume-independent logarithmic
+Sobolev constant $C_0$ for periodic boxes of even periods
+and for boxes with an interval in time and fixed exterior.
+The same section gives $M_u\le C e^{-\gamma u}$ for
+$u\ge4$, with fixed $C,\gamma>0$. We use the ordinary
+slab estimate there, which only requires decay of
+covariances between opposite boundary scores. For
+clarity, the projection sweep with at most 19 colors
+in that proof gives a positive exponent already from
+$g=0.004$ and centered contraction
+$(1+g/18^2)^{-1/2}$ per sweep. Each sweep enlarges a
+support by at most 19 steps. The two boundary scores
+in unit directions have variances at most $\beta^2/g$
+in the pinned slab by the heat-bath gap. This yields
+the indicated uniform bound on the mixed derivative.
+
+Each $\Law_{c,k}$ of even total period inherits $C_0$
+by testing on its two cuts. Each $\mu_{u,v}^{x,y}$ with
+$u,v\ge4$ also inherits $C_0$. In the slab pinned at both
+ends, set the time links touching the ends to identity
+by gauge rotations of the adjacent interior layers.
+The measured middle layer is unaffected even for unequal
+$u,v$. The remaining dynamic links are exactly the vertex
+box at times $1,\ldots,u+v-1$, with fixed exterior terms.
+Thus \eqref{eq:mix} gives $e_{u,v}\le C_0 C^2e^{-2\gamma u}$.
+
+In both terms of \eqref{eq:H} use a single move
+$u=j-5$ for $j\ge9$. The new lengths are $4,6$ in
+either order. Combining \eqref{eq:factor} and
+Theorem~\ref{th:seed}, then enlarging the constant for
+smaller $j$, gives
+\begin{equation}\label{eq:strong}
+            H_j/V\le C' e^{-2\gamma j}\qquad(j\ge3).
+\end{equation}
+This application depends on the companion strong-coupling
+bounds, including their finite face check. Their constants
+do not cover the weak-coupling continuum trajectory.
+
+\section{The inverse fifth power and the factor of 48}\label{sec:scale}
+
+Write $n=2p_0$, $M=2m_0$, and
+$w_j=(m_0-p_0-|j-m_0|)_+$. Two finite summations by parts
+give the exact triangular formula
+\begin{equation}\label{eq:tri}
+       D(n,M)=\sum_{p_0<j<2m_0-p_0} w_j H_j .
+\end{equation}
+Indeed the second difference of the extended weights is
+$1,-2,1$ at $p_0,m_0,2m_0-p_0$ and zero elsewhere when
+$p_0<m_0$. At equality both sides vanish. In particular
+all the terms have the useful sign. Combining the two
+choices in Theorem~\ref{th:heat},
+\[
+ \epsilon_T D(n,M)\le
+    \sum_j w_j\mathcal I_{j-1,j+1}(T)\le D(n,M),
+ \qquad
+ \epsilon_T D(n,M)\le
+    \mathcal I_{n/2,M-n/2}(T)\le D(n,M).
+\]
+Either fixed-window upper test costs at most the factor
+$\epsilon_T^{-1}$. The first uses three neighboring
+periods at each index, the second just three boxes in
+total.
+
+Let $a$ be lattice spacing, $R=aM$, and
+$n=2\lfloor t/(2a)\rfloor$ for fixed $0<t<R$. Set
+\[
+ \D(t)=\liminf_{R\to\infty}\liminf_{a\downarrow0}
+                         R^{-3} D(n,M)
+\]
+on the field selections of \cite{coldratio}.
+Let $f$ be nonnegative and nonincreasing. Suppose on the
+needed mesh tails and all indices of \eqref{eq:tri}
+\begin{equation}\label{eq:test}
+             H_j/V\le C (2j)^{-5}f(2aj).
+\end{equation}
+Then
+\begin{equation}\label{eq:48}
+                       t^3\D(t)\le C f(t)/48 .
+\end{equation}
+Indeed $2aj>t$ throughout the sum. With $F(x)=x^{-3}$,
+convexity of $F''$ gives
+\[
+ F(j-1)-2F(j)+F(j+1)=
+      \int_{-1}^1(1-|u|) F''(j+u)\,\dd u\ge12j^{-5}.
+\]
+Apply \eqref{eq:tri} to this second difference, obtaining
+\[
+ \sum_j w_j(2j)^{-5}
+ \le\frac{p_0^{-3}+(2m_0-p_0)^{-3}-2m_0^{-3}}{384}
+ \le\frac{1}{48 n^3}.
+\]
+Now use $V/R^3=a^{-3}$ and $an\to t$. The coefficient is
+sharp for this positive summation at constant $f$.
+Indeed as $p_0\to\infty$ and $m_0/p_0\to\infty$ the
+ratio of the second difference to $12j^{-5}$ tends
+uniformly to one on $j>p_0$, and both terms containing
+$m_0$ are negligible. For a nonmonotone majorant one
+can use its decreasing tail supremum. The condition
+\eqref{eq:test} is sufficient. An upper bound on the
+weighted sum need not bound each summand at this scale.
+
+\subsection{A product criterion in the same periods}
+
+For each $j$ start the two triples $(c,k,l)$ at
+$(j-1,j-1,j+1)$ and $(j+1,j+1,j-1)$. In each triple
+write $z=\min(k,l)$. While $z\ge8$, choose
+$u=\lfloor z/2\rfloor$ and update
+\[
+                 (c,k,l)\longmapsto(c+u,k-u,l-u).
+\]
+Write $P_j^+,P_j^-$ for the respective products of
+$\theta(c,k,u)$ at the successive steps, using one for
+an empty product. The reference periods $c+k$ stay
+$2j-2,2j+2$ respectively. In both cases the source period
+$c+l$ stays $2j$. The final lengths are at most nine.
+By \eqref{eq:factor} and \eqref{eq:seed},
+\begin{equation}\label{eq:product}
+             H_j/V\le C_G(P_j^++P_j^-).
+\end{equation}
+Only the product matters, so individual scales can have
+very weak contractions.
+
+For example, the following is a sufficient numerical
+threshold. Assume at every step
+\[
+         C_{c,k} e_{u,k-u}\le \frac1{62}.
+\]
+At steps where $az\ge t_0$ for a fixed physical $t_0>0$,
+assume the stronger bound
+\[
+        C_{c,k} e_{u,k-u}\le
+                     \frac{1}{2(2^{5+\eta}-1)}
+                          \qquad(\eta>0).
+\]
+These imply $\theta\le2^{-5}$ everywhere and
+$\theta\le2^{-5-\eta}$ at the indicated macroscopic
+steps. There are at least $\log_2((j-1)/7)$ steps
+since each update leaves $\lceil z/2\rceil$.
+For $7a<t_0$, at least
+$\max\{0,\log_2(a(j-1)/t_0)\}$ of them start at
+$az\ge t_0$. Therefore each product is at most
+\[
+   \left(\frac{7}{j-1}\right)^5
+       \min\left\{1,\left(\frac{t_0}{a(j-1)}\right)^\eta\right\}.
+\]
+Equations \eqref{eq:test} and \eqref{eq:48} now hold with
+a changed constant and $f(t)=\min\{1,(3t_0/t)^\eta\}$.
+
+Under the separate quarter-period compactness and field
+assumptions of \cite[Theorem 1.1]{coldratio}, the
+corresponding pressure test gives a positive gap in almost
+every phase and finite inverse mass moments of orders
+strictly between zero and $\eta$. Just a vanishing $f$
+also suffices for the almost sure gap with those inputs.
+For the exponential test one instead needs the visibility
+hypotheses there. Neither the compactness nor the field
+assumptions follow from the local curvature test. The
+macroscopic contraction threshold and even the critical
+product bound along a continuum trajectory remain open.
+
+\section{Uniform summability and sharpness on Wilson boxes}\label{sec:sharp}
+
+Here assume in addition that $G$ is semisimple. We use the
+finite-box trace asymptotic of \cite[Theorem 1.1]{recursion}
+with the trivial seam subgroup. Write
+$Y(x)=\log\Tr(K/\norm K)^x$ and put
+\begin{align*}
+ \omega(k)&=2\operatorname{arsinh}
+            \sqrt{\textstyle\sum_i\sin^2(k_i/2)},\\
+ J(x)&=\int_{[-\pi,\pi]^3}
+       -\log(1-e^{-x\omega(k)})\,\frac{\dd^3k}{(2\pi)^3}.
+\end{align*}
+The normalization contributes only an affine term to the
+log traces. For sufficiently large $\beta$ the cited result
+gives, uniformly on integers $3\le x\le M$,
+\begin{equation}\label{eq:asy}
+ Y(x)=b_\beta+2dV J(x)+O_G(\log M+xV\beta^{-1/3})
+\end{equation}
+with $b_\beta$ independent of $x$. The constant term here
+can be large.
+
+\begin{proposition}\label{prop:sharp}
+On $M\in4\mathbb N$, $M\ge8$, uniformly for $\beta\ge0$,
+\begin{equation}\label{eq:budget}
+       \sum_{j=3}^{M}(j-2) H_j\le C_G V .
+\end{equation}
+In particular $H_j/V\le C_G/(j-2)$ in this range.
+For even $n=2j\to\infty$ with
+$n^5\log M=o(V)$ and $n^{18}=o(\beta)$ one has
+\begin{equation}\label{eq:coefficient}
+          \frac{n^5 H_j}{V}\longrightarrow48a_d,\qquad
+                      a_d=\pi^2d/45 .
+\end{equation}
+If also $M n^3=o(\beta^{1/3})$, then
+$n^3 D(n,M)/V\to a_d$ on the same boxes.
+\end{proposition}
+
+\begin{proof}
+Use triangular summation with center period $2M$ and
+short period $4$, keeping the spatial side $M$ unchanged.
+The left side of \eqref{eq:budget} is bounded by
+\[
+       Y(4)+Y(4M-4)-2Y(2M)\le Y(4)-Y(2M).
+\]
+For $\beta\le C_0 M^3$ with $C_0$ fixed, take
+the opposite cuts $X,Y_{\rm cut}$ of the period-four box.
+Their density has pointwise square root $K_2/\sqrt{Z_4}$,
+whose operator norm squared is $e^{-Y(4)}$. Testing against
+the square roots of the marginal densities gives an
+affinity at most $e^{-Y(4)/2}$. Jensen under the joint law
+bounds the affinity below by $e^{-I(X;Y_{\rm cut})/2}$.
+Thus $Y(4)\le I(X;Y_{\rm cut})$. By \cite[Theorem 1.1]{reveal}
+this mutual information is at most
+$C_G(V+\log(1+\beta))=O_{G,C_0}(V)$.
+
+Choose $C_0$ large enough for \eqref{eq:asy} to apply
+in the remaining case. By convexity,
+\[
+  Y(4)-Y(2M)\le Y(4)-Y(M)+2\big(Y(M/2)-Y(M)\big).
+\]
+Inserting \eqref{eq:asy} cancels the whole $b_\beta$.
+The errors are $O_G(V)$ because $M\beta^{-1/3}$ is
+bounded. This proves \eqref{eq:budget}.
+
+For the asymptotic, rescaling $k$ by $1/x$ gives
+\[
+ x^3 J(x)\longrightarrow\frac{\pi^2}{90},\qquad
+ x^5 J''(x)\longrightarrow\frac{12\pi^2}{90}.
+\]
+Indeed $\omega(k)/|k|\to1$ at zero and is bounded above
+and below by positive constants elsewhere on the cube.
+The second derivative integrand is
+$\omega^2 e^{-x\omega}/(1-e^{-x\omega})^2$. After rescaling,
+the radial integrands are dominated at infinity by
+polynomials times a decreasing exponential and at zero
+by $C r^2(1+|\log r|)$. The integrals of the limiting
+functions are
+\[
+ \frac1{2\pi^2}\int_0^\infty
+          r^2[-\log(1-e^{-r})]\,\dd r,\qquad
+ \frac1{2\pi^2}\int_0^\infty
+          \frac{r^4 e^{-r}}{(1-e^{-r})^2}\,\dd r .
+\]
+Expand in exponentials and use $\sum_{m\ge1}m^{-4}=\pi^4/90$.
+The second difference of $J$ at step two is the integral
+of $J''(n+u)$ against $(2-|u|)_+$, of total mass four.
+In \eqref{eq:asy} the three errors after multiplication by
+$n^5/V$ are $O_G(n^5\log M/V+n^6\beta^{-1/3})=o(1)$.
+The hypotheses imply $n+2\le M$ eventually. This proves
+\eqref{eq:coefficient}.
+
+Finally $0\le Y(M)-Y(2M-n)\le2(Y(M/2)-Y(M))$ by the
+same convexity argument. Under the additional hypothesis
+this is $o(V/n^3)$ by \eqref{eq:asy}, as are all errors
+in $Y(n)-Y(M)$, and $J(M)=o(n^{-3})$. This gives the
+last assertion.
+\end{proof}
+
+In particular for $4\le J_0\le M/2$ the mean of $H_j/V$
+on $J_0\le j<2J_0$ is at most $2 C_G/J_0^2$. The same
+bound holds for the mean of the fixed-window probes per
+site by \eqref{eq:equiv}. This leaves three powers of
+the length to reach an inverse fifth power in the mean.
+
+For instance $M=4n^2$, $\beta=n^{20}$ satisfy both
+asymptotics. Thus the factor $48$ in the curvature and
+its reciprocal in \eqref{eq:48} both occur for Wilson
+weights on a common sequence. A gain over the fifth
+power cannot hold uniformly over all bare couplings.
+This sequence imposes no physical scale matching or
+field limits and does not refute a gain on a specified
+continuum trajectory.
+
+The finite checks in \path{checks/localcurve} cover
+geometric means, conditional heat loss, moving-cut
+identities and the summation constants. They give no
+evidence for a continuum value of the contraction factors.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{cuts} \emph{A test on the joint law of two cuts of one Wilson torus},
+companion draft, \path{papers/cuts.pdf}.
+\bibitem{coldratio} \emph{A mass gap test from the relative entropy of two Gibbs states},
+companion draft, \path{papers/coldratio.pdf}.
+\bibitem{reveal} \emph{Information from randomly revealed Wilson links},
+companion draft, \path{papers/reveal.pdf}.
+\bibitem{hypercolumn} \emph{From one transfer bridge to hypercontractivity and thermal traces},
+companion draft, \path{papers/hypercolumn.pdf}.
+\bibitem{hb} \emph{From a four-link heat bath to the Wilson transfer gap in four dimensions},
+companion draft, \path{papers/heatbath.pdf}.
+\bibitem{recursion} \emph{A longest-side recursion for finite Wilson traces and energy counts},
+companion draft, \path{papers/recursion.pdf}.
+\end{thebibliography}
+\end{document}

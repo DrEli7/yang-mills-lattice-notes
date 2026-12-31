@@ -1,0 +1,1089 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lgen}{\mathcal L}
+\newcommand{\ex}[1]{\langle #1\rangle}
+\newcommand{\HS}{\mathcal S_2}
+\numberwithin{equation}{section}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Om}{\mathcal E}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+
+\notetitle{Electric flux splitting in a joint limit on growing Wilson cubes}{A joint weak-coupling limit}
+
+\begin{abstract}
+We give a proposed uniform tunnelling argument on spatial
+cubes with $L\to\infty$, $\beta\to\infty$ and
+$L=o(\beta^{1/12})$. For a compact connected semisimple
+matrix group a center-twisted transfer trace has a
+logarithmic asymptotic in terms of a metric on three
+copies of a maximal torus. We recover the lowest electric
+energies and, for a simple Lie algebra, the rates of the
+full center walk. The proof compares almost flat fields
+with commuting holonomies, averages localizations of one
+transfer step, and estimates the determinant of a Gaussian
+bridge with a varying transverse operator. This regime
+requires much faster growth of the inverse coupling than
+logarithmic running.
+\end{abstract}
+
+\section{The limit and its meaning}\label{sec:result}
+
+Use the notation of \cite{instanton,walk}. The spatial
+cube has period $L$ in each direction, $V=L^3$, and
+$G\subset U(D)$ is a fixed compact connected nontrivial
+semisimple group of dimension $d$ and center $Z$. Let
+$\Gamma=Z^3$, $b=|\Gamma|$, $N=3dV$ and $\cX=G^{3V}$.
+Use the metric $|X|^2=-\operatorname{Re}\Tr(X^2)/D$,
+product Haar probability and
+$v(g)=1-\operatorname{Re}\Tr g/D$.
+With $h=\beta^{-1/2}$ put
+\[
+ B=e^{-S/(2h^2)} C_h e^{-S/(2h^2)},\qquad
+ \lambda=\norm B,\qquad A=BP/\lambda ,
+\]
+where $S$ sums $v$ over spatial plaquettes, $C_h$ convolves
+each link independently with normalized $e^{-v/h^2}$,
+and $P$ averages site gauge transformations.
+The positive top eigenfunction $\psi$ of $B$, normalized
+in $L^2$, is gauge and center invariant. Write $T_\sigma$
+for the seam shift of $\sigma\in\Gamma$, and $E_{\chi,j}$
+for minus the logs of the positive eigenvalues of $A$ in
+sector $f(T_\sigma x)=\chi(\sigma)f(x)$, ordered by increasing
+energy. The vacuum has $E_{1,1}=0$.
+Throughout the paper take an arbitrary sequence
+\begin{equation}\label{eq:regime}
+            L\to\infty,\qquad hL^6\to0 .
+\end{equation}
+All energies are in lattice units.
+
+For a commuting triple $a=(a_i)\in G^3$ set
+\begin{equation}\label{eq:W}
+  W_L(a)=\sum_{\alpha}D_L(\alpha),\quad
+  D_L(q)=\sum_p[\omega(p+q/L)-\omega(p)],\quad
+  \omega(p)=\operatorname{arcosh}\big(1+\sum_i(1-\cos p_i)\big).
+\end{equation}
+Here $p$ runs over the periodic spatial momenta and $\alpha$
+over the $d$ joint eigenangle triples of $\Ad(a_i)$.
+The limits $D_\infty=\lim L D_L$ and $W_\infty=\lim L W_L$
+are uniform, as proved below. On three copies of a maximal
+torus use the unscaled product metric and put
+\[
+ s(\sigma)=\inf_{a:1\to\sigma}\int
+               \sqrt{2W_\infty(a)}\,|\dot a|\,\dd t .
+\]
+The infimum is over piecewise smooth paths. Equivalently
+one minimizes $\int(W_\infty+|\dot a|^2/2)\,\dd t$
+over all finite durations.
+
+
+\begin{theorem}\label{th:main}
+In \eqref{eq:regime}, for every nontrivial character,
+\[
+ \lim -h\log E_{\chi,1}
+      = \min_{\sigma:\chi(\sigma)\ne1}s(\sigma)>0.
+\]
+For every character and fixed $j\ge2$,
+$\lim -h\log E_{\chi,j}=0$. If the Lie algebra is simple,
+the real numbers
+\[
+      r_\sigma=-b^{-1}\sum_\chi\overline{\chi(\sigma)}
+                               E_{\chi,1}\qquad(\sigma\ne1)
+\]
+are eventually positive and satisfy
+$\lim -h\log r_\sigma=s(\sigma)$.
+\end{theorem}
+
+Thus the first $b$ states include one per character.
+By Fourier inversion their energies in the simple case
+are exactly those of a symmetric continuous-time walk
+on $\Gamma$. The limiting cost has the convergent formula
+\begin{equation}\label{eq:series}
+        D_\infty(q)=\frac1{\pi^2}
+         \sum_{m\in\Z^3\setminus\{0\}}
+               \frac{1-\cos(m\cdot q)}{|m|^4}.
+\end{equation}
+In particular for defining $\mathrm{SU}(N_c)$ the lowest
+nonzero scale is given by the exponent
+$2(N_c-1)S_\infty/N_c$ of \cite[Sections 6--7]{instanton}.
+With $k$ the triple of center character indices and $E_*$
+the energy for $(1,0,0)$,
+\[
+ \frac{E_{\chi_k,1}}{E_*}
+  =\frac{\sum_i\sin^2(\pi k_i/N_c)}{\sin^2(\pi/N_c)}
+       +O(e^{-c/h}).
+\]
+For $\mathrm{SU}(2)$ the rates of displacements in $j$
+directions have exponents
+$\sqrt j\int_0^{2\pi}\sqrt{D_\infty(u\nu_j)}\,\dd u$,
+where $\nu_j$ has $j$ ones and the remaining entries zero.
+The first is $S_\infty$. These evaluations follow from
+the proofs in \cite[Sections 5--6]{walk} with
+\eqref{eq:series} and the product heat representation below.
+
+The assertion extends a fixed-lattice analysis to a particular
+joint limit. It says nothing about a trajectory with
+$\beta$ of order $\log L$, about an infinite-volume local
+spectral gap, or about prefactors of the small energies.
+
+\subsection{Uniform convergence of the weights}
+
+Put $p_t(n)=e^{-2t}I_{|n|}(2t)$, the Fourier coefficient
+at $n$ of $e^{-2t(1-\cos u)}$. Write
+\[
+ H_L(t,q)=\sum_{j=0}^{L-1}e^{-2t(1-\cos((2\pi j+q)/L))}
+        = L\sum_{n\in\Z}p_t(Ln)e^{\ii nq}.
+\]
+By \cite[Section 2]{instanton},
+\[
+ L D_L(q)=\int_0^\infty Lp_t(0)
+       \left[H_L(t,0)^3-\prod_i H_L(t,q_i)\right]\frac{\dd t}{t}.
+\]
+For $t\le1$ the terms $p_t(n)$ are bounded by
+$C t^{|n|}/|n|!$ by the exponential series. The contribution
+is $O(L^4/L!)$ uniformly. For $t\ge1$,
+\[
+ p_t(n)\le C t^{-1/2}e^{-|n|/\sqrt t}.
+\]
+Indeed shift the coefficient integral by an imaginary
+distance $1/\sqrt t$ in the decaying direction and use
+$t(\cosh(1/\sqrt t)-1)\le C$ and $1-\cos u\ge c u^2$
+on $[-\pi,\pi]$.
+
+Set $t=L^2s$. The integrand with measure $\dd s/s$ on
+$t\ge1$ is bounded by $C s^{-2}e^{-1/\sqrt s}$ at $s\le1$
+since at least one winding is nonzero, and by
+$Cs^{-1/2}$ for $s\ge1$. For each $s>0$ rescaling the
+coefficient integral and using Gaussian domination gives
+\[
+     L p_{L^2s}(Ln)\longrightarrow
+               (4\pi s)^{-1/2}e^{-n^2/(4s)} .
+\]
+Convergence of the resulting Fourier series at each $s$
+is uniform in the angles by the same bounds. Integration
+gives uniform convergence and \eqref{eq:series}, since
+$\int_0^\infty(4\pi s)^{-2}e^{-|m|^2/(4s)}\,\dd s/s
+=1/(\pi^2 |m|^4)$. Summation over adjoint angles preserves
+uniformity on the commuting set. The limiting weight there
+is continuous, vanishes exactly on $\Gamma$, and retains
+the single-coordinate comparison and the arithmetic--geometric
+mean bound of \cite[Section 6]{walk}. For simple Lie algebra
+\begin{equation}\label{eq:strict}
+       s(uv)<s(u)+s(v)\qquad (u,v\ne1)
+\end{equation}
+by the Weyl overlap argument of \cite[Section 2]{walk},
+which needs only strictly positive summable Fourier weights.
+The metric here is the same one obtained on $T^3$ by
+absorbing $\sqrt L$ into the integrand of the fixed-cube
+problem.
+
+\section{Geometry at small spatial action}\label{sec:small}
+
+Let $F(x)$ consist of the logarithms of all spatial
+plaquettes, in a fixed small chart at identity. Write
+$D_x$ for its derivative in link coordinates $e^u x$.
+Its operator norm is uniformly bounded because a plaquette
+uses four links and a link meets a bounded number of
+plaquettes. Use $\norm{\cdot}_F$ for the Frobenius norm.
+In a uniform small neighborhood of the flat set,
+\[
+ \norm{D_x-D_y}_F\le C\dist_{\cX}(x,y),
+ \qquad
+ \Om(D)=\sum_j\operatorname{arsinh}(s_j(D)/2)
+\]
+where $s_j$ are the singular values. Each comparison here
+and below of nearby link fields is made in one gauge.
+By the flat calculation in \cite{instanton}, at a flat
+field $p$ with triple $a$,
+\begin{equation}\label{eq:flat}
+ \Om(D_p)=-\log\Lambda+W_L(a),\qquad
+              \Lambda=\exp(-d\sum_k\omega(k)).
+\end{equation}
+
+
+\begin{lemma}\label{lem:near}
+For each fixed $K_0$ and all sufficiently large indices
+in \eqref{eq:regime}, if $S(x)\le K_0 Vh^2$ there is a
+flat field $p$ such that
+\begin{align}
+ \max_e\dist(x_e,p_e)&\le C\sqrt h,\nonumber\\
+ \Om(D_x)&\ge\Om(D_p)-C hL^5 .
+ \label{eq:near}
+\end{align}
+If three coordinate holonomies at all sites are within
+$\delta$ of a central triple $\sigma$, with $\delta$
+sufficiently small, one can take $p$ gauge equivalent to
+constant commuting links $\exp(Y_i/L)$ with the additional
+central seam $\sigma$ and $|Y_i|\le C\delta$.
+\end{lemma}
+
+\subsection{Two finite-dimensional facts}
+
+First, for three bounded vectors $X_i$ in a compact
+Lie algebra with invariant metric, set
+$\epsilon=\max_{i,j}|[X_i,X_j]|$. There is a Cartan
+subalgebra such that their components orthogonal to it
+have length at most $C\sqrt{\epsilon}$.
+
+To prove this, discard the central summand and scale the
+largest vector to have length one. The bound scales
+homogeneously. For commuting vectors use simultaneous
+inclusion in a Cartan subalgebra. In the remaining cases
+argue by induction on the semisimple dimension. It suffices
+to obtain a local bound near each unit vector $X^0$ for
+the largest vector $X_1$, since the sphere is compact.
+In the splitting into the centralizer $\mathfrak k$ of
+$X^0$ and its orthogonal complement, conjugate $X_1$
+into $\mathfrak k$ by a small transformation. This follows
+from the inverse function theorem as $\ad X^0$ is
+invertible on the complement. Then $\ad X_1$ preserves
+the splitting and has bounded inverse there on the
+complement. Thus the complementary parts of the other
+vectors are $O(\epsilon)$. Their projections into
+$\mathfrak k$ have commutators $O(\epsilon)$.
+The centralizer is proper and has full rank, so induction
+there proves the assertion, using boundedness if
+$\epsilon\ge1$.
+
+Second, suppose a triple $H_i$ in $G$ has all group
+commutators within $\epsilon$ of identity. For small
+$\epsilon$, up to common conjugation we may write
+\begin{equation}\label{eq:slice}
+ H_i=P_i\exp(X_i+B_i),\qquad
+ X_i\in\mathfrak k,\quad B_i\perp\mathfrak k,\qquad
+ |B_i|+|[X_i,X_j]|\le C\epsilon ,
+\end{equation}
+where $(P_i)$ belongs to a fixed finite collection of
+commuting triples and $\mathfrak k$ is its common Lie
+centralizer. The $X_i$ are small. Near a given central
+triple use that triple for $P$ and $B_i=0$.
+
+Here are details of \eqref{eq:slice}. Near any commuting
+$P$ use its normal tube for simultaneous conjugation,
+so the logarithms $X_i+B_i$ are perpendicular as a triple
+to the orbit directions. This condition involves only the
+$B_i$. The linearization of the three log commutators
+on the normal space is injective on these complementary
+triples. Indeed on complexifying, the commuting
+$\Ad(P_i^{-1})$ have joint eigenvalues $\zeta_i$. In
+the coordinates of \eqref{eq:slice}, equality of the
+products $H_i H_j$ and $H_j H_i$ to first order reads
+\[
+         (\zeta_j-1)B_i=(\zeta_i-1)B_j .
+\]
+On a nonconstant joint mode the solutions are exactly
+the simultaneous conjugacy directions
+$B_i=(\zeta_i-1)Y$. The linearized outputs stay in the
+complement. When $B=0$ the log commutators lie in
+$\mathfrak k$. Taylor expansion of their complementary
+parts thus gives $c|B|\le C\epsilon+
+C(|X|+|B|)|B|$. Shrink the tube to absorb the last term.
+The commutators of $\exp X_i$ now have size $O(\epsilon)$.
+The small logarithm estimate of \cite[Section 5]{instanton}
+gives the bracket bound. A finite subcover of the commuting
+set suffices, since by compactness small commutators put
+the triple in this cover. This argument allows $P$ outside
+any common maximal torus.
+
+\subsection{Distributing the holonomies}
+
+\begin{proof}[Proof of Lemma~\ref{lem:near}]
+Translate the origin of a coordinate tree. In the tree
+gauge use paths from the origin in the fixed order
+$1,2,3$, of lengths between zero and $L-1$ in each
+coordinate. Let $H_i$ be the three based coordinate loops.
+Comparing the field with the seam representative of
+$H_i$ costs at most $C L$ plaquette interchanges for a
+nonwrapping link and $C L^2$ for a wrapping link. In the
+first case commute the last step past later directions.
+In the second, bring the completed winding to the front,
+interchanging at most $L$ steps with each of at most
+$2L$ other steps. The commutators of the $H_i$ cost at
+most $L^2$ such moves each.
+
+A move costs at most the plaquette distance to identity,
+whose square has mean $O(h^2)$ for any specified move
+under a uniform translation of the origin. This uses
+$\dist(g,1)^2\le C v(g)$ on the compact group. No
+independence is needed. Cauchy--Schwarz bounds the mean
+sum of squared link errors by
+$Ch^2(VL^2+L^2 L^4)\le Ch^2 L^6$, and the mean sum of
+squared commutator distances by $Ch^2 L^4$. Choose a
+translation satisfying both bounds up to a fixed factor.
+
+Apply \eqref{eq:slice} with $\epsilon=ChL^2$, and drop
+the $B_i$ at cost $C\epsilon$ per seam link. Distribute
+the exponentials of $X_i$ over the cube by the site
+transformation $\prod_i\exp(-v_i X_i/L)$ at vertex $v$,
+using the convention $x_{v,i}\mapsto g_v x_{v,i}g_{v+e_i}^{-1}$.
+It commutes with all $P_i$. The errors from reordering
+bounded exponentials are $O(\epsilon)$ per link by the
+bracket estimate. The comparison field now has links
+\[
+    p(X)_{v,i}=P_i^{\mathbf1_{\rm seam}}\exp(X_i/L).
+\]
+The sum-of-squares norm of the errors and their maximum
+are bounded respectively by
+\begin{equation}\label{eq:tree}
+      C(hL^3+\sqrt V hL^2),\qquad C hL^3 .
+\end{equation}
+Write $X_i=Y_i+Z_i$ by orthogonal projection to the
+Cartan subalgebra of $\mathfrak k$ from the first fact.
+Then $|Z_i|\le C\sqrt h L$. The field $p=p(Y)$ is flat.
+Since $hL^3=o(\sqrt h)$, the first part of
+\eqref{eq:near} follows after undoing the gauge.
+In the central case choose the indicated chart so
+$|Y_i|\le |X_i|\le C\delta$.
+
+To compare energies, the singular value perturbation bound
+gives
+\[
+  |\Om(D)-\Om(D')|\le C\sqrt V\norm{D-D'}_F .
+\]
+It follows also by applying the eigenvalue sum-of-squares
+bound to the self-adjoint dilation
+$\left(\begin{smallmatrix}0&D\\D^*&0\end{smallmatrix}\right)$.
+The error from \eqref{eq:tree} is thus $O(h L^5)$.
+A direct estimate for $Z$ would cost too much. Instead
+conjugate by a uniform element of the maximal torus of
+the identity component of the common centralizer with the
+chosen Cartan algebra. This fixes $P_i,Y_i$ and replaces
+$Z_i$ by $Z_i'$ of mean zero. Let $D'=D_{p(Y+Z')}$.
+The spectrum of singular values is unchanged by this
+conjugation. Local Taylor expansion in the links gives
+\[
+ \norm{\mathbb E D'-D_p}_F\le C\sqrt V h,\qquad
+                 \mathbb E\norm{D'-D_p}_F^2\le C Vh .
+\]
+Indeed each nonzero block has a bounded second derivative
+and only boundedly many neighboring links enter it.
+The function $\Om(D)+C\norm D_F^2$ is convex. On the
+self-adjoint dilation this follows from trace convexity
+for the convex scalar function
+$\operatorname{arsinh}(|u|/2)+Cu^2$, with a factor of two
+for the paired spectrum. One may prove trace convexity by
+diagonalizing the average and applying scalar Jensen to
+the spectral measures of its basis vectors. Hence
+$\Om(D_{p(X)})\ge\Om(\mathbb E D')-CVh
+\ge\Om(D_p)-CVh$. This proves \eqref{eq:near}.
+\end{proof}
+
+
+\section{One-step localization with a weight}\label{sec:local}
+
+We need a norm estimate precise to $o(1/L)$ in the
+logarithm, even though $-\log\Lambda$ has order $V$.
+A large fixed number of Gaussian steps with a row estimate
+would leave a dimension-dependent factor. We instead use
+a continuous average of local one-step comparisons.
+
+At site $v$ let $H_v(x)$ be the triple of straight loops
+based there. For any fixed smooth real class function
+$f$ on $G^3$ for simultaneous conjugation use
+\[
+              \phi(x)=V^{-1}\sum_v f(H_v(x)).
+\]
+In particular $\phi$ is gauge invariant. One has
+\begin{equation}\label{eq:grad}
+ |\nabla\phi(x)|^2
+     \le \frac{L^2}{V}\max_v|\nabla f(H_v(x))|^2,\qquad
+     \norm{\nabla^2\phi}_{\rm op}\le C_f/L .
+\end{equation}
+For the first estimate each link occurs in $L$ summands.
+Apply Cauchy--Schwarz at that link and use that each
+coordinate derivative of $f$ is repeated $L$ times by
+isometries. For the second, along a link geodesic with
+velocities $u_e$, a single summand has second derivative
+bounded by $C_f(\sum_{e\text{ in its three loops}}|u_e|)^2$.
+Cauchy--Schwarz and the same counting give the claim.
+
+Write $B_\phi=e^{\phi/h} B e^{-\phi/h}$.
+For a measurable set $R$ of rows consider all $x\in R$
+with $S(x)\le K_0 Vh^2$ and an associated flat $p$ from
+Lemma~\ref{lem:near}, with holonomies $a$. Suppose that
+for each such $x$ one can choose $p$ with
+\begin{equation}\label{eq:target}
+             W_\infty(a)-|\nabla f(a)|^2/2\ge m_0 .
+\end{equation}
+Here $m_0$ is fixed and a sufficiently large fixed $K_0$
+is used.
+\begin{proposition}\label{prop:one}
+Under \eqref{eq:target},
+\[
+       \norm{\mathbf1_R B_{\pm\phi}}
+              \le\Lambda\exp[-m_0/L+o(1/L)].
+\]
+In particular $\log(\lambda/\Lambda)\le o(1/L)$ by taking
+$f=0$, $m_0=0$.
+\end{proposition}
+
+\begin{proof}
+For either sign first discard the pairs with
+\[
+         \max\{S(x), S(y), \dist_{\cX}(x,y)^2\}>K_0Vh^2.
+\]
+The removed kernel has norm at most $e^{-(cK_0-C)V}$
+by the Schur test. Indeed half of the spatial and
+temporal damping suffices for the cutoff, after allowing
+a fixed fraction of the temporal Gaussian for the weight
+by \eqref{eq:grad}. Changing the one-link Gaussian width
+by a constant costs at most a constant factor per link.
+Choose $K_0$ so the removed norm divided by $\Lambda$ is
+$O(e^{-c' V})$. On retained pairs all the plaquettes are
+in the logarithm chart.
+
+Take $r=h^{2/3}$. On each link use a nonnegative smooth
+radial bump of radius $r$, normalized in Haar $L^2$, with
+gradient $L^2$ norm at most $C/r$, by scaling a fixed bump
+in exponential coordinates. Multiply the translates to
+form $\chi_z(x)$, with centers $z$ integrated against
+product Haar probability. Then
+\[
+ \int\chi_z(x)^2\,\dd z=1,\qquad
+ \int\chi_z(x)\chi_z(y)\,\dd z
+  \ge1-C\dist_{\cX}(x,y)^2/r^2\ge1-CVr .
+\]
+Use the squared $L^2$ translation bound on each link and
+multiply. Note that $LVr=(hL^6)^{2/3}\to0$.
+
+At a contributing center put $u=\log(xz^{-1})$ and
+$u'=\log(yz^{-1})$ componentwise. Define the local kernel
+$M_z$ in this chart, zero outside, with prefactor
+$\vol(\cX)(2\pi h^2)^{-N/2}$ where the volume is Riemannian,
+and exponent
+\begin{equation}\label{eq:model}
+ -\frac{|u-u'|^2}{2h^2}
+ -\frac{|F(z)+D_z u|^2+|F(z)+D_z u'|^2}{4h^2}
+ +\frac{\langle\nabla\phi(z),u-u'\rangle}{h}.
+\end{equation}
+The gradient here uses the same left increments $e^u z$.
+We claim on retained pairs
+\begin{equation}\label{eq:avg}
+       B_\phi(x,y)\le e^{C Vr}
+              \int\chi_z(x)\chi_z(y)M_z(x,y)\,\dd z .
+\end{equation}
+The integral may be restricted to centers that occur
+for at least one retained pair starting in the row set,
+or an encompassing measurable set as specified below.
+
+For the claim average with respect to the normalized
+density proportional to $\chi_z(x)\chi_z(y)$. The centers
+are independent over links. For $d_e=\dist(x_e,y_e)$,
+\[
+ |u_e|,|u'_e|\le r,\qquad
+      |\mathbb E u_e|+|\mathbb E u'_e|\le C d_e .
+\]
+For instance at $y_e=x_e$ the mean is zero by inversion
+symmetry. The change of one bump has $L^2$ norm at most
+$Cd_e/r$ and the overlap denominator is at least $1/2$.
+
+For a face $P'$ write $R_{P'}$ for the $P'$ component
+of $F(x)-F(z)-D_z u$. Then
+\begin{align}
+ |R_{P'}|&\le Cr^2,\nonumber\\
+ |\mathbb E R_{P'}|
+  &\le C\left[(|F_{P'}(x)|+r)r^2+
+                         \sum_{e\in P'}d_e^2\right].
+ \label{eq:center}
+\end{align}
+To see the second inequality, replace the second derivative
+in the Taylor remainder by that at $x$ in the same link
+trivialization. This costs $O(r^3)$. Its same-link quadratic
+terms are $O(|F_{P'}(x)|r^2)$. Indeed varying just one link
+multiplies the face holonomy on one side by the exponential
+of a fixed isometric linear image of the increment.
+At identity the resulting logarithm is linear. Smoothness
+in the base holonomy gives the bound. For mixed terms use
+independence and the just proved mean estimate. This is
+why the centers are averaged before bounding the error.
+
+On expanding the squares, using
+$v(e^X)=|X|^2/2+O(|X|^4)$, the absolute value of the
+mean error $|\mathbb E\Delta|$ in each spatial exponent
+is bounded by
+\[
+ C\big(Vr^2+Vr^3/h+hV^{3/2}+Vr^4/h^2+h^2V^2\big)
+                  \le C Vr .
+\]
+Indeed $\sum |F_{P'}(x)|^2\le CV h^2$,
+$\max |F_{P'}(x)|\le C\sqrt V h$ and
+$\sum_e d_e^2\le CVh^2$. The five terms come from the
+three contributions in \eqref{eq:center}, the squared
+remainder and the quartic plaquette error. The endpoint
+$y$ obeys the same estimate.
+For the temporal exponent, exponential coordinates on
+the radius-$r$ ball have metric differing from the
+Euclidean one by $O(r^2)$, so the error is $O(Vr^2)$.
+For the tilt the derivative of the coordinate map and
+\eqref{eq:grad} give error at most
+$C\sqrt V r\,\dist_{\cX}(x,y)/(L h)\le CVr/L$.
+More explicitly, the coordinate Hessian has norm
+$O(1/L)$ by \eqref{eq:grad} and the uniformly bounded
+linkwise Christoffel correction, using that each component
+of the gradient is $O(L/V)$. The normalization costs
+$O(Vh^2)$ in the logarithm by the one-link Gaussian
+expansion. Jensen's inequality for the exponential and
+the overlap bound now give \eqref{eq:avg}.
+
+On the chart, pull back to Euclidean measure and scale by
+$h$. The square roots of the Haar factors cost at most
+$e^{CVr^2}$ beyond the canceled volume normalization. Then
+\[
+        \norm{M_z}\le\exp\{CVr^2+
+                      |\nabla\phi(z)|^2/2-\Om(D_z)\}.
+\]
+Indeed complete the kinetic square, factoring out
+$e^{|\nabla\phi(z)|^2/2}$. The remaining negative log
+apart from the Gaussian prefactor is a sum of squares
+of affine functions. Translate the two endpoints
+independently to a joint least-squares minimizer.
+The constant left over can only decrease the kernel,
+and the homogeneous part has norm $e^{-\Om(D_z)}$ by
+the Gaussian calculation in \cite[Section 3]{instanton}.
+Extending the chart integrals to full Euclidean space
+can only increase this bound.
+
+For every contributing center, Lemma~\ref{lem:near}
+and locality give
+$\Om(D_z)\ge-\log\Lambda+W_L(a)-C(hL^5+Vr)$.
+The triple at any site of $z$ is within
+$CL(\sqrt h+r)=o(1)$ of a conjugate of $a$, by multiplying
+along the loops. Thus \eqref{eq:grad}, \eqref{eq:target}
+and uniform convergence give
+$\norm{M_z}\le\Lambda\exp[-m_0/L+o(1/L)]$ uniformly.
+Here $h L^5+Vr=o(1/L)$. For measurability one can simply
+integrate over centers in the face chart satisfying
+these bounds on the exponent of the local norm, setting
+all other kernels to zero. Apply \eqref{eq:avg} to two
+nonnegative functions and use Cauchy--Schwarz in the
+center on their localized norms, with
+$\int\chi_z(x)^2\,\dd z=1$. Restoring the negligible
+tail proves the proposition.
+\end{proof}
+
+
+\section{Transport through a varying Gaussian bridge}\label{sec:bridge}
+
+We now bound a long kernel from below without forcing a
+return to a small ball every few steps. In this section
+consider a single straight segment of flat toral triples.
+Use lifts $X_i(\tau)$ in the Lie algebra of one fixed maximal torus,
+linear in $\tau$ on a fixed interval
+of length $T>0$, and links
+$\exp(X_i(\tau)/L)$, optionally with a fixed central seam.
+The lifts and their slopes are bounded. Use
+$q=\lceil LT/h\rceil$ steps and let $p_j$ be the fields
+at the equally spaced times $jT/q$, with the origin of
+time chosen at the left endpoint. Then
+$p_j=e^{h b_0}p_{j-1}$ with
+$\max_e|(b_0)_e|\le C/L^2$. Put $D_j=D_{p_j}$ and
+$\mu=h^{2/3}$. All estimates are uniform for bounded
+lifts and slopes and fixed $T$. We use the same construction
+for a constant path.
+
+\subsection{A determinant estimate}
+
+For the $q-1$ interior variables let $Q$ be the positive
+block tridiagonal matrix with diagonal
+$2I+D_j^*D_j+\mu^2 I$ and neighboring blocks $-I$.
+We claim
+\begin{equation}\label{eq:det}
+ \tfrac12\log\det Q
+  \le\sum_{j=1}^{q-1}\Om(D_j)+
+       C\big(qV\mu+V|\log\mu|+V/(L\mu)\big).
+\end{equation}
+The last term can be omitted on a constant path.
+
+Define
+\[
+ E_j=\exp\left(\operatorname{arcosh}
+     (I+(D_j^*D_j+\mu^2 I)/2)\right),\qquad
+ R_j=E_j+E_j^{-1}-R_{j-1}^{-1},\qquad R_0^{-1}=0 .
+\]
+Schur elimination gives $R_j\ge I$ and
+$\det Q=\prod_{j=1}^{q-1}\det R_j$. No common eigenbasis
+is needed. From $R_j-E_j^{-1}=E_j-R_{j-1}^{-1}$ we obtain
+\[
+ \det R_j\det(I-R_j^{-1}E_j^{-1})
+    =\det E_j\det(I-E_j^{-1}R_{j-1}^{-1}).
+\]
+
+Sum the logarithms. Since
+\[
+    I-R_j^{-1/2}E_j^{-1}R_j^{-1/2}\ge c\mu I,
+\]
+the terminal correction is $O(V|\log\mu|)$. To compare
+the two log determinants at each internal index, keep
+$R_j$ fixed and differentiate along the line segment
+from $E_j^{-1}$ to $E_{j+1}^{-1}$. This bounds the
+absolute difference by
+$C\sqrt V\norm{E_{j+1}^{-1}-E_j^{-1}}_F/\mu$. The function
+\[
+ t\longmapsto
+ \exp[-2\operatorname{arsinh}(\sqrt{t^2+\mu^2}/2)]
+\]
+is uniformly Lipschitz. Applied to the self-adjoint
+dilation of $D_j$ it has $E_j^{-1}$ as one diagonal
+block. The Frobenius Lipschitz estimate for self-adjoint
+functional calculus follows by taking entries between
+the two eigenbases and applying the scalar estimate.
+Thus
+\[
+ \sum_j \norm{E_{j+1}^{-1}-E_j^{-1}}_F
+       \le C\sum_j\norm{D_{j+1}-D_j}_F\le C\sqrt V/L .
+\]
+Use that the total length of the straight link path is
+at most $C\sqrt V/L$. Finally,
+$\tfrac12\log\det E_j\le\Om(D_j)+CV\mu$ by the scalar
+formula for singular values. This proves \eqref{eq:det}.
+
+\subsection{The nonlinear error}
+
+Let $x_0,x_q$ be within product distance $h^2$ of $p_0,p_q$
+respectively. Use link coordinates $x_j=e^{h z_j}p_j$,
+so $|z_0|,|z_q|\le h$. To bound the path integral from
+below, insert the extra damping
+$\exp[-\mu^2\sum_{j=1}^{q-1}|z_j|^2/2]$. The reference
+exponent for the fluctuations is minus the quadratic
+\begin{equation}\label{eq:reference}
+ \tfrac12\sum_{j=1}^q |z_j-z_{j-1}|^2
+ +\tfrac12\sum_{j=1}^{q-1} (|D_j z_j|^2+\mu^2|z_j|^2)
+ +\tfrac14(|D_0 z_0|^2+|D_q z_q|^2) .
+\end{equation}
+The kinetic contribution of the centers is
+$q|b_0|^2/2$. Its linear cross term telescopes to
+$\langle b_0,z_q-z_0\rangle=O(h)$.
+The minimum of \eqref{eq:reference} is $O(h^2)$ by taking
+zero interior fluctuations.
+
+
+The Gaussian law for \eqref{eq:reference} has covariance
+$Q^{-1}$. Its means $m_j$ satisfy $\sup_j|m_j|\le h$ by
+the discrete maximum principle for their norms, since
+the diagonal blocks of $Q$ dominate $(2+\mu^2)I$.
+The variance of every coordinate is at most $C/\mu$.
+Drop $D_j^*D_j$ and compare with the full-line massive
+inverse by the variational formula for the diagonal.
+Its Fourier integral is $1/(\mu\sqrt{4+\mu^2})$.
+
+Restrict the Gaussian to the symmetric event
+$\max_{j,e} h|(z_j-m_j)_e|\le c_0$ with $c_0$ a small
+fixed chart radius. The loss of probability is at most
+$CqVh^4/\mu^2=o(1)$ by fourth moments. The conditional
+centered fluctuations still have zero odd moments, and
+absolute moments of order $k\le4$ on any fixed number of
+coordinates are $O(\mu^{-k/2})$. Apply Jensen to the
+remaining exponential on this event. We give the error
+in the log integral, retaining the signs only in the
+cancellations.
+
+\begin{itemize}
+\item Each spatial plaquette is based at a flat value.
+The cubic correction after division by $h^2$ is $h$ times
+a homogeneous cubic in a bounded number of coordinates
+with bounded coefficients. Its conditional expectation
+is $O(h^2/\mu)$ since at least one mean is needed.
+The remaining error is bounded in expectation by
+$Ch^2/\mu^2$ by the fourth-order remainder.
+\item The temporal term on a link uses
+$v(e^{h z_{j,e}} e^{h(b_0)_e}e^{-h z_{j-1,e}})$.
+With $(b_0)_e=0$ this is even in $h$, by inversion and
+cyclic invariance. Hence each cubic monomial contains
+at least one component of $(b_0)_e$, so its contribution
+after division and averaging is $O(h/(L^2\mu))$. It
+vanishes on a constant path. The fourth-order error has
+the same bound as for the spatial term.
+\item Haar log Jacobians cost $O(h^2/\mu)$ per interior
+link in expectation. The normalized convolution costs
+$O(h^2)$ per link beyond its Gaussian prefactor.
+\end{itemize}
+
+Integrating the reference Gaussian leaves the factor
+$(\det Q)^{-1/2}$ with the endpoint prefactor
+$\vol(\cX)(2\pi h^2)^{-N/2}$, up to the stated errors.
+Since $\log\vol(\cX)=O(V)$, \eqref{eq:det} gives
+\begin{align}
+ -\log B^q(x_0,x_q)
+ &\le q|b_0|^2/2+\sum_{j=1}^{q-1}\Om(D_j)+{\cal R},
+ \label{eq:bridge}\\
+ {\cal R}&\le C\left[
+ qV\left(\mu+\frac{h^2}{\mu^2}+\frac h{L^2\mu}\right)
+       +V|\log h|+\frac{V}{L\mu}\right] .\nonumber
+\end{align}
+The terms depending on motion can be dropped on a
+constant path. In particular
+\[
+ h{\cal R}\le C\left[(hL^6)^{2/3}+(hL^6)^{1/3}
+                     +hV|\log h|\right]=o(1).
+\]
+
+\subsection{Normalization and transport}
+
+At identity take a constant path of $q=\lceil L/h\rceil$
+steps. A radius-$h^2$ ball has Haar mass at least
+$\exp[-CV\log(1/h)]$ by using per-link balls of radii
+$c h^2/\sqrt V$. Use its normalized indicator as a trial
+function for $B^q$. By \eqref{eq:flat}, \eqref{eq:bridge}
+and Proposition~\ref{prop:one},
+\begin{equation}\label{eq:norm}
+                 \log(\lambda/\Lambda)=o(1/L).
+\end{equation}
+Indeed the lower bound costs at most
+$C(Vh^{2/3}+V|\log h|/q)$ per step.
+
+For the straight path the kinetic contribution after
+multiplication by $h$ is
+$L\sum_i |X_i(T)-X_i(0)|^2/(2qh)$, since $V=L^3$.
+The excess transverse contribution is
+$h\sum_{j=1}^{q-1}W_L(a_j)$, with $a_j$ the triple
+of $p_j$. By uniform convergence and Riemann sums
+\begin{equation}\label{eq:move}
+ -h\log (B/\lambda)^q(x_0,x_q)
+ \le\int_0^T [W_\infty(a)+|\dot a|^2/2]\,\dd\tau+o(1).
+\end{equation}
+Here $a_i$ is the exponential of $X_i$ times the
+optional central factor. The error is uniform for the
+indicated bounded slopes and lifts by uniform continuity.
+Compose any fixed number of straight segments in the same
+torus by integrating a radius-$h^2$ ball at each join,
+each at cost $o(1)$ in \eqref{eq:move}.
+
+
+\section{Reaching and leaving the central regions}\label{sec:windows}
+
+For sufficiently small fixed $\delta>0$ let $O_\sigma$
+consist of fields with $H_v(x)$ within distance $\delta$
+of $\sigma$ at every site. These neighborhoods are disjoint,
+gauge invariant, and permuted by the seam shifts.
+Write $P_\sigma=\mathbf1_{O_\sigma}$ and $Q_0=I-\sum P_\sigma$.
+For $K_1$ a sufficiently large fixed constant define
+\[
+           U_\sigma=O_\sigma\cap\{S\le K_1 Vh^2\}.
+\]
+If $Q_0(x)=1$ and $S(x)\le K_0 Vh^2$, the triple of $p$
+from Lemma~\ref{lem:near} must be at distance at least
+$\delta/2$ from all central triples for large indices.
+Indeed every $H_v(x)$ is within $CL\sqrt h=o(1)$ of some
+conjugate of that same triple. Thus $W_\infty(a)\ge c_\delta$
+by compactness. Proposition~\ref{prop:one} and
+\eqref{eq:norm} give
+\[
+              \norm{Q_0 B/\lambda}\le e^{-c_\delta/L}
+\]
+with a possibly smaller constant. For a normalized physical
+eigenstate of energy $E=o(1/L)$ we obtain
+\[
+ \sum_\sigma\norm{P_\sigma f}_2^2
+     \ge 1-\exp(2E-2c_\delta/L)\ge c'_\delta/L .
+\]
+This modest lower bound suffices. It also holds for any
+normalized linear combination within a spectral subspace
+of energies at most $o(1/L)$, by writing the vector as
+$A$ applied to a vector of norm at most $e^{o(1/L)}$.
+The norm lost by restricting to $S\le K_1 Vh^2$ is at
+most $e^{-K_1 V/2+o(1/L)}/\lambda$, by the initial
+spatial factor. By symmetry, in each single character
+sector and on every $U_\sigma$,
+\begin{equation}\label{eq:mass}
+                  \int_{U_\sigma}|f|^2\ge c''_\delta/L .
+\end{equation}
+This applies in particular to $\psi$.
+
+\begin{lemma}\label{lem:move}
+For each $\eps>0$, all sufficiently small fixed $\delta$
+and each $\sigma$, there is an integer $q=O_{\eps,\delta}(L/h)$
+independent of the two endpoints with
+\[
+        A^q(x,y)\ge\exp[-(s(\sigma)+\eps)/h],
+           \qquad (x,y)\in U_1\times U_\sigma .
+\]
+\end{lemma}
+\begin{proof}
+Use a piecewise linear lift of a toral path with action
+at most $s(\sigma)+\eps/3$, as justified by the speed
+parametrization and polygonal approximation in
+\cite[Section 2]{walk}. Straight segments of fixed positive
+duration have \eqref{eq:move}. For the same central
+triple use a constant segment. It remains to connect the
+actual endpoints at uniformly small cost.
+
+At either end use the last assertion of
+Lemma~\ref{lem:near} with $K_1$. Join the field to $p$
+by the shortest individual link arcs. Each link has
+length $O(\sqrt h)$. Along this interpolation the norm
+of the plaquette logarithm vector is $O(\sqrt V h)$.
+Indeed each second derivative on the unit parameter
+interval is $O(h)$ by locality. Interpolate between the
+endpoint logarithms, using flatness at $p$ and the bound
+on $S$ at the other end.
+
+Divide the interpolation into $\lceil h^{-1/2}\rceil$
+equal steps. Each link moves by $O(h)$ per step. At
+internal joins use independent per-link radius-$h$ balls,
+of product Haar probability at least $(ch)^N$. Spatial
+action on them is at most $CV h^2$ by the uniform
+Lipschitz bound on $F$. Each kernel of $B/\lambda$
+is at least $h^{-N}e^{-CV}$ there, since $\lambda\le1$.
+Thus the total cost in minus $h$ times the log is at most
+$C\sqrt h V=o(1)$, apart from the ends of the interpolation.
+It is important to use product balls here to avoid an
+extra $\log V$ at each step.
+
+To reach the central orbit, in the gauge displayed in
+Lemma~\ref{lem:near} shrink the commuting $Y_i$ linearly
+to zero in time $T=\delta$ in \eqref{eq:move}. The speed
+is bounded and the action is $O(\delta)$, since
+$W_\infty$ is bounded. Use the reverse procedure at the
+other end. Every junction between parts uses one product
+metric ball of radius $h^2$, with cost $o(1)$ as before.
+The number of these small balls stays bounded.
+All parts can be put in matching gauges by a constant
+site gauge transformation on each part, since the
+central configuration at a join belongs to one prescribed
+gauge orbit. Finally $A^q=P(B/\lambda)^qP$. Restrict the
+two endpoint gauge integrals to neighborhoods moving
+the endpoints at most $h^2$. Independent site balls of
+radii $ch^2/\sqrt V$ suffice with total cost
+$O(hV\log(1/h))=o(1)$. The estimates on the first and
+last short steps allow these perturbations.
+Taking $\delta$ small proves the lemma.
+\end{proof}
+
+
+\subsection{Only one state per sector can be exponentially low}
+
+For each fixed $j$ in each sector we have the crude
+upper bound $E_{\chi,j}\le C_j V\log(1/h)$ for large
+indices. Choose $j$ distinct flat triples near identity
+with distinct orbits under conjugation and all center
+translations, for instance by prescribing different small
+conjugacy distances for the first holonomy. Take indicator
+functions of fixed disjoint tubes around these conjugacy
+orbits in the based triple, assigning phases $\chi(\tau)$
+on seam translates. In each diagonal form, pairs in a
+radius-$h^2$ ball about a flat field contribute at least
+$e^{-C V\log(1/h)}$ from the unprojected $B$. All terms
+inside the same tube have the same sign. Distinct tubes
+are separated in link space by $c_j/\sqrt L$ since
+multiplication along three loops is $O(\sqrt L)$-Lipschitz.
+The absolute cross terms thus cost at most
+$\exp[-c_j/(Lh^2)+CV\log(1/h)]$. These bounds and the
+min--max principle give the assertion, since the trial
+functions are gauge invariant and $\lambda\le1$.
+
+Now suppose $E_{\chi,2}\le e^{-a/h}$ on a subsequence
+for some $a>0$. Put $\nu=\psi^2\,\dd x$ and choose a
+normalized combination $f$ of the first two states with
+$\int_{U_1} f/\psi\,\dd\nu=0$. For $g=f/\psi$, by
+reversibility and spectral calculus,
+\[
+ q E_{\chi,2}\ge
+ \tfrac12\iint |g(x)-g(y)|^2
+          \frac{A^q(x,y)}{\psi(x)\psi(y)}
+                    \,\dd\nu(x)\dd\nu(y) .
+\]
+By the one-step kernel and \eqref{eq:norm},
+$\norm\psi_\infty\le e^{CV\log(1/h)}=e^{o(1/h)}$.
+Use Lemma~\ref{lem:move} with $\sigma=1$ and $\eps<a$,
+restrict both variables to $U_1$, and use \eqref{eq:mass}.
+This gives $q E_{\chi,2}\ge
+c_\delta L^{-2}e^{-(\eps+o(1))/h}$, a contradiction.
+Together with the crude bound, this proves the claim for
+all fixed $j\ge2$.
+
+\section{Twisted traces and the first energies}\label{sec:finish}
+
+Choose
+\[
+     n=\left\lceil h^{-2}(1+1/\min_\chi E_{\chi,2})
+                       \right\rceil .
+\]
+Then $h\log n\to0$. We will prove
+\begin{equation}\label{eq:twisted}
+       -h\log H_\sigma\longrightarrow s(\sigma),
+       \qquad H_\sigma=\int A^{2n}(x,T_\sigma x)\,\dd x .
+\end{equation}
+This uses the method of \cite[Sections 3--5]{walk}.
+We give the uniformity details because the dimension of
+the integration space is unbounded.
+
+\subsection{Weights on triples}
+
+On $G^3$ the distance between $1$ and $\sigma$ computed
+with weight $\sqrt{2W_\infty}$ along absolutely continuous
+commuting triples is $s(\sigma)$. Indeed a continuous path
+of commuting triples starting at identity lies in the
+toral component as in \cite[Section 2]{walk}. Project to
+$T^3/\W$ under simultaneous conjugation. A short straight
+toral geodesic based at a fixed triple is normal to the
+conjugacy orbit, since each velocity commutes with its
+component. The same normal tube and arclength argument
+therefore gives the distance assertion in the unscaled
+product metric. Here $\W$ denotes the Weyl group.
+
+For each small fixed $\eps>0$ choose a smooth conjugation
+invariant real function $f$ on $G^3$, constant near each
+$\tau\in\Gamma$ with value within $\eps$ of $s(\tau)$,
+and satisfying
+\[
+               |\nabla f|^2/2\le(1-\eta)W_\infty
+          \quad\text{on commuting triples}
+\]
+for some $\eta>0$. The proof of \cite[Lemma 3.1]{walk}
+applies to this fixed compact space. Extend
+the weight continuously and invariantly and add $M$ times
+the distance to the commuting set. The resulting distances
+between centers increase to the constrained distances.
+The compactness proof there uses disjoint neighborhoods
+of the finitely many zeros and short connecting arcs in
+the constraint set at each zero. Here those arcs are
+simultaneous contractions of commuting small logarithms
+after central translation. Flatten the distance function
+near the finitely many central values, decrease it by a
+small factor and smooth by convolution and averaging.
+This gives the indicated strict margin away from its
+constant neighborhoods.
+
+Use $\phi$ from \eqref{eq:grad}, translating the argument
+by $T_{u^{-1}}$ to start at label $u$. Choose the windows
+so small that all these functions are constant on each
+$O_\tau$. Put $A_\phi=e^{-\phi/h}Ae^{\phi/h}$. By
+Proposition~\ref{prop:one}, commutation of the gauge
+projection with the weights, and \eqref{eq:norm},
+\[
+        \norm{A_\phi}\le e^{o(1/L)},\qquad
+        \norm{Q_0 A_\phi}\le e^{-c_\delta/L}.
+\]
+The latter uses $m_0>0$ on the complement as in
+Section~\ref{sec:windows}. We also have
+$\norm{A_\phi}_{\HS}\le e^{CV\log(1/h)}=e^{o(1/h)}$
+by the Gaussian one-step bound, absorbing the tilt into
+half the temporal damping before projecting. These
+estimates also hold with no tilt.
+
+\subsection{Counting excursions}
+
+Let $B_2=A^2$. For $\ell$ steps of $B_2$ from $O_u$ to
+$O_v$, $u\ne v$, requiring all intermediate observations
+in the complement, the trace norm is at most
+\[
+              \exp[-(s(u^{-1}v)-2\eps-o(1))/h] .
+\]
+Indeed after conjugation with the indicated weight the
+single step has trace norm at most
+$\norm{A_\phi}_{\HS}^2$, and
+$\norm{Q_0 A_\phi^2 Q_0}\le e^{-c'_\delta/L}$.
+Thus every such conjugated excursion has trace norm
+$e^{o(1/h)}$ or less uniformly in its length. Undo the
+weight using its constant endpoint values.
+
+For $\sigma\ne1$ paths never observed in the windows
+contribute at most
+$\exp[o(1/h)-c_\delta(n-1)/L]$, negligible on the
+logarithmic scale since $n\ge h^{-2}$. Rotate the other
+paths at a visit, translating the wrapped part by
+$T_\sigma$, at a cost of at most a factor $n$. Count
+$k\ge1$ label changes, ignoring intervening observations
+in the complement. There are at most $b^{k+1}(n+1)^{2k}$
+choices of labels and change intervals. Drop restrictions
+between changes by positivity of the kernel. The resulting
+intervening blocks are powers of $B_2$ with endpoint cuts,
+of norm at most one. Bound the twisted trace by the product
+of the excursion trace norms as in \cite[Section 4]{walk}.
+
+
+Their costs sum to at least $\max(s(\sigma),ks_0)$
+where $s_0=\min_{\tau\ne1}s(\tau)>0$ if $b>1$.
+As $h\log n\to0$, the bound after counting is at most
+$\sum_{k\ge1}\exp[-(\max(s(\sigma),ks_0)-3k\eps)/h]$
+for large indices. Bound the tail geometrically and take
+$\eps\downarrow0$ after the joint limit. This proves
+$\liminf -h\log H_\sigma\ge s(\sigma)$.
+
+For the opposite inequality split $A^{2n}$ after the $q$
+steps of Lemma~\ref{lem:move}, restricting the starting
+field to $U_1$ and the intermediate field to $U_\sigma$.
+Here $q<2n$ eventually. After taking out the minorization
+the remaining integral is
+\[
+ \langle {\bf1}_{U_\sigma}, A^{2n-q}{\bf1}_{U_\sigma}\rangle
+       \ge \left(\int_{U_\sigma}\psi\right)^2
+       \ge e^{-o(1/h)}
+\]
+by positivity as an operator, \eqref{eq:mass} and the
+supremum bound on $\psi$. This gives the other direction.
+For $\sigma=1$, $1\le H_1\le\Tr(A^2)\le e^{o(1/h)}$.
+This proves \eqref{eq:twisted}.
+
+\subsection{Fourier inversion}
+
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+The spectral contribution beyond one state per character
+is bounded by
+$\Tr(A^2)e^{-(2n-2)\min_\chi E_{\chi,2}}=O(e^{-c/h^2})$.
+Consequently
+\[
+ p_\sigma=b^{-1}\sum_\chi\overline{\chi(\sigma)}
+                     e^{-2nE_{\chi,1}}
+        = H_\sigma/b+O(e^{-c/h^2})
+\]
+is positive eventually, symmetric under inversion and of
+logarithmic cost $s(\sigma)$. It sums to one, so
+\[
+     1-e^{-2nE_{\chi,1}}
+             =\sum_\sigma p_\sigma(1-\operatorname{Re}\chi(\sigma)).
+\]
+The right side has cost $\min_{\chi(\sigma)\ne1}s(\sigma)$
+for nontrivial $\chi$. Since $h\log n\to0$ the first
+assertion follows. In the simple case with $b>1$ use
+\eqref{eq:strict} and the absolutely convergent convolution
+logarithm in \cite[Section 5]{walk}. Explicitly, with
+$u_\sigma=p_\sigma/p_1$ off identity and $u_1=0$,
+\[
+     2n r_\sigma=\sum_{j\ge1}
+        (-1)^{j+1}(u^{*j})_\sigma/j
+       = u_\sigma(1+O(e^{-c_\sigma/h}))\quad(\sigma\ne1).
+\]
+For any fixed number of factors exceeding one, all
+products with that displacement have strictly higher cost.
+For arbitrarily many factors use the geometric bound from
+$\norm u_{\ell^1}\le e^{-s_0/(2h)}$. This proves the claim.
+\end{proof}
+
+\paragraph{Checks and limitation.}
+The companion code in \path{checks/jointflux} tests finite
+Gaussian determinants and means, shifted quadratic forms
+and local geometric identities. It cannot verify the
+uniform limit. The scale restriction in \eqref{eq:regime}
+enters both the one-step comparison and the transport cost,
+including the factor $\sqrt h V$ in the endpoint joins.
+The argument does not give estimates in the physical
+large-distance regime needed for a continuum mass gap.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{instanton} \emph{An electric flux tunnelling
+exponent on a fixed Wilson lattice}, companion draft,
+\path{papers/instanton.pdf}.
+\bibitem{walk} \emph{Electric flux energies and a random
+walk on the center}, companion draft, \path{papers/walk.pdf}.
+\end{thebibliography}
+\end{document}

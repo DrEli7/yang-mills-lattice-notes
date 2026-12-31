@@ -118,6 +118,19 @@ For the defining representation of $\mathrm{SU}(2)$ on a fixed cube the proposed
 
 The limit of **twice** the single-axis action as the cube grows in a second limit lies between $12.4637245548$ and $12.4637245549$ in the proposed calculation. See [Section 7](papers/instanton.pdf) for normalization, earlier small-volume work and the explicit error budget. This number describes tunnelling between global flux sectors. It gives no continuum mass in physical units.
 
+### A joint limit with a growing spatial lattice
+
+The [growing-cube argument](papers/jointflux.pdf) allows $L\to\infty$ with $\beta/L^{12}\to\infty$. Under this restriction the exponential scale of the lowest electric energies and the center-walk ratios above survive. The limiting scalar weight is
+
+$$
+D_\infty(q)=\frac{1}{\pi^2}\sum_{m\in\mathbb Z^3\setminus\{0\}}
+\frac{1-\cos(m\cdot q)}{|m|^4}.
+$$
+
+The key estimates to review are the comparison with flat fields in Section 2, the average over localization centers in Section 3, and the varying Gaussian determinant in Section 4. The result does not extend the quartic error estimate to growing cubes. Nor does it apply at $\beta$ of order $\log L$.
+
+On the separate [three-period route](papers/localcurve.pdf), the time second difference of the log partition function per spatial site reaches order $n^{-5}$ with a positive leading coefficient for $M=4n^2$, $\beta=n^{20}$. Thus a strict improvement over this rate must use information on the choice of coupling. Section 2 gives a finite noise interval for estimating this difference through predictions of one link at a time.
+
 ### Counting states and controlling thermal traces
 
 The [fixed-torus counting law](papers/torons.pdf) asks how many energies lie below a fixed positive threshold in lattice units as $\beta\to\infty$. For a compact connected semisimple group of dimension $d$ the proposed scale is $\beta^{d/2}(\log\beta)^s$, where $s$ counts the simple Lie algebra factors of type $\mathfrak{su}(2)$. A [momentum refinement](papers/momentum.pdf) also determines the limiting edge at fixed spatial momentum and electric character. Both calculations keep the number of lattice sites fixed.
@@ -134,6 +147,8 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [Electric flux splitting in a joint limit on growing Wilson cubes](papers/jointflux.pdf) | If $L\to\infty$ and $\beta/L^{12}\to\infty$, twisted traces retain a path cost on three copies of the maximal torus. This gives a joint limit of the first electric energies, still far from logarithmic tuning. | [TeX](notes/jointflux.tex) · [checks](checks/jointflux) |
+| [Local curvature of the Wilson log trace from one-link predictions](papers/localcurve.pdf) | A three-period second difference is comparable to a sum of squared conditional prediction differences over a fixed noise interval. A Wilson sequence realizes the inverse fifth power with coefficient $48\pi^2\dim G/45$. | [TeX](notes/localcurve.tex) · [checks](checks/localcurve) |
 | [An electric flux tunnelling exponent on a fixed Wilson lattice](papers/instanton.pdf) | A path integral on the group gives the log rate of each lowest nontrivial electric energy. For defining $\mathrm{SU}(N)$ the distance reduces to a scalar integral. The subsequent large-cube coefficient has an integer interval check. | [TeX](notes/instanton.tex) · [checks](checks/instanton) |
 | [Electric flux energies and a random walk on the center](papers/walk.pdf) | The lowest band for a simple Lie algebra has positive jump rates at weak coupling. A twisted trace gives their exponents, including the terms that cancel in leading energy ratios. | [TeX](notes/walk.tex) · [checks](checks/walk) |
 | [Wilson levels and a uniform thermal approximation for semisimple groups on a fixed lattice](papers/semisimple.pdf) | Comparison to an invariant quartic oscillator with a quadratic error, pairing of corresponding levels across sectors, shrinking thresholds and a thermal estimate uniform in the time exponent. | [TeX](notes/semisimple.tex) · [checks](checks/semisimple) |
