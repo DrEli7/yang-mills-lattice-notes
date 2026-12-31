@@ -63,6 +63,8 @@ CHECKS = {
     "products": ("check_padding.py", "check_geometry.py", "check_reflection.py"),
     "cuts": ("check_kernel.py",),
     "fraction": ("check_fraction.py",),
+    "affiliation": ("check_affiliation.py",),
+    "ordered": ("check_ordered.py",),
     "pointlimit": ("check_pointlimit.py",),
     "pointcone": ("check_pointcone.py",),
     "visible": ("check_visible.py",),

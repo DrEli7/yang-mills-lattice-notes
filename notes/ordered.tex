@@ -1,0 +1,639 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Lgen}{\mathcal L}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ex}[1]{\langle #1\rangle}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Thermal pressure forced by a visible\\energy interval}{Thermal pressure and local energy}
+\begin{abstract}
+An interval of positive energies detected by local fields
+forces a lower bound on a difference of log thermal traces.
+The bound is proportional to the full spatial volume at fixed
+inverse temperature. Its exponential rate can be taken as
+the mean energy transferred by the selected operators. We use
+a dissipative evolution as a trial state in the Gibbs variational
+inequality. The initial state supplies a contribution that
+controls the reverse transitions up to the original period.
+For the four-dimensional Wilson problem this gives a conditional
+gap criterion using only a thermal pressure in the order of
+the field limits. No separate estimate on a long cylinder or
+a vacuum level count is required. Proving the requisite pressure
+upper bound remains open.
+\end{abstract}
+
+\section{A test with ordinary partition functions}
+
+Use the isotropic Wilson lattices of \cite{pointlimit} with
+physical period $R$, mesh $a$, and $M=R/a\in4\mathbb N$.
+Write $Z(j,M^3)$ for the periodic partition function with
+$j$ time steps and three spatial sides of $M$ steps. All
+lengths are expressed in fixed units. Use the same action,
+link normalization and coupling $\beta(a,R)$ in every
+comparison at $(a,R)$. Set $l_t=2\lfloor t/(2a)\rfloor$.
+Define for $0<t<R$, on sufficiently fine meshes,
+\begin{align}
+ P_{a,R}(t)
+   &=\frac1{R^3}\left(\log Z(l_t,M^3)
+          -\frac{l_t}{M}\log Z(M,M^3)\right),\label{eq:P}\\
+ \Pi(t)&=\liminf_{R\to\infty}\ \liminf_{a\downarrow0}P_{a,R}(t).
+                                                            \label{eq:Pi}
+\end{align}
+Here pressure means a log partition function per spatial volume,
+without division by the Euclidean time. Both lower limits are
+along the selection used to construct the fields. There is no
+assumed limit of fixed rectangular shapes.
+
+\begin{theorem}\label{th:main}
+Assume the point-field and reconstruction hypotheses in
+Section~\ref{sec:assumptions}. If $E>0$ belongs to the spectrum
+of a reconstructed Hamiltonian $H_\sigma$ in any one phase,
+then for each $\epsilon>0$ there exists $c_\epsilon>0$ such that
+\begin{equation}\label{eq:main}
+       \Pi(t)\ \ge\ c_\epsilon e^{-t(E+\epsilon)}
+                     \qquad\text{for every }t>0.
+\end{equation}
+Consequently, with $-\log0=+\infty$, the condition
+\begin{equation}\label{eq:rate}
+        \limsup_{t\to\infty}\frac{-\log\Pi(t)}t\ge\mu>0
+\end{equation}
+implies $\spec H_\sigma\subset\{0\}\cup[\mu,\infty)$ in
+every phase.
+\end{theorem}
+
+Neither the verification of the continuum hypotheses nor a
+bound of the form \eqref{eq:rate} for Yang--Mills theory follows
+from this theorem. A factor in $t$ with subexponential growth,
+including a change to ordinary thermodynamic pressure by division
+by $t$, has no effect on the rate.
+
+\subsection{More precise trace statement}
+
+Let $T_M$ be the ordinary positive transfer divided by its
+largest eigenvalue, $Y_M(j)=\log\Tr T_M^j$ and
+$\Delta_M(j)=Y_M(j)-Y_M(M)$. For $1\le j\le M$ the transfer
+identity gives
+\begin{align}
+ \log Z(j,M^3)-\frac jM\log Z(M,M^3)
+    &=Y_M(j)-\frac jM Y_M(M) \notag\\
+    &=\Delta_M(j)+(1-j/M)Y_M(M).\label{eq:ratio}
+\end{align}
+This expression dominates both $\Delta_M(j)$ and
+$(1-j/M)Y_M(j)$ by monotonicity and the unit top eigenvalue.
+
+\begin{theorem}\label{th:finite}
+Impose the same field hypotheses, and on the selected mesh
+tails assume for each fixed $R$ that
+\begin{equation}\label{eq:short}
+ \sup_a\left(Y_M(M/4)-\tfrac14Y_M(M)\right)<\infty.
+\end{equation}
+The bound may grow arbitrarily with $R$. If an open interval
+$I\subset(0,\infty)$ meets a phase spectrum, there are
+$0<d<b$ with $[d,b]\subset I$, and $c>0$, such that for all
+large selected $R$ and $0<t\le R$,
+\begin{equation}\label{eq:full}
+ \liminf_{a\downarrow0}\frac{\Delta_M(l_t)}{R^3}
+              \ \ge\ c\, e^{-tb}\min\{1,R-t\}.
+\end{equation}
+The bound also holds for integers $j$ with $aj\to t$ at
+each fixed $R$ and $1\le j\le M$.
+\end{theorem}
+
+In particular, at $t=c_0\log R$ any such energy $E$ forces
+growth exponent at least $3-c_0 E$ for the log trace difference.
+Compared with \cite{coding}, there is no polynomial growth
+assumption on $Y_M(M)$ in \eqref{eq:short}. The proof below uses
+sites at fixed separation, and the energy cutoff is removed
+at each fixed $R$.
+
+\section{A variational bound for positive transfers}\label{sec:trial}
+
+Let $H\ge0$ have $Z_H(R/4)=\Tr e^{-RH/4}<\infty$.
+Put $\rho=e^{-RH}/Z_H(R)$ and $Y_H(s)=\log Z_H(s)$, allowing
+$+\infty$ at shorter times. Use $n$ bounded operators $C_i$
+whose energy matrix entries vanish unless
+$d\le E_{\rm out}-E_{\rm in}\le b$, with $0<d<b<\infty$.
+Assume $[H,C_i]$ bounded on the energy core. Set
+\begin{align*}
+ V_i&=C_i^* C_i,\qquad W_i=C_i C_i^*,\\
+ J_i&=\tfrac12\left(C_i^*[H,C_i]+[C_i^*,H]C_i\right),\\
+ V&=\sum_i V_i,\qquad W=\sum_i W_i,\qquad J=\sum_i J_i .
+\end{align*}
+Use $\ex X=\Tr\rho X$ and suppose $\ex V>0$. Define
+\[
+ v=\frac{\ex V}n,\qquad m=\frac{\ex J}{\ex V},\qquad
+ S_0=\max_i\sum_j\norm{[C_i^*,C_j]} .
+\]
+Then $d\le m\le b$ by summing squared entries of $C_i$
+against the \emph{initial} energy weights. An arbitrary coherent
+state need not have this property.
+
+For bounded $X$ write
+\[
+ \Lgen^*X=\frac12\sum_j
+          \big(C_j^*[X,C_j]+[C_j^*,X]C_j\big),\qquad
+ B_X=n^{-1}\norm{\Lgen^*X}.
+\]
+Take positive constants
+\[
+       k\ge S_0/d,\qquad
+       B\ge B_V+B_W+B_J/(\mathrm e d),
+\]
+where $\mathrm e$ is Euler's number.
+
+\begin{theorem}\label{th:var}
+For $0<t\le R$,
+\begin{equation}\label{eq:var}
+ Y_H(t)-Y_H(R)
+   \ \ge\ \frac{n v}2 e^{-tm}
+        \min\left\{\frac vB,\frac{R-t}k\right\}.
+\end{equation}
+\end{theorem}
+
+All constants here refer to uncompressed operators. In
+particular $B$ can stay bounded when $n$ grows. For $X=V,W,J$
+it suffices that $\sup_j\norm{C_j}$ and
+$\max_i\sum_j\norm{[X_i,C_j]}$ stay bounded. This follows
+directly by summing the formula for $\Lgen^*$.
+
+\subsection{An energy estimate for the reverse transitions}
+
+We use the energy-lowering argument underlying the detector
+estimates of Buchholz \cite{buch}. We include a form bound so
+that the role of the lowest allowed transfer is explicit.
+
+\begin{lemma}\label{lem:lowering}
+One has $W\le (S_0/d) H$ as quadratic forms on
+$\operatorname{Dom} H^{1/2}$.
+\end{lemma}
+\begin{proof}
+Write $A_i=C_i^*$, $Du=(A_i u)_{i=1}^n$, so $D^*D=W$.
+A hat denotes diagonal amplification to $n$ copies.
+For $\xi=(\xi_i)$,
+\[
+ \ex{\xi,DD^*\xi}
+  =\sum_{i,j}\ex{\xi_i,[A_i,A_j^*]\xi_j}
+         +\sum_{i,j}\ex{A_j\xi_i,A_i\xi_j}
+  \le S_0\norm{\xi}^2+\ex{\xi,\widehat W\xi}.
+\]
+Here the first sum uses the symmetric matrix of commutator
+norms and the second uses Cauchy--Schwarz over the ordered pairs.
+
+Let $P_u=\mathbf1_{[0,u]}(H)$, with zero projection for $u<0$.
+Prove the claim first on $P_u$ by induction in steps of $d$.
+It holds for $u<d$ since $D P_u=0$. Suppose it holds on
+$P_{u-d}$. Put $Q=\widehat P_{u-d}$, $G=\widehat H+d$ and
+$k_0=S_0/d$. The energy drop gives $D P_u=Q D P_u$. Hence
+\[
+ D P_u D^*\le Q DD^*Q\le k_0 QGQ,\qquad
+               \norm{X}^2\le k_0,\quad X=G^{-1/2}D P_u .
+\]
+Every nonzero entry of $X$ has output $G$-energy no larger
+than its input $H$-energy. Thus
+$\mathbf1_{(z,\infty)}(G)X
+ =\mathbf1_{(z,\infty)}(G)X\mathbf1_{(z,\infty)}(H)$.
+For $\psi\in P_u\mathcal H$ integrate the squared norms to get
+\[
+ \norm{D\psi}^2
+   =\int_0^\infty\norm{\mathbf1_{(z,\infty)}(G)X\psi}^2\,\dd z
+   \le k_0\int_0^\infty
+         \norm{\mathbf1_{(z,\infty)}(H)\psi}^2\,\dd z
+   =k_0\ex{\psi,H\psi}.
+\]
+This closes the induction. Spectral truncation gives the form
+claim on the stated domain.
+\end{proof}
+
+\subsection{Entropy and a tangent inequality}
+
+Use an auxiliary evolution in a parameter $s$. It is a family
+of trial density matrices, unrelated to the physical time.
+First take a finite-dimensional energy space. Let
+\[
+ \dot\rho_s=\Lgen\rho_s=
+    \sum_i C_i\rho_s C_i^*-\tfrac12(V\rho_s+\rho_s V),
+        \qquad \rho_0=\rho .
+\]
+It preserves the trace by cyclicity. Iterating the variation of
+constants formula with free map
+$X\mapsto e^{-sV/2}X e^{-sV/2}$ gives a convergent series of
+positive terms starting at $e^{-sV/2}\rho e^{-sV/2}>0$.
+In particular $\rho_s$ is invertible for finite $s$.
+Denote the von Neumann entropy by $\mathcal S$ and write
+$\ex{X}_s=\Tr\rho_s X$.
+
+In the eigenbasis of $\rho_s$, with eigenvalues $q_r>0$,
+the derivative $-\Tr\dot\rho_s\log\rho_s$ is
+\begin{align}
+ \frac{\dd}{\dd s}\mathcal S(\rho_s)
+   &=\sum_{i,r,l}q_l|(C_i)_{rl}|^2\log(q_l/q_r)\notag\\
+   &\ge \gamma\ex{V}_s-e^{\gamma-1}\ex{W}_s
+                    \qquad(\gamma\in\R).                  \label{eq:tangent}
+\end{align}
+This is the scalar inequality $x\log(x/y)\ge\gamma x-e^{\gamma-1}y$
+applied to $x=q_l,y=q_r$. Optimization gives
+$\ex V_s\log(\ex V_s/\ex W_s)$ when both expectations are
+positive. We keep a fixed tangent over the trial interval.
+For background on entropy change in quantum dynamics see
+\cite{das}. The finite matrix calculation here is sufficient.
+
+The energy derivative is $\ex{J}_s$ by the formula for the
+adjoint generator. Apply nonnegativity of relative entropy
+from the Gibbs state at $t$ to $\rho_\tau$ and use the exact
+entropy of $\rho_0$. This gives
+\begin{align}
+ Y_H(t)-Y_H(R)
+  \ &\ge\ (R-t)\ex H
+         +\mathcal S(\rho_\tau)-\mathcal S(\rho)
+         -t(\ex H_\tau-\ex H)\notag\\
+  \ &\ge\ (R-t)\ex H+
+       \int_0^\tau\!
+        \left(\gamma\ex V_s-e^{\gamma-1}\ex W_s-t\ex J_s\right)
+                             \dd s .                       \label{eq:trial}
+\end{align}
+In finite dimension the relative entropy inequality also follows
+by expressing both logarithms in their eigenbases and applying
+the scalar log-sum inequality with the squared overlaps.
+
+\subsection{Removing the cutoff first}
+
+For the general case, compress each $C_i$ to $P_L\mathcal H$
+with $P_L=\mathbf1_{[0,L]}(H)$. Form all products and the
+evolution there for \eqref{eq:trial}. Extend matrices by zero
+on the complement. As $L\to\infty$, the compressed operators
+and their adjoints converge strongly with bounded norms. This
+holds also for $[H,C_i]$ because the projections commute with
+$H$, and for the resulting $V,W,J$ by multiplication.
+
+At fixed $R,n$, left and right multiplication by these
+operators converge on the trace class in trace norm, first on
+rank-one inputs and then by density. The generators on trace
+class are uniformly bounded in $L$ at these fixed parameters.
+The compressed Gibbs states converge in trace norm to $\rho$.
+It follows from the exponential series that the compressed
+trial states converge in trace norm uniformly on each bounded
+$s$-interval to $e^{s\Lgen}\rho$. All integrands in
+\eqref{eq:trial} therefore converge with a common bound.
+The initial mean energy converges by the trace at $R/4$.
+The partition sums converge monotonically, possibly to infinity
+at $t$. This gives the integral lower bound on the last line
+of \eqref{eq:trial} for the full operators. No convergence of
+the trial entropies is needed. We never use bounds on the
+norms of the compressed
+cross commutators uniform in $n$. Such bounds can fail at the
+top edge of the compression.
+
+\subsection{Choice of the trial time}
+
+\begin{proof}[Proof of Theorem~\ref{th:var}]
+Set $\gamma=1+tm$. For $X=V,W,J$ one has
+$|\ex X_s-\ex X|\le n B_X s$ by duality. Since
+$\ex J=m\ex V$, the integrand in \eqref{eq:trial} is at least
+\begin{align*}
+ nv-e^{tm}\ex W
+   -ns\big((1+tm) B_V+e^{tm} B_W+t B_J\big)
+   &\ge nv-e^{tm}\ex W-ns e^{tm} B .
+\end{align*}
+We used $(1+x)e^{-x}\le1$ for $x\ge0$ and
+$t e^{-tm}\le1/(\mathrm e d)$. In particular we used
+$m$ only at the initial state. By Lemma~\ref{lem:lowering},
+\[
+ Y_H(t)-Y_H(R)
+ \ge n\tau v-\tfrac12 n\tau^2 e^{tm} B
+             +(R-t-\tau e^{tm}k)\ex H .
+\]
+Take $\tau=e^{-tm}\min\{v/B,(R-t)/k\}$. The last term is
+nonnegative and the first two terms are at least $n\tau v/2$.
+\end{proof}
+
+The extra term $(R-t)\ex H$ absorbs reverse transitions even
+when $t$ approaches $R$. For $n$ independent two-level systems
+of spacing $m$ with one raising operator per site the exact
+difference is
+\[
+       n\log\frac{1+e^{-tm}}{1+e^{-Rm}}.
+\]
+This illustrates all three factors in \eqref{eq:var}, including
+the crossover to linear behavior in $R-t$.
+
+\section{From local fields to bounded positive transfers}
+\label{sec:assumptions}
+
+We specify the inputs for Theorems~\ref{th:main}
+and~\ref{th:finite}. All selections must preserve the indicated
+field limits.
+
+\begin{enumerate}
+\item Use the shrinking gauge-invariant point insertions, actual
+reflection action on labels and oriented links, signed coordinate
+permutations, cell hierarchy, replica estimates and diagonal
+geometry of \cite[Section 1]{pointlimit} and
+\cite[Section 1]{pointcone}. Include the finite lists and
+reflected conjugates needed below. For each such family there is
+a common tail of periods on which the fixed hierarchy scales are
+available as stated there. The mesh thresholds may depend on
+the scale and period. We handle the short trace requirement
+\eqref{eq:short} separately.
+\item Use the separated Euclidean point limits and reconstruction
+hypotheses in \cite[Section 2]{visible}. These include continuity
+of the spectral readings on the phase space, full support of the
+phase measure and density of the separated positive-time word
+vectors. The admissible point configurations include reflected
+pairs sharing spatial coordinates. At each fixed period, retain
+the required finite spatial translates simultaneously on further
+transfer subsequences. Translates of a pattern use literal common
+translations of the microscopic representatives.
+\end{enumerate}
+The cited notes discuss the relation of these inputs to the
+archived informal construction \cite{oa}. The present argument
+does not verify that construction as a whole.
+
+\subsection{Truncation in time}
+
+Suppose \eqref{eq:short} holds. Fix a compact interval
+$[d,b]\subset I$ whose interior meets a phase spectrum. First
+choose $\chi$ and a detecting word in the phase spaces as in
+\cite[Section 4]{visible}. This determines the finite spatial
+pattern before the transfer selections. At each selected $R$
+include its full finite grid of translates described below. Take the
+transfer limit of \cite{pointlimit}. Its Hamiltonian $H=H_R$
+has $Z_H(R/4)<\infty$. Use $\rho=e^{-RH}/Z_H(R)$, and
+$\D=\bigcap_p\operatorname{Dom}(1+H)^p$. Denote by
+$f(\ad H)$ the multiplier on matrix entries by
+$f(E_{\rm out}-E_{\rm in})$. For smooth compactly supported
+$f$ it acts on a bounded operator $T$ by
+\[
+   f(\ad H)T=\int_{\R}\check f(u)T(u)\,\dd u,\qquad
+   T(u)=e^{\ii uH}T e^{-\ii uH},\quad
+   f(\omega)=\int_{\R}\check f(u)e^{\ii u\omega}\,\dd u .
+\]
+This integral can be read on Hilbert space vectors. For form
+insertions use the matrix prescription of \cite{pointlimit}.
+
+Write $A_{j,i}$ for the pattern of point insertions, with $i$
+indexing its translates. By \cite[Theorem 1.1]{visible}, there
+are smooth compact frequency filters $f_j$ such that, with
+$\supp\chi\subset(d,b)$,
+\begin{equation}\label{eq:signal}
+ \norm{\big(\chi(\ad H)F_i^{\,0}\big)\rho^{1/2}}_2\ge h>0,\qquad
+ F_i^{\,0}=\prod_j\big(f_j(\ad H)A_{j,i}\big).
+\end{equation}
+The adjoint labels and product order are included in this
+notation. The constants hold for all large selected $R$ and
+all the translates used at that $R$.
+
+Multiply each time kernel $\check f_j$ by $\zeta(u/T)$, with
+$\zeta\in C_c^\infty(\R)$ equal to one near zero. Call the
+new word $F_i$. These kernels converge in Schwartz topology as
+$T\to\infty$. By the moment estimates of
+\cite[Section 4]{pointlimit},
+\[
+  \sup_{R,i}\norm{(F_i-F_i^{\,0})\rho^{1/2}}_2\longrightarrow0 .
+\]
+Indeed expand the difference by telescoping and square each
+term. The moment bound is controlled by finitely many Schwartz
+seminorms in each factor, as seen by summing the unit-frequency
+pieces there. The factor with the kernel difference tends to
+zero. The total multiplier $\chi$ has norm at most
+$\norm{\chi}_\infty$ on the weighted Hilbert--Schmidt space,
+by the entrywise formula. Choose one $T$ so that
+\eqref{eq:signal} for $F_i$ retains at least $3h/4$.
+At this fixed choice the same moment bounds give
+\begin{equation}\label{eq:four}
+            \sup_{R,i}\norm{F_i^+F_i\rho^{1/2}}_2<\infty .
+\end{equation}
+Here $+$ denotes the formal adjoint on $\D$. The smears
+and these adjoints act continuously on $\D$ by
+\cite[Section 4]{pointlimit}. Products on the energy basis
+give the stated moments by truncation on that domain.
+
+\subsection{Commutation and the last energy filter}
+
+Let $D_{ij}$ be the maximum of the three circular coordinate
+distances between the pattern centers. Use a coordinate attaining
+this maximum. There exist fixed $c_1>0$ and $c_2<\infty$ such
+that on $\D$ the words $F_i(u),F_j(v)$, also with either or both
+replaced by their formal adjoints, commute for
+\begin{equation}\label{eq:cone}
+                  |u-v|<c_1 D_{ij}-c_2 .
+\end{equation}
+Indeed the time kernels now have compact support. Account for
+their full widths and the spatial diameter of the pattern in
+$c_2$. For every constituent pair the time differences lie
+strictly in the open cone of \cite[Theorem 1.1]{pointcone}.
+On each finite pair of external energy blocks, integrate that
+distributional identity in the relative time and conjugate by
+the common time shift. The resulting double smear is the
+operator product on those blocks. First truncate the intermediate spectral sum. On the
+distribution side use the change of variables and distribution
+bound in \cite[Sections 4--5]{pointcone}. On the operator side
+the intermediate cutoff converges by the rapid shell tails in
+\cite[Section 4]{pointlimit}. The time tests used here have
+compact time support and need not have compact frequency support. By continuity of the smears
+on $\D$ and density of bounded-energy vectors in that topology,
+the pair commutes there. Reorder the finite products on the
+invariant domain to obtain \eqref{eq:cone}.
+
+Each strict inequality in \eqref{eq:cone} leaves an open
+interval for an additional time shift. Hence the two closed
+words generate commuting von Neumann algebras by
+\cite[Theorem 1.1]{aff}. Put
+\[
+ Z_i=\overline F_i
+       (1+\delta^2(\overline F_i)^*\overline F_i)^{-1},
+           \qquad C_i=\chi(\ad H)Z_i .
+\]
+The bound $\norm{Z_i}\le 1/(2\delta)$ is independent of $R$.
+Closure and polar calculus are covariant under unitary
+conjugation, so the $Z_i(u)$ commute with $Z_j(v)$ and their
+adjoints in \eqref{eq:cone}. By \eqref{eq:four} and the thermal
+approximation in \cite{aff} one can fix $\delta>0$ so that
+\[
+                   \norm{C_i\rho^{1/2}}_2\ge h/2 .
+\]
+In particular $v\ge h^2/4$ in Theorem~\ref{th:var}.
+
+The $C_i$ have positive transfer band $[d,b]$. Their norms
+and those of $[H,C_i]$ are uniformly bounded by the $L^1$
+norms of the inverse kernels of $\chi$ and $\omega\chi(\omega)$
+times $1/(2\delta)$. For $U_i$ equal to either of these two
+operators or their adjoints, and $U'_j$ chosen independently
+from the corresponding list, one has
+\begin{equation}\label{eq:row}
+          \norm{[U_i,U'_j]}\le C_N(1+D_{ij})^{-N}
+                      \qquad(N\ge0).
+\end{equation}
+Indeed the double integral vanishes inside \eqref{eq:cone}.
+Outside it, at least one time is in a Schwartz tail for large
+$D_{ij}$. The integrand before multiplication by the kernels is
+bounded by $2(2\delta)^{-2}$. This estimate has no energy or
+volume factor.
+
+Use a periodic grid of translates with fixed positive lower
+spacing and $n\ge c_3 R^3$. For example take
+$\lfloor R/L_0\rfloor$ equally spaced positions per coordinate
+for fixed $L_0>0$, rounding the common translations at each
+mesh. Include the entire finite grid at that $R$ in the transfer
+selection. A shell of width one at distance $l$ contains at
+most $C(1+l)^2$ sites. Thus \eqref{eq:row} with $N>3$ gives
+uniform row sums, including the diagonal by boundedness.
+The product rule gives the same property for
+$[V_i,C_j],[W_i,C_j],[J_i,C_j]$. We may take $B,k$ in
+Theorem~\ref{th:var} independent of $R$. It follows that
+\begin{equation}\label{eq:transfer}
+     Y_H(t)-Y_H(R)\ge c_4 R^3 e^{-tb}\min\{1,R-t\}
+                     \qquad(0<t\le R)
+\end{equation}
+along these transfer limits.
+
+\section{The order of the limits}
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+At each fixed $R$, \eqref{eq:short} bounds $Y_M(M/4)$ on the
+mesh tail, since $Y_M(M)\le Y_M(M/4)$. As in
+\cite{pointlimit}, pass to a subsequence on which all ordered
+physical transfer energies converge in $[0,\infty]$. Retain
+the finite limits. Fatou's lemma gives
+\[
+            Y_H(t)\le \liminf_a Y_M(j)
+                      \qquad (aj\longrightarrow t>0)
+\]
+on that subsequence. At $R$ there is convergence, since the
+ordered $R$-weights are bounded by a constant depending on $R$
+times the inverse fourth power of their index. Thus the
+lower bound for the trace difference transfers to this
+subsequence, including the case of infinite short-time trace.
+
+For clarity, fix $[d,b]\subset I$ before taking subsequences,
+with a phase spectral point in its interior. If the claimed
+uniform lower bound failed, there would be $R_l\to\infty$,
+times $0<t_l<R_l$ and mesh subsequences at these $R_l$
+with limiting ratios
+\[
+       \frac{\Delta_M(j)}
+            {R_l^3 e^{-t_l b}\min\{1,R_l-t_l\}}
+\]
+tending to zero as $l\to\infty$. Here $aj\to t_l$ at
+fixed $R_l$. Take the further transfer selections on this
+family. The field limits are preserved. The visibility,
+time truncation, regularization and grid construction then
+give one $c_4>0$ in \eqref{eq:transfer} along this family.
+The trace passage just proved contradicts the ratios. At
+$t=R$ the assertion is monotonicity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take $I$ containing $E$ with closure in $(0,E+\epsilon)$.
+Suppose \eqref{eq:main} fails. Choose $t_l>0$ with
+$e^{t_l(E+\epsilon)}\Pi(t_l)\to0$. By the successive lower
+limits choose strictly increasing $R_l>4t_l+1$ and, for each
+$l$, a mesh subsequence on which
+\[
+           P_{a,R_l}(t_l)\le \eta_l e^{-t_l(E+\epsilon)},
+                    \qquad \eta_l\downarrow0 .
+\]
+The periods can be taken arbitrarily large after $t_l$ is
+fixed. At $R_l$, $l_{t_l}\le M/4$. By \eqref{eq:ratio},
+\[
+       Y_M(M/4)\le Y_M(l_{t_l})
+               \le \tfrac43 R_l^3 P_{a,R_l}(t_l).
+\]
+Thus the short trace condition holds on these very selections,
+which retain the original field limits. Apply
+Theorem~\ref{th:finite} and \eqref{eq:ratio} to obtain
+$\eta_l e^{-t_l(E+\epsilon)}\ge c e^{-t_l b}$ for large
+$l$, impossible since
+$\eta_l\ge c e^{t_l(E+\epsilon-b)}\ge c$. This proves
+\eqref{eq:main}. Taking the upper limit of its negative log
+rate and then letting $\epsilon$ tend to zero gives the
+spectral implication.
+\end{proof}
+
+\subsection{Other pressure readings}
+
+For fixed $t$ one can use two shorter boxes with a common
+spatial cube. If $l_t<j\le M$ then
+\[
+ (1-l_t/j)Y_M(l_t)\le
+ \log Z(l_t,M^3)-\frac{l_t}j\log Z(j,M^3)
+ \le Y_M(l_t).
+\]
+By \eqref{eq:ratio}, choosing $j=2l_t$ after fixing $t$ and
+taking $R>2t$ gives the same exponential rate as $\Pi$ after
+division by $R^3$ and the two lower limits. Even $j=l_{t+1}$
+suffices since the loss is at most a factor of order $1+t$.
+
+Let $p_*$ be the infinite-lattice log partition function per
+site at the same bare coupling, and $C_*=\log Z-p_*\vol$,
+where $\vol$ counts sites. Use pressure monotonicity in the
+spatial lengths as in \cite[Section 6]{cells}. Since
+$C_*(M,M^3)\ge0$, for $R>x$ at fixed $t,x$ and fine mesh,
+\[
+ 0\le P_{a,R}(t)
+ \le \frac{C_*(l_t,M^3)}{R^3}
+ \le \frac{C_*(l_t,l_x^3)}{(a l_x)^3}.
+\]
+Thus either upper expression with the same ordered lower
+limits can replace $\Pi(t)$ in the sufficient condition
+\eqref{eq:rate}. For the last expression one may also take
+the infimum over fixed $x$. In particular, when the common
+fixed-shape limits $G(t,x)$ of \cite{cells} exist,
+$\Pi(t)\le\Phi(t)=\lim_{x\to\infty}x^{-3}G(t,x)$.
+The additional ground-energy condition on $h$ in that test
+is unnecessary under the stronger point-field hypotheses here.
+
+One can instead use the lower limits of
+$R^{-3}\Delta_M(l_t)$ alone if \eqref{eq:short} is supplied
+separately. Only this latter difference is insensitive to
+multiplying every energy multiplicity by the same integer.
+For example, an increasing number of zero-energy states with
+no other states has $\Delta_M=0$, whereas the expression
+in \eqref{eq:short} diverges. This explains why we retained
+the second term on the right of \eqref{eq:ratio}.
+
+\paragraph{Checks and limits.}
+The examples in \path{checks/ordered} cover the entropy and
+energy derivatives, the lowering estimate, Gibbs comparisons,
+the full bound in both branches, a coherent input, and failures of commutation at a cutoff.
+They do not prove the field hypotheses, the pressure rate or
+uniqueness of the vacuum. A bound on the pressure is still an
+infrared input for the problem of \cite{clay}.
+
+\small
+\begin{thebibliography}{10}
+\bibitem{pointlimit} \emph{Point insertions in a periodic transfer
+limit}, companion draft, \path{papers/pointlimit.pdf}.
+\bibitem{pointcone} \emph{Finite propagation for point insertions
+in a periodic transfer limit}, companion draft, \path{papers/pointcone.pdf}.
+\bibitem{visible} \emph{Detecting positive energy with filtered point
+insertions}, companion draft, \path{papers/visible.pdf}.
+\bibitem{coding} \emph{A thermal cost for spatially separated
+positive-energy transitions}, companion draft, \path{papers/coding.pdf}.
+\bibitem{aff} \emph{Local bounded operators from time-smeared fields},
+companion draft, \path{papers/affiliation.pdf}.
+\bibitem{cells} \emph{A bound on spatial information from a long
+periodic cylinder}, companion draft, \path{papers/cells.pdf}.
+\bibitem{buch} D. Buchholz,
+\href{https://doi.org/10.1007/BF02097109}{Harmonic analysis of
+local operators}, Commun. Math. Phys. \textbf{129} (1990), 631--641.
+\bibitem{das} S. Das, S. Khatri, G. Siopsis and M. M. Wilde,
+\href{https://arxiv.org/abs/1707.06584}{Fundamental limits on
+quantum dynamics based on entropy change}, arXiv:1707.06584.
+\bibitem{oa} OpenAI,
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115/blob/6ca21d98b4022263fd7f2a3de5b5913b8495ee02/continuum-yang-mills-theory.pdf}{Continuum
+Yang--Mills theory}, informal manuscript of 15 November 2026,
+archived by the Yang--Mills group.
+\bibitem{clay} A. Jaffe and E. Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, Clay Mathematics Institute.
+\end{thebibliography}
+\end{document}

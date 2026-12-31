@@ -14,14 +14,22 @@ The main missing step is an estimate at large **physical** distances that surviv
 | --- | --- | --- |
 | Leading transfer eigenvalues on spatial cubes | [Vacuum pressure drop](papers/logtest.pdf), Sections 3 and 6, followed by the [one-cube test](papers/onebox.pdf) | A [bounded reading on one cube](#a-bounded-reading-on-a-single-cube) and a large-distance bound on the successive drops in every shape limit |
 | Joint laws on the original periodic cube | [Information between cuts and a slab](papers/information.pdf), or the [half-period shift](papers/shift.pdf) | Bounds on information or translation cost. The [smeared-field argument](papers/smear.pdf) specifies the needed reconstruction and approximation. |
+| Two ordinary partition functions and point-field bounds | [Thermal pressure](papers/ordered.pdf), Theorems 1.1, 1.2 and 2.1 | An exponential upper bound on the pressure along some sequence of times, with the field assumptions in Section 3 |
 | The original thermal trace and point-field bounds | [Thermal cost of local transitions](papers/coding.pdf), Theorems 1.1 and 2.1 | A log trace exponent below three at logarithmic time, with the stronger point-field hypotheses in Section 7 |
 | The normalized thermal trace on the original cube | [Two-dimensional arrays](papers/planes.pdf), Theorems 1.1 and 1.2 | A bound on the log trace, with exponent below two at logarithmic time, or separate estimates at two times |
 | A thermal trace difference and one auxiliary cylinder | [Information on a long cylinder](papers/cells.pdf), Theorems 1.1 and 4.1 | A growth bound on the log trace difference and sublinear cylinder excess, or [linear excess with separated moments](papers/batches.pdf) |
 | Correlators after reconstruction | [Energy density](papers/stress.pdf) and the [low-energy stress tensor](papers/ward.pdf) | The required decay or suppression at low energies, with the translation Ward identities |
 
-One way to read the [thermal cost argument](papers/coding.pdf) is to fix a positive energy $E$ in a proposed reconstructed phase. If $cE<3$, the difference of the log traces at times $c\log R$ and $R$ must have growth exponent at least $3-cE$ in the transfer limits, under the paper's hypotheses. Consequently a bound of $R^{b+o(1)}$ on the **log** of the normalized trace at $c\log R$, with $b<3$, would give the lower spectral bound $(3-b)/c$.
+The [pressure test](papers/ordered.pdf) uses a ratio of two ordinary partition functions. In the same spatial box of physical side $R=aM$, let $j$ be the largest even integer at most $t/a$. Take
 
-The proof uses [point insertions](papers/pointlimit.pdf), [finite propagation](papers/pointcone.pdf), and [detection by a filtered word](papers/visible.pdf). It assumes uniform bounds on replicated cells and separated field reconstruction. It uses rare local operations and a binary measurement for each possible location. Its energy estimate and its probability of detection retain the same transition strength. **The needed upper bound on the actual Wilson thermal trace remains open.**
+$$
+\Pi(t)=\liminf_{R\to\infty}\liminf_{a\downarrow0}
+\frac{\log Z(j,M,M,M)-(j/M)\log Z(M,M,M,M)}{R^3}.
+$$
+
+Use the same bare coupling in both boxes and stay on the selection giving the reconstructed fields. Under the specified hypotheses, a positive energy $E$ in any one phase requires $\Pi(t)\ge c_\epsilon e^{-(E+\epsilon)t}$ for every $\epsilon>0$ and all $t>0$. An exponential upper bound along a sequence of times would give a lower bound on the positive spectrum in every phase. **The required upper bound for the four-dimensional Wilson theory is open.**
+
+The proof uses [point insertions](papers/pointlimit.pdf), [finite propagation](papers/pointcone.pdf), [detection of a positive interval](papers/visible.pdf) and [bounded local operators](papers/affiliation.pdf). A trial evolution raises energy at a fixed spatial density of sites. Its entropy gain gives a lower bound on the log trace difference, including at times proportional to the period. At $t=c\log R$, a log trace difference of at most $R^{b+o(1)}$ with $b<3$ would imply the lower spectral bound $(3-b)/c$, given the field hypotheses and a short trace bound at each fixed period. The [earlier information argument](papers/coding.pdf) uses a quantitative growth bound in the period.
 
 The [explicit Wilson calculation](papers/vacuum.pdf) reaches a short-distance regime. Its limit for the scaled pressure drop per group dimension is $1.5703817\ldots$. The proof needs $L^{12}=o(\beta)$ and does not determine the large-distance behavior. The [reading guide](#reading-guide) links each manuscript to its source and checks.
 
@@ -94,6 +102,8 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [Thermal pressure forced by a visible energy interval](papers/ordered.pdf) | A fixed-volume variational estimate gives a conditional gap test from one pressure after the field limits, without a separate cylinder bound | [TeX](notes/ordered.tex) · [checks](checks/ordered) |
+| [Local bounded operators from time-smeared fields](papers/affiliation.pdf) | Strong commutation from an open interval, uniform inverse bounds on graph spaces and thermal approximation by polar calculus | [TeX](notes/affiliation.tex) · [checks](checks/affiliation) |
 | [A thermal cost for spatially separated positive-energy transitions](papers/coding.pdf) | A positive energy E requires a log trace difference with exponent at least 3 − cE at logarithmic time when cE is below three, subject to the field inputs. | [TeX](notes/coding.tex) · [checks](checks/coding) |
 | [Point insertions in a periodic transfer limit](papers/pointlimit.pdf) | Replicated cell estimates control matrix elements on bounded energy intervals and thermal moments of time-smeared fields. | [TeX](notes/pointlimit.tex) · [checks](checks/pointlimit) |
 | [Finite propagation for point insertions in a periodic transfer limit](papers/pointcone.pdf) | Diagonal replication and distributional boundary values give a commutator estimate for point fields with polynomial energy bounds. | [TeX](notes/pointcone.tex) · [checks](checks/pointcone) |
