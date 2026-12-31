@@ -12,6 +12,7 @@ The main missing step is an estimate at large **physical** distances that surviv
 
 | Data available | First calculation to check | What still needs proof |
 | --- | --- | --- |
+| Two adjacent layers and a remote momentum-density reading | [Odd observations](papers/oddresponse.pdf), Sections 4 and 5 | A large-time lower bound for one admissible response, with the clover field limits, conservation and threshold comparison |
 | One spatial marginal of an even time torus | [Alternating time slices](papers/alternating.pdf), Theorem 1.1 and Sections 5 and 6 | A vector field estimate of order $1/a$ outside a fixed finite number of directions, in the long-period limit, and a compatible continuum reconstruction |
 | Three periods on one spatial box | [Gibbs relative entropy](papers/coldratio.pdf) | An upper bound for the centered log partition difference, plus quarter-period compactness and the field inputs |
 | One periodic box with a Gaussian interpolation inside a single step | [Energy sums and thermal traces](papers/gaussstep.pdf), Sections 3 and 4 | A lower bound on the ratio of conditional Fisher information to mutual information and one finite initial pressure |
@@ -159,6 +160,7 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [Odd observations on two layers and the lower spectral edge](papers/oddresponse.pdf) | Optimizing a two-layer antisymmetric observation gives a forward difference with an explicit periodic correction. Under the clover inputs the scaled response recovers the logarithmic slope and its limiting spectral threshold. | [TeX](notes/oddresponse.tex) · [checks](checks/oddresponse) |
 | [Alternating time slices and lower bounds on Wilson energies](papers/alternating.pdf) | The Hessian of a one-layer log marginal defines a diffusion. Its eigenvalues give a proposed lower bound for every physical Wilson energy. An equivalent vector-field test uses no derivatives of the density. | [TeX](notes/alternating.tex) · [checks](checks/alternating) |
 | [Electric traces from a differentiated Wilson kernel](papers/kernelgram.pdf) | A differentiated positive kernel bounds an inverse spectral moment. On all cubes the electric trace has logarithmic loss at most $C(1+tL/\beta)$ relative to the full trace. The large-cube thermal and counting limits have common volume conditions in all sectors. | [TeX](notes/kernelgram.tex) · [checks](checks/kernelgram) |
 | [Sparse gauge fixing and the bulk Wilson pressure](papers/pinnedbulk.pdf) | One pin per block and a cancellation on each face give a variational lower bound. The bulk pressure has error $O(1/\beta)$, and $t^4(p_t-p_*)\to\pi^2 d/45$ if $t^4=o(\beta)$ and $t\to\infty$. The last section treats finite cubes, electric sectors and counts. | [TeX](notes/pinnedbulk.tex) · [checks](checks/pinnedbulk) |

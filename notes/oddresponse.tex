@@ -1,0 +1,503 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\numberwithin{equation}{section}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\om}{\omega}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\begin{document}
+
+\notetitle{Odd observations on two layers and the lower spectral edge}{Odd observations on two layers}
+\begin{abstract}
+We give a variational formula for a spectral
+threshold using time-odd observations in periodic
+Wilson boxes. One observation is a fixed local
+field. The other can be any antisymmetric function
+of two consecutive spatial layers. Its cost is
+the one-step variance minus the variance per step
+of its sum around the time circle. Optimization
+recovers a forward difference of the original
+correlator with an additive correction bounded by
+$2Q(m)/(n-2m+1)$ at separation $m$ and period $n$,
+where $Q$ is the signed autocorrelation. Under specified
+continuum hypotheses the scaled response gives the
+logarithmic decay rate of a momentum-density
+correlator. A single choice of the antisymmetric
+test gives a lower bound on that rate. We do not
+establish the required lower bound in the physical
+large-time limit.
+\end{abstract}
+
+\section{A finite periodic test}
+
+Use a periodic Wilson lattice with a compact connected
+semisimple matrix group, spatial side $L\ge3$,
+even temporal period $n\ge8$ and time layers $X_i$.
+Take the usual physical transfer $K$ including
+the site gauge projection, with any common positive
+normalization. Its kernel on the spatial product
+Haar space is continuous, strictly positive and
+separately gauge invariant in its endpoints. On
+the physical space its eigenvalues are positive
+\cite{kernelgram}. In this note $Z=\Tr K^n$.
+All expectations are in the ordinary periodic
+measure. The bare coupling is arbitrary and positive.
+
+Let $W_s$ be a real bounded gauge-invariant observable
+of the closed slab from $s-1$ to $s+1$, odd under
+time reflection in layer $s$. Use translates of the
+same observable. We will use the signed clover product
+of \cite{clover}. Define
+\[
+                   Q(k)=-\E W_0 W_k,\qquad 2\le k\le n-2 .
+\]
+Test it with any bounded real function $J(X,Y)$,
+gauge invariant separately and antisymmetric in
+its two arguments. Write $J_i=J(X_i,X_{i+1})$
+and put
+\begin{align}
+ D(J)&=\E J_0^2-\frac1n\E\left|\sum_{i=0}^{n-1}J_i\right|^2,
+                                                       \label{eq:cost}\\
+ \cI_s&=2\sup_{J:D(J)>0}\frac{|\E J_0 W_s|^2}{D(J)} .
+                                                       \label{eq:test}
+\end{align}
+An empty supremum here is zero. The factor two
+uses just one orientation of an unordered pair.
+For $J(X,Y)=f(Y)-f(X)$ the sum telescopes, so
+$D(J)=\E J_0^2$ exactly.
+
+\begin{theorem}\label{th:main}
+Let $m=2s-2\ge2$ with $2m+1<n$. The cost $D(J)$
+is nonnegative and zero cost forces zero pairing.
+We have
+\begin{align}
+  0\le Q(m)-Q(m+1)&\le\cI_s,\nonumber\\
+  0\le\cI_s-[Q(m)-Q(m+1)]
+   &\le\frac{2 Q(m)}{n-2m+1}.
+                                                       \label{eq:bound}
+\end{align}
+All constants are independent of the lattice,
+coupling and the normalization of $W$.
+\end{theorem}
+
+The optimization may involve highly nonlocal
+functions of the two layers. For a lower bound it
+is enough to use one test or a finite set of tests.
+Also $D(J)\le\E J_0^2$, so for $\E J_0^2>0$
+\begin{equation}\label{eq:local}
+                  \cI_s\ge 2\,\frac{|\E J_0 W_s|^2}{\E J_0^2}.
+\end{equation}
+This version requires no sum around the time circle.
+The comparison with $\cI_s$ can be strict.
+
+\section{Optimizing in a transfer basis}
+
+Write $\cW$ for the two-step kernel with $W$ inserted
+in the slab, integrating the middle layer and time
+links with the usual step factors. Write
+$\cJ(x,y)=K(x,y)J(x,y)$. Both are real skew kernels
+by reflection of the slab. They act on the physical
+space. To see this even when $W$ uses time links,
+change variables by a gauge transformation at
+either end of the slab, including the incident
+time links in the integration. The kernel $\cW$
+is bounded in absolute value by $\norm W_\infty K^2(x,y)$
+and is Hilbert--Schmidt, as is $\cJ$.
+
+Use real orthonormal physical eigenfunctions in
+decreasing order of $\lambda_i>0$. For $i<j$ set
+\[
+ r=r_{ij}=\lambda_j/\lambda_i,\qquad p_i=\lambda_i^n/Z,
+ \qquad w_{ij}=\frac{\cW_{ij}}{\lambda_i\lambda_j},\qquad
+ u_{ij}=\frac{\cJ_{ij}}{\sqrt{\lambda_i\lambda_j}} .
+\]
+Thus $0<r\le1$, including possible repeated eigenvalues.
+We use the following sums, with $r$ referring to
+the pair being summed:
+\begin{align}
+ Q(k)&=\sum_{i<j}p_i w_{ij}^2(r^k+r^{n-k}),              \label{eq:q}\\
+ -\E J_0 W_s&=\sum_{i<j}p_i u_{ij}w_{ij}
+                         (r^{s-1/2}+r^{n-s+1/2}),       \label{eq:cross}\\
+ -\E J_0 J_k&=\sum_{i<j}p_i u_{ij}^2(r^k+r^{n-k})
+                                   \qquad(1\le k<n).    \label{eq:j}
+\end{align}
+Indeed the first trace before changing the sign is
+$Z^{-1}\Tr(\cW K^{k-2}\cW K^{n-k-2})$.
+The mixed trace uses
+$\cJ K^{s-2}\cW K^{n-s-1}$. The last trace uses
+$\cJ K^{k-1}\cJ K^{n-k-1}$. Adjacent insertions
+may share an endpoint but use disjoint open slabs.
+The kernel products are therefore valid also at
+the first permitted separations. Absolute convergence
+before rescaling the entries follows from the
+Hilbert--Schmidt bounds. The positive-direction
+ordering is the same for both insertions.
+
+By stationarity,
+\begin{equation}\label{eq:weight}
+       D(J)=-\sum_{k=1}^{n-1}\E J_0J_k
+             =2\sum_{i<j}p_i u_{ij}^2\sum_{k=1}^{n-1}r^k .
+\end{equation}
+In particular a zero cost forces all the entries
+of $\cJ$ to vanish. Apply weighted Cauchy--Schwarz
+to \eqref{eq:cross}. Any finite set of real
+skew matrix entries for $\cJ$ can be prescribed.
+Indeed take the finite rank skew kernel in this
+basis and divide it pointwise by $K(x,y)$. The
+eigenfunctions are continuous by their eigenvalue
+equations and the denominator has strictly positive
+minimum at this fixed lattice. The quotient is a
+bounded admissible test. Thus equality in the
+supremum follows from finite truncation, giving
+\begin{equation}\label{eq:exact}
+    \cI_s=\sum_{i<j}p_i w_{ij}^2 r^m
+         \frac{(1+r^{n-m-1})^2}{1+r+\dots+r^{n-2}} .
+\end{equation}
+The summands are bounded by $4p_i w_{ij}^2 r^m$,
+so the sum is finite by \eqref{eq:q}.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Let $h=n-2m\ge2$ and $S_r=1+r+\dots+r^{n-2}$.
+In $Q(m)-Q(m+1)$ the multiplier after extracting
+$p_i w_{ij}^2 r^m$ is $(1-r)(1-r^{h-1})$.
+Subtracting this from the multiplier in
+\eqref{eq:exact} gives the exact nonnegative correction
+\[
+     \cI_s-Q(m)+Q(m+1)
+       =\sum_{i<j}p_i w_{ij}^2
+                  \frac{r^{n-m-1}(1+r^m)^2}{S_r}.
+\]
+Indeed $(1-r)S_r=1-r^{n-1}$, including at $r=1$.
+By arithmetic--geometric mean on the first $h+1$
+terms, $S_r\ge(h+1)r^{h/2}$. Since $m\ge2$,
+\[
+ r^{h/2-1}(1+r^m)^2
+     \le 2 r^{h/2-1}(1+r^2)
+     \le 2(1+r^h) .
+\]
+The last inequality is
+$(1-r^{h/2-1})(1-r^{h/2+1})\ge0$.
+The correction is thus bounded by $2Q(m)/(h+1)$.
+\end{proof}
+
+For a sharper version let $h=n-2m$ as above. Then
+\begin{equation}\label{eq:sharper}
+ \cI_s-Q(m)+Q(m+1)
+          \le \frac{2 Q(m)}{\min(n-1,3h-1)} .
+\end{equation}
+For each pair with nonzero weight the ratio of its
+correction to its contribution to $Q(m)$ equals,
+with $x=-\log r$ and $d=(n-2)/2$,
+\[
+    \frac{r^{h-1}(1+r^m)^2}{(1+r^h)S_r}
+      =\frac{2\cosh^2(mx/2)}
+            {\cosh(hx/2)\sum_{j=-d}^{d} e^{jx}}.
+\]
+When $m\le h$, the average of $|j|$ on this range
+is $n(n-2)/(4(n-1))\ge m/2$, since $n\ge3m$
+and $n\ge6$. By symmetry and convexity of $\cosh$
+the sum is at least $(n-1)\cosh(mx/2)$.
+This gives the bound $2/(n-1)$, attained for
+$r=1$. For $m>h$ keep $h,r$ fixed. The first ratio
+is nonincreasing in $m$ since $n=2m+h$.
+Apply the bound at $m=h$ to get $2/(3h-1)$.
+
+
+\section{A test with ordinary conditional means}
+
+Let $\mathcal A$ be the sigma field of the two
+spatial configurations $(X_0,X_1)$. For the original
+untwisted law define
+\[
+  g_s(x,y)=\E[W_s\mid X_0=x,X_1=y],\qquad
+  g_s^-(x,y)=\tfrac12(g_s(x,y)-g_s(y,x)).
+\]
+These functions have separately invariant versions.
+The pair law is symmetric by reflection. Consequently
+\begin{equation}\label{eq:predict}
+  2\E|g_s^-(X_0,X_1)|^2=
+       2\sup_{\E J_0^2>0}\frac{|\E J_0 W_s|^2}{\E J_0^2}
+                    \le\cI_s.
+\end{equation}
+Indeed projection in $L^2$ onto the antisymmetric
+subspace of the two-layer law gives the equality.
+The function $g_s^-$ is bounded at a fixed lattice.
+No assumption of independence of the two
+arcs is made. For any chosen one-layer $f$ one has
+the explicit lower estimate
+\[
+    2\E|g_s^-|^2
+          \ge \frac{|\E[(f(X_1)-f(X_0))W_s]|^2}
+                         {\E f(X_0)^2-\E f(X_0) f(X_1)}
+\]
+whenever the denominator is positive.
+
+\subsection{A different order of limits}
+
+If time is already infinite at fixed spatial box
+and coupling, \eqref{eq:predict} has a useful exact
+interpretation. In the stationary vacuum process,
+put $f(x)=\E[W_{s-1}\mid X_0=x]$. Then
+$g_s(x,y)=f(y)$ by the Markov property, since
+$W_s$ lies in the closed future of layer one.
+In this process
+\[
+ \E f(X_1)^2=Q(2s-2),\qquad
+ \E f(X_0)f(X_1)=Q(2s-1)
+\]
+by reflection and conditional independence of
+the two outer half lines. In the second equality,
+the two reflected insertions are centered at
+$1-s$ and $s$. Hence
+\begin{equation}\label{eq:vac}
+                  2\E|g_s^-|^2=Q(2s-2)-Q(2s-1).
+\end{equation}
+Here the symbols use the infinite-time state
+obtained with the positive leading eigenfunction.
+We will not use \eqref{eq:vac} in the continuum
+argument. Taking infinite time at each fixed mesh
+would change the hypotheses.
+
+\section{The ordered continuum limit}
+
+We state explicitly the input on the original
+observation. Let $a$ denote the mesh and use boxes
+with time length $na$ tending to $R$ in the inner
+limit $a\downarrow0$, with $n$ even. Then take
+$R\to\infty$ on a common selection, with spatial
+lengths as in the reconstruction input. Assume
+there are positive constants $c_{a,R}$ independent
+of separation such that at each $t>0$ the positive
+even readings have the ordered limit
+\begin{equation}\label{eq:input}
+     \lim_{R\to\infty}\lim_{a\downarrow0}
+      c_{a,R} Q(2\lfloor t/(2a)\rfloor)=G(t)
+                    =\int_{(0,\infty)}e^{-tE}\,\dd\nu(E),
+\end{equation}
+where the measure is positive and nonzero and
+$G(t)$ is finite for every $t>0$. It suffices to
+use ratios to a fixed positive reference separation
+as in \cite{clover}. Only sufficiently large $R$
+at each fixed separation are required.
+
+\begin{theorem}\label{th:limit}
+Put $m=2\lfloor t/(2a)\rfloor$, $s=1+m/2$ and
+suppose \eqref{eq:input} holds. Then
+\begin{align}
+ \lim_{R\to\infty}\liminf_{a\downarrow0}
+        \frac{\cI_s}{a Q(m)}
+   &=\lim_{R\to\infty}\limsup_{a\downarrow0}
+        \frac{\cI_s}{a Q(m)}
+     =-\frac{G'(t)}{G(t)},                              \label{eq:rate}\\
+ \lim_{t\to\infty}\frac{-G'(t)}{G(t)}
+   &=\inf\operatorname{supp}\nu .                     \label{eq:edge}
+\end{align}
+The same envelope convention applies if the boxes
+are selected on sequences. No normalization
+$c_{a,R}$ is needed in the response itself.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:q} the sequence $Q(k)$ is convex in
+$k$ on $2\le k\le n-2$. Use $0<\delta<t$ and let
+$m_-,m_+$ be the even indices for $t-\delta,t+\delta$
+with the same rounding. For sufficiently small
+mesh we have
+\[
+ \frac{Q(m)-Q(m_+)}{a(m_+-m)}
+   \le \frac{Q(m)-Q(m+1)}a
+   \le \frac{Q(m_-)-Q(m)}{a(m-m_-)}.
+\]
+Divide by $Q(m)$, which is positive on the relevant
+tails by the assumption. The extra upper error in
+\eqref{eq:bound} divided by $aQ(m)$ is at most
+$2/[a(n-2m+1)]$, tending to zero in the
+prescribed order. Apply \eqref{eq:input} to the two
+outer differences and let $\delta\downarrow0$.
+The Laplace transform is differentiable at every
+positive time using finiteness at half that time.
+This proves \eqref{eq:rate}, with no differentiation
+of a cutoff limit.
+
+The logarithmic slope is the mean of $E$ in the
+exponentially tilted probability. Its derivative
+is minus the variance, hence it decreases to a
+nonnegative limit. The log divided by $-t$ tends
+to the support infimum by bounding above with the
+transform at a fixed earlier time and below with
+any finite interval of positive mass arbitrarily
+near that infimum. The mean slope has the same
+limit by integration. This proves \eqref{eq:edge}.
+\end{proof}
+
+\section{Testing the momentum density}
+
+For the field identification we now use the group
+and cutoff assumptions of \cite[Sections 1 and 3]{clover},
+including a nonabelian simple Lie algebra, the specified
+faithful representation and a common selection of
+periods. The finite estimates above are independent
+of this identification.
+Use the real observable of \cite{clover} at a fixed
+spatial site. For clarity, let $U_{u,v}(x)$ traverse
+the oriented square with steps $u,v,-u,-v$, let
+$k$ be orthogonal projection of the skew part of a group
+matrix onto the Lie algebra and put
+\begin{align*}
+ C_{ij}(x)&=\tfrac14\sum_{\sigma,\tau=\pm1}
+       \sigma\tau\, k(U_{\sigma e_i,\tau e_j}(x)),\\
+ W(x)&=(C_{42}(x),C_{12}(x))+(C_{43}(x),C_{13}(x)).
+\end{align*}
+Time is direction four. Use exactly the inner
+product and representatives of \cite{clover}.
+Time reflection in its center changes the sign.
+The observable uses just the closed slab required
+in Section 1.
+
+Assume the reconstruction, representative, convergence
+and stress tensor inputs of \cite{clover} and the
+threshold argument of \cite{stress}. In particular
+assume \eqref{eq:input} for a positive multiple of
+the phase-averaged momentum-density transform.
+In each phase the support infimum $M$ of that
+positive-energy measure and the bottom $m_{\rm ph}$
+of all strictly positive energies obey
+\[
+                      m_{\rm ph}\le M\le 2m_{\rm ph}.
+\]
+This uses the conservation and boost comparison
+in \cite[Section 4]{clover} and the translation
+identity input for \cite[Theorem 1.1]{stress}.
+These are substantive assumptions of this application.
+
+For each $t$ choose any admissible test $J$ at
+each cutoff and volume, possibly depending on $t$.
+Let $B(t)$ denote the ordered upper limit
+\begin{equation}\label{eq:trial}
+  \limsup_{R\to\infty}\limsup_{a\downarrow0}
+           \frac{2|\E J_0 W_s|^2}{a\,D(J)\,Q(m)},
+\end{equation}
+with zero assigned to zero cost. One may replace
+$D(J)$ by $\E J_0^2$, or use the optimized
+conditional mean in \eqref{eq:predict} divided by
+$aQ(m)$. Every such $B(t)$ lies between zero and
+$-G'(t)/G(t)$. No convergence of the trial
+functions themselves is required.
+
+\begin{corollary}\label{cor:test}
+Under these inputs, if $\limsup_{t\to\infty}B(t)\ge c>0$
+then almost every phase has gap at least $c/2$.
+With the full variational supremum the limiting
+response equals the essential infimum of $M$.
+\end{corollary}
+
+Indeed \eqref{eq:edge} implies that the averaged
+measure vanishes on $(0,c)$. By nonnegativity and
+a countable exhaustion the individual measures
+vanish there almost surely. The same argument at
+rational thresholds gives the assertion about the
+essential infimum.
+
+\begin{corollary}\label{cor:sparse}
+Assume also the power criterion of \cite{stressrate}
+as applied in \cite{clover}. For any $t_0>0$ and
+$q>1$ set $t_j=t_0 q^j$. A sufficient condition
+for a gap in almost every phase is
+\begin{equation}\label{eq:grid}
+     (1-q^{-1})\sum_{j=1}^k t_j B(t_j)-8k\log q
+                                      \longrightarrow+\infty .
+\end{equation}
+Write $A_k$ for the expression on the left.
+Either of the following weaker conditions also suffices. One may have
+$A_k\ge\delta k$ for some $\delta>0$ on an unbounded
+subsequence, or $\inf_k A_k>-\infty$ and
+$\sup_k A_k=+\infty$. No common phase gap size is
+claimed for these power tests.
+\end{corollary}
+
+\begin{proof}
+The logarithmic slope decreases, so on
+$[t_{j-1},t_j]$ it is bounded below by $B(t_j)$.
+Consequently
+\[
+  \log\frac{t_0^8 G(t_0)}{t_k^8 G(t_k)}
+       \ge (1-q^{-1})\sum_{j=1}^k t_j B(t_j)-8k\log q .
+\]
+In the first case $t^8G(t)\to0$ by monotonicity of
+$G$ between grid points and the fixed ratio $q$.
+In the second case the subsequence gives
+$G(t_k)=O(t_k^{-8-\delta/\log q})$. In the last
+case the lower bound on $A_k$ bounds $t^8G(t)$
+above at all large times by the same interpolation
+between neighbors. The unbounded upper excursions
+give a subsequence tending to zero for that product.
+Apply the three tests of \cite[Theorem 1.1]{clover}.
+\end{proof}
+
+For example the dyadic test follows if eventually
+$t_j B(t_j)$ is bounded below by a constant strictly
+greater than $16\log 2$. Finer geometric spacing
+brings the sufficient constant down toward $8$.
+The number $8$ belongs to the continuum power
+criterion. The finite kernel calculation is independent
+of spacetime dimension.
+
+\paragraph{Checks and limitations.}
+Finite matrix checks in \path{checks/oddresponse/}
+compare enumeration and spectral formulas for the
+cost and optimum. In particular repeated eigenvalues
+contribute at finite period even when the forward
+difference for that pair is zero. The tests do not
+supply the necessary response of the physical Wilson
+measure. In \eqref{eq:trial} the spatial size, the
+time period and the cutoff must be matched to the
+same reconstruction as the momentum-density reading.
+A lower bound at one fixed lattice or at times
+shrinking in physical units does not verify either
+large-time criterion.
+
+\begin{thebibliography}{9}
+\bibitem{kernelgram}
+\emph{Electric traces from a differentiated Wilson
+kernel}, companion draft, \path{papers/kernelgram.pdf}.
+\bibitem{clover}
+\emph{A mass gap test with two uncalibrated clover
+readings}, companion draft, \path{papers/clover.pdf}.
+\bibitem{stress}
+\emph{How much of the mass gap can one stress tensor
+correlator see?}, companion draft, \path{papers/stress.pdf}.
+\bibitem{stressrate}
+\emph{A power test for the mass gap from one vacuum
+correlator}, companion draft, \path{papers/stressrate.pdf}.
+\end{thebibliography}
+\end{document}

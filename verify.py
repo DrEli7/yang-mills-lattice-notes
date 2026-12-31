@@ -63,6 +63,7 @@ CHECKS = {
     "products": ("check_padding.py", "check_geometry.py", "check_reflection.py"),
     "cuts": ("check_kernel.py",),
     "fraction": ("check_fraction.py",),
+    "oddresponse": ("check_oddresponse.py",),
     "alternating": ("check_alternating.py",),
     "kernelgram": ("check_kernelgram.py",),
     "pinnedbulk": ("check_pinnedbulk.py",),
