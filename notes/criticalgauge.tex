@@ -1,0 +1,769 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\numberwithin{equation}{section}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\om}{\omega}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cG}{\mathcal G}
+\begin{document}
+
+\notetitle{Small action and stationary Wilson fields on four-dimensional tori}{Stationary Wilson fields}
+
+\begin{abstract}
+For four-dimensional rectangular lattices of bounded
+aspect ratio we propose a uniform Coulomb chart theorem
+at small total Wilson action, allowing six center twists.
+In particular every stationary configuration with
+sufficiently small action is flat relative to the twist.
+The threshold is independent of the number of sites.
+The argument first bounds the maximum face curvature
+at a critical point, then uses continuation and
+compactness on a small sublevel to treat arbitrary
+configurations. We give the volume density needed for
+integration near each orbit. The action gap is a
+classical statement and does not give a gap in the
+quantum transfer spectrum. We also obtain a uniform
+gradient inequality with exponent $3/4$ and a decay
+estimate for the classical gradient flow.
+\end{abstract}
+
+\section{A fixed threshold independent of the mesh}
+
+Let $G\subset U(m)$ be a fixed compact connected
+semisimple matrix group, $d=\dim G$, with
+$|X|^2=-m^{-1}\operatorname{Re}\Tr X^2$ on $\g$ and
+$v(U)=1-m^{-1}\operatorname{Re}\Tr U$.
+On the periodic lattice with $3\le L\le L_i\le C_0 L$
+in four directions write $N=\prod_i L_i$. Norms of
+arrays are unnormalized. Distances use the bi-invariant
+Riemannian metric, its products and the induced quotient
+distances. Use one variable $U_{x,i}\in G$
+per positive link. In direction $i$ the seam is the set
+of links starting at $x_i=L_i-1$. Write
+\[
+ U_{ij}(x)=U_{x,i}U_{x+e_i,j}U_{x+e_j,i}^{-1}U_{x,j}^{-1}.
+\]
+Choose $z_{ij}\in Z(G)$ for $i<j$, with $z_{ji}=z_{ij}^{-1}$,
+and put $z_{ij}(x)=z_{ij}$ at the intersection of
+the two seams and $1$ elsewhere. Define
+\[
+ S(U)=\sum_{x,i<j}v(z_{ij}(x)^{-1}U_{ij}(x)),\quad
+ \cP=\{P\in G^4:P_iP_j=z_{ij}P_jP_i\}.
+\]
+There is no inverse coupling in $S$. The central
+factors have trivial product with signs around every
+elementary cube. Flat means $S=0$.
+The site group $\cG=G^N$ acts by
+$U_{x,i}\mapsto g_x U_{x,i}g_{x+e_i}^{-1}$.
+
+\begin{theorem}\label{th:gap}
+For the fixed matrix realization and aspect bound $C_0$,
+there is $\epsilon>0$ independent of the periods and
+of the six twists such that
+\[
+                     S<\epsilon,\quad \dd S=0
+                         \quad\Longrightarrow\quad S=0 .
+\]
+If $\cP$ is empty then $S\ge\epsilon$ on all fields.
+\end{theorem}
+
+The relevant quantity is the sum of the plaquette
+defects in four dimensions. For example in $\mathrm{SU}(2)$
+on an $L^4$ cube let $H=\operatorname{diag}(\mathrm i,-\mathrm i)$,
+$B=2\pi/L^2$. Use $U_{x,2}=e^{Bx_1 H}$ and
+$U_{x,1}=e^{-BLx_2 H}$ on the first seam, with other
+links trivial. With no twist all $12$ faces equal
+$e^{BH}$ and other faces are trivial. This is stationary
+since the first variations on opposite incident faces
+cancel, their common gradient commuting with all transports.
+Here $S=L^4(1-\cos B)\to 2\pi^2$. A threshold growing
+to infinity would fail.
+
+\subsection{The chart statement}
+
+For $P\in\cP$ put $p_{x,i}=P_i$ on the $i$-seam
+and $1$ elsewhere. Its faces equal $z_{ij}(x)$.
+Set $K=Z_G(P_1,\dots,P_4)$, $\kk=\operatorname{Lie}K$,
+$k=\dim\kk$. We use covariant shifts and differences
+\[
+ R_i u(x)=\Ad_{p_{x,i}}u(x+e_i),\qquad
+ D_i=R_i-I,\qquad
+ d_P=\sum_i \varepsilon_i D_i ,
+\]
+where $\varepsilon_i$ is exterior multiplication by
+the $i$th unit covector. Arrays representing forms are
+based at the initial vertex. Write $d_0,d_1$ for the
+gradient and curl of this flat complex. The shifts
+commute since the faces are central. The parallel
+arrays on vertices are the constants in $\kk$.
+Put $\Delta_P=\sum_i D_i^*D_i$ and
+$\B_P=(\operatorname{im}d_0\oplus\kk^4)^\perp$
+on links. In a chart write
+\begin{equation}\label{eq:chart}
+ U=g\cdot(\exp(A+b)\,p),\quad A\in\kk^4,\quad
+ b\in\B_P,\qquad L|A|+\norm{d_1 b}_2<r_P .
+\end{equation}
+Here $|A|$ is the norm at one site.
+The constant $K$ action is divided out by right
+multiplication on $g$ and inverse conjugation on $A,b$.
+
+\begin{theorem}\label{th:charts}
+For each $P$ one may prescribe a sufficiently small
+positive $r_P$ independently of the periods. The map
+\eqref{eq:chart} is a diffeomorphism onto an open set
+after the indicated quotient. Finitely many such
+charts, with $P$ fixed independently of the periods,
+cover every field with $S$ sufficiently small. On each,
+\begin{align}
+  \norm{d_1 b}_2+\norm b_4+L^{-1}\norm b_2
+      +L^2\max_{i,j}|[A_i,A_j]| &\le C_P\sqrt S ,
+                                                \label{eq:apriori}\\
+  \partial_b^2 S(A+b)[u,u]&\ge c_P\norm{d_1u}_2^2
+                            \quad(u\in\B_P).       \label{eq:conv}
+\end{align}
+Here $S(A+b)$ means $S(\exp(A+b)p)$.
+\end{theorem}
+
+A uniform comparison of chart densities on the region
+where the curvature is small will be given below.
+Constants need only be uniform within a chart. They
+can depend on its fixed $P$.
+
+\section{A curvature bound at a critical point}
+
+In a sufficiently small sublevel let
+$F_{ij}(x)=\log(z_{ij}(x)^{-1}U_{ij}(x))$ with the
+small logarithm and put $E=\norm F_2$. Then $E^2\asymp S$.
+In this section take $R_i,D_i$ as above with $U$ in
+place of $p$ and write $d_U$ for the resulting exterior
+difference. It need not square to zero.
+
+\begin{lemma}\label{lem:stationary}
+At every critical point with $E$ sufficiently small,
+\[
+                     \norm F_\infty\le C E/L^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $f(x)=|F(x)|$ for the norm of all six components.
+Use $B_a(x)$ for a fixed lattice ball, with radius $a$
+allowed to increase by bounded amounts. First
+\begin{equation}\label{eq:equation}
+ |d_U F(x)|+|d_U^* F(x)|
+                  \le C\sum_{y\in B_a(x)} f(y)^2 .
+\end{equation}
+For the first assertion use the two sequences of
+adjacent interchanges reversing an ordered triple of
+steps. For $i<j<l$, swapping the first pair first
+introduces the three curvature factors with logs
+$F_{ij}, R_j F_{il}, F_{jl}$ at the initial site.
+Swapping the last pair first introduces $R_iF_{jl},
+F_{il}, R_lF_{ij}$. The central factors agree by the
+cube identity. The products agree and the difference
+of their linear terms is $\pm(d_UF)_{ijl}$. The
+remainder is bounded as stated. For the second assertion
+vary each link by $e^{t u_e}U_e$. The variation of
+$Q=z_{ij}(x)^{-1}U_{ij}(x)$ is
+\[
+      (u_i+R_i u_j)Q-Q(u_j+R_j u_i).
+\]
+By cyclicity the variation of $v(Q)$ is the inner
+product of $(d_Uu)_{ij}$ with the orthogonal projection
+of $(Q-Q^*)/2$ onto $\g$, equal to $F_{ij}+O(f^3)$
+for the latter vector. Taking one link at a time and
+using stationarity gives the second estimate.
+
+Let $\iota_j=\varepsilon_j^*$. The exterior algebra
+relations and unitarity give
+\[
+ d_U^*d_U+d_Ud_U^*
+     =\sum_i D_i^*D_i+
+                \sum_{i,j}\varepsilon_i\iota_j[D_i,D_j^*].
+\]
+The commutators act by differences of two transports
+around one face, with the central factor invisible.
+The norm of each such difference is bounded by $C f$
+at the corresponding base. It follows pointwise that
+\begin{equation}\label{eq:kato}
+        \left|\sum_i D_i^*D_i F(x)\right|
+                        \le C\sum_{y\in B_a(x)} f(y)^2 .
+\end{equation}
+Pair with $F$ and sum to obtain
+$\sum_i\norm{D_i F}_2^2\le C E\norm f_4^2$ by
+Cauchy--Schwarz. The scalar first differences of $f$
+are bounded by the norms of the covariant differences.
+The four-dimensional periodic Sobolev inequality gives
+\[
+ \norm f_4\le C\left((\sum_i\norm{D_i F}_2^2)^{1/2}
+                          +L^{-1} E\right)\le C' E/L
+\]
+by absorption for small $E$. To get this inequality
+on the grid, interpolate multilinearly on each unit
+cube. The integrated fourth power compares to the sum
+of vertex fourth powers by fixed-dimensional norm
+equivalence. The integrated gradient square is bounded
+by the sum of edge differences squared. Apply the
+continuous Sobolev inequality after scaling to bounded
+aspect ratio and unit minimum side.
+
+Let $\Delta$ be the scalar positive lattice Laplacian.
+Taking the scalar product with $F(x)/f(x)$ when
+$f(x)>0$ shows $\Delta f(x)\le C\sum_{y\in B_a(x)} f(y)^2$
+by \eqref{eq:kato}, with the same inequality automatic
+at zeros. The positive convolution kernel $G_L$ of
+$(\Delta+L^{-2})^{-1}$ satisfies
+$\norm{G_L}_{4/3}\le CL$. In fact its heat kernel
+integrand is $e^{-t/L^2}p_t$, where Fourier summation
+gives $\norm{p_t}_\infty\le C((1+t)^{-2}+L^{-4})$
+by the quadratic lower bound for the symbol, and
+$\norm{p_t}_1=1$ by the continuous-time walk.
+Interpolate and integrate. Hence
+\[
+ \norm f_\infty
+    \le C L(L^{-2}\norm f_4+\norm f_\infty\norm f_4)
+    \le C E/L^2+C E\norm f_\infty .
+\]
+A second absorption finishes the proof.
+\end{proof}
+
+\section{Uniform analysis in one chart}\label{sec:local}
+
+We return to the flat differences based on $p(P)$.
+On the Lie algebra the shifts diagonalize.
+The scalar frequencies have the form
+\[
+    q_i=(2\pi n_i+\alpha_i)/L_i,\qquad
+    \mu(q)=2\sum_i(1-\cos q_i),
+\]
+with joint angles $\alpha$ of conjugation by $P_i$.
+For a reducible embedding, an element of $Z(G)$ may
+fail to act by a scalar on the representation space.
+For matrix calculations below use the complex linear
+span of $G$. It is a unital star algebra, and
+conjugation by every central element is the identity
+there. The same flat calculation applies to that
+space.
+
+Off the parallel subspace the smallest $\mu$ is at
+least $c_P/L^2$, and $\sum_{\mu>0}\mu^{-1}\le C_P N$
+by summing over shells. On each nonzero frequency,
+$d_0$ is a nonzero four-vector and $d_1$ exterior
+multiplication by that vector. In particular on $\B_P$
+the squared curl norm equals the sum of the squared
+first differences, and $\dim\B_P=3(Nd-k)$.
+By the scalar Sobolev estimate of the last section,
+applied to the pointwise norm, we have
+\begin{equation}\label{eq:sob}
+ \norm u_4+L^{-1}\norm u_2\le C_P\norm{d_0u}_2,\qquad
+ \norm b_4+L^{-1}\norm b_2\le C_P\norm{d_1b}_2
+\end{equation}
+for $u$ orthogonal to parallel vertex arrays and $b\in\B_P$.
+
+\subsection{Invertibility and uniqueness}
+
+Set $X=A+b$. In right trivialization the site columns
+for $u$ orthogonal to parallel vertices are
+$(R_X' u)_{x,i}=u(x)-\Ad_{\exp X_{x,i}}(R_i u)(x)$.
+The remaining columns on $\ker d_0^*$ are the
+linkwise exponential derivatives $T_X$.
+Normalize $u$ by its gradient norm, equivalently use
+the square matrix
+\begin{equation}\label{eq:Q}
+        Q_X=[R_X'\Delta_P^{-1/2},T_X|_{\ker d_0^*}],
+\end{equation}
+where the inverse acts off the parallel space.
+$Q_0$ is orthogonal and
+$\norm{Q_X-Q_0}\le C_P\norm X_4\le C_P' r_P$
+by \eqref{eq:sob} applied to the product $|X_e||R_i u|$.
+This gives uniform invertibility and local coordinates
+on the quotient.
+
+For uniqueness suppose
+$e^{X_e}(R_i g)(x)=g_x e^{Y_e}$ with two such
+transverse arrays. Let $\bar g$ be the orthogonal
+projection onto parallel matrix fields. In the
+ambient algebra let $B_e=X_e\bar g-\bar gY_e$,
+using that $\bar g$ is constant and commutes with $P_i$.
+We have $d_0^*B=0$. Write $g'_e=(R_i g)(x)$.
+The map
+\[
+       M\mapsto\int_0^1 e^{tX_e}M e^{(1-t)Y_e}\dd t
+\]
+is within $C_P r_P$ of the identity. It takes
+$X_e g'_e-g'_e Y_e$ to $(g_x-g'_e)e^{Y_e}$.
+Replacing $g'_e$ in the input by $\bar g$ costs
+at most $C_P r_P\norm{d_0g}_2$ by \eqref{eq:sob}.
+Hence
+$\norm{B+d_0g}_2\le C_P r_P\norm{d_0g}_2$.
+By orthogonality $d_0g=0$, so $g$ is constant in
+$K$ and $X=\Ad_g Y$. This proves injectivity modulo
+exactly the stated action.
+
+\subsection{Curvature and strict convexity}
+
+In a flat trivialization on each elementary face the
+corrected face logarithm of the field in \eqref{eq:chart}
+without $g$ is
+\[
+ F(X)=F(A)+d_1 b+\mathcal R,\qquad
+ \norm{\mathcal R}_2\le C(\norm A_4+\norm b_4)\norm b_4 .
+\]
+Here $\norm A_4=N^{1/4}|A|$ for the constant field.
+The remainder follows by Taylor expansion in the four
+links, whose constant parts are parallel. In particular
+$F(A)$ is parallel and $F(A)_{ij}$ is the logarithm
+of the group commutator of $e^{A_i},e^{A_j}$.
+It has norm comparable to $|[A_i,A_j]|$ for small
+arguments. Indeed $e^{A_i}e^{A_j}-e^{A_j}e^{A_i}$
+is the integral over the unit square of
+$e^{tA_i}e^{sA_j}[A_i,A_j]e^{(1-s)A_j}e^{(1-t)A_i}$,
+by differentiating twice. Orthogonality to $d_1 b$
+and \eqref{eq:sob} allow absorption of the remainder
+and prove \eqref{eq:apriori}. Conversely
+$E\le C_P(r_P+r_P^2)$ everywhere on the chart.
+
+For strict convexity use the face chord
+$C(X)=z_{ij}(x)^{-1} U_{ij}(X)-I$ with the
+Hilbert--Schmidt norm divided by $\sqrt m$,
+so $S=\norm{C(X)}_2^2/2$. One has
+\begin{align*}
+ \norm{C'(X)u-d_1u}_2&\le C\norm X_4\norm u_4,\\
+ \norm{C''(X)[u,u]}_2&\le C\norm u_4^2 .
+\end{align*}
+Thus \eqref{eq:conv} follows by \eqref{eq:sob}
+and the upper bound on $E$. The derivative in $b$
+vanishes at zero for every $A$. Indeed the corrected
+face product is the product of the four exponentials
+transported with $p$ to a common base, with two
+inverses in the appropriate order. It follows that
+the sum of its action densities is invariant under
+each $R_i$ on link arrays, since the shifts commute,
+respect products and fix $A$. No nonzero vector in
+$\B_P$ is fixed by all the shifts.
+
+\subsection{An entry criterion}
+
+If $U=e^Y p$ and both $\norm Y_4$ and $\sqrt{S(U)}$
+are sufficiently small depending on $P$, the field
+is in the interior of \eqref{eq:chart}. This does
+not require a bound on a site logarithm. Use the
+path $e^{tY}p$, $0\le t\le1$. Its curvature norm
+is at most $C(E+\norm Y_4^2)$ by the Taylor expansion
+$F(tY)=t d_1 Y+O_{\ell^2}(\norm Y_4^2)$, also at $t=1$.
+Starting at $p$, the chart is open and any first
+exit lies in its closed parameter image by compactness
+for fixed periods. Up to the boundary,
+\eqref{eq:apriori} makes $\norm{d_1 b}_2$ small.
+
+To control $A$, let $H_x(U)$ be the four straight
+period holonomies based at $x$. At $p$ they equal
+$P$ at every site, and at $\exp(A)p$ they equal
+$(e^{L_i A_i}P_i)_i$. The mean over $x$ of the
+change of the holonomies is bounded by $C\norm Y_4$
+for link changes of size $|Y_e|$. Indeed telescope
+on the loops, observing that every link is used
+$L_i$ times in its direction and
+$L\norm Y_1/N\le C\norm Y_4$. Apply the same estimate
+to $b$, using gauge invariance of distance to the
+simultaneous conjugacy orbit. This gives
+\begin{equation}\label{eq:orbit}
+ \dist_{G^4/G}((e^{L_i A_i}P_i)_i,P)
+                    \le C(\norm Y_4+\norm b_4).
+\end{equation}
+The left side is $(\sum_i L_i^2|A_i|^2)^{1/2}$ in
+this small chart. The tangent $(L_i A_i)_i$ is
+normal to the conjugacy orbit since each $A_i$
+commutes with $P_i$. Use the tubular neighborhood
+of the fixed compact orbit in $G^4$, taking $r_P$
+small depending on the aspect ratio. Thus $L|A|$
+is small as well. The two strict bounds prevent a
+first exit and prove the criterion.
+
+\section{From critical points to a finite cover}
+
+\subsection{Spreading errors on the seams}
+
+Suppose $\norm F_\infty\le a/L^2$ with $a$ small.
+Choose the coordinate tree from zero, visiting the
+directions in order on the fundamental rectangle.
+Gauge along its paths and let $H_i$ be the four
+period loops at zero. On all non-seam edges the
+distance to identity is at most $C a/L$, since
+at most $C L$ face interchanges bring the extra
+step to its place. On an $i$-seam edge the distance
+to $H_i$ is at most $C a$. After inserting the
+last step in direction $i$, move the completed
+period to the front, at cost at most $C L^2$
+interchanges. The other directions do not cross
+their seams in these comparisons, so no prescribed
+central factors occur. Interchanging two complete
+periods picks up exactly the factor $z_{ij}$, giving
+\[
+          \dist(H_i H_j,z_{ij}H_j H_i)\le C a .
+\]
+Consequently if $\cP$ is empty no such fields exist
+for sufficiently small $a$ by compactness. Otherwise
+$H$ is uniformly close to $\cP$ as $a\to0$.
+
+For any nearby $P\in\cP$ put $\rho=a+\dist(H,P)$.
+The estimates just given are $C\rho/L$ on ordinary
+edges and $C\rho$ on seams relative to $p(P)$.
+The latter loss of $L$ can be removed. Write
+$U_{x,j}=B_{x,j}p_{x,j}$ and process the four seam
+directions in turn. For direction $i$ put
+\[
+ Z_i(x_\perp)=\log B_{(L_i-1,x_\perp),i},\qquad
+ g_x=\exp[-x_i Z_i(x_\perp)/(L_i-1)] ,
+\]
+where the displayed coordinates separate the $i$th
+component. This sets the residual on the $i$-seam
+to identity and changes the interior $i$ links by
+at most $C\rho/L$ in distance to the reference,
+by conjugation invariance and the small step of
+the exponential.
+
+For a transverse direction $j$, take $x_i=L_i-1$.
+The $ij$ face and its prescribed central factor give
+\begin{align*}
+ &|Z_i(x_\perp)-\Ad_{p_{x,j}}Z_i(x_\perp+e_j)|\\
+ &\qquad\le C\big(|F_{ij}(x)|+
+      \dist(B_{x,j},1)+\dist(B_{x+e_i,j},1)\big).
+\end{align*}
+Indeed replace the two transverse links by their
+reference values. After canceling the central face of
+$p$ the corrected product is
+\[
+   e^{Z_i(x_\perp)}
+         e^{-\Ad_{p_{x,j}} Z_i(x_\perp+e_j)} .
+\]
+Use local Lipschitz continuity of the logarithm. The
+right side is $O(\rho/L)$ except on an unprocessed
+transverse seam, where it is $O(\rho)$. The reference
+$p_{x,j}$ is independent of $x_i$. Exponentiating the
+same bound with multiplier $-x_i/(L_i-1)$ controls
+the change in every transverse link at that height.
+Thus the two bounds propagate with one fewer exceptional
+seam. After four steps we have $U=e^Y p(P)$ in a gauge
+with $\norm Y_\infty\le C\rho/L$, hence
+$\norm Y_4\le C'\rho$. The same construction compares
+$p(H)$ with $p(P)$ for two close exact tuples by
+taking $a=0$.
+
+\subsection{Coverage of an entire sublevel}
+
+\begin{proof}[Proof of Theorem~\ref{th:charts}]
+For each $P\in\cP$ take a neighborhood in $G^4$
+small enough for the seam construction followed by
+the entry criterion, leaving a strict margin in
+both smallness bounds. Take finitely many such open
+neighborhoods covering $\cP$ by compactness.
+By Lemma~\ref{lem:stationary} and the preceding
+construction the union $\mathcal U$ of their open
+chart images contains every sufficiently low
+critical point. The choice can be made uniformly,
+since the open union of tuple neighborhoods contains
+a fixed neighborhood of the compact set $\cP$.
+
+We claim that for $\epsilon$ small the intersection
+of $\mathcal U$ with $\{S\le\epsilon\}$ is relatively
+closed there. A limit point lies in the closed image
+of one chart, using compactness at fixed periods.
+For that chart \eqref{eq:apriori} holds to the
+boundary and makes $\norm b_4$ small. Moreover
+the bounded tuple $(L_i A_i)_i$ in $\kk^4$ has all
+brackets $O_P(\sqrt\epsilon)$. By finite-dimensional
+compactness it is within $o_{\epsilon\to0}(1)$ of a
+commuting tuple $(Y_i)_i$ in $\kk^4$.
+Replacing $A_i+b_{x,i}$ by $Y_i/L_i$ costs
+$o_{\epsilon\to0}(1)$ in the $\ell^4$ norm of link
+distances. The resulting field is flat with the
+specified twist. The site transformation
+$\prod_i \exp(x_i Y_i/L_i)$ takes it to $p(H')$
+with $H_i'=e^{Y_i}P_i$, which lies in $\cP$ as a
+tuple. All norm estimates are unchanged by applying
+the same gauge to the original field.
+
+Now choose one of the finite neighborhoods containing
+$H'$, with center $P'$. The seam comparison for exact
+tuples takes $p(H')$ close to $p(P')$ with the
+chosen margin. The additional $\ell^4$ error still
+permits the entry criterion, by finiteness of the
+collection. The original field belongs to the open
+chart at $P'$, proving the claim.
+
+If the relative complement is nonempty it is compact
+and relatively open. A minimum of $S$ there is a
+local minimum in the whole field space, since every
+nearby point with smaller value would belong to the
+same sublevel. This contradicts coverage of the low
+critical points. When $\cP$ is empty the same
+minimum argument and the loop comparison exclude
+the whole small sublevel. The local conclusions
+were proved in Section~\ref{sec:local}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:gap}]
+At a low critical point, use a chart from
+Theorem~\ref{th:charts}. Strict convexity in $b$ on
+the segment from zero and vanishing first variation
+there force $b=0$. Along $tA$ the action is $N$
+times the sum of the squared commutator chords in
+the fixed norm with factor $1/2$. More explicitly,
+with $P_4(A)=\tfrac12\sum_{i<j}|[A_i,A_j]|^2$,
+\[
+ S(tA)=N t^4\{P_4(A)+R(t,A)\},\quad
+ |R(t,A)|+|\partial_t R(t,A)|\le C|A|P_4(A)
+                          \quad(1/2\le t\le 3/2).
+\]
+This follows by factoring out $t^2$ in the unit
+square integral of Section~\ref{sec:local} and
+differentiating its bounded exponential factors.
+The derivative of $S(tA)$ at one is strictly positive
+unless $P_4(A)=0$, in which case all faces have
+their prescribed values. This proves the gap. The
+center is finite so the minimum threshold over all
+twists is positive.
+\end{proof}
+
+\section{The integration measure}\label{sec:volume}
+
+For a gauge invariant integrand use Lebesgue $\dd A$
+for the $4k$ constant variables and Euclidean $\dd b$
+on $\B_P$. Let $\V_G,\V_K$ be Riemannian group volumes
+in the given metric, including all components, with
+counting volume in dimension zero. The pushforward
+formula for product Haar probability on a single
+chart, after integrating out the sites, is
+\begin{equation}\label{eq:volume}
+ \frac{N^{3k/2}}{\V_G^{3N}\V_K}
+       (\det{}'\Delta_P)^{1/2}
+        |\det Q_{A+b}|\,\dd A\,\dd b .
+\end{equation}
+Here the determinant with prime includes all colors
+and excludes the parallel space. Indeed the gradient
+columns contribute $(\det{}'\Delta_P)^{1/2}$ times
+the normalized determinant in \eqref{eq:Q}. The
+constant columns contribute $N^{2k}$. The site
+quotient volume is $\V_G^N/(N^{k/2}\V_K)$, since
+the parallel subgroup is embedded diagonally. One
+may compute in local sections of the site quotient.
+Any additional parallel column adds an infinitesimal
+conjugation in the transverse variables, hence leaves
+the determinant unchanged. Integrating the quotient
+and using $\V_G^{-4N}$ for link probabilities gives
+\eqref{eq:volume}.
+
+Uniformly in this chart and for any transverse $u$,
+\begin{align}
+ |\partial_X^2\log|\det Q_X|[u,u]|&\le C_P\norm u_2^2,
+                                                      \label{eq:log}\\
+ \left|\log\frac{|\det Q_{A+b}|}{|\det Q_A|}\right|
+                                   &\le C_P\norm b_2^2 . \label{eq:base}
+\end{align}
+Indeed each row block of $\Delta_P^{-1/2}$ off the
+parallel space has bounded Hilbert--Schmidt norm,
+by $N^{-1}\sum_{\mu>0}\mu^{-1}\le C_P$ and the
+normalized Fourier modes with constant modulus.
+The first derivative of $Q$ has Hilbert--Schmidt norm
+at most $C_P\norm u_2$, by squaring the row block
+bounds. The second derivative has trace norm bounded
+by $C_P\norm u_2^2$ by summing trace norms of the
+fixed-rank row blocks. Differentiate the log determinant
+twice, using the inverse bound in Section~\ref{sec:local}.
+This proves \eqref{eq:log}. The determinant in absolute
+value is invariant under each flat shift acting on $X$,
+by conjugating the differential on its domain and range.
+The first variation at $A$ in $\B_P$ is therefore zero,
+which gives \eqref{eq:base}. This estimate keeps the
+full factor at $A$, needed when $\sqrt N |A|$ grows.
+
+\section{A quantitative gradient inequality}\label{sec:flow}
+
+There is a stronger version of Theorem~\ref{th:gap}.
+Here gradients use the product Riemannian metric on
+the $4N$ links. No power of the coupling is included
+in the time normalization.
+
+\begin{theorem}\label{th:gradient}
+For some $c,\epsilon>0$ independent of the periods
+at bounded aspect ratio, if $S(U)\le\epsilon$ then
+\begin{equation}\label{eq:gradient}
+                \norm{\nabla S(U)}_2\ge c L^{-1} S(U)^{3/4}.
+\end{equation}
+The negative gradient flow from such a field converges
+to a single flat field $U_\infty$ relative to the twist.
+Writing $S_t=S(U_t)$, one has for $t\ge0$
+\begin{equation}\label{eq:flow}
+ S_t\le\frac{S_0}{(1+c' t\sqrt{S_0}/L^2)^2},\qquad
+     \dist(U_t,U_\infty)\le C L S_t^{1/4}.
+\end{equation}
+In particular the small sublevel, when nonempty,
+deformation retracts equivariantly onto its flat set.
+\end{theorem}
+
+\subsection{Four matrices at one site}
+
+For a fixed compact matrix Lie algebra $\mathfrak l$
+with the induced metric and $X\in\mathfrak l^4$ put
+\[
+ W(X)=\sum_{i<j} v(e^{X_i}e^{X_j}e^{-X_i}e^{-X_j}).
+\]
+For small $|X|$ we claim
+\begin{equation}\label{eq:single}
+                 |\nabla W(X)|\ge c_{\mathfrak l} W(X)^{3/4}.
+\end{equation}
+Here the gradient is taken inside the four copies of
+$\mathfrak l$. The central components drop out of $W$
+exactly, so work in the semisimple part. Use induction
+on its dimension with the zero case immediate.
+For $r\ge0$ set $W_r(X)=r^{-4}W(rX)$ with the smooth
+extension $W_0=P_4$ from the commutator integral.
+Uniformly on $|X|\le2$, for small $r$ this family
+is comparable to $P_4$ with positive constants.
+It suffices to prove a common gradient lower bound
+with the same exponent for $W_r$ on $|X|=1$ as
+$r\to0$, by homogeneity of the rescaling.
+
+If this fails, take $r_n\downarrow0$ and unit $X_n$
+with $a_n=W_{r_n}(X_n)>0$ and
+$|\nabla W_{r_n}(X_n)|=o(a_n^{3/4})$. After a subsequence
+$X_n\to X^0$. Euler's identity for $P_4$ forces
+$P_4(X^0)=0$, hence $a_n\to0$ and $X^0$ commutes.
+Let $\mathfrak h$ be its proper common centralizer
+in the semisimple part. After simultaneous adjoint
+rotation we may take $X_n-X^0$ perpendicular to the
+orbit at $X^0$, by minimizing distance to that compact
+orbit. Write $X_n=Y_n+Z_n$ with $Y_n\in\mathfrak h^4$
+and $Z_n$ in its orthogonal complement. The orbit
+tangent has no $\mathfrak h$ component, so $Z_n$
+also satisfies this normal condition.
+
+On this complementary normal subspace the Hessian
+of $P_4$ at $X^0$ is strictly positive. Its null
+condition is
+$[X_i^0,Z_j]=[X_j^0,Z_i]$ for all $i,j$.
+On each simultaneous nonzero weight $(\alpha_i)_i$
+of the commuting skew operators $\ad X_i^0$ this says
+$\alpha_i Z_j=\alpha_j Z_i$. The solutions are
+precisely infinitesimal conjugations on that weight,
+as seen after complexification. They have been removed
+by the normal condition. Also the gradient at $Y_n$
+of $W_{r_n}$ has no complementary component, by
+invariance under all $\exp(tX_i^0)$.
+By continuity the Hessian lower bound on this fixed
+subspace persists along the segment from $Y_n$ to $X_n$.
+Thus
+\[
+      |Z_n|\le C|\nabla W_{r_n}(X_n)|=o(a_n^{3/4}).
+\]
+Taylor expansion gives $W_{r_n}(Y_n)=a_n+O(|Z_n|^2)
+\sim a_n$ and its gradient restricted to $\mathfrak h^4$
+is $o(a_n^{3/4})$. Apply the induction hypothesis
+on $\mathfrak h$ to $r_nY_n$ and rescale to contradict
+these two conclusions. This proves \eqref{eq:single}.
+
+\subsection{Lifting the bound to all links}
+
+\begin{proof}[Proof of Theorem~\ref{th:gradient}]
+Use Theorem~\ref{th:charts} with sufficiently small
+radii. Put $q=\norm{d_1b}_2$ in such a chart. By
+the upper and lower bounds on the fast Hessian
+from the face derivatives in Section~\ref{sec:local},
+\[
+             S_A(b)\asymp N W(A)+q^2,\qquad
+             \partial_b S_A(b)[b]\ge c q^2 ,
+\]
+where $S_A(b)=S(A+b)$. Since $\norm b_2\le C L q$
+and the link exponential derivative is bounded,
+$\norm{\nabla S}_2\ge c q/L$.
+
+The constant derivative has the estimate
+\begin{equation}\label{eq:slowgrad}
+        |\partial_A S_A(b)-N\nabla W(A)|\le C L q^2 .
+\end{equation}
+Indeed the first fast derivative at zero vanishes
+identically in $A$. Differentiate the integral Taylor
+remainder in $b$ once in a unit constant direction
+$H\in\kk^4$. Along $X=A+t b$ we have
+\[
+ \norm{C'(X)b}_2\le C q,\qquad
+ \norm{C'(X)H}_2\le C\norm X_2\le C L,\qquad
+ \norm{C''(X)[b,H]}_2\le C L q .
+\]
+The middle bound uses $d_1 H=0$ and local smoothness.
+Both $C''(X)[b,b]$ and $C'''(X)[b,b,H]$ have norm
+at most $C\norm b_4^2\le C q^2$. Inserting these
+bounds into the derivative of the squared chord
+proves \eqref{eq:slowgrad}.
+
+A unit change of the one-site amplitude costs at most
+$C\sqrt N$ in product metric. By \eqref{eq:single},
+\eqref{eq:slowgrad} and $N\asymp L^4$,
+\[
+   L\norm{\nabla S}_2\ge c(NW(A))^{3/4}-Cq^2 .
+\]
+Add a sufficiently large multiple of the fast estimate,
+using $q\le1$ to absorb $q^2$ and bound $q^{3/2}$.
+This gives \eqref{eq:gradient}.
+
+Along the flow, $\dot S=-\norm{\nabla S}_2^2$ and
+$-\frac{\dd}{\dd t} S^{1/4}\ge c\norm{\nabla S}_2/(4L)$
+until the action vanishes. The first identity and
+\eqref{eq:gradient} give the decay in \eqref{eq:flow},
+and the second inequality bounds the remaining path
+length, proving convergence to a flat limit. For each
+fixed lattice convergence is uniform on the sublevel
+by \eqref{eq:flow}. Compactify the flow time by
+$t=s/(1-s)$ for $0\le s<1$, using the limit at one.
+Continuity, gauge equivariance and the fixed flat
+points give the asserted deformation retraction.
+\end{proof}
+
+In the untwisted case with nonzero semisimple algebra
+the powers in \eqref{eq:gradient} are sharp. Take
+a fixed noncommuting tuple $Y$ and constant links
+$\exp(\tau Y_i/L)$ on a cube. As $\tau\downarrow0$,
+$S\asymp\tau^4$ and
+$\norm{\nabla S}_2\le C\tau^3/L$. Indeed the gradient
+is constant by translation symmetry, and the
+constant-field action per site has a fourth order
+zero. The exponential derivative and its inverse
+on each link are bounded. Taking $\tau$ small at
+fixed $L$ rules out any smaller exponent of $S$,
+and taking $L$ large at fixed small $\tau$ rules
+out replacing $L^{-1}$ by a larger order.
+
+\paragraph{Checks and interpretation.}
+The finite tests in \path{checks/criticalgauge/}
+include a twisted flat $\mathrm{SU}(2)$ field, the
+cube identity, the first variation, and nonflat
+constant-curvature examples. Finite tests cannot
+certify a threshold for all periods. The argument
+uses unrestricted variations of the total classical
+action. No claim about a quantum mass gap follows
+from a separation of its critical values.
+
+\end{document}

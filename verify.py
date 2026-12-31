@@ -63,6 +63,8 @@ CHECKS = {
     "products": ("check_padding.py", "check_geometry.py", "check_reflection.py"),
     "cuts": ("check_kernel.py",),
     "fraction": ("check_fraction.py",),
+    "criticalgauge": ("check_criticalgauge.py",),
+    "shapetrace": ("check_shapetrace.py",),
     "jointlevels": ("check_jointlevels.py",),
     "jointflux": ("check_jointflux.py",),
     "localcurve": ("check_localcurve.py",),

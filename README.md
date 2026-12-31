@@ -129,6 +129,15 @@ $$
 
 The key estimates to review are the comparison with flat fields in Section 2, the average over localization centers in Section 3, and the varying Gaussian determinant in Section 4. Under the same growth condition, the [growing-cube quartic spectrum](papers/jointlevels.pdf) gives the next scale too. For $\mathrm{SU}(2)$ the ninth level is $\beta^{-1/3}(e_2(1)-e_1(1)+o(1))/L$. The relative estimate covers growing indices at energies $o(1/L)$. The argument uses the metric obtained after integrating the nonconstant gauge directions and a cancellation in the signed sum of dispersion derivatives. The fixed-size quadratic error above has not been made uniform. These limits exclude $\beta$ of order $\log L$.
 
+The [fixed-aspect calculation](papers/shapetrace.pdf) treats growing four-dimensional tori with comparable sides and $\beta/L^4\to\infty$. It gives a relative asymptotic for the Wilson partition function. For time period $n$ with $n/L\to t>0$ and spatial side $L$, the proposed limit of $\log (Z(n)Z(3n)/Z(2n)^2)$ is
+
+$$
+\frac{3d}{2}\log(4/3)+\log\frac{R(t)R(3t)}{R(2t)^2},\qquad
+R(t)=\prod_{m\in\mathbb{Z}^3\setminus\{0\}}(1-e^{-2\pi t|m|})^{-2d}.
+$$
+
+This cancels the vacuum normalization. The count measured from the true vacuum in that draft uses the stronger hypothesis $\beta/L^{12}\to\infty$. The geometric input is a [uniform small-action theorem](papers/criticalgauge.pdf) for a fixed matrix realization. It gives a threshold below which every classical stationary field is flat relative to the prescribed center twist. The gradient estimate $\|\nabla S\|_2\ge c S^{3/4}/L$ controls the classical flow. The quantum mass gap remains open.
+
 On the separate [three-period route](papers/localcurve.pdf), the time second difference of the log partition function per spatial site reaches order $n^{-5}$ with a positive leading coefficient for $M=4n^2$, $\beta=n^{20}$. Thus a strict improvement over this rate must use information on the choice of coupling. Section 2 gives a finite noise interval for estimating this difference through predictions of one link at a time.
 
 ### Counting states and controlling thermal traces
@@ -147,6 +156,8 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [Wilson partition functions and spectral counts at fixed aspect ratio](papers/shapetrace.pdf) | For $\beta/L^4\to\infty$, a relative partition function asymptotic gives a three-period ratio and the law of thermal energy fluctuations. The last section compares the true shifted sector trace to two oscillator factors for $\beta/L^{12}\to\infty$ and $n\ge aL$. | [TeX](notes/shapetrace.tex) · [checks](checks/shapetrace) |
+| [Small action and stationary Wilson fields on four-dimensional tori](papers/criticalgauge.pdf) | A finite collection of Coulomb charts covers the low-action sublevel at bounded aspect ratio. The proposed classical action gap, sharp gradient inequality and deformation to flat fields include center twists. | [TeX](notes/criticalgauge.tex) · [checks](checks/criticalgauge) |
 | [The quartic spectrum below the momentum scale on growing Wilson cubes](papers/jointlevels.pdf) | In the same joint limit, each electric sector has the invariant matrix oscillator spectrum below $o(1/L)$, with a counting law for increasing indices and a long-period trace comparison. | [TeX](notes/jointlevels.tex) · [checks](checks/jointlevels) |
 | [Electric flux splitting in a joint limit on growing Wilson cubes](papers/jointflux.pdf) | If $L\to\infty$ and $\beta/L^{12}\to\infty$, twisted traces retain a path cost on three copies of the maximal torus. This gives a joint limit of the first electric energies, still far from logarithmic tuning. | [TeX](notes/jointflux.tex) · [checks](checks/jointflux) |
 | [Local curvature of the Wilson log trace from one-link predictions](papers/localcurve.pdf) | A three-period second difference is comparable to a sum of squared conditional prediction differences over a fixed noise interval. A Wilson sequence realizes the inverse fifth power with coefficient $48\pi^2\dim G/45$. | [TeX](notes/localcurve.tex) · [checks](checks/localcurve) |

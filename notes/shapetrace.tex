@@ -1,0 +1,856 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\numberwithin{equation}{section}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\om}{\omega}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ii}{\mathrm i}
+\begin{document}
+
+\notetitle{Wilson partition functions and spectral counts at fixed aspect ratio}{Wilson tori at fixed aspect ratio}
+
+\begin{abstract}
+We propose an asymptotic formula with relative error tending
+to zero for the four-dimensional Wilson partition function
+on growing tori of bounded aspect ratio. The inverse coupling
+divided by the number of sites tends to infinity. We include
+compact connected semisimple matrix groups and compare the
+six possible directions of center twist. The proof uses a
+finite covering at small action, the determinant of the
+transverse Gaussian in a constant background and two
+variance estimates for its nonlinear perturbation. This
+gives a limiting law for thermally sampled energies after
+an explicit deterministic shift, and a three-period
+partition function ratio. With a stronger coupling
+hypothesis we also obtain a count at energies of order the
+inverse spatial period measured from the actual vacuum.
+These limits are outside logarithmic running.
+\end{abstract}
+
+\section{The shape limit}
+
+Use a fixed nontrivial compact connected semisimple matrix
+group $G\subset U(m)$ with Lie algebra $\g$, dimension $d$,
+center $Z$ and Riemannian volume $\V_G$ for the norm
+$|X|^2=-m^{-1}\operatorname{Re}\Tr X^2$.
+All group integrations in partition functions use Haar
+probability. Write
+\[
+ v(g)=1-m^{-1}\operatorname{Re}\Tr g,\quad
+ h=\beta^{-1/2},\qquad I_\beta=\int_G e^{-\beta v(g)}\,\dd g .
+\]
+For periods $3\le L\le L_i\le C_0 L$, $1\le i\le4$, set
+$N=\prod_i L_i$. The partition function $Z_{\beta,z}$ is
+the integral of $e^{-\beta S}$ on all $4N$ positive links
+with the Wilson action $S$ and seam twists $z=(z_{ij})_{i<j}
+\in Z^6$ of \cite{criticalgauge}. Each positive face
+contributes $v$ of the face product, multiplied inside
+$v$ by $z_{ij}^{-1}$ at the intersection of seams $i,j$.
+Write $Z_\beta$ for the untwisted integral and $\Delta$
+for the ordinary positive nearest-neighbor Laplacian
+on scalar vertex fields. Primes on determinants omit
+zero modes.
+
+Use the constants of \cite[Section 2]{torons}.
+Let $p$ count the ideals isomorphic to $\su(2)$ and put
+\[
+ \nu=\tfrac32d,\qquad D_\beta=\beta^{d/2}(\log\beta)^p,
+ \qquad \CC_G=\frac{|Z|^4 M_\g}{(2\pi)^\nu\V_G}.
+\]
+Here $M_\g$ is the product over the simple ideals
+$\mathfrak a$ of the integrals of $e^{-P_4}$ on
+$\mathfrak a^4$ with Euclidean measure, where
+$P_4(Y)=\tfrac12\sum_{i<j}|[Y_i,Y_j]|^2$.
+For an ideal isomorphic to $\su(2)$ replace the divergent
+integral by $8\pi^6/c^6$, with $[X,Y]=cX\times Y$ in
+oriented orthonormal coordinates, $c>0$.
+We assume
+\begin{equation}\label{eq:regime}
+             L\to\infty,\qquad h^2 N\to0 .
+\end{equation}
+
+\begin{theorem}\label{th:main}
+Uniformly under \eqref{eq:regime} for bounded aspect ratio,
+\[
+       \frac{Z_\beta}{I_\beta^{3N}}
+         \sim \CC_G D_\beta N^{d/2}(\det{}'\Delta)^{-d},
+       \qquad
+       \frac{Z_{\beta,z}}{Z_\beta}\longrightarrow0
+                              \quad(z\ne1).
+\]
+\end{theorem}
+
+The condition on cubes is $\beta/L^4\to\infty$.
+The coefficient and determinant are the ones in
+\cite[Proposition 3.1]{torons} at fixed periods. An
+error small per site in the log partition function
+would be insufficient for this conclusion.
+
+\subsection{Thermal interpretation}
+
+Take spatial periods $L,L,L$ and temporal period $n$.
+In applying Theorem~\ref{th:main} the reference
+length there may be taken to be $\min(n,L)$.
+Use the physical Wilson transfer $K$ with normalized
+kinetic convolution $e^{-\beta v}/I_\beta$ on the
+spatial links, half the spatial weight on each side
+and the site gauge projection. Thus $\Tr K^n=Z_\beta/I_\beta^{3N}$.
+Write $\lambda$ for its largest eigenvalue.
+In a character sector $\chi$ of the spatial center
+seams $Z^3$ denote the positive eigenvalues by
+$\lambda_{\chi,j}$ and put $E_{\chi,j}=\log(\lambda/\lambda_{\chi,j})$.
+Define
+\[
+ \omega(k)=2\operatorname{arsinh}
+       \big((\textstyle\sum_i\sin^2(k_i/2))^{1/2}\big),\qquad
+ \Lambda=\exp[-d\sum_k\omega(k)],\qquad
+ y_{\chi,j}=L\log(\Lambda/\lambda_{\chi,j}),
+\]
+where the grid is $k_i=2\pi m_i/L$ modulo $2\pi$ in
+three dimensions. In the limit, write
+\[
+ \cR(t)=\prod_{a\in\mathbb Z^3\setminus\{0\}}
+              (1-e^{-2\pi t|a|})^{-2d},\qquad
+ \cW(J)=2\pi\sum_{a,b}|a|J_{a,b}.
+\]
+In $\cW$ the index $a$ ranges over the same nonzero
+vectors, $1\le b\le 2d$ and $J$ is a finitely supported
+array of nonnegative integers.
+
+\begin{corollary}\label{cor:shape}
+If $\beta/L^4\to\infty$ and $n/L\to t\in(0,\infty)$,
+\begin{align}
+ D_\beta^{-1}\sum_j e^{-(n/L)y_{\chi,j}}
+        &\longrightarrow \frac{\CC_G}{|Z|^3}t^{-\nu}\cR(t),
+                                                   \label{eq:moment}\\
+ \log\frac{Z_\beta(n)Z_\beta(3n)}{Z_\beta(2n)^2}
+        &\longrightarrow \nu\log(4/3)
+                      +\log\frac{\cR(t)\cR(3t)}{\cR(2t)^2}.
+                                                   \label{eq:ratio}
+\end{align}
+The three tori in \eqref{eq:ratio} have the same spatial
+periods and bare coupling. For each fixed real $x$,
+\begin{equation}\label{eq:count}
+ \lim D_\beta^{-1}\#\{j:y_{\chi,j}\le x\}
+   =\frac{\CC_G}{|Z|^3\Gamma(1+\nu)}
+                     \sum_J(x-\cW(J))_+^\nu .
+\end{equation}
+If $\beta/L^{12}\to\infty$, one may replace $y_{\chi,j}$
+by $L E_{\chi,j}$ in both \eqref{eq:moment} and
+\eqref{eq:count}.
+\end{corollary}
+
+The deterministic reference $\Lambda$ may differ from
+the true vacuum eigenvalue. In particular a normalized
+count does not on its own exclude a few exceptional
+eigenvalues. Equations \eqref{eq:ratio} and
+\eqref{eq:moment} also give the limit of the fluctuations
+of $L E_{\chi,j}$ about their thermal mean, described
+at the end. For the stronger regime we will combine
+this result with \cite{jointlevels} to include
+arbitrarily long temporal periods.
+
+\section{Localization in four dimensions}
+
+Use the small-action charts of \cite[Theorem 1.2]{criticalgauge}.
+Their centers are fixed tuples $P$ satisfying
+$P_iP_j=z_{ij}P_jP_i$. The reference links are
+$p_{x,i}=P_i$ on the $i$-seam and identity elsewhere.
+Write $K_P=Z_G(P_1,\dots,P_4)$, $\kk=\operatorname{Lie}K_P$,
+$k=\dim\kk$ and $\V_{K_P}$ for the full Riemannian
+volume including disconnected components. The site
+shifts $R_i$ are forward shifts with transport by
+$\Ad_{p_{x,i}}$. Their differences $R_i-I$ define
+the gradient $d_0$, the curl $d_1$ and the scalar
+covariant Laplacian $\Delta_P$ including all colors.
+The fast subspace is
+$\B_P=(\operatorname{im}d_0\oplus\kk^4)^\perp$.
+After site gauge transformations write
+\[
+   U=\exp(A+b)p,\qquad A\in\kk^4,\quad b\in\B_P .
+\]
+For each chart we may work on product domains
+\begin{equation}\label{eq:domain}
+                  L|A|<r,\qquad \norm{d_1 b}_2<r
+\end{equation}
+with $r$ a sufficiently small fixed positive number
+depending on $P$. Use a chart of smaller radius
+to obtain coverage and a larger one for estimates.
+The amplitude $A$ has the one-site norm and other
+spatial norms are unnormalized.
+
+Let $S_A(b)=S(\exp(A+b)p)$ and $H_A=S_A''(0)$ on $\B_P$.
+We recall from \cite[Sections 3 and 5]{criticalgauge}
+that $S_A'(0)=0$ and, with constants allowed to depend
+on $P$,
+\begin{align}
+  c D_{\rm f}\le S_A''(b)&\le C D_{\rm f},\qquad
+       D_{\rm f}=d_1^*d_1|_{\B_P},                 \label{eq:hess}\\
+ \norm u_4+L^{-1}\norm u_2&\le C\norm{d_1u}_2
+                                      \quad(u\in\B_P). \label{eq:sob}
+\end{align}
+Here $S_A''$ is in $b$ only. The upper bound follows
+from the same two derivative estimates on the face
+chord as the lower one. The integrated measure is
+\begin{equation}\label{eq:jac}
+ \frac{N^{3k/2}(\det{}'\Delta_P)^{1/2}}{\V_G^{3N}\V_{K_P}}
+                  J(A+b)\,\dd A\,\dd b ,
+ \qquad J(X)=|\det Q_X| .
+\end{equation}
+In $Q_X$ the site columns are restricted off parallel
+vectors and divided on the right by $\Delta_P^{1/2}$,
+and the transverse columns are the exponential
+derivative in right trivialization. Thus $J(0)=1$.
+The norm of the ordinary Hessian of $\log J$ is
+bounded by $C$ and its fast derivative vanishes at
+$b=0$. Both $J$ and $S_A$ are invariant under each
+$R_i$ on $b$.
+
+\subsection{The complement of small action}
+
+For each fixed $\epsilon>0$ the contribution of
+$S\ge\epsilon$ to $Z_{\beta,z}$ is bounded by
+\begin{equation}\label{eq:tail}
+           e^{-\epsilon/(2h^2)}(Ch)^{3d(N-1)} .
+\end{equation}
+Indeed keep a collection of faces in the remaining
+half action that admit successive single-link Haar
+integrations. In dimension $m'$ split off one direction
+of size $l$ with cross section of $M$ sites. Keep
+all $(m'-1)M(l-1)$ mixed faces on the open steps.
+At the last step keep mixed faces indexed by edges
+of a spanning tree of the section. Integrate the
+wrapping links from the leaves towards the root.
+Then integrate the transverse links of layers
+$l-1,\dots,1$ in that order. Recurse in layer zero,
+starting the induction with no faces in dimension
+one. This keeps
+\[
+       (m'-1)M(l-1)+(M-1)+(m'-2)(M-1)
+                   =(m'-1)(lM-1)
+\]
+faces. In each integration the link occurs in one
+remaining selected face and its integral is
+$I_{\beta/2}\le C h^d$ even with twists. This proves
+\eqref{eq:tail}. Since
+$I_\beta=(2\pi h^2)^{d/2}\V_G^{-1}(1+O(h^2))$
+and $\det{}'\Delta\le 16^N$, the normalized tail
+is negligible on the claimed scale by \eqref{eq:regime}.
+It suffices to integrate over the fixed finite cover,
+taking care of overlaps for the leading terms.
+
+\section{The nonlinear fast integral}
+
+The estimates in this section are uniform in
+\eqref{eq:domain}. Write $m_{\rm f}=3(Nd-k)$.
+We claim
+\begin{equation}\label{eq:fast}
+ \int_{\norm{d_1 b}_2<r}
+    e^{-[S_A(b)-S_A(0)]/h^2} \frac{J(A+b)}{J(A)}\,\dd b
+       =\frac{(2\pi h^2)^{m_{\rm f}/2}}{\sqrt{\det H_A}}
+                              (1+O(h^2 N)).
+\end{equation}
+A pointwise absolute estimate on the cubic correction
+over all faces would be too costly. We use two variance
+inequalities in succession and keep a difference on
+one factor of the Hessian.
+
+\subsection{Interpolation and moments}
+
+Put $b=h u$ and $M=H_A^{-1/2}$ on $\B_P$. Define
+\[
+ R(u)=\frac{S_A(hu)-S_A(0)}{h^2}
+      -\tfrac12\langle u,H_Au\rangle
+      -\log\frac{J(A+hu)}{J(A)} .
+\]
+For $0\le t\le1$ on the fixed ellipsoid
+$\norm{d_1 u}_2<r/h$ take probability proportional to
+\[
+    \exp[-V_t(u)],\qquad
+    V_t(u)=\tfrac12\langle u,H_Au\rangle+tR(u).
+\]
+The Hessian of $V_t$ is at least $cH_A$, by
+\eqref{eq:hess}, the bounded second derivative of
+$\log J$ and $h^2L^2=o(1)$. Consequently
+\begin{equation}\label{eq:bl}
+          \Var_t f\le C\mathbb E_t |M\nabla f|^2 .
+\end{equation}
+This is the convex-domain Poincar\'e estimate for a
+uniformly log-concave density, a consequence of the
+Brascamp--Lieb inequality \cite{variance}. For example
+in $H_A^{1/2}u$ coordinates integrate by parts twice
+on a nonconstant Neumann eigenfunction of the negative
+weighted Laplacian. The integral of the squared operator
+is the sum of the squared Hessian integral, the gradient
+paired with the potential Hessian, and the boundary
+second fundamental form on the tangential gradient
+with the weighted surface measure. The boundary term
+is nonnegative by convexity. The first nonzero
+eigenvalue is therefore at least $c$. The ellipsoid
+is bounded and smooth for each finite lattice.
+
+Both $\mathbb E_t u$ and $\mathbb E_t\nabla R$ vanish
+in $\B_P$. Indeed each must be fixed by the commuting
+shifts $R_i$, whose common fixed space there is zero.
+The matrix $M$ as a map into the full link space has
+\begin{equation}\label{eq:M}
+   \norm M\le C L,\quad
+   \norm{(R_i-I)M}\le C,\quad
+   \sup_e\norm{(M)_e}_{\hs}\le C,\quad
+   \norm M_{\hs}^2\le C N .
+\end{equation}
+The first two bounds use \eqref{eq:hess} and the
+flat complex. For the row bound compare $M^2$ on
+$\B_P$ to $C D_{\rm f}^{-1}$ and use the normalized
+twisted modes, with $N^{-1}\sum_{\mu>0}\mu^{-1}\le C$.
+Consequently each link coordinate has bounded second
+and fourth moments, by \eqref{eq:bl} first on the
+coordinate and then on its square.
+
+At $t=0$ the odd homogeneous cubic has zero integral.
+The fourth order Taylor error is bounded in absolute
+value by $Ch^2\sum_e |u_e|^4$, since the action is a
+sum of smooth face terms of bounded derivatives.
+The log density correction is bounded by
+$Ch^2\norm u_2^2$. Thus $|\mathbb E_0 R|\le Ch^2 N$.
+Since $\mathbb E_t M\nabla R=0$, applying
+\eqref{eq:bl} to $R$ and then to the components
+of $M\nabla R$ gives
+\begin{equation}\label{eq:twice}
+    \Var_t R\le C\mathbb E_t\norm{M R''(u) M}_{\hs}^2 .
+\end{equation}
+
+\subsection{The differentiated cubic}
+
+We verify the bound
+\begin{equation}\label{eq:twoest}
+ \norm{M R''(u) M}_{\hs}
+   \le C\left(h\norm u_2+
+         h^2 L(\sum_e|u_e|^4)^{1/2}+h^2 L\sqrt N\right).
+\end{equation}
+Products here use the Euclidean identifications of
+$\B_P$ with its dual. The $\log J$ term costs
+$Ch^2\norm M\norm M_{\hs}$ by its Hessian bound.
+For the action Hessian subtract the constant term and
+expand in $hu$. The linear part is
+$h S_A'''(0)[u,\cdot,\cdot]$. The remainder is a sum
+of matrices on a fixed number of neighboring links
+with coefficients bounded by $Ch^2$ times the sum
+of neighboring $|u_e|^2$. After composition with $M$
+on one side its Hilbert--Schmidt norm is bounded by
+$Ch^2(\sum_e|u_e|^4)^{1/2}$, by the row estimate
+\eqref{eq:M} and bounded overlap. Use the operator
+norm on the other side. Replacing $S_A'''(0)$ by
+$S_0'''(0)$ costs at most $Ch|A|L\norm u_2$
+in the same way, which is $O(h\norm u_2)$.
+
+At the flat base, the third derivative of the squared
+face chord is a sum of products of its first and second
+derivatives since the chord is zero there. Thus each
+term, after expansion of the curl, has a single
+difference $R_i-I$ on one of the three fields, and
+bounded shifts on the other factors. All pairings
+are invariant under common conjugation. If the difference
+falls on $u$, sum it by parts onto the other two fields.
+Indeed for any invariant trilinear map $T$,
+\begin{align*}
+ \sum_x T((R_i-I)u,v,w)
+    ={}&\sum_x T(u,(R_i^{-1}-I)v,R_i^{-1}w)\\
+       &+\sum_x T(u,v,(R_i^{-1}-I)w).
+\end{align*}
+The formula includes the seam transports. It applies
+also with fixed shifts on any of the fields.
+Now the differenced test factor composed with $M$
+has bounded operator norm. The other test factor
+composed with $M$, then multiplied locally by $u$,
+has Hilbert--Schmidt norm at most $C\norm u_2$
+by \eqref{eq:M}. This proves \eqref{eq:twoest}.
+
+By the moment bounds and $h^2 L^2=o(1)$, the right
+side of \eqref{eq:twice} is $O(h^2 N)$, uniformly
+in $t$. The logarithm of the integral of $e^{-V_t}$
+has derivative $-\mathbb E_t R$ and second derivative
+$\Var_t R$. Its change is $O(h^2 N)$. The initial
+Gaussian mass lost by the ellipsoid is bounded by
+$e^{-c r^2/h^2+C N}$, using \eqref{eq:hess} and
+the ordinary Gaussian exponential moment. This is
+$o(h^2 N)$ under \eqref{eq:regime}. Rescaling gives
+\eqref{eq:fast}.
+
+In fact for the normalized laws $\pi_t$ on the ellipsoid
+we have a conditional approximation in distribution.
+Taking expectations in the log density ratio and
+differentiating $\mathbb E_t R$ gives
+\[
+  D_{\rm KL}(\pi_1\Vert\pi_0)+D_{\rm KL}(\pi_0\Vert\pi_1)
+      =\int_0^1\Var_t R\,\dd t\le C h^2 N.
+\]
+Thus at fixed $A$ the conditional fast law in this
+product domain differs in total variation from the
+unrestricted centered Gaussian of covariance $H_A^{-1}$
+by $O(h\sqrt N)$, by Pinsker's inequality and the same
+tail bound. This compares the fast coordinate $u=b/h$
+at a given background, with no assertion of Gaussianity
+for the background itself.
+
+\section{Cancellation in the determinants}
+
+Put $B_0=\max_{i,j}|[A_i,A_j]|$ and
+\[
+          D_P(A)=
+          \frac{(\det{}'\Delta_P)^{1/2}J(A)}{\sqrt{\det H_A}} .
+\]
+We show
+\begin{align}
+  D_P(0)&=(\det{}'\Delta_P)^{-1}
+              \asymp_P L^{2(d-k)}(\det{}'\Delta)^{-d},
+                                                    \label{eq:base}\\
+  |\log(D_P(A)/D_P(0))|
+                &\le C_P(L|A|+N B_0).               \label{eq:det}
+\end{align}
+The first term on the right of \eqref{eq:det} may be
+replaced by $C_P(L|A|)^2$ for central $P$. It is
+essential to combine the density and the Hessian.
+
+\subsection{A scalar estimate}
+
+Write $\mu(q)=2\sum_{i=1}^4(1-\cos q_i)$. A joint
+angle $\alpha$ of the adjoint actions of the four $P_i$
+gives the grid $q_i=(2\pi n_i+\alpha_i)/L_i$.
+In the following sums omit $q=0$ when present.
+For the fixed finite list of angles,
+\begin{equation}\label{eq:scalar}
+ \sum_{q\ne0} \log\frac{\mu(q+v)}{\mu(q)}
+           =O_P(L|v|),\qquad |v|\le c_P/L ,
+\end{equation}
+and the bound is $O((L|v|)^2)$ for the zero angle grid.
+Also
+\begin{equation}\label{eq:shiftbase}
+ \sum_{q\ne0}\log\mu(q)=
+ \log\det{}'\Delta -2\mathbf1_{\alpha\ne0}\log L+O_P(1).
+\end{equation}
+For a proof, replace $\log\mu(q)$ by a smooth periodic
+function $f_L$ equal to $-2\log L$ on $|q|\le a/L$
+and to $\log\mu$ on $|q|\ge 2a/L$ with a smooth cutoff
+in $Lq$. Choose $a>0$ small so that every nonzero
+point of every grid stays outside the larger ball,
+even after the indicated small shifts. Near zero,
+the derivatives of order $j\ge1$ of $\log\mu$ are
+$O_j(|q|^{-j})$ by scaling on annuli. Thus
+$\norm{\partial^{5+j} f_L}_1\le C L^{1+j}$ for
+$j=0,1,2$, as the transition subtracts the constant
+$-2\log L$. For a derivative of order $j$, the
+difference of its grid sum from $N$ times its torus
+mean is bounded by
+\[
+      C N L^{1+j}\sum_{n\in\mathbb Z^4\setminus\{0\}}
+                       (L|n|)^{-5}\le C L^j.
+\]
+Indeed only frequencies $(L_i n_i)_i$ survive in
+the grid sum, and five integrations by parts give
+the displayed bound. The mean is zero for $j>0$.
+At $j=0$ the omitted zero has value $-2\log L$,
+giving \eqref{eq:shiftbase} by subtraction of the
+unshifted grid. For \eqref{eq:scalar} integrate the
+gradient bound along $v$, taking $c_P\le a$ so the
+excluded mode stays constant there. On the zero
+angle grid the initial gradient sum vanishes by
+inversion and the Hessian bound suffices.
+At $A=0$ the fast Hessian contains three copies of
+the nonparallel covariant scalar spectrum. Since
+exactly $k$ angles are zero counting multiplicity,
+this proves \eqref{eq:base}.
+
+\subsection{Constant backgrounds}
+
+If the $A_i$ commute, simultaneously diagonalize
+$\Ad_{P_i}$ and $\exp(\ad A_i)$, writing the latter
+angles as $v_i$ in each color. The covariant differences
+for the full background have multipliers
+$e^{\ii(q_i+v_i)}-1$. The parallel block of $Q_A$
+uses only the exponential derivative on $\kk^4$ with
+log absolute determinant $O(|A|^2)$ by skewness of
+its first variation. On every other mode, let $D$ be
+the new gauge column, $T$ the exponential derivative
+on the original transverse space, and $\Pi$ orthogonal
+projection off $D$. Put $M_0=T^*\Pi T$. In the numerator
+of $D_P(A)$ the original gradient normalization cancels
+and the contribution is
+\[
+             \sqrt{\mu(q+v)}\sqrt{\det M_0}.
+\]
+At the flat background the face derivative is the
+covariant curl on right-trivialized increments. It kills
+$D$, and its squared norm on $D^\perp$ is $\mu(q+v)$
+times the identity. Thus the Hessian on this transverse
+block is $\mu(q+v)M_0$, of size three. The quotient
+is precisely $\mu(q+v)^{-1}$. One can calculate on
+complexified arrays since the products count the
+conjugate modes with their original real multiplicities.
+Now \eqref{eq:scalar} gives \eqref{eq:det} in this case.
+
+For arbitrary $A$ we have
+\begin{equation}\label{eq:second}
+             \norm{\partial_A^2\log D_P(A)}\le C_P N.
+\end{equation}
+For $J$ this follows from the ordinary array bound
+since $A$ is repeated at all sites. For $H_A$ the
+commuting flat shifts still commute with the Hessian,
+even when the $A_i$ fail to commute with each other.
+On the block with $\sigma=\sqrt{\mu(q)}>0$ its
+eigenvalues are comparable to $\sigma^2$ by
+\eqref{eq:hess}. Its first and second derivatives
+are $O_P(\sigma)$ and $O_P(1)$. Indeed the face chord
+at $A$ has size $O(|A|^2)$ and its first fast derivative
+on this mode has norm $O(\sigma+|A|)$ by locality and
+the curl at zero. All higher local derivatives needed
+here are bounded, and $|A|\le C_P\sigma$. Differentiating
+the squared chord twice in the fast directions and
+then in $A$ gives the bounds. Differentiation of the
+log determinant thus costs $C_P/\mu(q)$ per block.
+Sum over the grid to obtain \eqref{eq:second}.
+
+Project $A$ orthogonally onto a common Cartan subalgebra
+of $\kk$ to write $A=Y+Z'$ with $|Z'|^2\le C_P B_0$.
+This is the finite-dimensional estimate of
+\cite[Section 2.1]{jointflux} for four entries. To
+recall its proof, discard the center, scale the largest
+entry to norm one and work near a fixed value of this
+entry. By a small conjugation put it in the centralizer
+of that value. Its adjoint map on the complement has
+uniformly bounded inverse there, so the complementary
+parts of all three other entries are bounded by a
+constant times the maximum bracket in the scaled tuple.
+Projecting them to the centralizer preserves this order
+for all brackets. Induct in the proper centralizer,
+of full rank, and use a finite cover and homogeneity.
+Averaging by the torus of this Cartan fixes $Y$ and
+kills $Z'$. The determinant quotient is invariant
+under this action because it fixes $P$. Its linear
+variation at $Y$ in direction $Z'$ vanishes.
+Apply \eqref{eq:second} and the commuting case to
+obtain \eqref{eq:det}.
+
+\section{The constant variables and the leading coefficient}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Combine \eqref{eq:fast} with \eqref{eq:jac} and the
+expansion of $I_\beta$. The normalized contribution
+of a product domain \eqref{eq:domain} is
+\begin{equation}\label{eq:patch}
+ (1+o(1))\frac{N^{3k/2}}{\V_{K_P}(2\pi h^2)^{3k/2}}
+     \int_{L|A|<r} e^{-S_A(0)/h^2}D_P(A)\,\dd A .
+\end{equation}
+For the slow action the unit square integral in
+\cite[Section 3]{criticalgauge} gives
+\[
+  (1-C|A|^2)N P_4(A)\le S_A(0)\le N P_4(A).
+\]
+Indeed all integrands for a single commutator have
+the same norm, and their pairwise differences are
+$O(|A|)$ times that norm. Apply the variance identity.
+If $x=S_A(0)/h^2$, then
+$C N B_0\le C' h\sqrt N\sqrt x
+          \le \eta x+C'' h^2 N/\eta$
+with $\eta=h\sqrt N=o(1)$. This controls
+the noncommuting determinant cost with a vanishing
+relative change of the coefficient of $x$.
+
+Put $Y=N^{1/4}A$ so $\dd A=N^{-k}\dd Y$ and
+$NP_4(A)=P_4(Y)$. Let $z_0=\dim Z(\kk)$, the dimension
+of the Lie algebra center, and let $p'$ count its
+$\su(2)$ ideals. The bounded-ball estimate in
+\cite[Lemma 2.1]{torons} gives
+\[
+ \int_{|Y|\le C r} e^{-(1-o(1))\beta P_4(Y)}\,\dd Y
+                   \le C h^{2(k-z_0)}(\log\beta)^{p'} .
+\]
+Use \eqref{eq:base} and \eqref{eq:det}. Equation
+\eqref{eq:patch} is bounded by
+\[
+   C_P(\det{}'\Delta)^{-d}
+          L^{2(d-k)}N^{k/2} h^{-k-2z_0}(\log\beta)^{p'} .
+\]
+Here $L^{2(d-k)}N^{k/2}\asymp N^{d/2}$.
+The fixed algebra $\kk$ splits over the simple ideals
+of $\g$ since $G$ is connected. On each ideal on
+which the fixed algebra is proper, the dimension
+inequality of \cite[Section 2]{torons} gives
+$k_{\rm part}+2z_{\rm part}\le d_{\rm part}$,
+with equality only for a line in $\su(2)$.
+Consequently if $k<d$ then either $k+2z_0<d$ or
+$k+2z_0=d$ and $p'<p$. Every such chart is lower
+order. This argument includes nontoral tuples and
+every possible zero of a nonidentity twisted action.
+
+When $k=d$ the tuple is central, the twist is trivial
+and $K_P=G$. In this case the determinant at zero
+is $(\det{}'\Delta)^{-d}$ exactly. On $L|A|<r$
+the remaining determinant cost is at most $C r^2$
+in the logarithm apart from the absorbed term.
+By \cite[Lemma 2.1]{torons}, on any fixed ball of
+positive radius the integral of $e^{-\beta P_4(Y)}$
+is asymptotic to $h^{2d}(\log\beta)^p M_\g$.
+The result is unchanged by $1+o(1)$ relative changes
+in $\beta$, and by sandwiching the variable ball
+between two fixed balls. Thus the contribution of
+each central chart is, up to factors between
+$e^{-Cr^2}(1-o(1))$ and $e^{Cr^2}(1+o(1))$,
+\[
+        (\det{}'\Delta)^{-d} N^{d/2}D_\beta\,
+                     \frac{M_\g}{\V_G(2\pi)^\nu}.
+\]
+The $|Z|^4$ central charts are disjoint at small $r$
+by the mean loop comparison of \cite[Section 3]{criticalgauge}.
+Use their sum for a lower bound. For the upper bound
+select all these central neighborhoods in the finite
+cover, then cover the remaining compact set of exact
+tuples by finitely many noncentral neighborhoods.
+The latter contributions are negligible for each fixed
+$r$, as is the complement by \eqref{eq:tail}.
+For twisted sectors without a flat field only the
+tail occurs. Letting $r$ tend to zero after the joint
+limit proves the theorem.
+\end{proof}
+
+\section{Thermal laws and the first momentum threshold}
+
+\begin{proof}[Proof of Corollary~\ref{cor:shape}]
+The determinant on the $n$ by $L^3$ lattice satisfies
+\begin{equation}\label{eq:product}
+ (\det{}'\Delta)^{-d}=n^{-2d}\Lambda^n
+                  \prod_{k\ne0}(1-e^{-n\omega(k)})^{-2d}.
+\end{equation}
+Indeed at fixed nonzero spatial momentum the product
+over temporal frequencies equals $2(\cosh(n\omega(k))-1)$
+by the roots of unity identity. At zero spatial
+momentum the product after omission of the constant
+mode is $n^2$. For $n/L\to t>0$ the product remaining
+in \eqref{eq:product} tends to $\cR(t)$ by dominated
+convergence of logs, since $n\omega(k)\ge c_t |a|$
+for the centered integer representative $a$ of $k$.
+Projecting to a character inserts the average over
+temporal twists with the conjugate character factors,
+as in \cite[Section 6]{torons}. Only the identity
+contributes at leading order. Since
+$N^{d/2}n^{-2d}=(L/n)^\nu$, this proves
+\eqref{eq:moment}. In the three-period log ratio
+the factors $I_\beta^{3N}$ and $\Lambda^n$ cancel,
+as do the constants independent of $n$. This proves
+\eqref{eq:ratio}.
+
+For inversion, set $\mu_L=D_\beta^{-1}\sum_j
+\delta_{y_{\chi,j}}$. Its Laplace transform at every
+fixed $t>0$ tends to the right side of \eqref{eq:moment}.
+To see this between grid points use convexity of the
+transform in $t$. An upper bound comes from the
+secant between adjacent grid points, a lower one by
+extending the secant from the preceding two. The
+same argument applies on any compact subinterval
+of $(0,\infty)$. All these transforms are finite
+eventually by trace class at integer powers.
+The limiting transform is that of the locally finite
+measure
+\[
+       \frac{\CC_G}{|Z|^3\Gamma(\nu)}
+                 \sum_J(y-\cW(J))_+^{\nu-1}\,\dd y
+                     \quad\text{on }\R .
+\]
+Indeed expand the convergent product and use the
+gamma integral. For a fixed $t_0>0$ the finite
+measures $e^{-t_0 y}\mu_L$ have uniform exponential
+tails in both directions by the transforms at
+$t_0/2$ and $2t_0$. Every subsequential limit is
+identified by its moment generating function near
+zero, hence is the displayed measure with the same
+tilt. The limit has no atoms. Undo the weight on
+$(-\infty,x]$, where its inverse is bounded. This
+gives \eqref{eq:count}, even if some $y_{\chi,j}$
+are negative. Finally
+$L\log(\lambda/\Lambda)=o(1)$ under $\beta/L^{12}\to\infty$
+by \cite{jointflux}, proving the replacements.
+\end{proof}
+
+In the Gibbs probability on the levels of one sector
+at $n/L\to t$, the limiting law for $y_{\chi,j}$
+is the sum of an independent gamma variable of
+shape $\nu$ and rate $t$ and the variable $\cW(J)$
+with independent geometric occupations of ratios
+$e^{-2\pi t|a|}$. This follows from the same tilted
+measure, and the uniform exponential tails imply
+convergence of all moments. Thus the fluctuations
+about the mean of $L E_{\chi,j}$ have this limiting
+law centered about its own mean even without a
+vacuum estimate. For example the limiting variance is
+\[
+ \frac{\nu}{t^2}+
+       2d\sum_{a\ne0}\frac{(2\pi |a|)^2e^{-2\pi t |a|}}
+                                 {(1-e^{-2\pi t |a|})^2}.
+\]
+
+\subsection{Three neighboring periods}
+
+Let $V(t)$ denote the variance in the preceding
+display. For even $n=2j$ define $F(n)=\log Z_\beta(n)$
+on the full ordinary torus and
+\[
+           H_j=F(n-2)+F(n+2)-2F(n).
+\]
+This is the local curvature of \cite{localcurve}.
+In the regime of Corollary~\ref{cor:shape},
+\begin{equation}\label{eq:curv}
+     L^2 H_j\longrightarrow 4 V(t),\qquad
+      \frac{n^5 H_j}{L^3}\longrightarrow 4t^5 V(t).
+\end{equation}
+Indeed the all-sector tilted law has the same limit
+and uniform exponential tails, since the number of
+sectors is fixed. If $K_n(z)$ is the log moment
+generating function of $y$ in this law, the exact
+identity $H_j=K_n(2/L)+K_n(-2/L)$ follows by
+cancellation of the linear normalization. Uniform
+exponential moments bound its first four derivatives
+on a common interval about zero. The odd terms cancel
+and $K_n''(0)\to V(t)$, giving \eqref{eq:curv}.
+Simply differentiating a relative $1+o(1)$ estimate
+for the three partition functions separately would
+not imply this conclusion.
+
+There is an iterated small-aspect limit
+\[
+       \lim_{t\downarrow0}4t^5V(t)
+          =\frac{4d}{\pi^2}\int_0^\infty
+                \frac{r^4 e^{-r}}{(1-e^{-r})^2}\,\dd r
+          =\frac{48\pi^2 d}{45}.
+\]
+Use the three-dimensional Riemann sum for the radial
+function $r^2e^{-r}/(1-e^{-r})^2$, continuous at zero
+and exponentially decreasing at infinity. In the integral
+expand $e^{-r}/(1-e^{-r})^2=\sum_{m\ge1}m e^{-mr}$
+and use $\sum m^{-4}=\pi^4/90$. This order of limits
+does not give a general theorem for $n/L\to0$ along
+the original lattice sequence.
+
+\subsection{Matching to arbitrarily long periods}
+
+Assume now $\beta/L^{12}\to\infty$ and let $e_j$ be
+the adjoint invariant oscillator levels of
+\cite{jointlevels} at unit volume. Put
+\[
+ H(t)=\sum_j e^{-t(e_j-e_1)},\qquad
+ \delta=\beta^{-1/3}/L,\qquad
+ R_L(n)=\prod_{k\ne0}(1-e^{-n\omega(k)})^{-2d}.
+\]
+For any fixed $a>0$ one has
+\begin{equation}\label{eq:all}
+ \sup_{\chi,\,n\ge aL}
+ \left|\frac{\sum_j e^{-n E_{\chi,j}}}
+       {e^{-nE_{\chi,1}} R_L(n) H(n\delta)}-1\right|\to0
+\end{equation}
+for real powers $n$. Indeed when $n/L\to t$ in
+$(0,\infty)$ use the convexity argument above,
+$L E_{\chi,1}\to0$ and
+$H(v)\sim 3^p \CC_G |Z|^{-3} v^{-\nu}(\log(1/v))^p$
+as $v\downarrow0$ from \cite{semisimple}.
+The $3^p$ cancels the factor from
+$\log(1/(n\delta))\sim(\log\beta)/3$.
+
+For $b=n/L\to\infty$, $R_L(n)\to1$. By
+\eqref{eq:moment} the shifted sector trace at $L$
+is $O(D_\beta)$. The relative tails of the trace
+can now be bounded without any factor exponential
+in the volume. In fact for all $b\ge2$,
+\begin{equation}\label{eq:poly}
+                 D_\beta/H(n\delta)\le C(1+b)^{\nu+1}
+\end{equation}
+for large indices. For $b\le\beta^{1/6}$ use the
+small-time asymptotic with
+$\log(1/(n\delta))\ge(\log\beta)/6$.
+For $\beta^{1/6}<b\le\beta^{1/3}$ use
+$H(n\delta)\ge c(n\delta)^{-\nu}$ and
+$(\log\beta)^p\le Cb$. Above this range use $H\ge1$.
+Thus the shifted trace above energy $b^{-1/2}/L$
+is at most $C D_\beta e^{-(b-1)/\sqrt b}=o(H(n\delta))$.
+The oscillator trace above the corresponding scaled
+cutoff is bounded the same way by using its value
+at $L\delta$. Below the cutoff, the relative comparison
+of both lists of positive shifted energies follows
+from \cite[Theorem 1.1]{jointlevels}, starting with
+either list. Indeed for
+$\widetilde E_{\chi,j}=E_{\chi,j}-E_{\chi,1}$
+the corresponding deficit is
+$1-(\lambda/\Lambda)e^{-E_{\chi,1}}e^{-\widetilde E_{\chi,j}}$.
+Use $L\log(\lambda/\Lambda)=o(1)$, $E_{\chi,1}=o(\delta)$
+and the strictly positive first oscillator spacing.
+Compare from above and below with $H$
+at arguments $(1\pm o(1))n\delta$. Their ratios
+to $H(n\delta)$ tend to one by regular variation
+at zero, continuity and convergence to one at infinity.
+This proves \eqref{eq:all} by subsequences.
+
+\paragraph{Scope and checks.}
+The finite tests in \path{checks/shapetrace/} cover
+determinant identities, shifted sums, centralizer
+powers, ratios and a finite spectral inversion.
+They do not establish the uniform estimates for
+the interacting measure. In particular no result
+here controls $\beta$ of order $\log L$. The positive
+limit in \eqref{eq:ratio} describes boxes under
+\eqref{eq:regime}, with no inference of gaplessness
+or of a mass gap for physical continuum Yang--Mills.
+
+\begin{thebibliography}{9}
+\bibitem{criticalgauge}
+\emph{Small action and stationary Wilson fields on
+four-dimensional tori}, companion draft,
+\path{papers/criticalgauge.pdf}.
+\bibitem{torons}
+\emph{A weak-coupling counting law for the Wilson transfer
+spectrum on a fixed torus}, companion draft, \path{papers/torons.pdf}.
+\bibitem{variance}
+A.~V.~Kolesnikov and E.~Milman,
+\emph{Brascamp--Lieb type inequalities on weighted
+Riemannian manifolds with boundary},
+\href{https://arxiv.org/abs/1310.2526}{arXiv:1310.2526}.
+\bibitem{jointflux}
+\emph{Electric flux splitting in a joint limit on growing
+Wilson cubes}, companion draft, \path{papers/jointflux.pdf}.
+\bibitem{jointlevels}
+\emph{The quartic spectrum below the momentum scale on
+growing Wilson cubes}, companion draft, \path{papers/jointlevels.pdf}.
+\bibitem{semisimple}
+\emph{Wilson levels and a uniform thermal approximation
+for semisimple groups on a fixed lattice}, companion draft,
+\path{papers/semisimple.pdf}.
+\bibitem{localcurve}
+\emph{Local curvature of the Wilson log trace from
+one-link predictions}, companion draft,
+\path{papers/localcurve.pdf}.
+\end{thebibliography}
+\end{document}
