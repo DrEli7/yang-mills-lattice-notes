@@ -14,9 +14,14 @@ The main missing step is an estimate at large **physical** distances that surviv
 | --- | --- | --- |
 | Leading transfer eigenvalues on spatial cubes | [Vacuum pressure drop](papers/logtest.pdf), Sections 3 and 6, followed by the [one-cube test](papers/onebox.pdf) | A [bounded reading on one cube](#a-bounded-reading-on-a-single-cube) and a large-distance bound on the successive drops in every shape limit |
 | Joint laws on the original periodic cube | [Information between cuts and a slab](papers/information.pdf), or the [half-period shift](papers/shift.pdf) | Bounds on information or translation cost. The [smeared-field argument](papers/smear.pdf) specifies the needed reconstruction and approximation. |
+| The original thermal trace and point-field bounds | [Thermal cost of local transitions](papers/coding.pdf), Theorems 1.1 and 2.1 | A log trace exponent below three at logarithmic time, with the stronger point-field hypotheses in Section 7 |
 | The normalized thermal trace on the original cube | [Two-dimensional arrays](papers/planes.pdf), Theorems 1.1 and 1.2 | A bound on the log trace, with exponent below two at logarithmic time, or separate estimates at two times |
 | A thermal trace difference and one auxiliary cylinder | [Information on a long cylinder](papers/cells.pdf), Theorems 1.1 and 4.1 | A growth bound on the log trace difference and sublinear cylinder excess, or [linear excess with separated moments](papers/batches.pdf) |
 | Correlators after reconstruction | [Energy density](papers/stress.pdf) and the [low-energy stress tensor](papers/ward.pdf) | The required decay or suppression at low energies, with the translation Ward identities |
+
+One way to read the [thermal cost argument](papers/coding.pdf) is to fix a positive energy $E$ in a proposed reconstructed phase. If $cE<3$, the difference of the log traces at times $c\log R$ and $R$ must have growth exponent at least $3-cE$ in the transfer limits, under the paper's hypotheses. Consequently a bound of $R^{b+o(1)}$ on the **log** of the normalized trace at $c\log R$, with $b<3$, would give the lower spectral bound $(3-b)/c$.
+
+The proof uses [point insertions](papers/pointlimit.pdf), [finite propagation](papers/pointcone.pdf), and [detection by a filtered word](papers/visible.pdf). It assumes uniform bounds on replicated cells and separated field reconstruction. It uses rare local operations and a binary measurement for each possible location. Its energy estimate and its probability of detection retain the same transition strength. **The needed upper bound on the actual Wilson thermal trace remains open.**
 
 The [explicit Wilson calculation](papers/vacuum.pdf) reaches a short-distance regime. Its limit for the scaled pressure drop per group dimension is $1.5703817\ldots$. The proof needs $L^{12}=o(\beta)$ and does not determine the large-distance behavior. The [reading guide](#reading-guide) links each manuscript to its source and checks.
 
@@ -89,6 +94,10 @@ In the Euclidean notes, the Wilson face action is $\beta(1-\operatorname{Re}\ope
 
 | Manuscript | Main claim to check | Source and computation |
 | --- | --- | --- |
+| [A thermal cost for spatially separated positive-energy transitions](papers/coding.pdf) | A positive energy E requires a log trace difference with exponent at least 3 − cE at logarithmic time when cE is below three, subject to the field inputs. | [TeX](notes/coding.tex) · [checks](checks/coding) |
+| [Point insertions in a periodic transfer limit](papers/pointlimit.pdf) | Replicated cell estimates control matrix elements on bounded energy intervals and thermal moments of time-smeared fields. | [TeX](notes/pointlimit.tex) · [checks](checks/pointlimit) |
+| [Finite propagation for point insertions in a periodic transfer limit](papers/pointcone.pdf) | Diagonal replication and distributional boundary values give a commutator estimate for point fields with polynomial energy bounds. | [TeX](notes/pointcone.tex) · [checks](checks/pointcone) |
+| [Detecting positive energy with filtered point insertions](papers/visible.pdf) | An open interval meeting a phase spectrum can be detected by one fixed product of fields with smooth energy filters. | [TeX](notes/visible.tex) · [checks](checks/visible) |
 | [A two-dimensional array of observations in a thermal gap test](papers/planes.pdf) | Control of many reflected differences permits a log trace exponent below two using only the original cube. | [TeX](notes/planes.tex) · [checks](checks/planes) |
 | [Finite propagation in a transfer limit on a Wilson torus](papers/causal.pdf) | A twisted diagonal transfer and a four-point continuation give local commutation for bounded equal-time probes at fixed physical period. | [TeX](notes/causal.tex) · [checks](checks/causal) |
 | [From a linear cylinder bound to a local spectral gap](papers/batches.pdf) | Independent binary noise and separated field moments allow linear growth of the cylinder excess. | [TeX](notes/batches.tex) · [checks](checks/batches) |

@@ -1,0 +1,528 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\dom}{\mathcal D}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Point insertions in a periodic transfer limit}{Point insertions on a torus}
+
+\begin{abstract}
+We construct finite-energy matrix elements of shrinking Wilson
+lattice insertions on a subsequence at fixed physical period.
+The inputs are a relative trace bound and a power estimate in
+replicated cells. The resulting forms satisfy polynomial energy
+bounds. Their separated Euclidean correlations are transfer
+traces, including when every time gap is shorter than a quarter
+period. We also bound thermal moments of fields smeared in real
+time, uniformly in the period. These arguments require neither
+a supremum bound uniform in the mesh nor a rate of growth of the
+thermal trace with the period. The hypotheses on the lattice
+fields and the partition function are explicit.
+\end{abstract}
+
+\section{Inputs and statement}
+
+Let the gauge group be a compact matrix group in $U(d)$.
+Use the isotropic Wilson measure with Haar probabilities on links.
+The factor for a face with holonomy $U_p$ is
+$\exp\{\beta(\operatorname{Re}\Tr U_p/d-1)\}$. The parameter
+$\beta\ge0$ may vary with the mesh and period. Fix physical
+units, a period $R\in4\N$ and a mesh $a$ with $M=R/a\in4\N$.
+Take $a\downarrow0$ at fixed $R$.
+
+
+Write $T_a$ for the positive one-step transfer on a spatial
+$M$-cube divided by its top eigenvalue. Use the ordinary
+time convention of \cite[Section 2]{causal}, with later times
+on the left. Assume
+\begin{equation}\label{eq:compact}
+    \frac{Z(M/4,M,M,M)}{Z(M,M,M,M)^{1/4}}
+       =\frac{\Tr T_a^{M/4}}{(\Tr T_a^M)^{1/4}}\le C_R<\infty
+\end{equation}
+on the selected mesh tail. No upper bound uniform in $R$ is imposed.
+A bounded defect on one fixed physical cube of side less than $R/4$
+suffices by \cite[Section 4]{covers}.
+
+Use fixed cell sides $s=s_l$ decreasing to zero with
+\begin{equation}\label{eq:scales}
+ s_0\le1,\qquad s_l\ge c_*s_{l-1}^2,\qquad
+ p_s=R/(2s)\in 2\N .
+\end{equation}
+For every fixed $s$, take $s/a$ an odd integer on sufficiently
+fine meshes. The hierarchy and $c_*>0$ are common to the periods
+considered. One can start the sequence at any sufficiently fine
+fixed side.
+
+Take a finite family of complex gauge-invariant cylinders $F_a$
+centered at lattice sites, bounded at each cutoff. Their support
+radii in physical units go to zero at fixed $R$. Use literal
+translations and include conjugates and signed coordinate
+permutations with the actual action on oriented links. In
+particular, $\Theta F_a$ is the conjugate of the cylinder
+reflected about its central time slice. For a centered copy in
+a tiling of side $s$ write
+\[
+ z_s(F_a)=\left(\E\prod_\gamma\mathcal R_\gamma F_a
+                                        \right)^{(s/R)^4}.
+\]
+Here each cell receives the copy by successive seam reflections,
+including conjugation at each reflection. The seams pass through
+link midpoints. We use the chessboard inequality on this tiling
+and the following centered estimate, including the variants above:
+\begin{equation}\label{eq:cell}
+                       z_s(F_a)\le C s^{-d_0},\qquad d_0\ge0 .
+\end{equation}
+The constants apply to every listed period and every listed
+fixed side, on sufficiently fine meshes for that choice. In
+particular, at a given period all the sides in \eqref{eq:scales}
+must be available in the mesh limit. We do not use a side
+decreasing with $a$.
+
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:compact}--\eqref{eq:cell} there is a transfer
+limit on a subsequence at each fixed $R$. It has a Hamiltonian
+$H_R\ge0$ with bottom zero, a basis of energy eigenvectors, and
+\[
+ Z_R(t)=\Tr e^{-tH_R},\quad Z_R(R/4)<\infty,\qquad
+ Y_R=\log Z_R(R),\qquad \rho_R=e^{-RH_R}/Z_R(R).
+\]
+For any countable collection of spatial placements specified by
+sequences of sites, one can use a common subsequence. Write
+$H=H_R$, $P_E=\mathbf 1_{[0,E]}(H)$ and $A=A_R(x)$ for the
+limiting matrix of a chosen insertion at a chosen placement.
+
+\begin{enumerate}[leftmargin=*,label=\textup{(\roman*)}]
+\item The matrix defines a form on finite-energy vectors.
+The reflected conjugate gives the adjoint form. For each fixed $s$
+the matrix $B_s(A)=e^{-sH}Ae^{-sH}$ represents a Schatten
+operator and
+\begin{align}
+        \norm{B_s(A)}_{p_s}
+             &\le Z_R(R)^{1/p_s} C s^{-d_0},\label{eq:heat}\\
+        \norm{P_E A P_E}
+             &\le C'(1+E+Y_R/R)^{2d_0} .\label{eq:energy}
+\end{align}
+
+\item For insertions $A_1,\ldots,A_m$ in decreasing Euclidean
+time order, let $g_j>0$ be the gap to the next insertion,
+cyclically, with $\sum_j g_j=R$. The cutoff expectations with
+these limiting gaps converge on the subsequence to
+\begin{equation}\label{eq:euclid}
+ \frac{1}{Z_R(R)}\Tr\prod_{j=1}^m
+       \left(B_s(A_j)e^{-(g_j-2s)H}\right),\qquad 2s<\min_j g_j .
+\end{equation}
+This defines the trace notation with factors $A_j e^{-g_j H}$.
+Its modulus is at most $(Cs^{-d_0})^m$, also when each form is
+independently translated in real time by
+$A_j(t_j)=e^{\ii t_j H}A_j e^{-\ii t_j H}$.
+
+\item For $\phi\in\Sc(\R)$ define a time smear $B$ by
+\[
+    B=\int_{\R}\phi(t) A(t)\,\dd t,\qquad
+    B_{ij}=b(E_i-E_j) A_{ij},\qquad
+    b(\omega)=\int_\R \phi(t)e^{\ii t\omega}\,\dd t .
+\]
+Here $E_i$ are the eigenvalues of $H$. Such smears preserve
+$\dom_\infty=\bigcap_{k\ge0}\operatorname{Dom}(1+H)^k$.
+If $\operatorname{supp} b\subset[-\Lambda,\Lambda]$ then
+$B P_E=P_{E+\Lambda} B P_E$ and
+\begin{equation}\label{eq:band}
+ \norm{B P_E}\le C'\norm{\phi}_1
+                 (1+E+\Lambda+Y_R/R)^{2d_0}.
+\end{equation}
+For fixed $m$ and fixed time tests the thermal moments
+\begin{equation}\label{eq:moments}
+         \left|\Tr \rho_R B_1(t_1)\cdots B_m(t_m)\right|
+                  \le C_{m,\phi_1,\ldots,\phi_m}
+\end{equation}
+are bounded uniformly in $R$, the placements and the real shifts
+$t_j$. The bounds in \textup{(ii)} and \textup{(iii)} also allow
+a contraction commuting with $H$ after each insertion.
+In \textup{(iii)} adjoint smears and any fixed number of commutators
+of smears with $H$ may be used as factors.
+\end{enumerate}
+\end{theorem}
+
+All constants in the conclusions may depend on the fixed family
+and the hierarchy. In \eqref{eq:band} the subscript on
+$\norm{\phi}_1$ denotes the $L^1$ norm. An unsmeared matrix need
+not send an individual energy eigenvector to a Hilbert-space
+vector. Formula \eqref{eq:euclid} keeps positive gaps around
+such insertions.
+
+\section{Construction at fixed period}
+
+\subsection{Energy selection}
+
+Let $e^{-a E_{a,j}}$ be the positive eigenvalues of $T_a$ in
+decreasing order with multiplicity, padding the energy list by
+$+\infty$ if necessary. Use only the positive eigenspaces in
+energy matrices. The ordinary transfer is self-adjoint and
+positive semidefinite, by gauge averaging of positive one-link
+kernels and the equal split of the tangential plaquette weights
+as in \cite[Section 2]{causal}. At fixed cutoff it is compact.
+Put $Z_a(t)=\sum_j e^{-tE_{a,j}}$ for $t>0$. From
+\eqref{eq:compact} and $Z_a(R)\le Z_a(R/4)$,
+\[
+  1\le Z_a(R)\le Z_a(R/4)\le C_R^{4/3},\qquad
+              e^{-R E_{a,j}/4}\le C_R^{4/3}/j .
+\]
+Extract limits of all energies in $[0,\infty]$. The indices with
+finite limits give the basis and diagonal Hamiltonian stated in
+the theorem. The top transfer eigenvalue gives energy zero.
+Fatou's lemma gives $Z_R(R/4)\le C_R^{4/3}$. In addition
+$Z_a(R)\to Z_R(R)$ since the tails at $R$ are dominated by a
+constant at fixed $R$ times $\sum_{j>J}j^{-4}$.
+
+\subsection{Marked slabs}
+
+Place a cylinder $F_a$ at time zero and at its prescribed spatial
+site, in a slab of width $2s$ centered on its time slice. Denote
+by $B_{a,s}$ the kernel obtained by integrating the links in this
+slab against the Wilson weight with insertion $F_a$. Fix the
+spatial links at both ends, split the endpoint slice weights
+equally, and use the same scalar normalization per step as in
+$T_a$. Without the insertion this gives $T_a^{2s/a}$. The kernel
+is Hilbert--Schmidt at each fixed mesh. Conjugation and time
+reflection give the adjoint kernel. For $s'>s$ and sufficiently
+fine mesh the same cylinder in the larger slab gives
+\begin{equation}\label{eq:glue}
+ B_{a,s'}=T_a^{(s'-s)/a} B_{a,s} T_a^{(s'-s)/a}.
+\end{equation}
+This follows by integrating the blank intervals. A zero
+eigenspace of $T_a$ contributes nothing once a blank step
+separates a mark from each end.
+
+The trace of $(B_{a,s}^*B_{a,s})^{p_s/2}$ divided by $Z_a(R)$
+is a column of $p_s$ alternating insertions at spacings $2s$.
+Translate the tiling so that the first insertion is centered.
+The other occupied cells are every second cell along that
+axis. The chessboard inequality with identities elsewhere gives
+\begin{equation}\label{eq:meshmark}
+     \norm{B_{a,s}}_{p_s}
+             \le Z_a(R)^{1/p_s} C s^{-d_0} .
+\end{equation}
+Each required orientation is among the variants of
+\eqref{eq:cell}. This is the column argument of
+\cite[p.~266, (23.16)]{oa}, with the normalization by the top
+eigenvalue in both the numerator and the partition function.
+
+In the chosen eigenbases extract the entries of $B_{a,s}$ on
+all retained indices, for every fixed side and every prescribed
+placement and label. These are countably many bounded sequences
+at fixed $R$. Let their limits be $B_{s,ij}$. By
+\eqref{eq:glue} the value
+\[
+                     A_{ij}=e^{s(E_i+E_j)} B_{s,ij}
+\]
+is independent of the choice of $s$. The adjoint statement
+follows before taking limits. The matrix $B_s(A)$ inherits
+\eqref{eq:heat} by testing finite compressions in
+\eqref{eq:meshmark}. More explicitly the compressions give a
+bounded functional on finite matrices in the dual Schatten
+norm, with compatible values on nested corners. Extend by density
+and use Schatten duality, as $1<p_s<\infty$.
+
+For a countable list of spatial shifts one may include the
+translated positions in this extraction. The lattice translations
+are commuting unitaries preserving each positive transfer
+eigenspace. Choose joint eigenbases there, and extract limits
+also of all the specified translation phases. This gives
+unitaries commuting with $H$ that conjugate the point matrices
+to the corresponding translated matrices. Any exact shift
+relations on the mesh tails are preserved. This construction
+makes no continuity assertion about the limiting translations.
+
+\subsection{Dependence on the energy}
+
+Inequality \eqref{eq:heat} gives
+\[
+   \norm{P_E A P_E}\le e^{2sE}\norm{B_s(A)}
+                       \le C s^{-d_0} e^{2s(E+Y_R/R)} .
+\]
+Take $X=1+E+Y_R/R$ and the first side with $s\le X^{-1}$.
+If it is not the starting side then $s\ge c_*X^{-2}$ by
+\eqref{eq:scales}. Reducing the constant covers the starting
+side as well. This proves \eqref{eq:energy}. The choice was made
+after extracting all fixed sides, so no assumption about the
+rate of approach to the limit at a shrinking side is needed.
+
+If for every $\eta>0$ one has
+$s_l\ge c_\eta s_{l-1}^{1+\eta}$, the same proof gives any
+exponent $(1+\eta)d_0$ in place of $2d_0$. This additional
+property follows from
+$\log(s_{l-1}/s_l)=o(\log(1/s_{l-1}))$. Neither argument requires
+a hierarchy side comparable to $X^{-1}$ from both directions.
+
+\section{Separated Euclidean traces}\label{sec:traces}
+
+Let the lattice times in physical units have cyclic gaps
+$g_{a,j}\to g_j>0$ with $\sum_j g_{a,j}=R$. The last insertion
+is followed around the trace by the first one, so if
+$u_1>\cdots>u_m>u_1-R$ then $g_j=u_j-u_{j+1}$ with
+$u_{m+1}=u_1-R$. Choose a fixed side with $2s<\min_j g_j$.
+For sufficiently fine meshes all blank lengths
+$v_{a,j}=g_{a,j}-2s$ are positive and the expectation is exactly
+\[
+ \frac1{Z_a(R)}\Tr\prod_{j=1}^m
+               \left(B_{a,s,j} T_a^{v_{a,j}/a}\right).
+\]
+The same expression with independent unitary real-time
+conjugations of the marked matrices on the positive transfer
+subspace can be considered as an operator trace.
+
+Use Schatten H\"older with exponent $p_s$ on each marked
+factor and $R/v_{a,j}$ on each blank factor. Their reciprocal
+exponents sum to one and
+\[
+   \norm{T_a^{v_{a,j}/a}}_{R/v_{a,j}}=Z_a(R)^{v_{a,j}/R}.
+\]
+Together with \eqref{eq:meshmark} this gives the bound
+$(C s^{-d_0})^m$ after normalization. Real-time conjugations
+preserve these norms. At the limit the same estimate follows
+from \eqref{eq:heat}. Additional contractions commuting with $H$
+can be inserted without increasing the bound.
+
+To justify convergence to \eqref{eq:euclid}, truncate every
+blank power to the first $J$ energy indices. For a term in the
+telescoping error from replacing one blank power the bound just
+proved gains the factor
+\[
+        \left(\frac{\sum_{i>J}e^{-R E_{a,i}}}{Z_a(R)}
+                                      \right)^{v_{a,j}/R}.
+\]
+This tends to zero uniformly on the mesh tails at fixed $R$.
+The analogous assertion holds for the limiting trace. In a
+fixed truncation every index with divergent energy has a
+vanishing blank factor, with the adjacent marked entries
+uniformly bounded at that $R,s$. Every other term converges
+by the extraction. This proves \eqref{eq:euclid}, also for
+the matrix traces with fixed real-time conjugations. In
+particular the formula is independent of the chosen admissible
+$s$. This argument uses only positive limiting gaps. Each may
+be smaller than $R/4$.
+
+The real-time conjugations can equivalently be described
+by replacing $g_j$ by $g_j+\ii(t_j-t_{j+1})$, with $t_{m+1}=t_1$.
+The limiting trace is holomorphic on the complex gap domain
+$\sum_j g_j=R$, $\operatorname{Re}g_j>0$. Indeed one can take
+a common $s$ locally and use the same truncation argument on
+compact subsets, using the real parts in the Schatten exponents.
+Agreement of choices follows also by cancellation of the heat
+factors in each finite sum.
+
+\section{Real-time smearing}\label{sec:real}
+
+\subsection{Forms and operators}
+
+With $Q_n=\mathbf1_{[n,n+1)}(H)$, \eqref{eq:energy} bounds
+$\norm{Q_n A Q_l}$ by
+$C'(2+n+l+Y_R/R)^{2d_0}$. Thus the matrix of $A$ extends to a
+continuous sesquilinear form on $\dom_\infty$. To see this,
+sum the displayed block bounds times
+$\norm{Q_n u}\norm{Q_l v}$ and use Cauchy--Schwarz with
+sufficiently high powers of $1+H$. The real-time translates
+obey the same bound. In particular the integral defining $B$
+exists as a form, initially with no assertion about its range.
+
+When $b$ has frequency support in $[-\Lambda,\Lambda]$, an
+input of energy at most $E$ can only reach energies at most
+$E+\Lambda$. Compress both sides of $A$ to these energies
+before integrating. The resulting operator norm bound gives
+\eqref{eq:band}. More precisely, on any energy indices whose
+difference is outside the support of $b$ the corresponding
+entry of $B$ is zero.
+
+For a general Schwartz multiplier $b$ choose a smooth partition
+of unity $\sum_{k\in\mathbb Z}\chi(\omega-k)=1$ with
+$\operatorname{supp}\chi\subset[-1,1]$. Write $b_k$ for the
+product of $b$ by the $k$th cutoff and $B_k$ for the corresponding
+operator. Denote inverse Fourier transformation in the convention
+of Theorem~\ref{thm:main} by a check accent. For any smooth
+function $u$ supported on an interval of length two,
+\begin{equation}\label{eq:fourier}
+        \norm{\check u}_1
+          \le C_0(\norm{u}_\infty+\norm{u''}_\infty).
+\end{equation}
+Use the integral directly on $|t|\le1$ and integrate twice by
+parts outside. Consequently $\norm{\check b_k}_1$ decreases
+faster than any power of $1+|k|$.
+
+For any integer $r\ge0$,
+\begin{equation}\label{eq:domain}
+ \norm{(1+H)^r B_k Q_l}
+ \le C'\norm{\check b_k}_1
+       (3+l+|k|+Y_R/R)^{r+2d_0}.
+\end{equation}
+This follows from \eqref{eq:band} and the upper endpoint of the
+output energies. Sum over $k$ and then over $l$ against a
+vector in $\dom_\infty$. It follows that $B$ is continuous on
+this space in its graph seminorms and the series there represents
+the integrated form. The same holds for the formal adjoint
+with the reflected label and test $\overline\phi$. Hence on
+$\dom_\infty$ each smear is densely defined and closable.
+Commutation with $H$ multiplies $b(\omega)$ by $\omega$, as one
+sees on the basis vectors and then by continuity. All modulus
+bounds on operators between energy blocks survive independent
+real-time translations.
+
+\subsection{Thermal moments for compact frequency support}
+
+We first use multipliers $b_j$ of compact support. A shift
+in real time acts on the $j$th multiplier by a factor
+$e^{\ii t_j\omega}$. We keep this as an outer unitary conjugation.
+Allow, after every factor, any contraction $L_j$ commuting with
+$H$, with no requirement that the contractions commute with one
+another. Put $U=B_1 L_1\cdots B_m L_m$. The trace
+$\Tr\rho_R U$ is well defined. In fact for general Schwartz
+multipliers, \eqref{eq:domain} and its adjoint version give
+$\norm{Q_l U}\le C_{R,U}(1+l)^N$ for some finite $N$, using
+the adjoint product on $Q_l\cH$. Thus
+\[
+    \sum_l \norm{\rho_R Q_l U}_1
+         \le C_{R,U}\sum_l (1+l)^N\Tr(\rho_R Q_l)<\infty
+\]
+by $Z_R(R/4)<\infty$. The sum defines the trace class extension
+from the smooth domain. For a trace norm with subscript one we
+use the convention of the Schatten norms.
+
+Choose $s$ in the hierarchy with $2ms<R$. For
+$j=1,\ldots,m$ set
+\[
+  u_j(\omega)=e^{-2s(m-j)\omega} b_j(\omega),\qquad
+  D_j=\int_\R\check u_j(t)\,
+          e^{\ii tH} B_s(A_j)e^{-\ii tH}\,\dd t .
+\]
+Since $B_s(A_j)$ belongs to the finite Schatten class $p_s$,
+the integral exists there by approximation with finite rank
+matrices. We claim the identity
+\begin{equation}\label{eq:shift}
+ \Tr\rho_R U=\frac1{Z_R(R)}
+       \Tr e^{-(R-2ms)H}D_1 L_1\cdots D_m L_m .
+\end{equation}
+Indeed for a cyclic string of energies $e_{m+1}=e_1$,
+\begin{equation}\label{eq:balance}
+ (R-2ms)e_1+s\sum_{j=1}^m(e_j+e_{j+1})
+      +2s\sum_{j=1}^m(m-j)(e_j-e_{j+1})=R e_1 .
+\end{equation}
+These are exactly the exponents in \eqref{eq:shift}, since
+$L_j$ preserves each energy subspace. For a trace restricted
+at its starting index to energies at most $E$ all sums are
+finite, by compactness of the frequency supports and finite
+rank of bounded energy projections. Then let $E\to\infty$.
+The right side is trace class by the H\"older estimate below
+and the left side by the preceding argument. This also works
+with any independent shifts by replacing $D_j$ by $D_j(t_j)$.
+
+The factor $e^{-(R-2ms)H}$ in \eqref{eq:shift} has Schatten
+norm $Z_R(R)^{1-m/p_s}$ for exponent $R/(R-2ms)$. The estimate
+$\norm{D_j}_{p_s}\le\norm{\check u_j}_1\norm{B_s(A_j)}_{p_s}$
+therefore gives
+\begin{equation}\label{eq:cancel}
+      |\Tr\rho_R U|\le (C s^{-d_0})^m
+                                       \prod_j\norm{\check u_j}_1 .
+\end{equation}
+All powers of $Z_R(R)$ have canceled. Taking a common small fixed
+$s$ proves the period-uniform bound for compact frequency
+support.
+
+\subsection{Schwartz frequency tails}
+
+To pass to Schwartz multipliers use \eqref{eq:cancel} on each
+tuple of pieces $b_{j,k_j}$. Put $K=1+\max_j|k_j|$ and take
+the first $s$ with $s\le(2mK)^{-1}$. Since $R\ge4$, one has
+$2ms<R$. By \eqref{eq:scales}, $s\ge c_m K^{-2}$ with a
+positive constant independent of $R$. On the support of
+each piece the exponential multiplying $b_{j,k_j}$ in $u_j$
+and its first two derivatives are bounded uniformly. Thus
+\eqref{eq:fourier} and \eqref{eq:cancel} bound the absolute
+moment of this tuple, for every $N$, by
+\begin{equation}\label{eq:tailmom}
+               C_{m,N}K^{2md_0}
+                             \prod_j(1+|k_j|)^{-N}.
+\end{equation}
+The constants use only finitely many Schwartz seminorms of
+the fixed multipliers. The independent real-time shifts are
+applied as outer unitary conjugations throughout.
+
+For $N>2md_0+2$ the right side is summable over all tuples.
+At fixed $R$ the finite frequency sums tend to the respective
+operators on $\dom_\infty$ with uniform polynomial bounds
+for each product and adjoint product on the subspaces $Q_l\cH$,
+by \eqref{eq:domain}. These bounds justify convergence in the
+thermal trace by the summable $l$ estimate above. This proves
+\eqref{eq:moments} including the additional contractions.
+\hfill$\square$
+
+\section{Field assumptions and scope}
+
+For comparison with the informal manuscript \cite{oa}, take
+$a=a_N$, $s=a_l$ starting at a sufficiently late fixed level.
+The mesh ratios and the period convention are in
+Section~3.1 on p.~14. Definition~4.1 on p.~22 and (42.1) on
+p.~377 give the scale inequality in \eqref{eq:scales}. For
+the physical cylinders of Section~22.1 use (3.5) on p.~18 and
+Lemma~22.2 on p.~247, with the origin coefficients translated
+literally. In particular for the stated label conventions the
+reflected conjugate acts by
+$v\mapsto\rho_d(\theta)\overline v$ with the time reflection
+$\theta$. Ordinary conjugation alone would miss the action on
+time indices.
+
+The required chessboard and centered estimates are (23.9)--(23.10)
+on p.~261 and Lemma~23.2, (23.12), on pp.~262--263. For a fixed
+family of maximal engineering weight $D$ the latter estimate
+uses $d_0=D+\epsilon$, for any fixed $\epsilon>0$ after the stated
+schedule choices. Use the common admissible periods of Section~16.1
+on p.~196 and the family and scale provisions on pp.~401--403.
+The stronger scale comparison after \eqref{eq:energy} then permits
+any chosen power larger than $D$, with the corresponding choice of
+$\epsilon$ and of the scale exponent.
+
+In this application it matters that Lemma~23.2 states its
+estimate uniformly over admitted periods, on sufficiently fine
+meshes for each fixed side. An ordered upper limit with a
+lower threshold on $R$ depending on $s$, as in the abstract
+cell hypothesis on p.~27, would not suffice for the energy
+bounds at all $E$ on one fixed torus. These references specify
+conditional inputs. We have not verified the construction as a
+whole or established \eqref{eq:compact} along its trajectory.
+
+The location $x$ may stand for a converging sequence of lattice
+sites at any prescribed real location. The selection argument
+by itself gives no identification of two distinct sequences
+converging to the same location. No spatial continuity or
+uniqueness in the mesh limit is inferred here. A convergence
+theorem for separated cutoff correlations, when available,
+identifies the corresponding traces in \eqref{eq:euclid}.
+The estimates do not imply that any low energy is detected
+by the selected labels, and they do not establish a spectral gap.
+
+The finite tests in \path{checks/pointlimit} check slab gluing,
+orientation, cyclic heat factors, the frequency correction,
+and the role of a fixed scale hierarchy. They do not test
+infinite sequences of physical lattices.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{causal} \emph{Finite propagation in a transfer limit
+on a Wilson torus}, companion draft, \path{papers/causal.pdf}.
+\bibitem{covers} \emph{Comparing periodic cubes at the same
+bare coupling}, companion draft, \path{papers/covers.pdf}.
+\bibitem{oa} OpenAI,
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115/blob/6ca21d98b4022263fd7f2a3de5b5913b8495ee02/continuum-yang-mills-theory.pdf}{Continuum
+Yang--Mills theory}, informal manuscript of 15 November 2026,
+archived by the Yang--Mills group. Page references use the
+printed numbering of this version.
+\end{thebibliography}
+\end{document}

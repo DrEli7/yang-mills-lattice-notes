@@ -1,0 +1,640 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\cl}[2]{[#1]_{#2}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lsup}{\mathcal L^+}
+\newcommand{\PA}{\mathcal P}
+\newcommand{\cor}{\mathcal E}
+\numberwithin{equation}{section}
+\begin{document}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\one}{\mathbf1}
+\notetitle{A thermal cost for spatially separated\\positive-energy transitions}{Separated positive-energy transitions}
+\begin{abstract}
+We derive a lower bound on the log thermal trace from the visibility
+of an energy interval to a local field. A filter first selects
+positive transfers of energy. Regularization by a time average
+of quadratic forms turns the filtered reading into a bounded
+operator while retaining the transition and approximate commutation
+at distant sites. A family of rare, independently chosen unitary
+operations then carries more information than its free energy cost
+at times below a critical multiple of $\log R$. Under the stated
+local field and transfer assumptions, a positive energy $E$ requires
+a log trace difference of order at least $R^{3-cE-o(1)}$ at time
+$c\log R$ when $cE<3$. This is a conditional implication for
+four-dimensional Wilson lattices. It does not establish the
+required suppression of the trace.
+\end{abstract}
+
+\section{The spectral implication}
+
+Use the periodic isotropic Wilson lattices in \cite{pointlimit},
+with mesh $a$, period $M\in4\mathbb N$, physical size $R=aM$
+in fixed units, and the ordinary positive one-step transfer
+$T_M$ divided by its largest eigenvalue. Define
+\[
+           Y_M(j)=\log\Tr T_M^j,\qquad
+           \Delta_M(j)=Y_M(j)-Y_M(M).
+\]
+Take the mesh to zero at each selected $R$ before taking $R$
+to infinity. Further selections may pass to arbitrarily fine
+meshes at each of an unbounded subsequence of periods. Limits
+used for field reconstruction must be preserved.
+
+\begin{theorem}\label{th:lattice}
+Assume the point-field, locality and reconstruction inputs in
+Section~\ref{sec:application}. Suppose on a selection there are
+integers $j$ and constants $c>0$, $0\le b<3$, $K<\infty$ with
+\begin{align}
+ 0<aj&\le(c+o(1))\log R,\qquad
+        \Delta_M(j)\le R^{b+o(1)},                         \label{eq:small}\\
+ Y_M(M)&\le R^K .                                         \label{eq:floor}
+\end{align}
+The errors tend to zero with $R$ on the selected mesh tails.
+Then in every reconstructed phase
+\[
+         \spec H_\sigma\subseteq\{0\}\cup[(3-b)/c,\infty).
+\]
+In particular it suffices, with the same field hypotheses, to
+assume $Y_M(j)\le R^{b+o(1)}$ at the indicated time.
+\end{theorem}
+
+The simple version uses only the thermal trace on the original
+spatial cube. The field hypotheses are stronger than those of
+\cite{planes}. They include energy bounds on point insertions,
+and use the finite propagation argument of \cite{pointcone} for
+these insertions. In contrast, \cite{planes} only needs the
+approximation at zero delay for its exponent range $b<2$.
+Neither test presumes that a single field sees the whole spectrum.
+No conclusion here bounds the multiplicity at energy zero.
+
+We first formulate a statement about Hamiltonians and prove it
+in finite-dimensional compressions. This separates the information
+estimate from the construction of a local field.
+
+\section{Transition data}\label{sec:data}
+
+Let $H=H_R\ge0$ have ground energy zero, and write
+\[
+ P_u=\one_{[0,u]}(H),\quad Z(t)=\Tr e^{-tH},\quad
+ Y(t)=\log Z(t),\qquad \rho=e^{-RH}/Z(R).
+\]
+Assume $Y(R/4)\le R^{K_0}$ for some fixed $K_0$ on the sequence.
+In particular all bounded energy windows are finite dimensional.
+A matrix is said to have energy differences in an interval $I$
+if its entries between energies $E_a,E_b$ vanish unless
+$E_a-E_b\in I$. All such matrices with a bounded interval are
+initially defined on finite-energy vectors. Put
+$B(t)=e^{\ii tH}B e^{-\ii tH}$.
+
+Fix $0<e_1<e_2$. Suppose for each sufficiently small fixed
+$\delta>0$ there are
+\begin{equation}\label{eq:packing}
+   c_\delta R^{3-3\delta}\le n\le R^3
+\end{equation}
+matrices $B_i$ with energy differences in $[e_1,e_2]$.
+We require the following uniform estimates. Constants may depend
+on $\delta$ and the fields. The notation $B_i^\#$ permits either
+$B_i$ or $B_i^*$.
+\begin{enumerate}[leftmargin=1.6em]
+\item For some $q<\infty$,
+\begin{equation}\label{eq:energy}
+      \norm{B_i^\# P_u}\le C(1+R+u)^q .
+\end{equation}
+\item There is a fixed $v>0$ with
+\begin{equation}\label{eq:visible}
+          \Tr\rho B_i^* B_i\ge v .
+\end{equation}
+Thermal readings of products of up to four $B_i^\#(t)$ at the
+same site are bounded in modulus by a common constant, allowing
+independent real times and spectral projections of $H$ inserted
+between or outside the factors. We only need projections onto
+energy intervals.
+\item For every $k>0$ there is $C_k$ such that for $i\ne j$,
+$|s|,|t|\le R^{\delta/2}$,
+\begin{equation}\label{eq:cross}
+ \norm{[B_i^\#(s),B_j^\#(t)]P_u}
+      \le C_k(1+R+u)^{q_1} R^{-k} .
+\end{equation}
+The power $q_1$ is fixed independently of $k$.
+\end{enumerate}
+
+\begin{theorem}\label{th:cost}
+Under these assumptions let $0<s_R\le(c+o(1))\log R$ and
+$c e_2<3$. Then
+\begin{equation}\label{eq:cost}
+ \liminf_{R\to\infty}
+ \frac{\log(1+Y(s_R)-Y(R))}{\log R}\ \ge\ 3-c e_2 .
+\end{equation}
+We allow $Y(s_R)=+\infty$.
+\end{theorem}
+
+Here the signal strength in \eqref{eq:visible} may be arbitrarily
+small but is fixed as $R$ grows. The proof retains the same
+coefficient of this strength in the cost of energy and the
+probability of detection. A bound with unrelated constants in
+the two places would lose the stated exponent.
+
+\section{Bounded operators with a positive frequency band}
+\label{sec:bound}
+
+Choose $E_-,E_+$ with $0<E_-<e_1<e_2<E_+$ and $cE_+<3$.
+Fix $\delta$ in the allowed range with $3\delta<3-cE_+$.
+Let $L=R^m$ with
+$m>K_0+6$ and $m>6$. Compress to $P_L$ and for now use the same
+letters $H,B_i$ for the compressed matrices. Use the state
+\[
+             \omega=P_L\rho P_L/\Tr(P_L\rho).
+\]
+The original thermal weight above $L/16$ is bounded by
+\[
+         \exp\{Y(R/4)-3RL/64\}.
+\]
+The loss in the second moment from the compression is $o(1)$,
+uniformly in $i$. Indeed incoming energies up to $L-e_2$
+do not encounter the compression in that moment. Above this
+threshold use \eqref{eq:energy} squared, bounding the tail by
+$Z(R/4)$ times the supremum of
+$C^2(1+R+u)^{2q}e^{-3Ru/4}$ there. In particular the compressed
+second moment is at least $v/2$ for large $R$. Fourth moment
+bounds persist by the projection assumption. There is a fixed
+$p\ge1$ with $\norm{B_i}\le R^p$ on this finite space. For
+$u\le 3L/4$ the commutators of compressed matrices in
+\eqref{eq:cross} agree on $P_u$ with the full ones since each
+factor changes energy by at most $e_2$. All subsequent
+calculations through Section~\ref{sec:entropy} are finite dimensional.
+
+\begin{lemma}\label{lem:regularize}
+There are matrices $C_i$ on $P_L$ with energy differences in
+$[E_-,E_+]$ such that, with constants independent of $R,i$,
+\begin{align}
+   \norm{C_i}&\le K_1,\qquad
+       v_i:=\Tr\omega C_i^*C_i\ge v_0>0,                  \label{eq:good}\\
+ \norm{[D_i,D_j]P_{L/2}}&=O(R^{-20})\quad(i\ne j).          \label{eq:comm}
+\end{align}
+In \eqref{eq:comm}, $D_i$ is any one of $C_i,C_i^*$ or their
+commutators with $H$, and likewise for $D_j$.
+\end{lemma}
+
+\subsection{A positive time average}
+
+Use the weight $w(t)=(1+t^2)^{-l}$, where $l\ge2$ is a fixed
+integer so large that $(2l-1)\delta/2>6p+40$. Form
+\[
+  A_i=\int_{\R} w(t)
+       \big(B_i(t)^*B_i(t)+B_i(t)B_i(t)^*\big)\,\dd t,
+ \quad Q_i=(1+\epsilon^2 A_i)^{-1},\qquad
+             F_i=Q_i B_i Q_i .
+\]
+Here $\epsilon>0$ is fixed later. Let $k$ be a Schwartz kernel
+whose Fourier transform is one on $[-e_2,e_2]$, in the convention
+$\widehat k(\xi)=\int k(t)e^{\ii t\xi}\dd t$. Then
+$B_i=\int k(t)B_i(t)\dd t$, also for the adjoint in place
+of $B_i$. Vector Cauchy--Schwarz gives
+\[
+      B_i^*B_i,\ B_i B_i^* \ \le\
+              C_l A_i,\qquad C_l=\int |k(t)|^2/w(t)\,\dd t .
+\]
+Consequently $\norm{B_i Q_i},\norm{Q_i B_i}\le\sqrt{C_l}/\epsilon$.
+For $\norm{X}_{\omega,2}=\norm{X\omega^{1/2}}_2$, where the
+right norm is Hilbert--Schmidt, we have
+\begin{align}
+  \norm{F_i-B_i}_{\omega,2}
+    &\le \norm{Q_i B_i}\norm{1-Q_i}_{\omega,2}
+                              +\norm{(1-Q_i)B_i}_{\omega,2}\nonumber\\
+    &\le\epsilon\bigl(\sqrt{C_l}\norm{A_i}_{\omega,2}
+                              +\norm{A_i^{1/2}B_i}_{\omega,2}\bigr)
+       \le C_l'\epsilon.                                  \label{eq:approx}
+\end{align}
+Use $(1-Q_i)^2\le\epsilon^4A_i^2$ in the first term and
+$(1-Q_i)^2\le\epsilon^2 A_i$ in the second. The last two squared
+norms involve at most four factors and integrable weights.
+
+Choose a smooth $\chi$ with values in $[0,1]$, supported in
+$[E_-,E_+]$ and equal to one on $[e_1,e_2]$. Set
+\begin{equation}\label{eq:second}
+ C_i=\chi(\ad H)F_i
+     =\int_{\R}\check\chi(t)F_i(t)\,\dd t .
+\end{equation}
+This is an entrywise multiplier in the energy basis, hence a
+contraction for the weighted Hilbert--Schmidt norm. Since it
+fixes $B_i$, choose $\epsilon$ small enough in \eqref{eq:approx}
+to get \eqref{eq:good}. The operator norm bound uses
+$\norm{\check\chi}_1\norm{F_i}$. The same representation for
+$[H,C_i]$ uses the multiplier $\xi\chi(\xi)$.
+
+\subsection{Energy tails of the inverse}
+
+Write $X^{(a)}=e^{aH}Xe^{-aH}$ for real $a$ in this subsection,
+unrelated to any lattice spacing. There is $\lambda>0$, independent
+of $R$, for which
+\begin{equation}\label{eq:inverse}
+            \norm{Q_i^{(a)}}\le2\qquad (|a|\le\lambda).
+\end{equation}
+In fact, for $M_i(t)=B_i(t)^*B_i(t)+B_i(t)B_i(t)^*$ we have
+\[
+        A_i^{(a)}=\int_{\R} w(t+\ii a)M_i(t)\,\dd t.
+\]
+This follows by moving the line of integration entry by entry.
+Each entry of $M_i$ is a finite sum of exponentials, the contour
+crosses no pole for $|a|<1$, and the integrals on the vertical
+ends tend to zero. Moreover
+\[
+   \sup_t |w(t+\ii a)/w(t)-1|\le C_l'' |a|\qquad (|a|\le1/2)
+\]
+by the bounded logarithmic derivative in this strip. The form
+Cauchy--Schwarz inequality applied under the integral, using
+$M_i(t)\ge0$, yields
+\[
+ \norm{\epsilon^2 Q_i^{1/2}(A_i^{(a)}-A_i)Q_i^{1/2}}
+                    \le C_l'' |a|
+\]
+because $\epsilon^2Q_i^{1/2}A_i Q_i^{1/2}\le1$. Invert the
+identity plus this perturbation between two factors $Q_i^{1/2}$
+to prove \eqref{eq:inverse}.
+
+For any matrix with energy differences in a fixed compact
+interval, $\norm{X^{(a)}}\le C\norm X$ on $|a|\le\lambda$.
+Indeed the multiplier $e^{a\xi}$ may be cut off smoothly outside
+a larger fixed interval. The inverse Fourier kernels have uniformly
+bounded $L^1$ norms, by integrating twice by parts for $|t|\ge1$.
+Thus for words $V$ of bounded length in $B_i^\#,Q_i$ and their
+independent real-time translates,
+\begin{equation}\label{eq:tail}
+ \norm{(1-P_v)VP_u}\le e^{-\lambda(v-u)}
+                 \norm{V^{(\lambda)}}\le R^{O(1)} e^{-\lambda(v-u)}
+                         \qquad (v>u).
+\end{equation}
+In particular a fixed product following a commutator has negligible
+effect on the energy cutoff when the margin is a fixed fraction
+of $L$.
+
+\subsection{Commutation after regularization}
+
+We verify \eqref{eq:comm}. Use a time cutoff
+$T_0=R^{\delta/2}/4$. In \eqref{eq:second} and the corresponding
+formulas for adjoints and commutators with $H$, discarding
+$|t|>T_0$ costs less than any negative power in operator norm.
+It suffices to estimate $[F_i^\#(s),F_j^\#(t)]P_{L/2}$ for
+$|s|,|t|\le T_0$. Use the product rule and
+\[
+     [Q_i,X]=-\epsilon^2 Q_i[A_i,X]Q_i,\qquad
+     [Q_i,Q_j]=\epsilon^4Q_i Q_j[A_i,A_j]Q_j Q_i,
+\]
+also with translates. After expanding the $A$ factors this is a
+fixed sum of weighted integrals of words containing one commutator
+of the original $B$ factors at different sites. There are at most
+six $B$ factors in any resulting term, counting both in the
+commutator. All other factors are time translates of the $Q$'s.
+
+If either time integrated with weight $w$ exceeds $T_0$ in
+absolute value, the norm cost is $O(R^{6p} T_0^{1-2l})$, smaller
+than $O(R^{-30})$. On the remaining range all $B$ times have
+modulus at most $2T_0$. Insert $P_{3L/4}$ immediately to the
+right of the commutator. The error is exponentially small up to
+a polynomial by \eqref{eq:tail}, while \eqref{eq:cross} beats
+any polynomial on the retained subspace. This proves
+\eqref{eq:comm} after the outer integrations, whose kernels have
+fixed $L^1$ norms. The proof of Lemma~\ref{lem:regularize} is
+complete.
+\hfill$\square$
+
+\section{One operation and one detector}\label{sec:one}
+
+Let $C=C_i$ and $X=C+C^*$. For $0<\theta\le1$ define
+\[
+       U_i=e^{\ii\theta X},\qquad
+       D_i=U_i^* H U_i-H,\qquad
+       M_i=1-(1-CC^*/K_1^2)^j .
+\]
+Here $j$ is a large fixed integer, $K_1$ is the bound in
+\eqref{eq:good}, and $M_i$ is a measurement effect, $0\le M_i\le1$.
+This use of $D_i,M_i$ is local to the rest of the proof.
+For any prescribed $\eta>0$ choose $j$ so $K_1^2/(j+1)\le\eta$.
+Then
+\[
+ M_i\le jCC^*/K_1^2,\qquad C^*M_i C\ge C^*C-\eta.
+\]
+Indeed $x(1-x/K_1^2)^j\le K_1^2/(j+1)$ on the indicated interval.
+
+For an energy-raising $C$ in this band the Gibbs weights obey
+\begin{equation}\label{eq:reverse}
+       \Tr\omega CC^*\le e^{-R E_-}\Tr\omega C^*C .
+\end{equation}
+To see this, each squared matrix element changes its weight
+by $e^{-R(E_a-E_b)}$. Consequently
+\begin{align}
+   \Tr\omega M_i&=O(e^{-RE_-}),                            \label{eq:false}\\
+   \Tr\omega U_i^* M_i U_i
+     &\ge \theta^2(v_i-\eta)-O(\theta^3)-O(e^{-RE_-/2}),  \label{eq:hit}\\
+   \Tr\omega D_i&\le\theta^2 E_+ v_i+O(\theta^3).
+                                                            \label{eq:price}
+\end{align}
+For \eqref{eq:hit} expand $M_i^{1/2}U_i\omega^{1/2}$ in
+Hilbert--Schmidt norm. Its constant term and its linear term
+in $C^*$ have exponentially small norm by \eqref{eq:false}
+and \eqref{eq:reverse}. The remaining linear term has norm squared
+at least $\theta^2(v_i-\eta)$ and the remainder has norm
+$O(\theta^2)$. The estimate follows by expanding the squared norm.
+
+For \eqref{eq:price} use
+\[
+ U_i^*HU_i-H =\int_0^\theta
+             \ii e^{-\ii tX}[H,X]e^{\ii tX}\,\dd t .
+\]
+The first-order thermal trace vanishes. The second-order
+coefficient, with $w_b$ the Gibbs weight of the $b$th basis
+vector, is
+\[
+   \sum_{a,b}w_b(E_a-E_b)|X_{ab}|^2
+        \le E_+\sum_{a,b} w_b |C_{ab}|^2=E_+v_i .
+\]
+The two bands for $C,C^*$ are disjoint. The remainder estimate
+is uniform since $\norm X$ and $\norm{[H,X]}$ are uniformly
+bounded by Lemma~\ref{lem:regularize} and the multiplier formula.
+This is important even though the dimension and $\norm H$ on
+the compression grow.
+
+\section{Many operations}\label{sec:many}
+
+We record the estimates allowing the operations at other sites
+to be ignored when evaluating one detector or one energy increment.
+A product below may be in any order. Each of $M_i,D_i,U_i,U_i^*$
+and $e^{\ii t(C_i+C_i^*)}$ for $|t|\le1$ has both its norm and
+its $\lambda$-conjugated norm bounded by a fixed constant $C_2$.
+This follows from the compact bands, the exponential series and
+the integral for $D_i$. In particular
+\begin{equation}\label{eq:composite}
+  \norm{[U_j,Z_i]P_{L/3}}=O(R^{-20})\qquad (j\ne i)
+\end{equation}
+for $Z_i=M_i,D_i$ or $U_i^*M_iU_i$. Indeed, expand the commutator
+by the product rule and the exact identity
+\[
+ [e^A,B]=\int_0^1e^{(1-t)A}[A,B]e^{tA}\,\dd t.
+\]
+This leaves one of the commutators in \eqref{eq:comm} with a
+bounded number of factors on either side. For the factors to its
+right use \eqref{eq:tail} with the margin $L/2-L/3$ and uniform
+bounds on the conjugated norms. This proves \eqref{eq:composite}.
+
+Let $V$ be any product of at most $n$ of the $U_j$ and put
+$\omega_V=V\omega V^*$. Uniformly in such products,
+\begin{equation}\label{eq:prefix}
+       \Tr\omega_V(1-P_{L/3})\le
+             2\exp\{Y(R/4)-3RL/64\}
+            +C_2^{2n}e^{-2\lambda(L/3-L/16)}.
+\end{equation}
+Split the initial Gibbs state at $L/16$. Use its thermal tail on
+the high part and \eqref{eq:tail} with
+$\norm{V^{(\lambda)}}\le C_2^n$ on the low part. Since $n\le R^3$
+and $m>6$, this bound beats every negative power of $R$.
+
+Inserting an operation at another site in the state $\omega_V$
+changes the expectation of $Z_i$ by $O(R^{-20})$ whenever
+\eqref{eq:composite} applies. This follows by writing the change
+as the expectation of $U_j^*[Z_i,U_j]$, splitting the right
+side of the commutator at $L/3$ and using Cauchy--Schwarz with
+\eqref{eq:prefix}. Thus for an ordered product of any subset of
+the $n$ operations, the probability measured by $M_i$ is within
+$O(R^{-17})$ of the one-site probability, with $U_i$ present
+or absent according to that subset. First undo all later
+operations one at a time and then use $U_i^*M_iU_i$ or $M_i$ for
+the earlier ones. At each active site the increment of expected
+energy is at most the right side of \eqref{eq:price} plus
+$O(R^{-17})$, by applying the same argument to $D_i$.
+
+\section{Information versus energy}\label{sec:entropy}
+
+Fix
+\[
+       cE_+<\alpha<3-3\delta,\qquad p_R=R^{-\alpha},
+\]
+choosing $\delta$ small enough. Activate each site independently
+with probability $p_R$ and apply the selected operations in a
+fixed order. Let $X_1,\ldots,X_n$ be the activation bits and
+$\bar\omega$ the mean final state. Let $T_i$ be the outcome
+of the binary measurement with effect $M_i$ on the final state.
+Only one measurement is used at a time. No joint implementation
+of the $T_i$ is required.
+
+Write $S$ for von Neumann entropy, with natural logarithms. We use
+\begin{equation}\label{eq:holevo}
+          S(\bar\omega)-S(\omega)\ge\sum_i I(X_i;T_i).
+\end{equation}
+Here are details. Every state indexed by a complete bit string
+is unitarily conjugate to $\omega$. The left side thus equals
+the sum over $i$ of the average entropy drop upon revealing bit
+$i$ after the preceding bits. At each fixed prefix that drop is
+the average relative entropy of the two refined states from
+their mixture. Data processing under the binary measurement
+\cite{frenkel} bounds it below by the conditional classical mutual
+information at that prefix. Averaging gives
+$I(X_i;T_i\mid X_1,\ldots,X_{i-1})\ge I(X_i;T_i)$ by independence
+of the input bits. This proves \eqref{eq:holevo}.
+
+By \eqref{eq:false}--\eqref{eq:hit} and Section~\ref{sec:many},
+the probability of a click given $X_i=1$ is at least
+\[
+       h_i=\theta^2(v_i-\eta)-C_3\theta^3-O(R^{-17}),
+\]
+and given $X_i=0$ is $O(R^{-17})$. The marginal probability
+is at most $2p_R$ for large $R$. Keeping just the active term
+in the relative entropy expression for $I(X_i;T_i)$ gives
+\[
+        I(X_i;T_i)\ge
+         p_R\left(h_i\log\frac1{2p_R}-\log2\right),
+\]
+since a binary entropy is at most $\log 2$. The expected energy
+increment is at most
+\[
+      \Tr H(\bar\omega-\omega)
+       \le p_R\sum_i\left(\theta^2 E_+ v_i+
+                                  C_4\theta^3+O(R^{-17})\right).
+\]
+
+Let $Y_L(t)=\log\Tr_{P_L} e^{-tH}$. Nonnegativity of relative
+entropy from the Gibbs state at $s_R$ gives
+\begin{align*}
+ Y_L(s_R)-Y_L(R)
+  &\ge S(\bar\omega)-S(\omega)
+         -s_R\Tr H(\bar\omega-\omega)+(R-s_R)\Tr H\omega\\
+  &\ge S(\bar\omega)-S(\omega)-s_R\Tr H(\bar\omega-\omega).
+\end{align*}
+Combining these estimates, the coefficient per site after
+dividing by $p_R\log R$ is bounded below by
+\[
+       \theta^2\big((\alpha-cE_+)v_i-\alpha\eta\big)
+                -O(\theta^3)-o(1).
+\]
+First choose $\eta$ sufficiently small using $v_0>0$, then choose
+a fixed sufficiently small $\theta>0$. The coefficient is at least
+a positive constant independent of the site for all large $R$.
+Thus
+\[
+          Y_L(s_R)-Y_L(R)\ge c_* n p_R\log R .
+\]
+For the full Hamiltonian $Y(s_R)\ge Y_L(s_R)$ and
+$Y(R)-Y_L(R)=o(1)$ by the thermal tail. The resulting lower
+exponent is $3-3\delta-\alpha$. Let $\alpha\downarrow cE_+$,
+$\delta\downarrow0$ and $E_+\downarrow e_2$, choosing the data
+afresh for each fixed set of parameters. This proves
+Theorem~\ref{th:cost}.
+\hfill$\square$
+
+\section{Application to local fields}\label{sec:application}
+
+We specify the continuum inputs for Theorem~\ref{th:lattice}.
+They are conditional on a common sequence of lattices.
+\begin{enumerate}[leftmargin=1.6em]
+\item Use the shrinking point insertions, grid geometry, microscopic
+reflection action, and replicated bounds of
+\cite[Section 1]{pointlimit} and \cite[Section 1]{pointcone}.
+In particular the signed cell bounds must hold at every sufficiently
+fine fixed hierarchy scale for the admitted periods as stated
+there. Merely having them eventually in $R$ for each scale
+is weaker. The normalized short trace bound used in both notes
+will follow below. Include the finite label lists, signed
+permutations and fixed spatial translates used in those arguments.
+\item Use the separated point limits and phase reconstruction in
+\cite[Section 2]{visible}. In particular assume full support of
+the phase measure, continuity of the spectral readings, and
+density of the positive-time separated word vectors. The label
+system and point positions must allow the reflected products,
+including positions sharing a spatial coordinate. The transfer
+subsequences at each period may retain any prescribed finite
+list of spatial translates and the common thermal readings.
+\end{enumerate}
+These hypotheses concern the use of the field construction.
+The references above identify the relevant passages of the
+archived informal manuscript \cite{oa}. We have not verified
+that construction as a whole.
+
+\subsection{Passing the thermal bound to the transfer limit}
+
+We can increase $j$ so that $aj=c\log R+o(\log R)$, first
+passing to the indicated tails. This preserves the upper bound
+since $\Delta_M$ is nonincreasing. Take a further mesh selection
+at each $R$ with $aj\to s_R$. For large $R$, $j<M/4$ and
+\[
+    Y_M(M/4)\le Y_M(j)
+       \le R^K+R^{b+o(1)}.
+\]
+This bounds the logarithm of
+$Z(M/4,M,M,M)/Z(M,M,M,M)^{1/4}$ by the same expression.
+Take a transfer limit of the type in \cite{pointlimit}. The
+physical energies of the normalized transfer converge index
+by index in $[0,\infty]$ along the subsequence. Discard divergent
+energies. By Fatou,
+\[
+     Y(R/4)\le\liminf_a Y_M(M/4),\qquad
+              Y(s_R)\le\liminf_a Y_M(j).
+\]
+At time $R$ convergence of the trace holds since a uniform
+bound on the sum of the fourth roots of the ordered weights
+bounds the $i$th weight by a constant times $i^{-4}$ at fixed
+$R$. Consequently
+\begin{equation}\label{eq:limit}
+    Y(s_R)-Y(R)\le R^{b+o(1)},\qquad
+                     Y(R/4)\le R^{K_0}
+\end{equation}
+for some fixed $K_0$.
+
+\subsection{Positive energy supplies the operators}
+
+If the claimed spectral conclusion fails, choose an open
+interval $I$ with closure in $(0,(3-b)/c)$ meeting the spectrum
+in a phase. By \cite[Theorem 1.1]{visible} there is a fixed
+finite pattern of point labels, smooth compactly supported
+multipliers $b_j$ and a further smooth multiplier supported
+in $[e_1,e_2]\subset I$ such that
+\begin{equation}\label{eq:word}
+    B=\chi_0(\ad H)
+           \left(\prod_{j=1}^m b_j(\ad H)A_j^*\right),
+            \qquad \Tr\rho B^*B\ge v>0 .
+\end{equation}
+Here $m$ counts the labels only in this formula. The adjoints
+include the reflected label action. The lower bound and the
+thermal moment bounds there hold on the selection and for
+its prescribed common spatial translates. The assertions
+are about visibility to a word, without any assumption that
+individual fields couple to one-particle states.
+
+Place the centers of $n$ copies of this pattern on a cubic grid
+of spacing at least $R^\delta$ in a spatial cube of side $R/4$.
+For large $R$ this gives \eqref{eq:packing}. One can choose the
+translations by lattice-compatible physical steps. At each
+fixed $R$, first retain the translations on a fixed-step grid
+throughout that cube, as in \cite{visible}. Every required
+sparse placement can then use a subset of these translations.
+Any two distinct copies have projections in some spatial
+coordinate separated by at least $R^\delta/2$, allowing for
+the fixed size of the pattern. Each factor in \eqref{eq:word}
+has a fixed finite energy band and polynomial bounds on $P_u$
+by \cite{pointlimit} and \eqref{eq:limit}. This gives
+\eqref{eq:energy} for the product, since successive energy
+cutoffs increase by bounded amounts. The final multiplier is
+an integral of time translates against a fixed Schwartz kernel.
+The same bounds hold for the adjoints. The projected moments
+in Section~\ref{sec:data} follow from \cite[Section 5]{visible}.
+
+For completeness consider a commutator in \eqref{eq:cross}.
+Write both final multipliers as time integrals. When both
+integration times are at most $R^{\delta/2}$ in modulus, the
+relative time between any two factors from the two products
+is at most $4R^{\delta/2}$. The filtered-field estimate of
+\cite[Theorem 1.1]{pointcone} gives on $P_u$ a bound
+\[
+        C_N(1+u+Y(R)/R)^{q'} (1+c_0 R^\delta)^{-N}
+\]
+for the elementary commutators, for some $c_0>0$, all large
+$R$ and arbitrary $N$, with $q'$ independent of $N$. Expand
+the commutator of the products by the product rule. The
+remaining factors cost fixed powers of $1+R+u$, and the energy
+cutoff need only be increased by a fixed amount because each
+factor, and each two-factor commutator, has a bounded band.
+For the complement of the indicated integration region the
+Schwartz tails give arbitrary powers of $R^{-1}$ using the
+same polynomial norm bounds. This proves \eqref{eq:cross}.
+
+Theorem~\ref{th:cost} now contradicts \eqref{eq:limit} since
+$3-ce_2>b$. This proves Theorem~\ref{th:lattice}.
+\hfill$\square$
+
+\paragraph{Checks and limits.}
+The finite examples in \path{checks/coding} exercise the
+time-averaged inverse, frequency selection, energy increment,
+binary detection, information and entropy inequalities. Their
+role is to check parts of the argument. The theorem supplies
+a necessary thermal cost for a visible interval. Proving a
+smaller cost on an actual continuum sequence remains an
+infrared problem.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{pointlimit} \emph{Point insertions in a periodic transfer
+limit}, companion draft, \path{papers/pointlimit.pdf}.
+\bibitem{pointcone} \emph{Finite propagation for point insertions
+in a periodic transfer limit}, companion draft, \path{papers/pointcone.pdf}.
+\bibitem{visible} \emph{Detecting positive energy with filtered point
+insertions}, companion draft, \path{papers/visible.pdf}.
+\bibitem{planes} \emph{A two-dimensional array of observations in a
+thermal gap test}, companion draft, \path{papers/planes.pdf}.
+\bibitem{frenkel} P.~E.~Frenkel,
+\href{https://arxiv.org/abs/2208.12194}{Integral formula for quantum
+relative entropy implies data processing inequality}, arXiv:2208.12194.
+\bibitem{oa} OpenAI,
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115/blob/6ca21d98b4022263fd7f2a3de5b5913b8495ee02/continuum-yang-mills-theory.pdf}{Continuum
+Yang--Mills theory}, informal manuscript of 15 November 2026,
+archived by the Yang--Mills group. Page references use the
+printed numbering of this version.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,530 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Finite propagation for point insertions\\in a periodic transfer limit}{Propagation for point insertions}
+
+\begin{abstract}
+We prove a real-time locality statement for point insertions whose
+cutoff supremum norms may diverge. An alternating product of a
+diagonal transfer kernel and its adjoint can be estimated by
+ordinary transfers in two successive directions. This returns
+the marked grid to the original Wilson cube. We then use two
+independent distributional boundary values to obtain a positive
+heat-weighted square. For compact frequency filters the resulting
+commutator on an energy subspace decays faster than every power
+of the spatial separation, with a fixed polynomial energy cost.
+The result assumes the indicated local and thermal bounds and
+does not establish a mass gap.
+\end{abstract}
+
+\section{Setting and result}\label{sec:main}
+
+Take periodic isotropic Wilson measure as in \cite{causal}. The
+physical period $R>0$ is fixed while $a=R/M$ tends to zero with
+$M$ a multiple of four. Use product Haar probabilities, a compact
+matrix group in $U(d)$, and plaquette factor
+$\exp\{\beta(\operatorname{Re}\Tr U_p/d-1)\}$ with $\beta\ge0$.
+Compare all shapes at the same bare parameter for that mesh.
+Write $Z^\circ$ for the partition function with every site given
+the additional scalar $Z(M,M,M,M)^{-1/M^4}$. Suppose
+\begin{equation}\label{eq:short}
+       Z^\circ(M/4,M,M,M)\le C_R<\infty
+\end{equation}
+on the mesh sequence. Only finiteness at each $R$ will enter the
+analytic continuation.
+
+\paragraph{Local insertions.}
+Use two gauge-invariant cylinders at lattice sites, including
+their literal translates, images under signed coordinate
+permutations, and conjugates. They are bounded at each cutoff
+and their physical radii tend to zero. At arbitrarily small fixed
+cell sizes $s$ with $s/a$ integral on the mesh tail and $R/(2s)$
+an even integer, assume the following estimate on the original
+cube. For any subset of the centers of an $s$-tiling by cells
+with site centers, a product of one of the above cylinders at
+each selected center satisfies
+\begin{equation}\label{eq:grid}
+       \left|\E\prod_{j=1}^m O_j\right|\le K_s^m .
+\end{equation}
+The constant can depend on $R,s$, and the mesh must be sufficiently
+fine at each fixed $s$. We take the sizes from one hierarchy with
+$s/a$ odd, so the cell seams are through link midpoints. Any
+overall translation by lattice sites is permitted. The centered
+chessboard bounds (23.9)--(23.12) of \cite[pp.~261--262]{oa}
+give this hypothesis for the stated families there. A unit fills
+each unused cell. We take the estimates as inputs, including
+their applicability along the same sequence.
+
+\paragraph{Ordinary transfer input.}
+Use a transfer limit of the type constructed in
+\cite[Theorem 1.1]{pointlimit}. Denote its nonnegative Hamiltonian
+by $H=H_R$, put $Q_z=e^{-zH}$ for $\operatorname{Re}z\ge0$,
+$Z_R=\Tr Q_R$, $Y_R=\log Z_R$ and $P_E=\mathbf1_{[0,E]}(H)$.
+The lowest energy is zero and $\Tr Q_{R/4}<\infty$. We spell out
+the other properties used here.
+\begin{itemize}[leftmargin=1.45em]
+\item The fields $A,B$ are matrices on finite-energy vectors,
+at the chosen spatial anchors. Reflection in time with conjugation
+of the actual link cylinder gives the adjoint matrix. For
+$O=A,B,A^*,B^*$ suppose
+\begin{equation}\label{eq:growth}
+        \norm{P_E O P_E}\le K(1+E+Y_R/R)^q,\qquad q\ge0.
+\end{equation}
+\item At distinct Euclidean times the ordered four-point readings
+of the corresponding lattice insertions converge to the normalized
+thermal trace with these matrices, the later time on the left.
+The factors between successive marks are $Q_g$ at the positive
+time gaps $g$ around the circle, with denominator $Z_R$. We use
+only times with one gap greater than $R/2$. The same spatial anchors
+are used along the mesh sequence and the time shifts are rounded
+to lattice steps.
+\end{itemize}
+The first input about the heat trace also follows from
+\eqref{eq:short} as in \cite[Section 2]{causal}. The constants
+$K,q$ in \eqref{eq:growth} are taken uniformly when a collection
+of periods and positions is considered.
+
+\paragraph{Conventions.}
+Let $D\in(0,R/2]$ be the circular distance between the projections
+of the two spatial anchors in one spatial coordinate $x$. Use
+$A(t)=e^{\ii tH}Ae^{-\ii tH}$ as matrix notation. Products with
+an unsmeared intermediate field are interpreted as distributions
+in relative time, as specified in Section~\ref{sec:boundary}.
+For $\varphi$ in the Schwartz space on $\R$ write
+\[
+ A[\varphi](u)=\int\varphi(t-u)A(t)\,\dd t,\qquad
+ \widehat\varphi(\omega)=\int\varphi(t)e^{\ii t\omega}\,\dd t .
+\]
+The integral is first read on finite energy blocks.
+
+\begin{theorem}\label{th:main}
+Under these hypotheses let $c=1/64$. For every $E\ge0$,
+\begin{equation}\label{eq:cone}
+     P_E[A(t),B]P_E=0\qquad\text{on } |t|<cD
+\end{equation}
+as a distribution. If $\varphi,\psi$ are Schwartz functions with
+compactly supported Fourier transforms, put
+$\rho=(cD-|u-v|)_+$. Then for every $N\ge0$,
+\begin{equation}\label{eq:filter}
+ \norm{[A[\varphi](u),B[\psi](v)]P_E}
+ \le C_N(1+E+Y_R/R)^{2q}(1+\rho)^{-N}.
+\end{equation}
+The constants depend on $K,q$, the filters and $N$, independently
+of $R,E,D,u,v$. The estimate holds for adjoints and any fixed
+number of derivatives of the filters.
+\end{theorem}
+
+No estimate of an unweighted operator norm of a point field is
+assumed. The power of energy in \eqref{eq:filter} does not increase
+with the requested power of spatial decay.
+
+\section{A diagonal insertion from an ordinary grid}\label{sec:diag}
+
+In physical coordinates let $U=\tau-x$ and $V=\tau+x$, where
+$\tau$ is Euclidean time. Use the diagonal transfer of
+\cite[Section 3]{causal}. A Gaussian on the diagonal of each
+$\tau x$ face splits its weight across adjacent $U$ layers.
+Reflection in a layer interchanges the two half-face factors.
+The two-step transfer $T$ is positive and commutes with the
+unitary $P$ translating $V$ by $R$ on its circle of length $2R$.
+With the same scalar per site as above, for $n=M/2$ one has
+\begin{equation}\label{eq:diag}
+   1=\Tr(T^nP),\qquad \norm T^n\le C_R^4,\qquad
+                         \Tr T^{n/2}\le C_R^2 .
+\end{equation}
+Here $n/2$ two-step moves give physical normal length $R/2$.
+The ordinary transfer $K_0$ on the spatial cube has
+$\Tr K_0^M=1$. For the ordinary time transfer $K_2$ with spatial
+$x$ period $2R$ and the other two spatial periods $R$,
+\begin{equation}\label{eq:box2}
+ \Tr K_2^{M/4}\le C_R^2,\qquad \Tr K_2^M\le1.
+\end{equation}
+Both follow by monotonicity of log partition function per site
+under lengthening the $x$ axis. We use Schatten norms
+$\norm{\cdot}_p$ for finite $p$ and the operator norm without
+a subscript.
+
+\begin{lemma}\label{lem:mark}
+Let $s$ be one fixed size from \eqref{eq:grid}, sufficiently
+small compared with $R$. Mark one cylinder in a diagonal slab
+of $U$-width $2s$, centered at its anchor. Write $X$ for the
+kernel with this insertion, before making any periodic
+identification in $U$. The operator norms of these kernels are
+bounded on the mesh tail, uniformly over translates. The same
+holds for a $V$ slab.
+\end{lemma}
+\begin{proof}
+At fixed cutoff the cylinder is bounded, so all the following
+even kernel products can be integrated. Set $p=R/(2s)$ and choose
+another allowed side $s_0\le s/8$, with $l=R/(2s_0)$ even. All
+supports are eventually inside the required blocks.
+
+\paragraph{Diagonal replication.}
+We have
+\[
+           \norm X^p\le\norm X_p^p=\Tr (X^*X)^{p/2}.
+\]
+Gluing this alternating product gives an untwisted torus with
+periods $(R,0),(0,2R)$ in $(U,V)$. Each adjoint reflects its
+cylinder with conjugation. The centers have the same $V$ and
+successive $U$ differences $2s$. In ordinary $(\tau,x)$ coordinates
+the periods are
+\[
+                  (R/2,-R/2),\qquad (0,2R).
+\]
+Indeed the second original generator in ordinary coordinates
+is $(R,R)$, from which twice the first generator can be subtracted.
+The $p$ marks are separated by $s$ around the ordinary time
+circle of length $R/2$. Diagonal reflection acts by a signed
+coordinate permutation and translation on the original links,
+so the marked labels remain in the allowed family. The auxiliary
+Gaussian variables integrate out to the original face factors.
+
+\paragraph{Ordinary time replication.}
+In the ordinary time representation the seam carries a spatial
+translation. Put each mark inside an ordinary time block of
+width $2s_0$ with kernel $B_i$. Choose the seam in a blank gap,
+using the lifts of the marks in that period. A seam unitary
+costs one in operator norm. The blank intervals have total length
+$R/2-2ps_0$. Use exponent $l$ on each mark and reciprocal
+exponents proportional to length on the blanks, summing to
+$1-p/l$. The common physical heat length in the blank trace is
+\[
+       b_0=\frac{R/2-2ps_0}{1-p/l}
+            =R\,\frac{1/2-p/l}{1-p/l}\ \in [R/4,R].
+\]
+Schatten H\"older and trace log convexity in \eqref{eq:box2} give
+\begin{equation}\label{eq:time}
+        \norm X_p^p\le
+        (\Tr K_2^{b_0/a})^{1-p/l}\prod_{i=1}^p\norm{B_i}_l
+                   \le C_R^2\prod_{i=1}^p\norm{B_i}_l .
+\end{equation}
+The trace $\norm{B_i}_l^l=\Tr(B_i^* B_i)^{l/2}$ now has ordinary
+periods $R,2R,R,R$, with no twist. Its $l$ marks have the same
+$x$ coordinate and time spacing $2s_0$.
+
+\paragraph{Replication in the spatial direction.}
+Read the last trace along $x$, putting the entire column in one
+block of width $2s_0$ with kernel $C_i$. The unmarked transfer
+in this direction is the ordinary cube transfer up to relabeling.
+Thus
+\[
+ \norm{B_i}_l^l
+ \le \norm{C_i}_l
+       \left(\Tr K_0^{(2R-2s_0)/(a(1-1/l))}\right)^{1-1/l}
+ \le \norm{C_i}_l .
+\]
+The last physical trace length exceeds $R$, and $\Tr K_0^M=1$
+implies $\norm{K_0}\le1$. Finally $\norm{C_i}_l^l$ has the
+original four periods $R$. Its $l^2$ marks occupy a time and
+space grid with both spacings $2s_0$ and fixed remaining
+coordinates. Translate the $s_0$-tiling so these marks are at
+cell centers. They occupy distinct cells, giving
+$\norm{C_i}_l^l\le K_{s_0}^{l^2}$ by \eqref{eq:grid}. Consequently
+$\norm{B_i}_l\le K_{s_0}$ and $\norm X\le C_R^{2/p}K_{s_0}$.
+
+If the diagonal block has odd rather than even endpoint layers,
+the alternating trace uses the odd-layer transfer. The identical
+gluing applies there. To return to even layers add one blank
+elementary step at each end. The two single-step norms multiply
+to $\norm T$ since the two step maps are adjoints. This is
+bounded by \eqref{eq:diag}. Reversing $x$ proves the other
+normal case.
+\end{proof}
+
+\section{Four separated diagonal projections}\label{sec:four}
+
+Use the original pair at time zero, with $x$ centers tending
+to $0,D$. Translate the time-reflected adjoint labels of $A,B$
+to times $h+s',h$ at their original spatial centers, respectively,
+where
+\[
+              h=D/2,\qquad 0<|s'|<D/8 .
+\]
+Only the first occurrence of $A$ moves. Its displacement in
+$(\tau,x)$ is $((u+v)/2,(v-u)/2)$, with $u,v$ on the $2a$ mesh.
+The four projected centers before movement in either diagonal
+coordinate are
+\[
+            0,\quad \pm D,\quad h+s',\quad h\pm D
+                        \pmod R ,
+\]
+with the same sign. All cyclic distances between different
+centers are at least $3D/8$, up to errors tending to zero.
+For the two potentially large differences use
+$R-3D/2-|s'|\ge 3D/8$. The choice of $h$ also covers $D=R/2$.
+
+Take $|u|,|v|<D/8$. In either projection use four blocks of
+Lemma~\ref{lem:mark} of common fixed size $s<D/128$, with parity
+padding if needed. They remain disjoint and the blank length
+exceeds half a period, on sufficiently fine meshes. In one
+normal at a time the moving mark translates by full two-step
+increments at fixed tangential coordinate. Keep the twist in a
+blank gap away from the moving mark. With the other grid variable
+fixed, interpolate in the moving normal by changing the two
+adjacent blank exponents by opposite complex increments.
+This leaves all four marked kernels fixed.
+
+The resulting strips $|\operatorname{Re}u|<D/8$ and
+$|\operatorname{Re}v|<D/8$ have a common bound at fixed $R,D$
+along the mesh sequence. Indeed, if $g_j$ denote the positive
+real parts of the gap exponents in two-step units and
+$b=\sum_j g_j$, use Schatten exponents $b/g_j$ on the blank
+powers and operator norms for marks and twist. The blank factors
+cost $\Tr T^b\le(\Tr T^{n/2})\max(1,\norm T^{n/2})\le C_R^4$
+by \eqref{eq:diag} and $n/2\le b\le n$.
+A zero eigenvalue contributes zero for positive real exponent.
+Spectral truncation on compact substrips gives holomorphy with
+the same bounds, since the Schatten tails vanish at fixed mesh.
+
+The grid argument and the two-strip continuation in
+\cite[Section 4]{causal} now apply. For clarity, Cauchy estimates
+in each real grid direction give a continuous subsequential
+limit on compact real rectangles. Normal families give its
+bounded separate extensions in the two strips. For the symmetric
+interval $I=(-D/8,D/8)$ the resulting joint domain includes
+\[
+     u=v=z,\qquad
+     z\ \text{in a neighborhood of }\quad
+       \left\{\ii t:\ |t|<\frac{D}{4\pi}\operatorname{arsinh}1\right\}.
+\]
+Indeed the conformal strip coordinate on $\ii t$ has imaginary
+part $\arctan(\sinh(4\pi t/D))$. Twice its absolute value is
+less than $\pi/2$ in the indicated range. In particular there is
+one holomorphic continuation through the imaginary segment
+$|t|<cD$. On the real diagonal $u=v=z$ only the time of the first
+mark changes. For $0<|z|<D/8$ the four times are distinct and
+there is an outside gap longer than $R/2$. Both ordinary time
+orders on this interval are therefore fixed by the input of
+Section~\ref{sec:main}, irrespective of the further subsequence
+used for the continuation.
+
+\section{Boundary values as distributions}\label{sec:boundary}
+
+We give details of the intermediate energy sum. In this section
+$F,G$ can be either field or either adjoint. Write
+$b_R=1+Y_R/R$ and $I_j=\mathbf1_{[j,j+1)}(H)$ for $j=0,1,\ldots$.
+In particular $I_j$ has finite rank. The expression
+\begin{equation}\label{eq:pair}
+     P_E\int\varphi(t)F(t)G\,\dd t\,P_E
+\end{equation}
+is defined by summing over intermediate energies after integration.
+We also use the reversed order $G F(t)$.
+
+\begin{lemma}\label{lem:dist}
+For each integer $m>2q$, both orders in \eqref{eq:pair} converge
+in operator norm under dyadic intermediate energy truncation and
+satisfy
+\begin{equation}\label{eq:dist}
+ \left\|P_E\int\varphi(t)F(t)G\,\dd t\,P_E\right\|
+ \le C_m(b_R+E)^{2q}
+               \left(\norm\varphi_{L^1}+\norm{\varphi^{(m)}}_{L^1}\right)
+\end{equation}
+for Schwartz $\varphi$. The constant is independent of $R,E$.
+\end{lemma}
+\begin{proof}
+Below $2(E+1)$ apply \eqref{eq:growth} directly. For a spectral
+block $J$ in $[L,2L)$, $L=2^j(E+1)$, $j\ge1$, integrate by parts
+in the factor $P_E F(t)J$. On maps from $J\cH$ to $P_E\cH$
+the map $X\mapsto HX-XH$ has inverse
+\[
+            X\longmapsto-\int_0^\infty e^{vH}X e^{-vH}\,\dd v
+\]
+of norm at most $(L-E)^{-1}$. This follows by differentiating
+the integrand and using the spectral separation. For reverse
+maps use adjoints. Thus applying the inverse $m$ times after
+differentiation costs at most $(L-E)^{-m}$. Each whole block
+is bounded by
+\[
+        K^2(b_R+2L)^{2q}(L-E)^{-m}
+                            \norm{\varphi^{(m)}}_{L^1}.
+\]
+The geometric series converges with the claimed bound, also for
+partial end blocks. This argument uses no dimension bound on a
+spectral block.
+\end{proof}
+
+We next specify heat sandwich boundary limits. Let $\alpha,\beta>0$
+with $\max(\alpha,\beta)>R/4$. In the two open half-strips
+sufficiently close to the imaginary axis set
+\begin{align}
+ W_+(z;F,G;\alpha,\beta)&=Q_{\alpha-z}F Q_z G Q_\beta,
+                                      &&\operatorname{Re} z>0,
+                                             \label{eq:wplus}\\
+ W_-(z;F,G;\alpha,\beta)&=Q_\alpha G Q_{-z} F Q_{\beta+z},
+                                      &&\operatorname{Re} z<0.
+                                             \label{eq:wminus}
+\end{align}
+The longer outer real heat time is kept above $R/4$. These are
+holomorphic trace-class functions. To see this, sum over unit
+energy shells on each side and in the middle. There is
+exponential damping in all three indices on compact subsets,
+apart from polynomial factors in \eqref{eq:growth}. On the longer
+outer shell use
+$\operatorname{rank} I_j\le e^{(R/4)(j+1)}\Tr Q_{R/4}$
+to pass from operator to trace norm. The excess heat absorbs
+this factor.
+
+For each Schwartz test $\varphi$ the trace-norm boundary limits are
+\begin{align}
+ \lim_{\delta\downarrow0}\int\varphi(t)W_+(\delta+\ii t)\,\dd t
+           &=Q_\alpha\left(\int\varphi(t)F(t)G\,\dd t\right)Q_\beta,
+                                                        \label{eq:bplus}\\
+ \lim_{\delta\downarrow0}\int\varphi(t)W_-(-\delta+\ii t)\,\dd t
+           &=Q_\alpha\left(\int\varphi(t)G F(t)\,\dd t\right)Q_\beta .
+                                                        \label{eq:bminus}
+\end{align}
+Here the other arguments of $W_\pm$ have been suppressed. Indeed,
+fix the outer shells $I_i,I_j$ and take $E=1+\max(i,j)$ in
+Lemma~\ref{lem:dist}. The factor $Q_\delta$ on the intermediate
+energy commutes with its spectral blocks and is a contraction.
+It does not affect the integration by parts estimate. The outer
+heat factors with the appropriate duration reduced by $\delta$
+give exponential summability in $i,j$ as above, uniformly for
+small $\delta$. First pass to the boundary on finitely many
+intermediate levels, then use the summable bounds. In particular
+no unsmeared product at a real time has been used.
+
+\section{A positive square and filtered fields}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Write $\alpha=h/2$ and $\beta=(R-h)/2$. Then $\beta\ge3R/8$.
+Use the functions
+\[
+   D_\pm(z)=W_\pm(z;A,B;\alpha,\beta),\qquad
+   L_\pm(s')=W_\pm(s';A^*,B^*;\beta,\alpha).
+\]
+For real $0<|s'|,|z|<D/8$, the Euclidean four-point value from
+Section~\ref{sec:four} is
+\begin{equation}\label{eq:orders}
+             Z_R^{-1}\Tr\big(L_{\operatorname{sgn}s'}(s')
+                                     D_{\operatorname{sgn}z}(z)\big).
+\end{equation}
+Indeed the upper pair has times $h+s',h$ and the lower pair
+$z,0$. With a common finite energy truncation, cyclicity adds
+the split outer gaps using $2\alpha=h$ and $2\beta=R-h$.
+The truncations converge by the trace-norm shell bounds above
+and, in the ordinary transfer formula of \cite{pointlimit}, by
+Schatten convergence of its heat-sandwiched matrices.
+The actual adjoint labels in the upper pair are needed here.
+
+\paragraph{First boundary.}
+Fix real $s'\ne0$ in that interval. Around any compact imaginary
+segment joining zero to $\ii t$ with $|t|<cD$, the ordinary
+expressions \eqref{eq:orders} on the two sides agree with one
+holomorphic continuation. This follows by the identity theorem
+on a narrow rectangle on each side, starting with the respective
+real intervals. The width of the rectangle may depend on $s'$.
+For any smooth test $\varphi$ compactly supported in $(-cD,cD)$
+the two distributions in $t$ must therefore have equal pairings.
+Using \eqref{eq:bplus}--\eqref{eq:bminus}, this gives
+\begin{equation}\label{eq:first}
+    \Tr(L_{\operatorname{sgn}s'}(s')X_\varphi)=0,\qquad
+    X_\varphi=Q_\alpha\left(\int\varphi(t)[A(t),B]\,\dd t\right)Q_\beta.
+\end{equation}
+The operator $X_\varphi$ is trace class. No limit uniform in the
+distance of $s'$ from zero is required.
+
+\paragraph{Second boundary.}
+Equation \eqref{eq:first} holds on both real open half-intervals.
+The trace for each order is holomorphic in a vertical half-strip
+at zero, so it vanishes throughout that half-strip. Now take
+the two distributional boundaries in $s'$ independently of the
+first time, testing with $\overline{\varphi}$. Subtract the
+positive-side value from the negative-side value. Their left
+factors differ by
+\[
+  Q_\beta\left(\int\overline{\varphi(t)}
+         \big(B^*A^*(t)-A^*(t)B^*\big)\,\dd t\right)Q_\alpha
+          =X_\varphi^* .
+\]
+The equality follows first with finite matrix truncations and
+then by the boundary estimates. We have obtained
+\[
+                     \Tr(X_\varphi^*X_\varphi)=0.
+\]
+Each outside heat factor is invertible on any finite-energy
+subspace. Compressing to $P_E$ proves \eqref{eq:cone}.
+In particular we have avoided evaluating a product of
+distributions on coinciding real times.
+
+\paragraph{Filtered commutators.}
+Let $\widehat\varphi,\widehat\psi$ have supports in
+$[-\Lambda,\Lambda]$. A filtered matrix takes $P_E\cH$ into
+$P_{E+\Lambda}\cH$, by its matrix entries. The two products on
+$P_E\cH$ thus equal their compressions with left projection
+$P_{E+2\Lambda}$. In an energy block containing both ends their
+difference is
+\begin{equation}\label{eq:double}
+   \int_{\R} e^{\ii sH}
+     \left(\int_{\R}
+        \varphi(t+s-u)\psi(s-v)[A(t),B]\,\dd t\right)
+                         e^{-\ii sH}\,\dd s .
+\end{equation}
+This uses the relative time $t$ and the time $s$ of the second
+operator. First truncate the intermediate spectrum. The formula
+then follows by a change of variables. Lemma~\ref{lem:dist}
+justifies passage to the limit on the right by dominated
+convergence, and the left product is already stable by the
+frequency supports.
+
+If $\rho=(cD-|u-v|)_+\le1$, Lemma~\ref{lem:dist} applied inside
+\eqref{eq:double} gives the claim after adjusting the constant.
+Otherwise choose a smooth $\chi$ equal to one on $[-1/3,1/3]$
+and supported in $(-2/3,2/3)$. Multiply the inner test by
+$1-\chi((t-u+v)/\rho)$. The value is unchanged by \eqref{eq:cone},
+since the removed part has support in $(-cD,cD)$. All derivatives
+of the retained cutoff up to any fixed order are uniformly
+bounded and its support has $|t-u+v|\ge\rho/3$. Here
+\[
+             |t+s-u|+|s-v|\ge\rho/3 .
+\]
+Consequently the $L^1(\dd t\,\dd s)$ norms of the retained test
+and its $m$th derivative in $t$ are $O_N((1+\rho)^{-N})$ by
+Schwartz decay, for fixed $m>2q$. Apply Lemma~\ref{lem:dist}
+with the larger energy $E+2\Lambda$ and use unitarity of the
+outer conjugation. This proves \eqref{eq:filter}. Adjoints
+and filter derivatives obey the same estimates.
+\end{proof}
+
+The compact frequency restriction is used to pass from double
+compression to a norm with a projection only on the right.
+At equal centers $u=v$ one obtains arbitrary inverse powers of
+$1+D$. The argument gives no information on the matrix elements
+of a proposed low-energy excitation, and no verification that
+the assumed cutoff and reconstruction inputs hold in an
+interacting continuum theory.
+
+\paragraph{Checks.}
+The script in \path{checks/pointcone} tests the three periodic
+replications and heat exponents, cyclic margins, ordered trace
+identities, the positive square with two independent smearings,
+energy-block inversion and filtered products. Its finite examples
+include failures under changes of the seam, adjoint or ordering.
+These tests do not prove a distributional boundary value or
+establish continuum locality.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{causal} \emph{Finite propagation in a transfer limit on
+a Wilson torus}, companion draft, \path{papers/causal.pdf}.
+\bibitem{pointlimit} \emph{Point insertions in a periodic transfer
+limit}, companion draft, \path{papers/pointlimit.pdf}.
+\bibitem{oa} OpenAI,
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115/blob/6ca21d98b4022263fd7f2a3de5b5913b8495ee02/continuum-yang-mills-theory.pdf}{Continuum
+Yang--Mills theory}, informal manuscript of 15 November 2026,
+archived by the Yang--Mills group. Page references use the
+printed numbering of this version.
+\end{thebibliography}
+\end{document}

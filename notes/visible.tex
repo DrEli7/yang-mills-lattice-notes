@@ -1,0 +1,443 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Lgen}{\mathcal L}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Detecting positive energy with filtered point insertions}{Detecting positive energy}
+\begin{abstract}
+Suppose a positive interval meets the spectrum in one reconstructed
+phase. We find a fixed product of point insertions, each filtered
+in energy difference, with a final filter in the given interval.
+Its squared norm in the periodic thermal state stays bounded below
+as the period grows. We require convergence of separated Euclidean
+readings, a full-support phase decomposition, and thermal estimates
+for the individual insertions. The proof first identifies a positive
+measure on signed energy differences and then approximates a
+Euclidean word in a thermal Hilbert space. It uses no limiting
+real-time field operators.
+\end{abstract}
+
+\section{A test for an open interval}
+
+At each physical period $R$ use a transfer limit as in
+\cite[Theorem 1.1]{pointlimit}. The mesh limit at fixed $R$
+precedes the limit of periods on a common selection.
+Write $H_R\ge0$ for the transfer Hamiltonian,
+$Z_R=\Tr e^{-RH_R}<\infty$, $\rho_R=e^{-RH_R}/Z_R$ and
+$Y_R=\log Z_R$. Take the ground energy to be zero. The matrix
+of a point insertion at a fixed spatial position is denoted
+by $A_{j,R}$, including its label. Its adjoint represents
+the time-reflected conjugate label. Section~\ref{sec:inputs}
+lists the precise inputs for this note.
+
+Put $\Lgen_R=\ad H_R$. The convention for a multiplier $b$ is
+\begin{equation}\label{eq:filter}
+  \bigl(b(\Lgen_R)A\bigr)_{uv}
+       = b(E_u-E_v) A_{uv},\qquad
+   b(\omega)=\int_{\R}\check b(t)e^{it\omega}\,\dd t
+\end{equation}
+in an orthonormal energy basis, with multiplicities included.
+Thus a filter supported in strictly positive frequencies raises
+energy. On Hilbert--Schmidt operators $\Lgen_R$ is the
+self-adjoint generator acting by $E_u-E_v$ on matrix units.
+For a matrix form we use \eqref{eq:filter} first on finite energy
+blocks. Compactly supported filters leave only finitely many entries
+in each row and column at fixed $R$, since $Z_R<\infty$.
+
+\begin{theorem}\label{th:main}
+Under the hypotheses in Section~\ref{sec:inputs}, let $I$ be an
+open subinterval of $(0,\infty)$ meeting $\spec H_\sigma$ in at
+least one phase $\sigma$. There are finitely many point labels at
+fixed spatial positions, Euclidean times $0<r_1<\cdots<r_m$, and fixed smooth compactly supported multipliers
+$b_1,\ldots,b_m,\chi$ with
+\[
+    \supp\chi\subset[E_1,E_2]\subset I,\qquad 0<E_1<E_2<\infty ,
+\]
+such that
+\begin{equation}\label{eq:result}
+ B_R=\chi(\Lgen_R)
+           \left(\prod_{j=1}^m [b_j(\Lgen_R)A_{j,R}^*]\right),
+ \qquad
+ \Tr\rho_R B_R^*B_R\ge v>0
+\end{equation}
+for all sufficiently large selected $R$. Products are in increasing
+order from left to right. The factors may use
+$b_j(\omega)=e^{-r_j\omega}\psi(\omega/K)$ with the same
+$\psi\in C_c^\infty(\R)$ equal to one near zero and one finite $K$.
+
+The lower bound holds for common spatial translates represented
+by the periodic translations. Thermal moments of any fixed number
+of these products and their adjoints are bounded uniformly in $R$,
+also for independent spatial and real-time translates under the
+uniformity in Section~\ref{sec:inputs}. If the point matrices satisfy
+the polynomial energy bounds there, $B_R$ and $B_R^*$ do as well.
+The conclusion makes no claim of a uniform operator norm on the
+full Hilbert space.
+\end{theorem}
+
+All tests in the theorem use one spatial pattern. The number of
+labels, their coordinates, and the filters can depend on $I$ and
+the detectable phase. In particular, they are allowed to change
+when the interval shrinks.
+
+\section{Thermal and field assumptions}\label{sec:inputs}
+
+We suppress the subscript $R$ in formulas at fixed period.
+Use the following hypotheses for each fixed finite list of labels,
+including reflected conjugates.
+
+\paragraph{Thermal control.}
+For arbitrarily small fixed $s>0$ available in common for that list,
+let $p_s=R/(2s)$ and suppose, for large $R$,
+\begin{equation}\label{eq:sand}
+  A_{j,s}=e^{-sH}A_j e^{-sH},\qquad
+       \norm{A_{j,s}}_{p_s}\le Z_R^{1/p_s} C_s .
+\end{equation}
+Here $\norm{\cdot}_{p_s}$ denotes the Schatten norm, and $C_s$
+is independent of $R$ and the spatial translates in use. For the
+additional energy bound assume that with $P_E=\mathbf 1_{[0,E]}(H)$,
+\begin{equation}\label{eq:poly}
+    \norm{P_E A_j P_E}\le C(1+E+Y_R/R)^q
+\end{equation}
+in operator norm for some fixed $C,q$. The hypotheses can be taken
+from \cite{pointlimit}. Section~\ref{sec:moments} deduces the
+thermal moment assertion directly from \eqref{eq:sand}.
+
+\paragraph{Euclidean time order.}
+For insertions at $t_1>\cdots>t_n>t_1-R$, let $g_j=t_j-t_{j+1}$
+with $t_{n+1}=t_1-R$. Their finite-period reading is
+\begin{equation}\label{eq:eucl}
+      Z_R^{-1}\Tr\prod_{j=1}^n A_j e^{-g_jH}
+      = Z_R^{-1}\Tr\prod_{j=1}^n A_{j,s} e^{-(g_j-2s)H}
+                                  \quad(2s<\min_j g_j).
+\end{equation}
+The right side defines the left. The latest time appears first.
+Here and below formulas with a bare point matrix can equivalently
+be read with all intermediate energies truncated, followed by
+removal of the truncation. For \eqref{eq:eucl} this follows by
+Schatten H\"older. The marked blocks have reciprocal exponents
+$2s/R$, the blank factors have $(g_j-2s)/R$, and the sum is one.
+Finite energy truncations converge in each of those norms at
+fixed $R$. In particular the expression is independent of the
+chosen $s$.
+
+\paragraph{Phase recovery.}
+A positive-time word $F$ is specified by labels and spatial
+positions at strictly increasing times $0<r_1<\cdots<r_m$.
+Write $C_{F,R}(u)$ for \eqref{eq:eucl} evaluated at the
+reflected word $\Theta F$ and the word $F$ translated forward
+by $u$. Reflection reverses time and acts on the labels as in
+the definition of $A_j^*$. For every such $F$ suppose for $u$
+in a right neighborhood of zero, including zero, that
+\begin{equation}\label{eq:recon}
+   \lim_{R\to\infty} C_{F,R}(u)
+     =\int_X \ip{[F]_\sigma}{e^{-uH_\sigma}[F]_\sigma}
+                                          \,\dd\nu(\sigma).
+\end{equation}
+Here $H_\sigma\ge0$, $\nu$ has full support on a compact phase space
+$X$, and the readings on the right are continuous in $\sigma$ for
+all $u\ge0$. For each phase the word vectors, together with the
+zero-energy empty word, span a dense subspace. One common countable
+family of templates suffices provided it has this density.
+The $H_\sigma$ in \eqref{eq:recon} are the infinite-volume
+generators, distinct from $H_R$.
+
+\section{Signed energy differences in a reflected pair}
+
+Fix one word $F$ and write $h_j=r_{j+1}-r_j$ for $j<m$.
+The later-time-first rule gives, for $u$ near zero and large $R$,
+\begin{align}
+ C_{F,R}(u)
+   = Z_R^{-1}\Tr\big[&
+      A_m e^{-h_{m-1}H}\cdots A_1 e^{-(2r_1+u)H}
+                    A_1^* \cdots e^{-h_{m-1}H} A_m^*
+                        \nonumber\\[-2pt]
+                    &\hspace{45mm}{}\cdot e^{-(R-2r_m-u)H}\big].
+                                                    \label{eq:pair}
+\end{align}
+For $m=1$ the middle expression is $A_1e^{-(2r_1+u)H}A_1^*$.
+On the thermal Hilbert space of Hilbert--Schmidt operators take
+the vector
+\begin{equation}\label{eq:word}
+   V_R(z)=
+     \left(\prod_{j=1}^m e^{-(r_j-iz_j)H} A_j^*
+                                   e^{(r_j-iz_j)H}\right)\rho_R^{1/2},
+                       \qquad z\in\C^m .
+\end{equation}
+The vector uses adjoint labels in \emph{increasing} time order.
+Define it only in the region below, with the exponentials combined
+into forward gaps. In particular there is no separate application
+of an unbounded backward heat operator.
+
+\begin{lemma}\label{lem:word}
+For some $\delta>0$ the vector \eqref{eq:word} is holomorphic and
+uniformly bounded in Hilbert--Schmidt norm for
+$|\operatorname{Im}z_j|<2\delta$ and all large $R$. Moreover,
+\begin{equation}\label{eq:laplace}
+ C_{F,R}(u)=\norm{V_R(iu\mathbf 1/2)}_2^2
+  =\int_{\R} e^{-u\omega}\,\dd\lambda_R(\omega),\qquad
+ \lambda_R(J)=\norm{\mathbf 1_J(\Lgen_R)V_R(0)}_2^2
+\end{equation}
+for $|u|\le2\delta$, with
+$\sup_R\int e^{2\delta|\omega|}\,\dd\lambda_R(\omega)<\infty$
+on a tail. Here $\mathbf 1$ in the argument of $V_R$ is the
+vector of $m$ ones.
+\end{lemma}
+\begin{proof}
+Write $a_j=r_j-iz_j$. In \eqref{eq:word} the leftmost gap is
+$a_1$, the intermediate gaps are $a_{j+1}-a_j$ and the last
+gap is $R/2-a_m$. Choose $\delta$ small compared to $r_1$
+and all $h_j$, then $s$ from \eqref{eq:sand} small enough that
+the gaps keep positive real parts after subtracting $s$ at each
+end adjacent to a mark. Use the sandwiches $A_{j,s}^*$.
+For a remaining gap $g$ the Schatten exponent $R/\operatorname{Re}g$
+gives norm $Z_R^{\operatorname{Re}g/R}$. The real parts sum to
+$R/2-2ms$. Thus the sum of the reciprocal exponents including all
+marks is $1/2$. The prefactor $Z_R^{-1/2}$ cancels the thermal
+powers, giving the bound $C_s^m$ independently of the real-time
+parameters and $R$. For each fixed $R$ the finite energy
+truncations converge locally uniformly in Hilbert--Schmidt norm.
+Indeed, a truncated mark converges in the fixed Schatten norm,
+and the tail of a gap has bound
+$(\Tr (1-P_E)e^{-RH})^{\operatorname{Re}g/R}$. This also proves
+holomorphy.
+
+At finite truncation shifting every $r_j$ by $u/2$ multiplies
+each entry $v_{kl}$ of $V_R(0)$ by $e^{-u(E_k-E_l)/2}$. Squaring
+the Hilbert--Schmidt norm gives exactly \eqref{eq:pair}. Passing
+to the limit in the entries and the norms proves
+\eqref{eq:laplace}. Apply the uniform norm bound twice, at
+$u=\pm2\delta$, to get the exponential moment.
+\end{proof}
+
+\begin{lemma}\label{lem:limit}
+For this word $\lambda_R$ converges weakly to the phase average
+of the spectral measures of $[F]_\sigma$ for $H_\sigma$. The
+limit is supported on $[0,\infty)$.
+\end{lemma}
+\begin{proof}
+Use uniform polynomial approximation in $e^{-E}$ on the
+compactified half-line $[0,\infty]$. The assumed continuity of
+phase readings and the uniform bound on $\norm{[F]_\sigma}^2$
+give continuity for every continuous spectral test there.
+Integrating defines a finite positive measure $\lambda$ on this
+compactification. Its mass at infinity vanishes by monotone
+convergence applied to $e^{-uE}$ as $u\downarrow0$. Its Laplace
+transform at every $u>0$ is the corresponding phase average.
+
+The exponential bound in Lemma~\ref{lem:word} gives tightness
+and bounded total mass. Any subsequential weak limit has the
+same Laplace transform as $\lambda$ on a nonempty interval
+$0<u<\delta'$ by \eqref{eq:recon} and uniform integrability.
+Use $\delta'\le\delta$. Both transforms are holomorphic for
+$0<\operatorname{Re}u<\delta'$. The identity theorem identifies
+them there. Restrict to a vertical line in this strip and apply
+uniqueness of Fourier transforms of finite measures after
+multiplication by the corresponding positive exponential weight.
+The two measures agree. This proves convergence without assuming
+that the finite-period energy differences are nonnegative.
+\end{proof}
+
+\section{Fixed filters suffice}
+
+Suppose $\spec H_{\sigma_0}$ meets $I$. Choose real
+$\chi\in C_c^\infty(I)$, $0\le\chi\le1$, nonzero at a spectral
+point of $H_{\sigma_0}$. Its support fits inside some
+$[E_1,E_2]\subset I$. By density there is a single nonempty word
+$F$ for which $\chi(H_{\sigma_0})[F]_{\sigma_0}\ne0$.
+Continuity of the corresponding squared norm and full support of
+$\nu$ imply
+\[
+   \eta^2:=\int_X\norm{\chi(H_\sigma)[F]_\sigma}^2\,\dd\nu(\sigma)>0 .
+\]
+By Lemma~\ref{lem:limit},
+$\norm{\chi(\Lgen_R)V_R(0)}_2\to\eta$.
+
+Fix a real smooth compactly supported $\psi$ equal to one near
+zero. For $K\ge1$ use the smooth frequency cutoff $\psi(\omega/K)$.
+Its inverse Fourier kernel in \eqref{eq:filter} is
+$k_K(t)=K\check\psi(Kt)$, of integral one. Put
+\[
+     V_{R,K}=\int_{\R^m}\left(\prod_{j=1}^m k_K(t_j)\right)
+                       V_R(t)\,\dd^m t .
+\]
+This is a Hilbert--Schmidt valued integral. The Cauchy estimate
+from Lemma~\ref{lem:word} bounds each first derivative on
+$\R^m$ by $C_s^m/\delta$. Hence
+\begin{equation}\label{eq:rate}
+ \norm{V_{R,K}-V_R(0)}_2\le
+ \frac{mC_s^m}{\delta K}\norm{\check\psi}_1^{m-1}
+               \int_\R |t\check\psi(t)|\,\dd t .
+\end{equation}
+All constants are independent of $R$.
+
+For finite energy truncations the integral multiplies the
+$j$th transition by $\psi((E_u-E_v)/K)$, leaving the factor
+$e^{-r_j(E_u-E_v)}$ already in \eqref{eq:word}. Passing to
+the limit in the integral is justified by the same uniform
+sandwich bounds on the truncations. For each fixed input energy,
+only finitely many intermediate energies remain after filtering,
+so the entrywise formula is
+\[
+ V_{R,K}=\left(\prod_{j=1}^m [b_j(\Lgen_R)A_j^*]\right)\rho_R^{1/2},
+     \qquad b_j(\omega)=e^{-r_j\omega}\psi(\omega/K).
+\]
+Applying the total filter gives
+$\chi(\Lgen_R)V_{R,K}=B_R\rho_R^{1/2}$ since $\rho_R$ commutes
+with $H_R$. Choose $K$ so the right side of \eqref{eq:rate}
+is less than $\eta/4$, then take $R$ so large that
+$\norm{\chi(\Lgen_R)V_R(0)}_2\ge3\eta/4$. We obtain
+\[
+                    \Tr\rho_R B_R^*B_R\ge\eta^2/4 .
+\]
+Thus the positive signal survives a fixed cutoff on each separate
+energy transfer. Controlling only the total transfer would still
+allow arbitrarily large and compensating intermediate changes.
+
+\section{Bounds inherited by the filtered word}\label{sec:moments}
+
+\paragraph{Thermal moments.}
+Consider a product of $n$ point matrices $C_j$ with fixed compact
+smooth frequency multipliers $b_j$, allowing adjoints, independent
+real-time shifts and spatial translates. A multiplier on the
+adjoint is $\overline{b_j(-\omega)}$. Choose a common $s$ in
+\eqref{eq:sand} with $2ns<R$. Put
+\[
+        d_j(\omega)=b_j(\omega)e^{-2s(n-j)\omega},
+       \qquad C_{j,s}=e^{-sH}C_j e^{-sH}.
+\]
+On any energy truncation the cyclic trace satisfies
+\begin{align}
+ \Tr\rho_R\prod_{j=1}^n [b_j(\Lgen_R) C_j]
+   &= Z_R^{-1}\Tr e^{-(R-2ns)H}
+                  \prod_{j=1}^n [d_j(\Lgen_R)C_{j,s}].
+                                                    \label{eq:thermal}
+\end{align}
+Indeed, for a cyclic list of energies $e_1,\ldots,e_n,e_{n+1}=e_1$
+the sandwiches contribute $\exp(-2s\sum_j e_j)$ and
+$\sum_j(n-j)(e_j-e_{j+1})=ne_1-\sum_j e_j$. The resulting
+thermal weight is $e^{-Re_1}$. One may insert arbitrary contractions
+commuting with $H$ between the factors, since each such contraction
+leaves its energy unchanged.
+
+A smooth compactly supported multiplier $d$ has Schatten norm
+as a map at most $\norm{\check d}_1$ by unitary conjugation in
+\eqref{eq:filter}. Independent shifts translate the inverse
+Fourier kernels and preserve that bound. By H\"older the right
+side of \eqref{eq:thermal} has absolute value at most
+$C_s^n\prod_j\norm{\check d_j}_1$. The right side converges
+under removal of the truncation by \eqref{eq:sand}.
+
+Expand each total filter $\chi$ by \eqref{eq:filter}. This shifts
+the real times of all factors of its word by the same amount.
+For each such filter one pays at most $\norm{\check\chi}_1$ in
+the bound. Dominated convergence applies before removing the
+truncation. This proves the uniform bounds on truncated thermal
+moments, also with energy projections between the words.
+
+For clarity, let $Q$ be any such product with all the compact
+filters in place. Apply the bounds to the truncations of $Q^*Q$
+and $QQ^*$. For each starting energy all intermediate states
+are eventually retained. Fatou's lemma gives Hilbert--Schmidt
+extensions of $Q\rho_R^{1/2}$ and $Q^*\rho_R^{1/2}$ from finite
+energies. In particular $\rho_R Q$ has a trace-class extension
+$\rho_R^{1/2}(Q^*\rho_R^{1/2})^*$. The truncated
+$Q\rho_R^{1/2}$ converge weakly in Hilbert--Schmidt space by
+boundedness and convergence of entries. Pairing with $\rho_R^{1/2}$
+identifies the limiting trace with this extension.
+
+\paragraph{Energy cutoffs and translations.}
+Choose $D$ so that every individual multiplier is supported in
+$[-D,D]$. Acting on $P_E$ the product never visits energies above
+$E+mD$. The same observation holds for its adjoint. Apply
+\eqref{eq:poly} on this larger space, using the $L^1$ bounds on
+the inverse Fourier kernels there. This gives
+\[
+    \norm{B_R P_E}+\norm{B_R^* P_E}
+       \le C'(1+E+Y_R/R)^{mq}
+\]
+with the maximum of the individual exponents as $q$.
+A common spatial translation commuting with $H_R$ preserves all
+the norms in \eqref{eq:result}. In taking transfer limits one
+first fix $R$ and then prescribe any finite or countable list of
+sequences of lattice translations for this period. On each energy
+cutoff off the limiting spectrum, the commuting unitaries have
+convergent subsequences by finite-dimensional compactness.
+Diagonal extraction preserves conjugation of the point matrices
+on all such blocks. This suffices for translated copies made with
+one common rounding of the whole pattern. It does not assert
+spatial continuity for the individual point forms. This concludes
+Theorem~\ref{th:main}.
+\hfill$\square$
+
+\section{Application to separated kernels}
+
+Here is how the field part of the hypotheses can be read in the
+informal construction \cite{oa}. This is a conditional application
+to its chosen sequence.
+
+\begin{itemize}[leftmargin=1.5em]
+\item The common normalization and translated placements are
+specified in (3.5), and the time reflection acts by $J_E$ in
+Section~3.4, p.~18. A time index may change the sign of a label.
+The slab adjoint on p.~266 uses the actual link reflection. Using
+ordinary conjugation alone in \eqref{eq:pair} can therefore give
+a different observable.
+\item Corollary~29.4 on pp.~326--327 supplies the fixed-period
+limits of configurations separated modulo the period, including
+those with common spatial coordinates. This detail is essential
+for reflecting a word. The generic-point statement of Lemma~23.4
+alone would not cover this situation. To pass from (3.6) to
+individual separated configurations in the outer limit, use the
+common schedule on p.~325 and the first-difference and undifferenced
+bounds in (29.6) of Theorem~29.2, p.~321, with the cell argument
+of Corollary~29.4.
+On each fixed compact separated patch the constants can be taken
+uniform in sufficiently large prescribed periods. A finite cover
+with positive margins gives local boundedness and equicontinuity
+after the mesh limit. Every subsequential uniform limit is the
+same smooth kernel by (3.6), so the point values converge.
+\item Section~44.1 on pp.~381--382 gives the full-support
+character measure and the phase readings of each entire separated
+cluster, including the reflected pair. It supplies the reflection
+spaces and their contraction semigroups. Norm continuity in
+positions follows from continuity of the reflected kernels with
+positive time margins. Thus strictly ordered times suffice.
+Separate tied times by a small perturbation and approximate a
+smooth word by finite sums of point words. Conversely, point
+words can be approximated by normalized smooth tests on disjoint
+neighborhoods. Both assertions follow by computing the reflected
+squared norm of the difference. Using dense countable positions
+and label bases gives the same closed span.
+\end{itemize}
+
+The finite-period assumptions used to obtain $H_R$ and
+\eqref{eq:sand} must still be justified on this same sequence.
+We have neither established the complete continuum construction
+nor bounded the large-period partition functions. The finite
+matrix examples in \path{checks/visible} check the ordering,
+energy differences, filters, and cancellation in
+\eqref{eq:thermal}. They do not test the infinite-volume hypotheses.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{pointlimit} \emph{Point insertions in a periodic transfer
+limit}, companion draft, \path{papers/pointlimit.pdf}.
+\bibitem{oa} OpenAI,
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115/blob/6ca21d98b4022263fd7f2a3de5b5913b8495ee02/continuum-yang-mills-theory.pdf}{Continuum
+Yang--Mills theory}, informal manuscript of 15 November 2026,
+archived by the Yang--Mills group. Page references use the
+printed numbering of this version.
+\end{thebibliography}
+\end{document}
