@@ -1,0 +1,547 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\DeclareMathOperator{\arsinh}{arsinh}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{Finite propagation in a transfer limit\\on a Wilson torus}{Finite propagation on a torus}
+
+\begin{abstract}
+At fixed physical period we assume a bound on one relative log
+partition function for four-dimensional Wilson measure. We prove
+that in every resulting transfer limit, uniformly bounded
+equal-time observations with separated spatial projections commute
+for a nonzero interval of real time. The radius approaches their
+projected separation at distances small compared with the period.
+We also identify the limit of the equal-time product. A diagonal
+transfer on the original torus carries a translation at its seam.
+Removing this translation and returning to ordinary time bounds
+two separate analytic continuations of a four-point function.
+The result concerns the indicated limits of bounded observations.
+Their ability to detect a proposed continuum spectrum remains open.
+\end{abstract}
+
+\section{A conditional locality statement}
+
+Fix a physical period $R>0$ and take $a=R/M\downarrow0$ with
+$M\in4\Z$. Use product Haar probability and the isotropic
+Wilson face factor
+\[
+              \exp\{\beta(\operatorname{Re}\Tr U_p/d-1)\}
+\]
+for a compact matrix group in $U(d)$. The parameter $\beta\ge0$
+may change along the sequence. At any one mesh use the same
+parameter on all boxes. Write $Z(\boldsymbol l)$ for the periodic
+partition function at side lengths in lattice steps, and put
+\[
+ p=M^{-4}\log Z(M,M,M,M),\qquad
+ Z^\circ(\boldsymbol l)=Z(\boldsymbol l)e^{-p\prod_j l_j}.
+\]
+Use this same normalization per site on any translated seam.
+Our only partition function hypothesis on the sequence is
+\begin{equation}\label{eq:input}
+               Z^\circ(M/4,M,M,M)\le C_R<\infty .
+\end{equation}
+There is no uniformity in $R$ in this hypothesis.
+
+Use the positive ordinary time transfer on the spatial $M$-cube,
+with the scalar factor $e^{-pM^3}$ per step, and call it $K$.
+Then $\rho=K^M$ has trace one, and \eqref{eq:input} says
+$\Tr\rho^{1/4}\le C_R$. A bound on the excess over the infinite
+volume pressure at the same shape suffices by pressure monotonicity.
+In particular a bounded cubic defect at a fixed physical side
+strictly below $R/4$ suffices by \cite[Section 4]{covers}.
+
+Fix a spatial coordinate $x$. Let $A_a,B_a$ be two possibly
+complex, gauge-invariant, bounded functions of spatial links at
+time zero, with supremum norms bounded uniformly along the sequence.
+The functions act by multiplication on a time layer.
+Include both endpoints of every link in its support. For all
+sufficiently fine meshes suppose the projections onto the physical
+$x$-circle lie in arcs centered at $0,D$ with radii $b_A,b_B$,
+respectively, where
+\begin{equation}\label{eq:arcs}
+  0<D\le R/2,\qquad b=b_A+b_B<\min(D,R/4).
+\end{equation}
+A common change of origin or reversal of this axis is allowed.
+No transverse size restriction is needed.
+
+A transfer limit uses ordered eigenbases of $K$. Keep the indices
+with finite limiting physical energy relative to the top
+eigenvalue, and take the limits of all matrix entries between
+these indices. Section~\ref{sec:limit} gives the construction on a
+subsequence. Denote the limiting Hamiltonian by $H$, the bounded
+operators by $A,B$, and put $A(t)=e^{\ii tH}Ae^{-\ii tH}$.
+
+\begin{theorem}\label{th:main}
+For every such limit define
+\[
+  d_0=D-b,\qquad L_0=R-2b,\qquad
+  \mathcal R(D,b)=\frac{L_0}{\pi}
+                  \arsinh\left(\sin\frac{\pi d_0}{L_0}\right).
+\]
+Then
+\begin{equation}\label{eq:claim}
+       [A(t),B]=0\qquad\text{for }|t|<\mathcal R(D,b).
+\end{equation}
+Moreover, on the same subsequence the retained matrix entries of
+$A_aB_a$ converge to those of $AB$.
+\end{theorem}
+
+Since $d_0\le L_0/2$, concavity of $\arsinh(\sin x)$ on
+$[0,\pi/2]$ gives $\mathcal R(D,b)\ge(2\arsinh(1)/\pi)d_0$.
+The ratio to $d_0$ tends to one when $d_0/L_0\to0$.
+For a countable family of observations the same extraction works
+for every pair satisfying the support condition. The theorem allows
+a trivial limit. It neither gives a mass gap nor establishes
+convergence of the Yang--Mills fields.
+
+\section{The ordinary transfer limit}\label{sec:limit}
+
+For clarity, the ordinary kernel is obtained by splitting all
+spatial face weights equally at the two ends of a step, then
+integrating the temporal links. Before the split factors, the
+kernel is a product of convolution kernels on individual spatial
+links followed by gauge averaging. The single-link kernel is
+positive semidefinite by expansion of the exponential of a real
+inner product of unitary matrices. The gauge projection commutes
+with the product by invariance. This gives a positive self-adjoint
+Hilbert--Schmidt transfer with a nonnegative kernel, in each
+ordinary direction. For the transfer construction see also
+\cite{luscher}. Products with gauge-invariant multipliers and
+positive step gaps give the time-ordered Wilson expectations by
+integration over successive layers. We take the later time as the
+left kernel argument, so later insertions appear on the left.
+The power trace in each axis
+also implies that the log partition function per site decreases
+in each length by sequence norm monotonicity.
+
+Let $\lambda_j$ be the positive eigenvalues of $K$ in decreasing
+order with multiplicity. Since $\Tr K^M=1$,
+\[
+  1\le \lambda_1^{3M/4}\Tr K^{M/4},
+  \qquad C_R^{-4/3}\le\lambda_1^M\le1.
+\]
+Use the energies $E_{a,j}=a^{-1}\log(\lambda_1/\lambda_j)$,
+padding with $+\infty$ as necessary. Then
+\begin{equation}\label{eq:tail}
+     \sum_j e^{-(R/4)E_{a,j}}\le C_R^{4/3},
+     \qquad e^{-(R/4)E_{a,j}}\le C_R^{4/3}/j.
+\end{equation}
+Extract limits of every energy in $[0,\infty]$. The finite ones
+$E_j$ give a diagonal $H$ on the Hilbert space $\cH$ with those
+basis indices. Its bottom is zero and
+$\Tr e^{-(R/4)H}<\infty$. By a further diagonal selection take
+limits of all retained entries of $A_a,B_a$ and, when needed,
+$A_aB_a$. Each limiting matrix defines a bounded operator by
+testing on finitely supported vectors. A norm bound is inherited
+from the corresponding supremum bound.
+
+Write $Q_z=e^{-zH}$ for $\Re z\ge0$ and $Z_H=\Tr Q_R$.
+Any ordered finite product with strictly positive limiting time
+gaps, total duration $R$ and one gap longer than $R/4$ has its
+limiting normalized trace computed with these operators, the
+$Q$ factors at limiting gaps and denominator $Z_H$. Indeed, use
+$K/\lambda_1$ at finite mesh, whose trace normalization cancels.
+The long gap permits truncation to the first $J$ indices in trace
+norm with uniform error tending to zero by \eqref{eq:tail}. Every
+other positive gap permits the same truncation in operator norm.
+There are finitely many factors. The truncated expression converges
+entry by entry, with any index of divergent energy removed by its
+adjacent gap. This proves the assertion, including convergence of
+the denominator. Equal-time products at a single layer are treated
+as one multiplier until their limits have been identified.
+
+\section{The diagonal transfer and its seam}\label{sec:diag}
+
+Use integer Euclidean coordinates $(\tau,x,y,z)$ and put
+$u=\tau-x$, $v=\tau+x$. The first two transformed coordinates
+have the same parity. The period lattice in $(u,v)$ is generated by
+\[
+                  (M,M),\quad (0,2M).
+\]
+First keep $u$ infinite and take the period $2M$ in $v$ and the
+usual periods in $y,z$. Each layer of fixed $u$ has $M^3$ sites.
+Its state consists of the $y,z$ links in that layer together
+with the following auxiliary variables.
+
+Every $\tau x$ square has two opposite vertices on the same
+$u$-layer. Orient the two paths of length two between them
+toward increasing $v$, with ordered link products $U,V$.
+Introduce one independent standard real Gaussian matrix variable
+$G$ in the real space of complex $d$-by-$d$ matrices for this
+diagonal, with inner product
+$\langle U,V\rangle=\operatorname{Re}\Tr(UV^*)$.
+Using its probability law $\gamma$, set
+\[
+ \phi(U,G)=\exp\{\sqrt{\beta/d}\,\langle U,G\rangle-\beta\}.
+\]
+The Gaussian moment formula and $\norm U^2=\norm V^2=d$
+give precisely
+\[
+       \int\phi(U,G)\phi(V,G)\,\dd\gamma(G)
+           =\exp\{\beta(\operatorname{Re}\Tr(UV^*)/d-1)\}.
+\]
+Each path now uses only links in one adjacent gap. The two
+factors share only the layer variable $G$.
+
+Use product Haar and Gaussian probabilities on the layer states.
+For each unit gap in $u$ integrate the links between its layers,
+including every half-square assigned to that gap, the full mixed
+faces with one direction in $\{y,z\}$ and one in $\{\tau,x\}$,
+and half the log weight of each $yz$ face at either end. Multiply
+by $e^{-pM^3}$ per gap. This defines a nonnegative kernel between
+successive layers. It is Hilbert--Schmidt, since at fixed cutoff
+its absolute value is bounded by a constant times the exponential
+of a finite sum of Gaussian norms times a constant.
+
+Reflection about $u=1$ fixes $v$, the transverse coordinates and
+the orientation along the diagonal. It interchanges the half-square
+paths, carrying each Gaussian to its reflected copy. Haar probability
+is invariant under any link reversal. After identification of the
+even layers, the kernel from layer one to layer two is therefore
+the adjoint of the first kernel. Write $T=JJ^*$ for the resulting
+two-step transfer on the even layer, with $J$ taken in the integral
+kernel convention. It is positive and trace class. It commutes with
+the unitary $P$ translating $v$ by $M$. Gluing the original period
+gives the exact identity
+\begin{equation}\label{eq:twist}
+            1=Z^\circ(M,M,M,M)=\Tr(T^{M/2}P).
+\end{equation}
+The translation at this seam is important. One cannot simply
+treat the original torus as an ordinary diagonal power trace.
+
+\begin{lemma}\label{lem:short}
+Let $n=M/2$. Then
+\[
+    \Tr T^{n/2}\le C_R^2,\qquad
+    C_R^{-4}\le\norm T^n\le C_R^4,\qquad
+    \Tr(T/\norm T)^{n/2}\le C_R^4 .
+\]
+\end{lemma}
+\begin{proof}
+The untwisted short trace has periods $(M/2,0),(0,2M)$ in
+$(u,v)$. In $(\tau,x)$ these become
+\[
+  (M/4,-M/4),\ (M,M),\quad\text{equivalently}\quad
+  (M/4,-M/4),\ (0,2M).
+\]
+The ordinary time transfer therefore expresses it as a trace with
+spatial translation. Dropping the unitary in the trace bound costs
+at most the ordinary box value
+$Z^\circ(M/4,2M,M,M)\le C_R^2$ by pressure monotonicity.
+The normalization counts exactly the same number of sites.
+Now \eqref{eq:twist} gives
+\[
+ 1\le\Tr T^n\le\norm T^{n/2}\Tr T^{n/2},\qquad
+          \norm T^{n/2}\le\Tr T^{n/2}.
+\]
+Combining proves all three bounds. This use of a translated seam
+is related to \cite[Section 2]{screw}.
+\end{proof}
+
+\subsection{Moving a marked slab}
+
+A bounded insertion $F$ supported inside a slab of $2m$ unit
+gaps between even layers gives a marked kernel $K_F$ by inserting
+$F$ before the link integrals. Pointwise
+$|K_F|\le\norm F_\infty T^m$, so
+\begin{equation}\label{eq:mark}
+            \norm{K_F}\le\norm F_\infty\norm T^m
+\end{equation}
+in operator norm, by applying the kernel bound to absolute
+values of test vectors. This works for an arbitrary product
+within a slab, even when its factors overlap in projection.
+In particular two slabs, of lengths $m_1,m_2$ in two-step units,
+with blank lengths $g_1,g_2$ summing to $l=n-m_1-m_2$, give
+a trace of the form
+\begin{equation}\label{eq:marked}
+         \Tr\big(K_{F_1}T^{g_1}K_{F_2}T^{g_2}P\big).
+\end{equation}
+Choose lifts so that the translated seam is in the last gap.
+Moving one slab by full two-step increments changes the two blank
+lengths by opposite amounts, leaving the kernels themselves fixed.
+
+For $l\ge n/2$ the same expression with exponents $g_1+w,g_2-w$
+is holomorphic and uniformly bounded when both real parts are
+positive. Zero eigenvalues contribute zero. To see the bound
+write $S=T/\norm T$ and let $r_1,r_2$ be the real parts.
+Schatten H\"older with exponents $l/r_1,l/r_2$ on the two
+blank factors, and operator norms on the rest, gives
+\begin{equation}\label{eq:uniform}
+     \left|\Tr\big(K_{F_1}T^{g_1+w}K_{F_2}T^{g_2-w}P\big)\right|
+        \le\norm{F_1}_\infty\norm{F_2}_\infty
+                   \norm T^n \Tr S^l
+        \le C_R^8\norm{F_1}_\infty\norm{F_2}_\infty.
+\end{equation}
+For holomorphy truncate the two powers spectrally.
+On compact subsets each tail has the Schatten bound
+$(\sum_{\rm tail}s_j^l)^{r_i/l}$ for the eigenvalues $s_j$
+of $S$. This tends to zero at fixed mesh, locally uniformly.
+The same proof applies with $v$ normal and $u$ tangential by
+reversing $x$.
+
+\section{From two strips to one time interval}\label{sec:strips}
+
+We record the continuation argument. It is a real-coordinate
+version of the diagonal construction in \cite[Section 3]{cone}.
+For a bounded interval $I=(c,c+L)$ let
+\[
+        W_I(z)=\log\tan\left(\frac{\pi(z-c)}{2L}\right)
+                    \qquad(\Re z\in I).
+\]
+The branch is real on $I$. This maps the vertical strip onto
+$|\Im w|<\pi/2$. Indeed the exponential with argument
+$\ii\pi(z-c)/L$ maps the strip onto the upper half-plane, and
+the tangent maps it onto the right half-plane. In particular
+\begin{equation}\label{eq:angle}
+ \Im W_I(z)=\arctan\left(
+             \frac{\sinh(\pi\Im z/L)}{\sin(\pi(\Re z-c)/L)}
+                                      \right).
+\end{equation}
+
+\begin{lemma}\label{lem:cross}
+Suppose a continuous function on $I_1\times I_2$ extends
+holomorphically in either variable to the corresponding vertical
+strip when the other is real, with a common bound. It extends
+jointly to
+\begin{equation}\label{eq:cross}
+  \Re z_j\in I_j,\qquad
+     |\Im W_{I_1}(z_1)|+|\Im W_{I_2}(z_2)|<\pi/2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the two $w$ coordinates and multiply by
+$e^{-w_1^2-w_2^2}$ to obtain a function $g$ integrable on $\R^2$.
+With the other variable real, the separately extended sections
+depend continuously on that real variable by normal families
+and uniqueness on the real line. For $0<\eta<\pi/2$ shift the
+Fourier integral in the coordinate with larger absolute frequency
+by $-\ii\eta$ times its frequency sign. The Gaussian factor
+justifies the contour shift and integration in the other variable.
+In the convention with kernel $e^{-\ii w\cdot\xi}$ this gives
+\[
+  |\widehat g(\xi)|\le C_\eta
+           e^{-\eta\max(|\xi_1|,|\xi_2|)} .
+\]
+Fourier inversion converges normally for
+$|\Im w_1|+|\Im w_2|<\eta$. Undo the Gaussian and let
+$\eta$ tend to $\pi/2$.
+\end{proof}
+
+\paragraph{Passage from a grid.}
+Suppose the values at real arguments are initially given on
+$(2a\Z)^2$ in the rectangle. On every compact subinterval
+of either real interval, suppose the corresponding grid sections
+admit uniformly bounded analytic interpolations on a vertical
+strip containing it, eventually in the mesh. Assume the strips
+exhaust the indicated intervals and the bound is independent of
+the compact subinterval. Cauchy's estimate along the two grid
+axes gives equicontinuity on compact real rectangles, by changing
+one coordinate at a time. Interpolate bilinearly and take a locally
+uniform subsequential limit. Fix the second real coordinate and
+choose nearby grid values. Montel's theorem on the first strips
+and uniqueness on their real parts give the required holomorphic
+extension of the first section, with the same bound. Indeed the
+interpolations at nongrid real points agree with the limit by
+the derivative estimates. The other direction is identical.
+Thus Lemma~\ref{lem:cross} applies, even though the original
+discrete values carried no joint analytic interpolation.
+
+\section{A four-point function}\label{sec:four}
+
+Write $h>0$ for a small physical time, with $h<R/8$.
+Let $|s|<h/2$ and choose
+\begin{equation}\label{eq:delta}
+             b+h+|s|<\delta<\min(D,R/4).
+\end{equation}
+Place the original pair $A_a,B_a$ at time zero. Insert their
+complex conjugates at times $h+s,h$ at the respective original
+spatial locations. Round time differences to lattice steps,
+using exactly the same rounded time for the two conjugates if
+$s=0$. Translate \emph{both} occurrences of the first observation,
+$A_a$ and its conjugate, by physical amounts
+\begin{equation}\label{eq:move}
+ (\Delta\tau,\Delta x)=((u+v)/2,(v-u)/2),
+                        \qquad u,v\in2a\Z.
+\end{equation}
+In this section $u,v$ denote physical displacements. Let
+$F_a(u,v)$ be the Wilson expectation of this product, with all
+four observations evaluated on the original periodic lattice.
+
+\begin{lemma}\label{lem:time}
+On a further subsequence $F_a$ has a locally uniform real grid
+limit on the rectangle
+\[
+  I_1\times I_2=(-D+\delta,R-D-\delta)
+                     \times(-R+D+\delta,D-\delta).
+\]
+On the diagonal $u=v=z$ this limit extends holomorphically to
+a neighborhood of the imaginary segment
+\begin{equation}\label{eq:segment}
+       |\Im z|<\frac{R-2\delta}{\pi}
+                    \arsinh\left(\sin\frac{\pi(D-\delta)}
+                                               {R-2\delta}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the first normal the center of the fixed pair at the original
+time zero is $-D$ modulo $R$. Each pair fits one slab. Before
+rounding, the moving slab projects within
+$[u-b_A,u+h+s+b_A]$, the fixed slab within
+$[-D-b_B,-D+h+b_B]$ modulo $R$.
+For $u\in I_1$ there is a positive gap on both sides, uniformly
+on the closure by \eqref{eq:delta}. The same holds for $v\in I_2$
+in the second normal, where the fixed center is $D$. The sum of
+the two slab widths is at most $2b+2h+|s|+O(a)<R/2$ even after
+enlarging to even layer boundaries with all insertions interior.
+
+For fixed grid $v$, varying $u$ in increments $2a$ translates
+the marked slab by diagonal two-steps and fixes its tangential
+coordinate. Lift the moving slab between successive copies of the
+fixed one, using one choice of lift for the entire interval.
+The twist can stay in a gap immediately before the fixed slab.
+There is no change of tangential representative when the original
+time coordinate winds around the torus. The analytic interpolation
+of \eqref{eq:marked} uses increments of $u/(2a)$ in the two blank
+exponents with opposite signs. Its bound \eqref{eq:uniform}
+is uniform in the other grid coordinate, and in the mesh. This
+also holds with the two coordinates exchanged. Applying the grid
+argument above gives \eqref{eq:cross}. At $z=\ii t$ the two
+denominators in \eqref{eq:angle} coincide and equal
+$\sin(\pi(D-\delta)/(R-2\delta))$. Each angle has magnitude
+less than $\pi/4$ exactly in \eqref{eq:segment}. Strictness gives
+a neighborhood.
+\end{proof}
+
+\section{Real time and equal-time products}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Fix $|t|<\mathcal R(D,b)$. Choose $\delta>b$ sufficiently close
+to $b$ to include $\ii t$ in \eqref{eq:segment}, then $h>0$
+sufficiently small for \eqref{eq:delta} for all $|s|<h/2$.
+Use $\omega=h/2$. We give the ordered traces explicitly to avoid
+any unbounded operator at a negative heat time.
+
+\paragraph{The two time orders.}
+First let $s\ne0$. On the real line $u=v=z$ the movement is
+pure time translation. For real nonzero $z$ close enough to zero,
+the order of the two conjugates is fixed by the sign of $s$,
+and the original pair is ordered by the sign of $z$. Define
+\begin{align*}
+ L_s(z)&=
+ \begin{cases}
+ Q_{R-h-\omega-s-z} A^* Q_{s+z} B^* Q_\omega, &s>0,\\
+ Q_{R-h-\omega} B^* Q_{-s-z} A^* Q_{\omega+s+z}, &s<0,
+ \end{cases}\\
+ D_+(z)&= Q_{h-\omega-z} A Q_z B Q_\omega,\\
+ D_-(z)&= Q_{h-\omega} B Q_{-z} A Q_{\omega+z}.
+\end{align*}
+For these real $z$, Section~\ref{sec:limit} computes the limiting
+value as
+\begin{equation}\label{eq:orders}
+              Z_H^{-1}\Tr\big(L_s(z)D_\pm(z)\big)
+                            \qquad(\pm z>0).
+\end{equation}
+The outside gaps were split at fixed cuts, so the product gives
+the actual time differences by adding adjacent heat times.
+The first heat factor in each $L_s$ has real duration greater
+than $R/4$ even for small complex excursions. All other durations
+have strictly positive real parts on a narrow vertical half-strip
+$0<\pm\Re z<\epsilon_s$. On each such half-strip the corresponding
+expression in \eqref{eq:orders} is holomorphic by the spectral
+calculus and the trace norm bound for the long gap.
+
+By Lemma~\ref{lem:time} both expressions agree with the same
+holomorphic function on their respective sides of the imaginary
+axis from zero through $\ii t$. More explicitly, a small open
+rectangle around this compact segment lies in the continuation
+domain, and the identity theorem applies on each half by the
+real interval there. The subsequence giving the continuation
+can depend on $s$, since both ordered traces were already fixed
+before that extraction. The boundary limits at $\ii t$ exist by
+strong continuity of the short heat factors and trace norm
+continuity of the long one. At this boundary,
+\begin{align*}
+ L_s(\ii t)&=
+ \begin{cases}
+ Q_{R-h-\omega-s} A(t)^* Q_s B^* Q_\omega, &s>0,\\
+ Q_{R-h-\omega} B^* Q_{-s} A(t)^* Q_{\omega+s}, &s<0,
+ \end{cases}\\
+ D_+(\ii t)-D_-(\ii t)&=Q_{h-\omega}[A(t),B]Q_\omega.
+\end{align*}
+The trace of the product of these two displayed expressions
+vanishes. Take $s\uparrow0$ and subtract the limit for
+$s\downarrow0$. The two limits use the same $t,h$, with the
+long heat factor still trace class. Writing $X=[A(t),B]$ gives
+\[
+  0=\Tr(Q_{R-h}X^*Q_h X)
+        =\norm{Q_{h/2}XQ_{(R-h)/2}}_{\mathrm{HS}}^2.
+\]
+The two positive heat factors are injective with dense range.
+This proves \eqref{eq:claim}.
+
+\paragraph{Contact at time zero.}
+Weak convergence alone need not preserve products. Extract any
+further entrywise limit $C$ of the equal-time multipliers
+$A_a B_a$ on the retained indices. Define
+\[
+             (U,V)_h=\Tr(Q_{R-h}U^*Q_h V).
+\]
+This positive form is definite by the same heat factor argument.
+For fixed $s>0$, the real grid value at $z=0$ in
+Lemma~\ref{lem:time} has the trace \eqref{eq:orders} with
+$D_\pm(z)$ replaced by $Q_{h-\omega}C Q_\omega$. The two
+occurrences at the original time zero form a single multiplier.
+By continuity this equals the limit from $z>0$, where the
+corresponding factor is $Q_{h-\omega} AB Q_\omega$ as $z\downarrow0$.
+Sending $s\downarrow0$ and using $AB=BA$ proves
+\[
+                        (AB,C)_h=(AB,AB)_h.
+\]
+Now use Lemma~\ref{lem:time} with $s=0$ itself. At $z=0$ the
+value is $(C,C)_h/Z_H$. At real $z>0$ both pairs are separated
+in time, with the upper pair in the order $A^*,B^*$. Its trace
+is given by the $s>0$ formula with $s$ set to zero and $D_+(z)$.
+As $z\downarrow0$ the result is $(AB,AB)_h/Z_H$. Continuity
+gives $(C,C)_h=(AB,AB)_h$, hence $C=AB$. Every further
+convergent subsequence of the product entries has this limit.
+Their boundedness proves convergence on the original selection.
+\end{proof}
+
+\paragraph{Scope of the checks.}
+The script in \path{checks/causal} checks the period lattices,
+the split face weight, finite transfer traces, the common strip
+geometry and the four-point ordering identities. These tests do
+not prove the compactness input or the analytic continuation.
+In particular, one still needs a separate argument to realize
+any specified continuum excitation by the equal-time operators
+used here.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{covers}
+\emph{Comparing periodic cubes at the same bare coupling},
+companion draft, \path{papers/covers.pdf}.
+\bibitem{luscher}
+M.~L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a
+selfadjoint, strictly positive transfer matrix for Euclidean
+lattice gauge theories}, \emph{Commun.\ Math.\ Phys.}
+\textbf{54} (1977), 283--292.
+\bibitem{screw}
+\emph{A translated time seam and two ordinary cubes},
+companion draft, \path{papers/screw.pdf}.
+\bibitem{cone}
+\emph{A sharp lattice spectral cone from diagonal reflections},
+companion draft, \path{papers/cone.pdf}.
+\end{thebibliography}
+\end{document}

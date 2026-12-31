@@ -1,0 +1,526 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{ymnotes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\cl}[2]{[#1]_{#2}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lsup}{\mathcal L^+}
+\newcommand{\PA}{\mathcal P}
+\newcommand{\cor}{\mathcal E}
+\numberwithin{equation}{section}
+\begin{document}
+\notetitle{A two-dimensional array of observations\\in a thermal gap test}{A two-dimensional array}
+\begin{abstract}
+We give a sufficient condition using only traces on the original
+spatial cube. At physical time $c\log R$ the logarithm of the
+normalized trace may grow as $R^{b+o(1)}$ for any $0\le b<2$.
+Subject to a local reconstruction and approximation hypothesis,
+the lower bound on positive energies is $(3-b)/c$.
+We estimate mixed differences of a product of reflected pairs.
+The insertions can have fixed positive thickness and the number
+of pairs can grow with the physical period $R$. A diagonal
+transfer first provides analytic continuation with a large
+bound. The ordinary transfer and a harmonic estimate then remove
+the large factor on a smaller domain. No estimate of the required
+thermal growth for continuum Yang--Mills theory is asserted.
+\end{abstract}
+
+\section{What to test}
+
+Consider periodic isotropic Wilson measure with mesh $a$, side
+$M$ in $4\mathbb N$ and physical period $R=aM$. Use Haar
+probabilities, a compact matrix group in $U(D)$ and the face
+factor $\exp\{\beta(\operatorname{Re}\Tr U_p/D-1)\}$, $\beta\ge0$.
+The bare parameter may depend on $a,R$ and stays the same when
+rewriting the partition function. Use fixed physical units.
+Take the mesh to zero at each selected $R$, then take $R$ to
+infinity. Hypotheses on a selection hold on arbitrarily fine
+meshes for each of an unbounded subsequence of periods. All
+errors tending to zero with $R$ apply on these mesh tails.
+
+Let $T$ be the one-step transfer on the spatial $M$-cube divided
+by its largest eigenvalue. Put
+\[
+    Y(v)=\log\Tr T^v,\qquad \Delta(v)=Y(v)-Y(M).
+\]
+For fields assume the reconstruction and approximation at zero
+delay in \cite[Section 1]{smear}. In particular a dense set
+of positive-time words has phase-averaged time pairings, and each
+word can be approximated in the reflected seminorm at delay zero
+by bounded local cylinders. At each accuracy their boxes and
+supremum bounds are fixed on the tails. The step $d>0$ has
+$h=d/a$ even. No rate relating the approximation error to either
+bound is required. We will prove the bounded-family hypothesis
+of that reference.
+
+\begin{theorem}\label{th:log}
+Suppose that on a selection there is an integer $k$ with
+\[
+  4\le 2k,\qquad 2ak\le(c+o(1))\log R,\qquad
+  Y(2k)\le R^{b+o(1)},\quad c>0,\quad 0\le b<2.
+\]
+Then in every reconstructed phase
+\[
+              \spec H_\sigma\subset\{0\}\cup[(3-b)/c,\infty).
+\]
+\end{theorem}
+
+The earlier one-line argument \cite{information} treats $b<1$.
+The cylinder criteria \cite{cells,batches} can reach $b<3$ with
+additional controls on other box shapes. Here the only assumed
+thermal bound is on the original cube. The trace in the theorem
+is divided by the leading eigenvalue to the corresponding power.
+For example,
+$\Tr T^{2k}\le\exp(R^{3/2})$ would give $3/(2c)$.
+
+\begin{theorem}\label{th:two}
+More generally suppose on a selection there are $k,\ell\ge2$
+with $ak\to\infty$, $k,\ell=o(M)$ and
+\begin{align}
+    \frac{(\log R)^2}{R^2}\,Y(2\ell)&\longrightarrow0,
+                                                     \label{eq:space}\\
+   \frac{(1+a\ell)(\log R)^2}{R^3}\,\Delta(2k)
+                  &\le e^{-(\mu-o(1))2ak}.           \label{eq:time}
+\end{align}
+For $\mu>0$ the positive spectrum in every phase is at least $\mu$.
+\end{theorem}
+
+Theorem~\ref{th:two} gives Theorem~\ref{th:log} by increasing $2ak$
+to at least $\sqrt{\log R}$ if necessary, up to rounding, and
+taking $\ell=k$. The normalized trace decreases in $k$. The two
+time scales need not coincide. For instance a bound
+$Y(2k)\le R^{b+o(1)}$ at $2ak\sim c\log R$ with $b<3$ still gives
+$(3-b)/c$ if \eqref{eq:space} holds at $a\ell=R^{o(1)}$.
+In \eqref{eq:time} the only factor due to the spacing along two
+axes is a power of $\log R$.
+
+\section{A product estimate}\label{sec:product}
+
+We describe two coordinates $x,y$ in physical units. Ultimately
+these will be two spatial coordinates. Time for the spectral
+test will be a third direction. Let $F$ be real, bounded by one,
+with support in a fixed physical box, which may depend on the
+family. The cylinder itself may vary with $a,R$. Enclose its
+$x,y$ projections in $[-w,w]$ after translation, with $w\ge1$
+fixed and large enough to include the step $d$. All lattice
+placements below use sites, with rounding errors tending to zero
+at fixed $R$. Write
+\[
+ f=(1-\tau_x)F,\qquad
+ C_R=\sup_a\frac{Z(M/4,M,M,M)}{Z(M,M,M,M)^{1/4}}
+        =\sup_a\exp\{Y(M/4)-Y(M)/4\}
+\]
+on the selected mesh tail. Here $\tau_x$ translates by $d$.
+In Theorem~\ref{th:two}, \eqref{eq:space} and monotonicity give
+$\log C_R\le R^2$ eventually. The product estimate itself will
+allow $\log C_R\le R^4$.
+
+Use pairs of translates at centers
+\[
+        (x_j,L),\ (x_j,-L),\qquad 1\le j\le r ,
+\]
+related by reflection $\Theta_y$ in $y=0$, including the link
+action. The $x_j$ have cyclic gaps at least $10L$. Use
+$1\le r\le R/(10L)$ and $L=o(R)$. We may shift the origins of
+the other coordinates separately for each pair.
+
+\begin{proposition}\label{prop:mixed}
+Assume $\log C_R\le R^4$. There is a sufficiently large constant
+$A$ depending only on $w$, such that for $L=A\log R$ and all
+large $R$,
+\begin{equation}\label{eq:mixed}
+  \limsup_{a\downarrow0}\left|\E\prod_{j=1}^r f_j \Theta_y f_j\right|
+                   \le (C d^2/L^2)^r ,
+\end{equation}
+where $f_j$ is the translate on the positive side. Here $C$ is
+absolute. The cyclic gaps may be as small as $10L-o_a(1)$. Each positive
+center may have $y=L+o_a(1)$. The estimate
+holds for any nonempty subset of the pairs with its own $r$.
+\end{proposition}
+
+The proof works with a fixed, possibly very large, number of
+insertions at each $R$. No uniform convergence in that number
+is used when sending $a$ to zero. We give details because
+single-variable derivative estimates for a single pair would
+not suffice.
+
+\subsection{A large domain from two diagonal transfers}
+
+Start with the undifferenced product of $n=2r$ insertions
+$F_j,\Theta_y F_j$. Move each independently by
+$(s_i+t_i,s_i-t_i)$ in $(x,y)$, with $s_i,t_i$ real multiples
+of $a$ in $[-B,B]$, $B=L/16$. Use the coordinate pair
+$u=x+y$, $v=x-y$. The unshifted $u$ projections of the centers
+are separated around the circle by at least $2L-o_a(1)$, and so
+are the $v$ projections. In either projection the width of a
+support is at most $4w$. For sufficiently large $R$ and small
+$a$ the slabs remain disjoint throughout the real parameter
+box. They can be enclosed by even-layer slabs of width at most
+$5w$, with more than half of the period blank in each projection.
+
+At fixed real mesh values of $t_i$, the diagonal transfer in $u$
+gives a holomorphic function of all $s_i$ in $|\operatorname{Re} s_i|<B$,
+with absolute value at most $C_R^8$. At fixed real mesh values
+of $s_i$, the same holds for all $t_i$. To recall the details,
+normalize per site so the original partition function is one.
+In the construction of \cite[Section 3]{causal}, let $D_0$ be
+the two-step positive diagonal transfer, $N=M/2$ and $P$ the
+tangential translation by $M$ lattice units. Then
+\[
+ \Tr D_0^N P=1,\qquad
+ \norm{D_0}^N\le C_R^4,\qquad
+ \Tr (D_0/\norm{D_0})^{N/2}\le C_R^4 .
+\]
+In the original coordinate system the short untwisted trace is
+itself a trace with a translation at the seam. Its periods are
+$(M/4,-M/4)$ and $(0,2M)$.
+Its upper bound follows by dropping the translation and using
+pressure monotonicity on $(M/4,2M,M,M)$. Thus this step does
+not assume a separate bound at that shape.
+
+A marked block of $m_i$ two-step units has operator norm at most
+$\norm{D_0}^{m_i}$ by pointwise domination. Its length is fixed
+when it moves. At real mesh shifts the blank gaps between blocks
+change by differences of the corresponding shifts in two-step
+units. Keep the seam in the last blank gap, moving its origin
+if needed. The order remains fixed and the twist commutes with
+the blank transfer. At complex shifts the real parts $g_i$ of
+the gaps are positive and sum to $l=N-\sum m_i\ge N/2$.
+Schatten H\"older on the blank powers with exponents $l/g_i$,
+and operator norms on the marked factors and $P$, give
+\[
+      \norm{D_0}^N\,\Tr (D_0/\norm{D_0})^l \le C_R^8 .
+\]
+Spectral truncations converge locally uniformly by the same
+Schatten bounds on the tails. Zero eigenvalues are set to zero
+for exponents with positive real part. The argument applies
+also in the other diagonal. The shift $(a,a)$ is one two-step
+move, so no interpolation between parity classes is needed.
+
+Take a subsequence realizing any proposed upper limit in
+\eqref{eq:mixed}. The Cauchy estimates in the two groups of
+variables give equicontinuity of the grid readings on the real
+box $[-B/2,B/2]^{2n}$, using a path changing one coordinate at a
+time. The constants here may depend on $R,n$. Extract a further
+subsequence converging uniformly on this real box, with mesh
+rounding. At each fixed real tuple in either group use approximating
+grid tuples and normal families in the other group. This gives
+holomorphic extensions in the other $n$ variables, within their
+strips, bounded by $C_R^8$.
+
+\subsection{A simultaneous complex neighborhood}
+
+We spell out the passage to complex values in both groups. Scale
+each real interval $[-B/2,B/2]$ to $[-1,1]$. The tensor Chebyshev
+coefficients with multi-indices $\alpha,\beta$ in the two groups
+are bounded by
+\begin{equation}\label{eq:coeff}
+       2^{2n} C_R^8\,2^{-\max(|\alpha|_1,|\beta|_1)} .
+\end{equation}
+Indeed put each variable equal to the cosine of an angle. For
+the first group shift each Fourier contour in the direction
+giving decay, by imaginary distance $\log 2$. This remains in
+the strip since $\cosh(\log 2)<2$. Keep the other group real,
+then use the same argument with roles reversed. This yields the
+maximum in \eqref{eq:coeff}, with the factors of two for passing
+from exponentials to cosines.
+
+Set $\rho=5/4<\sqrt2$. On the product of ellipses with parameter
+$\rho$, each basis product has modulus at most
+$\rho^{|\alpha|_1+|\beta|_1}$. Since the maximum in
+\eqref{eq:coeff} is at least half the sum, the series converges
+normally in the interior with bound $C_0^n C_R^8$ for an absolute
+constant $C_0$. It recovers the continuous real function by
+uniqueness of Fourier coefficients. Each ellipse contains the
+disk about zero of radius $B(\rho-\rho^{-1})/4$. In particular
+putting $s_i=t_i=z_i/2$ gives a function $P(z)$ of pure
+$x$ shifts with
+\begin{equation}\label{eq:large}
+         |P(z)|\le C_0^n C_R^8,\qquad |z_i|\le L/256 .
+\end{equation}
+All real shifts used in defining this restriction can be approached
+through even lattice shifts. In particular the test step $d$
+belongs to that class.
+
+\subsection{A small bound where the time projections separate}
+
+Group the two $x$ shifts of each pair as
+\[
+      z_j^+=c_j+y_j,\qquad z_j^-=c_j-y_j,\qquad
+      |c_j|,|y_j|<L/768 .
+\]
+Here $y_j$ denotes a complex half-difference, not a shift in
+the spatial coordinate $y$. We claim that
+\begin{equation}\label{eq:good}
+              |P(z)|\le1
+       \quad\text{if}\quad |\operatorname{Re} y_j|\ge 5w\quad\text{for all }j.
+\end{equation}
+Use $x$ as ordinary Euclidean time. The real projections are
+now separated even within each pair. Work in one of the fixed
+orderings given by the signs of $\operatorname{Re} y_j$. The ordinary transfer
+$K$ is normalized so $\Tr K^M=1$ and $\Tr K^{M/4}\le C_R$.
+
+For the marked block containing each insertion choose a common
+even integer $p$ with $3w\le R/p\le4w$. It exists for large $R$
+and $p>n$ since $n\le R/(5L)$. The blocks of $m=\lfloor M/p\rfloor$
+steps fit, centered up to rounding about the shifted positions.
+For each marked kernel $B_i$ one has
+\begin{equation}\label{eq:schatten}
+       \norm{B_i}_{p}^p=\Tr(B_i^*B_i)^{p/2}\le\Tr K^{mp}.
+\end{equation}
+Here the norm is a Schatten norm. Integrate the absolute values
+in the cyclic kernel product, using pointwise domination by
+$K^m$ and symmetry of that kernel. By trace log convexity,
+\[
+       \log\Tr K^{mp}
+       \le\frac{4(M-mp)}{3M}\log C_R\longrightarrow0
+\]
+at fixed $R$. In particular the bound does not charge the entire
+missing length of an insertion as a blank thermal interval.
+
+For complex shifts in this ordering let $g_i$ be the real blank
+lengths in steps. They sum to $M-nm$. Use Schatten exponents
+$s/g_i$ on blank powers where
+\[
+           s=\frac{M-nm}{1-n/p}\ge M .
+\]
+The sum of reciprocal exponents, including the marks, is one.
+Blank powers cost at most one since $\Tr K^s\le1$. This proves
+a bound tending to one, uniformly on compact subsets of the
+indicated region. More explicitly, place the mark kernels at the
+unshifted centers, with the same rounding of the surrounding
+blocks at each translate. Form the trace in the designated order
+with gaps given by the shifted positions, also when centers had
+coincided before the shifts. These gaps have positive real parts
+in the region and the expression interpolates the real grid
+values there. Spectral truncation works as for the diagonal
+powers. Any holomorphic limit equals $P$ on an open real box and
+hence everywhere in that connected ordering region by the identity
+theorem. This proves \eqref{eq:good}, including the boundary by
+continuity.
+
+\subsection{Removing the thin exceptional sets}
+
+Let $b_0=5w$, $H=L/2048$. For large $R$, each rectangle
+$|\operatorname{Re} y|\le b_0$, $|\operatorname{Im} y|\le H$ lies in $|y|<L/768$. Use the
+positive harmonic function on that rectangle
+\[
+   V(x+it)=\sqrt2\cos\!\left(\frac{\pi x}{4b_0}\right)
+          \frac{\cosh(\pi t/(4b_0))}{\cosh(\pi H/(4b_0))}.
+\]
+It is at least one on the two horizontal ends. On $|t|\le H/2$
+it is at most
+\[
+             \delta=2\sqrt2\exp[-\pi H/(8b_0)] .
+\]
+Let $D=n\log C_0+8\log C_R$ in \eqref{eq:large}. Fix all $c_j$
+and suppose at first that all the $y_j$ satisfy \eqref{eq:good}.
+Allow $y_1$ also to enter the exceptional rectangle with
+$|\operatorname{Im} y_1|\le H/2$. On its vertical sides $\log|P|\le0$ and
+on its ends $\log|P|\le D$. The subharmonic maximum principle
+bounds the new logarithm by $D\delta$ in this smaller region.
+Inductively, on releasing one more variable, the sides cost
+at most the preceding bound, and the ends still cost at most
+$D$. Add $D V$ to the preceding bound. After all releases
+\[
+      \log|P|\le rD\delta \qquad
+             \text{when all } |z_i|\le H/2 .
+\]
+Indeed $|c_j|,|y_j|\le H/2$ there. Choose $A$ in $L=A\log R$
+large enough that $\delta\le R^{-6}$ for large $R$. Then
+$rD\delta=o(1)$ since $n\le R$, $\log C_R\le R^4$. This step
+uses a logarithmic cost for the initial bound.
+
+The mixed difference in \eqref{eq:mixed} is the integral, over
+$[0,d]^n$, of the derivative once in every variable, up to sign.
+Cauchy's formula at each point with radius $H/4$ in each coordinate
+bounds it by $2(4d/H)^n$ for large $R$. All these values are for
+the subsequential limit, including the endpoints of the real
+finite differences. Since $n=2r$, this proves
+Proposition~\ref{prop:mixed}.
+\hfill$\square$
+
+\section{From the product estimate to the spectrum}
+
+We prove Theorem~\ref{th:two}. Let $F$ be any real positive-time
+local cylinder family bounded by one, with support in a fixed
+physical box. Use $x,y$ for two spatial directions, $z$ for the
+third and direction zero for the time of the spectral test.
+We need a rate for the time-reflected pairing of
+$f=(1-\tau_x)F$. Taking real and imaginary parts and using the
+seminorm triangle inequality will then handle complex families.
+
+\subsection{The entropy of one sheet}
+
+Place a two-dimensional array in the $x,y$ plane at fixed $z$.
+Choose $L$ as in Proposition~\ref{prop:mixed}, using its
+unrounded value to fix all counts below. Round the distance
+to the cut and each spacing up to the next multiple of $a$. Place $q\asymp R/L$ centers on each row, at
+$x$ gaps at least $10L$, and $m\asymp R/L$ rows at $y$ gaps at
+least $3L$. Fit each coordinate list into an interval of length
+at most $R/8$. Constants or the end margins can be adjusted by
+a fixed factor. For example take
+$q=\lfloor R/(100L)\rfloor$, $m=\lfloor R/(40L)\rfloor$ with
+gaps $10L,3L$, respectively. At each position generate a sign
+$S_i$, independently conditional on the links, with mean
+$\theta f_i$, where $f_i$ is the corresponding translate and
+$\theta=1/4$.
+
+Order the rows by increasing $y$. Put a complete $y$ layer
+a distance $L$ before the center of the current row and another
+half a period away. Earlier rows lie in the opposite half. Given
+these two layers $D$ the halves are independent with reflected
+laws. Write $P$ for all signs on earlier rows of the same sheet,
+$S_{\rm row}$ for the current row and $\pi_D$ for its conditional
+law given $D$. As in \cite[Section 4]{batches}, Jensen's inequality
+and independent conditional replication give
+\begin{align*}
+ q\log 2-H(S_{\rm row}\mid P)
+ &\le \log\left(2^q\E\sum_s\pi_D(s)^2\right)\\
+ &=\log\E\prod_{j=1}^q(1+\theta^2 f_j\Theta_y f_j).
+\end{align*}
+The reflection here is about the first of the two layers.
+Expand this product, using Proposition~\ref{prop:mixed} on each
+nonempty subset. The mesh upper limit of the last expression
+is at most
+\[
+       q\log(1+C\theta^2 d^2/L^2)\le C q\theta^2 d^2/L^2 .
+\]
+At each fixed $R$ the subset sum is finite. The bound on the
+entire row uses no factor depending on the number of earlier
+rows. Thus for the signs $S_{\rm sh}$ on one sheet,
+\begin{equation}\label{eq:sheet}
+ \limsup_{a\downarrow0}\{qm\log2-H(S_{\rm sh})\}
+                      \le C qm\theta^2d^2/L^2 .
+\end{equation}
+A single difference in direction $x$ suffices for this prediction
+estimate across cuts in the distinct direction $y$.
+
+\subsection{The remaining information}
+
+Place $n_z\asymp_F R/(1+a\ell)$ such sheets with free gaps at least
+$\ell$ lattice units in direction $z$, inside a segment of length
+at most $M/8$. This is possible since $\ell=o(M)$. The time
+origin of every reading is moved forward by $k$ lattice steps.
+Their time supports lie in $[k,k+w_0]$ with $aw_0$ bounded.
+There are
+\begin{equation}\label{eq:count}
+        n=n_zqm\ \ge\ c_F R^3/[(1+a\ell)(\log R)^2]
+\end{equation}
+signs. Let $S$ be their joint list, $\PA_i$ the earlier signs
+in an order by sheets, then rows, then positions. Use $B$ for
+both time layers at $0,M/2$ and $W$ for the layer at $M/2-k$.
+Set
+\[
+ D_i=\log2-H(S_i\mid\PA_i,W),\qquad
+          J_i=I(S_i;B\mid\PA_i,W).
+\]
+The two-slab estimate of \cite[Section 2]{information} gives
+\[
+ \sum_{\rm sheets} H(S_{\rm sh})-H(S)
+        \le4 n_z Y(2\ell),\qquad
+                 I(S;W)\le4Y(2\ell).
+\]
+For the first, each sheet and all earlier ones fit in two slabs
+of widths $\lfloor M/4\rfloor$ in direction $z$ with both gaps
+at least $\ell$. Sum the information bounds by the chain rule.
+The same geometry in time works for the second since $k+w_0=o(M)$.
+Independent coins preserve the bounds by data processing.
+
+The chain rule and \eqref{eq:sheet} now give
+\begin{align}
+ \frac1n\sum_i D_i
+ &=\frac1n\bigl(n\log 2-H(S)+I(S;W)\bigr)\nonumber\\
+ &\le C\theta^2d^2/L^2+
+            O\!\left(\frac{L^2Y(2\ell)}{R^2}\right)+o_a(1).
+                                                    \label{eq:avg}
+\end{align}
+Here and below $o_a(1)$ denotes a one-sided error tending to zero
+at each fixed $R$. The sheet bound is the same for every translate
+even if $n_z$ varies with the mesh. Thus the ordered upper limit
+of \eqref{eq:avg} is zero by \eqref{eq:space}. On the other hand
+all signs are generated within $X=[k,M/2-k]$, and
+\[
+    \sum_i J_i=I(S;B\mid W)\le I(X;B\mid W)\le\Delta(2k)
+\]
+by \cite[Section 2]{predict}. A constant multiple would suffice.
+
+\subsection{Time interpolation}
+
+Choose an index with $D_i,J_i$ each at most three times its
+respective average. Let $m_i=\E[S_i\mid\PA_i,W]$ and
+\[
+     G=\theta^{-1}\mathcal T_{-k}
+                       \E[S_i-m_i\mid\text{links}],
+\]
+where $\mathcal T_v$ shifts by $v$ lattice steps in time. This
+integration removes the auxiliary coins. The resulting link
+function is supported in $[0,M/2-2k]$ and bounded by $2/\theta$.
+For $f'$ the matching spatial translate of $f$, binary Pinsker
+and conditional projection give
+\[
+    \norm{G-f'}_2^2\le 2D_i/\theta^2,\qquad
+    \norm{\E[\mathcal T_kG\mid B]}_2^2
+                   \le 2J_i/\theta^2 .
+\]
+Indeed the first controls the conditional mean relative to a fair
+sign. The second controls the change of mean when $B$ is added
+to $(\PA_i,W)$, followed by projection on $B$.
+
+Write $C_G(v)=\E[(\Theta_0G)\mathcal T_vG]$. Reflection about
+the two time cuts gives $C_G(2k)=\norm{\E[\mathcal T_kG\mid B]}_2^2$.
+The positive time transfer gives log convexity from zero to $2k$
+as in \cite[Section 3]{information}. Thus for any fixed positive
+integer $s$ and all sufficiently large tori,
+\[
+  C_G(sh)\le(4/\theta^2)^{1-sh/(2k)}
+               \left(\frac{6\Delta(2k)}{\theta^2 n}\right)^{sh/(2k)}.
+\]
+Use \eqref{eq:time}, \eqref{eq:count} and $ak\to\infty$.
+At fixed $s$ the ordered upper limit of the right side is at most
+$(4/\theta^2)e^{-\mu sd}$. By \eqref{eq:avg} we can replace $G$
+by $f'$ at this fixed delay using Cauchy--Schwarz. Its pairing
+equals that of $f$ by translation invariance. The resulting rate
+is unchanged on rescaling or passing to complex cylinders and
+is available with axes interchanged by isotropy. This is exactly
+the bounded-family hypothesis used in \cite[Theorem 1.1]{smear}.
+That theorem proves the stated conclusion in every phase.
+\hfill$\square$
+
+\section{Scope}
+
+The mixed estimate used a large but finite number of disjoint
+projections in a pair of diagonal directions. Repeating the same
+argument with a second independent transverse array would cause
+overlaps in those projections. The proof spends one thermal
+information bound per sheet, which is the reason for the
+exponent two in Theorem~\ref{th:log}. It gives no implication at
+$b=2$ without additional savings. In particular it does not bound
+the required thermal traces from ultraviolet perturbation theory.
+
+The checks in \path{checks/planes} test the cyclic placements,
+the Schatten exponents and even trace comparison, the harmonic
+majorant, multivariable Chebyshev bounds, conditional replication,
+and orders of magnitude in the two-scale test. The scripts do
+not prove analytic continuation or the field inputs.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{causal} \emph{Finite propagation in a transfer limit on
+a Wilson torus}, companion draft, \path{papers/causal.pdf}.
+\bibitem{batches} \emph{From a linear cylinder bound to a local
+spectral gap}, companion draft, \path{papers/batches.pdf}.
+\bibitem{cells} \emph{A bound on spatial information from a long
+periodic cylinder}, companion draft, \path{papers/cells.pdf}.
+\bibitem{information} \emph{Information between two cuts and a slab
+at logarithmic distance}, companion draft, \path{papers/information.pdf}.
+\bibitem{predict} \emph{Predicting signs and testing the energy
+spectrum}, companion draft, \path{papers/predict.pdf}.
+\bibitem{smear} \emph{From bounded observations to smeared fields
+by reflection}, companion draft, \path{papers/smear.pdf}.
+\end{thebibliography}
+\end{document}

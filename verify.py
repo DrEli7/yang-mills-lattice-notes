@@ -63,6 +63,8 @@ CHECKS = {
     "products": ("check_padding.py", "check_geometry.py", "check_reflection.py"),
     "cuts": ("check_kernel.py",),
     "fraction": ("check_fraction.py",),
+    "causal": ("check_causal.py",),
+    "planes": ("check_planes.py",),
     "batches": ("check_batches.py",),
     "packets": ("check_packets.py",),
     "cells": ("check_cells.py",),
